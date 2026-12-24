@@ -151,3 +151,15 @@ def test_curved_connectors(convert):
     slide = convert(edge("curved=1;", points))
     assert len(find(slide, "//a:custGeom//a:quadBezTo")) == 2
     assert find(slide, "//a:custGeom//a:lnTo") == []
+
+
+# ---- line breaks ----
+@pytest.mark.parametrize("style, label, wrap", [
+    ("whiteSpace=wrap;", "日本語の長い説明文は図形の中で折り返される", "square"),
+    ("whiteSpace=wrap;", "中文句子没有空格但是需要换行", "square"),
+    ("whiteSpace=wrap;", "two words", "square"),
+    ("whiteSpace=wrap;", "Supercalifragilistic", "none"),  # PowerPoint would break within the word
+    ("", "日本語の長い説明文は図形の中で折り返される", "none"),
+])
+def test_line_breaks_need_a_place_to_break(convert, style, label, wrap):
+    assert find(convert(vertex(style, label)), "//a:bodyPr/@wrap") == [wrap]

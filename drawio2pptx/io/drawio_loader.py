@@ -28,6 +28,10 @@ from ..config import ConversionConfig, default_config
 from ..geom.perimeter import Rect, anchor_point, perimeter_point
 from ..geom.routing import End, elbow_bends, orthogonal_bends, relation_bends, tidy, waypoint_bends
 
+# Where a line may break: at white space, and next to any Chinese, Japanese or Korean character
+_LINE_BREAK_RE = re.compile("[\\s\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\U00020000-\U0003ffff]")
+
+
 def normalize_image_path(image_path: str) -> str:
     """
     Return the URL of an image that belongs to draw.io (img/...), and any other path unchanged.
@@ -949,15 +953,12 @@ class DrawIOLoader:
         word_wrap = self._extract_word_wrap_from_style(style_str)
         text_paragraphs = self._extract_text(text_raw, font_color, style_str)
 
+        # A label of single words stays on one line, because PowerPoint would break within a long word
         if word_wrap and text_paragraphs:
-            try:
-                def _para_text(p: TextParagraph) -> str:
-                    return "".join((r.text or "") for r in (p.runs or []))
-                if all(re.search(r"\s", _para_text(p)) is None for p in text_paragraphs):
-                    word_wrap = False
-            except Exception as e:
-                if self.logger:
-                    self.logger.debug(f"Failed to apply nowrap heuristic: {e}")
+            word_wrap = any(
+                _LINE_BREAK_RE.search("".join(run.text or "" for run in paragraph.runs or []))
+                for paragraph in text_paragraphs
+            )
 
         style = self._build_style_for_shape_cell(cell, mgm_root, w, h, word_wrap)
         style_values = self.style_extractor.extract_style_values(style_str)
