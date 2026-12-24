@@ -96,16 +96,8 @@ class Style:
     step_size_px: Optional[float] = None
     # draw.io label position: verticalLabelPosition=top/center/bottom. When "bottom", label is drawn below the shape.
     vertical_label_position: Optional[str] = None
-    # AWS group/container overlay icon (for mxgraph.aws4.group* + grIcon).
-    # Stores either an HTTP(S) URL or a data URI.
-    aws_group_icon_ref: Optional[str] = None
-    # Raw AWS group icon key suffix (e.g. "group_auto_scaling_group").
-    aws_group_icon_key: Optional[str] = None
-    # AWS group icon square-padding settings (table-driven from stencil rules).
-    aws_group_icon_padding_ratio: Optional[float] = None
-    aws_group_icon_padding_color_mode: Optional[str] = None
-    # Whether AWS/group-like label padding should be applied.
-    aws_group_text_padding: bool = False
+    # Keep a small inner padding around labels of containers (top-aligned labels).
+    container_text_padding: bool = False
 
 
 @dataclass
@@ -115,8 +107,29 @@ class ImageData:
     file_path: Optional[str] = None  # External file path
     dpi: float = 96.0
     transparent: bool = False
-    # Optional center-crop zoom scale (e.g. 1.2 => zoom x1.2 and crop overflow).
-    cover_scale: Optional[float] = None
+
+
+@dataclass
+class VectorPart:
+    """
+    A vector path painted with one fill and stroke, in px relative to the shape.
+
+    Commands are ("M", x, y), ("L", x, y), ("C", x1, y1, x2, y2, x3, y3) and ("Z",).
+    Colors are RRGGBB, a reference to the shape's own style, or None for no paint.
+    """
+    commands: List[tuple] = field(default_factory=list)
+    fill: Optional[str] = None
+    stroke: Optional[str] = None
+    stroke_width: float = 1.0  # px
+    dashed: bool = False
+    fill_alpha: float = 1.0
+    stroke_alpha: float = 1.0
+
+    def same_paint(self, other: "VectorPart") -> bool:
+        return (
+            (self.fill, self.stroke, self.stroke_width, self.dashed, self.fill_alpha, self.stroke_alpha)
+            == (other.fill, other.stroke, other.stroke_width, other.dashed, other.fill_alpha, other.stroke_alpha)
+        )
 
 
 @dataclass
@@ -141,6 +154,7 @@ class ShapeElement(BaseElement):
     text: List[TextParagraph] = field(default_factory=list)
     image: Optional[ImageData] = None
     shape_type: str = 'rectangle'  # draw.io shape type
+    style_values: Dict[str, str] = field(default_factory=dict)  # Raw draw.io style entries
     parent_id: Optional[str] = None  # Parent shape ID (for container children)
 
 

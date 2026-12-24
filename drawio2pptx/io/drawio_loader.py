@@ -19,12 +19,6 @@ from ..logger import ConversionLogger
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..config import PARALLELOGRAM_SKEW, ConversionConfig, default_config
 
-# Built-in images for special shapes (keys should be lowercase to match extract_shape_type output)
-BUILTIN_IMAGES: Dict[str, str] = {
-    'mxgraph.mscae.cloud.power_bi_embedded': 'power_bi_embedded.png',
-}
-
-
 def normalize_image_path(image_path: str) -> str:
     """
     Normalize image path: convert relative paths to full URLs
@@ -196,6 +190,11 @@ class StyleExtractor:
                 if k.strip() == key:
                     return v.strip()
         return None
+
+    def extract_style_values(self, style_str: str) -> Dict[str, str]:
+        """Return all key=value entries of a style string."""
+        entries = (part.split("=", 1) for part in (style_str or "").split(";") if "=" in part)
+        return {key.strip(): value.strip() for key, value in entries}
 
     def is_text_style(self, style_str: str) -> bool:
         """Return True when the cell is a draw.io text shape."""
@@ -1004,52 +1003,15 @@ class DrawIOLoader:
                     self.logger.debug(f"Failed to apply nowrap heuristic: {e}")
 
         style = self._build_style_for_shape_cell(cell, mgm_root, w, h, word_wrap)
-        style.aws_group_text_padding = False
+        style_values = self.style_extractor.extract_style_values(style_str)
+        style.container_text_padding = (
+            (shape_type or "").startswith("mxgraph.aws4.group")
+            or style_values.get("verticalAlign", "").lower() == "top"
+        )
         
         # Extract image data
         image_data = self._extract_image_data(style_str)
         
-        # Check if shape type has a built-in image
-        if not image_data and shape_type in BUILTIN_IMAGES:
-            builtin_image_file = BUILTIN_IMAGES[shape_type]
-            # Get the path to the built-in image
-            media_dir = Path(__file__).parent.parent / 'media'
-            builtin_image_path = media_dir / builtin_image_file
-            if builtin_image_path.exists():
-                image_data = ImageData(file_path=str(builtin_image_path))
-                if self.logger:
-                    self.logger.debug(f"Using built-in image for shape type {shape_type}: {builtin_image_path}")
-
-        # Resolve group-like padding/overlay metadata (table-driven in stencil/aws_icons.py).
-        if shape_type:
-            try:
-                from ..stencil.aws_icons import resolve_aws_group_metadata
-                group_meta = resolve_aws_group_metadata(shape_type, style_str, text_raw)
-                style.aws_group_text_padding = bool(group_meta.get("apply_text_padding", False))
-                style.aws_group_icon_key = group_meta.get("group_icon_key")
-                style.aws_group_icon_padding_ratio = group_meta.get("group_icon_padding_ratio")
-                style.aws_group_icon_padding_color_mode = group_meta.get("group_icon_padding_color_mode")
-                group_icon = group_meta.get("group_icon_image_data")
-                if group_icon:
-                    style.aws_group_icon_ref = group_icon.data_uri or group_icon.file_path
-            except Exception:
-                pass
-
-        # Resolve mxgraph.aws* shapes via icon mapping dictionary (MKAbuMattar/aws-icons or weibeld SVG URLs)
-        if not image_data and shape_type:
-            try:
-                from ..stencil.aws_icons import (
-                    get_aws_icon_image_data,
-                    is_aws_shape_type,
-                )
-                if is_aws_shape_type(shape_type):
-                    image_data = get_aws_icon_image_data(shape_type, style_str)
-                if image_data and self.logger:
-                    self.logger.debug(f"Using AWS icon for shape type {shape_type}")
-            except Exception as e:
-                if self.logger:
-                    self.logger.debug(f"AWS icon lookup failed for {shape_type}: {e}")
-
         shape = ShapeElement(
             id=shape_id,
             x=x,
@@ -1062,6 +1024,7 @@ class DrawIOLoader:
             transform=transform,
             z_index=0,
             image=image_data,
+            style_values=style_values,
         )
         return shape
 

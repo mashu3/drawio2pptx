@@ -12,13 +12,14 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR  # type: ignore[import]
 from pptx.dml.color import RGBColor  # type: ignore[import]
 import io
 
-from ..model.intermediate import BaseElement, ShapeElement, ConnectorElement, TextElement, TextParagraph, TextRun, ImageData
-from ..media.image_utils import get_image_size, pad_image_to_square, prepare_image_for_pptx
+from ..model.intermediate import BaseElement, ShapeElement, ConnectorElement, TextElement, TextParagraph, TextRun, ImageData, VectorPart
+from ..media.image_utils import prepare_image_for_pptx
 from ..geom.units import px_to_emu, px_to_pt, scale_font_size_for_pptx
 from ..geom.transform import split_polyline_to_segments
-from ..mapping.shape_map import map_shape_type_to_pptx
 from ..mapping.style_map import map_arrow_type, map_arrow_type_with_size, map_dash_pattern
 from ..logger import ConversionLogger
+from ..resolver import ShapeResolver
+from .vector_shape import add_vector_part
 from ..fonts import replace_font, DRAWIO_DEFAULT_FONT_FAMILY
 from ..config import PARALLELOGRAM_SKEW, SWIMLANE_DEFAULT_PADDING_PX, ConversionConfig, default_config
 
@@ -51,6 +52,7 @@ class PPTXWriter:
         """
         self.config = config or default_config
         self.logger = logger
+        self.resolver = ShapeResolver(self.config, logger)
         self._svg_backend_logged = False
 
     def _set_shape_name(self, shape_obj, name: Optional[str]) -> None:
@@ -165,20 +167,23 @@ class PPTXWriter:
         if self._shape_type_is(shape, "line"):
             return self._add_line_shape(slide, shape)
 
-        pptx_shape_type = map_shape_type_to_pptx(shape.shape_type)
+        resolved = self.resolver.resolve(shape)
+        pptx_shape_type = resolved.preset
         if (pptx_shape_type == MSO_SHAPE.RECTANGLE and
                 shape.style.corner_radius is not None and
                 shape.style.corner_radius > 0):
             pptx_shape_type = MSO_SHAPE.ROUNDED_RECTANGLE
 
         left, top, width, height = self._compute_shape_geometry(shape)
-        shp = slide.shapes.add_shape(
-            pptx_shape_type,
-            left, top, width, height
-        )
-        
-        self._set_shape_name(shp, f"drawio2pptx:shape:{shape.id}" if shape.id else None)
-        self._apply_shape_adjustments(shp, shape)
+        if resolved.parts:
+            shp = self._add_vector_shape(slide, shape, resolved.parts)
+        else:
+            shp = slide.shapes.add_shape(
+                pptx_shape_type,
+                left, top, width, height
+            )
+            self._set_shape_name(shp, f"drawio2pptx:shape:{shape.id}" if shape.id else None)
+            self._apply_shape_adjustments(shp, shape)
 
         # If the shape is flipped (flipH/flipV), flipping via <a:xfrm> also flips the text in PowerPoint.
         # draw.io typically keeps label glyphs upright. Work around by rendering the label as a separate
@@ -204,8 +209,8 @@ class PPTXWriter:
         # Set text (inside the shape when not flipped and not label-below)
         if shape.text and not shape_is_flipped and not label_below:
             margin_overrides, text_direction = self._get_swimlane_text_options(shape)
-            if margin_overrides is None and bool(getattr(shape.style, "aws_group_text_padding", False)):
-                # AWS group containers tend to have top-aligned labels; ensure small inner padding
+            if margin_overrides is None and bool(getattr(shape.style, "container_text_padding", False)):
+                # Containers tend to have top-aligned labels; ensure small inner padding
                 # so text does not stick to the border.
                 first_para = shape.text[0] if shape.text else None
                 top_px = float(getattr(first_para, "spacing_top", 0.0) or 0.0)
@@ -231,7 +236,9 @@ class PPTXWriter:
         
         # If shape has an image, make the shape completely invisible (no fill, no stroke)
         # The image will be added as a separate picture shape below
-        if shape.image:
+        if resolved.parts:
+            stroke_color = None
+        elif shape.image:
             # Make shape completely transparent (no fill)
             try:
                 shp.fill.background()
@@ -251,7 +258,8 @@ class PPTXWriter:
             stroke_color = self._apply_shape_stroke(shp, shape)
         
         self._maybe_add_swimlane_divider(slide, shape, stroke_color)
-        self._apply_shape_shadow(shp, shape.style.has_shadow)
+        if not resolved.parts:
+            self._apply_shape_shadow(shp, shape.style.has_shadow)
 
         self._maybe_add_cube_3d(shp, shape)
         self._maybe_add_bpmn_symbol(slide, shape)
@@ -259,11 +267,6 @@ class PPTXWriter:
         # Add image if present (as separate picture shape)
         if shape.image:
             self._safe_try(lambda: self._add_shape_image(slide, shape), "add shape image")
-        else:
-            self._safe_try(
-                lambda: self._add_aws_group_icon_overlay(slide, shape),
-                "add aws group icon overlay",
-            )
         
         # Add label below image if verticalLabelPosition=bottom or if shape has an image
         # For image shapes, text is always placed below the image (y-axis direction)
@@ -273,73 +276,25 @@ class PPTXWriter:
             self._safe_try(lambda: self._add_shape_text_overlay(slide, shape), "add flipped-shape text overlay")
         return shp
 
-    def _add_aws_group_icon_overlay(self, slide, shape: ShapeElement):
-        """Add a small top-left overlay icon for aws4 group/groupCenter containers."""
-        icon_ref = getattr(shape.style, "aws_group_icon_ref", None)
-        if not icon_ref:
-            return None
-
-        # AWS group icons are square badges attached to container border.
-        icon_size_px = max(14.0, min(24.0, min(float(shape.w), float(shape.h)) * 0.18))
-        icon_key = (getattr(shape.style, "aws_group_icon_key", None) or "").lower()
-        if icon_key.endswith("group_auto_scaling_group"):
-            # Special case: auto scaling icon sits on top edge, horizontally centered.
-            left_px = shape.x + max((shape.w - icon_size_px) / 2.0, 0.0)
-            top_px = shape.y
-        else:
-            left_px = shape.x
-            top_px = shape.y
-
-        left = px_to_emu(left_px)
-        top = px_to_emu(top_px)
-        width = px_to_emu(icon_size_px)
-        height = px_to_emu(icon_size_px)
-
-        data_uri = icon_ref if icon_ref.startswith("data:") else None
-        file_path = None if data_uri else icon_ref
-
-        image_bytes, img_width_px, img_height_px, _ = prepare_image_for_pptx(
-            data_uri=data_uri,
-            file_path=file_path,
-            shape_type=shape.shape_type,
-            target_width_px=int(icon_size_px),
-            target_height_px=int(icon_size_px),
-            base_dpi=self.config.dpi if hasattr(self.config, "dpi") else 192.0,
-            aws_icon_color_hex=None,
-        )
-        if not image_bytes:
-            return None
-
-        # Keep original icon aspect and pad to square instead of stretching.
-        padding_color_hex = None
-        stroke = getattr(shape.style, "stroke", None)
-        padding_color_mode = (getattr(shape.style, "aws_group_icon_padding_color_mode", None) or "stroke").lower()
-        if isinstance(stroke, RGBColor) and padding_color_mode != "icon":
-            padding_color_hex = f"{stroke[0]:02X}{stroke[1]:02X}{stroke[2]:02X}"
-        padding_ratio = getattr(shape.style, "aws_group_icon_padding_ratio", None)
-        try:
-            padding_ratio = float(padding_ratio) if padding_ratio is not None else 0.18
-        except (TypeError, ValueError):
-            padding_ratio = 0.18
-        image_bytes = pad_image_to_square(
-            image_bytes,
-            padding_ratio=padding_ratio,
-            padding_color_hex=padding_color_hex,
-        )
-        sq_w, sq_h = get_image_size(image_bytes)
-        if not sq_w or not sq_h:
-            return None
-
-        picture = slide.shapes.add_picture(io.BytesIO(image_bytes), left, top, width, height)
-        self._set_shape_name(
-            picture,
-            f"drawio2pptx:aws-group-icon:{shape.id}" if shape.id else None,
-        )
-        try:
-            picture.line.fill.background()
-        except Exception:
-            pass
-        return picture
+    def _add_vector_shape(self, slide, shape: ShapeElement, parts: List[VectorPart]):
+        """Draw a stencil as freeform shapes, grouped when it needs more than one."""
+        name = f"drawio2pptx:shape:{shape.id}" if shape.id else None
+        shapes = slide.shapes
+        if len(parts) > 1:
+            group = slide.shapes.add_group_shape()
+            self._set_shape_name(group, f"drawio2pptx:shape-group:{shape.id}" if shape.id else None)
+            shapes = group.shapes
+        first = None
+        for index, part in enumerate(parts):
+            shp = add_vector_part(shapes, part, shape.style, shape.x, shape.y, shape.w, shape.h)
+            self._apply_shape_transform(shp, shape)
+            self._apply_shape_shadow(shp, shape.style.has_shadow and index == 0)
+            if first is None:
+                first = shp
+                self._set_shape_name(shp, name)
+            else:
+                self._set_shape_name(shp, f"drawio2pptx:shape-part:{shape.id}:{index}" if shape.id else None)
+        return first
 
     def _add_transparent_textbox(self, slide, left_emu, top_emu, width_emu, height_emu, name: Optional[str] = None):
         """Add a textbox with transparent fill and line; return the shape."""
@@ -2290,26 +2245,12 @@ class PPTXWriter:
         left, top, width, height = self._compute_shape_geometry(shape)
         target_width_px = int(width / 9525) if width else None
         target_height_px = int(height / 9525) if height else None
-        aws_icon_color_hex = None
-        try:
-            from ..stencil.aws_icons import is_aws_shape_type
-
-            if is_aws_shape_type(shape.shape_type):
-                fill = getattr(shape.style, "fill", None)
-                if isinstance(fill, RGBColor):
-                    aws_icon_color_hex = f"{fill[0]:02X}{fill[1]:02X}{fill[2]:02X}"
-        except Exception:
-            aws_icon_color_hex = None
-
         image_bytes, img_width_px, img_height_px, is_svg = prepare_image_for_pptx(
             data_uri=image_data.data_uri,
             file_path=image_data.file_path,
-            shape_type=shape.shape_type,
             target_width_px=target_width_px,
             target_height_px=target_height_px,
             base_dpi=self.config.dpi if hasattr(self.config, "dpi") else 192.0,
-            aws_icon_color_hex=aws_icon_color_hex,
-            cover_scale=getattr(image_data, "cover_scale", None),
         )
 
         if not image_bytes:

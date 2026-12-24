@@ -353,6 +353,7 @@ This document provides a detailed checklist of implemented and planned features 
   - [x] High-quality rendering with configurable DPI (default 192 DPI)
   - [x] Optimal DPI calculation to ensure minimum 100px short edge
   - [x] Support for SVG images from data URIs and file paths
+- [x] draw.io stencils (AWS, Azure, Cisco, etc.) — drawn as native vector shapes; text inside stencils is not drawn
 - [x] Image size adjustment — images maintain their size from draw.io
 - [x] Image aspect ratio maintenance — aspect ratio preserved during conversion
 

@@ -1,17 +1,7 @@
 """
-External stencil support for resolving draw.io shapes that reference
-icons by name (e.g. mxgraph.aws*.*) without embedded image data.
+draw.io stencil support: loading stencil libraries and converting them to vector parts.
 """
-from .aws_icons import (
-    get_aws_icon_data_uri,
-    get_aws_icon_image_data,
-    is_aws_shape_type,
-    resolve_aws_group_metadata,
-)
+from .drawing import draw_stencil
+from .library import StencilLibrary
 
-__all__ = [
-    "get_aws_icon_data_uri",
-    "get_aws_icon_image_data",
-    "is_aws_shape_type",
-    "resolve_aws_group_metadata",
-]
+__all__ = ["StencilLibrary", "draw_stencil"]

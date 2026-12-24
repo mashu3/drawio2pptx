@@ -66,6 +66,11 @@ _SHAPE_TYPE_MAP: dict[str, MSO_SHAPE] = {
 }
 
 
+def find_pptx_shape(shape_type: Optional[str]) -> Optional[MSO_SHAPE]:
+    """Return the PowerPoint shape for a draw.io shape type, or None if there is none."""
+    return _SHAPE_TYPE_MAP.get((shape_type or "").lower())
+
+
 def map_shape_type_to_pptx(shape_type: str) -> MSO_SHAPE:
     """
     Map draw.io shape type to PowerPoint shape type
@@ -76,5 +81,4 @@ def map_shape_type_to_pptx(shape_type: str) -> MSO_SHAPE:
     Returns:
         MSO_SHAPE enumeration value
     """
-    shape_type_lower = (shape_type or "").lower()
-    return _SHAPE_TYPE_MAP.get(shape_type_lower, MSO_SHAPE.RECTANGLE)
+    return find_pptx_shape(shape_type) or MSO_SHAPE.RECTANGLE

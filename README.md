@@ -120,17 +120,16 @@ drawio2pptx sample.drawio sample.pptx --analyze
 
 ---
 
-## 🎯 AWS Architecture Icons Support
+## 🎯 AWS, Azure and Other Icon Libraries
 
-drawio2pptx supports AWS Architecture Icons for draw.io shapes. When a draw.io file contains AWS icon shapes without embedded image data, drawio2pptx resolves the icons by providing a **mapping dictionary** that references external icon sources.
+Icons that draw.io stores as stencils (`shape=mxgraph.…`, such as AWS, Azure, Cisco, Google Cloud and Kubernetes) are drawn as **native PowerPoint vector shapes**, so they stay sharp and can be recolored and edited.
 
-**Important**: drawio2pptx does **not** redistribute AWS icon images. It only provides a mapping dictionary that references publicly available icon sources. The actual icon images are fetched from the following sources at conversion time:
+**Important**: drawio2pptx does **not** redistribute any icons or stencils. The stencil definitions are downloaded from **[jgraph/drawio](https://github.com/jgraph/drawio/tree/v32.8.2)** at conversion time and cached on your computer:
 
-- **[MKAbuMattar/aws-icons](https://github.com/MKAbuMattar/aws-icons)** — Official AWS Architecture Icons (npm package, CDN)
-- **[weibeld/aws-icons-svg](https://github.com/weibeld/aws-icons-svg)** — AWS Icons SVG (raw GitHub)
-- **[jgraph/drawio](https://github.com/jgraph/drawio/tree/v31.4.5)** — draw.io AWS stencil definitions (`aws4.xml`, pinned to v31.4.5)
+- A fixed, tested version (v32.8.2) is used first. Only shapes missing from it are looked up in the current draw.io version.
+- The first conversion that uses such icons needs an internet connection. `--clear-cache` removes the cached files, and `--no-cache` converts without storing them.
 
-**Note**: Icon images are subject to the licenses and terms of their respective sources. drawio2pptx is not affiliated with AWS or any of the icon source repositories.
+**Note**: Icons are subject to the licenses and terms of their respective owners. drawio2pptx is not affiliated with AWS, Microsoft, draw.io or any other icon provider.
 
 ---
 
