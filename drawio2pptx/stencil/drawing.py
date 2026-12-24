@@ -5,12 +5,14 @@ Follows the drawing rules of draw.io's mxStencil.js. The few AWS shapes that dra
 composes in code (mxAWS4.js) are handled by ``AWS_COMPOSITES``.
 """
 import math
+from dataclasses import replace
 from typing import Callable, Dict, List, Mapping, Optional, Tuple
 
 from lxml import etree as ET
 from PIL import Image, ImageChops, ImageColor, ImageDraw
 
 from ..model.intermediate import VectorPart
+from .winding import flatten, split_for_even_odd
 
 # Colors that refer to the shape's own style; the writer resolves them.
 SHAPE_FILL = "shape-fill"
@@ -253,7 +255,7 @@ class _StencilPainter:
         fill = state["fill"] if use_fill else None
         stroke = state["stroke"] if use_stroke else None
         if self.commands and (fill or stroke):
-            self.parts.append(VectorPart(
+            outline = VectorPart(
                 commands=self._rotate(self.commands),
                 fill=fill,
                 stroke=stroke,
@@ -261,7 +263,13 @@ class _StencilPainter:
                 dashed=state["dashed"],
                 fill_alpha=state["alpha"] * state["fill_alpha"],
                 stroke_alpha=state["alpha"] * state["stroke_alpha"],
-            ))
+            )
+            areas = split_for_even_odd(outline.commands) if fill else []
+            if len(areas) > 1:
+                self.parts += [replace(outline, commands=area, stroke=None) for area in areas]
+                outline.fill = None
+            if outline.fill or outline.stroke:
+                self.parts.append(outline)
         self.commands = []
 
     def _rotate(self, commands: List[tuple]) -> List[tuple]:
@@ -333,25 +341,8 @@ def draw_stencil(
 
 def _fill_mask(commands: List[tuple], x: float, y: float, scale: float) -> Image.Image:
     """Rasterize the area filled by a path, with holes."""
-    outlines: List[List[Tuple[float, float]]] = []
-    for op, *values in commands:
-        points = list(zip(values[::2], values[1::2]))
-        if op == "M":
-            outlines.append(points)
-        elif op == "L" and outlines:
-            outlines[-1].extend(points)
-        elif op == "C" and outlines:
-            p0 = outlines[-1][-1]
-            for step in range(1, 9):
-                t = step / 8
-                weights = ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3)
-                outlines[-1].append(tuple(
-                    sum(weight * p[axis] for weight, p in zip(weights, (p0, *points))) for axis in (0, 1)
-                ))
     mask = Image.new("1", (_MASK_SIZE, _MASK_SIZE))
-    for outline in outlines:
-        if len(outline) < 2:
-            continue
+    for outline in flatten(commands):
         layer = Image.new("1", mask.size)
         ImageDraw.Draw(layer).polygon([((px - x) * scale, (py - y) * scale) for px, py in outline], fill=1)
         mask = ImageChops.logical_xor(mask, layer)

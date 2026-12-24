@@ -6,6 +6,7 @@ from drawio2pptx.config import ConversionConfig
 from drawio2pptx.stencil import library as library_module
 from drawio2pptx.stencil.drawing import AWS_COMPOSITES, SHAPE_FILL, SHAPE_STROKE, draw_stencil
 from drawio2pptx.stencil.library import LATEST_URL, PINNED_URL, StencilLibrary, decode_stencils
+from drawio2pptx.stencil.winding import _contains, flatten
 from tests.stencil_data import SHAPES_XML, bundle, encode
 
 EXTRA_XML = """<shapes name="mxgraph.new"><shape name="Icon" w="1" h="1"><foreground>
@@ -149,3 +150,34 @@ def test_every_outline_starts_with_a_move():
         ("M", 1, 1), ("L", 5, 1), ("L", 5, 5), ("Z",),
         ("M", 1, 1), ("L", 9, 9), ("L", 9, 1), ("Z",),
     ]
+
+
+SQUARE = '<move x="{0}" y="{0}"/><line x="{1}" y="{0}"/><line x="{1}" y="{1}"/><line x="{0}" y="{1}"/><close/>'
+REVERSED = '<move x="{0}" y="{0}"/><line x="{0}" y="{1}"/><line x="{1}" y="{1}"/><line x="{1}" y="{0}"/><close/>'
+STAR = (
+    '<move x="50" y="0"/><line x="79" y="90"/><line x="2" y="35"/><line x="98" y="35"/><line x="21" y="90"/><close/>'
+)
+
+
+def is_filled(parts, x, y):
+    """Tell whether PowerPoint fills a point: any part may cover it, each with the even-odd rule."""
+    return any(
+        sum(_contains(outline, (x, y)) for outline in flatten(part.commands)) % 2 for part in parts if part.fill
+    )
+
+
+@pytest.mark.parametrize("path, center_is_filled, outer_is_filled", [
+    (SQUARE.format(0, 100) + SQUARE.format(30, 70), True, True),
+    (SQUARE.format(0, 100) + REVERSED.format(30, 70), False, True),
+    (STAR, True, False),
+])
+def test_overlaps_are_filled_as_in_drawio(path, center_is_filled, outer_is_filled):
+    stencil = ET.fromstring(
+        f'<shape w="100" h="100"><foreground><path>{path}</path><fillstroke/></foreground></shape>'
+    )
+    parts = draw_stencil(stencil, {}, 0, 0, 100, 100)
+    assert is_filled(parts, 50.5, 50.5) is center_is_filled
+    assert is_filled(parts, 5, 5) is outer_is_filled
+    # The outline is drawn once, unchanged.
+    (outline,) = [part for part in parts if part.stroke]
+    assert [c[0] for c in outline.commands].count("L") == path.count("<line")
