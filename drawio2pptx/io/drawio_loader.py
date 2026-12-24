@@ -24,7 +24,7 @@ from ..logger import ConversionLogger
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..mapping.color import ColorParser
 from ..mapping.text_map import html_to_paragraphs
-from ..config import DEFAULT_SLIDE_SIZE_PX, SLIDE_MARGIN_PX, ConversionConfig, default_config
+from ..config import DEFAULT_SLIDE_SIZE_PX, SLIDE_MARGIN_PX, SWIMLANE_HEADER_PX, ConversionConfig, default_config
 from ..geom.perimeter import Rect, anchor_point, perimeter_point
 from ..geom.routing import End, elbow_bends, orthogonal_bends, relation_bends, tidy, waypoint_bends
 
@@ -876,7 +876,7 @@ class DrawIOLoader:
         try:
             if shape_type and shape_type.lower() == "swimlane":
                 style.is_swimlane = True
-                start_size = self.style_extractor.extract_style_float(style_str, "startSize", 0.0)
+                start_size = self.style_extractor.extract_style_float(style_str, "startSize", SWIMLANE_HEADER_PX)
                 style.swimlane_start_size = float(start_size or 0.0)
                 horizontal_str = self.style_extractor.extract_style_value(style_str, "horizontal")
                 style.swimlane_horizontal = horizontal_str is None or horizontal_str.strip() == "1"

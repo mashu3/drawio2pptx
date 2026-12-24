@@ -504,14 +504,10 @@ class PPTXWriter:
     def _get_text_options(self, shape: ShapeElement) -> Tuple[Tuple[float, float, float, float], Optional[str]]:
         """Return (margins_px, text_direction) of a label inside its shape."""
         top, left, bottom, right = self._get_label_margins(shape, shape.text[0].vertical_align)
-        start_size = float(shape.style.swimlane_start_size or 0.0)
-        if not shape.style.is_swimlane or start_size <= 0:
-            # horizontal=0 turns the label counterclockwise
-            return (top, left, bottom, right), "vert270" if shape.style_values.get("horizontal") == "0" else None
-        # The title of a swimlane stays in its header
-        if shape.style.swimlane_horizontal:
-            return (top, left, max(shape.h - start_size, 0.0) + bottom, right), None
-        return (top, left, bottom, max(shape.w - start_size, 0.0) + right), "vert270"
+        title_width, title_height = shape.title_size
+        margins = (top, left, bottom + shape.h - title_height, right + shape.w - title_width)
+        # horizontal=0 turns the label counterclockwise
+        return margins, "vert270" if shape.style_values.get("horizontal") == "0" else None
 
     def _apply_shape_transform(self, shp, shape: ShapeElement) -> None:
         """Apply shape rotation/flip from the intermediate model to the PPTX shape."""

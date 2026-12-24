@@ -23,6 +23,9 @@ SLIDE_MARGIN_PX: float = 20.0
 # Used when converting draw.io → PPTX to match shape appearance with connection point calculation.
 PARALLELOGRAM_SKEW: float = 0.2
 
+# Height (px) of the header of a swimlane if the style has no "startSize"
+SWIMLANE_HEADER_PX: float = 23.0
+
 # Space (px) draw.io leaves around a label if the style has no "spacing", and what it adds at the top and bottom
 DRAWIO_LABEL_SPACING_PX: float = 2.0
 DRAWIO_LABEL_EXTRA_TOP_PX: float = 5.0

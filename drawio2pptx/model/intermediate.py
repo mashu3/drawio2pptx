@@ -178,6 +178,33 @@ class ShapeElement(BaseElement):
         # Text on top of an image would be hard to read
         return (0, 1) if self.image and side == (0, 0) else side
 
+    @property
+    def title_size(self) -> Tuple[float, float]:
+        """
+        Width and height of the area at the top left of the shape that a label inside it is written in.
+
+        This is the header of swimlanes, tables, UML lifelines and UML frames, and all of any other shape.
+        """
+        def number(key: str, default: float) -> float:
+            try:
+                return float(self.style_values.get(key, default))
+            except ValueError:
+                return default
+
+        shape_type = (self.shape_type or "").lower()
+        width, height = self.w, self.h
+        if self.style.is_swimlane or shape_type in ("table", "tablerow"):
+            header = self.style.swimlane_start_size if self.style.is_swimlane else number("startSize", 40.0)
+            if self.style_values.get("horizontal", "1") == "0":
+                width = header or width
+            else:
+                height = header or height
+        elif shape_type == "umllifeline":
+            height = number("size", 40.0)
+        elif shape_type == "umlframe":
+            width, height = number("width", 60.0), number("height", 30.0)
+        return (min(width, self.w), min(height, self.h))
+
 
 @dataclass
 class ConnectorElement(BaseElement):

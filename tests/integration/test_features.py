@@ -236,8 +236,6 @@ def test_shapes_with_children_keep_their_place(convert):
     ("align=left;verticalAlign=top;spacing=10;spacingLeft=40;spacingTop=-4;", (50, 11, 8, 10)),
     ("spacing=x;", (0, 2, 0, 2)),
     ("overflow=fill;spacing=10;", (0, 0, 0, 0)),
-    ("swimlane;startSize=20;", (0, 2, 0, 42)),  # the title stays in the header
-    ("swimlane;startSize=20;horizontal=0;", (0, 2, 100, 2)),
 ])
 def test_space_around_label(convert, style, expected):
     """spacing and spacingTop etc. add up, and draw.io adds 5 px at the top and 1 px at the bottom."""
@@ -257,3 +255,30 @@ def test_image_fits_inside_shape(convert, size, style, box):
     data = base64.b64encode(stream.getvalue()).decode()
     picture, = convert(vertex(f"shape=image;{style}image=data:image/png,{data};"))._element.xpath("//p:pic/p:spPr/a:xfrm")
     assert (picture.off.x / 9525, picture.off.y / 9525, picture.ext.cx / 9525, picture.ext.cy / 9525) == box
+
+
+@pytest.mark.parametrize("style, title", [
+    ("swimlane;startSize=20;", (120, 20)),
+    ("swimlane;startSize=20;horizontal=0;", (20, 60)),
+    ("swimlane;", (120, 23)),
+    ("swimlane;startSize=0;", (120, 60)),
+    ("shape=table;startSize=30;", (120, 30)),
+    ("shape=table;", (120, 40)),
+    ("shape=tableRow;horizontal=0;startSize=30;", (30, 60)),
+    ("shape=umlLifeline;", (120, 40)),
+    ("shape=umlLifeline;size=10;", (120, 10)),
+    ("shape=umlLifeline;size=90;", (120, 60)),  # not more than the shape
+    ("shape=umlFrame;", (60, 30)),
+    ("shape=umlFrame;width=80;height=x;", (80, 30)),
+    ("rounded=1;", (120, 60)),
+])
+def test_title_is_in_the_header(convert, style, title):
+    """The margins keep the label out of the rest of the shape."""
+    left, top, right, bottom = margins(find_label(convert(vertex(style, "Text"))))
+    assert (left, top) == (0, 2)
+    assert (120 - right, 60 - (bottom - 2)) == title
+
+
+def test_swimlane_without_start_size_has_a_header_line(convert):
+    line, = convert(vertex("swimlane;"))._element.xpath("//p:cxnSp/p:spPr/a:xfrm")
+    assert line.off.y / 9525 == 40 + 23
