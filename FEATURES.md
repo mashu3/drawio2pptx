@@ -314,7 +314,7 @@ This document provides a detailed checklist of implemented and planned features 
 - [ ] Grouped shapes (group)
 - [ ] Individual shape processing within groups
 - [ ] Layer support (layer)
-- [ ] Layer show/hide
+- [x] Layer show/hide
 - [ ] Layer lock
 
 ### Transformation & Rotation

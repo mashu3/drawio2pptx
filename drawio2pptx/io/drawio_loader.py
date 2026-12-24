@@ -481,6 +481,7 @@ class DrawIOLoader:
         
         for diagram in diagrams:
             self._unwrap_objects(diagram)
+            self._remove_hidden_cells(diagram)
         return diagrams
 
     @staticmethod
@@ -494,6 +495,24 @@ class DrawIOLoader:
             if cell is not None:
                 cell.set("id", wrapper.get("id", ""))
                 cell.set("value", wrapper.get("label", ""))
+
+    @staticmethod
+    def _remove_hidden_cells(mgm_root: ET.Element) -> None:
+        """Remove hidden layers and shapes, their contents, and the connectors attached to them."""
+        cells = list(mgm_root.iter("mxCell"))
+        hidden = {cell.get("id") for cell in cells if cell.get("visible") == "0"}
+        if not hidden:
+            return
+        found = True
+        while found:
+            found = {
+                cell.get("id") for cell in cells
+                if any(cell.get(key) in hidden for key in ("parent", "source", "target"))
+            } - hidden
+            hidden |= found
+        for cell in cells:
+            if cell.get("id") in hidden:
+                cell.getparent().remove(cell)
     
     def _parse_page_text(self, text: str) -> Optional[ET.Element]:
         """

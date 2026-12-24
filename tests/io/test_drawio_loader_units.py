@@ -771,3 +771,14 @@ def test_shape_with_custom_data_keeps_text_and_connector(tmp_path, tag) -> None:
 @pytest.mark.parametrize("name, color", [("red", "FF0000"), ("LightBlue", "ADD8E6"), ("light-dark(navy, white)", "000080")])
 def test_color_names(name, color) -> None:
     assert str(ColorParser.parse(name)) == color
+
+
+def test_hidden_layers_are_left_out(tmp_path) -> None:
+    elements = load_elements(tmp_path, (
+        '<mxCell id="layer" parent="0" visible="0"/>'
+        f'<mxCell id="group" vertex="1" parent="layer">{GEOMETRY}</mxCell>'
+        f'<mxCell id="child" vertex="1" parent="group">{GEOMETRY}</mxCell>'
+        f'<mxCell id="shown" vertex="1" parent="1">{GEOMETRY}</mxCell>'
+        '<mxCell id="edge" edge="1" parent="1" source="child" target="shown"><mxGeometry relative="1" as="geometry"/></mxCell>'
+    ))
+    assert set(elements) == {"shown"}
