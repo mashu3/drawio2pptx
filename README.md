@@ -139,7 +139,7 @@ Icons that draw.io stores as stencils (`shape=mxgraph.…`, such as AWS, Azure, 
 
 - **[Live Demo](https://mashu3.github.io/drawio2pptx/)** — Compare draw.io diagrams and converted PowerPoint side-by-side in the browser (Bar chart, Class diagram, Swimlane, Flowchart, Process bar, etc.).
 
-The `sample/` directory in this repository contains `.drawio` files used for demonstration and testing. They were created by the author and do not include any source code or assets from diagrams.net (draw.io). Any third-party icons used in the diagrams remain the property of their respective owners.
+The `sample/` directory in this repository contains `.drawio` files used for demonstration and testing. `sample.drawio` was created by the author. The other diagrams (bar chart, class diagram, flowchart, process bar and swimlane) are based on the diagram templates of [draw.io](https://github.com/jgraph/drawio) and are subject to its [license terms](https://github.com/jgraph/drawio#license). Any third-party icons used in the diagrams remain the property of their respective owners.
 
 ---
 
