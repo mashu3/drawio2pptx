@@ -282,3 +282,16 @@ def test_title_is_in_the_header(convert, style, title):
 def test_swimlane_without_start_size_has_a_header_line(convert):
     line, = convert(vertex("swimlane;"))._element.xpath("//p:cxnSp/p:spPr/a:xfrm")
     assert line.off.y / 9525 == 40 + 23
+
+
+@pytest.mark.parametrize("style, anchor, align", [
+    ("text;", "t", "l"),
+    ("text;html=1;align=center;verticalAlign=middle;", "ctr", "ctr"),
+    ("text;align=right;", "t", "r"),
+    ("rounded=0;", "ctr", "ctr"),
+])
+@pytest.mark.parametrize("html", ["", "html=1;"])
+def test_text_style_starts_at_the_top_left(convert, style, anchor, align, html):
+    label = find_label(convert(vertex(style + html, "Text")))
+    assert label.text_frame._txBody.bodyPr.get("anchor") == anchor
+    assert label._element.xpath(".//a:p/a:pPr/@algn") == [align]
