@@ -435,3 +435,35 @@ def test_html_to_paragraphs_font_tag_size_map_1_and_7() -> None:
     html7 = '<font size="7">S7</font>'
     result7 = html_to_paragraphs(html7)
     assert result7[0].runs[0].font_size == 36
+
+
+# ---- lines of a label ----
+def _lines(html: str) -> list:
+    return ["".join(run.text for run in paragraph.runs) for paragraph in html_to_paragraphs(html)]
+
+
+@pytest.mark.parametrize("html, lines", [
+    ("<b>Bold</b> · note<br><b>Second</b> · more", ["Bold · note", "Second · more"]),
+    ("First<div>Second</div>", ["First", "Second"]),
+    ("First<div>Second</div>Third", ["First", "Second", "Third"]),
+    ("<b>One</b><br>Two<br><br><i>Four</i>", ["One", "Two", "", "Four"]),
+    ("<div>One<br></div><div><br></div><div>Three</div>", ["One", "", "Three"]),
+    ("<p>One<br>Two</p>", ["One", "Two"]),
+    ("<b>a</b> <i>b</i>", ["a b"]),
+    ("<table><tr><td>PK</td><td>id</td></tr><tr><td>FK</td><td>ref</td></tr></table>", ["PK id", "FK ref"]),
+    ("a<!-- hidden -->b", ["ab"]),
+])
+def test_every_line_of_a_label_is_kept(html, lines) -> None:
+    assert _lines(html) == lines
+
+
+def test_formatting_is_inherited_without_direct_text() -> None:
+    """The style of an element also applies when all its text is in child elements."""
+    (paragraph,) = html_to_paragraphs('<span style="color:#FF0000;font-size:2em"><b>x</b></span>', default_font_size=10)
+    (run,) = paragraph.runs
+    assert (str(run.font_color), run.font_size, run.bold) == ("FF0000", 20, True)
+
+
+def test_relative_size_without_a_label_size() -> None:
+    (paragraph,) = html_to_paragraphs('<span style="font-size:2em">x</span>')
+    assert paragraph.runs[0].font_size == 24

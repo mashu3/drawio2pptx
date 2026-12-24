@@ -4,12 +4,79 @@ Text mapping module
 HTML fragments → paragraph splitting, inline formatting → run splitting, bullet list processing
 """
 import re
+from dataclasses import replace
 from typing import List, Optional
 from lxml import html as lxml_html
 from ..model.intermediate import TextParagraph, TextRun
 from pptx.dml.color import RGBColor
 from ..io.drawio_loader import ColorParser
 from ..logger import get_logger
+
+
+# Elements that start and end a line, as in a browser.
+_BLOCK_TAGS = {
+    "p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "dl", "dt", "dd",
+    "table", "tr", "blockquote", "pre", "hr",
+}
+
+# Heading sizes relative to the label font size (HTML defaults).
+_HEADING_SCALE = {"h1": 2.00, "h2": 1.50, "h3": 1.17, "h4": 1.00, "h5": 0.83, "h6": 0.67}
+
+# Whitespace that HTML collapses. A non-breaking space is not part of it.
+_COLLAPSIBLE_SPACE = re.compile(r"[ \t\r\n\f]+")
+
+
+class _ParagraphBuilder:
+    """Collects the text of an HTML fragment line by line, in document order."""
+
+    def __init__(self, base: TextRun):
+        self.base = base
+        self.paragraphs: List[TextParagraph] = []
+        self._runs: List[TextRun] = []
+
+    def add_text(self, text: Optional[str], style: TextRun) -> None:
+        text = _COLLAPSIBLE_SPACE.sub(" ", text or "")
+        if not self._runs or self._runs[-1].text.endswith(" "):
+            text = text.lstrip(" ")
+        if text:
+            self._runs.append(replace(style, text=text))
+
+    def end_line(self, keep_empty: bool = False, space_after_pt: Optional[float] = None) -> None:
+        if self._runs:
+            self._runs[-1].text = self._runs[-1].text.rstrip(" ")
+        runs = [run for run in self._runs if run.text]
+        self._runs = []
+        if runs or keep_empty:
+            self.paragraphs.append(TextParagraph(runs=runs or [replace(self.base, text="")], space_after_pt=space_after_pt))
+
+    def walk(self, elem, parent: TextRun) -> None:
+        """Add the content of an element, which inherits the style of its parent."""
+        tag = elem.tag
+        style = _create_run_from_element(
+            elem, "", parent.font_color, parent.font_family, parent.font_size, parent.font_color,
+            parent.bold, parent.italic, parent.underline, self.base.font_family,
+        )
+        space_after = None
+        if tag in _HEADING_SCALE:
+            style.bold = True
+            if self.base.font_size is not None:
+                style.font_size = float(self.base.font_size) * _HEADING_SCALE[tag]
+                # Browsers leave a margin below headings
+                space_after = max(3.0, style.font_size * 0.60)
+
+        if tag in _BLOCK_TAGS:
+            self.end_line()
+        self.add_text(elem.text, style)
+        for child in elem:
+            if child.tag == "br":
+                self.end_line(keep_empty=True)
+            elif isinstance(child.tag, str):  # not a comment
+                self.walk(child, style)
+                if child.tag in ("td", "th"):
+                    self.add_text(" ", style)
+            self.add_text(child.tail, style)
+        if tag in _BLOCK_TAGS:
+            self.end_line(space_after_pt=space_after)
 
 
 def html_to_paragraphs(html_text: str, default_font_color: RGBColor = None,
@@ -25,280 +92,21 @@ def html_to_paragraphs(html_text: str, default_font_color: RGBColor = None,
         default_font_size: Default font size
     
     Returns:
-        List of paragraphs
+        List of paragraphs, one for each line that a browser would show (before wrapping)
     """
     if not html_text:
         return []
     
+    base = TextRun(text=html_text, font_color=default_font_color,
+                   font_family=default_font_family, font_size=default_font_size)
     try:
-        # Parse HTML
-        wrapped = f"<div>{html_text}</div>"
-        parsed = lxml_html.fromstring(wrapped)
-        
-        paragraphs = []
-
-        # Prefer preserving block-level order for common draw.io rich-text:
-        # e.g. "<h1>Heading</h1><p>Paragraph</p>".
-        #
-        # Previous behavior extracted only <p> tags (all descendants), which dropped headings entirely.
-        # HTML default relative sizes (roughly): h1=2em, h2=1.5em, h3≈1.17em, h4=1em, h5≈0.83em, h6≈0.67em.
-        # draw.io uses HTML fragments in labels; matching these ratios makes the PPTX output closer to the editor view.
-        heading_scale = {
-            "h1": 2.00,
-            "h2": 1.50,
-            "h3": 1.17,
-            "h4": 1.00,
-            "h5": 0.83,
-            "h6": 0.67,
-        }
-
-        block_tags = {"p", "div", "br", "h1", "h2", "h3", "h4", "h5", "h6", "li"}
-
-        def _scaled_heading_size(tag: str) -> Optional[float]:
-            if default_font_size is None:
-                return None
-            try:
-                scale = heading_scale.get(tag, 1.0)
-                return float(default_font_size) * float(scale)
-            except Exception:
-                return default_font_size
-
-        def _heading_space_after_pt(tag: str) -> Optional[float]:
-            """
-            Best-effort paragraph spacing after headings to mimic HTML default margins.
-            Use a fraction of the heading font size so it scales with the label.
-            """
-            size = _scaled_heading_size(tag)
-            if size is None:
-                return None
-            try:
-                # Approximate: h1..h6 typically have a noticeable bottom margin in HTML.
-                # Use ~0.6em so it reads as a "gap" under the heading in PPT as well.
-                return max(3.0, float(size) * 0.60)
-            except Exception:
-                return None
-
-        # Collect paragraphs from direct children in order when possible.
-        for child in parsed:
-            tag = (getattr(child, "tag", "") or "").lower()
-            if tag not in block_tags:
-                continue
-            if tag == "br":
-                # If there is text before (parsed.text) or after (child.tail) this br, let the
-                # fallback below handle "text<br>tail" so we get multiple paragraphs.
-                has_text_around_br = (
-                    (parsed.text and parsed.text.strip())
-                    or (getattr(child, "tail", None) and (child.tail or "").strip())
-                )
-                if not has_text_around_br:
-                    # Standalone <br>: add an empty paragraph (PowerPoint will keep spacing).
-                    paragraphs.append(TextParagraph(runs=[TextRun(text="")]))
-                continue
-
-            # Headings: make them bold and (best-effort) larger.
-            if tag in heading_scale:
-                runs = _extract_runs_from_element(
-                    child,
-                    default_font_color,
-                    default_font_family,
-                    _scaled_heading_size(tag),
-                    parent_bold=True,
-                )
-            else:
-                runs = _extract_runs_from_element(child, default_font_color,
-                                                  default_font_family, default_font_size)
-            if any((r.text or "").strip() for r in runs):
-                if tag in heading_scale:
-                    paragraphs.append(
-                        TextParagraph(
-                            runs=runs,
-                            space_after_pt=_heading_space_after_pt(tag),
-                        )
-                    )
-                else:
-                    paragraphs.append(TextParagraph(runs=runs))
-
-        # Fallback: if we didn't find any direct-child block paragraphs, split by <p> tags (descendants).
-        if not paragraphs:
-            p_tags = parsed.findall('.//p')
-            if p_tags:
-                for p_elem in p_tags:
-                    runs = _extract_runs_from_element(p_elem, default_font_color,
-                                                    default_font_family, default_font_size)
-                    if any((r.text or "").strip() for r in runs):
-                        paragraphs.append(TextParagraph(runs=runs))
-
-        # If <p> tags are not present, treat top-level <div> / <br> as line breaks.
-        # draw.io often encodes newlines as "<div>...</div>" segments inside a label.
-        if not paragraphs:
-            has_top_level_breaks = any(
-                (getattr(child, "tag", "") or "").lower() in ("div", "br")
-                for child in parsed
-            )
-            if has_top_level_breaks:
-                current_runs: List[TextRun] = []
-
-                def _flush_current_runs():
-                    nonlocal current_runs
-                    if any((r.text or "").strip() for r in current_runs):
-                        paragraphs.append(TextParagraph(runs=current_runs))
-                    current_runs = []
-
-                # Leading text before any child tags
-                if parsed.text and parsed.text.strip():
-                    current_runs.append(
-                        TextRun(
-                            text=parsed.text,
-                            font_color=default_font_color,
-                            font_family=default_font_family,
-                            font_size=default_font_size,
-                        )
-                    )
-
-                for child in parsed:
-                    tag = (getattr(child, "tag", "") or "").lower()
-                    if tag == "br":
-                        _flush_current_runs()
-                        # Text after <br> (e.g. "Lamp<br>plugged in?" -> "plugged in?" on next line)
-                        if getattr(child, "tail", None) and (child.tail or "").strip():
-                            current_runs.append(
-                                TextRun(
-                                    text=child.tail,
-                                    font_color=default_font_color,
-                                    font_family=default_font_family,
-                                    font_size=default_font_size,
-                                )
-                            )
-                        continue
-
-                    if tag == "div":
-                        _flush_current_runs()
-                        div_runs = _extract_runs_from_element(child, default_font_color,
-                                                             default_font_family, default_font_size)
-                        if any((r.text or "").strip() for r in div_runs):
-                            paragraphs.append(TextParagraph(runs=div_runs))
-                        # Tail text after a block should start a new line
-                        if child.tail and child.tail.strip():
-                            current_runs.append(
-                                TextRun(
-                                    text=child.tail,
-                                    font_color=default_font_color,
-                                    font_family=default_font_family,
-                                    font_size=default_font_size,
-                                )
-                            )
-                        continue
-
-                    # Inline element: append into current line
-                    inline_runs = _extract_runs_from_element(child, default_font_color,
-                                                             default_font_family, default_font_size)
-                    current_runs.extend(inline_runs)
-                    if child.tail and child.tail.strip():
-                        current_runs.append(
-                            TextRun(
-                                text=child.tail,
-                                font_color=default_font_color,
-                                font_family=default_font_family,
-                                font_size=default_font_size,
-                            )
-                        )
-
-                _flush_current_runs()
-        
-        # If <p> tags are not present, extract runs directly from root element
-        if not paragraphs:
-            runs = _extract_runs_from_element(parsed, default_font_color,
-                                            default_font_family, default_font_size)
-            if runs:
-                paragraphs.append(TextParagraph(runs=runs))
-            else:
-                # Fallback: process as plain text
-                plain_text = parsed.text_content()
-                if plain_text:
-                    runs = [TextRun(text=plain_text, font_color=default_font_color,
-                                   font_family=default_font_family, font_size=default_font_size)]
-                    paragraphs.append(TextParagraph(runs=runs))
-        
-        return paragraphs
+        builder = _ParagraphBuilder(base)
+        builder.walk(lxml_html.fromstring(f"<div>{html_text}</div>"), base)
+        return builder.paragraphs
     except Exception as e:
         # Process as plain text if parsing fails
-        logger = get_logger()
-        logger.debug(f"Failed to parse HTML text, falling back to plain text: {e}")
-        if html_text:
-            runs = [TextRun(text=html_text, font_color=default_font_color,
-                           font_family=default_font_family, font_size=default_font_size)]
-            return [TextParagraph(runs=runs)]
-        return []
-
-
-def _extract_runs_from_element(elem, default_font_color: RGBColor = None,
-                                default_font_family: Optional[str] = None,
-                                default_font_size: Optional[float] = None,
-                                parent_font_family: Optional[str] = None,
-                                parent_font_size: Optional[float] = None,
-                                parent_font_color: Optional[RGBColor] = None,
-                                parent_bold: bool = False,
-                                parent_italic: bool = False,
-                                parent_underline: bool = False) -> List[TextRun]:
-    """Extract runs from element (includes font information, inherits parent element's style)"""
-    runs = []
-    
-    # Apply default values to parent style
-    effective_parent_font_family = parent_font_family or default_font_family
-    effective_parent_font_size = parent_font_size if parent_font_size is not None else default_font_size
-    effective_parent_font_color = parent_font_color or default_font_color
-    
-    # Get style from element tag (add to parent style)
-    elem_bold = parent_bold
-    elem_italic = parent_italic
-    elem_underline = parent_underline
-    if elem.tag in ['b', 'strong']:
-        elem_bold = True
-    if elem.tag in ['i', 'em']:
-        elem_italic = True
-    if elem.tag == 'u':
-        elem_underline = True
-    
-    # Element text
-    if elem.text:
-        run = _create_run_from_element(elem, elem.text, default_font_color,
-                                       effective_parent_font_family, effective_parent_font_size, effective_parent_font_color,
-                                       elem_bold, elem_italic, elem_underline,
-                                       default_font_family)
-        runs.append(run)
-        # Update current element's style as parent style
-        # Treat empty string as None
-        current_font_family = run.font_family if run.font_family else effective_parent_font_family
-        current_font_size = run.font_size if run.font_size is not None else effective_parent_font_size
-        current_font_color = run.font_color or effective_parent_font_color
-        current_bold = run.bold or elem_bold
-        current_italic = run.italic or elem_italic
-        current_underline = run.underline or elem_underline
-    else:
-        current_font_family = effective_parent_font_family
-        current_font_size = effective_parent_font_size
-        current_font_color = effective_parent_font_color
-        current_bold = elem_bold
-        current_italic = elem_italic
-        current_underline = elem_underline
-    
-    # Process child elements
-    for child in elem:
-        child_runs = _extract_runs_from_element(child, default_font_color,
-                                                default_font_family, default_font_size,
-                                                current_font_family, current_font_size, current_font_color,
-                                                current_bold, current_italic, current_underline)
-        runs.extend(child_runs)
-        
-        # Tail text (inherit parent element's style)
-        if child.tail:
-            run = _create_run_from_element(elem, child.tail, default_font_color,
-                                          current_font_family, current_font_size, current_font_color,
-                                          current_bold, current_italic, current_underline,
-                                          default_font_family)
-            runs.append(run)
-    
-    return runs
+        get_logger().debug(f"Failed to parse HTML text, falling back to plain text: {e}")
+        return [TextParagraph(runs=[base])]
 
 
 def _create_run_from_element(elem, text: str, default_font_color: RGBColor = None,
@@ -356,8 +164,7 @@ def _create_run_from_element(elem, text: str, default_font_color: RGBColor = Non
         if font_size_match:
             size_str = font_size_match.group(1).strip()
             # Base size for relative units (em): prefer current inherited size.
-            base = parent_font_size if parent_font_size is not None else default_font_size
-            font_size = _parse_font_size(size_str, base_size=base)
+            font_size = _parse_font_size(size_str, base_size=parent_font_size)
         
         # color
         color_match = re.search(r'color:\s*([^;]+)', style_attr)
