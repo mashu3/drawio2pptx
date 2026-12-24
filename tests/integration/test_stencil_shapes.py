@@ -99,3 +99,8 @@ def test_group_is_invisible_unless_colored(convert):
     (shape,) = convert("group;fillColor=#FF0000;strokeColor=#00FF00")
     assert color(shape).get("val") == "FF0000"
     assert shape._element.spPr.find(f"{A}ln/{A}solidFill/{A}srgbClr").get("val") == "00FF00"
+
+
+def test_fill_none_is_transparent(convert):
+    (shape,) = convert("rounded=0;fillColor=none")
+    assert shape._element.spPr.find(f"{A}noFill") is not None

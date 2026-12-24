@@ -271,6 +271,8 @@ class StyleExtractor:
         result = self._parse_color_value(raw)
         if result is not None:
             return result
+        if (raw or "").strip().lower() == "none":
+            return None
         style = cell.attrib.get("style", "")
         try:
             if self.is_text_style(style) or self.is_group_style(style):
