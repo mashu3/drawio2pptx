@@ -87,7 +87,7 @@ This document provides a detailed checklist of implemented and planned features 
   - [x] Color specification (fillColor=#RRGGBB, etc.)
   - [x] Transparent (fillColor=none)
   - [x] Default (fillColor=default/auto)
-- [ ] Transparency (opacity / fillOpacity)
+- [x] Transparency (opacity / fillOpacity)
 - [x] Gradient (gradientColor, gradientDirection)
   - [x] Linear gradient
   - [ ] Radial gradient
@@ -106,7 +106,7 @@ This document provides a detailed checklist of implemented and planned features 
   - [x] Dotted (dotted)
   - [x] Dash-dot (dashDot)
   - [x] Dash-dot-dot (dashDotDot)
-- [ ] Stroke transparency (strokeOpacity)
+- [x] Stroke transparency (strokeOpacity)
 - [ ] Stroke line cap (strokeLinecap: round, square, flat)
 - [ ] Stroke line join (strokeLinejoin: round, bevel, miter)
 - [ ] Stroke miter limit (strokeMiterlimit)

@@ -1,0 +1,75 @@
+"""Checks that draw.io features reach the PowerPoint file (draw.io file in, slide XML out)."""
+import re
+
+import pytest
+from lxml import etree as ET
+from pptx import Presentation
+
+from drawio2pptx.io.drawio_loader import DrawIOLoader
+from drawio2pptx.io.pptx_writer import PPTXWriter
+
+NS = {
+    "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
+    "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
+}
+PIXEL = "data:image/png,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGP8zwACTGCSAQANHQEDgslx/wAAAABJRU5ErkJggg=="
+
+
+def vertex(style: str = "", label: str = "", id: str = "a", x: int = 40, y: int = 40) -> str:
+    value = ET.Element("x", value=label).attrib["value"].replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
+    return (
+        f'<mxCell id="{id}" value="{value}" style="{style}" vertex="1" parent="1">'
+        f'<mxGeometry x="{x}" y="{y}" width="120" height="60" as="geometry"/></mxCell>'
+    )
+
+
+def edge(style: str = "", points: str = "") -> str:
+    """A connector between two shapes, "a" and "b"."""
+    return vertex() + vertex(id="b", x=300, y=200) + (
+        f'<mxCell id="e" style="{style}" edge="1" parent="1" source="a" target="b">'
+        f'<mxGeometry relative="1" as="geometry">{points}</mxGeometry></mxCell>'
+    )
+
+
+@pytest.fixture
+def convert(tmp_path):
+    """Convert cells to a slide that was saved and opened again."""
+    def run(cells: str):
+        source, target = tmp_path / "in.drawio", tmp_path / "out.pptx"
+        source.write_text(
+            f'<mxfile><diagram><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>{cells}'
+            "</root></mxGraphModel></diagram></mxfile>", encoding="utf-8",
+        )
+        loader, writer = DrawIOLoader(), PPTXWriter()
+        presentation, layout = writer.create_presentation((800, 600))
+        for page in loader.load_file(source):
+            writer.add_slide(presentation, layout, loader.extract_elements(page))
+        presentation.save(target)
+        return Presentation(target).slides[0]
+    return run
+
+
+def find(slide, path: str) -> list:
+    return slide._element.xpath(path)
+
+
+# ---- opacity ----
+@pytest.mark.parametrize("style, fill, line", [
+    ("opacity=50;", ["50000"], ["50000"]),
+    ("fillOpacity=20;", ["20000"], []),
+    ("strokeOpacity=30;opacity=50;", ["50000"], ["15000"]),
+    ("", [], []),
+])
+def test_opacity_of_shapes(convert, style, fill, line):
+    slide = convert(vertex("fillColor=#FF0000;" + style))
+    assert find(slide, "//p:sp/p:spPr/a:solidFill/a:srgbClr/a:alpha/@val") == fill
+    assert find(slide, "//p:sp/p:spPr/a:ln/a:solidFill/a:srgbClr/a:alpha/@val") == line
+
+
+def test_opacity_of_gradients_connectors_and_images(convert):
+    slide = convert(vertex("fillColor=#FF0000;gradientColor=#0000FF;opacity=40;"))
+    assert set(find(slide, "//p:spPr//a:srgbClr/a:alpha/@val")) == {"40000"}
+    slide = convert(edge("opacity=40;"))
+    assert set(find(slide, "//p:cxnSp//a:ln//a:alpha/@val")) == {"40000"}
+    slide = convert(vertex(f"shape=image;image={PIXEL};opacity=40;"))
+    assert find(slide, "//a:blip/a:alphaModFix/@amt") == ["40000"]

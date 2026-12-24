@@ -12,7 +12,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR  # type: ignore[import]
 from pptx.dml.color import RGBColor  # type: ignore[import]
 import io
 
-from ..model.intermediate import BaseElement, ShapeElement, ConnectorElement, TextElement, TextParagraph, TextRun, ImageData, VectorPart
+from ..model.intermediate import BaseElement, ShapeElement, ConnectorElement, Style, TextElement, TextParagraph, VectorPart
 from ..media.image_utils import prepare_image_for_pptx
 from ..geom.units import px_to_emu, px_to_pt, scale_font_size_for_pptx
 from ..geom.transform import split_polyline_to_segments
@@ -256,6 +256,7 @@ class PPTXWriter:
         else:
             self._apply_shape_fill(shp, shape)
             stroke_color = self._apply_shape_stroke(shp, shape)
+            self._apply_opacity(shp, shape.style)
         
         self._maybe_add_swimlane_divider(slide, shape, stroke_color)
         if not resolved.parts:
@@ -468,6 +469,17 @@ class PPTXWriter:
                     self.logger.debug(f"Failed to set shape dash pattern: {e}")
         return stroke_color
 
+    @staticmethod
+    def _apply_opacity(shp, style: Style) -> None:
+        """Make the colors of a shape or line transparent. Call it after setting the colors."""
+        properties = shp._element.spPr
+        line = properties.find(_a("ln"))
+        line_colors = set() if line is None else set(line.iter(_a("srgbClr")))
+        for color in properties.iter(_a("srgbClr")):
+            opacity = style.stroke_opacity if color in line_colors else style.fill_opacity
+            if opacity < 1:
+                ET.SubElement(color, _a("alpha"), val=str(round(opacity * 100000)))
+
     def _apply_shape_shadow(self, shp, has_shadow: bool) -> None:
         """Enable or disable shadow on a shape (inherit from theme or disable via XML)."""
         try:
@@ -655,6 +667,7 @@ class PPTXWriter:
         self._apply_line_style_to_connector(
             line, stroke_color, shape.style.stroke_width, shape.style.has_shadow, log_prefix="line",
         )
+        self._apply_opacity(line, shape.style)
         return line
 
     def _add_swimlane_header_divider(
@@ -693,6 +706,7 @@ class PPTXWriter:
         self._set_shape_name(line, f"drawio2pptx:swimlane-divider:{shape.id}" if shape.id else None)
         has_shadow = getattr(shape.style, "has_shadow", False)
         self._apply_line_style_to_connector(line, stroke_color, stroke_width_px, has_shadow, log_prefix="swimlane divider")
+        self._apply_opacity(line, shape.style)
         return line
     
     def _add_connector(self, slide, connector: ConnectorElement):
@@ -948,6 +962,7 @@ class PPTXWriter:
         except Exception:
             if not style.has_shadow:
                 self._disable_shadow_xml(line_shape)
+        self._apply_opacity(line_shape, style)
 
     @staticmethod
     def _simplify_polyline_points(points: List[Tuple[float, float]], tol_px: float = 0.5) -> List[Tuple[float, float]]:
@@ -2287,6 +2302,10 @@ class PPTXWriter:
                 left, top, width, height
             )
             self._set_shape_name(picture, f"drawio2pptx:shape-image:{shape.id}" if shape.id else None)
+            
+            if shape.style.image_opacity < 1:
+                blip = picture._element.find(f".//{_a('blip')}")
+                ET.SubElement(blip, _a("alphaModFix"), amt=str(round(shape.style.image_opacity * 100000)))
             
             # Remove border from picture (no outline around image)
             try:

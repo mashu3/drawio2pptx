@@ -985,7 +985,7 @@ class DrawIOLoader:
             stroke=stroke_color,
             stroke_width=stroke_width,
             dash=dash_pattern,
-            opacity=1.0,
+            **self._extract_opacity(style_str),
             corner_radius=corner_radius,
             label_background_color=label_bg_color,
             has_shadow=has_shadow,
@@ -1083,6 +1083,14 @@ class DrawIOLoader:
             is_elbow_edge = True
         return (edge_style, is_elbow_edge)
 
+    def _extract_opacity(self, style_str: str) -> Dict[str, float]:
+        """Extract the opacity fields of Style (draw.io uses percent)."""
+        opacity, fill, stroke = (
+            min(max(self.style_extractor.extract_style_float(style_str, key, 100.0) / 100, 0.0), 1.0)
+            for key in ("opacity", "fillOpacity", "strokeOpacity")
+        )
+        return {"fill_opacity": opacity * fill, "stroke_opacity": opacity * stroke, "image_opacity": opacity}
+
     def _build_connector_style(self, cell: ET.Element, mgm_root: ET.Element, style_str: str) -> Style:
         """Build Style for a connector from cell and mgm_root (stroke, arrows, dash, shadow)."""
         stroke_color = self.style_extractor.extract_stroke_color(cell)
@@ -1111,6 +1119,7 @@ class DrawIOLoader:
             arrow_start_size_px=start_size,
             arrow_end_size_px=end_size,
             has_shadow=has_shadow,
+            **self._extract_opacity(style_str),
         )
 
     def _parse_connector_geometry(

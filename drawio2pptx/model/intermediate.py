@@ -63,7 +63,10 @@ class Style:
     stroke: Optional[RGBColor] = None
     stroke_width: float = 1.0  # px
     dash: Optional[str] = None  # Dash pattern
-    opacity: float = 1.0
+    # Opacity from 0 to 1: draw.io opacity, times fillOpacity or strokeOpacity
+    fill_opacity: float = 1.0
+    stroke_opacity: float = 1.0
+    image_opacity: float = 1.0
     corner_radius: Optional[float] = None  # px
     # Text label background (draw.io: labelBackgroundColor). Best-effort mapping to PPTX highlight.
     label_background_color: Optional[RGBColor] = None

@@ -13,7 +13,7 @@ from .config import ConversionConfig, default_config
 from .logger import ConversionLogger
 from .mapping.shape_map import find_pptx_shape
 from .model.intermediate import ImageData, ShapeElement, VectorPart
-from .stencil.drawing import AWS_COMPOSITES, draw_stencil, style_number
+from .stencil.drawing import AWS_COMPOSITES, draw_stencil
 from .stencil.library import StencilLibrary
 
 # Shapes without a PowerPoint counterpart that do look like a rectangle.
@@ -48,13 +48,9 @@ class ShapeResolver:
         if preset is not None:
             return ResolvedShape(preset=preset)
         parts = self._draw(shape)
-        opacity, fill_opacity, stroke_opacity = (
-            style_number(shape.style_values, key, 100) / 100
-            for key in ("opacity", "fillOpacity", "strokeOpacity")
-        )
         for part in parts:
-            part.fill_alpha *= opacity * fill_opacity
-            part.stroke_alpha *= opacity * stroke_opacity
+            part.fill_alpha *= shape.style.fill_opacity
+            part.stroke_alpha *= shape.style.stroke_opacity
         if parts:
             return ResolvedShape(parts=parts)
         if (shape.shape_type or "").lower() not in _RECTANGULAR_TYPES:
