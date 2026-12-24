@@ -208,7 +208,7 @@ class PPTXWriter:
 
         # Set text (inside the shape when not flipped and not label-below)
         if shape.text and not shape_is_flipped and not label_below:
-            margin_overrides, text_direction = self._get_swimlane_text_options(shape)
+            margin_overrides, text_direction = self._get_text_options(shape)
             if margin_overrides is None and bool(getattr(shape.style, "container_text_padding", False)):
                 # Containers tend to have top-aligned labels; ensure small inner padding
                 # so text does not stick to the border.
@@ -327,7 +327,7 @@ class PPTXWriter:
         )
 
         # Apply the same paragraph formatting (reuse swimlane margin/direction when applicable).
-        margin_overrides, text_direction = self._get_swimlane_text_options(shape)
+        margin_overrides, text_direction = self._get_text_options(shape)
         self._set_text_frame(
             tb.text_frame,
             shape.text,
@@ -492,11 +492,12 @@ class PPTXWriter:
             if not has_shadow:
                 self._disable_shadow_xml(shp)
 
-    def _get_swimlane_text_options(self, shape: ShapeElement) -> Tuple[Optional[Tuple[float, float, float, float]], Optional[str]]:
-        """Return (margin_overrides_px, text_direction) for swimlane shapes; otherwise (None, None)."""
+    def _get_text_options(self, shape: ShapeElement) -> Tuple[Optional[Tuple[float, float, float, float]], Optional[str]]:
+        """Return (margin_overrides_px, text_direction); None keeps the default."""
         try:
             if not getattr(shape.style, "is_swimlane", False):
-                return None, None
+                # horizontal=0 turns the label counterclockwise
+                return None, "vert270" if shape.style_values.get("horizontal") == "0" else None
             start_size = float(getattr(shape.style, "swimlane_start_size", 0.0) or 0.0)
             if start_size <= 0 or not shape.text:
                 return None, None

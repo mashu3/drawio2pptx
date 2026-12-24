@@ -73,3 +73,9 @@ def test_opacity_of_gradients_connectors_and_images(convert):
     assert set(find(slide, "//p:cxnSp//a:ln//a:alpha/@val")) == {"40000"}
     slide = convert(vertex(f"shape=image;image={PIXEL};opacity=40;"))
     assert find(slide, "//a:blip/a:alphaModFix/@amt") == ["40000"]
+
+
+# ---- text ----
+def test_vertical_text(convert):
+    assert find(convert(vertex("horizontal=0;", "x")), "//a:bodyPr/@vert") == ["vert270"]
+    assert find(convert(vertex("horizontal=1;", "x")), "//a:bodyPr/@vert") == []
