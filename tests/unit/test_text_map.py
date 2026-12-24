@@ -467,3 +467,8 @@ def test_formatting_is_inherited_without_direct_text() -> None:
 def test_relative_size_without_a_label_size() -> None:
     (paragraph,) = html_to_paragraphs('<span style="font-size:2em">x</span>')
     assert paragraph.runs[0].font_size == 24
+
+
+def test_line_break_at_the_end_of_a_table_cell_has_no_effect() -> None:
+    html = "<table><tr><td>FK1<br></td><td>id<br></td></tr><tr><td>a<br>b</td></tr></table>"
+    assert ["".join(r.text for r in p.runs) for p in html_to_paragraphs(html)] == ["FK1 id", "a", "b"]

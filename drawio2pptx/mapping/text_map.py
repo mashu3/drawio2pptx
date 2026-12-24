@@ -92,7 +92,9 @@ class _ParagraphBuilder:
         self.add_text(elem.text, style)
         for child in elem:
             if child.tag == "br":
-                self.end_line(keep_empty=True)
+                # A line break at the end of a table cell has no effect
+                if tag not in ("td", "th") or child.getnext() is not None or (child.tail or "").strip():
+                    self.end_line(keep_empty=True)
             elif isinstance(child.tag, str):  # not a comment
                 self.walk(child, style)
                 if child.tag in ("td", "th"):
