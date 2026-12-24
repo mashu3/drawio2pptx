@@ -488,7 +488,7 @@ class DrawIOLoader:
     @staticmethod
     def _unwrap_objects(mgm_root: ET.Element) -> None:
         """
-        Copy id and label to the cell of shapes with a link, tooltip or custom data.
+        Copy id, label and link to the cell of shapes with a link, tooltip or custom data.
         draw.io stores these as <UserObject id="…" label="…"><mxCell …/></UserObject>.
         """
         for wrapper in mgm_root.iter("UserObject", "object"):
@@ -496,6 +496,8 @@ class DrawIOLoader:
             if cell is not None:
                 cell.set("id", wrapper.get("id", ""))
                 cell.set("value", wrapper.get("label", ""))
+                if wrapper.get("link"):
+                    cell.set("link", wrapper.get("link"))
 
     @staticmethod
     def _remove_hidden_cells(mgm_root: ET.Element) -> None:
@@ -673,6 +675,7 @@ class DrawIOLoader:
             if cell.attrib.get("edge") == "1":
                 connector, labels = self._extract_connector(cell, mgm_root, shapes_dict)
                 if connector:
+                    connector.link = cell.get("link")
                     try:
                         if connector.id is not None:
                             connector.z_index = cell_order.get(connector.id, 0)
@@ -1066,6 +1069,7 @@ class DrawIOLoader:
             z_index=0,
             image=image_data,
             style_values=style_values,
+            link=cell.get("link"),
         )
         return shape
 

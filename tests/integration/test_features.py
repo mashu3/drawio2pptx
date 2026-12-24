@@ -113,3 +113,23 @@ def test_lists(convert):
         ("Title", "", 0), ("one", "•", 1), ("two", "•", 1), ("first", "1", 2), ("second", "1", 2),
         ("a", "1", 1), ("more", "", 1), ("b", "2", 1),
     ]
+
+
+# ---- links ----
+def with_link(cell: str, link: str) -> str:
+    return f'<UserObject id="u" label="x" link="{link}">{cell}</UserObject>'
+
+
+def test_links_of_shapes_and_labels(convert):
+    slide = convert(with_link(vertex(), "https://example.com/?a=1&amp;b=2"))
+    (shape,) = slide.shapes
+    assert shape.click_action.hyperlink.address == "https://example.com/?a=1&b=2"
+    slide = convert(vertex("html=1;", 'see <a href="https://example.com"><b>this</b></a>'))
+    runs = slide.shapes[0].text_frame.paragraphs[0].runs
+    assert [run.hyperlink.address for run in runs] == [None, "https://example.com"]
+
+
+@pytest.mark.parametrize("link", ["data:page/id,abc", "javascript:alert(1)"])
+def test_links_that_powerpoint_cannot_open_are_left_out(convert, link):
+    slide = convert(with_link(vertex(), link))
+    assert find(slide, "//a:hlinkClick") == []

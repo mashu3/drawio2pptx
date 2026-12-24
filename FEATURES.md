@@ -327,9 +327,9 @@ This document provides a detailed checklist of implemented and planned features 
 ### Links & Hyperlinks
 
 - [ ] Link (link) — intermediate model has TextRun.link; not yet applied in PPTX output
-- [ ] Hyperlink (hyperlink)
+- [x] Hyperlink (hyperlink)
 - [ ] Internal links (links to pages within the same file)
-- [ ] External links (URLs)
+- [x] External links (URLs)
 
 ### Tables
 

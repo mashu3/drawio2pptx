@@ -7,6 +7,7 @@ from typing import List, Optional, Tuple
 from lxml import etree as ET
 from pptx import Presentation  # type: ignore[import]
 from pptx.util import Emu, Pt  # type: ignore[import]
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT  # type: ignore[import]
 from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR  # type: ignore[import]
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR  # type: ignore[import]
 from pptx.dml.color import RGBColor  # type: ignore[import]
@@ -26,6 +27,7 @@ from ..config import PARALLELOGRAM_SKEW, SWIMLANE_DEFAULT_PADDING_PX, Conversion
 # XML namespaces
 NS_DRAWINGML = 'http://schemas.openxmlformats.org/drawingml/2006/main'
 NS_PRESENTATIONML = 'http://schemas.openxmlformats.org/presentationml/2006/main'
+NS_RELATIONSHIPS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 NSMAP_DRAWINGML = {'a': NS_DRAWINGML}
 NSMAP_PRESENTATIONML = {'p': NS_PRESENTATIONML}
 NSMAP_BOTH = {'p': NS_PRESENTATIONML, 'a': NS_DRAWINGML}
@@ -126,12 +128,33 @@ class PPTXWriter:
         
         # Add elements in the provided stacking order (later = topmost in PowerPoint).
         for element in elements:
+            count = len(slide.shapes)
             if isinstance(element, ShapeElement):
                 self._add_shape(slide, element)
             elif isinstance(element, ConnectorElement):
                 self._add_connector(slide, element)
             elif isinstance(element, TextElement):
                 self._add_text(slide, element)
+            if element.link:
+                self._add_link(slide, element, list(slide.shapes)[count:])
+
+    def _add_link(self, slide, element: BaseElement, shapes: list) -> None:
+        """Link everything that was drawn for an element to its URL."""
+        if not self._is_web_link(element.link):
+            if self.logger:
+                self.logger.warning(f"[{element.id}] Link '{element.link[:60]}' was left out")
+            return
+        relation = slide.part.relate_to(element.link, RT.HYPERLINK, is_external=True)
+        for shape in shapes:
+            for properties in shape._element.iter(_p("cNvPr")):
+                if properties.getparent().tag == _p("nvGrpSpPr"):
+                    continue
+                ET.SubElement(properties, _a("hlinkClick"), {f"{{{NS_RELATIONSHIPS}}}id": relation})
+
+    @staticmethod
+    def _is_web_link(link: str) -> bool:
+        """Links to pages or actions of draw.io (data:…) have no counterpart in PowerPoint."""
+        return link.lower().startswith(("http://", "https://", "mailto:"))
     
     def _compute_shape_geometry(self, shape: ShapeElement) -> Tuple[int, int, int, int]:
         """Compute (left_emu, top_emu, width_emu, height_emu) for add_shape, including step/arrow adjustments."""
@@ -1492,6 +1515,8 @@ class PPTXWriter:
                 run.font.bold = run_data.bold
                 run.font.italic = run_data.italic
                 run.font.underline = run_data.underline
+                if run_data.link and self._is_web_link(run_data.link):
+                    run.hyperlink.address = run_data.link
                 if run_data.strike:
                     run.font._element.set("strike", "sngStrike")
                 if run_data.baseline:

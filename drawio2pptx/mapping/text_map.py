@@ -72,6 +72,7 @@ class _ParagraphBuilder:
         )
         decoration = elem.get("style", "").lower().replace(" ", "")
         style.strike = parent.strike or tag in ("s", "strike", "del") or "line-through" in decoration
+        style.link = elem.get("href") if tag == "a" else parent.link
         style.baseline = _BASELINES.get(tag, parent.baseline)
         space_after = None
         if tag in _HEADING_SCALE:

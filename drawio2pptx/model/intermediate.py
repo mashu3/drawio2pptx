@@ -152,6 +152,7 @@ class BaseElement:
     tags: List[str] = field(default_factory=list)
     transform: Transform = field(default_factory=Transform)
     style: Style = field(default_factory=Style)
+    link: Optional[str] = None  # Hyperlink URL
 
 
 @dataclass
