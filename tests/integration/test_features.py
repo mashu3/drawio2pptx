@@ -5,6 +5,7 @@ from pptx import Presentation
 
 from drawio2pptx.io.drawio_loader import DrawIOLoader
 from drawio2pptx.io.pptx_writer import PPTXWriter
+from drawio2pptx.model.intermediate import ShapeElement
 
 NS = {
     "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
@@ -151,3 +152,13 @@ def test_curved_connectors(convert):
     slide = convert(edge("curved=1;", points))
     assert len(find(slide, "//a:custGeom//a:quadBezTo")) == 2
     assert find(slide, "//a:custGeom//a:lnTo") == []
+
+
+@pytest.mark.parametrize("direction, rel, expected", [
+    ("east", (1, 0.5), (100, 50)), ("east", (0, 0.5), (0, 50)), ("east", (0.5, 0), (50, 25)),
+    ("north", (0.5, 0), (50, 0)), ("north", (0, 0.5), (25, 50)), ("south", (0.5, 1), (50, 100)),
+    ("west", (0, 0.5), (0, 50)),
+])
+def test_connectors_end_on_the_sides_of_a_triangle(direction, rel, expected):
+    triangle = ShapeElement(x=0, y=0, w=100, h=100, shape_type="triangle", style_values={"direction": direction})
+    assert DrawIOLoader()._calculate_boundary_point(triangle, *rel, 0, 0) == pytest.approx(expected)

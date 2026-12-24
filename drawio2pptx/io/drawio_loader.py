@@ -2132,6 +2132,26 @@ class DrawIOLoader:
             return (cx + t * dx, cy + t * dy)
         return (base_x, base_y)
 
+    def _boundary_point_triangle(
+        self, shape: ShapeElement, base_x: float, base_y: float
+    ) -> tuple[float, float]:
+        """Connection point on the boundary of a triangle (scale from center to edge)."""
+        cx, cy = shape.x + shape.w / 2, shape.y + shape.h / 2
+        dx, dy = base_x - cx, base_y - cy
+        if shape.w <= 0 or shape.h <= 0:
+            return (base_x, base_y)
+        # Distance towards the tip (along) and to the side, as fractions of half the size
+        along, side = {
+            "south": (dy / shape.h, dx / shape.w),
+            "west": (-dx / shape.w, dy / shape.h),
+            "north": (-dy / shape.h, dx / shape.w),
+        }.get(shape.style_values.get("direction"), (dx / shape.w, dy / shape.h))
+        # The base is where -2 * along = 1, the two sides are where 2 * along + 4 * |side| = 1
+        reach = max(-2 * along, 2 * along + 4 * abs(side))
+        if reach <= 0:
+            return (base_x, base_y)
+        return (cx + dx / reach, cy + dy / reach)
+
     def _boundary_point_ellipse(
         self, shape: ShapeElement, base_x: float, base_y: float
     ) -> tuple[float, float]:
@@ -2185,6 +2205,8 @@ class DrawIOLoader:
             x, y = self._boundary_point_parallelogram(shape, rel_x, rel_y, base_x, base_y)
         elif "rhombus" in shape_type:
             x, y = self._boundary_point_rhombus(shape, base_x, base_y)
+        elif shape_type == "triangle":
+            x, y = self._boundary_point_triangle(shape, base_x, base_y)
         elif "ellipse" in shape_type or "circle" in shape_type:
             x, y = self._boundary_point_ellipse(shape, base_x, base_y)
         else:

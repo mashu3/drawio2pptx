@@ -13,6 +13,7 @@ from .config import ConversionConfig, default_config
 from .logger import ConversionLogger
 from .mapping.shape_map import find_pptx_shape
 from .model.intermediate import ImageData, ShapeElement, VectorPart
+from .stencil.basic import basic_shape
 from .stencil.drawing import AWS_COMPOSITES, draw_stencil
 from .stencil.library import StencilLibrary
 
@@ -72,7 +73,9 @@ class ShapeResolver:
                 if icon and self.library.find(icon) is None:
                     self._warn(shape, icon, f"Unknown icon '{icon}' was left out")
             return compose(self.library.find, shape.style_values, shape.w, shape.h)
-        stencil = self.library.find(name)
+        stencil = basic_shape(name, shape.style_values, shape.w, shape.h)
+        if stencil is None:
+            stencil = self.library.find(name)
         if stencil is None:
             return []
         if stencil.find(".//text") is not None:

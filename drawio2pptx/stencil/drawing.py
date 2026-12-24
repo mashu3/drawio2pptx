@@ -171,7 +171,7 @@ class _StencilPainter:
         if stencil.get("strokewidth") != "inherit":
             stroke_width = _number(stencil, "strokewidth", 1) * self.scale
         self.state = {
-            "fill": fill, "stroke": stroke, "stroke_width": stroke_width, "dashed": False,
+            "fill": fill, "stroke": stroke, "stroke_width": stroke_width, "dashed": style.get("dashed") == "1",
             "alpha": 1.0, "fill_alpha": 1.0, "stroke_alpha": 1.0,
         }
         self.saved: List[dict] = []

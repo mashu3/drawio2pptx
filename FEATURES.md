@@ -228,7 +228,9 @@ This document provides a detailed checklist of implemented and planned features 
 
 - [x] Cloud (CLOUD / cloud)
 - [x] BPMN shape (mxgraph.bpmn.shape) - rendered as rhombus; parallel gateway symbol (parallelGw) supported
-- [ ] Actor (ACTOR / actor)
+- [x] Actor (ACTOR / actor)
+- [x] UML actor (umlActor)
+- [x] Note (note)
 - [ ] Text label (TEXT / text)
 - [ ] Image (IMAGE / image)
 - [x] Swimlane (swimlane) - horizontal and vertical swimlanes with header divider support
