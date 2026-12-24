@@ -23,6 +23,9 @@ from .connector_shape import attach_connector, set_elbow_geometry
 from .vector_shape import add_vector_part
 from ..fonts import replace_font, DRAWIO_DEFAULT_FONT_FAMILY
 from ..config import (
+    DRAWIO_LABEL_EXTRA_BOTTOM_PX,
+    DRAWIO_LABEL_EXTRA_TOP_PX,
+    DRAWIO_LABEL_SPACING_PX,
     MAX_SLIDE_SIZE_PX,
     PARALLELOGRAM_SKEW,
     SWIMLANE_DEFAULT_PADDING_PX,
@@ -235,20 +238,11 @@ class PPTXWriter:
         except Exception:
             shape_is_flipped = False
 
-        # When verticalLabelPosition=bottom, label is rendered below the shape (see _add_shape_label_below).
-        # For image shapes, text should always be below the image (y-axis direction), not inside the shape.
-        # Do not set text inside the shape in that case.
-        label_below = (
-            shape.text
-            and not shape_is_flipped
-            and (
-                getattr(shape.style, "vertical_label_position", None) == "bottom"
-                or shape.image  # For image shapes, always place text below the image
-            )
-        )
+        # A label next to the shape gets its own textbox (see _add_shape_label_outside)
+        label_outside = bool(shape.text) and shape.label_side != (0, 0)
 
-        # Set text (inside the shape when not flipped and not label-below)
-        if shape.text and not shape_is_flipped and not label_below:
+        # Set text (inside the shape when not flipped and not next to it)
+        if shape.text and not shape_is_flipped and not label_outside:
             margin_overrides, text_direction = self._get_text_options(shape)
             if margin_overrides is None and bool(getattr(shape.style, "container_text_padding", False)):
                 # Containers tend to have top-aligned labels; ensure small inner padding
@@ -310,11 +304,9 @@ class PPTXWriter:
         if shape.image:
             self._safe_try(lambda: self._add_shape_image(slide, shape), "add shape image")
         
-        # Add label below image if verticalLabelPosition=bottom or if shape has an image
-        # For image shapes, text is always placed below the image (y-axis direction)
-        if label_below:
-            self._safe_try(lambda: self._add_shape_label_below(slide, shape), "add shape label below")
-        if shape.text and shape_is_flipped:
+        if label_outside:
+            self._safe_try(lambda: self._add_shape_label_outside(slide, shape), "add shape label")
+        elif shape.text and shape_is_flipped:
             self._safe_try(lambda: self._add_shape_text_overlay(slide, shape), "add flipped-shape text overlay")
         return shp
 
@@ -382,55 +374,38 @@ class PPTXWriter:
 
         return tb
 
-    def _add_shape_label_below(self, slide, shape: ShapeElement):
-        """Render shape label in a textbox below the shape (draw.io verticalLabelPosition=bottom)."""
-        if not shape.text or shape.w <= 0 or shape.h <= 0:
-            return None
-
-        gap_px = 4.0
-        label_y = shape.y + shape.h + gap_px
-
-        # Estimate label height from actual text content and font size
-        # Count lines across all paragraphs
-        lines: List[str] = []
-        font_size_px = 12.0
-        for para in shape.text:
-            text = "".join(run.text for run in para.runs if run.text)
-            if text:
-                lines.extend(text.splitlines() or [text])
-            # Get font size from first run found
-            if font_size_px == 12.0:  # Still default
-                for run in para.runs:
-                    if run.font_size is not None:
-                        font_size_px = float(run.font_size)
-                        break
-
-        if not lines:
-            lines = [""]
-
-        # Calculate height based on number of lines and font size
-        # Use similar logic to _estimate_text_box_size: line_height = font_size * 1.4
-        label_h_px = max(len(lines) * float(font_size_px) * 1.4, float(font_size_px) * 1.2)
-
-        left = px_to_emu(shape.x)
-        top = px_to_emu(label_y)
-        width = px_to_emu(shape.w)
-        height = px_to_emu(label_h_px)
-        tb = self._add_transparent_textbox(
-            slide, left, top, width, height,
-            f"drawio2pptx:shape-label-below:{shape.id}" if shape.id else None,
+    def _add_shape_label_outside(self, slide, shape: ShapeElement):
+        """Render the label in a textbox beside, above or below the shape (draw.io labelPosition)."""
+        side_x, side_y = shape.label_side
+        textbox = self._add_transparent_textbox(
+            slide,
+            px_to_emu(shape.x + side_x * shape.w), px_to_emu(shape.y + side_y * shape.h),
+            px_to_emu(shape.w), px_to_emu(shape.h),
+            f"drawio2pptx:shape-label:{shape.id}" if shape.id else None,
         )
-
+        first = shape.text[0]
+        try:
+            spacing = float(shape.style_values.get("spacing", DRAWIO_LABEL_SPACING_PX))
+        except ValueError:
+            spacing = DRAWIO_LABEL_SPACING_PX
+        # The label of an image goes right below it, even if the style centers it on the image
+        below_image = side_y > 0 and shape.style.vertical_label_position != "bottom"
+        vertical_align = "top" if below_image else first.vertical_align
         self._set_text_frame(
-            tb.text_frame,
+            textbox.text_frame,
             shape.text,
             default_highlight_color=shape.style.label_background_color,
-            word_wrap=False,
-            margin_overrides_px=None,
-            text_direction=None,
-            clip_overflow=False,
+            word_wrap=shape.style.word_wrap,
+            margin_overrides_px=(
+                spacing + (first.spacing_top or 0.0) + (DRAWIO_LABEL_EXTRA_TOP_PX if vertical_align == "top" else 0.0),
+                spacing + (first.spacing_left or 0.0),
+                spacing + (first.spacing_bottom or 0.0)
+                + (DRAWIO_LABEL_EXTRA_BOTTOM_PX if vertical_align == "bottom" else 0.0),
+                spacing + (first.spacing_right or 0.0),
+            ),
+            vertical_align=vertical_align,
         )
-        return tb
+        return textbox
 
     def _apply_shape_fill(self, shp, shape: ShapeElement) -> None:
         """Apply fill (swimlane gradient, default, solid, or background) to a shape."""
@@ -1468,8 +1443,9 @@ class PPTXWriter:
         text_direction: Optional[str] = None,
         clip_overflow: bool = False,
         shape_height_px: Optional[float] = None,
+        vertical_align: Optional[str] = None,
     ):
-        """Set text frame"""
+        """Set text frame. vertical_align overrides the one of the text."""
         if not paragraphs:
             return
         
@@ -1521,7 +1497,7 @@ class PPTXWriter:
             "middle": (MSO_ANCHOR.MIDDLE, 'ctr'),
             "bottom": (MSO_ANCHOR.BOTTOM, 'b'),
         }
-        vertical_align = first_para.vertical_align or "middle"
+        vertical_align = vertical_align or first_para.vertical_align or "middle"
         # For short row cells (e.g. class diagram rows), use middle so text is vertically centered
         if (
             shape_height_px is not None

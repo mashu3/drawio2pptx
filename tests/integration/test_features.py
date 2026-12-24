@@ -163,3 +163,51 @@ def test_curved_connectors(convert):
 ])
 def test_line_breaks_need_a_place_to_break(convert, style, label, wrap):
     assert find(convert(vertex(style, label)), "//a:bodyPr/@wrap") == [wrap]
+
+
+# ---- labels next to a shape ----
+def find_label(slide):
+    return next(s for s in slide.shapes if s.has_text_frame and s.text_frame.text == "Text")
+
+
+@pytest.mark.parametrize("position, box, anchor, insets", [
+    ("labelPosition=right;verticalLabelPosition=middle;align=left;spacingLeft=20;", (160, 40), "ctr", (22, 2, 2, 2)),
+    ("labelPosition=left;align=right;", (-80, 40), "ctr", (2, 2, 2, 2)),
+    ("verticalLabelPosition=top;verticalAlign=bottom;", (40, -20), "b", (2, 2, 2, 3)),
+    ("verticalLabelPosition=bottom;verticalAlign=top;spacing=5;", (40, 100), "t", (5, 10, 5, 5)),
+    ("labelPosition=right;verticalLabelPosition=bottom;verticalAlign=top;", (160, 100), "t", (2, 7, 2, 2)),
+])
+@pytest.mark.parametrize("shape", ["ellipse;", f"shape=image;image={PIXEL};", "triangle;flipH=1;"])
+def test_label_next_to_shape(convert, shape, position, box, anchor, insets):
+    """The label gets an area of the size of the shape, on the side that the style names."""
+    slide = convert(vertex(shape + position, "Text", x=340, y=340))
+    label = find_label(slide)
+    assert (label.left / 9525 - 300, label.top / 9525 - 300) == box
+    assert (label.width / 9525, label.height / 9525) == (120, 60)
+    frame = label.text_frame
+    margins = (frame.margin_left, frame.margin_top, frame.margin_right, frame.margin_bottom)
+    assert tuple(margin / 9525 for margin in margins) == insets
+    assert frame._txBody.bodyPr.get("anchor") == anchor
+
+
+@pytest.mark.parametrize("position", ["", "labelPosition=center;verticalLabelPosition=middle;verticalAlign=middle;"])
+def test_label_of_image_is_below_it_by_default(convert, position):
+    label = find_label(convert(vertex(f"shape=image;image={PIXEL};{position}", "Text")))
+    assert label.top / 9525 == 100
+    assert label.text_frame._txBody.bodyPr.get("anchor") == "t"
+
+
+@pytest.mark.parametrize("style, larger", [
+    ("labelPosition=right;align=left;", True),
+    ("labelPosition=right;align=left;whiteSpace=wrap;", False),
+    ("", False),
+])
+def test_slide_has_room_for_labels(style, larger):
+    """A label that runs past the edge of the page counts for the size of the slide."""
+    page = ET.fromstring(
+        '<mxGraphModel pageWidth="300" pageHeight="300"><root><mxCell id="0"/><mxCell id="1" parent="0"/>'
+        + vertex(style, "A long label that takes more room than the shape itself") + "</root></mxGraphModel>"
+    )
+    loader = DrawIOLoader()
+    width, height = loader.extract_slide_size(page, loader.extract_elements(page))
+    assert (width > 300, height) == (larger, 300)

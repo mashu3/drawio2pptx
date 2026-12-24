@@ -690,6 +690,15 @@ class DrawIOLoader:
 
         x0, y0 = element.x, element.y
         x1, y1 = x0 + element.w, y0 + element.h
+        if isinstance(element, ShapeElement) and element.text and element.label_side != (0, 0):
+            # Include the label. It is next to the shape and can be larger than it.
+            (side_x, side_y), (width, height) = element.label_side, self._estimate_text_box_size(element.text)
+            if element.style.word_wrap:
+                width = element.w
+            center_x = x0 + element.w / 2 + side_x * (element.w + width) / 2
+            center_y = y0 + element.h / 2 + side_y * (element.h + height) / 2
+            x0, x1 = min(x0, center_x - width / 2), max(x1, center_x + width / 2)
+            y0, y1 = min(y0, center_y - height / 2), max(y1, center_y + height / 2)
         return (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))
 
     def _apply_translation(self, elements: List[BaseElement], dx: float, dy: float) -> None:
@@ -857,11 +866,9 @@ class DrawIOLoader:
             if self.logger:
                 self.logger.debug(f"Failed to extract step size: {e}")
 
-        # Extract verticalLabelPosition (draw.io: label below shape when "bottom")
-        vertical_label_position = None
-        vlp_str = self.style_extractor.extract_style_value(style_str, "verticalLabelPosition")
-        if vlp_str:
-            vertical_label_position = vlp_str.strip().lower()
+        def position(key: str) -> Optional[str]:
+            value = self.style_extractor.extract_style_value(style_str, key)
+            return value.strip().lower() if value else None
 
         # Extract dashed style for vertex shapes (e.g. containers/boundaries).
         # draw.io style key "dashed":
@@ -888,7 +895,8 @@ class DrawIOLoader:
             no_stroke=no_stroke,
             bpmn_symbol=bpmn_symbol,
             step_size_px=step_size,
-            vertical_label_position=vertical_label_position,
+            label_position=position("labelPosition"),
+            vertical_label_position=position("verticalLabelPosition"),
         )
 
         try:

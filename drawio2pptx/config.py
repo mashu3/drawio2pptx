@@ -23,6 +23,11 @@ SLIDE_MARGIN_PX: float = 20.0
 # Used when converting draw.io → PPTX to match shape appearance with connection point calculation.
 PARALLELOGRAM_SKEW: float = 0.2
 
+# Space (px) draw.io leaves around a label if the style has no "spacing", and what it adds at the top and bottom
+DRAWIO_LABEL_SPACING_PX: float = 2.0
+DRAWIO_LABEL_EXTRA_TOP_PX: float = 5.0
+DRAWIO_LABEL_EXTRA_BOTTOM_PX: float = 1.0
+
 # Default inner padding (px) for swimlane/container shapes when draw.io does not specify spacing.
 # Applied to header (title) area so box content is not flush to edges.
 SWIMLANE_DEFAULT_PADDING_PX: float = 4.0

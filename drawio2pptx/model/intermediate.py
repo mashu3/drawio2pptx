@@ -101,7 +101,8 @@ class Style:
     bpmn_symbol: Optional[str] = None
     # draw.io "step" shape size (style key: size), used for chevron inset
     step_size_px: Optional[float] = None
-    # draw.io label position: verticalLabelPosition=top/center/bottom. When "bottom", label is drawn below the shape.
+    # Side of the shape the label is on: labelPosition=left/center/right, verticalLabelPosition=top/middle/bottom
+    label_position: Optional[str] = None
     vertical_label_position: Optional[str] = None
     # Keep a small inner padding around labels of containers (top-aligned labels).
     container_text_padding: bool = False
@@ -164,6 +165,20 @@ class ShapeElement(BaseElement):
     shape_type: str = 'rectangle'  # draw.io shape type
     style_values: Dict[str, str] = field(default_factory=dict)  # Raw draw.io style entries
     parent_id: Optional[str] = None  # Parent shape ID (for container children)
+
+    @property
+    def label_side(self) -> Tuple[int, int]:
+        """
+        Where the label is: (-1, 0) left, (1, 0) right, (0, -1) above, (0, 1) below, (0, 0) inside.
+
+        A label next to the shape gets an area as large as the shape itself, on that side.
+        """
+        side = (
+            {"left": -1, "right": 1}.get(self.style.label_position or "", 0),
+            {"top": -1, "bottom": 1}.get(self.style.vertical_label_position or "", 0),
+        )
+        # Text on top of an image would be hard to read
+        return (0, 1) if self.image and side == (0, 0) else side
 
 
 @dataclass
