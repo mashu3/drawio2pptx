@@ -273,7 +273,7 @@ This document provides a detailed checklist of implemented and planned features 
 - [x] Straight line (straight) - basic implementation
 - [x] Orthogonal (orthogonal) - basic implementation
 - [x] Elbow connector (elbow) - processed as orthogonal
-- [ ] Curved line (curved) - not supported (converted to straight polyline)
+- [x] Curved line (curved)
 - [x] Line styles (dashed, dotted, etc.) - basic implementation
 - [x] Connection point settings
   - [x] Start connection point (exitX, exitY, exitDx, exitDy)

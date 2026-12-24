@@ -676,6 +676,9 @@ class DrawIOLoader:
                 connector, labels = self._extract_connector(cell, mgm_root, shapes_dict)
                 if connector:
                     connector.link = cell.get("link")
+                    connector.curved = connector.edge_style == "curved" or (
+                        self.style_extractor.extract_style_value(cell.get("style", ""), "curved") == "1"
+                    )
                     try:
                         if connector.id is not None:
                             connector.z_index = cell_order.get(connector.id, 0)

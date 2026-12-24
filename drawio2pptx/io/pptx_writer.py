@@ -16,10 +16,10 @@ import io
 from ..model.intermediate import BaseElement, ShapeElement, ConnectorElement, Style, TextElement, TextParagraph, VectorPart
 from ..media.image_utils import prepare_image_for_pptx
 from ..geom.units import px_to_emu, px_to_pt, scale_font_size_for_pptx
-from ..geom.transform import split_polyline_to_segments
 from ..mapping.style_map import map_arrow_type, map_arrow_type_with_size, map_dash_pattern
 from ..logger import ConversionLogger
 from ..resolver import ShapeResolver
+from .connector_shape import attach_connector, set_elbow_geometry
 from .vector_shape import add_vector_part
 from ..fonts import replace_font, DRAWIO_DEFAULT_FONT_FAMILY
 from ..config import PARALLELOGRAM_SKEW, SWIMLANE_DEFAULT_PADDING_PX, ConversionConfig, default_config
@@ -127,16 +127,26 @@ class PPTXWriter:
         slide = prs.slides.add_slide(blank_layout)
         
         # Add elements in the provided stacking order (later = topmost in PowerPoint).
+        shapes, connectors = {}, []
         for element in elements:
             count = len(slide.shapes)
             if isinstance(element, ShapeElement):
-                self._add_shape(slide, element)
+                shape = self._add_shape(slide, element)
+                pictures = [s for s in list(slide.shapes)[count:] if s._element.tag == _p("pic")]
+                if shape is not None and shape._element.tag == _p("sp"):
+                    shapes[element.id] = pictures[0] if pictures else shape
             elif isinstance(element, ConnectorElement):
-                self._add_connector(slide, element)
+                line = self._add_connector(slide, element)
+                if line is not None and line._element.tag == _p("cxnSp"):
+                    connectors.append((line, element))
             elif isinstance(element, TextElement):
                 self._add_text(slide, element)
             if element.link:
                 self._add_link(slide, element, list(slide.shapes)[count:])
+
+        # Shapes can be in front of their connectors, so attach connectors when all shapes exist
+        for line, element in connectors:
+            attach_connector(line, element.points, shapes.get(element.source_id), shapes.get(element.target_id))
 
     def _add_link(self, slide, element: BaseElement, shapes: list) -> None:
         """Link everything that was drawn for an element to its URL."""
@@ -734,18 +744,9 @@ class PPTXWriter:
         return line
     
     def _add_connector(self, slide, connector: ConnectorElement):
-        """Add connector as a single polyline shape."""
+        """Add connector as a native connector, or as a freeform if PowerPoint has none with this path."""
         if not connector.points or len(connector.points) < 2:
             return None
-
-        # Orthogonal connectors should preserve segment structure to match draw.io stacking
-        # and for reliable z-order testing/debugging (each segment gets its own name).
-        try:
-            if (connector.edge_style or "").lower() == "orthogonal":
-                return self._add_orthogonal_connector(slide, connector)
-        except Exception as e:
-            if self.logger:
-                self.logger.debug(f"Failed to add orthogonal connector: {e}")
 
         # Simplify nearly straight polylines to avoid jitter in Freeform.
         points_px = self._simplify_polyline_points(connector.points, tol_px=0.5)
@@ -764,25 +765,13 @@ class PPTXWriter:
         start_arrow = connector.style.arrow_start
         end_arrow = connector.style.arrow_end
 
-        # For normal lines (straight), use FreeformBuilder
-        # Convert points to EMU
-        points_emu = [(px_to_emu(x), px_to_emu(y)) for x, y in line_points_px]
-        
-        try:
-            if len(points_emu) < 2:
-                return None
-            
-            # Create polyline with FreeformBuilder
-            x0, y0 = points_emu[0]
-            builder = slide.shapes.build_freeform(x0, y0)
-            
-            if len(points_emu) > 1:
-                remaining_points = points_emu[1:]
-                builder.add_line_segments(remaining_points, close=False)
-            
-            line_shape = builder.convert_to_shape()
-        except Exception:
-            return None
+        (x1, y1), (x2, y2) = line_points_px[0], line_points_px[-1]
+        line_shape = slide.shapes.add_connector(
+            MSO_CONNECTOR.STRAIGHT, px_to_emu(x1), px_to_emu(y1), px_to_emu(x2), px_to_emu(y2),
+        )
+        if not set_elbow_geometry(line_shape, line_points_px, connector.curved):
+            slide.shapes._spTree.remove(line_shape._element)
+            line_shape = self._add_freeform_line(slide, line_points_px, connector.curved)
 
         self._set_shape_name(line_shape, f"drawio2pptx:connector:{connector.id}" if connector.id else None)
 
@@ -1115,116 +1104,28 @@ class PPTXWriter:
 
         self._set_shape_name(v_line, f"drawio2pptx:bpmn-symbol-v:{shape.id}" if shape.id else None)
     
-    def _add_orthogonal_connector(self, slide, connector: ConnectorElement):
-        """Add polyline as straight connectors for each segment"""
-        if not connector.points or len(connector.points) < 2:
-            return None
+    @staticmethod
+    def _add_freeform_line(slide, points_px: List[Tuple[float, float]], curved: bool):
+        """Add an open path through the points. A curve passes the middle of each segment, as in draw.io."""
+        points = [(int(px_to_emu(x)), int(px_to_emu(y))) for x, y in points_px]
+        builder = slide.shapes.build_freeform(*points[0])
+        builder.add_line_segments(points[1:], close=False)
+        line_shape = builder.convert_to_shape()
+        if not curved or len(points) < 3:
+            return line_shape
 
-        # Open-oval marker emulation needs endpoint trimming on the underlying polyline.
-        add_open_oval_start = self._should_emulate_open_oval_marker(connector.style.arrow_start, connector.style.arrow_start_fill)
-        add_open_oval_end = self._should_emulate_open_oval_marker(connector.style.arrow_end, connector.style.arrow_end_fill)
-
-        start_marker_center_px = connector.points[0]
-        end_marker_center_px = connector.points[-1]
-        points_for_segments = list(connector.points)
-        if add_open_oval_start or add_open_oval_end:
-            try:
-                start_trim = (
-                    self._open_oval_trim_radius_px(
-                        stroke_width_px=connector.style.stroke_width,
-                        arrow_size_px=connector.style.arrow_start_size_px,
-                    )
-                    if add_open_oval_start
-                    else 0.0
-                )
-                end_trim = (
-                    self._open_oval_trim_radius_px(
-                        stroke_width_px=connector.style.stroke_width,
-                        arrow_size_px=connector.style.arrow_end_size_px,
-                    )
-                    if add_open_oval_end
-                    else 0.0
-                )
-                points_for_segments = self._trim_polyline_endpoints_px(points_for_segments, start_trim, end_trim)
-            except Exception:
-                points_for_segments = list(connector.points)
-        
-        # Split polyline into segments
-        segments = split_polyline_to_segments(points_for_segments)
-        if not segments:
-            return None
-        
-        created_shapes = []
-        
-        for idx, ((x1, y1), (x2, y2)) in enumerate(segments):
-            try:
-                x1_emu, y1_emu = px_to_emu(x1), px_to_emu(y1)
-                x2_emu, y2_emu = px_to_emu(x2), px_to_emu(y2)
-                
-                # Create each segment as a straight connector
-                conn_shape = slide.shapes.add_connector(
-                    MSO_CONNECTOR.STRAIGHT,
-                    x1_emu, y1_emu, x2_emu, y2_emu
-                )
-
-                self._set_shape_name(conn_shape, f"drawio2pptx:connector:{connector.id}:seg:{idx}" if connector.id else None)
-
-                is_first_segment = idx == 0
-                is_last_segment = idx == len(segments) - 1
-                start_arrow = connector.style.arrow_start if is_first_segment else None
-                end_arrow = connector.style.arrow_end if is_last_segment else None
-                if start_arrow or end_arrow:
-                    add_open_oval_start = self._should_emulate_open_oval_marker(
-                        start_arrow, connector.style.arrow_start_fill if is_first_segment else False
-                    )
-                    add_open_oval_end = self._should_emulate_open_oval_marker(
-                        end_arrow, connector.style.arrow_end_fill if is_last_segment else False
-                    )
-                    eff_start = None if add_open_oval_start else start_arrow
-                    eff_end = None if add_open_oval_end else end_arrow
-                else:
-                    eff_start, eff_end = None, None
-
-                self._apply_connector_line_style(
-                    conn_shape, connector,
-                    effective_start_arrow=eff_start,
-                    effective_end_arrow=eff_end,
-                    arrow_start_fill=connector.style.arrow_start_fill if is_first_segment else False,
-                    arrow_end_fill=connector.style.arrow_end_fill if is_last_segment else False,
-                    arrow_start_size_px=connector.style.arrow_start_size_px if is_first_segment else None,
-                    arrow_end_size_px=connector.style.arrow_end_size_px if is_last_segment else None,
-                )
-
-                created_shapes.append(conn_shape)
-            except Exception as e:
-                if self.logger:
-                    self.logger.warning(f"Failed to create connector segment {idx}: {e}")
-                continue
-        
-        if not created_shapes:
-            return None
-
-        # Add open-oval markers once, after all segments are created (ensures the marker is on top
-        # of the line geometry for this connector).
-        marker_configs = {
-            "start": (add_open_oval_start, start_marker_center_px, connector.style.arrow_start, connector.style.arrow_start_size_px),
-            "end": (add_open_oval_end, end_marker_center_px, connector.style.arrow_end, connector.style.arrow_end_size_px),
-        }
-        for position, (should_add, center_px, arrow_name, arrow_size_px) in marker_configs.items():
-            if should_add:
-                x, y = center_px
-                self._add_open_oval_marker(
-                    slide=slide,
-                    x_px=x,
-                    y_px=y,
-                    stroke_color=connector.style.stroke,
-                    stroke_width_px=connector.style.stroke_width,
-                    arrow_name=arrow_name,
-                    arrow_size_px=arrow_size_px,
-                    marker_name=f"drawio2pptx:marker:open-oval:{connector.id}:{position}",
-                )
-        
-        return created_shapes[0]
+        path = line_shape._element.spPr.find(f".//{_a('path')}")
+        corners = [(int(pt.get("x")), int(pt.get("y"))) for pt in path.iter(_a("pt"))]
+        for line_to in path.findall(_a("lnTo")):
+            path.remove(line_to)
+        for index in range(1, len(corners) - 1):
+            control, end = corners[index], corners[index + 1]
+            if index < len(corners) - 2:
+                end = ((control[0] + end[0]) // 2, (control[1] + end[1]) // 2)
+            curve = ET.SubElement(path, _a("quadBezTo"))
+            for x, y in (control, end):
+                ET.SubElement(curve, _a("pt"), x=str(x), y=str(y))
+        return line_shape
 
     @staticmethod
     def _should_emulate_open_oval_marker(arrow_name: Optional[str], fill: bool) -> bool:

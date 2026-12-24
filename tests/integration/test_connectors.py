@@ -202,7 +202,6 @@ def test_connector_is_behind_target_shape_in_sample_drawio(
     target_shape_name = 'name="drawio2pptx:shape:GStdcLXKth4fSFfuQepI-4"'
     assert target_shape_name in slide_xml
 
-    seg_name_prefix = 'name="drawio2pptx:connector:GStdcLXKth4fSFfuQepI-7:seg:'
-    seg_positions = [m.start() for m in re.finditer(re.escape(seg_name_prefix), slide_xml)]
-    assert seg_positions
-    assert max(seg_positions) < slide_xml.index(target_shape_name)
+    connector_name = 'name="drawio2pptx:connector:GStdcLXKth4fSFfuQepI-7"'
+    assert slide_xml.count(connector_name) == 1
+    assert slide_xml.index(connector_name) < slide_xml.index(target_shape_name)

@@ -174,6 +174,7 @@ class ConnectorElement(BaseElement):
     target_id: Optional[str] = None
     points: List[Tuple[float, float]] = field(default_factory=list)  # [(x, y), ...]
     edge_style: str = 'straight'  # 'straight', 'orthogonal', 'curved'
+    curved: bool = False  # Draw the path as a curve
 
 
 @dataclass

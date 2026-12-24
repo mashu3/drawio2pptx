@@ -1,6 +1,4 @@
 """Checks that draw.io features reach the PowerPoint file (draw.io file in, slide XML out)."""
-import re
-
 import pytest
 from lxml import etree as ET
 from pptx import Presentation
@@ -133,3 +131,23 @@ def test_links_of_shapes_and_labels(convert):
 def test_links_that_powerpoint_cannot_open_are_left_out(convert, link):
     slide = convert(with_link(vertex(), link))
     assert find(slide, "//a:hlinkClick") == []
+
+
+# ---- connectors ----
+def test_connector_is_attached_to_its_shapes(convert):
+    slide = convert(edge("edgeStyle=orthogonalEdgeStyle;"))
+    (line,) = find(slide, "//p:cxnSp")
+    assert line.xpath("p:spPr/a:prstGeom/@prst")[0].startswith("bentConnector")
+    names = {shape.shape_id: shape.name for shape in slide.shapes}
+    ends = line.xpath("p:nvCxnSpPr/p:cNvCxnSpPr/*")
+    assert [end.tag.split("}")[1] for end in ends] == ["stCxn", "endCxn"]
+    assert [names[int(end.get("id"))] for end in ends] == ["drawio2pptx:shape:a", "drawio2pptx:shape:b"]
+
+
+def test_curved_connectors(convert):
+    slide = convert(edge("edgeStyle=orthogonalEdgeStyle;curved=1;"))
+    assert find(slide, "//p:cxnSp/p:spPr/a:prstGeom/@prst")[0].startswith("curvedConnector")
+    points = '<Array as="points"><mxPoint x="250" y="20"/><mxPoint x="200" y="150"/></Array>'
+    slide = convert(edge("curved=1;", points))
+    assert len(find(slide, "//a:custGeom//a:quadBezTo")) == 2
+    assert find(slide, "//a:custGeom//a:lnTo") == []

@@ -58,6 +58,9 @@ def _add_geometry(parent: ET._Element, part: VectorPart, w: float, h: float) -> 
     geometry = ET.SubElement(parent, _a("custGeom"))
     for tag in ("avLst", "gdLst", "ahLst", "cxnLst"):
         ET.SubElement(geometry, _a(tag))
+    # Same order as the connection sites of a rectangle: top, left, bottom, right
+    for angle, x, y in (("3cd4", "hc", "t"), ("cd2", "l", "vc"), ("cd4", "hc", "b"), ("0", "r", "vc")):
+        ET.SubElement(ET.SubElement(geometry.find(_a("cxnLst")), _a("cxn"), ang=angle), _a("pos"), x=x, y=y)
     ET.SubElement(geometry, _a("rect"), l="0", t="0", r="r", b="b")
     # Use the shape size in EMU as path units: some viewers do not scale path coordinates.
     path_list = ET.SubElement(geometry, _a("pathLst"))

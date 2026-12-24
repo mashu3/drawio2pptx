@@ -186,28 +186,6 @@ def calculate_rotated_bounding_box(
     return calculate_bounding_box(rotated_corners)
 
 
-def split_polyline_to_segments(
-    points: List[Tuple[float, float]]
-) -> List[Tuple[Tuple[float, float], Tuple[float, float]]]:
-    """
-    Split polyline into straight segments
-    
-    Args:
-        points: List of points [(x, y), ...]
-    
-    Returns:
-        List of segments [((x1, y1), (x2, y2)), ...]
-    """
-    if len(points) < 2:
-        return []
-    
-    segments = []
-    for i in range(len(points) - 1):
-        segments.append((points[i], points[i + 1]))
-    
-    return segments
-
-
 def catmull_rom_to_bezier(
     p0: Tuple[float, float],
     p1: Tuple[float, float],
