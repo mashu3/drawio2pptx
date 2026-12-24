@@ -4,7 +4,7 @@ Shapes that draw.io draws in code, for which PowerPoint has no shape that looks 
 They are described like a stencil, so direction, colors and line width work as for stencils.
 """
 import re
-from typing import Mapping, Optional
+from typing import Mapping, Optional, Sequence
 
 from lxml import etree as ET
 
@@ -18,14 +18,6 @@ _ACTOR = """<shape w="30" h="50" strokewidth="inherit"><background><path>
     <curve x1="25" y1="0" x2="25" y2="20" x3="15" y3="20"/><curve x1="30" y1="20" x2="30" y2="30" x3="30" y3="50"/>
     <close/>
 </path></background><foreground><fillstroke/></foreground></shape>"""
-
-_UML_ACTOR = """<shape w="12" h="12" strokewidth="inherit"><background>
-    <ellipse x="3" y="0" w="6" h="3"/><fillstroke/>
-    <path>
-        <move x="6" y="3"/><line x="6" y="8"/><move x="0" y="4"/><line x="12" y="4"/>
-        <move x="0" y="12"/><line x="6" y="8"/><line x="12" y="12"/>
-    </path><stroke/>
-</background></shape>"""
 
 # The folded corner keeps its size (px) when the shape is resized.
 _NOTE = """<shape w="{w}" h="{h}" strokewidth="inherit"><background><path>
@@ -42,12 +34,7 @@ _UML_FRAME = """<shape w="{w}" h="{h}" strokewidth="inherit"><background>{body}<
     <move x="{tag_w}" y="0"/><line x="{w}" y="0"/><line x="{w}" y="{h}"/><line x="0" y="{h}"/><line x="0" y="{tag_h}"/>
 </path><stroke/></background></shape>"""
 
-# A box with a line from its bottom to the end of the shape
-_UML_LIFELINE = """<shape w="{w}" h="{h}" strokewidth="inherit"><background>
-    <{box} x="0" y="0" w="{w}" h="{size}"/><fillstroke/>{line}
-</background></shape>"""
-
-_SHAPES = {"triangle": _TRIANGLE, "actor": _ACTOR, "umlactor": _UML_ACTOR, "note": _NOTE}
+_SHAPES = {"triangle": _TRIANGLE, "actor": _ACTOR, "note": _NOTE}
 
 
 def _number(style: Mapping[str, str], key: str, default: float, most: float) -> float:
@@ -69,13 +56,62 @@ def _uml_frame(style: Mapping[str, str], w: float, h: float) -> str:
     )
 
 
+def _ellipse(x: float, y: float, w: float, h: float) -> str:
+    return f'<ellipse x="{x}" y="{y}" w="{w}" h="{h}"/>'
+
+
+def _lines(*lines: Sequence[float]) -> str:
+    """Separate lines, each given as x1, y1, x2, y2."""
+    path = "".join(f'<move x="{x1}" y="{y1}"/><line x="{x2}" y="{y2}"/>' for x1, y1, x2, y2 in lines)
+    return f"<path>{path}</path><stroke/>"
+
+
+def _state(w: float, h: float) -> str:
+    """The dot of a start or end state, 4 px smaller than the shape on every side."""
+    inset = min(4.0, w / 2, h / 2)
+    return _ellipse(inset, inset, w - 2 * inset, h - 2 * inset) + "<fillstroke/>"
+
+
+# Symbols that may also stand at the top of a lifeline
+_SYMBOLS = {
+    "umlactor": lambda w, h: _ellipse(w / 4, 0, w / 2, h / 4) + "<fillstroke/>" + _lines(
+        (w / 2, h / 4, w / 2, h * 2 / 3), (0, h / 3, w, h / 3), (0, h, w / 2, h * 2 / 3), (w / 2, h * 2 / 3, w, h)
+    ),
+    "umlboundary": lambda w, h: (
+        _lines((0, h / 4, 0, h * 3 / 4), (0, h / 2, w / 6, h / 2)) + _ellipse(w / 6, 0, w * 5 / 6, h) + "<fillstroke/>"
+    ),
+    "umlentity": lambda w, h: _ellipse(0, 0, w, h) + "<fillstroke/>" + _lines((w / 8, h, w * 7 / 8, h)),
+    "umlcontrol": lambda w, h: (
+        _lines((w * 3 / 8, h * 0.1375, w * 5 / 8, 0)) + _ellipse(0, h / 8, w, h * 7 / 8) + "<fillstroke/>"
+        + _lines((w * 3 / 8, h * 0.1375, w * 5 / 8, h / 4))
+    ),
+}
+_DRAWN = {
+    **_SYMBOLS,
+    "startstate": _state,
+    "endstate": lambda w, h: _state(w, h) + _ellipse(0, 0, w, h) + "<stroke/>",
+}
+
+
+def has_symbol(name: str) -> bool:
+    """Whether a lifeline can start with this symbol."""
+    return name.lower() in _SYMBOLS
+
+
 def _uml_lifeline(style: Mapping[str, str], w: float, h: float) -> str:
+    """A box or symbol with a line from its bottom to the end of the shape."""
     size = _number(style, "size", 40, h)
-    line = ""
-    if size < h:
-        dashed = "0" if style.get("lifelineDashed") == "0" else "1"
-        line = f'<dashed dashed="{dashed}"/><path><move x="{w / 2}" y="{size}"/><line x="{w / 2}" y="{h}"/></path><stroke/>'
-    return _UML_LIFELINE.format(w=w, h=h, size=size, line=line, box="roundrect" if style.get("rounded") == "1" else "rect")
+    symbol = _SYMBOLS.get(style.get("participant", "").lower())
+    box = "roundrect" if style.get("rounded") == "1" else "rect"
+    head = symbol(w, size) if symbol else f'<{box} x="0" y="0" w="{w}" h="{size}"/><fillstroke/>'
+    if size >= h:
+        return head
+    dashed = "0" if style.get("lifelineDashed") == "0" else "1"
+    return f'{head}<dashed dashed="{dashed}"/>' + _lines((w / 2, size, w / 2, h))
+
+
+def _shape(w: float, h: float, drawing: str) -> ET._Element:
+    return ET.fromstring(f'<shape w="{w}" h="{h}" strokewidth="inherit"><background>{drawing}</background></shape>')
 
 
 def basic_shape(name: str, style: Mapping[str, str], w: float, h: float) -> Optional[ET._Element]:
@@ -85,7 +121,9 @@ def basic_shape(name: str, style: Mapping[str, str], w: float, h: float) -> Opti
     if name == "umlframe":
         return ET.fromstring(_uml_frame(style, w, h))
     if name == "umllifeline":
-        return ET.fromstring(_uml_lifeline(style, w, h))
+        return _shape(w, h, _uml_lifeline(style, w, h))
+    if name in _DRAWN:
+        return _shape(w, h, _DRAWN[name](w, h))
     source = _SHAPES.get(name)
     if source is None:
         return None

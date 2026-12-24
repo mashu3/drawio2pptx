@@ -13,6 +13,11 @@ def corners(part):
     return [tuple(round(v, 6) for v in values[-2:]) for op, *values in part.commands if op != "Z"]
 
 
+def box(part):
+    xs, ys = zip(*corners(part))
+    return min(xs), min(ys), max(xs), max(ys)
+
+
 @pytest.mark.parametrize("direction, tip", [("east", (80, 20)), ("south", (40, 40)), ("west", (0, 20)), ("north", (40, 0))])
 def test_triangle_points_in_its_direction(direction, tip):
     (part,) = draw("triangle", 80, 40, direction=direction)
@@ -60,6 +65,28 @@ def test_uml_lifeline_is_a_box_with_a_line(style, end, dashed):
 
 def test_uml_lifeline_without_room_for_the_line():
     assert len(draw("umllifeline", 200, 30)) == 1
+
+
+def test_states():
+    """The dot is 4 px smaller than the shape on every side; only the end state has a ring."""
+    (dot,) = draw("startstate", 30, 50)
+    assert box(dot) == (4, 4, 26, 46)
+    dot, ring = draw("endstate", 30, 30)
+    assert (box(dot), box(ring)) == ((4, 4, 26, 26), (0, 0, 30, 30))
+    assert (dot.fill, ring.fill, ring.stroke) == (SHAPE_FILL, None, SHAPE_STROKE)
+
+
+@pytest.mark.parametrize("name, head", [
+    ("umlActor", (10, 0, 30, 10)), ("umlBoundary", (40 / 6, 0, 40, 40)),
+    ("umlEntity", (0, 0, 40, 40)), ("umlControl", (0, 5, 40, 40)),
+])
+def test_lifeline_starts_with_its_participant(name, head):
+    """The symbol is 40 px high and the line goes on below it."""
+    alone = draw(name.lower(), 40, 40)
+    assert [box(p) for p in alone if p.fill] == [pytest.approx(head)]
+    lifeline = draw("umllifeline", 40, 300, participant=name)
+    assert [p.commands for p in lifeline[:-1]] == [p.commands for p in alone]
+    assert corners(lifeline[-1]) == [(20, 40), (20, 300)] and lifeline[-1].dashed
 
 
 def test_unknown_name():
