@@ -440,7 +440,7 @@ def is_svg_image(image_bytes: bytes, data_uri: Optional[str] = None, file_path: 
     """
     if file_path and file_path.lower().endswith(".svg"):
         return True
-    if data_uri and "svg" in data_uri.lower():
+    if data_uri and "svg" in data_uri.partition(",")[0].lower():
         return True
     if image_bytes.startswith(b"<svg") or image_bytes.startswith(b"<?xml"):
         return b"<svg" in image_bytes[:1000]

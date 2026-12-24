@@ -4,7 +4,7 @@ from urllib.parse import quote
 
 import pytest
 import base64
-from drawio2pptx.media.image_utils import extract_data_uri_image, svg_to_png
+from drawio2pptx.media.image_utils import extract_data_uri_image, is_svg_image, svg_to_png
 
 
 def test_extract_data_uri_image_base64():
@@ -61,3 +61,9 @@ def test_base64_images_without_the_base64_marker(data):
 
 def test_url_encoded_svg():
     assert extract_data_uri_image("data:image/svg+xml,%3Csvg%2F%3E") == b"<svg/>"
+
+
+def test_svg_is_recognized_by_type_not_by_chance():
+    """Base64 data can contain the letters "svg"."""
+    assert not is_svg_image(b"\x89PNG", data_uri="data:image/png,aaSVGaaa")
+    assert is_svg_image(b"x", data_uri="data:image/svg+xml,aaaa")
