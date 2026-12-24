@@ -114,6 +114,21 @@ class ConversionLogger:
         self.warnings.append(warning)
         self.logger.warning(f"[{element_id}] {message}")
     
+    def warn_image_failed(self, element_id: Optional[str], source: str):
+        """Record warning for an image that could not be loaded or converted"""
+        message = f"Image could not be loaded and was left out: {source}"
+        self.warnings.append(ConversionWarning(
+            element_id=element_id,
+            warning_type='image_failed',
+            message=message,
+            details={'source': source}
+        ))
+        self.logger.warning(f"[{element_id}] {message}")
+
+    def warning(self, message: str):
+        """Warning log"""
+        self.logger.warning(message)
+
     def info(self, message: str):
         """Info log"""
         self.logger.info(message)

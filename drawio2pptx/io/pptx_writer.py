@@ -2255,7 +2255,8 @@ class PPTXWriter:
 
         if not image_bytes:
             if self.logger:
-                self.logger.warning("No image bytes available after preparation")
+                source = image_data.file_path or f"{(image_data.data_uri or '')[:40]}..."
+                self.logger.warn_image_failed(shape.id, source)
             return
 
         if is_svg and self.logger and not getattr(self, "_svg_backend_logged", False):
