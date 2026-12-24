@@ -63,6 +63,19 @@ class ConversionLogger:
         self.warnings.append(warning)
         self.logger.warning(f"[{element_id}] {message}")
     
+    def warn_unsupported_shape(self, element_id: Optional[str], shape_type: str, message: str):
+        """Record warning for a shape that cannot be drawn as in draw.io"""
+        if not self.warn_unsupported:
+            return
+
+        self.warnings.append(ConversionWarning(
+            element_id=element_id,
+            warning_type='unsupported_shape',
+            message=message,
+            details={'shape_type': shape_type}
+        ))
+        self.logger.warning(f"[{element_id}] {message}")
+
     def warn_coordinate_error(self, element_id: Optional[str], expected: tuple, actual: tuple, tolerance: Optional[float] = None):
         """Record warning for coordinate error"""
         # Use config.coordinate_tolerance if tolerance is not provided

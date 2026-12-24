@@ -406,6 +406,9 @@ class StyleExtractor:
                 return "rhombus"
             if first_part == "process":
                 return "process"
+            # Other shapes that draw.io can name without "shape=".
+            if first_part in ("triangle", "hexagon", "cloud", "cylinder", "actor", "doubleellipse"):
+                return first_part
 
         return "rectangle"
 

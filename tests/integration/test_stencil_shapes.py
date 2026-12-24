@@ -69,3 +69,22 @@ def test_gradient_is_kept(convert):
 def test_known_shape_stays_a_native_shape(convert):
     (shape,) = convert("ellipse")
     assert shape._element.spPr.find(f"{A}prstGeom").get("prst") == "ellipse"
+
+
+@pytest.mark.parametrize("style, message", [
+    ("shape=mxgraph.test.icons.unknown", "Unsupported shape 'mxgraph.test.icons.unknown' was drawn as a rectangle"),
+    ("triangle;html=1", "Unsupported shape 'triangle' was drawn as a rectangle"),
+    ("shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.test.none", "Unknown icon 'mxgraph.test.none' was left out"),
+    ("shape=mxgraph.test.icons.labelled", "Text inside the shape 'mxgraph.test.icons.labelled' was left out"),
+])
+def test_unsupported_shape_is_reported(convert, style, message):
+    convert(style)
+    assert [(w.element_id, w.message) for w in convert.logger.get_warnings()] == [("v", message)]
+
+
+@pytest.mark.parametrize("style", [
+    "", "rounded=1", "text;html=1", "swimlane", "group", "shape=mxgraph.test.icons.glyph", "ellipse",
+])
+def test_supported_shape_is_not_reported(convert, style):
+    convert(style)
+    assert convert.logger.get_warnings() == []

@@ -16,6 +16,9 @@ from .model.intermediate import ImageData, ShapeElement, VectorPart
 from .stencil.drawing import AWS_COMPOSITES, draw_stencil, style_number
 from .stencil.library import StencilLibrary
 
+# Shapes without a PowerPoint counterpart that do look like a rectangle.
+_RECTANGULAR_TYPES = frozenset({"", "label", "text", "swimlane", "group", "image", "icon", "table", "tablerow"})
+
 
 @dataclass
 class ResolvedShape:
@@ -36,6 +39,7 @@ class ShapeResolver:
     ):
         self.logger = logger
         self.library = library or StencilLibrary(config or default_config)
+        self._warned = set()
 
     def resolve(self, shape: ShapeElement) -> ResolvedShape:
         if shape.image:
@@ -53,14 +57,28 @@ class ShapeResolver:
             part.stroke_alpha *= opacity * stroke_opacity
         if parts:
             return ResolvedShape(parts=parts)
+        if (shape.shape_type or "").lower() not in _RECTANGULAR_TYPES:
+            self._warn(shape, shape.shape_type, f"Unsupported shape '{shape.shape_type}' was drawn as a rectangle")
         return ResolvedShape()
+
+    def _warn(self, shape: ShapeElement, name: str, message: str) -> None:
+        """Warn about a shape once per name, because diagrams often repeat the same icon."""
+        if self.logger and name not in self._warned:
+            self._warned.add(name)
+            self.logger.warn_unsupported_shape(shape.id, name, message)
 
     def _draw(self, shape: ShapeElement) -> List[VectorPart]:
         name = (shape.shape_type or "").lower()
         compose = AWS_COMPOSITES.get(name)
         if compose:
+            for key in ("resIcon", "prIcon", "grIcon"):
+                icon = shape.style_values.get(key)
+                if icon and self.library.find(icon) is None:
+                    self._warn(shape, icon, f"Unknown icon '{icon}' was left out")
             return compose(self.library.find, shape.style_values, shape.w, shape.h)
         stencil = self.library.find(name)
         if stencil is None:
             return []
+        if stencil.find(".//text") is not None:
+            self._warn(shape, name, f"Text inside the shape '{name}' was left out")
         return draw_stencil(stencil, shape.style_values, 0, 0, shape.w, shape.h)
