@@ -9,9 +9,11 @@
 
 ## 📖 Overview
 
-drawio2pptx is a Python package that converts draw.io (diagrams.net) files to PowerPoint (.pptx) presentations. It performs conversion from **mxGraph** (the underlying format used by draw.io) to **PresentationML** (the XML format used by PowerPoint).
+drawio2pptx is a Python package that converts [draw.io](https://www.drawio.com/) (diagrams.net) files to PowerPoint (.pptx) presentations. It performs conversion from **mxGraph** (the underlying format used by draw.io) to **PresentationML** (the XML format used by PowerPoint).
 
 **Important**: One draw.io file corresponds to one PowerPoint presentation. Each page/diagram within the draw.io file becomes a separate slide in the resulting PowerPoint presentation.
+
+**Note**: drawio2pptx is an unofficial tool and is not affiliated with draw.io. For draw.io itself, see the [official website](https://www.drawio.com/) and the [official repository](https://github.com/jgraph/drawio).
 
 **[Live Demo →](https://mashu3.github.io/drawio2pptx/)** — See conversion examples (draw.io vs PowerPoint) in your browser.
 
