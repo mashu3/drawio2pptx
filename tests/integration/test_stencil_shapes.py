@@ -88,3 +88,14 @@ def test_unsupported_shape_is_reported(convert, style, message):
 def test_supported_shape_is_not_reported(convert, style):
     convert(style)
     assert convert.logger.get_warnings() == []
+
+
+def test_group_is_invisible_unless_colored(convert):
+    (shape,) = convert("group")
+    properties = shape._element.spPr
+    assert properties.find(f"{A}noFill") is not None
+    assert properties.find(f"{A}ln/{A}noFill") is not None
+
+    (shape,) = convert("group;fillColor=#FF0000;strokeColor=#00FF00")
+    assert color(shape).get("val") == "FF0000"
+    assert shape._element.spPr.find(f"{A}ln/{A}solidFill/{A}srgbClr").get("val") == "00FF00"

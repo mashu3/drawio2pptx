@@ -206,6 +206,10 @@ class StyleExtractor:
         shape_type = self.extract_style_value(style_str, "shape")
         return bool(shape_type and shape_type.strip().lower() == "text")
     
+    def is_group_style(self, style_str: str) -> bool:
+        """Return True for draw.io's "group" style, which has no fill and no border by default."""
+        return "group" in (part.strip() for part in (style_str or "").split(";"))
+
     def extract_style_float(self, style_str: str, key: str, default: Optional[float] = None) -> Optional[float]:
         """Extract float value from style string"""
         value_str = self.extract_style_value(style_str, key)
@@ -269,7 +273,7 @@ class StyleExtractor:
             return result
         style = cell.attrib.get("style", "")
         try:
-            if self.is_text_style(style):
+            if self.is_text_style(style) or self.is_group_style(style):
                 return None
         except Exception as e:
             if self.logger:
@@ -305,8 +309,10 @@ class StyleExtractor:
         return self._parse_color_value(self._get_attr_or_style_value(cell, "strokeColor"), allow_default=False)
 
     def extract_no_stroke(self, cell: ET.Element) -> bool:
-        """Detect strokeColor=none explicitly set on the cell."""
+        """Detect strokeColor=none, set on the cell or implied by the group style."""
         raw = self._get_attr_or_style_value(cell, "strokeColor")
+        if not raw and self.is_group_style(cell.attrib.get("style", "")):
+            return True
         return raw is not None and raw.strip().lower() == "none"
 
     def extract_font_color(self, cell: ET.Element) -> Optional[RGBColor]:
