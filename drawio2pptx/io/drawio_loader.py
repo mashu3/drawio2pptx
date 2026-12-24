@@ -485,10 +485,10 @@ class DrawIOLoader:
     
     def _build_cell_index_and_draw_order(
         self, mgm_root: ET.Element
-    ) -> tuple[List[ET.Element], Dict[str, ET.Element], Dict[str, int], Dict[str, List[str]], set, Dict[str, int]]:
+    ) -> tuple[List[ET.Element], Dict[str, int]]:
         """
-        Build cell index, parent->children map, container set, and z-order from mxGraphModel.
-        Returns (cells, cell_by_id, document_order, children_by_parent, container_vertex_ids, cell_order).
+        Collect the cells of a page and the order draw.io paints them in: a shape, then its children.
+        Returns (cells, cell_order).
         """
         cells = list(mgm_root.findall(".//mxCell"))
         cell_by_id: Dict[str, ET.Element] = {}
@@ -505,29 +505,6 @@ class DrawIOLoader:
             parent_id = cell.attrib.get("parent")
             if parent_id:
                 children_by_parent.setdefault(parent_id, []).append(cid)
-        parent_ids = {cell.attrib.get("parent") for cell in cells if cell.attrib.get("parent") and cell.attrib.get("parent") not in ("0", "1")}
-        container_vertex_ids: set = set()
-        # 1) Structural containers: cells that are parents of other vertex/edge cells.
-        for pid in parent_ids:
-            pcell = cell_by_id.get(pid)
-            if pcell is None:
-                continue
-            if pcell.attrib.get("vertex") == "1" and pcell.attrib.get("edge") != "1":
-                container_vertex_ids.add(pid)
-        # 2) Style-based containers: vertex cells with style container=1 (e.g. dashed boundary boxes
-        #    that visually act as containers but may not be XML parents of their contents).
-        for cell in cells:
-            cid = cell.attrib.get("id")
-            if not cid or cid in container_vertex_ids:
-                continue
-            if cell.attrib.get("vertex") == "1" and cell.attrib.get("edge") != "1":
-                style_str = cell.attrib.get("style", "")
-                try:
-                    container_flag = self.style_extractor.extract_style_value(style_str, "container")
-                except Exception:
-                    container_flag = None
-                if container_flag and container_flag.strip() == "1":
-                    container_vertex_ids.add(cid)
         draw_order_ids: List[str] = []
         visited: set[str] = set()
 
@@ -555,7 +532,7 @@ class DrawIOLoader:
                 if cell.attrib.get("vertex") == "1" or cell.attrib.get("edge") == "1":
                     draw_order_ids.append(cid)
         cell_order: Dict[str, int] = {cid: idx for idx, cid in enumerate(draw_order_ids)}
-        return (cells, cell_by_id, document_order, children_by_parent, container_vertex_ids, cell_order)
+        return (cells, cell_order)
 
     def extract_elements(self, mgm_root: ET.Element) -> List[BaseElement]:
         """
@@ -563,7 +540,7 @@ class DrawIOLoader:
         Preserves draw.io stacking order via z_index; shapes are extracted first for connector routing.
         """
         elements: List[BaseElement] = []
-        cells, cell_by_id, _document_order, _children_by_parent, container_vertex_ids, cell_order = self._build_cell_index_and_draw_order(mgm_root)
+        cells, cell_order = self._build_cell_index_and_draw_order(mgm_root)
 
         # First extract shapes
         shapes_dict = {}
@@ -574,9 +551,6 @@ class DrawIOLoader:
                     try:
                         if shape.id is not None:
                             shape.z_index = cell_order.get(shape.id, 0)
-                            # Containers should stay behind their contents and connectors.
-                            if shape.id in container_vertex_ids:
-                                shape.z_index -= 100000
                     except Exception as e:
                         if self.logger:
                             self.logger.debug(f"Failed to set z_index for shape {shape.id}: {e}")

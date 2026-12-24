@@ -211,3 +211,11 @@ def test_slide_has_room_for_labels(style, larger):
     loader = DrawIOLoader()
     width, height = loader.extract_slide_size(page, loader.extract_elements(page))
     assert (width > 300, height) == (larger, 300)
+
+
+# ---- stacking order ----
+def test_shapes_with_children_keep_their_place(convert):
+    """A card on a panel stays in front of the panel, and its content in front of the card."""
+    child = '<mxCell id="icon" vertex="1" parent="card"><mxGeometry x="5" y="5" width="20" height="20" as="geometry"/></mxCell>'
+    slide = convert(child + vertex(id="panel") + vertex("container=1;", id="card") + vertex(id="last"))
+    assert [shape.name.split(":")[-1] for shape in slide.shapes] == ["panel", "card", "icon", "last"]

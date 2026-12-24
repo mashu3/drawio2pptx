@@ -566,16 +566,14 @@ def test_style_extractor_parse_color_value() -> None:
 
 # ---- DrawIOLoader cell index / polyline / label helpers ----
 def test_build_cell_index_and_draw_order() -> None:
-    """_build_cell_index_and_draw_order returns cells, index, and z-order."""
+    """_build_cell_index_and_draw_order returns cells and z-order."""
     loader = DrawIOLoader()
     root = ET.fromstring("""<mxGraphModel>
       <root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="v1" parent="1" vertex="1"/><mxCell id="e1" parent="1" edge="1"/></root>
     </mxGraphModel>""")
-    cells, cell_by_id, doc_order, children, containers, cell_order = loader._build_cell_index_and_draw_order(root)
-    assert len(cells) >= 3
-    assert "v1" in cell_by_id and "e1" in cell_by_id
-    assert "1" in children
-    assert "v1" in cell_order and "e1" in cell_order
+    cells, cell_order = loader._build_cell_index_and_draw_order(root)
+    assert len(cells) == 4
+    assert cell_order == {"v1": 0, "e1": 1}
 
 
 def test_polyline_segment_lengths() -> None:
