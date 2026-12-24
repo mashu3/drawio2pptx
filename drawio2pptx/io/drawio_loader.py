@@ -13,6 +13,7 @@ from typing import List, Optional, Dict, Any
 from urllib.parse import unquote
 from lxml import etree as ET
 from lxml import html as lxml_html
+from PIL import ImageColor
 from pptx.dml.color import RGBColor  # type: ignore[import]
 
 from ..model.intermediate import (
@@ -122,6 +123,10 @@ class ColorParser:
             g = int(rgb_match.group(2))
             b = int(rgb_match.group(3))
             return RGBColor(r, g, b)
+        
+        # CSS color names
+        if color_str.lower() in ImageColor.colormap:
+            return RGBColor(*ImageColor.getrgb(color_str))
         
         return None
 

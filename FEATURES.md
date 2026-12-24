@@ -39,7 +39,7 @@ This document provides a detailed checklist of implemented and planned features 
 - [ ] RGBA format (rgba(r,g,b,a))
 - [ ] HSL format (hsl(h,s,l))
 - [ ] HSLA format (hsla(h,s,l,a))
-- [ ] Named colors (red, blue, green, etc.)
+- [x] Named colors (red, blue, green, etc.)
 - [ ] PowerPoint theme colors (schemeClr)
 
 ### Fill Color (fillColor)

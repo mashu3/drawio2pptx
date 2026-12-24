@@ -766,3 +766,8 @@ def test_shape_with_custom_data_keeps_text_and_connector(tmp_path, tag) -> None:
     ))
     assert elements["a"].text[0].runs[0].text == "Hello"
     assert elements["e"].points[0] == (90, 30)
+
+
+@pytest.mark.parametrize("name, color", [("red", "FF0000"), ("LightBlue", "ADD8E6"), ("light-dark(navy, white)", "000080")])
+def test_color_names(name, color) -> None:
+    assert str(ColorParser.parse(name)) == color
