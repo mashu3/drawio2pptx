@@ -49,3 +49,14 @@ def test_timeline3_richtext_heading_is_preserved(sample_dir: Path, tmp_path: Pat
         r'name="drawio2pptx:shape:4ec97bd9e5d20128-14"[\s\S]*?<a:normAutofit',
         slide_xml,
     ), "Expected overflow=hidden to map to normAutofit (shrink text to fit)"
+
+
+@pytest.mark.parametrize("value, style, expected", [
+    ("&nbsp; &nbsp;Title", "html=1", "\xa0 \xa0Title"),
+    ("&copy; 2024 &#8594; R&D", "rounded=0;html=1;", "\u00a9 2024 \u2192 R&D"),
+    ("<b>A&nbsp;B</b>", "html=1", "A\xa0B"),
+    ("&nbsp;Title", "rounded=0", "&nbsp;Title"),
+])
+def test_html_entities_in_labels(value, style, expected):
+    paragraphs = DrawIOLoader()._extract_text(value, None, style)
+    assert "".join(run.text for p in paragraphs for run in p.runs) == expected

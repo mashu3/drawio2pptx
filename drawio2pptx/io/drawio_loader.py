@@ -2315,9 +2315,10 @@ class DrawIOLoader:
     
     def _extract_text(self, text_raw: str, font_color: Optional[RGBColor], style_str: str) -> List[TextParagraph]:
         """Extract text and convert to paragraph list"""
-        # Decode HTML entities
+        # Decode HTML entities. Labels without html=1 are plain text, where "&nbsp;" stays as typed.
         import html as html_module
-        if "&lt;" in text_raw or "&gt;" in text_raw or "&amp;" in text_raw:
+        is_html = self.style_extractor.extract_style_value(style_str, "html") == "1"
+        if is_html or "&lt;" in text_raw or "&gt;" in text_raw or "&amp;" in text_raw:
             text_raw = html_module.unescape(text_raw)
         
         # If HTML tags exist, extract from HTML
