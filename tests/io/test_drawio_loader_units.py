@@ -740,3 +740,29 @@ def test_unreadable_page_is_reported_and_left_empty(tmp_path, caplog) -> None:
     bad, good = DrawIOLoader(logger=logger).load_file(path)
     assert "Page 'Bad' could not be read" in caplog.text
     assert not bad.findall(".//mxCell") and good.findall(".//mxCell")
+
+
+# ---- cells wrapped in objects ----
+GEOMETRY = '<mxGeometry x="10" y="10" width="80" height="40" as="geometry"/>'
+
+
+def load_elements(tmp_path, cells: str) -> dict:
+    """Load a page with the given cells and return its elements by id."""
+    path = tmp_path / "page.drawio"
+    path.write_text(
+        f'<mxfile><diagram><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>{cells}'
+        "</root></mxGraphModel></diagram></mxfile>", encoding="utf-8",
+    )
+    loader = DrawIOLoader()
+    return {element.id: element for page in loader.load_file(path) for element in loader.extract_elements(page)}
+
+
+@pytest.mark.parametrize("tag", ["UserObject", "object"])
+def test_shape_with_custom_data_keeps_text_and_connector(tmp_path, tag) -> None:
+    elements = load_elements(tmp_path, (
+        f'<{tag} id="a" label="Hello" owner="me"><mxCell style="" vertex="1" parent="1">{GEOMETRY}</mxCell></{tag}>'
+        '<mxCell id="b" vertex="1" parent="1"><mxGeometry x="200" y="10" width="80" height="40" as="geometry"/></mxCell>'
+        '<mxCell id="e" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry"/></mxCell>'
+    ))
+    assert elements["a"].text[0].runs[0].text == "Hello"
+    assert elements["e"].points[0] == (90, 30)

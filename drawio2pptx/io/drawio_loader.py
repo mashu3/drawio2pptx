@@ -474,7 +474,21 @@ class DrawIOLoader:
             else:
                 diagrams.append(root)
         
+        for diagram in diagrams:
+            self._unwrap_objects(diagram)
         return diagrams
+
+    @staticmethod
+    def _unwrap_objects(mgm_root: ET.Element) -> None:
+        """
+        Copy id and label to the cell of shapes with a link, tooltip or custom data.
+        draw.io stores these as <UserObject id="…" label="…"><mxCell …/></UserObject>.
+        """
+        for wrapper in mgm_root.iter("UserObject", "object"):
+            cell = wrapper.find("mxCell")
+            if cell is not None:
+                cell.set("id", wrapper.get("id", ""))
+                cell.set("value", wrapper.get("label", ""))
     
     def _parse_page_text(self, text: str) -> Optional[ET.Element]:
         """
