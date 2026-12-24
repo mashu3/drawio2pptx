@@ -2320,11 +2320,14 @@ class DrawIOLoader:
         is_html = self.style_extractor.extract_style_value(style_str, "html") == "1"
         if is_html or "&lt;" in text_raw or "&gt;" in text_raw or "&amp;" in text_raw:
             text_raw = html_module.unescape(text_raw)
+        text_raw = text_raw.replace("\r\n", "\n")
         
         # If HTML tags exist, extract from HTML
         if "<" in text_raw and ">" in text_raw:
             try:
-                wrapped = f"<div>{text_raw}</div>"
+                # draw.io shows new lines in HTML labels as line breaks unless nl2Br=0
+                breaks = self.style_extractor.extract_style_value(style_str, "nl2Br") != "0"
+                wrapped = f"<div>{text_raw.replace(chr(10), '<br>') if breaks else text_raw}</div>"
                 parsed = lxml_html.fromstring(wrapped)
                 # Extract paragraphs from HTML
                 paragraphs = self._extract_text_from_html(parsed, font_color, style_str)
@@ -2370,26 +2373,27 @@ class DrawIOLoader:
         spacing_bottom = self.style_extractor.extract_style_float(style_str, "spacingBottom")
         spacing_right = self.style_extractor.extract_style_float(style_str, "spacingRight")
         
-        # Create paragraph
-        paragraph = TextParagraph(
-            runs=[TextRun(
-                text=plain_text,
-                font_family=fontFamily,
-                font_size=fontSize,
-                font_color=font_color,
-                bold=bold,
-                italic=italic,
-                underline=underline
-            )],
-            align=align.lower() if align else None,
-            vertical_align=vertical_align.lower() if vertical_align else None,
-            spacing_top=spacing_top,
-            spacing_left=spacing_left,
-            spacing_bottom=spacing_bottom,
-            spacing_right=spacing_right
-        )
-        
-        return [paragraph]
+        # One paragraph per line: PowerPoint ignores new line characters inside a run
+        return [
+            TextParagraph(
+                runs=[TextRun(
+                    text=line,
+                    font_family=fontFamily,
+                    font_size=fontSize,
+                    font_color=font_color,
+                    bold=bold,
+                    italic=italic,
+                    underline=underline
+                )],
+                align=align.lower() if align else None,
+                vertical_align=vertical_align.lower() if vertical_align else None,
+                spacing_top=spacing_top,
+                spacing_left=spacing_left,
+                spacing_bottom=spacing_bottom,
+                spacing_right=spacing_right
+            )
+            for line in plain_text.split("\n")
+        ]
     
     def _extract_text_from_html(self, root_elem, default_font_color: Optional[RGBColor], style_str: str) -> List[TextParagraph]:
         """Extract text paragraphs from HTML element"""

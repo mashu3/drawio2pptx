@@ -697,3 +697,15 @@ def test_adjust_label_outside_shape() -> None:
     # Label overlapping from left -> push left
     x, y = loader._adjust_label_outside_shape(80.0, 105.0, 40.0, 10.0, shape, push_to_right=False)
     assert x == 55.0  # shape.x - label_w - 5
+
+
+# ---- new lines in labels ----
+@pytest.mark.parametrize("style, label, lines", [
+    ("html=1;", "one\ntwo", ["one", "two"]),
+    ("", "one\r\n\ntwo", ["one", "", "two"]),
+    ("html=1;", "<b>one</b>\ntwo", ["one", "two"]),
+    ("html=1;nl2Br=0;", "<b>one</b>\ntwo", ["one two"]),
+])
+def test_new_lines_in_labels_become_paragraphs(style, label, lines):
+    paragraphs = DrawIOLoader()._extract_text(label, None, style)
+    assert ["".join(run.text for run in p.runs) for p in paragraphs] == lines
