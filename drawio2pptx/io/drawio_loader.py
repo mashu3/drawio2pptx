@@ -690,50 +690,41 @@ class DrawIOLoader:
             if isinstance(element, (ConnectorElement, PolygonElement)) and element.points:
                 element.points = [(x + dx, y + dy) for x, y in element.points]
     
-    def _get_parent_coordinates(self, parent_id: str, mgm_root: ET.Element) -> tuple[float, float]:
-        """
-        Get parent element's coordinates recursively
-        
-        Args:
-            parent_id: Parent element ID
-            mgm_root: mxGraphModel root element
-        
-        Returns:
-            (parent_x, parent_y) tuple (accumulated coordinates from all ancestors)
-        """
+    @staticmethod
+    def _find_cell(cell_id: Optional[str], mgm_root: ET.Element) -> Optional[ET.Element]:
+        return next((cell for cell in mgm_root.iter("mxCell") if cell.get("id") == cell_id), None)
+
+    def _get_parent_coordinates(self, parent_id: Optional[str], mgm_root: ET.Element) -> tuple[float, float]:
+        """Absolute position of the parent of a cell. The layers ("0" and "1") are at the origin."""
         if not parent_id or parent_id in ("0", "1"):
-            # Root elements (0 or 1) have no coordinates
             return (0.0, 0.0)
-        
-        # Find parent cell
-        parent_cell = None
-        for cell in mgm_root.findall(".//mxCell"):
-            if cell.attrib.get("id") == parent_id:
-                parent_cell = cell
-                break
-        
-        if parent_cell is None:
+        parent_cell = self._find_cell(parent_id, mgm_root)
+        rect = self._parse_geometry_from_cell(parent_cell) if parent_cell is not None else None
+        if rect is None:
             return (0.0, 0.0)
-        
-        # Get parent's geometry
-        parent_geo = parent_cell.find(".//mxGeometry")
-        if parent_geo is None:
-            return (0.0, 0.0)
-        
-        try:
-            parent_x = float(parent_geo.attrib.get("x", "0") or 0)
-            parent_y = float(parent_geo.attrib.get("y", "0") or 0)
-        except ValueError:
-            return (0.0, 0.0)
-        
-        # Recursively get grandparent coordinates
-        grandparent_id = parent_cell.attrib.get("parent")
-        if grandparent_id:
-            grandparent_x, grandparent_y = self._get_parent_coordinates(grandparent_id, mgm_root)
-            parent_x += grandparent_x
-            parent_y += grandparent_y
-        
-        return (parent_x, parent_y)
+        return self._get_absolute_position(parent_cell, rect[0], rect[1], mgm_root)
+
+    def _get_absolute_position(
+        self, cell: ET.Element, x: float, y: float, mgm_root: ET.Element
+    ) -> tuple[float, float]:
+        """
+        Absolute position of a cell from the x and y of its geometry.
+
+        These count from the parent in px or, if the geometry is relative, as fractions of the
+        parent's size plus an offset in px. (Labels of connectors are placed along the line instead.)
+        """
+        parent_id = cell.get("parent")
+        parent_x, parent_y = self._get_parent_coordinates(parent_id, mgm_root)
+        geometry = cell.find("mxGeometry")
+        parent = self._find_cell(parent_id, mgm_root)
+        if geometry is not None and geometry.get("relative") == "1" and parent is not None and parent.get("edge") != "1":
+            _, _, width, height = self._parse_geometry_from_cell(parent) or (0.0, 0.0, 0.0, 0.0)
+            offset = geometry.find('mxPoint[@as="offset"]')
+            offset_x, offset_y = (
+                float(offset.get(key) or 0) if offset is not None else 0.0 for key in ("x", "y")
+            )
+            x, y = x * width + offset_x, y * height + offset_y
+        return (parent_x + x, parent_y + y)
 
     def _parse_geometry_from_cell(self, cell: ET.Element) -> Optional[tuple[float, float, float, float]]:
         """Parse (x, y, width, height) from mxGeometry. Returns None if missing or invalid."""
@@ -748,37 +739,6 @@ class DrawIOLoader:
             return (x, y, w, h)
         except ValueError:
             return None
-
-    def _apply_shape_parent_offset(
-        self, x: float, y: float, parent_id: Optional[str], cell: ET.Element, mgm_root: ET.Element
-    ) -> tuple[float, float]:
-        """Apply parent coordinates and swimlane child offset. Returns (x, y)."""
-        if not parent_id or parent_id in ("0", "1"):
-            return (x, y)
-        try:
-            parent_cell = None
-            for pcell in mgm_root.findall(".//mxCell"):
-                if pcell.attrib.get("id") == parent_id:
-                    parent_cell = pcell
-                    break
-            if parent_cell is not None:
-                parent_style = parent_cell.attrib.get("style", "") or ""
-                if parent_style and "swimlane" in parent_style:
-                    start_size = self.style_extractor.extract_style_float(parent_style, "startSize", 0.0) or 0.0
-                    horizontal_str = self.style_extractor.extract_style_value(parent_style, "horizontal")
-                    is_horizontal = horizontal_str is None or horizontal_str.strip() == "1"
-                    eps = 1e-6
-                    if is_horizontal:
-                        if y < start_size - eps:
-                            y += start_size
-                    else:
-                        if x < start_size - eps:
-                            x += start_size
-        except Exception as e:
-            if self.logger:
-                self.logger.debug(f"Failed to adjust swimlane child offset: {e}")
-        parent_x, parent_y = self._get_parent_coordinates(parent_id, mgm_root)
-        return (x + parent_x, y + parent_y)
 
     def _build_shape_transform(self, style_str: str, shape_type: Optional[str]) -> Transform:
         """Build Transform (rotation, flip_h, flip_v) from style and shape type (arrow direction folded in)."""
@@ -940,8 +900,7 @@ class DrawIOLoader:
         if geo_rect is None:
             return None
         x, y, w, h = geo_rect
-        parent_id = cell.attrib.get("parent")
-        x, y = self._apply_shape_parent_offset(x, y, parent_id, cell, mgm_root)
+        x, y = self._get_absolute_position(cell, x, y, mgm_root)
 
         shape_id = cell.attrib.get("id")
         text_raw = cell.attrib.get("value", "") or ""

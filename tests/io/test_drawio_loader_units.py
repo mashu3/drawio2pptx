@@ -339,25 +339,29 @@ def test_parse_geometry_from_cell() -> None:
     assert loader._parse_geometry_from_cell(cell_bad) is None
 
 
-def test_apply_shape_parent_offset_no_parent() -> None:
-    """_apply_shape_parent_offset returns (x,y) unchanged when parent is None or 0/1."""
-    loader = DrawIOLoader()
-    cell = _mx_cell_with_geometry(5, 10, 50, 50)
-    root = ET.Element("root")
-    assert loader._apply_shape_parent_offset(5.0, 10.0, None, cell, root) == (5.0, 10.0)
-    assert loader._apply_shape_parent_offset(5.0, 10.0, "0", cell, root) == (5.0, 10.0)
-    assert loader._apply_shape_parent_offset(5.0, 10.0, "1", cell, root) == (5.0, 10.0)
-
-
-def test_apply_shape_parent_offset_with_parent() -> None:
-    """_apply_shape_parent_offset adds parent coordinates when parent exists in mgm_root."""
-    loader = DrawIOLoader()
-    cell = _mx_cell_with_geometry(10, 20, 60, 40, parent="p1")
-    root = ET.fromstring("""<root>
-      <mxCell id="p1"><mxGeometry x="100" y="200" width="0" height="0" as="geometry"/></mxCell>
-    </root>""")
-    x, y = loader._apply_shape_parent_offset(10.0, 20.0, "p1", cell, root)
-    assert x == 110.0 and y == 220.0
+@pytest.mark.parametrize("parent, geometry, expected", [
+    ("1", {"x": "5", "y": "10"}, (5, 10)),
+    ("group", {"x": "10", "y": "20"}, (110, 220)),
+    # Relative: fractions of the size of the parent plus an offset in px
+    ("group", {"x": "0.5", "y": "1", "relative": "1"}, (140, 293)),
+    ("inner", {"x": "0.5", "relative": "1"}, (150, 263)),
+    # The header of a swimlane does not move what overlaps it
+    ("lane", {"x": "10", "y": "-5"}, (10, -5)),
+])
+def test_position_of_a_shape_in_its_parent(parent, geometry, expected) -> None:
+    root = ET.fromstring("""<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>
+      <mxCell id="group" parent="1" vertex="1"><mxGeometry x="100" y="200" width="100" height="100"/></mxCell>
+      <mxCell id="inner" parent="group" vertex="1">
+        <mxGeometry x="0.2" y="0.7" width="80" height="20" relative="1"/></mxCell>
+      <mxCell id="lane" parent="1" vertex="1" style="swimlane;startSize=30;">
+        <mxGeometry width="200" height="200"/></mxCell>
+    </root></mxGraphModel>""")
+    cell = ET.SubElement(root.find("root"), "mxCell", id="a", parent=parent, vertex="1")
+    child = ET.SubElement(cell, "mxGeometry", {**geometry, "width": "20", "height": "20"})
+    if geometry.get("relative"):
+        ET.SubElement(child, "mxPoint", {"x": "-10", "y": "-7", "as": "offset"})
+    shape = DrawIOLoader()._extract_shape(cell, root)
+    assert (shape.x, shape.y) == pytest.approx(expected)
 
 
 def test_build_shape_transform_default() -> None:
