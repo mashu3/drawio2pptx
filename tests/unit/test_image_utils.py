@@ -1,5 +1,7 @@
 """Test module for image utilities"""
 
+from urllib.parse import quote
+
 import pytest
 import base64
 from drawio2pptx.media.image_utils import extract_data_uri_image, svg_to_png
@@ -46,3 +48,16 @@ def test_svg_to_png():
     assert result is None
 
 
+
+
+@pytest.mark.parametrize("data", [b"\x89PNG binary", b"\xff\xd8\xff JPEG", b"<svg/>"])
+def test_base64_images_without_the_base64_marker(data):
+    """draw.io writes data:image/png,<base64>, because ";" separates style entries."""
+    mime = "svg+xml" if data.startswith(b"<svg") else "png"
+    encoded = base64.b64encode(data).decode()
+    assert extract_data_uri_image(f"data:image/{mime},{encoded}") == data
+    assert extract_data_uri_image(f"data:image/{mime},{quote(encoded, safe='')}") == data
+
+
+def test_url_encoded_svg():
+    assert extract_data_uri_image("data:image/svg+xml,%3Csvg%2F%3E") == b"<svg/>"

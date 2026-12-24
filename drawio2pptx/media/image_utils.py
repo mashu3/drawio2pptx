@@ -5,6 +5,7 @@ SVG → PNG rasterization (cairosvg default, resvg optional), image extraction f
 CairoSVG is LGPL; used as library only (no modification).
 """
 from typing import Optional, Tuple
+import base64
 import re
 import io
 import os
@@ -12,6 +13,7 @@ import hashlib
 import shutil
 import urllib.request
 from pathlib import Path
+from urllib.parse import unquote
 from ..config import default_config
 
 _IMAGE_CACHE_STATS = {"hits": 0, "misses": 0, "writes": 0}
@@ -318,54 +320,18 @@ def extract_data_uri_image(data_uri: str) -> Optional[bytes]:
     try:
         # data URI format: data:[<mediatype>][;base64],<data>
         header, data = data_uri.split(',', 1)
-        
         if 'base64' in header:
-            import base64
             return base64.b64decode(data)
-        else:
-            # For SVG data URIs, the data may be URL-encoded and/or base64-encoded
-            # Many SVG data URIs are base64-encoded even without ;base64 in the header
-            import urllib.parse
-            import base64
-            
-            # First, try base64 decode directly (common case for SVG data URIs)
-            try:
-                # Base64 strings typically contain only A-Z, a-z, 0-9, +, /, = and are length multiples of 4
-                # Check if it looks like base64 (at least first 50 chars)
-                if len(data) >= 4:
-                    # Check if first part looks like base64
-                    sample = data[:min(100, len(data))]
-                    if all(c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=' for c in sample):
-                        # Try base64 decode (without validate to handle padding issues)
-                        decoded_base64 = base64.b64decode(data)
-                        # Check if result is valid SVG
-                        if b'<svg' in decoded_base64[:1000] or b'<?xml' in decoded_base64[:1000]:
-                            return decoded_base64
-            except Exception as e:
-                # If base64 decode fails, continue to URL decode
-                pass
-            
-            # If base64 decode failed, try URL decode first, then base64
-            decoded_url = urllib.parse.unquote(data)
-            
-            # Check if URL-decoded data is base64-encoded
-            try:
-                if len(decoded_url) >= 4:
-                    sample = decoded_url[:min(100, len(decoded_url))]
-                    if all(c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=' for c in sample):
-                        decoded_base64 = base64.b64decode(decoded_url)
-                        if b'<svg' in decoded_base64[:1000] or b'<?xml' in decoded_base64[:1000]:
-                            return decoded_base64
-            except Exception:
-                pass
-            
-            # If base64 decode failed or doesn't look like base64, treat as plain text
-            if isinstance(decoded_url, str):
-                # Check if it's already valid SVG text
-                if decoded_url.strip().startswith('<svg') or decoded_url.strip().startswith('<?xml'):
-                    return decoded_url.encode('utf-8')
-                return decoded_url.encode('utf-8')
-            return decoded_url if isinstance(decoded_url, bytes) else decoded_url.encode('utf-8')
+        
+        # draw.io leaves out ";base64", because ";" separates style entries
+        text = unquote(data)
+        try:
+            decoded = base64.b64decode(text, validate=True)
+        except ValueError:
+            return text.encode('utf-8')
+        if 'svg' in header and b'<svg' not in decoded and b'<?xml' not in decoded[:1000]:
+            return text.encode('utf-8')
+        return decoded
     except Exception:
         return None
 
