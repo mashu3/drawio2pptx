@@ -32,8 +32,10 @@ def path(style, source=(0, 0, 120, 60), target=(300, 240, 100, 40), waypoints=()
     cell.append(ET.fromstring(
         f'<mxGeometry relative="1" as="geometry">{ends}<Array as="points">{points}</Array></mxGeometry>'
     ))
-    connector = next(e for e in DrawIOLoader().extract_elements(root) if e.element_type == "connector")
-    return [tuple(round(value, 1) for value in point) for point in connector.points]
+    elements = {e.id: e for e in DrawIOLoader().extract_elements(root)}
+    # A diagram that leaves the page on the left or at the top is moved, so count from the source
+    left, top = elements["source"].x - source[0], elements["source"].y - source[1]
+    return [(round(x - left, 1), round(y - top, 1)) for x, y in elements["edge"].points]
 
 
 @pytest.mark.parametrize("style, waypoints, expected", [

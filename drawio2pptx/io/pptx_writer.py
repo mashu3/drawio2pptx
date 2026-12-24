@@ -22,7 +22,13 @@ from ..resolver import ShapeResolver
 from .connector_shape import attach_connector, set_elbow_geometry
 from .vector_shape import add_vector_part
 from ..fonts import replace_font, DRAWIO_DEFAULT_FONT_FAMILY
-from ..config import PARALLELOGRAM_SKEW, SWIMLANE_DEFAULT_PADDING_PX, ConversionConfig, default_config
+from ..config import (
+    MAX_SLIDE_SIZE_PX,
+    PARALLELOGRAM_SKEW,
+    SWIMLANE_DEFAULT_PADDING_PX,
+    ConversionConfig,
+    default_config,
+)
 
 # XML namespaces
 NS_DRAWINGML = 'http://schemas.openxmlformats.org/drawingml/2006/main'
@@ -106,9 +112,11 @@ class PPTXWriter:
         
         # Set slide size
         if page_size and page_size[0] and page_size[1]:
+            if max(page_size) > MAX_SLIDE_SIZE_PX and self.logger:
+                self.logger.warning("The diagram is larger than the largest slide of PowerPoint, so part of it is cut off")
             try:
-                prs.slide_width = px_to_emu(page_size[0])
-                prs.slide_height = px_to_emu(page_size[1])
+                prs.slide_width = px_to_emu(min(page_size[0], MAX_SLIDE_SIZE_PX))
+                prs.slide_height = px_to_emu(min(page_size[1], MAX_SLIDE_SIZE_PX))
             except Exception as e:
                 if self.logger:
                     self.logger.debug(f"Failed to set slide size: {e}")

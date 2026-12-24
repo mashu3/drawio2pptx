@@ -24,7 +24,7 @@ from ..logger import ConversionLogger
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..mapping.color import ColorParser
 from ..mapping.text_map import html_to_paragraphs
-from ..config import ConversionConfig, default_config
+from ..config import DEFAULT_SLIDE_SIZE_PX, SLIDE_MARGIN_PX, ConversionConfig, default_config
 from ..geom.perimeter import Rect, anchor_point, perimeter_point
 from ..geom.routing import End, elbow_bends, orthogonal_bends, relation_bends, tidy, waypoint_bends
 
@@ -606,45 +606,56 @@ class DrawIOLoader:
                             label.z_index = connector.z_index
                             elements.append(label)
         
-        # If the entire diagram is off the page, normalize to the page origin.
-        self._maybe_normalize_page_offset(elements, mgm_root)
+        self._move_onto_page(elements, mgm_root)
 
         # Sort by Z-order
         elements.sort(key=lambda e: e.z_index)
         
         return elements
 
-    def _maybe_normalize_page_offset(self, elements: List[BaseElement], mgm_root: ET.Element) -> None:
-        """Shift diagram to page origin when content is fully outside the page."""
-        if not elements:
-            return
+    def extract_slide_size(self, mgm_root: ET.Element, elements: List[BaseElement]) -> tuple:
+        """
+        Size of the slide for the elements of a page: the page, or more if the diagram is larger.
 
+        Returns:
+            (width, height) tuple (px), or (None, None) if the default slide is fine
+        """
+        page_size = self.extract_page_size(mgm_root)
+        bounds = self._get_elements_bounds(elements)
+        if bounds is None:
+            return page_size
+        width, height = page_size if page_size[0] and page_size[1] else DEFAULT_SLIDE_SIZE_PX
+        # Lines and rounding may touch the edge
+        fits_x, fits_y = bounds[2] <= width + 1, bounds[3] <= height + 1
+        if fits_x and fits_y:
+            return page_size
+        return (
+            width if fits_x else bounds[2] + SLIDE_MARGIN_PX,
+            height if fits_y else bounds[3] + SLIDE_MARGIN_PX,
+        )
+
+    def _move_onto_page(self, elements: List[BaseElement], mgm_root: ET.Element) -> None:
+        """Move a diagram that is off the page, or continues past its left or top edge."""
         page_width, page_height = self.extract_page_size(mgm_root)
-        if page_width is None or page_height is None:
-            return
-
         bounds = self._get_elements_bounds(elements)
         if bounds is None:
             return
+        if not page_width or not page_height:
+            page_width, page_height = DEFAULT_SLIDE_SIZE_PX
 
         min_x, min_y, max_x, max_y = bounds
-        # Only shift when the entire diagram is outside the page rectangle.
-        if max_x < 0 or max_y < 0 or min_x > page_width or min_y > page_height:
-            width = max_x - min_x
-            height = max_y - min_y
-            if width <= page_width:
-                offset_x = (page_width - width) / 2.0 - min_x
-            else:
-                offset_x = -min_x
-            if height <= page_height:
-                offset_y = (page_height - height) / 2.0 - min_y
-            else:
-                offset_y = -min_y
-            self._apply_translation(elements, offset_x, offset_y)
-            if self.logger:
-                self.logger.debug(
-                    f"Applied page offset normalization: ({offset_x:.2f}, {offset_y:.2f})"
-                )
+        off_page = max_x < 0 or max_y < 0 or min_x > page_width or min_y > page_height
+
+        def offset(low: float, high: float, page: float) -> float:
+            if not off_page and low >= -1:
+                return 0.0
+            if high - low > page:
+                return SLIDE_MARGIN_PX - low  # the slide grows, see extract_slide_size
+            return (page - (high - low)) / 2.0 - low if off_page else -low
+
+        self._apply_translation(
+            elements, offset(min_x, max_x, page_width), offset(min_y, max_y, page_height)
+        )
 
     def _get_elements_bounds(self, elements: List[BaseElement]) -> Optional[tuple[float, float, float, float]]:
         """Compute bounding box for a list of elements."""
@@ -674,6 +685,8 @@ class DrawIOLoader:
             xs = [p[0] for p in element.points]
             ys = [p[1] for p in element.points]
             return (min(xs), min(ys), max(xs), max(ys))
+        if isinstance(element, ShapeElement) and (element.w <= 0 or element.h <= 0):
+            return None  # not drawn
 
         x0, y0 = element.x, element.y
         x1, y1 = x0 + element.w, y0 + element.h

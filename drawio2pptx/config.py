@@ -12,6 +12,13 @@ from typing import Dict, Optional, Tuple
 EMU_PER_PX = 9525
 PT_PER_PX = 0.75  # Assumption: for 96 DPI
 
+# Slide size if the page has none (4:3, the default of python-pptx), and the largest one PowerPoint opens (56 inches)
+DEFAULT_SLIDE_SIZE_PX: Tuple[float, float] = (960.0, 720.0)
+MAX_SLIDE_SIZE_PX: float = 5376.0
+
+# Space (px) around a diagram that is larger than its page
+SLIDE_MARGIN_PX: float = 20.0
+
 # Default skew for parallelogram (MSO_SHAPE.PARALLELOGRAM) (approximately 0.0-0.5)
 # Used when converting draw.io → PPTX to match shape appearance with connection point calculation.
 PARALLELOGRAM_SKEW: float = 0.2

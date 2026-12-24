@@ -134,3 +134,43 @@ def test_main_slide_size_fits_every_page(tmp_path: Path) -> None:
     presentation = Presentation(target)
     assert (presentation.slide_width, presentation.slide_height) == (800 * 9525, 1000 * 9525)
     assert len(presentation.slides) == 3
+
+
+def _page(*boxes: tuple, size: str = 'pageWidth="800" pageHeight="600"') -> str:
+    cells = "".join(
+        f'<mxCell id="b{i}" vertex="1" parent="1">'
+        f'<mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>'
+        for i, (x, y, w, h) in enumerate(boxes)
+    )
+    return (
+        f'<diagram><mxGraphModel {size}><root><mxCell id="0"/><mxCell id="1" parent="0"/>'
+        f"{cells}</root></mxGraphModel></diagram>"
+    )
+
+
+@pytest.mark.parametrize(
+    "page, slide_size, first_box",
+    [
+        (_page((10, 10, 100, 50), (700, 550, 100, 50)), (800, 600), (10, 10)),
+        (_page((10, 10, 100, 50), (1500, 30, 100, 50)), (1620, 600), (10, 10)),  # too wide
+        (_page((10, 10, 100, 50), (10, 900, 100, 50)), (800, 970), (10, 10)),  # too high
+        (_page((-50, 10, 100, 50), (300, 30, 100, 50)), (800, 600), (0, 10)),  # fits after a move
+        (_page((-900, 10, 100, 50), (300, 30, 100, 50)), (1340, 600), (20, 10)),  # both
+        (_page((-50, -50, 0, 0), (10, 10, 100, 50)), (800, 600), (10, 10)),  # not drawn
+        (_page((10, 10, 100, 50), size=""), (960, 720), (10, 10)),
+        (_page((10, 10, 100, 50), (1500, 30, 100, 50), size=""), (1620, 720), (10, 10)),
+        (_page((10, 10, 100, 50), (9000, 30, 100, 50)), (5376, 600), (10, 10)),  # limit of PowerPoint
+    ],
+)
+def test_main_slide_fits_diagram(tmp_path: Path, page: str, slide_size: tuple, first_box: tuple) -> None:
+    """The slide grows if the diagram is larger than the page."""
+    source, target = tmp_path / "in.drawio", tmp_path / "out.pptx"
+    source.write_text(f"<mxfile>{page}</mxfile>")
+
+    with patch("sys.argv", ["drawio2pptx", str(source), str(target)]):
+        main()
+
+    presentation = Presentation(target)
+    assert (presentation.slide_width / 9525, presentation.slide_height / 9525) == slide_size
+    shape = presentation.slides[0].shapes[0]
+    assert (shape.left / 9525, shape.top / 9525) == first_box

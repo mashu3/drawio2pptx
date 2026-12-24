@@ -111,27 +111,22 @@ Examples:
             print("No diagrams found in file")
             sys.exit(1)
         
+        pages = [loader.extract_elements(mgm) for mgm in diagrams]
+        
         # PowerPoint has one slide size per file, so use one that fits every page
-        page_sizes = [size for size in map(loader.extract_page_size, diagrams) if size[0] and size[1]]
-        page_size = tuple(map(max, zip(*page_sizes))) if page_sizes else (None, None)
+        slide_sizes = [size for size in map(loader.extract_slide_size, diagrams, pages) if size[0] and size[1]]
+        slide_size = tuple(map(max, zip(*slide_sizes))) if slide_sizes else (None, None)
         
         # Create PowerPoint presentation
         writer = PPTXWriter(logger=logger, config=config)
-        prs, blank_layout = writer.create_presentation(page_size)
+        prs, blank_layout = writer.create_presentation(slide_size)
         
-        # Process each diagram
-        slide_count = 0
-        for mgm in diagrams:
-            # Extract elements
-            elements = loader.extract_elements(mgm)
-            
-            # Add to slide
+        for elements in pages:
             writer.add_slide(prs, blank_layout, elements)
-            slide_count += 1
         
         # Save
         prs.save(output_path)
-        print(f"Saved {output_path} ({slide_count} slides)")
+        print(f"Saved {output_path} ({len(pages)} slides)")
         if config.image_cache_enabled:
             stats = get_image_cache_stats()
             hits = int(stats.get("hits", 0))
