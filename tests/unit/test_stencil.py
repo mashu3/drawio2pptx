@@ -135,3 +135,17 @@ def test_aws_resource_icon_draws_the_glyph_on_a_tile(downloads, config):
     assert (tile.fill, tile.stroke) == (SHAPE_FILL, None)
     assert glyph.fill == SHAPE_STROKE
     assert bounds(glyph) == pytest.approx((29.8, 10, 70.2, 90))
+
+
+def test_every_outline_starts_with_a_move():
+    """PowerPoint does not show shapes that draw or close again after a close."""
+    stencil = ET.fromstring(
+        '<shape w="10" h="10"><foreground><path><move x="1" y="1"/><line x="5" y="1"/><line x="5" y="5"/>'
+        '<close/><close/><line x="9" y="9"/><line x="9" y="1"/><close/><move x="3" y="3"/><close/>'
+        '</path><fill/></foreground></shape>'
+    )
+    (part,) = draw_stencil(stencil, {}, 0, 0, 10, 10)
+    assert part.commands == [
+        ("M", 1, 1), ("L", 5, 1), ("L", 5, 5), ("Z",),
+        ("M", 1, 1), ("L", 9, 9), ("L", 9, 1), ("Z",),
+    ]

@@ -187,13 +187,22 @@ class _StencilPainter:
                 handler(element)
 
     def _add_path_commands(self, path: ET._Element) -> None:
+        # draw.io may go on drawing after "close" without a new "move". PowerPoint hides the
+        # whole shape in that case, so every outline has to begin with its own "M".
+        start = self.position
+        is_open = False
         for element in path:
             tag = element.tag
             if tag == "close":
-                self.commands.append(("Z",))
+                if is_open:
+                    self.commands.append(("Z",))
+                    self.position = start
+                    is_open = False
                 continue
             if tag == "move":
-                command = [("M", *self.point(element))]
+                start = self.position = self.point(element)
+                is_open = False
+                continue
             elif tag == "line":
                 command = [("L", *self.point(element))]
             elif tag == "curve":
@@ -212,9 +221,14 @@ class _StencilPainter:
                 )
             else:
                 continue
+            if not command:
+                continue
+            if not is_open:
+                start = self.position
+                self.commands.append(("M", *start))
+                is_open = True
             self.commands.extend(command)
-            if command:
-                self.position = command[-1][-2:]
+            self.position = command[-1][-2:]
 
     def _do_path(self, element: ET._Element) -> None:
         self.commands = []
