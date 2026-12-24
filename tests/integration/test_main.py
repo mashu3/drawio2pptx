@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch, MagicMock
 
 import pytest
+from pptx import Presentation
 
 from drawio2pptx.main import main
 
@@ -116,3 +117,20 @@ def test_main_exception_exits_with_error(sample_drawio_path: Path, tmp_path: Pat
 
     assert exc_info.value.code == 1
     assert not out_pptx.exists()
+
+
+def test_main_slide_size_fits_every_page(tmp_path: Path) -> None:
+    """The slide is as wide and as high as the largest pages."""
+    pages = "".join(
+        f'<diagram><mxGraphModel {size}><root><mxCell id="0"/></root></mxGraphModel></diagram>'
+        for size in ('pageWidth="800" pageHeight="600"', 'pageWidth="400" pageHeight="1000"', "")
+    )
+    source, target = tmp_path / "in.drawio", tmp_path / "out.pptx"
+    source.write_text(f"<mxfile>{pages}</mxfile>")
+
+    with patch("sys.argv", ["drawio2pptx", str(source), str(target)]):
+        main()
+
+    presentation = Presentation(target)
+    assert (presentation.slide_width, presentation.slide_height) == (800 * 9525, 1000 * 9525)
+    assert len(presentation.slides) == 3

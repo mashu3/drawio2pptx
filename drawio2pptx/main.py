@@ -111,8 +111,9 @@ Examples:
             print("No diagrams found in file")
             sys.exit(1)
         
-        # Get page size (from first diagram)
-        page_size = loader.extract_page_size(diagrams[0])
+        # PowerPoint has one slide size per file, so use one that fits every page
+        page_sizes = [size for size in map(loader.extract_page_size, diagrams) if size[0] and size[1]]
+        page_size = tuple(map(max, zip(*page_sizes))) if page_sizes else (None, None)
         
         # Create PowerPoint presentation
         writer = PPTXWriter(logger=logger, config=config)
