@@ -2177,17 +2177,13 @@ class PPTXWriter:
         
         # Add image as a separate picture shape
         try:
-            if img_width_px and img_height_px and img_width_px > 0 and img_height_px > 0:
-                img_aspect = img_width_px / img_height_px
-                original_height = height
-                new_height = int(width / img_aspect)
-                if new_height > 0:
-                    height = new_height
-                    if height != original_height:
-                        top += int((original_height - height) / 2)
-            
-            # For image shapes, text is always placed below the image (y-axis direction)
-            # The image uses the full shape area, and text will be added separately below
+            # Fit the image inside the shape, or stretch it to the shape if the style says so
+            if img_width_px and img_height_px and shape.style_values.get("imageAspect") != "0":
+                scale = min(width / img_width_px, height / img_height_px)
+                fitted_width, fitted_height = round(img_width_px * scale), round(img_height_px * scale)
+                left += (width - fitted_width) // 2
+                top += (height - fitted_height) // 2
+                width, height = fitted_width, fitted_height
             
             # Create BytesIO object and ensure it's at the beginning
             image_stream = io.BytesIO(image_bytes)

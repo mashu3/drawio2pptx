@@ -1,6 +1,10 @@
 """Checks that draw.io features reach the PowerPoint file (draw.io file in, slide XML out)."""
+import base64
+import io
+
 import pytest
 from lxml import etree as ET
+from PIL import Image
 from pptx import Presentation
 
 from drawio2pptx.io.drawio_loader import DrawIOLoader
@@ -238,3 +242,18 @@ def test_shapes_with_children_keep_their_place(convert):
 def test_space_around_label(convert, style, expected):
     """spacing and spacingTop etc. add up, and draw.io adds 5 px at the top and 1 px at the bottom."""
     assert margins(find_label(convert(vertex(style, "Text")))) == expected
+
+
+# ---- size of images ----
+@pytest.mark.parametrize("size, style, box", [
+    ((20, 40), "", (85, 40, 30, 60)),  # tall
+    ((40, 10), "", (40, 55, 120, 30)),  # wide
+    ((20, 40), "imageAspect=0;", (40, 40, 120, 60)),
+])
+def test_image_fits_inside_shape(convert, size, style, box):
+    """The shape is 120 x 60 px at (40, 40)."""
+    stream = io.BytesIO()
+    Image.new("RGB", size).save(stream, "PNG")
+    data = base64.b64encode(stream.getvalue()).decode()
+    picture, = convert(vertex(f"shape=image;{style}image=data:image/png,{data};"))._element.xpath("//p:pic/p:spPr/a:xfrm")
+    assert (picture.off.x / 9525, picture.off.y / 9525, picture.ext.cx / 9525, picture.ext.cy / 9525) == box
