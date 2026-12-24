@@ -297,3 +297,48 @@ def test_text_style_starts_at_the_top_left(convert, style, anchor, align, html):
     label = find_label(convert(vertex(style + html, "Text")))
     assert label.text_frame._txBody.bodyPr.get("anchor") == anchor
     assert label._element.xpath(".//a:p/a:pPr/@algn") == [align]
+
+
+# ---- icons, cylinders and documents ----
+@pytest.mark.parametrize("style, icon", [
+    ("", (7, 18, 24, 24)),
+    ("label;", (7, 9, 42, 42)),
+    ("imageWidth=20;imageHeight=10;imageAlign=center;imageVerticalAlign=top;", (50, 7, 20, 10)),
+    ("imageAlign=right;imageVerticalAlign=bottom;spacing=10;", (81, 21, 24, 24)),
+])
+def test_image_of_a_box_is_an_icon(convert, style, icon):
+    """Only shape=image is an image; any other box keeps its look and shows a small icon."""
+    slide = convert(vertex(f"{style}fillColor=#FF0000;image={PIXEL};", "Text"))
+    picture, = find(slide, "//p:pic/p:spPr/a:xfrm")
+    assert (picture.off.x / 9525 - 40, picture.off.y / 9525 - 40, picture.ext.cx / 9525, picture.ext.cy / 9525) == icon
+    assert find(slide, "//p:sp/p:spPr/a:solidFill/a:srgbClr/@val") == ["FF0000"]
+    assert find_label(slide).top / 9525 == 40
+
+
+def test_label_style_puts_the_text_beside_the_icon(convert):
+    label = find_label(convert(vertex(f"label;image={PIXEL};", "Text")))
+    assert margins(label)[0] == 54
+    assert label.text_frame.paragraphs[0].runs[0].font.bold
+
+
+def test_image_style_may_be_named_anywhere(convert):
+    slide = convert(vertex(f"html=1;image;image={PIXEL};", "Text"))
+    assert find(slide, "//p:pic/p:spPr/a:xfrm/a:ext/@cy") == [str(60 * 9525)]
+    assert find_label(slide).top / 9525 == 100
+
+
+@pytest.mark.parametrize("style, top, bottom", [
+    ("shape=cylinder3;size=10;", 2 - 20, 2 - 10),  # PowerPoint itself leaves 20 and 10 px free
+    ("shape=cylinder3;size=10;boundedLbl=1;", 2, 2 + 3 - 10),
+    ("shape=cylinder3;size=10;boundedLbl=1;lid=0;", 2 + 10 - 20, 2 + 1.5 - 10),
+    ("shape=document;", 2, 2 - 60 * 0.198056),
+    ("shape=document;boundedLbl=1;", 2, 2 + 18 - 60 * 0.198056),
+])
+def test_label_of_cylinders_and_documents(convert, style, top, bottom):
+    label = find_label(convert(vertex(style, "Text")))
+    assert (margins(label)[1], margins(label)[3]) == pytest.approx((top, bottom), abs=0.01)
+
+
+def test_lid_of_a_cylinder_has_its_size(convert):
+    slide = convert(vertex("shape=cylinder3;size=10;"))
+    assert find(slide, "//a:prstGeom[@prst='can']/a:avLst/a:gd/@fmla") == ["val 33333"]

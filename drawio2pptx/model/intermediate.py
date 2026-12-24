@@ -176,34 +176,59 @@ class ShapeElement(BaseElement):
             {"top": -1, "bottom": 1}.get(self.style.vertical_label_position or "", 0),
         )
         # Text on top of an image would be hard to read
-        return (0, 1) if self.image and side == (0, 0) else side
+        return (0, 1) if self.image and not self.has_icon and side == (0, 0) else side
+
+    def _number(self, key: str, default: float) -> float:
+        try:
+            return float(self.style_values.get(key, default))
+        except ValueError:
+            return default
 
     @property
-    def title_size(self) -> Tuple[float, float]:
-        """
-        Width and height of the area at the top left of the shape that a label inside it is written in.
+    def has_icon(self) -> bool:
+        """Whether the image is a small icon inside a box, not the shape itself."""
+        return self.image is not None and (self.shape_type or "").lower() in ("rectangle", "label")
 
-        This is the header of swimlanes, tables, UML lifelines and UML frames, and all of any other shape.
-        """
-        def number(key: str, default: float) -> float:
-            try:
-                return float(self.style_values.get(key, default))
-            except ValueError:
-                return default
+    @property
+    def image_area(self) -> Tuple[float, float, float, float]:
+        """x, y, width and height of the image, from the top left of the shape."""
+        if not self.has_icon:
+            return (0.0, 0.0, self.w, self.h)
+        width, height = self._number("imageWidth", 24.0), self._number("imageHeight", 24.0)
+        gap = self._number("spacing", 2.0) + 5.0
+        x = {"center": (self.w - width) / 2, "right": self.w - width - gap}.get(self.style_values.get("imageAlign", ""), gap)
+        y = {"top": gap, "bottom": self.h - height - gap}.get(
+            self.style_values.get("imageVerticalAlign", ""), (self.h - height) / 2
+        )
+        return (x, y, width, height)
 
+    @property
+    def label_insets(self) -> Tuple[float, float, float, float]:
+        """
+        What to leave free (top, left, bottom, right) for a label inside the shape.
+
+        The label of swimlanes, tables, UML lifelines and UML frames is in their header, and
+        boundedLbl=1 keeps labels off the lid of a cylinder and the wave of a document.
+        """
         shape_type = (self.shape_type or "").lower()
-        width, height = self.w, self.h
+        width, height, top, bottom = self.w, self.h, 0.0, 0.0
         if self.style.is_swimlane or shape_type in ("table", "tablerow"):
-            header = self.style.swimlane_start_size if self.style.is_swimlane else number("startSize", 40.0)
+            header = self.style.swimlane_start_size if self.style.is_swimlane else self._number("startSize", 40.0)
             if self.style_values.get("horizontal", "1") == "0":
                 width = header or width
             else:
                 height = header or height
         elif shape_type == "umllifeline":
-            height = number("size", 40.0)
+            height = self._number("size", 40.0)
         elif shape_type == "umlframe":
-            width, height = number("width", 60.0), number("height", 30.0)
-        return (min(width, self.w), min(height, self.h))
+            width, height = self._number("width", 60.0), self._number("height", 30.0)
+        elif self.style_values.get("boundedLbl") == "1":
+            if shape_type == "document":
+                bottom = self.h * self._number("size", 0.3)
+            elif shape_type == "cylinder3":
+                top = self._number("size", 15.0) * (1 if self.style_values.get("lid") == "0" else 2)
+                bottom = top * 0.15
+        return (top, 0.0, max(self.h - height, 0.0) + bottom, max(self.w - width, 0.0))
 
 
 @dataclass

@@ -144,7 +144,7 @@ class PPTXWriter:
                 shape = self._add_shape(slide, element)
                 pictures = [s for s in list(slide.shapes)[count:] if s._element.tag == _p("pic")]
                 if shape is not None and shape._element.tag == _p("sp"):
-                    shapes[element.id] = pictures[0] if pictures else shape
+                    shapes[element.id] = pictures[0] if pictures and not element.has_icon else shape
             elif isinstance(element, ConnectorElement):
                 line = self._add_connector(slide, element)
                 if line is not None and line._element.tag == _p("cxnSp"):
@@ -257,7 +257,7 @@ class PPTXWriter:
         # The image will be added as a separate picture shape below
         if resolved.parts:
             stroke_color = None
-        elif shape.image:
+        elif shape.image and not shape.has_icon:
             # Make shape completely transparent (no fill)
             try:
                 shp.fill.background()
@@ -501,11 +501,32 @@ class PPTXWriter:
             (spacing if first.align == "right" else reserve) + (first.spacing_right or 0.0),
         )
 
+    @staticmethod
+    def _get_cylinder_lid(shape: ShapeElement) -> float:
+        """Height (px) of the upper half of the lid of a cylinder."""
+        try:
+            size = float(shape.style_values.get("size", 15))
+        except ValueError:
+            size = 15.0
+        return max(0.0, min(size, shape.h / 2))
+
+    def _get_preset_insets(self, shape: ShapeElement) -> Tuple[float, float]:
+        """Space (px) above and below the text area of the PowerPoint shape."""
+        shape_type = (shape.shape_type or "").lower()
+        if shape_type == "cylinder3":
+            lid = self._get_cylinder_lid(shape)
+            return 2 * lid, lid
+        if shape_type == "document":
+            return 0.0, shape.h * (1 - 17322 / 21600)
+        return 0.0, 0.0
+
     def _get_text_options(self, shape: ShapeElement) -> Tuple[Tuple[float, float, float, float], Optional[str]]:
         """Return (margins_px, text_direction) of a label inside its shape."""
         top, left, bottom, right = self._get_label_margins(shape, shape.text[0].vertical_align)
-        title_width, title_height = shape.title_size
-        margins = (top, left, bottom + shape.h - title_height, right + shape.w - title_width)
+        free = shape.label_insets
+        # PowerPoint keeps the text of some shapes off their edges itself
+        own_top, own_bottom = self._get_preset_insets(shape)
+        margins = (top + free[0] - own_top, left + free[1], bottom + free[2] - own_bottom, right + free[3])
         # horizontal=0 turns the label counterclockwise
         return margins, "vert270" if shape.style_values.get("horizontal") == "0" else None
 
@@ -587,6 +608,8 @@ class PPTXWriter:
         except Exception as e:
             if self.logger:
                 self.logger.debug(f"Failed to set step chevron adjustment: {e}")
+        if self._shape_type_is(shape, "cylinder3"):
+            shp.adjustments[0] = 2 * self._get_cylinder_lid(shape) / min(shape.w, shape.h)
         try:
             self._apply_shape_transform(shp, shape)
         except Exception as e:
@@ -2149,7 +2172,8 @@ class PPTXWriter:
                 f"Processing image: data_uri={image_data.data_uri is not None}, file_path={image_data.file_path}"
             )
 
-        left, top, width, height = self._compute_shape_geometry(shape)
+        x, y, w, h = shape.image_area
+        left, top, width, height = (px_to_emu(value) for value in (shape.x + x, shape.y + y, w, h))
         target_width_px = int(width / 9525) if width else None
         target_height_px = int(height / 9525) if height else None
         image_bytes, img_width_px, img_height_px, is_svg = prepare_image_for_pptx(
@@ -2173,8 +2197,9 @@ class PPTXWriter:
         
         # Add image as a separate picture shape
         try:
-            # Fit the image inside the shape, or stretch it to the shape if the style says so
-            if img_width_px and img_height_px and shape.style_values.get("imageAspect") != "0":
+            # Fit the image inside the shape, or stretch it if the style says so
+            stretch = shape.has_icon or shape.style_values.get("imageAspect") == "0"
+            if img_width_px and img_height_px and not stretch:
                 scale = min(width / img_width_px, height / img_height_px)
                 fitted_width, fitted_height = round(img_width_px * scale), round(img_height_px * scale)
                 left += (width - fitted_width) // 2

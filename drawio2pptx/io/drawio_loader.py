@@ -32,6 +32,17 @@ from ..geom.routing import End, elbow_bends, orthogonal_bends, relation_bends, t
 _LINE_BREAK_RE = re.compile("[\\s\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\U00020000-\U0003ffff]")
 
 
+# What the named styles of draw.io mean, e.g. in "text;html=1", unless the style says otherwise
+_NAMED_STYLES = {
+    "text": {"align": "left", "verticalAlign": "top"},
+    "image": {"shape": "image", "verticalAlign": "top", "verticalLabelPosition": "bottom"},
+    "label": {
+        "align": "left", "verticalAlign": "middle", "spacingLeft": "52", "fontStyle": "1",
+        "imageWidth": "42", "imageHeight": "42", "rounded": "1",
+    },
+}
+
+
 def normalize_image_path(image_path: str) -> str:
     """
     Return the URL of an image that belongs to draw.io (img/...), and any other path unchanged.
@@ -119,6 +130,15 @@ class StyleExtractor:
         """Return all key=value entries of a style string."""
         entries = (part.split("=", 1) for part in (style_str or "").split(";") if "=" in part)
         return {key.strip(): value.strip() for key, value in entries}
+
+    def expand_named_style(self, style_str: str) -> str:
+        """Add what the named styles in a style string (text, image, label) stand for."""
+        given = self.extract_style_values(style_str)
+        defaults: Dict[str, str] = {}
+        for name in style_str.split(";"):
+            defaults.update(_NAMED_STYLES.get(name.strip(), {}))
+        extra = [f"{key}={value}" for key, value in defaults.items() if key not in given]
+        return ";".join([style_str.rstrip(";"), *extra]) if extra else style_str
 
     def is_text_style(self, style_str: str) -> bool:
         """Return True when the cell is a draw.io text shape."""
@@ -541,6 +561,9 @@ class DrawIOLoader:
         """
         elements: List[BaseElement] = []
         cells, cell_order = self._build_cell_index_and_draw_order(mgm_root)
+        for cell in cells:
+            if cell.get("style"):
+                cell.set("style", self.style_extractor.expand_named_style(cell.get("style")))
 
         # First extract shapes
         shapes_dict = {}
@@ -1589,11 +1612,6 @@ class DrawIOLoader:
 
     def _extract_text(self, text_raw: str, font_color: Optional[RGBColor], style_str: str) -> List[TextParagraph]:
         """Extract text and convert to paragraph list"""
-        # Only the "text" style, unlike all other shapes, starts at the top left
-        if style_str.split(";")[0].strip() == "text":
-            for key, value in (("align", "left"), ("verticalAlign", "top")):
-                if not self.style_extractor.extract_style_value(style_str, key):
-                    style_str += f";{key}={value}"
         # Decode HTML entities. Labels without html=1 are plain text, where "&nbsp;" stays as typed.
         is_html = self.style_extractor.extract_style_value(style_str, "html") == "1"
         if is_html or "&lt;" in text_raw or "&gt;" in text_raw or "&amp;" in text_raw:

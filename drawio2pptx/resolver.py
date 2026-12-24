@@ -43,7 +43,7 @@ class ShapeResolver:
         self._warned = set()
 
     def resolve(self, shape: ShapeElement) -> ResolvedShape:
-        if shape.image:
+        if shape.image and not shape.has_icon:
             return ResolvedShape(image=shape.image)
         preset = find_pptx_shape(shape.shape_type)
         if preset is not None:
