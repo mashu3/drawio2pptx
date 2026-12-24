@@ -13,7 +13,8 @@ import pytest
 from lxml import etree as ET
 from pptx.dml.color import RGBColor
 
-from drawio2pptx.io.drawio_loader import ColorParser, StyleExtractor, DrawIOLoader
+from drawio2pptx.io.drawio_loader import StyleExtractor, DrawIOLoader
+from drawio2pptx.mapping.color import ColorParser
 from drawio2pptx.logger import ConversionLogger
 from drawio2pptx.model.intermediate import ShapeElement
 

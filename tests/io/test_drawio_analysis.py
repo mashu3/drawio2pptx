@@ -5,7 +5,7 @@ import pytest
 from pathlib import Path
 from lxml import etree as ET
 from lxml import html as lxml_html
-from drawio2pptx.io.drawio_loader import ColorParser
+from drawio2pptx.mapping.color import ColorParser
 
 
 def parse_color(color_str):

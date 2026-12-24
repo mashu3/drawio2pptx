@@ -9,8 +9,8 @@ from typing import List, Optional
 from lxml import html as lxml_html
 from ..model.intermediate import TextParagraph, TextRun
 from pptx.dml.color import RGBColor
-from ..io.drawio_loader import ColorParser
 from ..logger import get_logger
+from .color import ColorParser
 
 
 # Elements that start and end a line, as in a browser.
