@@ -1434,7 +1434,7 @@ class PPTXWriter:
         """Indent a line of a list and add its bullet or number. Call it after setting the spacing."""
         properties = paragraph._p.get_or_add_pPr()
         indent = int(px_to_emu(18))
-        properties.set("marL", str(indent * para_data.list_level))
+        properties.set("marL", str(2 * indent * para_data.list_level))  # close to the 40px of browsers
         if para_data.bullet_style:
             properties.set("indent", str(-indent))
         if para_data.bullet_style == "number":

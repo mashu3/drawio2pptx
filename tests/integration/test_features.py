@@ -106,7 +106,7 @@ def test_lists(convert):
         bullet = properties.xpath("a:buChar/@char") or properties.xpath("a:buAutoNum/@startAt") or (
             ["1"] if properties.xpath("a:buAutoNum") else [""]
         )
-        lines.append(("".join(paragraph.xpath("a:r/a:t/text()")), bullet[0], int(properties.get("marL", 0)) // 171450))
+        lines.append(("".join(paragraph.xpath("a:r/a:t/text()")), bullet[0], int(properties.get("marL", 0)) // 342900))
     assert lines == [
         ("Title", "", 0), ("one", "•", 1), ("two", "•", 1), ("first", "1", 2), ("second", "1", 2),
         ("a", "1", 1), ("more", "", 1), ("b", "2", 1),
