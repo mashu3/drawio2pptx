@@ -3,7 +3,11 @@ Unit tests for drawio_loader: ColorParser, StyleExtractor, DrawIOLoader (load_fi
 """
 from __future__ import annotations
 
+import base64
+import html
+import zlib
 from pathlib import Path
+from urllib.parse import quote
 
 import pytest
 from lxml import etree as ET
@@ -709,3 +713,30 @@ def test_adjust_label_outside_shape() -> None:
 def test_new_lines_in_labels_become_paragraphs(style, label, lines):
     paragraphs = DrawIOLoader()._extract_text(label, None, style)
     assert ["".join(run.text for run in p.runs) for p in paragraphs] == lines
+
+
+# ---- pages stored as text ----
+PAGE = '<mxGraphModel><root><mxCell id="0"/><mxCell id="a" value="&lt;b&gt;日本 100%&lt;/b&gt;" vertex="1" parent="0"/></root></mxGraphModel>'
+
+
+def compress(page: str) -> str:
+    deflate = zlib.compressobj(9, zlib.DEFLATED, -15)
+    return base64.b64encode(deflate.compress(quote(page, safe="").encode()) + deflate.flush()).decode()
+
+
+@pytest.mark.parametrize("content", [PAGE, html.escape(PAGE), html.escape(html.escape(PAGE)), compress(PAGE)])
+def test_load_file_reads_every_page_encoding(tmp_path, content) -> None:
+    path = tmp_path / "page.drawio"
+    path.write_text(f"<mxfile><diagram>{content}</diagram></mxfile>", encoding="utf-8")
+    (page,) = DrawIOLoader().load_file(path)
+    assert page.find(".//mxCell[@id='a']").get("value") == "<b>日本 100%</b>"
+
+
+def test_unreadable_page_is_reported_and_left_empty(tmp_path, caplog) -> None:
+    path = tmp_path / "page.drawio"
+    path.write_text(f'<mxfile><diagram name="Bad">broken!</diagram><diagram>{PAGE}</diagram></mxfile>', encoding="utf-8")
+    logger = ConversionLogger()
+    logger.logger.propagate = True
+    bad, good = DrawIOLoader(logger=logger).load_file(path)
+    assert "Page 'Bad' could not be read" in caplog.text
+    assert not bad.findall(".//mxCell") and good.findall(".//mxCell")

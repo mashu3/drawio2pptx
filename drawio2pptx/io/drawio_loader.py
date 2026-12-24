@@ -4,9 +4,13 @@ draw.io file loading and parsing module
 Provides loading of .drawio/.xml/.mxfile files, page selection, layer extraction,
 parsing of mxGraphModel → mxCell (vertex/edge), and style string parsing
 """
+import base64
+import html as html_module
 import re
+import zlib
 from pathlib import Path
 from typing import List, Optional, Dict, Any
+from urllib.parse import unquote
 from lxml import etree as ET
 from lxml import html as lxml_html
 from pptx.dml.color import RGBColor  # type: ignore[import]
@@ -451,49 +455,16 @@ class DrawIOLoader:
         diagrams = []
         # Process <diagram> elements
         for d in root.findall(".//diagram"):
-            inner = (d.text or "").strip()
-            if not inner:
-                mgm = d.find(".//mxGraphModel")
-                if mgm is not None:
-                    diagrams.append(mgm)
-                    continue
-                continue
-            
-            # Unescape HTML entities
-            if "&lt;" in inner or "&amp;" in inner:
-                try:
-                    wrapped = f"<div>{inner}</div>"
-                    parsed = lxml_html.fromstring(wrapped)
-                    inner = parsed.text_content()
-                except Exception as e:
+            mgm = d.find(".//mxGraphModel")
+            if mgm is None and (d.text or "").strip():
+                mgm = self._parse_page_text(d.text.strip())
+                if mgm is None:
                     if self.logger:
-                        self.logger.debug(f"Failed to unescape HTML entities: {e}")
-            
-            # Parse as XML fragment
-            if "<mxGraphModel" in inner or "<root" in inner or "<mxCell" in inner:
-                try:
-                    parsed = ET.fromstring(inner)
-                    mgm = None
-                    if parsed.tag.endswith("mxGraphModel") or parsed.tag == "mxGraphModel":
-                        mgm = parsed
-                    else:
-                        mgm = parsed.find(".//mxGraphModel")
-                        if mgm is None and parsed.tag.endswith("root"):
-                            mgm = parsed
-                    if mgm is not None:
-                        diagrams.append(mgm)
-                        continue
-                    diagrams.append(parsed)
-                    continue
-                except ET.ParseError:
-                    pass
-            
-            # Fallback
-            mgm_global = root.find(".//mxGraphModel")
-            if mgm_global is not None:
-                diagrams.append(mgm_global)
-            else:
-                diagrams.append(root)
+                        self.logger.warning(f"Page '{d.get('name') or len(diagrams) + 1}' could not be read")
+                    # Keep an empty page, so that the other pages keep their numbers
+                    mgm = ET.Element("mxGraphModel")
+            if mgm is not None:
+                diagrams.append(mgm)
         
         # If <diagram> tag is not present
         if not diagrams:
@@ -504,6 +475,26 @@ class DrawIOLoader:
                 diagrams.append(root)
         
         return diagrams
+    
+    def _parse_page_text(self, text: str) -> Optional[ET.Element]:
+        """
+        Read a page stored as text: plain XML, or compressed XML (raw deflate of URL-encoded
+        XML in Base64), which draw.io writes when "Compressed" is on. Returns None if unreadable.
+        """
+        try:
+            if text.startswith("&lt;"):
+                text = html_module.unescape(text)
+            if not text.startswith("<"):
+                text = unquote(zlib.decompress(base64.b64decode(text), -15).decode("utf-8"))
+            page = ET.fromstring(text)
+        except (ValueError, zlib.error, ET.ParseError) as e:
+            if self.logger:
+                self.logger.debug(f"Failed to read page: {e}")
+            return None
+        if page.tag == "mxGraphModel":
+            return page
+        nested = page.find(".//mxGraphModel")
+        return page if nested is None else nested
     
     def extract_page_size(self, mgm_root: ET.Element) -> tuple:
         """
@@ -2316,7 +2307,6 @@ class DrawIOLoader:
     def _extract_text(self, text_raw: str, font_color: Optional[RGBColor], style_str: str) -> List[TextParagraph]:
         """Extract text and convert to paragraph list"""
         # Decode HTML entities. Labels without html=1 are plain text, where "&nbsp;" stays as typed.
-        import html as html_module
         is_html = self.style_extractor.extract_style_value(style_str, "html") == "1"
         if is_html or "&lt;" in text_raw or "&gt;" in text_raw or "&amp;" in text_raw:
             text_raw = html_module.unescape(text_raw)

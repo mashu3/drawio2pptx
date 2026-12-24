@@ -8,7 +8,7 @@ This document provides a detailed checklist of implemented and planned features 
 
 - [x] Load drawio files (.drawio / .xml)
 - [x] Output to PowerPoint files (.pptx)
-- [ ] Support for compressed drawio files (.drawio)
+- [x] Support for compressed drawio files (.drawio)
 - [ ] Support for encrypted drawio files
 
 ### Diagram Processing
