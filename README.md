@@ -128,6 +128,7 @@ drawio2pptx supports AWS Architecture Icons for draw.io shapes. When a draw.io f
 
 - **[MKAbuMattar/aws-icons](https://github.com/MKAbuMattar/aws-icons)** — Official AWS Architecture Icons (npm package, CDN)
 - **[weibeld/aws-icons-svg](https://github.com/weibeld/aws-icons-svg)** — AWS Icons SVG (raw GitHub)
+- **[jgraph/drawio](https://github.com/jgraph/drawio/tree/v31.4.5)** — draw.io AWS stencil definitions (`aws4.xml`, pinned to v31.4.5)
 
 **Note**: Icon images are subject to the licenses and terms of their respective sources. drawio2pptx is not affiliated with AWS or any of the icon source repositories.
 
