@@ -916,11 +916,6 @@ class DrawIOLoader:
 
         style = self._build_style_for_shape_cell(cell, mgm_root, w, h, word_wrap)
         style_values = self.style_extractor.extract_style_values(style_str)
-        style.container_text_padding = (
-            (shape_type or "").startswith("mxgraph.aws4.group")
-            or style_values.get("verticalAlign", "").lower() == "top"
-        )
-        
         # Extract image data
         image_data = self._extract_image_data(style_str)
         

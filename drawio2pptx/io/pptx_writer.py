@@ -28,7 +28,6 @@ from ..config import (
     DRAWIO_LABEL_SPACING_PX,
     MAX_SLIDE_SIZE_PX,
     PARALLELOGRAM_SKEW,
-    SWIMLANE_DEFAULT_PADDING_PX,
     ConversionConfig,
     default_config,
 )
@@ -243,30 +242,15 @@ class PPTXWriter:
 
         # Set text (inside the shape when not flipped and not next to it)
         if shape.text and not shape_is_flipped and not label_outside:
-            margin_overrides, text_direction = self._get_text_options(shape)
-            if margin_overrides is None and bool(getattr(shape.style, "container_text_padding", False)):
-                # Containers tend to have top-aligned labels; ensure small inner padding
-                # so text does not stick to the border.
-                first_para = shape.text[0] if shape.text else None
-                top_px = float(getattr(first_para, "spacing_top", 0.0) or 0.0)
-                left_px = float(getattr(first_para, "spacing_left", 0.0) or 0.0)
-                bottom_px = float(getattr(first_para, "spacing_bottom", 0.0) or 0.0)
-                right_px = float(getattr(first_para, "spacing_right", 0.0) or 0.0)
-                margin_overrides = (
-                    max(top_px, 6.0),
-                    max(left_px, 8.0),
-                    max(bottom_px, 2.0),
-                    max(right_px, 2.0),
-                )
+            margins, text_direction = self._get_text_options(shape)
             self._set_text_frame(
                 shp.text_frame,
                 shape.text,
                 default_highlight_color=shape.style.label_background_color,
                 word_wrap=shape.style.word_wrap,
-                margin_overrides_px=margin_overrides,
+                margin_overrides_px=margins,
                 text_direction=text_direction,
                 clip_overflow=bool(getattr(shape.style, "clip_text", False)),
-                shape_height_px=shape.h,
             )
         
         # If shape has an image, make the shape completely invisible (no fill, no stroke)
@@ -360,16 +344,15 @@ class PPTXWriter:
         )
 
         # Apply the same paragraph formatting (reuse swimlane margin/direction when applicable).
-        margin_overrides, text_direction = self._get_text_options(shape)
+        margins, text_direction = self._get_text_options(shape)
         self._set_text_frame(
             tb.text_frame,
             shape.text,
             default_highlight_color=shape.style.label_background_color,
             word_wrap=shape.style.word_wrap,
-            margin_overrides_px=margin_overrides,
+            margin_overrides_px=margins,
             text_direction=text_direction,
             clip_overflow=bool(getattr(shape.style, "clip_text", False)),
-            shape_height_px=shape.h,
         )
 
         return tb
@@ -383,26 +366,15 @@ class PPTXWriter:
             px_to_emu(shape.w), px_to_emu(shape.h),
             f"drawio2pptx:shape-label:{shape.id}" if shape.id else None,
         )
-        first = shape.text[0]
-        try:
-            spacing = float(shape.style_values.get("spacing", DRAWIO_LABEL_SPACING_PX))
-        except ValueError:
-            spacing = DRAWIO_LABEL_SPACING_PX
         # The label of an image goes right below it, even if the style centers it on the image
         below_image = side_y > 0 and shape.style.vertical_label_position != "bottom"
-        vertical_align = "top" if below_image else first.vertical_align
+        vertical_align = "top" if below_image else shape.text[0].vertical_align
         self._set_text_frame(
             textbox.text_frame,
             shape.text,
             default_highlight_color=shape.style.label_background_color,
             word_wrap=shape.style.word_wrap,
-            margin_overrides_px=(
-                spacing + (first.spacing_top or 0.0) + (DRAWIO_LABEL_EXTRA_TOP_PX if vertical_align == "top" else 0.0),
-                spacing + (first.spacing_left or 0.0),
-                spacing + (first.spacing_bottom or 0.0)
-                + (DRAWIO_LABEL_EXTRA_BOTTOM_PX if vertical_align == "bottom" else 0.0),
-                spacing + (first.spacing_right or 0.0),
-            ),
+            margin_overrides_px=self._get_label_margins(shape, vertical_align),
             vertical_align=vertical_align,
         )
         return textbox
@@ -508,46 +480,38 @@ class PPTXWriter:
             if not has_shadow:
                 self._disable_shadow_xml(shp)
 
-    def _get_text_options(self, shape: ShapeElement) -> Tuple[Optional[Tuple[float, float, float, float]], Optional[str]]:
-        """Return (margin_overrides_px, text_direction); None keeps the default."""
+    @staticmethod
+    def _get_label_margins(shape: ShapeElement, vertical_align: Optional[str]) -> Tuple[float, float, float, float]:
+        """Space (top, left, bottom, right) in px that draw.io leaves around a label."""
+        if shape.style_values.get("overflow") in ("fill", "width"):
+            return (0.0, 0.0, 0.0, 0.0)
         try:
-            if not getattr(shape.style, "is_swimlane", False):
-                # horizontal=0 turns the label counterclockwise
-                return None, "vert270" if shape.style_values.get("horizontal") == "0" else None
-            start_size = float(getattr(shape.style, "swimlane_start_size", 0.0) or 0.0)
-            if start_size <= 0 or not shape.text:
-                return None, None
-            first_para = shape.text[0]
-            base_top = first_para.spacing_top if first_para.spacing_top is not None else 0.0
-            base_left = first_para.spacing_left if first_para.spacing_left is not None else 0.0
-            base_bottom = first_para.spacing_bottom if first_para.spacing_bottom is not None else 0.0
-            base_right = first_para.spacing_right if first_para.spacing_right is not None else 0.0
-            # Apply default inner padding for header when draw.io did not specify spacing (box looks flush otherwise)
-            pad = SWIMLANE_DEFAULT_PADDING_PX
-            if base_top == 0 and base_left == 0 and base_right == 0:
-                base_top = pad
-                base_left = pad
-                base_right = pad
-            if getattr(shape.style, "swimlane_horizontal", False):
-                margin_overrides = (
-                    base_top,
-                    base_left,
-                    max(shape.h - start_size + base_bottom, 0.0),
-                    base_right,
-                )
-                return margin_overrides, None
-            text_direction = "vert270"
-            margin_overrides = (
-                base_top,
-                base_left,
-                base_bottom,
-                max(shape.w - start_size + base_right, 0.0),
-            )
-            return margin_overrides, text_direction
-        except Exception as e:
-            if self.logger:
-                self.logger.debug(f"Failed to compute swimlane text options: {e}")
-            return None, None
+            spacing = float(shape.style_values.get("spacing", DRAWIO_LABEL_SPACING_PX))
+        except ValueError:
+            spacing = DRAWIO_LABEL_SPACING_PX
+        first = shape.text[0]
+        # Text may be a little wider in PowerPoint. Use the default space, except on the side the
+        # text is aligned to, so that lines do not wrap earlier than in draw.io.
+        reserve = max(spacing - DRAWIO_LABEL_SPACING_PX, 0.0)
+        return (
+            spacing + (first.spacing_top or 0.0) + (DRAWIO_LABEL_EXTRA_TOP_PX if vertical_align == "top" else 0.0),
+            (spacing if first.align == "left" else reserve) + (first.spacing_left or 0.0),
+            spacing + (first.spacing_bottom or 0.0)
+            + (DRAWIO_LABEL_EXTRA_BOTTOM_PX if vertical_align == "bottom" else 0.0),
+            (spacing if first.align == "right" else reserve) + (first.spacing_right or 0.0),
+        )
+
+    def _get_text_options(self, shape: ShapeElement) -> Tuple[Tuple[float, float, float, float], Optional[str]]:
+        """Return (margins_px, text_direction) of a label inside its shape."""
+        top, left, bottom, right = self._get_label_margins(shape, shape.text[0].vertical_align)
+        start_size = float(shape.style.swimlane_start_size or 0.0)
+        if not shape.style.is_swimlane or start_size <= 0:
+            # horizontal=0 turns the label counterclockwise
+            return (top, left, bottom, right), "vert270" if shape.style_values.get("horizontal") == "0" else None
+        # The title of a swimlane stays in its header
+        if shape.style.swimlane_horizontal:
+            return (top, left, max(shape.h - start_size, 0.0) + bottom, right), None
+        return (top, left, bottom, max(shape.w - start_size, 0.0) + right), "vert270"
 
     def _apply_shape_transform(self, shp, shape: ShapeElement) -> None:
         """Apply shape rotation/flip from the intermediate model to the PPTX shape."""
@@ -1429,10 +1393,6 @@ class PPTXWriter:
             ET.SubElement(properties, _a("buFont"), typeface="Arial")
             ET.SubElement(properties, _a("buChar"), char="•")
 
-    # Height (px) below which a shape is treated as a "row cell" (e.g. class diagram row).
-    # For such cells, verticalAlign=top is overridden to middle so text is vertically centered.
-    _ROW_CELL_HEIGHT_THRESHOLD_PX = 40.0
-
     def _set_text_frame(
         self,
         text_frame,
@@ -1442,7 +1402,6 @@ class PPTXWriter:
         margin_overrides_px: Optional[Tuple[float, float, float, float]] = None,
         text_direction: Optional[str] = None,
         clip_overflow: bool = False,
-        shape_height_px: Optional[float] = None,
         vertical_align: Optional[str] = None,
     ):
         """Set text frame. vertical_align overrides the one of the text."""
@@ -1498,13 +1457,6 @@ class PPTXWriter:
             "bottom": (MSO_ANCHOR.BOTTOM, 'b'),
         }
         vertical_align = vertical_align or first_para.vertical_align or "middle"
-        # For short row cells (e.g. class diagram rows), use middle so text is vertically centered
-        if (
-            shape_height_px is not None
-            and shape_height_px <= self._ROW_CELL_HEIGHT_THRESHOLD_PX
-            and vertical_align == "top"
-        ):
-            vertical_align = "middle"
         saved_vertical_anchor, anchor_value = VERTICAL_ALIGN_MAP.get(
             vertical_align, (MSO_ANCHOR.MIDDLE, 'ctr')
         )

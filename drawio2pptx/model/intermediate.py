@@ -104,8 +104,6 @@ class Style:
     # Side of the shape the label is on: labelPosition=left/center/right, verticalLabelPosition=top/middle/bottom
     label_position: Optional[str] = None
     vertical_label_position: Optional[str] = None
-    # Keep a small inner padding around labels of containers (top-aligned labels).
-    container_text_padding: bool = False
 
 
 @dataclass

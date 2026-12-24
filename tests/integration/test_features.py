@@ -170,12 +170,17 @@ def find_label(slide):
     return next(s for s in slide.shapes if s.has_text_frame and s.text_frame.text == "Text")
 
 
+def margins(shape) -> tuple:
+    frame = shape.text_frame
+    return tuple(m / 9525 for m in (frame.margin_left, frame.margin_top, frame.margin_right, frame.margin_bottom))
+
+
 @pytest.mark.parametrize("position, box, anchor, insets", [
-    ("labelPosition=right;verticalLabelPosition=middle;align=left;spacingLeft=20;", (160, 40), "ctr", (22, 2, 2, 2)),
-    ("labelPosition=left;align=right;", (-80, 40), "ctr", (2, 2, 2, 2)),
-    ("verticalLabelPosition=top;verticalAlign=bottom;", (40, -20), "b", (2, 2, 2, 3)),
-    ("verticalLabelPosition=bottom;verticalAlign=top;spacing=5;", (40, 100), "t", (5, 10, 5, 5)),
-    ("labelPosition=right;verticalLabelPosition=bottom;verticalAlign=top;", (160, 100), "t", (2, 7, 2, 2)),
+    ("labelPosition=right;verticalLabelPosition=middle;align=left;spacingLeft=20;", (160, 40), "ctr", (22, 2, 0, 2)),
+    ("labelPosition=left;align=right;", (-80, 40), "ctr", (0, 2, 2, 2)),
+    ("verticalLabelPosition=top;verticalAlign=bottom;", (40, -20), "b", (0, 2, 0, 3)),
+    ("verticalLabelPosition=bottom;verticalAlign=top;spacing=5;", (40, 100), "t", (3, 10, 3, 5)),
+    ("labelPosition=right;verticalLabelPosition=bottom;verticalAlign=top;", (160, 100), "t", (0, 7, 0, 2)),
 ])
 @pytest.mark.parametrize("shape", ["ellipse;", f"shape=image;image={PIXEL};", "triangle;flipH=1;"])
 def test_label_next_to_shape(convert, shape, position, box, anchor, insets):
@@ -184,10 +189,8 @@ def test_label_next_to_shape(convert, shape, position, box, anchor, insets):
     label = find_label(slide)
     assert (label.left / 9525 - 300, label.top / 9525 - 300) == box
     assert (label.width / 9525, label.height / 9525) == (120, 60)
-    frame = label.text_frame
-    margins = (frame.margin_left, frame.margin_top, frame.margin_right, frame.margin_bottom)
-    assert tuple(margin / 9525 for margin in margins) == insets
-    assert frame._txBody.bodyPr.get("anchor") == anchor
+    assert margins(label) == insets
+    assert label.text_frame._txBody.bodyPr.get("anchor") == anchor
 
 
 @pytest.mark.parametrize("position", ["", "labelPosition=center;verticalLabelPosition=middle;verticalAlign=middle;"])
@@ -219,3 +222,19 @@ def test_shapes_with_children_keep_their_place(convert):
     child = '<mxCell id="icon" vertex="1" parent="card"><mxGeometry x="5" y="5" width="20" height="20" as="geometry"/></mxCell>'
     slide = convert(child + vertex(id="panel") + vertex("container=1;", id="card") + vertex(id="last"))
     assert [shape.name.split(":")[-1] for shape in slide.shapes] == ["panel", "card", "icon", "last"]
+
+
+# ---- space around labels ----
+@pytest.mark.parametrize("style, expected", [
+    ("", (0, 2, 0, 2)),
+    ("align=left;verticalAlign=top;", (2, 7, 0, 2)),
+    ("align=right;verticalAlign=bottom;", (0, 2, 2, 3)),
+    ("align=left;verticalAlign=top;spacing=10;spacingLeft=40;spacingTop=-4;", (50, 11, 8, 10)),
+    ("spacing=x;", (0, 2, 0, 2)),
+    ("overflow=fill;spacing=10;", (0, 0, 0, 0)),
+    ("swimlane;startSize=20;", (0, 2, 0, 42)),  # the title stays in the header
+    ("swimlane;startSize=20;horizontal=0;", (0, 2, 100, 2)),
+])
+def test_space_around_label(convert, style, expected):
+    """spacing and spacingTop etc. add up, and draw.io adds 5 px at the top and 1 px at the bottom."""
+    assert margins(find_label(convert(vertex(style, "Text")))) == expected
