@@ -19,6 +19,8 @@ class TextRun:
     bold: bool = False
     italic: bool = False
     underline: bool = False
+    strike: bool = False
+    baseline: int = 0  # Superscript (positive) or subscript (negative), in percent of the font size
     link: Optional[str] = None  # Hyperlink URL
 
 
@@ -33,7 +35,9 @@ class TextParagraph:
     spacing_bottom: Optional[float] = None  # px
     spacing_right: Optional[float] = None  # px
     line_spacing: Optional[float] = None
-    bullet_style: Optional[str] = None  # Bullet style
+    bullet_style: Optional[str] = None  # 'bullet' or 'number' for the first line of a list item
+    bullet_number: int = 1  # Number of the item, for 'number'
+    list_level: int = 0  # Nesting depth, 0 outside lists
     # Paragraph spacing (PowerPoint paragraph spacing) in points.
     # Used to emulate HTML block element margins (e.g., <h1> ... </h1> followed by <p> ...).
     space_before_pt: Optional[float] = None

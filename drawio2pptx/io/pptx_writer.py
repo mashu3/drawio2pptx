@@ -1447,6 +1447,7 @@ class PPTXWriter:
         default_highlight_color: Optional[RGBColor] = None,
     ) -> None:
         """Add paragraphs and runs to a text frame (after clear). Sets spacing, alignment, font, color, highlight."""
+        previous, list_start = None, 1
         for para_data in paragraphs:
             p = text_frame.add_paragraph()
             try:
@@ -1463,6 +1464,17 @@ class PPTXWriter:
                 p.line_spacing = 1.0
             HORIZONTAL_ALIGN_MAP = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT}
             p.alignment = HORIZONTAL_ALIGN_MAP.get(para_data.align or "center", PP_ALIGN.CENTER)
+            if para_data.list_level:
+                # PowerPoint counts on while neighbouring items have the same start number
+                follows = (
+                    previous is not None
+                    and (previous.bullet_style, previous.list_level, previous.bullet_number + 1)
+                    == (para_data.bullet_style, para_data.list_level, para_data.bullet_number)
+                )
+                if not follows:
+                    list_start = para_data.bullet_number
+                self._set_bullet_xml(p, para_data, list_start)
+            previous = para_data
             for run_data in para_data.runs:
                 run = p.add_run()
                 run.text = run_data.text
@@ -1480,12 +1492,33 @@ class PPTXWriter:
                 run.font.bold = run_data.bold
                 run.font.italic = run_data.italic
                 run.font.underline = run_data.underline
+                if run_data.strike:
+                    run.font._element.set("strike", "sngStrike")
+                if run_data.baseline:
+                    run.font._element.set("baseline", str(run_data.baseline * 1000))
                 if run_data.font_color:
                     self._set_font_color_xml(run, run_data.font_color)
                 else:
                     self._set_font_color_xml(run, RGBColor(0, 0, 0))
                 if default_highlight_color is not None:
                     self._set_highlight_color_xml(run, default_highlight_color)
+
+    @staticmethod
+    def _set_bullet_xml(paragraph, para_data: TextParagraph, start: int) -> None:
+        """Indent a line of a list and add its bullet or number. Call it after setting the spacing."""
+        properties = paragraph._p.get_or_add_pPr()
+        indent = int(px_to_emu(18))
+        properties.set("marL", str(indent * para_data.list_level))
+        if para_data.bullet_style:
+            properties.set("indent", str(-indent))
+        if para_data.bullet_style == "number":
+            ET.SubElement(properties, _a("buFont"), typeface="+mj-lt")
+            number = ET.SubElement(properties, _a("buAutoNum"), type="arabicPeriod")
+            if start != 1:
+                number.set("startAt", str(start))
+        elif para_data.bullet_style:
+            ET.SubElement(properties, _a("buFont"), typeface="Arial")
+            ET.SubElement(properties, _a("buChar"), char="•")
 
     # Height (px) below which a shape is treated as a "row cell" (e.g. class diagram row).
     # For such cells, verticalAlign=top is overridden to middle so text is vertically centered.

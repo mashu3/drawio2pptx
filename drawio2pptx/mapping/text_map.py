@@ -22,6 +22,9 @@ _BLOCK_TAGS = {
 # Heading sizes relative to the label font size (HTML defaults).
 _HEADING_SCALE = {"h1": 2.00, "h2": 1.50, "h3": 1.17, "h4": 1.00, "h5": 0.83, "h6": 0.67}
 
+# Position of superscript and subscript in percent of the font size (PowerPoint defaults).
+_BASELINES = {"sup": 30, "sub": -25}
+
 # Whitespace that HTML collapses. A non-breaking space is not part of it.
 _COLLAPSIBLE_SPACE = re.compile(r"[ \t\r\n\f]+")
 
@@ -33,6 +36,8 @@ class _ParagraphBuilder:
         self.base = base
         self.paragraphs: List[TextParagraph] = []
         self._runs: List[TextRun] = []
+        self._lists: List[dict] = []  # Open <ul> and <ol> elements, outermost first
+        self._bullet: Optional[dict] = None  # Bullet of a list item without text yet
 
     def add_text(self, text: Optional[str], style: TextRun) -> None:
         text = _COLLAPSIBLE_SPACE.sub(" ", text or "")
@@ -47,7 +52,16 @@ class _ParagraphBuilder:
         runs = [run for run in self._runs if run.text]
         self._runs = []
         if runs or keep_empty:
-            self.paragraphs.append(TextParagraph(runs=runs or [replace(self.base, text="")], space_after_pt=space_after_pt))
+            paragraph = TextParagraph(
+                runs=runs or [replace(self.base, text="")],
+                space_after_pt=space_after_pt,
+                list_level=len(self._lists),
+            )
+            if self._bullet:
+                paragraph.bullet_style = self._bullet["style"]
+                paragraph.bullet_number = self._bullet["number"]
+                self._bullet = None
+            self.paragraphs.append(paragraph)
 
     def walk(self, elem, parent: TextRun) -> None:
         """Add the content of an element, which inherits the style of its parent."""
@@ -56,6 +70,9 @@ class _ParagraphBuilder:
             elem, "", parent.font_color, parent.font_family, parent.font_size, parent.font_color,
             parent.bold, parent.italic, parent.underline, self.base.font_family,
         )
+        decoration = elem.get("style", "").lower().replace(" ", "")
+        style.strike = parent.strike or tag in ("s", "strike", "del") or "line-through" in decoration
+        style.baseline = _BASELINES.get(tag, parent.baseline)
         space_after = None
         if tag in _HEADING_SCALE:
             style.bold = True
@@ -66,6 +83,11 @@ class _ParagraphBuilder:
 
         if tag in _BLOCK_TAGS:
             self.end_line()
+        if tag in ("ul", "ol"):
+            self._lists.append({"style": "number" if tag == "ol" else "bullet", "number": 0})
+        elif tag == "li" and self._lists:
+            self._lists[-1]["number"] += 1
+            self._bullet = dict(self._lists[-1])
         self.add_text(elem.text, style)
         for child in elem:
             if child.tag == "br":
@@ -77,6 +99,9 @@ class _ParagraphBuilder:
             self.add_text(child.tail, style)
         if tag in _BLOCK_TAGS:
             self.end_line(space_after_pt=space_after)
+        if tag in ("ul", "ol"):
+            self._lists.pop()
+            self._bullet = None
 
 
 def html_to_paragraphs(html_text: str, default_font_color: RGBColor = None,

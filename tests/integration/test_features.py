@@ -79,3 +79,37 @@ def test_opacity_of_gradients_connectors_and_images(convert):
 def test_vertical_text(convert):
     assert find(convert(vertex("horizontal=0;", "x")), "//a:bodyPr/@vert") == ["vert270"]
     assert find(convert(vertex("horizontal=1;", "x")), "//a:bodyPr/@vert") == []
+
+
+@pytest.mark.parametrize("label, attribute, value", [
+    ("<s>x</s>", "strike", "sngStrike"),
+    ('<span style="text-decoration: line-through">x</span>', "strike", "sngStrike"),
+    ("<sup><b>x</b></sup>", "baseline", "30000"),
+    ("<sub>x</sub>", "baseline", "-25000"),
+])
+def test_text_decoration(convert, label, attribute, value):
+    slide = convert(vertex("html=1;", f"a {label}"))
+    assert [run.get(attribute) for run in find(slide, "//a:rPr")] == [None, value]
+
+
+def test_strikethrough_of_the_whole_label(convert):
+    assert find(convert(vertex("fontStyle=8;", "x")), "//a:rPr/@strike") == ["sngStrike"]
+    assert find(convert(vertex("html=1;fontStyle=8;", "<b>x</b>")), "//a:rPr/@strike") == ["sngStrike"]
+
+
+def test_lists(convert):
+    slide = convert(vertex("html=1;", (
+        "Title<ul><li>one</li><li>two<ol><li>first</li><li>second</li></ol></li></ul>"
+        "<ol><li>a<br>more</li><li>b</li></ol>"
+    )))
+    lines = []
+    for paragraph in find(slide, "//a:p"):
+        properties = paragraph.pPr
+        bullet = properties.xpath("a:buChar/@char") or properties.xpath("a:buAutoNum/@startAt") or (
+            ["1"] if properties.xpath("a:buAutoNum") else [""]
+        )
+        lines.append(("".join(paragraph.xpath("a:r/a:t/text()")), bullet[0], int(properties.get("marL", 0)) // 171450))
+    assert lines == [
+        ("Title", "", 0), ("one", "•", 1), ("two", "•", 1), ("first", "1", 2), ("second", "1", 2),
+        ("a", "1", 1), ("more", "", 1), ("b", "2", 1),
+    ]

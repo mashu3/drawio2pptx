@@ -153,9 +153,9 @@ This document provides a detailed checklist of implemented and planned features 
 - [x] Bold (bold / fontStyle=1)
 - [x] Italic (italic / fontStyle=2)
 - [x] Underline (underline / fontStyle=4)
-- [ ] Strikethrough
-- [ ] Superscript
-- [ ] Subscript
+- [x] Strikethrough
+- [x] Superscript
+- [x] Subscript
 - [ ] Letter spacing (letterSpacing)
 - [ ] Text transformation (uppercase/lowercase)
 
@@ -168,8 +168,8 @@ This document provides a detailed checklist of implemented and planned features 
 - [ ] Line spacing adjustment (lineSpacing)
 - [ ] Paragraph spacing (paragraphSpacing)
 - [ ] Indentation (indent)
-- [ ] Bullet points (listStyle)
-- [ ] Numbered lists
+- [x] Bullet points (listStyle)
+- [x] Numbered lists
 
 ### Text Color
 

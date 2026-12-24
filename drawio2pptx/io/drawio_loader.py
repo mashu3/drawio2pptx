@@ -178,6 +178,7 @@ class StyleExtractor:
         0: 'bold',
         1: 'italic',
         2: 'underline',
+        3: 'strike',
     }
     
     def __init__(self, color_parser: Optional[ColorParser] = None, logger: Optional[ConversionLogger] = None):
@@ -237,9 +238,9 @@ class StyleExtractor:
             font_style_str: Font style string (integer as string)
         
         Returns:
-            Dictionary with 'bold', 'italic', 'underline' keys
+            Dictionary with 'bold', 'italic', 'underline', 'strike' keys
         """
-        result = {'bold': False, 'italic': False, 'underline': False}
+        result = dict.fromkeys(self._FONT_STYLE_BITS.values(), False)
         if font_style_str:
             try:
                 font_style_int = int(font_style_str) if font_style_str.isdigit() else 0
@@ -2420,7 +2421,8 @@ class DrawIOLoader:
                     font_color=font_color,
                     bold=bold,
                     italic=italic,
-                    underline=underline
+                    underline=underline,
+                    strike=font_style_flags['strike'],
                 )],
                 align=align.lower() if align else None,
                 vertical_align=vertical_align.lower() if vertical_align else None,
@@ -2480,6 +2482,7 @@ class DrawIOLoader:
                     run.italic = True
                 if not run.underline and default_font_style_flags['underline']:
                     run.underline = True
+                run.strike = run.strike or default_font_style_flags['strike']
         
         # Set paragraph alignment information
         # Mapping: style key -> (para attribute, extractor method, transform function)
