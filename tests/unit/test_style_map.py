@@ -51,7 +51,7 @@ def test_map_arrow_type_none_string():
 def test_map_arrow_type_valid():
     """Test map_arrow_type with valid arrow types"""
     result = map_arrow_type("classic")
-    assert result == ("triangle", "med", "med")
+    assert result == ("stealth", "med", "med")
     
     result = map_arrow_type("oval")
     assert result == ("oval", "med", "med")
@@ -63,7 +63,7 @@ def test_map_arrow_type_valid():
 def test_map_arrow_type_case_insensitive():
     """Test map_arrow_type is case insensitive"""
     result = map_arrow_type("CLASSIC")
-    assert result == ("triangle", "med", "med")
+    assert result == ("stealth", "med", "med")
 
 
 def test_map_arrow_type_invalid():
@@ -120,13 +120,13 @@ def test_map_arrow_type_with_size_none_arrow():
 def test_map_arrow_type_with_size_no_size():
     """Test map_arrow_type_with_size without size override"""
     result = map_arrow_type_with_size("classic", None)
-    assert result == ("triangle", "med", "med")
+    assert result == ("stealth", "med", "med")
 
 
 def test_map_arrow_type_with_size_with_override():
     """Test map_arrow_type_with_size with size override"""
     result = map_arrow_type_with_size("classic", 6.0)
-    assert result == ("triangle", "sm", "sm")
+    assert result == ("stealth", "sm", "sm")
     
     result = map_arrow_type_with_size("oval", 8.0)
     assert result == ("oval", "med", "med")

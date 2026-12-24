@@ -17,7 +17,7 @@ def test_conversion_config_default():
     assert config.scale_policy == 'none'
     assert config.margin_x == 0.0
     assert config.margin_y == 0.0
-    assert config.dpi == 96.0
+    assert config.dpi == 192.0
     assert config.font_replacements == {}
     assert config.warn_unsupported_effects is True
     assert config.coordinate_tolerance == 0.1
@@ -85,7 +85,7 @@ def test_dash_pattern_map():
 
 def test_arrow_type_map():
     """Test ARROW_TYPE_MAP contains expected mappings"""
-    assert ARROW_TYPE_MAP['classic'] == ('triangle', 'med', 'med')
+    assert ARROW_TYPE_MAP['classic'] == ('stealth', 'med', 'med')
     assert ARROW_TYPE_MAP['oval'] == ('oval', 'med', 'med')
     assert ARROW_TYPE_MAP['none'] is None
 
