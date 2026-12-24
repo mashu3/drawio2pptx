@@ -35,5 +35,32 @@ def test_uml_actor_fills_only_the_head():
     assert {(0, 60), (30, 60), (0, 20), (30, 20)} <= set(corners(body))
 
 
+def test_uml_frame_fills_only_the_title():
+    tag, frame = draw("umlframe", 200, 300)
+    assert corners(tag) == [(0, 0), (60, 0), (60, 15), (50, 30), (0, 30)]
+    assert corners(frame) == [(60, 0), (200, 0), (200, 300), (0, 300), (0, 30)]
+    assert (tag.fill, frame.fill, frame.stroke) == (SHAPE_FILL, None, SHAPE_STROKE)
+
+
+def test_uml_frame_with_a_body_color():
+    body, tag, _ = draw("umlframe", 200, 300, swimlaneFillColor="#00ff00", width="80", height="40")
+    assert (body.fill.upper(), body.stroke) == ("00FF00", None)
+    assert (corners(tag)[2:4], tag.fill) == ([(80, 25), (70, 40)], SHAPE_FILL)
+
+
+@pytest.mark.parametrize("style, end, dashed", [
+    ({}, 40, True), ({"size": "50", "rounded": "1"}, 50, True), ({"lifelineDashed": "0"}, 40, False),
+])
+def test_uml_lifeline_is_a_box_with_a_line(style, end, dashed):
+    box, line = draw("umllifeline", 200, 300, **style)
+    assert max(y for _, y in corners(box)) == end
+    assert corners(line) == [(100, end), (100, 300)]
+    assert (box.dashed, line.dashed, line.fill) == (False, dashed, None)
+
+
+def test_uml_lifeline_without_room_for_the_line():
+    assert len(draw("umllifeline", 200, 30)) == 1
+
+
 def test_unknown_name():
     assert basic_shape("rectangle", {}, 10, 10) is None

@@ -73,6 +73,9 @@ class ShapeResolver:
                 if icon and self.library.find(icon) is None:
                     self._warn(shape, icon, f"Unknown icon '{icon}' was left out")
             return compose(self.library.find, shape.style_values, shape.w, shape.h)
+        if name == "umllifeline" and shape.style_values.get("participant"):
+            participant = shape.style_values["participant"]
+            self._warn(shape, participant, f"The '{participant}' of a lifeline was drawn as a box")
         stencil = basic_shape(name, shape.style_values, shape.w, shape.h)
         if stencil is None:
             stencil = self.library.find(name)

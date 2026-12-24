@@ -6,6 +6,7 @@ import pytest
 from lxml import etree as ET
 from PIL import Image
 from pptx import Presentation
+from pptx.enum.shapes import MSO_SHAPE_TYPE
 
 from drawio2pptx.io.drawio_loader import DrawIOLoader
 from drawio2pptx.io.pptx_writer import PPTXWriter
@@ -171,7 +172,8 @@ def test_line_breaks_need_a_place_to_break(convert, style, label, wrap):
 
 # ---- labels next to a shape ----
 def find_label(slide):
-    return next(s for s in slide.shapes if s.has_text_frame and s.text_frame.text == "Text")
+    shapes = [part for s in slide.shapes for part in (s.shapes if s.shape_type == MSO_SHAPE_TYPE.GROUP else [s])]
+    return next(s for s in shapes if s.has_text_frame and s.text_frame.text == "Text")
 
 
 def margins(shape) -> tuple:
