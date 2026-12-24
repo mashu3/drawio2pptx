@@ -5,7 +5,6 @@ from pptx import Presentation
 
 from drawio2pptx.io.drawio_loader import DrawIOLoader
 from drawio2pptx.io.pptx_writer import PPTXWriter
-from drawio2pptx.model.intermediate import ShapeElement
 
 NS = {
     "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
@@ -152,23 +151,3 @@ def test_curved_connectors(convert):
     slide = convert(edge("curved=1;", points))
     assert len(find(slide, "//a:custGeom//a:quadBezTo")) == 2
     assert find(slide, "//a:custGeom//a:lnTo") == []
-
-
-@pytest.mark.parametrize("direction, rel, expected", [
-    ("east", (1, 0.5), (100, 50)), ("east", (0, 0.5), (0, 50)), ("east", (0.5, 0), (50, 25)),
-    ("north", (0.5, 0), (50, 0)), ("north", (0, 0.5), (25, 50)), ("south", (0.5, 1), (50, 100)),
-    ("west", (0, 0.5), (0, 50)),
-])
-def test_connectors_end_on_the_sides_of_a_triangle(direction, rel, expected):
-    triangle = ShapeElement(x=0, y=0, w=100, h=100, shape_type="triangle", style_values={"direction": direction})
-    assert DrawIOLoader()._calculate_boundary_point(triangle, *rel, 0, 0) == pytest.approx(expected)
-
-
-@pytest.mark.parametrize("waypoint, vertical, expected", [
-    ((-50, 90), False, [(0, 20), (-50, 20), (-50, 220), (0, 220)]),  # beside both shapes
-    ((50, 120), True, [(0, 20), (0, 120), (0, 120), (0, 220)]),  # between them
-    ((50, 300), False, [(0, 20), (0, 300), (0, 300), (0, 220)]),  # below both
-])
-def test_waypoint_places_the_middle_of_an_elbow_connector(waypoint, vertical, expected):
-    source, target = ShapeElement(x=0, y=0, w=100, h=40), ShapeElement(x=0, y=200, w=100, h=40)
-    assert DrawIOLoader._build_elbow_points(source, target, (0, 20), (0, 220), waypoint, vertical) == expected

@@ -6,6 +6,7 @@ parsing of mxGraphModel → mxCell (vertex/edge), and style string parsing
 """
 import base64
 import html as html_module
+import math
 import re
 import zlib
 from pathlib import Path
@@ -23,7 +24,9 @@ from ..logger import ConversionLogger
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..mapping.color import ColorParser
 from ..mapping.text_map import html_to_paragraphs
-from ..config import PARALLELOGRAM_SKEW, ConversionConfig, default_config
+from ..config import ConversionConfig, default_config
+from ..geom.perimeter import Rect, anchor_point, perimeter_point
+from ..geom.routing import End, elbow_bends, orthogonal_bends, relation_bends, tidy, waypoint_bends
 
 def normalize_image_path(image_path: str) -> str:
     """
@@ -1039,19 +1042,18 @@ class DrawIOLoader:
 
     def _parse_connector_geometry(
         self, cell: ET.Element, mgm_root: ET.Element
-    ) -> tuple[List[tuple], Optional[tuple], Optional[tuple], List[tuple]]:
+    ) -> tuple[List[tuple], Optional[tuple], Optional[tuple]]:
         """
         Parse connector mxGeometry: waypoints, sourcePoint, targetPoint.
-        Returns (points_raw, source_point, target_point, points_for_ports) in absolute coordinates.
+        Returns (points_raw, source_point, target_point) in absolute coordinates.
         """
         points_raw: List[tuple] = []
-        points_for_ports: List[tuple] = []
         points_raw_offset_flags: List[bool] = []
         source_point: Optional[tuple] = None
         target_point: Optional[tuple] = None
         geo = cell.find(".//mxGeometry")
         if geo is None:
-            return (points_raw, source_point, target_point, points_for_ports)
+            return (points_raw, source_point, target_point)
         
         # First, parse sourcePoint and targetPoint (these can exist alongside Array[@as="points"])
         for point_elem in geo.findall("./mxPoint"):
@@ -1074,7 +1076,6 @@ class DrawIOLoader:
                 px = float(point_elem.attrib.get("x", "0") or 0)
                 py = float(point_elem.attrib.get("y", "0") or 0)
                 points_raw.append((px, py))
-                points_for_ports.append((px, py))
                 points_raw_offset_flags.append(False)
         else:
             for point_elem in geo.findall("./mxPoint"):
@@ -1085,11 +1086,9 @@ class DrawIOLoader:
                 py = float(point_elem.attrib.get("y", "0") or 0)
                 points_raw.append((px, py))
                 points_raw_offset_flags.append(False)
-                points_for_ports.append((px, py))
         parent_id = cell.attrib.get("parent")
         if parent_id and parent_id not in ("0", "1") and (points_raw or source_point or target_point):
             parent_x, parent_y = self._get_parent_coordinates(parent_id, mgm_root)
-            points_for_ports = [(px + parent_x, py + parent_y) for px, py in points_for_ports]
             if points_raw_offset_flags and len(points_raw_offset_flags) == len(points_raw):
                 points_raw = [
                     (px + parent_x, py + parent_y) if not is_off else (px, py)
@@ -1101,387 +1100,85 @@ class DrawIOLoader:
                 source_point = (source_point[0] + parent_x, source_point[1] + parent_y)
             if target_point:
                 target_point = (target_point[0] + parent_x, target_point[1] + parent_y)
-        return (points_raw, source_point, target_point, points_for_ports)
-
-    def _infer_port_side(self, rel_x: Optional[float], rel_y: Optional[float]) -> Optional[str]:
-        """
-        Infer which side a port points to (left/right/top/bottom).
-        Returns None when ambiguous (e.g. center).
-        """
-        if rel_x is None or rel_y is None:
-            return None
-        dx = abs(rel_x - 0.5)
-        dy = abs(rel_y - 0.5)
-        if dx < 1e-9 and dy < 1e-9:
-            return None
-        if dx >= dy:
-            return "right" if rel_x >= 0.5 else "left"
-        return "bottom" if rel_y >= 0.5 else "top"
-
-    def _snap_to_grid(self, val: float, grid_size: Optional[float]) -> float:
-        """Snap a coordinate to draw.io grid."""
-        if not grid_size:
-            return val
-        try:
-            if grid_size <= 0:
-                return val
-            return round(val / grid_size) * grid_size
-        except Exception:
-            return val
-
-    def _clamp01(self, val: Optional[float]) -> Optional[float]:
-        """Clamp value to [0, 1] or return None."""
-        if val is None:
-            return None
-        return max(0.0, min(1.0, val))
-
-    def _dir_for_port_side(self, side: Optional[str]) -> Optional[str]:
-        """Map port side to segment direction: left/right -> 'h', top/bottom -> 'v'."""
-        if side in ("left", "right"):
-            return "h"
-        if side in ("top", "bottom"):
-            return "v"
-        return None
-
-    def _are_shapes_horizontally_aligned(
-        self, source_shape: ShapeElement, target_shape: ShapeElement
-    ) -> bool:
-        """Return True when shapes are in the same row (vertical overlap) and one is left/right of the other."""
-        if not source_shape or not target_shape:
-            return False
-        # Vertical overlap: not (source bottom < target top or target bottom < source top)
-        src_bottom = source_shape.y + source_shape.h
-        tgt_bottom = target_shape.y + target_shape.h
-        if source_shape.y >= tgt_bottom or target_shape.y >= src_bottom:
-            return False
-        # One is left of the other (horizontal gap or overlap doesn't matter for "same row")
-        return True
-
-    def _ensure_orthogonal_route_respects_ports(
-        self,
-        pts: List[tuple],
-        exit_x: Optional[float],
-        exit_y: Optional[float],
-        entry_x: Optional[float],
-        entry_y: Optional[float],
-        grid_size: Optional[float],
-    ) -> List[tuple]:
-        """
-        Ensure an orthogonal connector polyline respects the exit/entry side direction.
-        When both ends require the same orientation, generate 2 bends (H-V-H or V-H-V).
-        If both directions are the same and the line is already almost straight, keep it straight.
-        """
-        if not pts or len(pts) != 2:
-            return pts
-        (sx, sy), (tx, ty) = pts
-        if sx == tx or sy == ty:
-            return pts
-        exit_side = self._infer_port_side(exit_x, exit_y)
-        entry_side = self._infer_port_side(entry_x, entry_y)
-        start_dir = self._dir_for_port_side(exit_side)
-        end_dir = self._dir_for_port_side(entry_side)
-        if start_dir is None or end_dir is None:
-            dx_ = abs(tx - sx)
-            dy_ = abs(ty - sy)
-            if dx_ >= dy_:
-                # Start/end sides are ambiguous: prefer horizontal–then–vertical route.
-                return [(sx, sy), (tx, sy), (tx, ty)]
-            # Prefer vertical–then–horizontal route.
-            return [(sx, sy), (sx, ty), (tx, ty)]
-        if start_dir == "h" and end_dir == "v":
-            # Left/right → top/bottom: horizontal–then–vertical.
-            return [(sx, sy), (tx, sy), (tx, ty)]
-        if start_dir == "v" and end_dir == "h":
-            # Top/bottom → left/right: vertical–then–horizontal.
-            return [(sx, sy), (sx, ty), (tx, ty)]
-        if start_dir == "h" and end_dir == "h":
-            # Both ends want horizontal exit/entry: use H–V–H with snapped middle X.
-            x_mid = self._snap_to_grid((sx + tx) / 2.0, grid_size)
-            if x_mid == sx:
-                x_mid = self._snap_to_grid(sx + (grid_size or 10.0), grid_size)
-            if x_mid == tx:
-                x_mid = self._snap_to_grid(tx - (grid_size or 10.0), grid_size)
-            return [(sx, sy), (x_mid, sy), (x_mid, ty), (tx, ty)]
-        if start_dir == "v" and end_dir == "v":
-            # Both ends want vertical exit/entry: use V–H–V with snapped middle Y.
-            y_mid = self._snap_to_grid((sy + ty) / 2.0, grid_size)
-            if y_mid == sy:
-                y_mid = self._snap_to_grid(sy + (grid_size or 10.0), grid_size)
-            if y_mid == ty:
-                y_mid = self._snap_to_grid(ty - (grid_size or 10.0), grid_size)
-            return [(sx, sy), (sx, y_mid), (tx, y_mid), (tx, ty)]
-        return pts
-
-    def _build_default_orthogonal_points(
-        self,
-        source_shape: ShapeElement,
-        target_shape: ShapeElement,
-        exit_dx: float,
-        exit_dy: float,
-        entry_dx: float,
-        entry_dy: float,
-    ) -> List[tuple]:
-        """
-        Build a default orthogonal polyline when draw.io doesn't store waypoints.
-        Evaluates HV and VH 1-bend patterns and picks the one that matches dominant axis.
-        """
-        sx_c = source_shape.x + source_shape.w / 2.0
-        sy_c = source_shape.y + source_shape.h / 2.0
-        tx_c = target_shape.x + target_shape.w / 2.0
-        ty_c = target_shape.y + target_shape.h / 2.0
-        dx_c = tx_c - sx_c
-        dy_c = ty_c - sy_c
-        eps_center = 1e-6
-        if abs(dy_c) <= eps_center:
-            exit_x = 1.0 if dx_c >= 0 else 0.0
-            exit_y = 0.5
-            entry_x = 0.0 if dx_c >= 0 else 1.0
-            entry_y = 0.5
-            p1 = self._calculate_boundary_point(source_shape, exit_x, exit_y, exit_dx, exit_dy)
-            p2 = self._calculate_boundary_point(target_shape, entry_x, entry_y, entry_dx, entry_dy)
-            return [p1, p2]
-        if abs(dx_c) <= eps_center:
-            exit_x = 0.5
-            exit_y = 1.0 if dy_c >= 0 else 0.0
-            entry_x = 0.5
-            entry_y = 0.0 if dy_c >= 0 else 1.0
-            p1 = self._calculate_boundary_point(source_shape, exit_x, exit_y, exit_dx, exit_dy)
-            p2 = self._calculate_boundary_point(target_shape, entry_x, entry_y, entry_dx, entry_dy)
-            return [p1, p2]
-        exit_a_x = 1.0 if tx_c >= sx_c else 0.0
-        exit_a_y = 0.5
-        entry_a_x = 0.5
-        entry_a_y = 1.0 if sy_c >= ty_c else 0.0
-        p1a = self._calculate_boundary_point(source_shape, exit_a_x, exit_a_y, exit_dx, exit_dy)
-        p2a = self._calculate_boundary_point(target_shape, entry_a_x, entry_a_y, entry_dx, entry_dy)
-        if p1a[0] == p2a[0] or p1a[1] == p2a[1]:
-            points_a = [p1a, p2a]
-            len_a = abs(p2a[0] - p1a[0]) + abs(p2a[1] - p1a[1])
-        else:
-            mid_a = (p2a[0], p1a[1])
-            points_a = [p1a, mid_a, p2a]
-            len_a = abs(mid_a[0] - p1a[0]) + abs(mid_a[1] - p1a[1]) + abs(p2a[0] - mid_a[0]) + abs(p2a[1] - mid_a[1])
-        exit_b_x = 0.5
-        exit_b_y = 1.0 if ty_c >= sy_c else 0.0
-        entry_b_x = 1.0 if sx_c >= tx_c else 0.0
-        entry_b_y = 0.5
-        p1b = self._calculate_boundary_point(source_shape, exit_b_x, exit_b_y, exit_dx, exit_dy)
-        p2b = self._calculate_boundary_point(target_shape, entry_b_x, entry_b_y, entry_dx, entry_dy)
-        if p1b[0] == p2b[0] or p1b[1] == p2b[1]:
-            points_b = [p1b, p2b]
-            len_b = abs(p2b[0] - p1b[0]) + abs(p2b[1] - p1b[1])
-        else:
-            mid_b = (p1b[0], p2b[1])
-            points_b = [p1b, mid_b, p2b]
-            len_b = abs(mid_b[0] - p1b[0]) + abs(mid_b[1] - p1b[1]) + abs(p2b[0] - mid_b[0]) + abs(p2b[1] - mid_b[1])
-        if abs(dx_c) > abs(dy_c):
-            return points_a
-        if abs(dy_c) > abs(dx_c):
-            return points_b
-        return points_a if len_a <= len_b else points_b
-
-    @staticmethod
-    def _build_elbow_points(
-        source: ShapeElement, target: ShapeElement, start: tuple, end: tuple, waypoint: tuple, vertical: bool,
-    ) -> List[tuple]:
-        """Route an elbow connector: its waypoint sets the position of the middle segment (mxEdgeStyle.ElbowConnector)."""
-        x, y = waypoint
-        beside = x < min(source.x, target.x) or x > max(source.x + source.w, target.x + target.w)
-        above_or_below = y < min(source.y, target.y) or y > max(source.y + source.h, target.y + target.h)
-        if not beside and (above_or_below or vertical):
-            return [start, (start[0], y), (end[0], y), end]
-        return [start, (x, start[1]), (x, end[1]), end]
+        return (points_raw, source_point, target_point)
 
     def _resolve_connector_points(
         self,
-        source_shape: ShapeElement,
-        target_shape: ShapeElement,
-        points_raw: List[tuple],
-        points_for_ports: List[tuple],
+        source: Optional[ShapeElement],
+        target: Optional[ShapeElement],
+        waypoints: List[tuple],
         source_point: Optional[tuple],
         target_point: Optional[tuple],
         style_str: str,
-        edge_style: str,
-        is_elbow_edge: bool,
-        grid_size: Optional[float],
     ) -> List[tuple]:
         """
-        Resolve connector geometry: hints, ports, boundary points, waypoints, and optional orthogonal adjustment.
-        Returns the final list of (x, y) points for the connector.
+        The path of a connector as draw.io draws it. An end without a shape stays at its point.
+
+        First come the ends that are fixed, then the bends, and last the ends that are free to
+        move along the outline of their shape, because these depend on the bends.
         """
-        exit_x_val = self.style_extractor.extract_style_float(style_str, "exitX")
-        exit_y_val = self.style_extractor.extract_style_float(style_str, "exitY")
-        entry_x_val = self.style_extractor.extract_style_float(style_str, "entryX")
-        entry_y_val = self.style_extractor.extract_style_float(style_str, "entryY")
-        exit_dx = self.style_extractor.extract_style_float(style_str, "exitDx", 0.0)
-        exit_dy = self.style_extractor.extract_style_float(style_str, "exitDy", 0.0)
-        entry_dx = self.style_extractor.extract_style_float(style_str, "entryDx", 0.0)
-        entry_dy = self.style_extractor.extract_style_float(style_str, "entryDy", 0.0)
+        values = self.style_extractor.extract_style_values(style_str)
 
-        hint_exit_x: Optional[float] = None
-        hint_exit_y: Optional[float] = None
-        hint_entry_x: Optional[float] = None
-        hint_entry_y: Optional[float] = None
-        if edge_style == "orthogonal" and not points_raw and source_point and target_point:
-            sxp, syp = source_point
-            txp, typ = target_point
-            align_tol = 1.0
-            dx_hint = abs(sxp - txp)
-            dy_hint = abs(syp - typ)
-            if not (dx_hint <= align_tol and dy_hint <= align_tol):
-                if dy_hint <= align_tol:
-                    y_hint = (syp + typ) / 2.0
-                    rel_exit_y = self._clamp01((y_hint - source_shape.y) / source_shape.h if source_shape.h else 0.5)
-                    rel_entry_y = self._clamp01((y_hint - target_shape.y) / target_shape.h if target_shape.h else 0.5)
-                    if (target_shape.x + target_shape.w / 2.0) >= (source_shape.x + source_shape.w / 2.0):
-                        hint_exit_x, hint_entry_x = 1.0, 0.0
-                    else:
-                        hint_exit_x, hint_entry_x = 0.0, 1.0
-                    hint_exit_y, hint_entry_y = rel_exit_y, rel_entry_y
-                elif dx_hint <= align_tol:
-                    x_hint = (sxp + txp) / 2.0
-                    rel_exit_x = self._clamp01((x_hint - source_shape.x) / source_shape.w if source_shape.w else 0.5)
-                    rel_entry_x = self._clamp01((x_hint - target_shape.x) / target_shape.w if target_shape.w else 0.5)
-                    if (target_shape.y + target_shape.h / 2.0) >= (source_shape.y + source_shape.h / 2.0):
-                        hint_exit_y, hint_entry_y = 1.0, 0.0
-                    else:
-                        hint_exit_y, hint_entry_y = 0.0, 1.0
-                    hint_exit_x, hint_entry_x = rel_exit_x, rel_entry_x
+        def number(key: str, default: Optional[float] = None) -> Optional[float]:
+            return self.style_extractor.extract_style_float(style_str, key, default)
 
-        exit_x: Optional[float] = None
-        exit_y: Optional[float] = None
-        entry_x: Optional[float] = None
-        entry_y: Optional[float] = None
+        fixed: List[Optional[tuple]] = []
+        for shape, point, name in ((source, source_point, "exit"), (target, target_point, "entry")):
+            rel_x, rel_y = number(f"{name}X"), number(f"{name}Y")
+            if shape is None:
+                fixed.append(point)
+            elif rel_x is None or rel_y is None:
+                fixed.append(None)
+            else:
+                fixed.append(anchor_point(
+                    shape, rel_x, rel_y, number(f"{name}Dx", 0.0), number(f"{name}Dy", 0.0),
+                    on_outline=values.get(f"{name}Perimeter") != "0",
+                ))
+        ends = [
+            End(Rect(shape.x, shape.y, shape.w, shape.h), point,
+                values.get(f"{name}PortConstraint") or shape.style_values.get("portConstraint", ""))
+            if shape is not None else End(None, point)
+            for shape, point, name in zip((source, target), fixed, ("source", "target"))
+        ]
 
-        if edge_style == "orthogonal" and not points_raw and exit_x_val is None and exit_y_val is None and entry_x_val is None and entry_y_val is None and not is_elbow_edge:
-            points = self._build_default_orthogonal_points(source_shape, target_shape, exit_dx, exit_dy, entry_dx, entry_dy)
+        edge_style = values.get("edgeStyle", "").lower()
+        orthogonal = any(name in edge_style for name in ("elbow", "orthogonal", "segment", "entityrelation"))
+        if "elbow" in edge_style:
+            bends = elbow_bends(*ends, waypoints[0] if waypoints else None, values.get("elbow") == "vertical")
+        elif orthogonal and waypoints:
+            bends = waypoint_bends(*ends, waypoints)
+        elif "entityrelation" in edge_style:
+            bends = relation_bends(*ends, stub=number("segment", 30.0))
+        elif orthogonal:
+            bends = orthogonal_bends(*ends, buffers=(
+                self._jetty_size(values, "source", "start"), self._jetty_size(values, "target", "end"),
+            ))
         else:
-            points = None
-            # Straight edge with no waypoints and no explicit ports: use line–rect intersection
-            # so arrows attach where the line naturally hits the shape (not forced to center/corner).
-            if (
-                edge_style != "orthogonal"
-                and not points_raw
-                and exit_x_val is None
-                and exit_y_val is None
-                and entry_x_val is None
-                and entry_y_val is None
-                and not is_elbow_edge
-            ):
-                natural = self._natural_connector_endpoints(source_shape, target_shape)
-                if natural is not None:
-                    points = [natural[0], natural[1]]
+            bends = list(waypoints)
 
-            if points is None:
-                used_elbow_ports = False
-                auto_exit_x, auto_exit_y, auto_entry_x, auto_entry_y = self._auto_determine_ports(
-                    source_shape, target_shape, points_for_ports
-                )
-                # Elbow (org-chart style): when no waypoints, use bottom→top center so lines don't cross.
-                # If shapes are horizontally aligned (same row), use horizontal ports for a straight line.
-                if is_elbow_edge and exit_x_val is None and exit_y_val is None and entry_x_val is None and entry_y_val is None:
-                    if self._are_shapes_horizontally_aligned(source_shape, target_shape):
-                        exit_x_val, exit_y_val = auto_exit_x, auto_exit_y
-                        entry_x_val, entry_y_val = auto_entry_x, auto_entry_y
-                        used_elbow_ports = False
-                    else:
-                        exit_x_val, exit_y_val = 0.5, 1.0   # bottom center
-                        entry_x_val, entry_y_val = 0.5, 0.0  # top center
-                        used_elbow_ports = True
-                if exit_x_val is None and hint_exit_x is not None:
-                    exit_x_val = hint_exit_x
-                if exit_y_val is None and hint_exit_y is not None:
-                    exit_y_val = hint_exit_y
-                if entry_x_val is None and hint_entry_x is not None:
-                    entry_x_val = hint_entry_x
-                if entry_y_val is None and hint_entry_y is not None:
-                    entry_y_val = hint_entry_y
-                exit_x = exit_x_val if exit_x_val is not None else auto_exit_x
-                exit_y = exit_y_val if exit_y_val is not None else auto_exit_y
-                entry_x = entry_x_val if entry_x_val is not None else auto_entry_x
-                entry_y = entry_y_val if entry_y_val is not None else auto_entry_y
+        path: List[Optional[tuple]] = [fixed[0], *bends, fixed[1]]
+        for index, neighbor, shape, other, name in (
+            (-1, -2, target, ends[0], "target"), (0, 1, source, ends[1], "source"),
+        ):
+            if path[index] is None:
+                spacing = number("perimeterSpacing", 0.0) + number(f"{name}PerimeterSpacing", 0.0)
+                towards = path[neighbor] or other.area.center
+                path[index] = perimeter_point(shape, towards, orthogonal, spacing)
+        return tidy(path)
 
-                if edge_style == "orthogonal" and points_for_ports and not is_elbow_edge:
-                    declared_exit = self._infer_port_side(exit_x, exit_y)
-                    implied_exit = self._infer_port_side(auto_exit_x, auto_exit_y)
-                    if implied_exit and declared_exit != implied_exit:
-                        exit_x, exit_y = auto_exit_x, auto_exit_y
-                    declared_entry = self._infer_port_side(entry_x, entry_y)
-                    implied_entry = self._infer_port_side(auto_entry_x, auto_entry_y)
-                    if implied_entry and declared_entry != implied_entry:
-                        entry_x, entry_y = auto_entry_x, auto_entry_y
-
-                if edge_style == "orthogonal" and points_for_ports and not is_elbow_edge:
-                    first_pt = points_for_ports[0]
-                    last_pt = points_for_ports[-1]
-                    exit_side = self._infer_port_side(exit_x, exit_y)
-                    entry_side = self._infer_port_side(entry_x, entry_y)
-                    if exit_side and source_shape.w and source_shape.h:
-                        if exit_side == "bottom":
-                            exit_x, exit_y = self._clamp01((first_pt[0] - source_shape.x) / source_shape.w), 1.0
-                        elif exit_side == "top":
-                            exit_x, exit_y = self._clamp01((first_pt[0] - source_shape.x) / source_shape.w), 0.0
-                        elif exit_side == "right":
-                            exit_x, exit_y = 1.0, self._clamp01((first_pt[1] - source_shape.y) / source_shape.h)
-                        else:
-                            exit_x, exit_y = 0.0, self._clamp01((first_pt[1] - source_shape.y) / source_shape.h)
-                    if entry_side and target_shape.w and target_shape.h:
-                        if entry_side == "bottom":
-                            entry_x, entry_y = self._clamp01((last_pt[0] - target_shape.x) / target_shape.w), 1.0
-                        elif entry_side == "top":
-                            entry_x, entry_y = self._clamp01((last_pt[0] - target_shape.x) / target_shape.w), 0.0
-                        elif entry_side == "right":
-                            entry_x, entry_y = 1.0, self._clamp01((last_pt[1] - target_shape.y) / target_shape.h)
-                        else:
-                            entry_x, entry_y = 0.0, self._clamp01((last_pt[1] - target_shape.y) / target_shape.h)
-
-                source_x, source_y = self._calculate_boundary_point(source_shape, exit_x, exit_y, exit_dx, exit_dy)
-                target_x, target_y = self._calculate_boundary_point(target_shape, entry_x, entry_y, entry_dx, entry_dy)
-                filtered = [p for p in points_raw if p != (0.0, 0.0)]
-                if not filtered:
-                    points = [(source_x, source_y), (target_x, target_y)]
-                else:
-                    if used_elbow_ports:
-                        # For elbow/org-chart style with ports, prefer a single-bend L-shape
-                        # between source and target (horizontal then vertical or vertical then
-                        # horizontal), instead of reproducing all waypoints from draw.io.
-                        #
-                        # This matches typical diagram expectations such as:
-                        #   - first go right (or left) from the source
-                        #   - then bend once and go up/down into the target.
-                        #
-                        # Decide orientation:
-                        # - If target is mostly to the left/right of source (common case),
-                        #   use H→V: (sx, sy) -> (tx, sy) -> (tx, ty)
-                        # - If target is mostly above/below but almost same X,
-                        #   use V→H: (sx, sy) -> (sx, ty) -> (tx, ty)
-                        dx_c = abs(target_x - source_x)
-                        dy_c = abs(target_y - source_y)
-                        if dx_c >= dy_c:
-                            # Horizontal first, then vertical (one visible bend).
-                            mid = (target_x, source_y)
-                            points = [(source_x, source_y), mid, (target_x, target_y)]
-                        else:
-                            # Vertical first, then horizontal (one visible bend).
-                            mid = (source_x, target_y)
-                            points = [(source_x, source_y), mid, (target_x, target_y)]
-                    elif is_elbow_edge:
-                        points = self._build_elbow_points(
-                            source_shape, target_shape, (source_x, source_y), (target_x, target_y), filtered[0],
-                            self.style_extractor.extract_style_value(style_str, "elbow") == "vertical",
-                        )
-                    else:
-                        points = [(source_x, source_y)] + list(filtered) + [(target_x, target_y)]
-
-        if edge_style == "orthogonal" and len(points) == 2:
-            try:
-                points = self._ensure_orthogonal_route_respects_ports(
-                    points, exit_x, exit_y, entry_x, entry_y, grid_size,
-                )
-            except Exception as e:
-                if self.logger:
-                    self.logger.debug(f"Failed to ensure orthogonal route respects ports: {e}")
-        return points
+    @staticmethod
+    def _jetty_size(values: Dict[str, str], end: str, marker: str) -> float:
+        """How far an orthogonal connector runs straight before its first bend."""
+        size = values.get(f"{end}JettySize", values.get("jettySize", "10"))
+        try:
+            if size != "auto":
+                return float(size)
+            arrow = values.get(f"{marker}Arrow", "none" if marker == "start" else "classic")
+            if arrow == "none":
+                return 20.0
+            return max(2, math.ceil((float(values.get(f"{marker}Size", 6)) + 10) / 10)) * 10.0
+        except ValueError:
+            return 10.0
 
     def _find_shape_at_point(self, point: tuple, shapes_dict: Dict[str, ShapeElement], tolerance: float = 20.0) -> Optional[str]:
         """
@@ -1524,15 +1221,18 @@ class DrawIOLoader:
 
         font_color = self.style_extractor.extract_font_color(cell)
         label_bg_color = self.style_extractor.extract_label_background_color(cell)
-        edge_style, is_elbow_edge = self._parse_connector_edge_style(style_str)
+        edge_style, _ = self._parse_connector_edge_style(style_str)
         style = self._build_connector_style(cell, mgm_root, style_str)
-        points_raw, source_point, target_point, points_for_ports = self._parse_connector_geometry(cell, mgm_root)
+        points_raw, source_point, target_point = self._parse_connector_geometry(cell, mgm_root)
         has_explicit_floating_endpoints = (
             (source_id is None or source_id == "")
             and (target_id is None or target_id == "")
             and source_point is not None
             and target_point is not None
         )
+
+        # Ends that only touch a shape are attached to it below, but the line stays where it was drawn
+        bound_source, bound_target = source_shape, target_shape
 
         # If target is missing but target_point exists, try to infer target from point coordinates
         # Check both None and empty string cases
@@ -1559,72 +1259,14 @@ class DrawIOLoader:
                 source_id = inferred_source_id
                 source_shape = shapes_dict.get(source_id)
 
-        # Floating edges (no source/target shapes) are stored with sourcePoint/targetPoint.
-        # Preserve their geometry and arrow styles even without bound shapes.
-        if not source_shape or not target_shape:
-            points: List[tuple] = []
-            if source_point and target_point:
-                points = [source_point]
-                if points_raw:
-                    points.extend(points_raw)
-                points.append(target_point)
-            elif points_raw and len(points_raw) >= 2:
-                points = list(points_raw)
-            else:
-                return None, []
-
-            connector = ConnectorElement(
-                id=connector_id,
-                source_id=source_id,
-                target_id=target_id,
-                points=points,
-                edge_style=edge_style,
-                style=style
+        if (bound_source or source_point) and (bound_target or target_point):
+            points = self._resolve_connector_points(
+                bound_source, bound_target, points_raw, source_point, target_point, style_str,
             )
-
-            # Extract label text (edge value)
-            labels: List[TextElement] = []
-            label_element = self._extract_connector_label(cell, connector, font_color, label_bg_color, style_str)
-            if label_element is not None:
-                labels.append(label_element)
-
-            # Edge labels can also be stored as child mxCell nodes (edgeLabel style).
-            if connector_id and mgm_root is not None:
-                try:
-                    child_cells = mgm_root.findall(f".//mxCell[@parent='{connector_id}']")
-                except Exception:
-                    child_cells = []
-                for label_cell in child_cells:
-                    if label_cell.attrib.get("vertex") != "1":
-                        continue
-                    style_val = label_cell.attrib.get("style", "") or ""
-                    is_edge_label = "edgeLabel" in style_val
-                    if not is_edge_label and label_cell.attrib.get("connectable") != "0":
-                        continue
-                    child_label = self._extract_edge_label_cell(
-                        label_cell=label_cell,
-                        connector=connector,
-                        default_font_color=font_color,
-                        default_label_bg_color=label_bg_color,
-                        source_shape=source_shape,
-                        target_shape=target_shape,
-                    )
-                    if child_label is not None:
-                        labels.append(child_label)
-
-            return connector, labels
-
-        grid_size = None
-        try:
-            if mgm_root is not None:
-                grid_size = float(mgm_root.attrib.get("gridSize", "0") or 0) or None
-        except Exception:
-            grid_size = None
-
-        points = self._resolve_connector_points(
-            source_shape, target_shape, points_raw, points_for_ports,
-            source_point, target_point, style_str, edge_style, is_elbow_edge, grid_size,
-        )
+        elif len(points_raw) >= 2:
+            points = list(points_raw)
+        else:
+            return None, []
 
         connector = ConnectorElement(
             id=connector_id,
@@ -1995,316 +1637,6 @@ class DrawIOLoader:
         height = max(len(lines) * float(font_size) * 1.4, float(font_size) * 1.2)
         return (width, height)
 
-    def _boundary_point_parallelogram(
-        self, shape: ShapeElement, rel_x: float, rel_y: float, base_x: float, base_y: float
-    ) -> tuple[float, float]:
-        """Connection point on parallelogram (or data shape) boundary; no exitDx/exitDy applied."""
-        skew = max(0.0, min(float(PARALLELOGRAM_SKEW), 0.49))
-        x0, y0, w, h = shape.x, shape.y, shape.w, shape.h
-        offset = max(0.0, min(skew * h, w * 0.49))
-        tl = (x0 + offset, y0)
-        tr = (x0 + w, y0)
-        br = (x0 + w - offset, y0 + h)
-        bl = (x0, y0 + h)
-
-        def _lerp(a: tuple, b: tuple, t: float) -> tuple:
-            return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
-
-        def _closest_on_segment(px: float, py: float, ax: float, ay: float, bx: float, by: float) -> tuple:
-            abx, aby = bx - ax, by - ay
-            apx, apy = px - ax, py - ay
-            denom = abx * abx + aby * aby
-            if denom <= 1e-12:
-                return (ax, ay)
-            t = (apx * abx + apy * aby) / denom
-            t = max(0.0, min(1.0, t))
-            return (ax + t * abx, ay + t * aby)
-
-        eps = 1e-9
-        if rel_x <= 0.0 + eps:
-            return _lerp(tl, bl, rel_y)
-        if rel_x >= 1.0 - eps:
-            return _lerp(tr, br, rel_y)
-        if rel_y <= 0.0 + eps:
-            return _lerp(tl, tr, rel_x)
-        if rel_y >= 1.0 - eps:
-            return _lerp(bl, br, rel_x)
-        poly = [tl, tr, br, bl]
-        best_x, best_y = poly[0]
-        best_d2 = float("inf")
-        for i in range(len(poly)):
-            ax, ay = poly[i]
-            bx, by = poly[(i + 1) % len(poly)]
-            cx, cy = _closest_on_segment(base_x, base_y, ax, ay, bx, by)
-            d2 = (base_x - cx) ** 2 + (base_y - cy) ** 2
-            if d2 < best_d2:
-                best_d2, best_x, best_y = d2, cx, cy
-        return (best_x, best_y)
-
-    def _boundary_point_rhombus(
-        self, shape: ShapeElement, base_x: float, base_y: float
-    ) -> tuple[float, float]:
-        """Connection point on rhombus boundary (scale from center to edge)."""
-        cx = shape.x + shape.w / 2
-        cy = shape.y + shape.h / 2
-        dx, dy = base_x - cx, base_y - cy
-        if shape.w <= 0:
-            return (base_x, base_y)
-        denom = (abs(dx) / (shape.w / 2)) + (abs(dy) / (shape.h / 2))
-        if denom > 0:
-            t = 1.0 / denom
-            return (cx + t * dx, cy + t * dy)
-        return (base_x, base_y)
-
-    def _boundary_point_triangle(
-        self, shape: ShapeElement, base_x: float, base_y: float
-    ) -> tuple[float, float]:
-        """Connection point on the boundary of a triangle (scale from center to edge)."""
-        cx, cy = shape.x + shape.w / 2, shape.y + shape.h / 2
-        dx, dy = base_x - cx, base_y - cy
-        if shape.w <= 0 or shape.h <= 0:
-            return (base_x, base_y)
-        # Distance towards the tip (along) and to the side, as fractions of half the size
-        along, side = {
-            "south": (dy / shape.h, dx / shape.w),
-            "west": (-dx / shape.w, dy / shape.h),
-            "north": (-dy / shape.h, dx / shape.w),
-        }.get(shape.style_values.get("direction"), (dx / shape.w, dy / shape.h))
-        # The base is where -2 * along = 1, the two sides are where 2 * along + 4 * |side| = 1
-        reach = max(-2 * along, 2 * along + 4 * abs(side))
-        if reach <= 0:
-            return (base_x, base_y)
-        return (cx + dx / reach, cy + dy / reach)
-
-    def _boundary_point_ellipse(
-        self, shape: ShapeElement, base_x: float, base_y: float
-    ) -> tuple[float, float]:
-        """Connection point on ellipse/circle boundary (scale from center to edge)."""
-        cx = shape.x + shape.w / 2
-        cy = shape.y + shape.h / 2
-        dx, dy = base_x - cx, base_y - cy
-        if shape.w <= 0 or shape.h <= 0:
-            return (base_x, base_y)
-        denom_sq = (dx / (shape.w / 2)) ** 2 + (dy / (shape.h / 2)) ** 2
-        if denom_sq > 0:
-            t = 1.0 / (denom_sq ** 0.5)
-            return (cx + t * dx, cy + t * dy)
-        return (base_x, base_y)
-
-    def _boundary_point_rect(
-        self, shape: ShapeElement, rel_x: float, rel_y: float, base_x: float, base_y: float
-    ) -> tuple[float, float]:
-        """Connection point on rectangle boundary (nearest edge for interior rel_x/rel_y)."""
-        if rel_x <= 0.0:
-            return (shape.x, base_y)
-        if rel_x >= 1.0:
-            return (shape.x + shape.w, base_y)
-        if rel_y <= 0.0:
-            return (base_x, shape.y)
-        if rel_y >= 1.0:
-            return (base_x, shape.y + shape.h)
-        dist_left = abs(base_x - shape.x)
-        dist_right = abs(base_x - (shape.x + shape.w))
-        dist_top = abs(base_y - shape.y)
-        dist_bottom = abs(base_y - (shape.y + shape.h))
-        min_dist = min(dist_left, dist_right, dist_top, dist_bottom)
-        if min_dist == dist_left:
-            return (shape.x, base_y)
-        if min_dist == dist_right:
-            return (shape.x + shape.w, base_y)
-        if min_dist == dist_top:
-            return (base_x, shape.y)
-        return (base_x, shape.y + shape.h)
-
-    def _calculate_boundary_point(self, shape: ShapeElement, rel_x: float, rel_y: float, offset_x: float, offset_y: float) -> tuple:
-        """
-        Calculate connection point on shape boundary.
-        rel_x, rel_y: 0.0 = left/top, 0.5 = center, 1.0 = right/bottom.
-        Returns (x, y) absolute coordinates including exitDx/exitDy.
-        """
-        shape_type = (shape.shape_type or "").lower()
-        base_x = shape.x + shape.w * rel_x
-        base_y = shape.y + shape.h * rel_y
-        if "parallelogram" in shape_type or "data" in shape_type:
-            x, y = self._boundary_point_parallelogram(shape, rel_x, rel_y, base_x, base_y)
-        elif "rhombus" in shape_type:
-            x, y = self._boundary_point_rhombus(shape, base_x, base_y)
-        elif shape_type == "triangle":
-            x, y = self._boundary_point_triangle(shape, base_x, base_y)
-        elif "ellipse" in shape_type or "circle" in shape_type:
-            x, y = self._boundary_point_ellipse(shape, base_x, base_y)
-        else:
-            x, y = self._boundary_point_rect(shape, rel_x, rel_y, base_x, base_y)
-        return (x + offset_x, y + offset_y)
-
-    def _segment_rect_intersection_t_values(
-        self,
-        ax: float,
-        ay: float,
-        bx: float,
-        by: float,
-        shape: ShapeElement,
-    ) -> List[float]:
-        """
-        Return t values in [0,1] where segment (ax,ay)->(bx,by) intersects the shape's rect boundary.
-        Parametric: (ax + t*(bx-ax), ay + t*(by-ay)).
-        """
-        ts: List[float] = []
-        rx, ry = shape.x, shape.y
-        rw, rh = shape.w, shape.h
-        dx = bx - ax
-        dy = by - ay
-        eps = 1e-9
-
-        def in_segment(t: float) -> bool:
-            return 0.0 - eps <= t <= 1.0 + eps
-
-        # Left edge x = rx
-        if abs(dx) > eps:
-            t = (rx - ax) / dx
-            py = ay + t * dy
-            if in_segment(t) and ry - eps <= py <= ry + rh + eps:
-                ts.append(max(0.0, min(1.0, t)))
-        # Right edge
-        if abs(dx) > eps:
-            t = (rx + rw - ax) / dx
-            py = ay + t * dy
-            if in_segment(t) and ry - eps <= py <= ry + rh + eps:
-                ts.append(max(0.0, min(1.0, t)))
-        # Top edge y = ry
-        if abs(dy) > eps:
-            t = (ry - ay) / dy
-            px = ax + t * dx
-            if in_segment(t) and rx - eps <= px <= rx + rw + eps:
-                ts.append(max(0.0, min(1.0, t)))
-        # Bottom edge
-        if abs(dy) > eps:
-            t = (ry + rh - ay) / dy
-            px = ax + t * dx
-            if in_segment(t) and rx - eps <= px <= rx + rw + eps:
-                ts.append(max(0.0, min(1.0, t)))
-
-        return sorted(set(ts))
-
-    def _natural_connector_endpoints(
-        self,
-        source_shape: ShapeElement,
-        target_shape: ShapeElement,
-    ) -> Optional[tuple]:
-        """
-        For straight connectors with no waypoints, compute exit/entry points as the
-        intersection of the segment (source_center -> target_center) with each shape's
-        rectangle. This preserves "where the line actually sticks out" instead of
-        snapping to center or corner.
-        Returns (exit_pt, entry_pt) or None to fall back to port-based logic.
-        """
-        sx = source_shape.x + source_shape.w / 2.0
-        sy = source_shape.y + source_shape.h / 2.0
-        tx = target_shape.x + target_shape.w / 2.0
-        ty = target_shape.y + target_shape.h / 2.0
-        if abs(tx - sx) < 1e-9 and abs(ty - sy) < 1e-9:
-            return None
-        ts_src = self._segment_rect_intersection_t_values(sx, sy, tx, ty, source_shape)
-        ts_tgt = self._segment_rect_intersection_t_values(sx, sy, tx, ty, target_shape)
-        # Exit: where we leave source rect (smallest t > 0)
-        exit_ts = [t for t in ts_src if t > 1e-9]
-        # Entry: where we enter target rect (largest t < 1)
-        entry_ts = [t for t in ts_tgt if t < 1.0 - 1e-9]
-        if not exit_ts or not entry_ts:
-            return None
-        t_exit = min(exit_ts)
-        t_entry = max(entry_ts)
-        if t_exit > t_entry:
-            return None
-        exit_pt = (sx + t_exit * (tx - sx), sy + t_exit * (ty - sy))
-        entry_pt = (sx + t_entry * (tx - sx), sy + t_entry * (ty - sy))
-        return (exit_pt, entry_pt)
-
-    def _auto_determine_ports(self, source_shape: ShapeElement, target_shape: ShapeElement, points: List[tuple] = None) -> tuple:
-        """
-        Determine default ports when exit/entry are not specified for orthogonalEdgeStyle
-        
-        If points (waypoints) are specified, determine ports based on direction to first/last point.
-        
-        Returns:
-            (exit_x, exit_y, entry_x, entry_y) relative coordinates
-        """
-        sx = source_shape.x + source_shape.w / 2
-        sy = source_shape.y + source_shape.h / 2
-        tx = target_shape.x + target_shape.w / 2
-        ty = target_shape.y + target_shape.h / 2
-        
-        eps = 1e-6
-
-        # --- Exit Port Determination ---
-        # If points exist, look at direction to first point
-        if points:
-            first_point = points[0]
-            dx = first_point[0] - sx
-            dy = first_point[1] - sy
-        else:
-            # Otherwise, direction to target center
-            dx = tx - sx
-            dy = ty - sy
-
-        dx_abs = abs(dx)
-        dy_abs = abs(dy)
-        
-        if dx_abs >= dy_abs:
-            # Exit horizontally
-            if dx > eps:
-                exit_x = 1.0  # Right
-            elif dx < -eps:
-                exit_x = 0.0  # Left
-            else:
-                exit_x = 0.5
-            exit_y = 0.5
-        else:
-            # Exit vertically
-            if dy > eps:
-                exit_y = 1.0  # Bottom
-            elif dy < -eps:
-                exit_y = 0.0  # Top
-            else:
-                exit_y = 0.5
-            exit_x = 0.5
-
-        # --- Entry Port Determination ---
-        # If points exist, look at direction from last point
-        if points:
-            last_point = points[-1]
-            # Direction of last point from target center (entering from there)
-            dx_entry = last_point[0] - tx
-            dy_entry = last_point[1] - ty
-        else:
-            # Otherwise, direction from Source center
-            dx_entry = sx - tx
-            dy_entry = sy - ty
-            
-        dx_entry_abs = abs(dx_entry)
-        dy_entry_abs = abs(dy_entry)
-        
-        if dx_entry_abs >= dy_entry_abs:
-            # Enter from horizontal direction (i.e., left/right edges)
-            if dx_entry > eps:
-                entry_x = 1.0 # Enter from right edge
-            elif dx_entry < -eps:
-                entry_x = 0.0 # Enter from left edge
-            else:
-                entry_x = 0.5
-            entry_y = 0.5
-        else:
-            # Enter from vertical direction (top/bottom edges)
-            if dy_entry > eps:
-                entry_y = 1.0 # Enter from bottom edge
-            elif dy_entry < -eps:
-                entry_y = 0.0 # Enter from top edge
-            else:
-                entry_y = 0.5
-            entry_x = 0.5
-
-        return exit_x, exit_y, entry_x, entry_y
-    
     def _extract_text(self, text_raw: str, font_color: Optional[RGBColor], style_str: str) -> List[TextParagraph]:
         """Extract text and convert to paragraph list"""
         # Decode HTML entities. Labels without html=1 are plain text, where "&nbsp;" stays as typed.

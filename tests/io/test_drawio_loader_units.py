@@ -472,8 +472,8 @@ def test_parse_connector_geometry_empty() -> None:
     cell = ET.Element("mxCell")
     cell.set("id", "e1")
     root = ET.Element("root")
-    points_raw, source_pt, target_pt, points_for_ports = loader._parse_connector_geometry(cell, root)
-    assert points_raw == [] and source_pt is None and target_pt is None and points_for_ports == []
+    points_raw, source_pt, target_pt = loader._parse_connector_geometry(cell, root)
+    assert points_raw == [] and source_pt is None and target_pt is None
 
 
 def test_parse_connector_geometry_with_array_points() -> None:
@@ -490,11 +490,10 @@ def test_parse_connector_geometry_with_array_points() -> None:
       </mxCell>
     </root>""")
     cell = root.find(".//mxCell")
-    points_raw, source_pt, target_pt, points_for_ports = loader._parse_connector_geometry(cell, root)
+    points_raw, source_pt, target_pt = loader._parse_connector_geometry(cell, root)
     assert len(points_raw) == 2
     assert points_raw[0] == (50.0, 20.0) and points_raw[1] == (100.0, 80.0)
     assert source_pt is None and target_pt is None
-    assert len(points_for_ports) == 2
 
 
 def test_extract_connector_keeps_floating_source_target_points() -> None:
@@ -523,74 +522,7 @@ def test_extract_connector_keeps_floating_source_target_points() -> None:
     assert connector.points == [(100.0, 200.0), (100.0, 50.0)]
 
 
-# ---- DrawIOLoader port / orthogonal / boundary helpers ----
-def test_infer_port_side() -> None:
-    """_infer_port_side returns left/right/top/bottom or None for center."""
-    loader = DrawIOLoader()
-    assert loader._infer_port_side(0.0, 0.5) == "left"
-    assert loader._infer_port_side(1.0, 0.5) == "right"
-    assert loader._infer_port_side(0.5, 0.0) == "top"
-    assert loader._infer_port_side(0.5, 1.0) == "bottom"
-    assert loader._infer_port_side(0.5, 0.5) is None
-    assert loader._infer_port_side(None, 0.5) is None
-
-
-def test_snap_to_grid() -> None:
-    """_snap_to_grid snaps value to grid or returns unchanged when grid is None/0."""
-    loader = DrawIOLoader()
-    assert loader._snap_to_grid(12.3, None) == 12.3
-    assert loader._snap_to_grid(12.3, 10.0) == 10.0
-    assert loader._snap_to_grid(15.0, 10.0) == 20.0
-
-
-def test_clamp01() -> None:
-    """_clamp01 clamps to [0,1] or returns None."""
-    loader = DrawIOLoader()
-    assert loader._clamp01(None) is None
-    assert loader._clamp01(0.5) == 0.5
-    assert loader._clamp01(-0.1) == 0.0
-    assert loader._clamp01(1.5) == 1.0
-
-
-def test_boundary_point_rect() -> None:
-    """_calculate_boundary_point for rectangle: edges and offset."""
-    loader = DrawIOLoader()
-    shape = ShapeElement(id="r1", x=10.0, y=20.0, w=100.0, h=50.0, shape_type="rectangle")
-    x, y = loader._calculate_boundary_point(shape, 0.0, 0.5, 0.0, 0.0)
-    assert x == 10.0 and y == 45.0
-    x, y = loader._calculate_boundary_point(shape, 1.0, 0.5, 0.0, 0.0)
-    assert x == 110.0 and y == 45.0
-    x, y = loader._calculate_boundary_point(shape, 0.5, 0.0, 0.0, 0.0)
-    assert x == 60.0 and y == 20.0
-    x, y = loader._calculate_boundary_point(shape, 0.5, 1.0, 2.0, 3.0)
-    assert x == 62.0 and y == 73.0
-
-
-def test_boundary_point_rhombus() -> None:
-    """_calculate_boundary_point for rhombus: point on edge from center."""
-    loader = DrawIOLoader()
-    shape = ShapeElement(id="d1", x=0.0, y=0.0, w=40.0, h=40.0, shape_type="rhombus")
-    x, y = loader._calculate_boundary_point(shape, 1.0, 0.5, 0.0, 0.0)
-    assert abs(x - 40.0) < 1e-5 and abs(y - 20.0) < 1e-5
-
-
-def test_boundary_point_ellipse() -> None:
-    """_calculate_boundary_point for ellipse: point on ellipse from center."""
-    loader = DrawIOLoader()
-    shape = ShapeElement(id="e1", x=0.0, y=0.0, w=60.0, h=40.0, shape_type="ellipse")
-    x, y = loader._calculate_boundary_point(shape, 1.0, 0.5, 0.0, 0.0)
-    assert abs(x - 60.0) < 1e-5 and abs(y - 20.0) < 1e-5
-
-
-def test_ensure_orthogonal_route_respects_ports() -> None:
-    """_ensure_orthogonal_route_respects_ports adds bend when exit/entry directions require it."""
-    loader = DrawIOLoader()
-    pts = [(0.0, 0.0), (100.0, 100.0)]
-    out = loader._ensure_orthogonal_route_respects_ports(pts, 1.0, 0.5, 0.5, 0.0, None)
-    assert len(out) == 3
-    assert out[0] == (0.0, 0.0) and out[-1] == (100.0, 100.0)
-
-
+# ---- DrawIOLoader edge labels ----
 def test_parse_edge_label_start_end() -> None:
     """_parse_edge_label_start_end returns (is_start, is_end) from geometry and align."""
     loader = DrawIOLoader()
@@ -605,21 +537,6 @@ def test_parse_edge_label_start_end() -> None:
     assert start is False and end is True
     start, end = loader._parse_edge_label_start_end(cell, "")
     assert start is False and end is False
-
-
-def test_resolve_connector_points_two_shapes() -> None:
-    """_resolve_connector_points returns list of points for two shapes with no waypoints."""
-    loader = DrawIOLoader()
-    source = ShapeElement(id="s1", x=0.0, y=0.0, w=40.0, h=30.0)
-    target = ShapeElement(id="t1", x=100.0, y=50.0, w=40.0, h=30.0)
-    points = loader._resolve_connector_points(
-        source, target, [], [], None, None,
-        "", "orthogonal", False, None,
-    )
-    assert len(points) >= 2
-    # Start near source right edge (40), end near target (100–140)
-    assert points[0][0] == pytest.approx(40.0, abs=2.0)
-    assert 98.0 <= points[-1][0] <= 142.0
 
 
 # ---- StyleExtractor helpers ----
