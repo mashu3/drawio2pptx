@@ -26,33 +26,15 @@ from ..config import PARALLELOGRAM_SKEW, ConversionConfig, default_config
 
 def normalize_image_path(image_path: str) -> str:
     """
-    Normalize image path: convert relative paths to full URLs
-    
-    Args:
-        image_path: Image path (relative or absolute URL)
-    
-    Returns:
-        Normalized image path (full URL if relative, unchanged if already absolute)
+    Return the URL of an image that belongs to draw.io (img/...), and any other path unchanged.
+
+    Other paths can be local files. They must never be sent to a server, because they can
+    contain names of users and folders.
     """
-    if not image_path:
-        return image_path
-    
-    # If already a full URL (http:// or https://), return as-is
-    if image_path.startswith(('http://', 'https://')):
-        return image_path
-    
-    # If it's a data URI, return as-is
-    if image_path.startswith('data:'):
-        return image_path
-    
-    # If it's a relative path starting with img/, convert to diagrams.net URL
-    if image_path.startswith('img/'):
-        return f'https://app.diagrams.net/{image_path}'
-    
-    # Otherwise, assume it's a relative path and prepend diagrams.net base URL
-    # Remove leading slash if present
-    normalized_path = image_path.lstrip('/')
-    return f'https://app.diagrams.net/{normalized_path}'
+    relative_path = image_path.lstrip("/")
+    if relative_path.startswith("img/") and not image_path.startswith("//"):
+        return f"https://app.diagrams.net/{relative_path}"
+    return image_path
 
 
 class ColorParser:

@@ -411,25 +411,19 @@ def get_image_cache_stats() -> dict:
 
 def load_image_bytes(data_uri: Optional[str] = None, file_path: Optional[str] = None) -> Optional[bytes]:
     """
-    Load image bytes from data URI, HTTP(S) URL, or local file path.
+    Load image bytes from a data URI or an HTTP(S) URL.
+
+    Local files are not read: a diagram from someone else could otherwise pull files of the
+    person who converts it into the presentation.
     """
     if data_uri:
         return extract_data_uri_image(data_uri)
-
-    if not file_path:
+    if not file_path or not file_path.startswith(("http://", "https://")):
         return None
-
     try:
-        if file_path.startswith(("http://", "https://")):
-            req = urllib.request.Request(
-                file_path,
-                headers={"User-Agent": "drawio2pptx/1.0"},
-            )
-            with urllib.request.urlopen(req, timeout=10) as response:
-                return response.read()
-
-        with open(file_path, "rb") as f:
-            return f.read()
+        request = urllib.request.Request(file_path, headers={"User-Agent": "drawio2pptx/1.0"})
+        with urllib.request.urlopen(request, timeout=10) as response:
+            return response.read()
     except Exception:
         return None
 
