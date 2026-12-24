@@ -52,7 +52,7 @@ This project is in **alpha** and under active development. For a detailed checkl
 
 ### Requirements
 
-- Python 3.8 or higher
+- Python 3.9 or higher
 - **python-pptx >= 0.6.21**: Used for creating and writing PowerPoint (.pptx) files in PresentationML format
 - **lxml >= 4.6.0**: Used for parsing and processing XML/mxGraph data from draw.io files, and for directly editing PresentationML XML elements that are not supported by python-pptx (e.g., gradients, highlights, advanced styling)
 - **cairosvg >= 2.7.0** (default): Used for converting SVG images to PNG for embedding in PowerPoint. Optional: **resvg** and **affine** — set `config.svg_backend = 'resvg'` and install with `pip install drawio2pptx[resvg]` to use resvg instead.
