@@ -1373,6 +1373,18 @@ class DrawIOLoader:
             return points_b
         return points_a if len_a <= len_b else points_b
 
+    @staticmethod
+    def _build_elbow_points(
+        source: ShapeElement, target: ShapeElement, start: tuple, end: tuple, waypoint: tuple, vertical: bool,
+    ) -> List[tuple]:
+        """Route an elbow connector: its waypoint sets the position of the middle segment (mxEdgeStyle.ElbowConnector)."""
+        x, y = waypoint
+        beside = x < min(source.x, target.x) or x > max(source.x + source.w, target.x + target.w)
+        above_or_below = y < min(source.y, target.y) or y > max(source.y + source.h, target.y + target.h)
+        if not beside and (above_or_below or vertical):
+            return [start, (start[0], y), (end[0], y), end]
+        return [start, (x, start[1]), (x, end[1]), end]
+
     def _resolve_connector_points(
         self,
         source_shape: ShapeElement,
@@ -1482,7 +1494,7 @@ class DrawIOLoader:
                 entry_x = entry_x_val if entry_x_val is not None else auto_entry_x
                 entry_y = entry_y_val if entry_y_val is not None else auto_entry_y
 
-                if edge_style == "orthogonal" and points_for_ports and not used_elbow_ports:
+                if edge_style == "orthogonal" and points_for_ports and not is_elbow_edge:
                     declared_exit = self._infer_port_side(exit_x, exit_y)
                     implied_exit = self._infer_port_side(auto_exit_x, auto_exit_y)
                     if implied_exit and declared_exit != implied_exit:
@@ -1492,7 +1504,7 @@ class DrawIOLoader:
                     if implied_entry and declared_entry != implied_entry:
                         entry_x, entry_y = auto_entry_x, auto_entry_y
 
-                if edge_style == "orthogonal" and points_for_ports and not used_elbow_ports:
+                if edge_style == "orthogonal" and points_for_ports and not is_elbow_edge:
                     first_pt = points_for_ports[0]
                     last_pt = points_for_ports[-1]
                     exit_side = self._infer_port_side(exit_x, exit_y)
@@ -1546,6 +1558,11 @@ class DrawIOLoader:
                             # Vertical first, then horizontal (one visible bend).
                             mid = (source_x, target_y)
                             points = [(source_x, source_y), mid, (target_x, target_y)]
+                    elif is_elbow_edge:
+                        points = self._build_elbow_points(
+                            source_shape, target_shape, (source_x, source_y), (target_x, target_y), filtered[0],
+                            self.style_extractor.extract_style_value(style_str, "elbow") == "vertical",
+                        )
                     else:
                         points = [(source_x, source_y)] + list(filtered) + [(target_x, target_y)]
 
