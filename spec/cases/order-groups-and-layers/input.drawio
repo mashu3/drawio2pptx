@@ -37,6 +37,13 @@
           <mxGeometry relative="1" as="geometry">
           </mxGeometry>
         </mxCell>
+        <mxCell id="invisible" value="Hidden shape" style="" vertex="1" parent="1" visible="0">
+          <mxGeometry x="40" y="400" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="to-invisible" value="" style="" edge="1" parent="1" source="behind" target="invisible">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

@@ -16,6 +16,14 @@
         <mxCell id="v1" value='see &lt;a href="https://example.com"&gt;&lt;b&gt;this&lt;/b&gt;&lt;/a&gt;, not &lt;a href="javascript:x"&gt;that&lt;/a&gt;' style="html=1;" vertex="1" parent="1">
           <mxGeometry x="440" y="40" width="120" height="60" as="geometry"/>
         </mxCell>
+        <UserObject link="https://example.com" label="" id="x">
+        <mxCell style="" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="160" as="sourcePoint"/>
+            <mxPoint x="200" y="200" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        </UserObject>
       </root>
     </mxGraphModel>
   </diagram>

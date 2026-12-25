@@ -76,6 +76,13 @@
             "insets": [2.0, 0.0, 2.0, 0.0],
             "word_wrap": false
           }
+        },
+        {
+          "type": "connector",
+          "id": "x",
+          "link": "https://example.com",
+          "points": [[40.0, 160.0], [200.0, 200.0]],
+          "style": {"stroke": "000000"}
         }
       ]
     }

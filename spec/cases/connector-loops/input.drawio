@@ -1,0 +1,26 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="orthogonal" value="" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="a" target="a">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="200" y="30"/><mxPoint x="200" y="90"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="300" y="60" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="curved" value="" style="curved=1;" edge="1" parent="1" source="b" target="b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="340" y="10"/><mxPoint x="400" y="10"/></Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

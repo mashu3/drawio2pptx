@@ -1,0 +1,45 @@
+{
+  "pages": [
+    {
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "a",
+          "x": 40.0,
+          "y": 60.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "orthogonal",
+          "points": [[100.0, 60.0], [100.0, 30.0], [200.0, 30.0], [200.0, 90.0], [160.0, 90.0]],
+          "source_id": "a",
+          "target_id": "a",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "b",
+          "x": 300.0,
+          "y": 60.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "curved",
+          "points": [[352.5, 60.0], [340.0, 10.0], [400.0, 10.0], [375.0, 60.0]],
+          "curved": true,
+          "source_id": "b",
+          "target_id": "b",
+          "style": {"stroke": "000000"}
+        }
+      ]
+    }
+  ]
+}
