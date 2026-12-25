@@ -81,7 +81,7 @@ class ShapeReader:
         return shape, outline
 
     def _build_shape(self, cell: ET.Element, page: ET.Element, outline: Outline) -> ShapeElement:
-        (x, y, w, h), shape_type, values = outline
+        (x, y, w, h), shape_type, values = outline.area, outline.shape_type, outline.style
         shape = ShapeElement(
             id=cell.get("id"), link=cell.get("link"), x=x, y=y, w=w, h=h,
             transform=build_transform(values, shape_type), style=self._build_style(cell, page),

@@ -164,3 +164,43 @@ def test_loop(style, waypoints, expected):
     )
     actual = DrawIOLoader().extract_page(page).elements[1].points
     assert [pytest.approx(point, abs=0.01) for point in expected] == actual
+
+
+@pytest.mark.parametrize("style, ends, waypoints, expected", [
+    ("", ("c", "line"), [], [(71.917, 300), (313, 25)]),
+    ("", ("line", "c"), [], [(313, 25), (70.588, 300)]),
+    ("", ("line", "c"), [(200, 300)], [(313, 25), (200, 300), (100, 316.667)]),
+    (ORTHOGONAL, ("c", "line"), [], [(50, 300), (50, 250), (225, 250), (313, 25)]),
+    (ELBOW, ("c", "line"), [], [(50, 300), (50, 250), (225, 250), (313, 25)]),
+    ("entryX=0.25;entryY=0.5;", ("c", "line"), [], [(71.917, 300), (313, 25)]),
+    ("entryX=0.25;entryY=0.5;entryPerimeter=0;entryDx=3;", ("c", "line"), [], [(63.588, 300), (165.5, 112.5)]),
+])
+@pytest.mark.parametrize("line_first", [True, False])
+def test_end_at_another_connector(line_first, style, ends, waypoints, expected):
+    """It ends at the middle of the other one, whichever comes first in the file."""
+    def shape(id, x, y):
+        return (f'<mxCell id="{id}" vertex="1" parent="1">'
+                f'<mxGeometry x="{x}" y="{y}" width="100" height="50" as="geometry"/></mxCell>')
+
+    def connector(id, style, source, target, waypoints=()):
+        points = "".join(f'<mxPoint x="{x}" y="{y}"/>' for x, y in waypoints)
+        return (f'<mxCell id="{id}" style="{style}" edge="1" parent="1" source="{source}" target="{target}">'
+                f'<mxGeometry relative="1" as="geometry"><Array as="points">{points}</Array></mxGeometry></mxCell>')
+
+    lines = [connector("line", ORTHOGONAL, "a", "b"), connector("edge", style, *ends, waypoints)]
+    page = ET.fromstring(
+        '<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>'
+        + shape("a", 0, 0) + shape("b", 300, 200) + shape("c", 0, 300)
+        + "".join(lines if line_first else reversed(lines)) + "</root></mxGraphModel>"
+    )
+    points = {element.id: element.points for element in DrawIOLoader().extract_page(page).elements if element.id in ("line", "edge")}
+    assert [pytest.approx(point, abs=0.01) for point in expected] == points["edge"]
+
+
+def test_connectors_that_end_at_each_other_are_left_out():
+    page = ET.fromstring(
+        '<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>'
+        '<mxCell id="x" edge="1" parent="1" source="y" target="y"/><mxCell id="y" edge="1" parent="1" source="x" target="x"/>'
+        '<mxCell id="z" edge="1" parent="1" source="z" target="z"/></root></mxGraphModel>'
+    )
+    assert DrawIOLoader().extract_page(page).elements == []

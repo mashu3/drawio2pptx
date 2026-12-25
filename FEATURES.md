@@ -140,7 +140,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | `sideToSide…`, `topToBottom…`, `loop…` and `sequenceEdgeStyle` | ❌ | – | Drawn as straight lines |  |
 | Curved connectors | 🔶 | – | `bezier` is ignored | [connector-curves](spec/cases/connector-curves) |
 | Connectors from a shape to itself | ✅ | – |  | [connector-loops](spec/cases/connector-loops) |
-| Connectors that end at another connector | ❌ | – | Left out without a warning |  |
+| Connectors that end at another connector | ✅ | – | They end at its middle, but do not follow it in PowerPoint | [connector-to-connector](spec/cases/connector-to-connector) |
 | Attached to shapes | ✅ | – | Connectors follow when a shape is moved in PowerPoint | [connector-routes](spec/cases/connector-routes), [connector-ends](spec/cases/connector-ends) |
 | Fixed connection points (`exitX`, `entryX`, …) | ✅ | – |  | [connector-ends](spec/cases/connector-ends), [connector-routes](spec/cases/connector-routes) |
 | Ends on the outline of a shape (`perimeter…`) | ✅ | – |  | [connector-ends](spec/cases/connector-ends) |

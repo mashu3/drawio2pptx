@@ -50,6 +50,8 @@ def _find_shape_at(point: Point, outlines: Mapping[str, Outline]) -> Optional[st
     """Return the id of the shape that a loose end touches, or None. The one with the nearest center wins."""
     distances = {}
     for shape_id, outline in outlines.items():
+        if outline.line:
+            continue
         area = outline.area.grow(_ATTACH_DISTANCE)
         if area.x <= point[0] <= area.right and area.y <= point[1] <= area.bottom:
             distances[shape_id] = math.dist(point, area.center)
@@ -115,6 +117,24 @@ def _get_label_anchor(cell: ET.Element, points: List[Point], orthogonal: bool, e
     base_x += normal_x * y + _number(offset, "x")
     base_y += normal_y * y + _number(offset, "y")
     return (base_x, base_y) if relative else (base_x + x, base_y + y)
+
+
+def sort_connectors(cells: List[ET.Element]) -> List[ET.Element]:
+    """Put connectors that end at another connector after it, because they depend on its path."""
+    by_id = {cell.get("id"): cell for cell in cells if cell.get("id")}
+    result, seen = [], set()
+    for first in cells:
+        stack = [] if first in seen else [first]
+        while stack:
+            cell = stack[-1]
+            seen.add(cell)
+            needed = [by_id[cell.get(end)] for end in ("source", "target") if cell.get(end) in by_id]
+            needed = [other for other in needed if other not in seen]
+            if needed:
+                stack.append(needed[0])
+            else:
+                result.append(stack.pop())
+    return result
 
 
 class ConnectorReader:
@@ -294,7 +314,7 @@ class ConnectorReader:
         if values.get("verticalAlign") in ("top", "bottom"):
             text.y = y - h  # above the line
         shape = outlines.get({"start": connector.source_id, "end": connector.target_id}.get(end))
-        if shape:
+        if shape and not shape.line:
             text.x, text.y = _move_label_off_shape(text.x, text.y, w, h, shape.area, push_to_right=end == "start")
         return text
 

@@ -7,11 +7,11 @@ from typing import Dict, List, Optional, Tuple
 from lxml import etree as ET
 
 from ..config import ConversionConfig, default_config
-from ..geom.perimeter import Outline
+from ..geom.perimeter import Outline, outline_of_line
 from ..logger import ConversionLogger
 from ..model.intermediate import Element, Page
 from .bounds import fit_page
-from .connectors import ConnectorReader
+from .connectors import ConnectorReader, sort_connectors
 from .geometry import extract_page_size, get_draw_order
 from .pages import read_pages
 from .resolver import ShapeResolver
@@ -58,12 +58,13 @@ class DrawIOLoader:
                     elements.append((draw_order.get(shape.id, 0), shape))
                 if cell.get("id"):
                     outlines[cell.get("id")] = outline
-        for cell in cells:
-            if cell.get("edge") == "1":
-                connector, labels = self.connector_reader.read(cell, xml, outlines)
-                if connector:
-                    # The labels are in front of the line
-                    elements += [(draw_order.get(connector.id, 0), element) for element in (connector, *labels)]
+        for cell in sort_connectors([cell for cell in cells if cell.get("edge") == "1"]):
+            connector, labels = self.connector_reader.read(cell, xml, outlines)
+            if connector:
+                # The labels are in front of the line
+                elements += [(draw_order.get(connector.id, 0), element) for element in (connector, *labels)]
+                if connector.id:
+                    outlines[connector.id] = outline_of_line(connector.points)
 
         elements.sort(key=lambda item: item[0])
         width, height = extract_page_size(xml)

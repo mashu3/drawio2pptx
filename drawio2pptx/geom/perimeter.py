@@ -2,9 +2,10 @@
 Points on the outline of a shape, where connectors start and end.
 """
 import math
-from typing import List, Mapping, NamedTuple, Optional, Tuple
+from typing import List, Mapping, NamedTuple, Optional, Sequence, Tuple
 
 from ..data.shapes import PARALLELOGRAM_SKEW, style_number
+from .polyline import middle_of
 
 Point = Tuple[float, float]
 
@@ -39,6 +40,13 @@ class Outline(NamedTuple):
     area: Rect
     shape_type: str = "rectangle"
     style: Mapping[str, str] = {}
+    line: Tuple[Point, ...] = ()  # The path of a connector that others end at. They end at its middle
+
+
+def outline_of_line(points: Sequence[Point]) -> Outline:
+    """The outline of a connector, for connectors that end at it."""
+    xs, ys = [x for x, _ in points], [y for _, y in points]
+    return Outline(Rect(min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)), line=tuple(points))
 
 
 def rotate(point: Point, degrees: float, center: Point) -> Point:
@@ -125,6 +133,8 @@ def perimeter_point(shape: Outline, towards: Point, orthogonal: bool = False, sp
     The line aims at the center of the shape. If orthogonal, it stays horizontal or vertical as
     long as it hits the shape that way.
     """
+    if shape.line:
+        return middle_of(shape.line)
     bounds = shape.area
     center = bounds.center
     kind = _outline_kind(shape)
