@@ -1,0 +1,320 @@
+{
+  "pages": [
+    {
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "v1",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartProcess",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "process", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v2",
+          "x": 200.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartPredefinedProcess",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "predefined", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v3",
+          "x": 360.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartDocument",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "document", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, -9.883333, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v4",
+          "x": 520.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartPunchedTape",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "tape", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v5",
+          "x": 40.0,
+          "y": 140.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartOnlineStorage",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "dataStorage", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v6",
+          "x": 200.0,
+          "y": 140.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartInternalStorage",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "internalStorage", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v7",
+          "x": 360.0,
+          "y": 140.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartOffpageConnector",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "offPageConnector", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v8",
+          "x": 520.0,
+          "y": 140.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartManualInput",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "manualInput", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v9",
+          "x": 40.0,
+          "y": 240.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartDecision",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "decision", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v10",
+          "x": 200.0,
+          "y": 240.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartInputOutput",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "data", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v11",
+          "x": 360.0,
+          "y": 240.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartDocument",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "document", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, -9.883333, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v12",
+          "x": 520.0,
+          "y": 240.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartProcess",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "process", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v13",
+          "x": 40.0,
+          "y": 340.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartPredefinedProcess",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "predefined_process", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v14",
+          "x": 200.0,
+          "y": 340.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartPunchedTape",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "paper_tape", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v15",
+          "x": 360.0,
+          "y": 340.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartManualInput",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "manual_input", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v16",
+          "x": 520.0,
+          "y": 340.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartExtract",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "extract", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v17",
+          "x": 40.0,
+          "y": 440.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "flowChartMerge",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "merge_or_storage", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v18",
+          "x": 200.0,
+          "y": 440.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "diamond",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "symbol": "plus"
+        },
+        {
+          "type": "shape",
+          "id": "v19",
+          "x": 360.0,
+          "y": 440.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "diamond",
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        }
+      ]
+    }
+  ]
+}

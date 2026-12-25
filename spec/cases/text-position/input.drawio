@@ -1,0 +1,91 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v1" value="left top" style="align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="center top" style="align=center;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="right top" style="align=right;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="left middle" style="align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="center middle" style="align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="680" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="right middle" style="align=right;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="left bottom" style="align=left;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="200" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="center bottom" style="align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="360" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="right bottom" style="align=right;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="520" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="text style" style="text;" vertex="1" parent="1">
+          <mxGeometry x="680" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value="text style" style="text;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value="spacing" style="align=left;verticalAlign=top;spacing=10;spacingLeft=20;spacingTop=-4;" vertex="1" parent="1">
+          <mxGeometry x="200" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v13" value="spacing" style="spacingRight=20;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="360" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v14" value="vertical text" style="whiteSpace=wrap;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="520" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v15" value="This text is too long for one line" style="whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="680" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v16" value="日本語の長い説明文は図形の中で折り返される" style="whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v17" value="Supercalifragilisticexpialidocious" style="whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="200" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v18" value="This text is too long, and does not wrap" style="" vertex="1" parent="1">
+          <mxGeometry x="360" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v19" value="This text is far too long for the shape, so that it does not fit into it at all, whatever you do" style="whiteSpace=wrap;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="520" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v20" value="fill" style="whiteSpace=wrap;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry x="680" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v21" value="width" style="overflow=width;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v22" value="lid" style="shape=cylinder3;size=10;" vertex="1" parent="1">
+          <mxGeometry x="200" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v23" value="lid" style="shape=cylinder3;size=10;boundedLbl=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v24" value="wave" style="shape=document;boundedLbl=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v25" value="flipped" style="triangle;flipH=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v26" value="direction" style="textDirection=vertical-rl;" vertex="1" parent="1">
+          <mxGeometry x="40" y="540" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v27" value="both" style="rotation=45;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="540" width="120" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

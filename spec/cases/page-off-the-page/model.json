@@ -1,0 +1,40 @@
+{
+  "pages": [
+    {
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "v1",
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "A", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v2",
+          "x": 200.0,
+          "y": 150.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "B", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    }
+  ]
+}

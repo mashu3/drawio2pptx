@@ -1,0 +1,55 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v1" value="left" style="ellipse;labelPosition=left;align=right;" vertex="1" parent="1">
+          <mxGeometry x="90" y="60" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="right" style="ellipse;labelPosition=right;align=left;" vertex="1" parent="1">
+          <mxGeometry x="240" y="60" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="top" style="ellipse;verticalLabelPosition=top;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="390" y="60" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="bottom" style="ellipse;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="540" y="60" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="corner" style="ellipse;labelPosition=right;verticalLabelPosition=bottom;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="690" y="60" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="left" style="shape=image;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAOklEQVR4nO3QIRIAIBDDwCP//zPY2oBipvFrsvbcx4OdYhkWZMUyLMiKZViQFcuwICuWYUFWLPt02AEE5gFPND/IPwAAAABJRU5ErkJggg==;labelPosition=left;align=right;" vertex="1" parent="1">
+          <mxGeometry x="90" y="180" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="right" style="shape=image;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAOklEQVR4nO3QIRIAIBDDwCP//zPY2oBipvFrsvbcx4OdYhkWZMUyLMiKZViQFcuwICuWYUFWLPt02AEE5gFPND/IPwAAAABJRU5ErkJggg==;labelPosition=right;align=left;" vertex="1" parent="1">
+          <mxGeometry x="240" y="180" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="top" style="shape=image;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAOklEQVR4nO3QIRIAIBDDwCP//zPY2oBipvFrsvbcx4OdYhkWZMUyLMiKZViQFcuwICuWYUFWLPt02AEE5gFPND/IPwAAAABJRU5ErkJggg==;verticalLabelPosition=top;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="390" y="180" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="bottom" style="shape=image;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAOklEQVR4nO3QIRIAIBDDwCP//zPY2oBipvFrsvbcx4OdYhkWZMUyLMiKZViQFcuwICuWYUFWLPt02AEE5gFPND/IPwAAAABJRU5ErkJggg==;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="540" y="180" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="corner" style="shape=image;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAOklEQVR4nO3QIRIAIBDDwCP//zPY2oBipvFrsvbcx4OdYhkWZMUyLMiKZViQFcuwICuWYUFWLPt02AEE5gFPND/IPwAAAABJRU5ErkJggg==;labelPosition=right;verticalLabelPosition=bottom;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="690" y="180" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value="left" style="triangle;flipH=1;labelPosition=left;align=right;" vertex="1" parent="1">
+          <mxGeometry x="90" y="300" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value="right" style="triangle;flipH=1;labelPosition=right;align=left;" vertex="1" parent="1">
+          <mxGeometry x="240" y="300" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v13" value="top" style="triangle;flipH=1;verticalLabelPosition=top;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="390" y="300" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v14" value="bottom" style="triangle;flipH=1;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="540" y="300" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v15" value="corner" style="triangle;flipH=1;labelPosition=right;verticalLabelPosition=bottom;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="690" y="300" width="60" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,43 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="hidden" value="Hidden" parent="0" visible="0"/>
+        <mxCell id="h" value="Hidden" style="" vertex="1" parent="hidden">
+          <mxGeometry x="40" y="300" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="top" value="Front" parent="0"/>
+        <mxCell id="front" value="Front layer" style="fillColor=#FFE6CC;" vertex="1" parent="top">
+          <mxGeometry x="100" y="70" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="behind" value="Behind" style="fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="g" value="" style="group" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="200" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="g1" value="In a group" style="ellipse;" vertex="1" parent="g">
+          <mxGeometry x="10" y="10" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="g2" value="In a group" style="" vertex="1" parent="g">
+          <mxGeometry x="70" y="50" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c" value="Container" style="container=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="540" y="40" width="200" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1" value="Inside" style="" vertex="1" parent="c">
+          <mxGeometry x="20" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel" value="50 % of the parent" style="" vertex="1" parent="c">
+          <mxGeometry x="0.5" y="1" width="40" height="20" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e" value="" style="" edge="1" parent="1" source="behind" target="c1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

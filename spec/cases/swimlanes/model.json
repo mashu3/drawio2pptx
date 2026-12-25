@@ -1,0 +1,162 @@
+{
+  "pages": [
+    {
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "a",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 200.0,
+          "h": 120.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Title", "font_family": "Helvetica"}]}],
+            "w": 200.0,
+            "h": 120.0,
+            "insets": [2.0, 0.0, 99.0, 0.0],
+            "word_wrap": false
+          },
+          "header": {"size": 23.0}
+        },
+        {
+          "type": "shape",
+          "id": "v2",
+          "x": 40.0,
+          "y": 70.0,
+          "w": 200.0,
+          "h": 26.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "- field", "font_family": "Helvetica"}], "align": "left"}],
+            "w": 200.0,
+            "h": 26.0,
+            "insets": [7.0, 2.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v3",
+          "x": 280.0,
+          "y": 40.0,
+          "w": 200.0,
+          "h": 120.0,
+          "style": {"fill": "DAE8FC", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Colors", "font_family": "Helvetica"}]}],
+            "w": 200.0,
+            "h": 120.0,
+            "insets": [2.0, 0.0, 82.0, 0.0],
+            "word_wrap": false
+          },
+          "header": {"size": 40.0, "body_fill": "FFF2CC"}
+        },
+        {
+          "type": "shape",
+          "id": "v4",
+          "x": 520.0,
+          "y": 40.0,
+          "w": 200.0,
+          "h": 120.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "White header", "font_family": "Helvetica"}]}],
+            "w": 200.0,
+            "h": 120.0,
+            "insets": [2.0, 0.0, 99.0, 0.0],
+            "word_wrap": false
+          },
+          "header": {"size": 23.0, "body_fill": "FFF2CC"}
+        },
+        {
+          "type": "shape",
+          "id": "v5",
+          "x": 40.0,
+          "y": 200.0,
+          "w": 200.0,
+          "h": 120.0,
+          "style": {"fill": "DAE8FC", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Vertical", "font_family": "Helvetica"}]}],
+            "w": 200.0,
+            "h": 120.0,
+            "insets": [2.0, 0.0, 2.0, 170.0],
+            "word_wrap": false,
+            "vertical": true
+          },
+          "header": {"size": 30.0, "horizontal": false}
+        },
+        {
+          "type": "shape",
+          "id": "v6",
+          "x": 280.0,
+          "y": 200.0,
+          "w": 200.0,
+          "h": 120.0,
+          "style": {"fill": "D5E8D4", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "No line", "font_family": "Helvetica"}]}],
+            "w": 200.0,
+            "h": 120.0,
+            "insets": [2.0, 0.0, 99.0, 0.0],
+            "word_wrap": false
+          },
+          "header": {"size": 23.0, "line": false}
+        },
+        {
+          "type": "shape",
+          "id": "v7",
+          "x": 520.0,
+          "y": 200.0,
+          "w": 200.0,
+          "h": 120.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "No header", "font_family": "Helvetica"}]}],
+            "w": 200.0,
+            "h": 120.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v8",
+          "x": 40.0,
+          "y": 360.0,
+          "w": 200.0,
+          "h": 120.0,
+          "style": {"fill": "D5E8D4", "dash": "dashed"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "No stroke", "font_family": "Helvetica"}]}],
+            "w": 200.0,
+            "h": 120.0,
+            "insets": [2.0, 0.0, 99.0, 0.0],
+            "word_wrap": false
+          },
+          "header": {"size": 23.0}
+        },
+        {
+          "type": "shape",
+          "id": "v9",
+          "x": 280.0,
+          "y": 360.0,
+          "w": 200.0,
+          "h": 120.0,
+          "style": {"stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "No header fill", "font_family": "Helvetica"}]}],
+            "w": 200.0,
+            "h": 120.0,
+            "insets": [2.0, 0.0, 99.0, 0.0],
+            "word_wrap": false
+          },
+          "header": {"size": 23.0, "body_fill": "FFF2CC"}
+        }
+      ]
+    }
+  ]
+}

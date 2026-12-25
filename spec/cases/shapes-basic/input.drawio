@@ -1,0 +1,73 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v1" value="rectangle" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="rounded" style="rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="arcSize=50" style="rounded=1;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="ellipse" style="ellipse;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="circle" style="ellipse;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="rhombus" style="rhombus;" vertex="1" parent="1">
+          <mxGeometry x="200" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="triangle" style="triangle;" vertex="1" parent="1">
+          <mxGeometry x="360" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="hexagon" style="shape=hexagon;" vertex="1" parent="1">
+          <mxGeometry x="520" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="parallelogram" style="shape=parallelogram;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="trapezoid" style="shape=trapezoid;" vertex="1" parent="1">
+          <mxGeometry x="200" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value="cloud" style="ellipse;shape=cloud;" vertex="1" parent="1">
+          <mxGeometry x="360" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value="step" style="shape=step;" vertex="1" parent="1">
+          <mxGeometry x="520" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v13" value="step 20" style="shape=step;size=20;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v14" value="cube" style="shape=cube;" vertex="1" parent="1">
+          <mxGeometry x="200" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v15" value="cylinder3" style="shape=cylinder3;size=10;" vertex="1" parent="1">
+          <mxGeometry x="360" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v16" value="cylinder" style="shape=cylinder;" vertex="1" parent="1">
+          <mxGeometry x="520" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v17" value="note" style="shape=note;size=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v18" value="folder" style="shape=folder;tabPosition=left;tabWidth=50;" vertex="1" parent="1">
+          <mxGeometry x="200" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v19" value="actor" style="shape=actor;" vertex="1" parent="1">
+          <mxGeometry x="360" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v20" value="" style="line;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v21" value="umlActor" style="shape=umlActor;" vertex="1" parent="1">
+          <mxGeometry x="40" y="540" width="120" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

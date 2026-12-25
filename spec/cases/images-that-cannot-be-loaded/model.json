@@ -1,0 +1,109 @@
+{
+  "pages": [
+    {
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "v1",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "local", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 120.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {"source": "/home/me/plan.png", "w": 120.0, "h": 60.0}
+        },
+        {
+          "type": "shape",
+          "id": "v2",
+          "x": 200.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "local", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 120.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {"source": "file:///home/me/plan.png", "w": 120.0, "h": 60.0}
+        },
+        {
+          "type": "shape",
+          "id": "v3",
+          "x": 360.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "draw.io", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 120.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "https://app.diagrams.net/img/lib/clip_art/computers/Server_128x128.png",
+            "w": 120.0,
+            "h": 60.0
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v4",
+          "x": 520.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "web", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 120.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {"source": "https://example.com/a.png", "w": 120.0, "h": 60.0}
+        },
+        {
+          "type": "shape",
+          "id": "v5",
+          "x": 40.0,
+          "y": 140.0,
+          "w": 120.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "broken", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 120.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {"source": "data:image/png,broken", "w": 120.0, "h": 60.0}
+        }
+      ]
+    }
+  ]
+}

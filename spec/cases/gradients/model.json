@@ -1,0 +1,134 @@
+{
+  "pages": [
+    {
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "v1",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "v2",
+          "x": 200.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "gradient_direction": "north", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "v3",
+          "x": 360.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "ellipse",
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "v4",
+          "x": 520.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 120.0, 30.0], ["L", 0.0, 60.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "v5",
+          "x": 40.0,
+          "y": 140.0,
+          "w": 120.0,
+          "h": 60.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 120.0, 30.0], ["L", 0.0, 60.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "gradient_direction": "north", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "v6",
+          "x": 200.0,
+          "y": 140.0,
+          "w": 120.0,
+          "h": 60.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 120.0, 30.0], ["L", 0.0, 60.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {
+            "fill": "FF0000",
+            "gradient_color": "0000FF",
+            "gradient_direction": "east",
+            "stroke": "000000",
+            "fill_opacity": 0.4,
+            "stroke_opacity": 0.4
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v7",
+          "x": 360.0,
+          "y": 140.0,
+          "w": 120.0,
+          "h": 60.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 120.0, 30.0], ["L", 0.0, 60.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "gradient_direction": "west", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "v8",
+          "x": 520.0,
+          "y": 140.0,
+          "w": 120.0,
+          "h": 60.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 120.0, 30.0], ["L", 0.0, 60.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "gradient_direction": "radial", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "v9",
+          "x": 40.0,
+          "y": 240.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FF0000", "stroke": "000000"}
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ The loader fills it in from draw.io, and the writer needs nothing else. All leng
 RRGGBB, and None means "no color". The model can be stored as JSON (see serialize.py).
 """
 from dataclasses import dataclass, field
-from typing import List, Optional, Tuple, Union
+from typing import List, Literal, Optional, Tuple, Union
 
 # Colors of a VectorPart that stand for the fill and stroke of its shape
 SHAPE_FILL = "shape-fill"
@@ -31,8 +31,8 @@ class TextRun:
 class TextParagraph:
     """A line of a label, before wrapping."""
     runs: List[TextRun] = field(default_factory=list)
-    align: str = "center"  # left, center or right
-    bullet_style: Optional[str] = None  # 'bullet' or 'number' for the first line of a list item
+    align: Literal["left", "center", "right"] = "center"
+    bullet_style: Optional[Literal["bullet", "number"]] = None  # Only for the first line of a list item
     bullet_number: int = 1  # Number of the item, for 'number'
     list_level: int = 0  # Nesting depth, 0 outside lists
     space_after_pt: Optional[float] = None
@@ -48,7 +48,7 @@ class Label:
     h: float = 0.0
     inside: bool = True  # The text belongs to the shape itself. Otherwise it has a box of its own
     insets: Tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)  # top, left, bottom, right
-    vertical_align: str = "middle"  # top, middle or bottom
+    vertical_align: Literal["top", "middle", "bottom"] = "middle"
     word_wrap: bool = True
     shrink: bool = False  # Make the text smaller if it does not fit
     vertical: bool = False  # Turned counterclockwise by 90 degrees
@@ -151,7 +151,7 @@ class ShapeElement(BaseElement):
     label: Optional[Label] = None
     picture: Optional[Picture] = None
     header: Optional[Header] = None
-    symbol: Optional[str] = None  # "plus": the sign of a BPMN gateway
+    symbol: Optional[Literal["plus"]] = None  # Sign of a BPMN gateway
 
 
 @dataclass

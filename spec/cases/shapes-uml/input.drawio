@@ -1,0 +1,49 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v1" value="Actor" style="shape=umlActor;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="Boundary" style="shape=umlBoundary;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="Entity" style="shape=umlEntity;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="Control" style="shape=umlControl;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="" style="shape=startState;fillColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="" style="shape=endState;fillColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="200" y="160" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="Frame" style="shape=umlFrame;" vertex="1" parent="1">
+          <mxGeometry x="360" y="160" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="Frame" style="shape=umlFrame;width=80;height=25;swimlaneFillColor=#FFF2CC;" vertex="1" parent="1">
+          <mxGeometry x="520" y="160" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="Package" style="shape=folder;tabPosition=left;tabWidth=40;tabHeight=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="Header" style="shape=folder;boundedLbl=1;labelInHeader=1;tabWidth=60;tabHeight=20;" vertex="1" parent="1">
+          <mxGeometry x="200" y="280" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value=":Object" style="shape=umlLifeline;size=40;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="100" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value=":User" style="shape=umlLifeline;participant=umlActor;size=60;" vertex="1" parent="1">
+          <mxGeometry x="200" y="440" width="60" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="v13" value=":Other" style="shape=umlLifeline;participant=umlUnknown;lifelineDashed=0;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="440" width="100" height="200" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

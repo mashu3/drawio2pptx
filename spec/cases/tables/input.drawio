@@ -1,0 +1,31 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t" value="Table" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="240" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;top=0;left=0;bottom=0;right=0;" vertex="1" parent="t">
+          <mxGeometry x="0" y="30" width="240" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c00" value="cell 00" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="r0">
+          <mxGeometry x="0" y="0" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c01" value="cell 01" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="r0">
+          <mxGeometry x="120" y="0" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;top=0;left=0;bottom=0;right=0;" vertex="1" parent="t">
+          <mxGeometry x="0" y="70" width="240" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c10" value="cell 10" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="r1">
+          <mxGeometry x="0" y="0" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c11" value="cell 11" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="r1">
+          <mxGeometry x="120" y="0" width="120" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

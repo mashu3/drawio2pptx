@@ -1,0 +1,83 @@
+{
+  "pages": [
+    {
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "u",
+          "link": "https://example.com/?a=1&b=2",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Custom data", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "o",
+          "link": "data:page/id,p1",
+          "x": 200.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Link to a page", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "i",
+          "link": "mailto:info@example.com",
+          "x": 360.0,
+          "y": 40.0,
+          "w": 40.0,
+          "h": 40.0,
+          "picture": {
+            "source": "data:image/png,iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAOklEQVR4nO3QIRIAIBDDwCP//zPY2oBipvFrsvbcx4OdYhkWZMUyLMiKZViQFcuwICuWYUFWLPt02AEE5gFPND/IPwAAAABJRU5ErkJggg==",
+            "w": 40.0,
+            "h": 40.0
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v1",
+          "x": 440.0,
+          "y": 40.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "see ", "font_family": "Helvetica"},
+                  {"text": "this", "font_family": "Helvetica", "bold": true, "link": "https://example.com"},
+                  {"text": ", not ", "font_family": "Helvetica"},
+                  {"text": "that", "font_family": "Helvetica", "link": "javascript:x"}
+                ]
+              }
+            ],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "pages": [
+    {
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "a0",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "b0",
+          "x": 200.0,
+          "y": 140.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e0",
+          "points": [[112.0, 80.0], [208.0, 140.0]],
+          "curved": true,
+          "source_id": "a0",
+          "target_id": "b0",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a1",
+          "x": 320.0,
+          "y": 40.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "b1",
+          "x": 480.0,
+          "y": 140.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e1",
+          "points": [[400.0, 54.285714], [500.0, 40.0], [420.0, 150.0], [480.0, 156.0]],
+          "curved": true,
+          "source_id": "a1",
+          "target_id": "b1",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a2",
+          "x": 600.0,
+          "y": 40.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "b2",
+          "x": 760.0,
+          "y": 140.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e2",
+          "points": [[680.0, 60.0], [800.0, 60.0], [800.0, 140.0]],
+          "curved": true,
+          "source_id": "a2",
+          "target_id": "b2",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a3",
+          "x": 40.0,
+          "y": 230.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "b3",
+          "x": 200.0,
+          "y": 330.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e3",
+          "points": [[120.0, 250.0], [240.0, 250.0], [240.0, 330.0]],
+          "curved": true,
+          "source_id": "a3",
+          "target_id": "b3",
+          "style": {"stroke": "000000"}
+        }
+      ]
+    }
+  ]
+}

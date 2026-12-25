@@ -1,0 +1,121 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="a0" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b0" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="200" y="140" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e0" value="own label" style="" edge="1" parent="1" source="a0" target="b0">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a1" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="320" y="40" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b1" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="480" y="140" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="own label" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="a1" target="b1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a2" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="600" y="40" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b2" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="760" y="140" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="colors" style="labelBackgroundColor=#FFFF00;fontColor=#FF0000;fontSize=14;" edge="1" parent="1" source="a2" target="b2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a3" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b3" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="200" y="330" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="&lt;b&gt;two&lt;/b&gt;&lt;br&gt;lines" style="html=1;" edge="1" parent="1" source="a3" target="b3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a4" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="320" y="230" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b4" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="480" y="330" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="" style="" edge="1" parent="1" source="a4" target="b4">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a5" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="600" y="230" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b5" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="760" y="330" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="a5" target="b5">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a6" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b6" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="200" y="520" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="a6" target="b6">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a7" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="320" y="420" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b7" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="480" y="520" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="" style="curved=1;" edge="1" parent="1" source="a7" target="b7">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a8" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="600" y="420" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b8" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="760" y="520" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="moved" style="" edge="1" parent="1" source="a8" target="b8">
+          <mxGeometry relative="1" x="-0.5" y="10" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l28" value="start" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="e4">
+          <mxGeometry x="-0.8" y="0" relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="l29" value="end" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="e4">
+          <mxGeometry x="0.8" y="0" relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="l30" value="offset" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="e5">
+          <mxGeometry x="0" y="0" relative="1" as="geometry"><mxPoint x="20" y="-15" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l31" value="away" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="e5">
+          <mxGeometry x="0.5" y="15" relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="l32" value="1" style="edgeLabel;resizable=0;align=left;verticalAlign=bottom;" vertex="1" connectable="0" parent="e6">
+          <mxGeometry x="-1" y="0" relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="l33" value="0..*" style="edgeLabel;resizable=0;align=right;verticalAlign=bottom;" vertex="1" connectable="0" parent="e6">
+          <mxGeometry x="1" y="0" relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="l34" value="curve" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="e7">
+          <mxGeometry x="0" y="0" relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,370 +1,122 @@
-# Feature Status
-
-This document provides a detailed checklist of implemented and planned features for drawio2pptx.
-
-## Core Features
-
-### File Operations
-
-- [x] Load drawio files (.drawio / .xml)
-- [x] Output to PowerPoint files (.pptx)
-- [x] Support for compressed drawio files (.drawio)
-- [ ] Support for encrypted drawio files
-
-### Diagram Processing
-
-- [x] Support for multiple diagrams (each diagram becomes a separate slide)
-- [x] Automatic page size configuration (pageWidth, pageHeight)
-- [x] Z-order / stacking order (shapes and connectors drawn in draw.io document order; connectors kept above endpoint shapes when needed)
-- [ ] Page orientation (landscape/portrait)
-- [ ] Page margin settings
-- [ ] Page background color
-- [ ] Grid display settings
-
-### Conversion Processing
-
-- [x] Conversion option settings (ConversionConfig fully integrated into main conversion flow)
-- [x] Conversion error handling and logging (ConversionLogger implemented)
-- [ ] Conversion progress display
-- [ ] Batch conversion (convert multiple files at once)
-
-## Color Conversion
-
-### Color Formats
-
-- [x] Hexadecimal format (#RRGGBB)
-- [x] Short hexadecimal format (#RGB)
-- [x] RGB format (rgb(r,g,b))
-- [x] light-dark format (uses light mode color)
-- [ ] RGBA format (rgba(r,g,b,a))
-- [ ] HSL format (hsl(h,s,l))
-- [ ] HSLA format (hsla(h,s,l,a))
-- [x] Named colors (red, blue, green, etc.)
-- [ ] PowerPoint theme colors (schemeClr)
-
-### Fill Color (fillColor)
-
-- [x] Color specification (fillColor=#RRGGBB, etc.)
-- [x] Transparent (fillColor=none)
-- [x] Default (fillColor=default/auto) - uses PowerPoint theme color
-- [x] Gradient colors (gradientColor, gradientDirection)
-- [ ] Pattern colors
-
-### Stroke Color (strokeColor)
-
-- [x] Color specification (strokeColor=#RRGGBB, etc.)
-- [x] Default (PowerPoint default when strokeColor is not specified)
-- [x] Transparent (strokeColor=none)
-- [ ] Gradient colors
-
-### Font Color (fontColor)
-
-- [x] Extraction from style attribute
-- [x] Extraction from style attribute within HTML tags (Square/Circle support)
-- [x] Direct attribute extraction (fontColor attribute)
-- [x] Default (PowerPoint default when fontColor is not specified)
-
-### Other Colors
-
-- [ ] Shadow color (shadowColor)
-- [x] Text background color (labelBackgroundColor → highlight)
-
-## Shape Properties
-
-### Position & Size
-
-- [x] Position (x, y)
-- [x] Size (width, height)
-- [x] Fixed aspect ratio (aspect=fixed) - Square/Circle support
-- [ ] Minimum size (minWidth, minHeight)
-- [ ] Maximum size (maxWidth, maxHeight)
-- [ ] Size constraints
-
-### Fill
-
-- [x] Fill enabled/disabled
-- [x] Fill color (fillColor)
-  - [x] Color specification (fillColor=#RRGGBB, etc.)
-  - [x] Transparent (fillColor=none)
-  - [x] Default (fillColor=default/auto)
-- [x] Transparency (opacity / fillOpacity)
-- [x] Gradient (gradientColor, gradientDirection)
-  - [x] Linear gradient
-  - [ ] Radial gradient
-- [ ] Pattern fill
-- [ ] Image fill
-
-### Stroke
-
-- [x] Stroke enabled/disabled
-- [x] Stroke color (strokeColor)
-- [x] Stroke width (strokeWidth) - supported for connectors/edges
-- [x] Stroke width (strokeWidth) - supported for regular shapes (rectangles, ellipses, etc.)
-- [x] Stroke styles
-  - [x] Solid (solid)
-  - [x] Dashed (dashed)
-  - [x] Dotted (dotted)
-  - [x] Dash-dot (dashDot)
-  - [x] Dash-dot-dot (dashDotDot)
-- [x] Stroke transparency (strokeOpacity)
-- [ ] Stroke line cap (strokeLinecap: round, square, flat)
-- [ ] Stroke line join (strokeLinejoin: round, bevel, miter)
-- [ ] Stroke miter limit (strokeMiterlimit)
-
-### Shadow & Effects
-
-- [x] Shadow enabled/disabled (cell level)
-- [x] Shadow enabled/disabled (mxGraphModel level)
-- [ ] Shadow color (shadowColor)
-- [ ] Shadow offset (shadowOffsetX, shadowOffsetY)
-- [ ] Shadow blur (shadowBlur)
-- [ ] Glow effect
-- [ ] Blur effect
-
-### Other Properties
-
-- [x] Rotation (rotation)
-- [ ] Skew (skew)
-- [ ] Transform matrix (transform)
-- [x] Corner radius (rounded / arcSize)
-- [x] White space handling (whiteSpace: wrap, nowrap)
-- [x] Aspect ratio (aspect: fixed for Square/Circle)
-- [ ] Auto-size (autosize)
-- [ ] Resizable flag (resizable)
-- [ ] Movable flag (movable)
-- [ ] Editable flag (editable)
-- [ ] Selectable flag (selectable)
-
-## Text Properties
-
-### Text Content
-
-- [x] Text content
-  - [x] Plain text
-  - [x] Extraction from HTML tags (Square/Circle support)
-- [x] Rich text (partial HTML format support - font, b, i, u, strong, em tags)
-- [x] Text line breaks
-- [ ] Special characters and symbols
-
-### Font
-
-- [x] Font size (points / fontSize)
-- [x] Font family (fontFamily)
-- [x] Bold (bold / fontStyle=1)
-- [x] Italic (italic / fontStyle=2)
-- [x] Underline (underline / fontStyle=4)
-- [x] Strikethrough
-- [x] Superscript
-- [x] Subscript
-- [ ] Letter spacing (letterSpacing)
-- [ ] Text transformation (uppercase/lowercase)
-
-### Text Alignment
-
-- [x] Horizontal alignment (left, center, right / align)
-- [x] Vertical alignment (top, middle, bottom / verticalAlign)
-- [x] Padding (top, bottom, left, right / spacingTop, spacingBottom, spacingLeft, spacingRight)
-- [x] Text wrapping (whiteSpace=wrap)
-- [ ] Line spacing adjustment (lineSpacing)
-- [ ] Paragraph spacing (paragraphSpacing)
-- [ ] Indentation (indent)
-- [x] Bullet points (listStyle)
-- [x] Numbered lists
-
-### Text Color
-
-- [x] Font color (fontColor)
-  - [x] Extraction from style attribute
-  - [x] Extraction from style attribute within HTML tags
-  - [x] Direct attribute extraction (fontColor attribute)
-  - [x] Default (when fontColor is not specified)
-- [x] Text background color (labelBackgroundColor → highlight)
-- [ ] Text gradient
-
-### Other Text Properties
-
-- [ ] Text auto-size (autosize)
-- [ ] Text clipping
-- [ ] Text rotation
-- [ ] Text transformation
-
-## Shape Types
-
-### Basic Shapes
-
-- [x] Rectangle (RECTANGLE / rect / rectangle)
-- [x] Square (SQUARE / square)
-  - [x] Processed as rectangle
-  - [x] Fixed aspect ratio (aspect=fixed) support
-- [x] Ellipse (ELLIPSE / ellipse)
-- [x] Circle (CIRCLE / circle)
-  - [x] Processed as ellipse
-  - [x] Fixed aspect ratio (aspect=fixed) support
-- [x] Rounded rectangle (rounded / rounded=1)
-- [x] Triangle (TRIANGLE / triangle) — isosceles triangle support
-- [x] Right triangle (rightTriangle)
-- [x] Step (step) — mapped to PowerPoint Chevron; step size (style `size`) supported
-- [x] Hexagon (HEXAGON / hexagon)
-- [x] Octagon (OCTAGON / octagon)
-- [x] Rhombus (RHOMBUS / rhombus)
-- [x] Parallelogram (PARALLELOGRAM / parallelogram)
-- [x] Trapezoid (TRAPEZOID / trapezoid)
-- [x] Pentagon (PENTAGON / pentagon)
-- [x] Star (STAR / star) — 4-point, 5-point, 6-point, 8-point star support
-- [x] Smiley (smiley / mxgraph.basic.smiley)
-- [ ] Cross (CROSS / cross)
-- [ ] Plus (PLUS / plus)
-- [x] Arrow (ARROW / arrow) — vertex shape (mxgraph.arrows2.arrow → right_arrow)
-- [ ] Double arrow (doubleArrow)
-- [ ] Curved arrow (curvedArrow)
-
-### 3D Shapes
-
-- [x] Cylinder (CYLINDER / cylinder / cylinder3)
-- [x] Cube (CUBE / cube) — mxgraph.infographic.shadedcube with 3D rotation
-- [ ] 3D Box (box3d)
-
-### Special Shapes
-
-- [x] Cloud (CLOUD / cloud)
-- [x] BPMN shape (mxgraph.bpmn.shape) - rendered as rhombus; parallel gateway symbol (parallelGw) supported
-- [x] Actor (ACTOR / actor)
-- [x] UML actor (umlActor)
-- [x] Note (note)
-- [x] Folder and UML package (folder)
-- [ ] Text label (TEXT / text)
-- [ ] Image (IMAGE / image)
-- [x] Swimlane (swimlane) - horizontal and vertical swimlanes with header divider support
-- [ ] Container (container)
-
-### Flowchart Shapes
-
-- [x] Process (process)
-- [x] Decision (decision / diamond) - processed as rhombus
-- [x] Data (data / mxgraph.flowchart.data)
-- [x] Document (document)
-- [ ] Multi-document (multiDocument)
-- [x] Predefined process (predefinedProcess)
-- [x] Internal storage (internalStorage)
-- [ ] Sequential data (sequentialData)
-- [ ] Direct access storage (directAccessStorage)
-- [x] Manual input (manualInput / mxgraph.flowchart.manual_input)
-- [ ] Manual operation (manualOperation)
-- [ ] Preparation (preparation)
-- [ ] Connector (connector)
-- [x] Off-page connector (offPageConnector)
-- [ ] Card (card)
-- [x] Punched tape (punchedTape / tape)
-- [ ] Summing junction (summingJunction)
-- [ ] OR (or)
-- [ ] Collate (collate)
-- [ ] Sort (sort)
-- [x] Extract (extract / mxgraph.flowchart.extract)
-- [x] Merge (merge / mxgraph.flowchart.merge_or_storage)
-- [ ] Offline storage (offlineStorage)
-- [ ] Online storage (onlineStorage)
-- [ ] Magnetic tape (magneticTape)
-- [ ] Display (display)
-- [ ] Delay (delay)
-- [ ] Alternate process (alternateProcess)
-- [x] Stored data (storedData / dataStorage)
-- [ ] Terminator (terminator)
-
-### Connectors/Edges
-
-- [x] Basic connector/edge support
-- [x] Straight line (straight) - basic implementation
-- [x] Orthogonal (orthogonal) - basic implementation
-- [x] Elbow connector (elbow) - processed as orthogonal
-- [x] Curved line (curved)
-- [x] Line styles (dashed, dotted, etc.) - basic implementation
-- [x] Connection point settings
-  - [x] Start connection point (exitX, exitY, exitDx, exitDy)
-  - [x] End connection point (entryX, entryY, entryDx, entryDy)
-  - [x] Accurate connection point calculation on shape boundaries
-- [x] Line color (strokeColor)
-- [x] Line width (strokeWidth)
-- [x] Shadow settings (shadow=0/1)
-- [x] Arrow settings
-  - [x] Start arrow (startArrow)
-  - [x] End arrow (endArrow)
-  - [x] Arrow fill settings (startFill, endFill); open oval (startFill/endFill=0) emulated with overlay shape
-  - [x] Arrow size (startSize/endSize) mapped to PowerPoint sm/med/lg
-  - [x] Default end arrow when mxGraphModel arrows=1 and endArrow omitted (classic)
-  - [x] Arrow type mapping (triangle, oval, diamond, open, stealth, etc.)
-- [x] Labeled connectors (labels rendered as standalone text elements; z-order preserved)
-
-### Other Shapes
-
-- [ ] Polygon (POLYGON / polygon)
-- [ ] Freehand (freehand)
-- [ ] Curve (curve)
-- [ ] Bezier curve (bezier)
-- [ ] Grouped shapes (group)
-- [ ] Table (table)
-- [ ] Shape combination (Union, Subtract, Intersect, Exclude)
-
-## Other Features
-
-### Z-order & Stacking
-
-- [x] Draw order from mxGraphModel (document / parent-child traversal)
-- [x] Connectors drawn above endpoint shapes when edge order would otherwise place them behind
-- [x] Connector labels keep same z-index as connector
-
-### Grouping & Layers
-
-- [ ] Grouped shapes (group)
-- [ ] Individual shape processing within groups
-- [ ] Layer support (layer)
-- [x] Layer show/hide
-- [ ] Layer lock
-
-### Transformation & Rotation
-
-- [x] Rotation (rotation)
-- [ ] Skew (skew)
-- [ ] Transformation (transform)
-- [x] Flip (horizontal/vertical flip)
-
-### Links & Hyperlinks
-
-- [ ] Link (link) — intermediate model has TextRun.link; not yet applied in PPTX output
-- [x] Hyperlink (hyperlink)
-- [ ] Internal links (links to pages within the same file)
-- [x] External links (URLs)
-
-### Tables
-
-- [ ] Table (table)
-- [ ] Table cells
-- [ ] Table styles
-- [ ] Table merged cells
-
-### Shape Combination & Boolean Operations
-
-- [ ] Union
-- [ ] Subtract
-- [ ] Intersect
-- [ ] Exclude
-
-### Images & Media
-
-- [x] Image embedding (image) — ImageElement written to PPTX
-- [x] SVG image support — SVG images are automatically converted to PNG format for embedding
-  - [x] SVG to PNG conversion: resvg
-  - [x] High-quality rendering with configurable DPI (default 192 DPI)
-  - [x] Higher DPI for small images, so that their short edge has at least 100 pixels
-  - [x] Support for SVG images from data URIs and file paths
-- [x] draw.io stencils (AWS, Azure, Cisco, etc.) — drawn as native vector shapes; text inside stencils is not drawn
-- [x] Image size adjustment — images maintain their size from draw.io
-- [x] Image aspect ratio maintenance — aspect ratio preserved during conversion
-
-### Other
-
-- [ ] Comments & annotations
-- [ ] Template shapes
-- [ ] Custom shapes
-- [ ] Style inheritance
-- [ ] Theme application
-
+# Supported features
+
+What the converter keeps of a draw.io diagram.
+
+- ✅ supported
+- 🔶 partly supported, or with a difference that the notes describe
+- ❌ not supported
+- – not available yet: the JavaScript version is planned for v0.1.0
+
+The tests link to diagrams that both versions have to convert in the same way. You can open their `input.drawio` in draw.io. [spec/README.md](spec/README.md) describes them.
+
+Settings that only matter for editing in draw.io, such as `movable` or `resizable`, have no effect on a slide and are not listed.
+
+## Files and pages
+
+| Feature | Python | JavaScript | Notes | Tests |
+| --- | :-: | :-: | --- | --- |
+| `.drawio` and `.xml` files, compressed or not | ✅ | – |  | [file-pages](spec/cases/file-pages) |
+| Several pages | ✅ | – | One slide per page. All slides have the size of the largest page, because PowerPoint has one size per file | [file-pages](spec/cases/file-pages) |
+| Page size and `pageScale` | ✅ | – | At most 56 inches, the limit of PowerPoint | [file-pages](spec/cases/file-pages) |
+| Diagrams outside the page | ✅ | – | Moved onto the slide | [page-off-the-page](spec/cases/page-off-the-page) |
+| Diagrams larger than the page | ✅ | – | The slide grows | [page-larger-than-the-page](spec/cases/page-larger-than-the-page) |
+| Stacking order | ✅ | – |  | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
+| Layers | 🔶 | – | Hidden layers are left out. The others are drawn in order, but PowerPoint has no layers | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
+| Groups and containers | 🔶 | – | Drawn at the right place, but not grouped in PowerPoint | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
+| Page background | ❌ | – |  |  |
+
+## Colors, fills and lines
+
+| Feature | Python | JavaScript | Notes | Tests |
+| --- | :-: | :-: | --- | --- |
+| Colors: `#RRGGBB`, `#RGB`, `rgb()`, names, `light-dark()` | ✅ | – | `light-dark()` uses the light color | [colors](spec/cases/colors) |
+| Colors: `rgba()`, `hsl()`, `hsla()` | ❌ | – | The default color is used | [colors](spec/cases/colors) |
+| `fillColor`, `strokeColor` | ✅ | – | Including `none` and `default` | [colors](spec/cases/colors), [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
+| `strokeWidth` | ✅ | – |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
+| `dashed` | 🔶 | – | Always the same dashes: `dashPattern` is ignored | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles) |
+| `opacity`, `fillOpacity`, `strokeOpacity` | ✅ | – |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles) |
+| `textOpacity` | ❌ | – |  | [text-format](spec/cases/text-format) |
+| `gradientColor`, `gradientDirection` | 🔶 | – | Only for shapes drawn as freeforms, such as triangles and stencils. Others, such as rectangles and ellipses, get the plain fill color. Radial gradients become linear | [gradients](spec/cases/gradients) |
+| `shadow` | 🔶 | – | On cells and on the page. It looks like the theme's shadow, not like the one of draw.io | [shadow](spec/cases/shadow), [connector-styles](spec/cases/connector-styles) |
+| `glass`, `sketch`, `comic`, `fillStyle` | ❌ | – |  |  |
+
+## Position
+
+| Feature | Python | JavaScript | Notes | Tests |
+| --- | :-: | :-: | --- | --- |
+| `rotation`, `flipH`, `flipV` | ✅ | – |  | [rotation-and-flip](spec/cases/rotation-and-flip) |
+| `direction` | 🔶 | – | For shapes drawn as freeforms and for arrows. Other PowerPoint shapes keep pointing the same way | [rotation-and-flip](spec/cases/rotation-and-flip), [shapes-arrows](spec/cases/shapes-arrows) |
+
+## Shapes
+
+| Feature | Python | JavaScript | Notes | Tests |
+| --- | :-: | :-: | --- | --- |
+| Rectangle, ellipse, rhombus, triangle, hexagon, parallelogram, trapezoid, cloud, line | 🔶 | – | The slant of hexagons, parallelograms and trapezoids is fixed (`size` is ignored) | [shapes-basic](spec/cases/shapes-basic) |
+| `rounded` | 🔶 | – | The radius is always the default of PowerPoint (`arcSize` is ignored) | [shapes-basic](spec/cases/shapes-basic) |
+| Step, cylinder, cube, note, folder, actor | ✅ | – |  | [shapes-basic](spec/cases/shapes-basic) |
+| Pentagon, octagon, stars, smiley and other `mxgraph.basic` shapes | 🔶 | – | The nine shapes in the test and the shaded cube are PowerPoint shapes. The others are drawn from the stencils of draw.io, if it has one | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
+| Flowchart: process, predefined process, decision, data, document, tape, stored data, internal storage, manual input, extract, merge, off-page connector | ✅ | – |  | [shapes-flowchart](spec/cases/shapes-flowchart) |
+| BPMN gateways | 🔶 | – | Only the sign of parallel gateways is drawn | [shapes-flowchart](spec/cases/shapes-flowchart) |
+| Arrows (`mxgraph.arrows2`) | 🔶 | – | Arrow and stylised arrow. The size of the tip is fixed | [shapes-arrows](spec/cases/shapes-arrows) |
+| UML: actor, boundary, entity, control, lifeline, frame, package, start and end state | ✅ | – |  | [shapes-uml](spec/cases/shapes-uml) |
+| Swimlanes and UML classes | 🔶 | – | If the header has no fill, the color of the body is left out | [swimlanes](spec/cases/swimlanes) |
+| Tables | 🔶 | – | Drawn as rectangles, not as a PowerPoint table. Every cell gets a border, also where draw.io draws none | [tables](spec/cases/tables) |
+| Stencils (AWS, Azure, Cisco, and many more) | 🔶 | – | Drawn as freeforms that keep their colors. They are downloaded from draw.io once. Text inside a stencil is left out | [stencils](spec/cases/stencils) |
+| AWS icons in a box, product icons and groups | ✅ | – |  | [stencils](spec/cases/stencils) |
+| Other shapes that draw.io draws in code, such as cross, card, delay, callout and double ellipse | ❌ | – | Drawn as a rectangle, with a warning | [unsupported-shapes](spec/cases/unsupported-shapes), [shapes-arrows](spec/cases/shapes-arrows) |
+
+## Text
+
+| Feature | Python | JavaScript | Notes | Tests |
+| --- | :-: | :-: | --- | --- |
+| `fontFamily`, `fontSize`, `fontColor`, `fontStyle` | ✅ | – |  | [text-format](spec/cases/text-format) |
+| Bold, italic, underline, strikethrough, superscript, subscript, fonts and colors in HTML | ✅ | – |  | [text-format](spec/cases/text-format) |
+| Letter spacing, case and background color in HTML | ❌ | – |  | [text-format](spec/cases/text-format) |
+| `labelBackgroundColor` | ✅ | – | As highlighted text | [text-format](spec/cases/text-format), [connector-labels](spec/cases/connector-labels) |
+| Line breaks, paragraphs and HTML entities | ✅ | – |  | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
+| Bulleted and numbered lists | ✅ | – |  | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
+| Headings | 🔶 | – | Bold, and larger only if the style has a `fontSize` | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
+| Tables and rules in HTML | 🔶 | – | Rows become lines of text, and rules are left out | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
+| Images and formulas in labels | ❌ | – |  |  |
+| `align`, `verticalAlign`, `spacing…` | ✅ | – |  | [text-position](spec/cases/text-position) |
+| `whiteSpace=wrap` | ✅ | – |  | [text-position](spec/cases/text-position) |
+| `overflow` | 🔶 | – | `hidden` makes the text smaller instead of cutting it off | [text-position](spec/cases/text-position) |
+| Vertical text (`horizontal=0`) | ✅ | – |  | [text-position](spec/cases/text-position) |
+| `textDirection` | ❌ | – |  | [text-position](spec/cases/text-position) |
+| Labels beside a shape (`labelPosition`, `verticalLabelPosition`) | ✅ | – |  | [text-beside-shape](spec/cases/text-beside-shape) |
+| Labels of flipped shapes | ✅ | – | In a text box of their own, so that they stay readable | [text-position](spec/cases/text-position), [text-beside-shape](spec/cases/text-beside-shape) |
+
+## Images and links
+
+| Feature | Python | JavaScript | Notes | Tests |
+| --- | :-: | :-: | --- | --- |
+| PNG, JPEG and GIF images, embedded or from the web | ✅ | – |  | [images](spec/cases/images), [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
+| SVG images | ✅ | – | Converted to PNG | [images](spec/cases/images) |
+| `imageAspect`, `opacity` and `rotation` of images | ✅ | – |  | [images](spec/cases/images) |
+| `flipH`, `flipV`, `imageBorder` and `imageBackground` of images | ❌ | – |  | [images](spec/cases/images) |
+| Icons in boxes (`imageAlign`, `imageWidth`, …) | ✅ | – |  | [images](spec/cases/images) |
+| Local image files | ❌ | – | Left out with a warning. Their path is never sent to a server | [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
+| Links to web pages and mail addresses | ✅ | – | On shapes and in labels | [objects-and-links](spec/cases/objects-and-links) |
+| Links to pages and actions of draw.io | ❌ | – | Left out. A warning appears for links of shapes | [objects-and-links](spec/cases/objects-and-links) |
+| Shapes with custom data (`object`, `UserObject`) | 🔶 | – | Drawn like other shapes. The data and tooltips are left out | [objects-and-links](spec/cases/objects-and-links) |
+
+## Connectors
+
+| Feature | Python | JavaScript | Notes | Tests |
+| --- | :-: | :-: | --- | --- |
+| Straight, orthogonal, elbow and entity relation connectors | ✅ | – | Native PowerPoint connectors if there is one with the same path, otherwise freeforms | [connector-routes](spec/cases/connector-routes) |
+| Segment and isometric connectors | 🔶 | – | Segment connectors take the way of orthogonal ones, and isometric connectors are straight | [connector-routes](spec/cases/connector-routes) |
+| Rounded corners and line jumps | ❌ | – | Corners are sharp | [connector-routes](spec/cases/connector-routes) |
+| Curved connectors | ✅ | – |  | [connector-curves](spec/cases/connector-curves) |
+| Attached to shapes | ✅ | – | Connectors follow when a shape is moved in PowerPoint | [connector-routes](spec/cases/connector-routes), [connector-ends](spec/cases/connector-ends) |
+| Fixed connection points (`exitX`, `entryX`, …) | ✅ | – |  | [connector-ends](spec/cases/connector-ends), [connector-routes](spec/cases/connector-routes) |
+| Ends on the outline of a shape (`perimeter…`) | ✅ | – |  | [connector-ends](spec/cases/connector-ends) |
+| Loose ends | ✅ | – |  | [connector-ends](spec/cases/connector-ends) |
+| Color, width and dashes | 🔶 | – | As for shapes | [connector-styles](spec/cases/connector-styles) |
+| Double lines and block arrows (`shape=link`, `flexArrow`) | ❌ | – | Drawn as simple lines | [connector-styles](spec/cases/connector-styles) |
+| Arrowheads: classic, block, open, oval, diamond | 🔶 | – | With the nearest arrowhead of PowerPoint. Of the hollow ones, only ovals stay hollow | [connector-arrows](spec/cases/connector-arrows) |
+| Arrowheads: cross, dash | 🔶 | – | Replaced by another arrowhead | [connector-arrows](spec/cases/connector-arrows) |
+| Arrowheads: entity relation (`ERone`, …), async and others | ❌ | – | Left out | [connector-arrows](spec/cases/connector-arrows) |
+| Size of arrowheads (`startSize`, `endSize`) | 🔶 | – | PowerPoint has three sizes | [connector-arrows](spec/cases/connector-arrows) |
+| Default arrow of the page (`arrows`) | ✅ | – |  | [connector-default-arrow](spec/cases/connector-default-arrow) |
+| Labels | ✅ | – | At the start, middle and end, with offsets | [connector-labels](spec/cases/connector-labels) |

@@ -1,0 +1,46 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v1" value="unknown" style="shape=mxgraph.test.icons.unknown;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="no library" style="shape=mxgraph.no.library;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="doubleEllipse" style="doubleEllipse;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="cross" style="shape=cross;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="corner" style="shape=corner;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="card" style="shape=card;" vertex="1" parent="1">
+          <mxGeometry x="200" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="or" style="shape=or;" vertex="1" parent="1">
+          <mxGeometry x="360" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="delay" style="shape=delay;" vertex="1" parent="1">
+          <mxGeometry x="520" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="display" style="shape=display;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="waypoint" style="shape=waypoint;" vertex="1" parent="1">
+          <mxGeometry x="200" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value="callout" style="shape=callout;" vertex="1" parent="1">
+          <mxGeometry x="360" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value="resIcon" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.test.none;" vertex="1" parent="1">
+          <mxGeometry x="520" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

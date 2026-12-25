@@ -1,0 +1,22 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <UserObject label="Custom data" link="https://example.com/?a=1&amp;b=2" owner="me" id="u">
+          <mxCell style="" vertex="1" parent="1"><mxGeometry x="40" y="40" width="120" height="60" as="geometry"/></mxCell>
+        </UserObject>
+        <object label="Link to a page" link="data:page/id,p1" id="o">
+          <mxCell style="" vertex="1" parent="1"><mxGeometry x="200" y="40" width="120" height="60" as="geometry"/></mxCell>
+        </object>
+        <UserObject label="" link="mailto:info@example.com" id="i">
+          <mxCell style="shape=image;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAOklEQVR4nO3QIRIAIBDDwCP//zPY2oBipvFrsvbcx4OdYhkWZMUyLMiKZViQFcuwICuWYUFWLPt02AEE5gFPND/IPwAAAABJRU5ErkJggg==;" vertex="1" parent="1"><mxGeometry x="360" y="40" width="40" height="40" as="geometry"/></mxCell>
+        </UserObject>
+        <mxCell id="v1" value='see &lt;a href="https://example.com"&gt;&lt;b&gt;this&lt;/b&gt;&lt;/a&gt;, not &lt;a href="javascript:x"&gt;that&lt;/a&gt;' style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

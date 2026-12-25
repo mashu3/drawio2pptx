@@ -1,0 +1,49 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v1" value="plain&#10;text&#10;&#10;lines" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="one&lt;br&gt;two&lt;br&gt;&lt;br&gt;four" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="new&#10;line" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="&lt;i&gt;no&lt;/i&gt;&#10;line" style="html=1;nl2Br=0;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="&lt;div&gt;div&lt;/div&gt;&lt;p&gt;p&lt;/p&gt;text" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="&lt;h1&gt;Heading&lt;/h1&gt;&lt;p&gt;Text&lt;/p&gt;" style="html=1;fontSize=12;align=left;" vertex="1" parent="1">
+          <mxGeometry x="200" y="180" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="&lt;ul&gt;&lt;li&gt;one&lt;/li&gt;&lt;li&gt;two&lt;ol&gt;&lt;li&gt;first&lt;/li&gt;&lt;li&gt;second&lt;/li&gt;&lt;/ol&gt;&lt;/li&gt;&lt;/ul&gt;" style="html=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="360" y="180" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="&lt;ol&gt;&lt;li&gt;a&lt;br&gt;more&lt;/li&gt;&lt;li&gt;b&lt;/li&gt;&lt;/ol&gt;&lt;ol&gt;&lt;li&gt;again&lt;/li&gt;&lt;/ol&gt;" style="html=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="520" y="180" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="&lt;table&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="&amp;copy; 2024 &amp;#8594; R&amp;amp;D &amp;nbsp; x" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="320" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value="&amp;nbsp;not html" style="" vertex="1" parent="1">
+          <mxGeometry x="360" y="320" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value="a &lt;!-- comment --&gt; b   c" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="320" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v13" value="x&lt;hr&gt;y" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="120" height="100" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

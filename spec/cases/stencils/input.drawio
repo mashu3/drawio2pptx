@@ -1,0 +1,40 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v1" value="Glyph" style="shape=mxgraph.test.icons.glyph;fillColor=#0072C6;strokeColor=none;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="100" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="" style="shape=mxgraph.test.icons.two_tone;fillColor=#00FF00;" vertex="1" parent="1">
+          <mxGeometry x="180" y="40" width="100" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="" style="shape=mxgraph.test.icons.glyph;direction=south;fillColor=#0072C6;" vertex="1" parent="1">
+          <mxGeometry x="320" y="40" width="100" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="" style="shape=mxgraph.test.icons.two_tone;flipH=1;rotation=30;opacity=50;" vertex="1" parent="1">
+          <mxGeometry x="460" y="40" width="100" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="" style="shape=mxgraph.test.icons.labelled;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="100" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.test.icons.glyph;fillColor=#E7157B;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="180" y="180" width="100" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="" style="shape=mxgraph.aws4.productIcon;prIcon=mxgraph.test.icons.glyph;fillColor=#FFFFFF;strokeColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="320" y="180" width="100" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="Group" style="shape=mxgraph.aws4.group;grIcon=mxgraph.test.icons.glyph;strokeColor=#147EBA;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;" vertex="1" parent="1">
+          <mxGeometry x="460" y="180" width="100" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="Center" style="shape=mxgraph.aws4.groupCenter;grIcon=mxgraph.test.icons.glyph;grStroke=1;strokeColor=#147EBA;fillColor=none;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="100" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="Group 2" style="shape=mxgraph.aws4.group2;grIcon=mxgraph.test.icons.glyph;strokeColor=#147EBA;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="180" y="320" width="100" height="100" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

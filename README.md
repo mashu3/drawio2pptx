@@ -34,19 +34,19 @@ drawio2pptx is a Python package that converts [draw.io](https://www.drawio.com/)
 - **3D**: Cylinder
 - **Special**: Cloud, Swimlane (horizontal/vertical with header), BPMN (rhombus / parallel gateway)
 - **Flowchart**: Process, Decision, Data, Document, Predefined Process, Internal Storage, Punched Tape, Stored Data, Manual Input, Extract, Merge
-- **Connectors**: Straight and orthogonal (elbow) lines; connection points (exit/entry); line styles (dashed, dotted, etc.); arrows (type, size, fill; open oval supported)
+- **Connectors**: Straight and orthogonal (elbow) lines; connection points (exit/entry); dashed lines; arrows (type, size, fill; open oval supported)
 - **Images**: SVG image support — SVG images are automatically converted to PNG format and embedded in PowerPoint presentations with high-quality rendering (configurable DPI, default 192 DPI)
 
 ### 🎨 Styling & Formatting
 - **Colors**: Hex (#RRGGBB, #RGB), RGB, light-dark format
-- **Fill**: Solid, gradient, transparent, default theme; corner radius (rounded rectangles)
-- **Stroke**: Color, width, styles (solid, dashed, dotted, dash-dot, dash-dot-dot)
+- **Fill**: Solid, transparent, gradient (some shapes); rounded rectangles
+- **Stroke**: Color, width, dashes
 - **Text**: Font size, family, bold/italic/underline, horizontal/vertical alignment, padding, wrapping; plain and rich text (HTML: font, b, i, u, strong, em); line breaks; font color from style/HTML
 - **Effects**: Shadow, text background color (highlight)
 
 ### 📊 Feature Status
 
-This project is in **alpha** and under active development. For a detailed checklist of implemented and planned features, see [FEATURES.md](FEATURES.md).
+This project is in **alpha** and under active development. [FEATURES.md](FEATURES.md) shows what is supported, partly supported and not supported, with a test diagram for each feature.
 
 ---
 

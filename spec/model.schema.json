@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Intermediate model of drawio2pptx",
+  "description": "What to draw on each slide. Lengths are in px and colors are RRGGBB. Properties that are missing have their default, or no value if there is no default.",
+  "type": "object",
+  "properties": {"pages": {"type": "array", "items": {"$ref": "#/$defs/Page"}}},
+  "required": ["pages"],
+  "additionalProperties": false,
+  "$defs": {
+    "Arrow": {
+      "type": "object",
+      "description": "Arrowhead at the end of a connector.",
+      "properties": {
+        "type": {"type": "string"},
+        "filled": {"type": "boolean", "default": true},
+        "size": {"type": "number"}
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    },
+    "ConnectorElement": {
+      "type": "object",
+      "description": "A line between two shapes or points.",
+      "properties": {
+        "type": {"const": "connector"},
+        "id": {"type": "string"},
+        "link": {"type": "string"},
+        "points": {
+          "type": "array",
+          "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+        },
+        "curved": {"type": "boolean", "default": false},
+        "source_id": {"type": "string"},
+        "target_id": {"type": "string"},
+        "start_arrow": {"$ref": "#/$defs/Arrow"},
+        "end_arrow": {"$ref": "#/$defs/Arrow"},
+        "style": {"$ref": "#/$defs/Style"}
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    },
+    "Header": {
+      "type": "object",
+      "description": "Header of a swimlane. The fill of the shape is the one of the header.",
+      "properties": {
+        "size": {"type": "number"},
+        "horizontal": {"type": "boolean", "default": true},
+        "line": {"type": "boolean", "default": true},
+        "body_fill": {"type": "string", "default": "FFFFFF"}
+      },
+      "required": ["size"],
+      "additionalProperties": false
+    },
+    "Label": {
+      "type": "object",
+      "description": "Text and the box it is in. The position counts from the top left of the element.",
+      "properties": {
+        "paragraphs": {"type": "array", "items": {"$ref": "#/$defs/TextParagraph"}},
+        "x": {"type": "number", "default": 0.0},
+        "y": {"type": "number", "default": 0.0},
+        "w": {"type": "number", "default": 0.0},
+        "h": {"type": "number", "default": 0.0},
+        "inside": {"type": "boolean", "default": true},
+        "insets": {
+          "type": "array",
+          "items": {"type": "number"},
+          "minItems": 4,
+          "maxItems": 4,
+          "default": [0.0, 0.0, 0.0, 0.0]
+        },
+        "vertical_align": {"enum": ["top", "middle", "bottom"], "default": "middle"},
+        "word_wrap": {"type": "boolean", "default": true},
+        "shrink": {"type": "boolean", "default": false},
+        "vertical": {"type": "boolean", "default": false},
+        "background": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "Page": {
+      "type": "object",
+      "description": "One page. Later elements are in front of earlier ones.",
+      "properties": {
+        "width": {"type": "number"},
+        "height": {"type": "number"},
+        "elements": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {"$ref": "#/$defs/ShapeElement"},
+              {"$ref": "#/$defs/ConnectorElement"},
+              {"$ref": "#/$defs/TextElement"}
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Picture": {
+      "type": "object",
+      "description": "An image on a shape. The position counts from the top left of the shape.",
+      "properties": {
+        "source": {"type": "string", "default": ""},
+        "x": {"type": "number", "default": 0.0},
+        "y": {"type": "number", "default": 0.0},
+        "w": {"type": "number", "default": 0.0},
+        "h": {"type": "number", "default": 0.0},
+        "stretch": {"type": "boolean", "default": false},
+        "opacity": {"type": "number", "default": 1.0}
+      },
+      "additionalProperties": false
+    },
+    "ShapeElement": {
+      "type": "object",
+      "description": "A shape. It looks like its parts or, if there are none, like the preset.",
+      "properties": {
+        "type": {"const": "shape"},
+        "id": {"type": "string"},
+        "link": {"type": "string"},
+        "x": {"type": "number", "default": 0.0},
+        "y": {"type": "number", "default": 0.0},
+        "w": {"type": "number", "default": 0.0},
+        "h": {"type": "number", "default": 0.0},
+        "preset": {"type": "string", "default": "rect"},
+        "adjustments": {"type": "array", "items": {"type": "number"}},
+        "parts": {"type": "array", "items": {"$ref": "#/$defs/VectorPart"}},
+        "transform": {"$ref": "#/$defs/Transform"},
+        "style": {"$ref": "#/$defs/Style"},
+        "label": {"$ref": "#/$defs/Label"},
+        "picture": {"$ref": "#/$defs/Picture"},
+        "header": {"$ref": "#/$defs/Header"},
+        "symbol": {"enum": ["plus"]}
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    },
+    "Style": {
+      "type": "object",
+      "description": "How shapes and connectors are painted.",
+      "properties": {
+        "fill": {"type": "string"},
+        "gradient_color": {"type": "string"},
+        "gradient_direction": {"type": "string"},
+        "stroke": {"type": "string"},
+        "stroke_width": {"type": "number", "default": 1.0},
+        "dash": {"type": "string"},
+        "fill_opacity": {"type": "number", "default": 1.0},
+        "stroke_opacity": {"type": "number", "default": 1.0},
+        "has_shadow": {"type": "boolean", "default": false}
+      },
+      "additionalProperties": false
+    },
+    "TextElement": {
+      "type": "object",
+      "description": "Text without a shape, such as the label of a connector.",
+      "properties": {
+        "type": {"const": "text"},
+        "id": {"type": "string"},
+        "link": {"type": "string"},
+        "x": {"type": "number", "default": 0.0},
+        "y": {"type": "number", "default": 0.0},
+        "label": {"$ref": "#/$defs/Label"}
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    },
+    "TextParagraph": {
+      "type": "object",
+      "description": "A line of a label, before wrapping.",
+      "properties": {
+        "runs": {"type": "array", "items": {"$ref": "#/$defs/TextRun"}},
+        "align": {"enum": ["left", "center", "right"], "default": "center"},
+        "bullet_style": {"enum": ["bullet", "number"]},
+        "bullet_number": {"type": "integer", "default": 1},
+        "list_level": {"type": "integer", "default": 0},
+        "space_after_pt": {"type": "number"}
+      },
+      "additionalProperties": false
+    },
+    "TextRun": {
+      "type": "object",
+      "description": "Text with the same format.",
+      "properties": {
+        "text": {"type": "string"},
+        "font_family": {"type": "string"},
+        "font_size": {"type": "number"},
+        "font_color": {"type": "string"},
+        "bold": {"type": "boolean", "default": false},
+        "italic": {"type": "boolean", "default": false},
+        "underline": {"type": "boolean", "default": false},
+        "strike": {"type": "boolean", "default": false},
+        "baseline": {"type": "integer", "default": 0},
+        "link": {"type": "string"}
+      },
+      "required": ["text"],
+      "additionalProperties": false
+    },
+    "Transform": {
+      "type": "object",
+      "description": "Rotation and mirroring around the center.",
+      "properties": {
+        "rotation": {"type": "number", "default": 0.0},
+        "flip_h": {"type": "boolean", "default": false},
+        "flip_v": {"type": "boolean", "default": false}
+      },
+      "additionalProperties": false
+    },
+    "VectorPart": {
+      "type": "object",
+      "description": "A path painted with one fill and stroke, relative to the top left of the shape. Commands are (\"M\", x, y), (\"L\", x, y), (\"C\", x1, y1, x2, y2, x3, y3) and (\"Z\",). Colors are RRGGBB, SHAPE_FILL, SHAPE_STROKE, or None for no paint.",
+      "properties": {
+        "commands": {
+          "type": "array",
+          "items": {"type": "array", "prefixItems": [{"enum": ["M", "L", "C", "Z"]}], "items": {"type": "number"}}
+        },
+        "fill": {"type": "string"},
+        "stroke": {"type": "string"},
+        "stroke_width": {"type": "number", "default": 1.0},
+        "dashed": {"type": "boolean", "default": false},
+        "fill_alpha": {"type": "number", "default": 1.0},
+        "stroke_alpha": {"type": "number", "default": 1.0}
+      },
+      "additionalProperties": false
+    }
+  }
+}

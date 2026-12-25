@@ -1,0 +1,67 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v1" value="process" style="shape=process;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="predefined" style="shape=process;backgroundOutline=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="document" style="shape=document;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="tape" style="shape=tape;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="dataStorage" style="shape=dataStorage;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="internalStorage" style="shape=internalStorage;" vertex="1" parent="1">
+          <mxGeometry x="200" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="offPageConnector" style="shape=offPageConnector;" vertex="1" parent="1">
+          <mxGeometry x="360" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="manualInput" style="shape=manualInput;" vertex="1" parent="1">
+          <mxGeometry x="520" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="decision" style="shape=mxgraph.flowchart.decision;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="data" style="shape=mxgraph.flowchart.data;" vertex="1" parent="1">
+          <mxGeometry x="200" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value="document" style="shape=mxgraph.flowchart.document;" vertex="1" parent="1">
+          <mxGeometry x="360" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value="process" style="shape=mxgraph.flowchart.process;" vertex="1" parent="1">
+          <mxGeometry x="520" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v13" value="predefined_process" style="shape=mxgraph.flowchart.predefined_process;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v14" value="paper_tape" style="shape=mxgraph.flowchart.paper_tape;" vertex="1" parent="1">
+          <mxGeometry x="200" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v15" value="manual_input" style="shape=mxgraph.flowchart.manual_input;" vertex="1" parent="1">
+          <mxGeometry x="360" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v16" value="extract" style="shape=mxgraph.flowchart.extract;" vertex="1" parent="1">
+          <mxGeometry x="520" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v17" value="merge_or_storage" style="shape=mxgraph.flowchart.merge_or_storage;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v18" value="" style="shape=mxgraph.bpmn.shape;symbol=parallelGw;" vertex="1" parent="1">
+          <mxGeometry x="200" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v19" value="" style="shape=mxgraph.bpmn.shape;symbol=exclusiveGw;" vertex="1" parent="1">
+          <mxGeometry x="360" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,37 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="a" value="Title" style="swimlane;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="200" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="- field" style="text;" vertex="1" parent="a">
+          <mxGeometry x="0" y="30" width="200" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="Colors" style="swimlane;startSize=40;fillColor=#DAE8FC;swimlaneFillColor=#FFF2CC;" vertex="1" parent="1">
+          <mxGeometry x="280" y="40" width="200" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="White header" style="swimlane;swimlaneFillColor=#FFF2CC;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="200" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="Vertical" style="swimlane;horizontal=0;startSize=30;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="200" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="No line" style="swimlane;swimlaneLine=0;fillColor=#D5E8D4;" vertex="1" parent="1">
+          <mxGeometry x="280" y="200" width="200" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="No header" style="swimlane;startSize=0;" vertex="1" parent="1">
+          <mxGeometry x="520" y="200" width="200" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="No stroke" style="swimlane;strokeColor=none;fillColor=#D5E8D4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="200" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="No header fill" style="swimlane;fillColor=none;swimlaneFillColor=#FFF2CC;" vertex="1" parent="1">
+          <mxGeometry x="280" y="360" width="200" height="120" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

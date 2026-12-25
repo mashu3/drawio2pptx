@@ -1,0 +1,52 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v1" value="font" style="fontSize=20;fontFamily=Verdana;fontColor=#FF0000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="bold" style="fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="italic" style="fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="underline" style="fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="strike" style="fontStyle=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="all" style="fontStyle=15;" vertex="1" parent="1">
+          <mxGeometry x="200" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="background" style="labelBackgroundColor=#FFFF00;" vertex="1" parent="1">
+          <mxGeometry x="360" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="&lt;b&gt;b&lt;/b&gt; &lt;strong&gt;strong&lt;/strong&gt; &lt;i&gt;i&lt;/i&gt; &lt;em&gt;em&lt;/em&gt; &lt;u&gt;u&lt;/u&gt; &lt;s&gt;s&lt;/s&gt; &lt;strike&gt;strike&lt;/strike&gt;" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="H&lt;sub&gt;2&lt;/sub&gt;O x&lt;sup&gt;2&lt;/sup&gt;" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value='&lt;font color="#FF0000" face="Courier New" size="5"&gt;font&lt;/font&gt; &lt;span style="color: rgb(0, 0, 255); font-size: 18px; font-family: Georgia"&gt;span&lt;/span&gt;' style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value='&lt;span style="font-size: 12pt"&gt;pt&lt;/span&gt; &lt;span style="font-size: 2em"&gt;em&lt;/span&gt; &lt;span style="font-weight: bold; font-style: italic; text-decoration: underline"&gt;css&lt;/span&gt;' style="html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="360" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value="all bold &lt;i&gt;and italic&lt;/i&gt;" style="html=1;fontStyle=1;fontColor=#0000FF;" vertex="1" parent="1">
+          <mxGeometry x="520" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v13" value='&lt;span style="text-transform: uppercase; letter-spacing: 3px; background-color: #FFFF00"&gt;css&lt;/span&gt;' style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v14" value="textOpacity" style="textOpacity=50;" vertex="1" parent="1">
+          <mxGeometry x="200" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
