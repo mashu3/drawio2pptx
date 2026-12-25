@@ -1,4 +1,5 @@
-# Publishes to PyPI when a version tag such as v0.1.0 is pushed.
+# When a version tag such as v0.1.0 is pushed: publishes to PyPI, adds the JavaScript version to the
+# GitHub release and updates the live demo.
 # PyPI trusts this file and the "pypi" environment (Trusted Publisher), so there is no token to store.
 name: Release
 
@@ -62,3 +63,35 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  javascript:
+    name: Add drawio2pptx.min.js to the GitHub release
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: js
+      - run: npm run build
+        working-directory: js
+      # Without a release, this makes a draft, to which the notes can be added before publishing it
+      - run: |
+          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "$GITHUB_REF_NAME" --notes ""
+          gh release upload "$GITHUB_REF_NAME" js/dist/drawio2pptx.min.js --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  pages:
+    name: Live demo
+    needs: publish
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

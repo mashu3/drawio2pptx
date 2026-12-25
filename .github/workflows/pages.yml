@@ -1,0 +1,40 @@
+# Publishes the live demo to GitHub Pages: docs/index.html with the converter and the samples.
+# It runs for each release. To update the demo between releases, start it by hand from main.
+name: Pages
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+
+jobs:
+  pages:
+    name: Publish the live demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: js
+      - run: npm run site
+        working-directory: js
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: js/dist/site
+      - id: deployment
+        uses: actions/deploy-pages@v5
