@@ -168,7 +168,7 @@ class StyleExtractor:
                 for font_tag in font_tags:
                     font_style = font_tag.get("style", "")
                     if font_style and "color:" in font_style:
-                        color_match = re.search(r'color:\s*([^;]+)', font_style)
+                        color_match = re.search(r'(?<![\w-])color:\s*([^;]+)', font_style)
                         if color_match:
                             color_value = color_match.group(1).strip()
                             parsed_color = self.color_parser.parse(color_value)

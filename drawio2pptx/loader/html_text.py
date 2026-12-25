@@ -195,7 +195,7 @@ def _create_run_from_element(elem, text: str, default_font_color: str = None,
             font_size = _parse_font_size(size_str, base_size=parent_font_size)
         
         # color
-        color_match = re.search(r'color:\s*([^;]+)', style_attr)
+        color_match = re.search(r'(?<![\w-])color:\s*([^;]+)', style_attr)
         if color_match:
             color_value = color_match.group(1).strip()
             parsed_color = ColorParser.parse(color_value)

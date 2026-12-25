@@ -8,6 +8,7 @@ import zipfile
 from pathlib import Path
 
 import pytest
+from lxml import etree
 
 from drawio2pptx import convert
 from drawio2pptx.loader import DrawIOLoader
@@ -42,6 +43,19 @@ def test_timeline3_richtext_heading_is_preserved(sample_dir: Path, tmp_path: Pat
         r'name="drawio2pptx:shape:4ec97bd9e5d20128-14"[\s\S]*?<a:normAutofit',
         slide_xml,
     ), "Expected overflow=hidden to map to normAutofit (shrink text to fit)"
+
+
+@pytest.mark.parametrize("tag", ["span", "font"])
+def test_background_color_is_not_the_color_of_the_text(tag):
+    reader = DrawIOLoader().shape_reader
+
+    def color(css):
+        cell = etree.Element("mxCell", value=f'<{tag} style="{css}">x</{tag}>', style="html=1")
+        default = reader.style_extractor.extract_font_color(cell)
+        return reader.text_reader.extract_text(cell.get("value"), default, "html=1")[0].runs[0].font_color
+
+    assert color("background-color: #FFFF00") is None
+    assert color("background-color: #FFFF00; color: #0000FF") == "0000FF"
 
 
 @pytest.mark.parametrize("value, style, expected", [
