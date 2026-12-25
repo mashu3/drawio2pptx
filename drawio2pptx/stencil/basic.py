@@ -36,6 +36,12 @@ _UML_FRAME = """<shape w="{w}" h="{h}" strokewidth="inherit"><background>{body}<
     <move x="{tag_w}" y="0"/><line x="{w}" y="0"/><line x="{w}" y="{h}"/><line x="0" y="{h}"/><line x="0" y="{tag_h}"/>
 </path><stroke/></background></shape>"""
 
+# A tab on top of a box
+_FOLDER = """<shape w="{w}" h="{h}" strokewidth="inherit"><background><path>
+    <move x="{left}" y="{tab_h}"/><line x="{left}" y="0"/><line x="{right}" y="0"/><line x="{right}" y="{tab_h}"/>
+    <move x="0" y="{tab_h}"/><line x="{w}" y="{tab_h}"/><line x="{w}" y="{h}"/><line x="0" y="{h}"/><close/>
+</path><fillstroke/></background></shape>"""
+
 _SHAPES = {"triangle": _TRIANGLE, "actor": _ACTOR, "note": _NOTE}
 
 
@@ -52,6 +58,12 @@ def _uml_frame(style: Mapping[str, str], w: float, h: float) -> str:
     return _UML_FRAME.format(
         w=w, h=h, tag_w=tag_w, tag_h=tag_h, notch_x=max(tag_w - 10, 0), notch_y=max(tag_h - 15, 0), body=body
     )
+
+
+def _folder(style: Mapping[str, str], w: float, h: float) -> str:
+    tab_w, tab_h = _size("folder", style, "tabWidth", w), _size("folder", style, "tabHeight", h)
+    left = 0.0 if style.get("tabPosition") == "left" else w - tab_w
+    return _FOLDER.format(w=w, h=h, tab_h=tab_h, left=left, right=left + tab_w)
 
 
 def _ellipse(x: float, y: float, w: float, h: float) -> str:
@@ -118,6 +130,8 @@ def basic_shape(name: str, style: Mapping[str, str], w: float, h: float) -> Opti
         w, h = h, w
     if name == "umlframe":
         return ET.fromstring(_uml_frame(style, w, h))
+    if name == "folder":
+        return ET.fromstring(_folder(style, w, h))
     if name == "umllifeline":
         return _shape(w, h, _uml_lifeline(style, w, h))
     if name in _DRAWN:

@@ -52,9 +52,9 @@ def _get_title_insets(shape_type: str, style: Mapping[str, str], w: float, h: fl
     What to leave free besides the title of a shape.
 
     The label of swimlanes, tables, UML lifelines and UML frames is in their header, and
-    boundedLbl=1 keeps labels off the lid of a cylinder and the wave of a document.
+    boundedLbl=1 keeps labels off the lid of a cylinder, the wave of a document and the tab of a folder.
     """
-    width, height, top, bottom = w, h, 0.0, 0.0
+    width, height, top, bottom, left = w, h, 0.0, 0.0, 0.0
     if shape_type in ("swimlane", "table", "tablerow"):
         header = shape_size(shape_type, style, "startSize")
         if style.get("horizontal", "1") == "0":
@@ -71,7 +71,15 @@ def _get_title_insets(shape_type: str, style: Mapping[str, str], w: float, h: fl
         elif shape_type == "cylinder3":
             top = shape_size(shape_type, style, "size") * (1 if style.get("lid") == "0" else 2)
             bottom = top * 0.15
-    return (top, 0.0, max(h - height, 0.0) + bottom, max(w - width, 0.0))
+        elif shape_type == "folder":
+            # The defaults differ from the ones that draw.io draws the tab with
+            tab_width, tab_height = style_number(style, "tabWidth", 15.0), style_number(style, "tabHeight", 15.0)
+            if style.get("labelInHeader") == "1":
+                width, height = tab_width, tab_height
+                left = 0.0 if style.get("tabPosition") == "left" else max(w - width, 0.0)
+            else:
+                top = tab_height
+    return (top, left, max(h - height, 0.0) + bottom, max(w - width, 0.0) - left)
 
 
 def cylinder_lid(style: Mapping[str, str], h: float) -> float:

@@ -231,6 +231,7 @@ This document provides a detailed checklist of implemented and planned features 
 - [x] Actor (ACTOR / actor)
 - [x] UML actor (umlActor)
 - [x] Note (note)
+- [x] Folder and UML package (folder)
 - [ ] Text label (TEXT / text)
 - [ ] Image (IMAGE / image)
 - [x] Swimlane (swimlane) - horizontal and vertical swimlanes with header divider support

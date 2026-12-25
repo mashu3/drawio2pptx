@@ -84,7 +84,7 @@ def test_unsupported_shape_is_reported(convert, style, message):
 
 @pytest.mark.parametrize("style", [
     "", "rounded=1", "text;html=1", "swimlane", "group", "shape=mxgraph.test.icons.glyph", "ellipse",
-    "triangle", "shape=actor", "shape=umlActor", "shape=note",
+    "triangle", "shape=actor", "shape=umlActor", "shape=note", "shape=folder",
 ])
 def test_supported_shape_is_not_reported(convert, style):
     convert(style)

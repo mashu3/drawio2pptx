@@ -33,6 +33,19 @@ def test_note_keeps_the_size_of_its_folded_corner(style, size):
     assert fold.fill is None
 
 
+@pytest.mark.parametrize("style, left, right, tab_height", [
+    ({}, 60, 120, 20),
+    ({"tabWidth": "50", "tabHeight": "17", "tabPosition": "left"}, 0, 50, 17),
+    ({"tabWidth": "500", "tabHeight": "500"}, 0, 120, 80),
+])
+def test_folder_is_a_box_with_a_tab(style, left, right, tab_height):
+    (part,) = draw("folder", 120, 80, **style)
+    points = corners(part)
+    assert points[:4] == [(left, tab_height), (left, 0), (right, 0), (right, tab_height)]
+    assert points[4:8] == [(0, tab_height), (120, tab_height), (120, 80), (0, 80)]
+    assert (part.fill, part.stroke) == (SHAPE_FILL, SHAPE_STROKE)
+
+
 def test_uml_actor_fills_only_the_head():
     head, body = draw("umlactor", 30, 60, strokeWidth="2", dashed="1")
     assert head.fill == SHAPE_FILL and body.fill is None

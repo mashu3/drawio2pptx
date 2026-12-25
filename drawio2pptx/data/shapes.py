@@ -127,6 +127,7 @@ _SIZES: Dict[str, Dict[str, float]] = {
     "umllifeline": {"size": 40.0},
     "umlframe": {"width": 60.0, "height": 30.0},
     "note": {"size": 30.0},
+    "folder": {"tabWidth": 60.0, "tabHeight": 20.0},
     "cylinder3": {"size": 15.0},
     "document": {"size": 0.3},
 }

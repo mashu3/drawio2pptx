@@ -338,6 +338,16 @@ def test_label_of_cylinders_and_documents(convert, style, top, bottom):
     assert (margins(label)[1], margins(label)[3]) == pytest.approx((top, bottom), abs=0.01)
 
 
+@pytest.mark.parametrize("style, insets", [
+    ("", (0, 2, 0, 2)),
+    ("boundedLbl=1;", (0, 17, 0, 2)),
+    ("boundedLbl=1;labelInHeader=1;tabWidth=50;tabHeight=30;", (70, 2, 0, 32)),
+    ("boundedLbl=1;labelInHeader=1;tabWidth=50;tabHeight=30;tabPosition=left;", (0, 2, 70, 32)),
+])
+def test_label_of_a_folder(convert, style, insets):
+    assert margins(find_label(convert(vertex(f"shape=folder;{style}", "Text")))) == insets
+
+
 def test_lid_of_a_cylinder_has_its_size(convert):
     slide = convert(vertex("shape=cylinder3;size=10;"))
     assert find(slide, "//a:prstGeom[@prst='can']/a:avLst/a:gd/@fmla") == ["val 33333"]
