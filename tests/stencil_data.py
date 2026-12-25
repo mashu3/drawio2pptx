@@ -25,6 +25,9 @@ SHAPES_XML = """
   <shape name="10700" w="10" h="10" aspect="variable" strokewidth="inherit">
     <foreground><ellipse x="0" y="0" w="10" h="10"/><fill/></foreground>
   </shape>
+  <shape name="Example.org" w="10" h="10" aspect="variable" strokewidth="inherit">
+    <foreground><rect x="2" y="2" w="6" h="6"/><fillstroke/></foreground>
+  </shape>
   <shape name="Labelled" w="10" h="10" aspect="variable" strokewidth="inherit">
     <foreground><rect x="0" y="0" w="10" h="10"/><fill/><text str="Hi" x="5" y="5"/></foreground>
   </shape>

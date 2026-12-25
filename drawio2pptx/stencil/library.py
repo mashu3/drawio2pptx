@@ -144,15 +144,21 @@ class StencilBundle:
             raise ValueError("no stencil libraries found")
 
     def find(self, shape_name: str) -> Optional[ET._Element]:
-        library, _, name = shape_name.lower().rpartition(".")
-        if library not in self._data:
-            return None
-        if library not in self._shapes:
-            self._shapes[library] = {
-                _normalize_name(shape.get("name") or ""): shape
-                for shape in decode_stencils(self._data[library]).iter("shape")
-            }
-        return self._shapes[library].get(_normalize_name(name))
+        words = shape_name.lower().split(".")
+        # Names of shapes can contain dots themselves, e.g. "last.fm"
+        for count in range(len(words) - 1, 0, -1):
+            library, name = ".".join(words[:count]), ".".join(words[count:])
+            if library not in self._data:
+                continue
+            if library not in self._shapes:
+                self._shapes[library] = {
+                    _normalize_name(shape.get("name") or ""): shape
+                    for shape in decode_stencils(self._data[library]).iter("shape")
+                }
+            stencil = self._shapes[library].get(_normalize_name(name))
+            if stencil is not None:
+                return stencil
+        return None
 
 
 # Parsed bundles are shared between conversions in the same process.

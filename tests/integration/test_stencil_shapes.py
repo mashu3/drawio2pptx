@@ -105,3 +105,9 @@ def test_group_is_invisible_unless_colored(convert):
 def test_fill_none_is_transparent(convert):
     (shape,) = convert("rounded=0;fillColor=none")
     assert shape._element.spPr.find(f"{A}noFill") is not None
+
+
+def test_name_with_a_dot(convert):
+    (shape,) = convert("shape=mxgraph.test.icons.example.org;")
+    assert shape._element.spPr.find(f"{A}custGeom") is not None
+    assert not convert.logger.get_warnings()
