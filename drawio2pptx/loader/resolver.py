@@ -13,7 +13,7 @@ from ..logger import ConversionLogger
 from ..model.intermediate import VectorPart
 from ..stencil.basic import basic_shape, has_symbol
 from ..stencil.bpmn import has_bpmn_symbol
-from ..stencil.drawing import AWS_COMPOSITES, draw_stencil
+from ..stencil.drawing import COMPOSITES, draw_stencil, icon_name
 from ..stencil.library import StencilLibrary
 from .labels import cylinder_lid
 
@@ -73,12 +73,11 @@ class ShapeResolver:
     def _draw(
         self, shape_id: Optional[str], name: str, style: Mapping[str, str], w: float, h: float
     ) -> List[VectorPart]:
-        compose = AWS_COMPOSITES.get(name)
+        compose = COMPOSITES.get(name)
         if compose:
-            for key in ("resIcon", "prIcon", "grIcon"):
-                icon = style.get(key)
-                if icon and self.library.find(icon) is None:
-                    self._warn(shape_id, icon, f"Unknown icon '{icon}' was left out")
+            icon = icon_name(name, style)
+            if icon and self.library.find(icon) is None:
+                self._warn(shape_id, icon, f"Unknown icon '{icon}' was left out")
             return compose(self.library.find, style, w, h)
         participant = style.get("participant")
         if name == "umllifeline" and participant and not has_symbol(participant):

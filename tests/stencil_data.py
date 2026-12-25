@@ -33,6 +33,20 @@ SHAPES_XML = """
   </shape>
 </shapes>
 """
+KUBERNETES_XML = """
+<shapes name="mxgraph.kubernetes{0}">
+  <shape name="frame" w="20" h="20" aspect="fixed" strokewidth="inherit">
+    <foreground><path><move x="10" y="0"/><line x="20" y="10"/><line x="10" y="20"/><line x="0" y="10"/><close/></path><fill/></foreground>
+  </shape>
+  <shape name="svc" w="10" h="10" aspect="fixed" strokewidth="inherit">
+    <foreground><rect x="0" y="4" w="10" h="2"/><fill/></foreground>
+  </shape>
+  <shape name="hpa" w="10" h="10" aspect="fixed" strokewidth="inherit">
+    <foreground><rect x="4" y="0" w="2" h="10"/><fill/></foreground>
+  </shape>
+</shapes>
+"""
+LIBRARIES = (SHAPES_XML, KUBERNETES_XML.format(""), KUBERNETES_XML.format("2"))
 
 _DRAW_TAGS = {"move", "line", "quad", "curve", "arc", "rect", "roundrect", "ellipse", "text"}
 
@@ -87,8 +101,11 @@ def encode(xml: str) -> bytes:
     return struct.pack(">5I", *map(len, streams)) + b"".join(streams)
 
 
-def bundle(xml: str = SHAPES_XML) -> bytes:
-    """Return the content of a stencils.min.js file holding one library."""
-    compressor = zlib.compressobj(9, zlib.DEFLATED, -15)
-    data = compressor.compress(encode(xml)) + compressor.flush()
-    return f"(function(f){{f['test.xml'] = '{base64.b64encode(data).decode()}';}})();".encode()
+def bundle(*libraries: str) -> bytes:
+    """Return the content of a stencils.min.js file."""
+    entries = ""
+    for index, xml in enumerate(libraries or LIBRARIES):
+        compressor = zlib.compressobj(9, zlib.DEFLATED, -15)
+        data = compressor.compress(encode(xml)) + compressor.flush()
+        entries += f"f['test{index}.xml'] = '{base64.b64encode(data).decode()}';"
+    return f"(function(f){{{entries}}})();".encode()

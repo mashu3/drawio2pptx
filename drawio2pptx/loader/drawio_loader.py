@@ -55,7 +55,8 @@ class DrawIOLoader:
             if result:
                 shape, outline = result
                 if shape:
-                    elements.append((draw_order.get(shape.id, 0), shape))
+                    caption = self.shape_reader.read_caption(shape, outline)
+                    elements += [(draw_order.get(shape.id, 0), element) for element in (shape, caption) if element]
                 if cell.get("id"):
                     outlines[cell.get("id")] = outline
         for cell in sort_connectors([cell for cell in cells if cell.get("edge") == "1"]):

@@ -4,7 +4,7 @@ from lxml import etree as ET
 
 from drawio2pptx.config import ConversionConfig
 from drawio2pptx.stencil import library as library_module
-from drawio2pptx.stencil.drawing import AWS_COMPOSITES, SHAPE_FILL, SHAPE_STROKE, draw_stencil
+from drawio2pptx.stencil.drawing import COMPOSITES, SHAPE_FILL, SHAPE_STROKE, draw_stencil
 from drawio2pptx.stencil.library import LATEST_URL, PINNED_URL, StencilLibrary, decode_stencils
 from drawio2pptx.stencil.winding import _contains, flatten
 from tests.stencil_data import SHAPES_XML, bundle, encode
@@ -132,7 +132,7 @@ def test_direction_turns_the_stencil(direction, expected):
 def test_aws_resource_icon_draws_the_glyph_on_a_tile(downloads, config):
     library = StencilLibrary(config)
     style = {"resIcon": "mxgraph.test.icons.glyph"}
-    tile, glyph = AWS_COMPOSITES["mxgraph.aws4.resourceicon"](library.find, style, 100, 100)
+    tile, glyph = COMPOSITES["mxgraph.aws4.resourceicon"](library.find, style, 100, 100)
     assert (tile.fill, tile.stroke) == (SHAPE_FILL, None)
     assert glyph.fill == SHAPE_STROKE
     assert bounds(glyph) == pytest.approx((29.8, 10, 70.2, 90))

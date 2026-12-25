@@ -1,8 +1,8 @@
 """
 Converts draw.io stencils into vector parts (px coordinates relative to the shape).
 
-Follows the drawing rules of draw.io's mxStencil.js. The few AWS shapes that draw.io
-composes in code (mxAWS4.js) are handled by ``AWS_COMPOSITES``.
+Follows the drawing rules of draw.io's mxStencil.js. The AWS and Kubernetes
+shapes that draw.io composes in code are handled by ``COMPOSITES``.
 """
 import math
 from dataclasses import replace
@@ -409,11 +409,52 @@ def _group2(find: FindStencil, style: Mapping[str, str], w: float, h: float) -> 
     return [*_group({}.get, {**style, "grStroke": "1"}, w, h), badge, *glyph]
 
 
+# Where the glyph of Kubernetes icons is: x (from the center), y, width and height, as parts of the size
+_KUBERNETES_GLYPH = (-0.3, 0.2, 0.6, 0.6)
+_KUBERNETES_GLYPHS = {
+    "cm": (-0.3, 0.25, 0.6, 0.5), "c_role": (-0.25, 0.2, 0.5, 0.6), "crb": (-0.25, 0.3, 0.5, 0.3),
+    "crd": (-0.25, 0.2, 0.6, 0.6), "deploy": (-0.27, 0.25, 0.6, 0.55), "hpa": (-0.4, 0.1, 0.8, 0.8),
+}
+
+
+def _kubernetes_frame(find: FindStencil, style: Mapping[str, str], w: float, h: float) -> List[VectorPart]:
+    return [
+        *_draw_glyph(find, "mxgraph.kubernetes.frame", style, 0, 0, w, h),
+        *_draw_glyph(find, "mxgraph.kubernetes.frame", style, w * 0.03, h * 0.03, w * 0.94, h * 0.94, SHAPE_FILL),
+    ]
+
+
+def _kubernetes_icon(find: FindStencil, style: Mapping[str, str], w: float, h: float) -> List[VectorPart]:
+    glyph = _draw_glyph(find, icon_name("mxgraph.kubernetes.icon", style), style, w * 0.2, h * 0.2, w * 0.6, h * 0.6)
+    return [*_kubernetes_frame(find, style, w, h), *glyph]
+
+
+def _kubernetes_icon2(find: FindStencil, style: Mapping[str, str], w: float, h: float) -> List[VectorPart]:
+    left, top, width, height = _KUBERNETES_GLYPHS.get(style.get("prIcon", ""), _KUBERNETES_GLYPH)
+    size_w = size_h = min(w, h)
+    if style.get("kubernetesLabel") == "1":  # Leave room for the caption
+        size_w, size_h = size_w * 0.8, size_h * 0.72
+    glyph = _draw_glyph(
+        find, icon_name("mxgraph.kubernetes.icon2", style), style,
+        w / 2 + left * size_w, top * h, width * size_w, height * size_h,
+    )
+    return [*_kubernetes_frame(find, style, w, h), *glyph]
+
+
+def icon_name(shape_type: str, style: Mapping[str, str]) -> Optional[str]:
+    """The stencil that a composed shape shows on its background."""
+    icon = next((style[key] for key in ("resIcon", "prIcon", "grIcon") if style.get(key)), None)
+    library = {"mxgraph.kubernetes.icon": "mxgraph.kubernetes", "mxgraph.kubernetes.icon2": "mxgraph.kubernetes2"}
+    return f"{library[shape_type]}.{icon}" if icon and shape_type in library else icon
+
+
 # Shapes that draw.io composes from a background and another stencil.
-AWS_COMPOSITES: Dict[str, Callable[[FindStencil, Mapping[str, str], float, float], List[VectorPart]]] = {
+COMPOSITES: Dict[str, Callable[[FindStencil, Mapping[str, str], float, float], List[VectorPart]]] = {
     "mxgraph.aws4.resourceicon": _resource_icon,
     "mxgraph.aws4.producticon": _product_icon,
     "mxgraph.aws4.group": _group,
     "mxgraph.aws4.groupcenter": _group_center,
     "mxgraph.aws4.group2": _group2,
+    "mxgraph.kubernetes.icon": _kubernetes_icon,
+    "mxgraph.kubernetes.icon2": _kubernetes_icon2,
 }

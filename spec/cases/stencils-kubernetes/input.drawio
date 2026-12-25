@@ -1,0 +1,31 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v1" value="Service" style="verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;shape=mxgraph.kubernetes.icon;prIcon=svc;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="100" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="Service" style="verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;shape=mxgraph.kubernetes.icon2;prIcon=svc;kubernetesLabel=1;" vertex="1" parent="1">
+          <mxGeometry x="180" y="40" width="100" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="" style="verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;shape=mxgraph.kubernetes.icon2;prIcon=hpa;" vertex="1" parent="1">
+          <mxGeometry x="320" y="40" width="100" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="" style="verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;shape=mxgraph.kubernetes.icon2;prIcon=hpa;kubernetesLabel=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="40" width="100" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="" style="verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;shape=mxgraph.kubernetes.icon2;prIcon=control_plane;kubernetesLabel=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="176" width="100" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="" style="verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;shape=mxgraph.kubernetes.icon2;" vertex="1" parent="1">
+          <mxGeometry x="180" y="176" width="100" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="Glyph" style="verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;shape=mxgraph.kubernetes.svc;" vertex="1" parent="1">
+          <mxGeometry x="320" y="176" width="100" height="96" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

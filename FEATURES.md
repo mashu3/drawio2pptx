@@ -85,7 +85,8 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | UML, UML 2.5, SysML | 🔶 | – | The shapes above. States, components, modules, pins, ports and others are rectangles | [shapes-uml](spec/cases/shapes-uml) |
 | BPMN | 🔶 | – | Events and gateways of the older kind (`mxgraph.bpmn.shape`). New tasks, events, gateways, conversations and data objects are rectangles | [shapes-bpmn](spec/cases/shapes-bpmn) |
 | Data Flow, Threat Modeling, Lean Mapping, Bootstrap, Android, Mockups | 🔶 | – | Only some of the shapes. Others are rectangles | [unsupported-shapes](spec/cases/unsupported-shapes) |
-| Kubernetes, Networks 2025, SAP, Cloudflare, Atlassian (new) | ❌ | – | Icons in a box, drawn as rectangles |  |
+| Kubernetes | ✅ | – |  | [stencils-kubernetes](spec/cases/stencils-kubernetes) |
+| Networks 2025, SAP, Cloudflare, Atlassian (new) | ❌ | – | Icons in a box, drawn as rectangles |  |
 | C4 | 🔶 | – | People and browser windows are rectangles, and labels show the names of their placeholders | [shapes-basic](spec/cases/shapes-basic) |
 | ArchiMate, iOS 6 | ❌ | – | Drawn as rectangles |  |
 

@@ -111,3 +111,16 @@ def test_name_with_a_dot(convert):
     (shape,) = convert("shape=mxgraph.test.icons.example.org;")
     assert shape._element.spPr.find(f"{A}custGeom") is not None
     assert not convert.logger.get_warnings()
+
+
+def test_kubernetes_icon_has_a_frame_a_glyph_and_a_caption(convert):
+    icon = "shape=mxgraph.kubernetes.icon2;prIcon=svc;fillColor=#2875E2;strokeColor=#ffffff;"
+    parts = list(convert(icon)[0].shapes)
+    assert [str(part.fill.fore_color.rgb) for part in parts] == ["FFFFFF", "2875E2", "FFFFFF"]
+    assert convert(icon + "kubernetesLabel=1;")[-1].text_frame.text == "svc"
+    assert not convert.logger.get_warnings()
+
+
+def test_kubernetes_control_plane_has_two_lines(convert):
+    shapes = convert("shape=mxgraph.kubernetes.icon2;prIcon=control_plane;kubernetesLabel=1;")
+    assert shapes[-1].text_frame.text == "control\nplane"

@@ -7,13 +7,16 @@ from typing import Mapping, Optional, Tuple
 from lxml import etree as ET
 
 from ..data.shapes import shape_size, style_number
+from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..geom.perimeter import Outline, Rect
-from ..model.intermediate import Header, Picture, ShapeElement, Style, Transform
+from ..model.intermediate import (
+    Header, Label, Picture, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
+)
 from .geometry import get_absolute_position, parse_geometry
 from .labels import build_label
 from .resolver import ShapeResolver
 from .style import StyleExtractor
-from .text import TextReader
+from .text import TextReader, estimate_text_size
 
 # Where a line may break: at white space, and next to any Chinese, Japanese or Korean character
 _LINE_BREAK_RE = re.compile("[\\s\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\U00020000-\U0003ffff]")
@@ -147,6 +150,25 @@ class ShapeReader:
         shape.label = build_label(
             paragraphs, shape_type, values, shape.w, shape.h, is_image, word_wrap,
             self.style_extractor.extract_label_background_color(cell),
+        )
+
+    @staticmethod
+    def read_caption(shape: ShapeElement, outline: Outline) -> Optional[TextElement]:
+        """The name that is part of a Kubernetes icon."""
+        values = outline.style
+        if outline.shape_type != "mxgraph.kubernetes.icon2" or values.get("kubernetesLabel") != "1" or not shape.parts:
+            return None
+        name = values.get("prIcon", "")
+        size, y, lines = 0.2, 0.75, [name.replace("_", "-")]
+        if name == "control_plane":
+            size, y, lines = 0.12, 0.78, name.split("_")
+        paragraphs = [TextParagraph([TextRun(
+            line, DRAWIO_DEFAULT_FONT_FAMILY, font_size=size * min(shape.w, shape.h), font_color=shape.style.stroke,
+        )]) for line in lines]
+        w, h = estimate_text_size(paragraphs)
+        return TextElement(
+            x=shape.x + (shape.w - w) / 2, y=shape.y + shape.h * y - h / 2,
+            label=Label(paragraphs, w=w, h=h, inside=False, word_wrap=False),
         )
 
     @staticmethod

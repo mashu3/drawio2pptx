@@ -125,7 +125,7 @@ convert("sample.drawio", "sample.pptx", ConversionConfig(dpi=300))
 
 ## 🎯 AWS, Azure and Other Icon Libraries
 
-Icons that draw.io stores as stencils (`shape=mxgraph.…`, such as AWS, Azure, Cisco and Google Cloud) are drawn as **native PowerPoint vector shapes**, so they stay sharp and can be recolored and edited.
+Icons that draw.io stores as stencils (`shape=mxgraph.…`, such as AWS, Azure, Cisco, Google Cloud and Kubernetes) are drawn as **native PowerPoint vector shapes**, so they stay sharp and can be recolored and edited.
 
 **Important**: drawio2pptx does **not** redistribute any icons or stencils. The stencil definitions are downloaded from **[jgraph/drawio](https://github.com/jgraph/drawio/tree/v32.8.2)** at conversion time and cached on your computer:
 
