@@ -15,6 +15,8 @@ from drawio2pptx.model.intermediate import ImageData, ShapeElement
     (ImageData(data_uri="data:image/svg+xml,broken"), "data:image/svg+xml,broken..."),
 ])
 def test_failed_image_is_reported(image, source):
+    if image.data_uri:
+        pytest.importorskip("cairosvg", reason="The Cairo library is not installed", exc_type=OSError)
     logger = ConversionLogger()
     writer = PPTXWriter(logger=logger)
     presentation, blank = writer.create_presentation((100, 100))

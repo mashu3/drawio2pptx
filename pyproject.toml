@@ -37,7 +37,7 @@ resvg = [
     "affine>=2.0.0",
 ]
 dev = [
-    "pytest>=8.0.0",
+    "pytest>=8.2.0",
     "pytest-cov>=6.0.0",
     "coverage>=7.0.0",
 ]

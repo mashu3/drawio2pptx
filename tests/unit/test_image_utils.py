@@ -43,7 +43,7 @@ def test_extract_data_uri_image_malformed():
 
 
 def test_svg_to_png():
-    """Test svg_to_png function (not implemented yet)"""
+    pytest.importorskip("cairosvg", reason="The Cairo library is not installed", exc_type=OSError)
     result = svg_to_png("<svg></svg>")
     assert result is None
 
