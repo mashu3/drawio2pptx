@@ -2,31 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>drawio2pptx - Live Demo</title>
+  <title>drawio2pptx - Convert draw.io to PowerPoint</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Convert draw.io diagrams to PowerPoint presentations. Convert files in your browser, and compare examples." />
-  
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Convert draw.io diagrams to editable PowerPoint shapes in your browser. Your file is not uploaded." />
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="drawio2pptx - Convert draw.io to PowerPoint" />
-  <meta property="og:description" content="Convert draw.io diagrams to editable PowerPoint shapes. Convert files in your browser, or with pip install drawio2pptx" />
+  <meta property="og:description" content="Convert draw.io diagrams to editable PowerPoint shapes in your browser. Your file is not uploaded." />
   <meta property="og:url" content="https://mashu3.github.io/drawio2pptx/" />
-  
+
   <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="drawio2pptx - Convert draw.io to PowerPoint" />
-  <meta name="twitter:description" content="Convert draw.io diagrams to editable PowerPoint shapes in your browser." />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23c43e1c'/%3E%3Cpath d='M4 4h4v3H4zM8 9h4v3H8zM6 7v3.5h2' fill='none' stroke='%23fff' stroke-width='1.3'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg-primary: #0f0f23;
-      --bg-secondary: #1a1a2e;
-      --bg-card: #16213e;
-      --accent: #4f8cff;
-      --accent-glow: rgba(79, 140, 255, 0.3);
-      --text-primary: #e8e8e8;
-      --text-secondary: #a0a0b0;
-      --border: #2a2a4a;
-      --success: #4ade80;
+      --page: #f4f5f7;
+      --surface: #ffffff;
+      --grid: #e6e9ee;
+      --line: #d3d8e0;
+      --text: #1c2330;
+      --muted: #596273;
+      --accent: #c43e1c;
+      --on-accent: #ffffff;
+      --code: #eceff3;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #15181d;
+        --surface: #1d2127;
+        --grid: #282d35;
+        --line: #3a414c;
+        --text: #e9ecf1;
+        --muted: #a5adba;
+        --accent: #ff8a65;
+        --on-accent: #1c1210;
+        --code: #2a2f38;
+      }
     }
 
     * {
@@ -34,748 +49,436 @@
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
-      padding: 0;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      min-height: 100vh;
+      background: var(--page);
+      color: var(--text);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* Header */
-    header {
-      text-align: center;
-      padding: 48px 24px 32px;
-      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
-    }
-
-    .logo {
-      font-size: 2.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0;
-      background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .tagline {
-      color: var(--text-secondary);
-      margin-top: 12px;
-      font-size: 1.1rem;
-    }
-
-    .badge-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 20px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    .badge svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    .badge.warning {
-      background: rgba(255, 152, 0, 0.15);
-      border-color: rgba(255, 152, 0, 0.4);
-      color: #ff9500;
-    }
-
-    /* Feature highlight */
-    .feature-highlight {
-      max-width: 1400px;
+    .wrap {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 32px 24px;
-      background: linear-gradient(135deg, rgba(79, 140, 255, 0.1) 0%, rgba(79, 140, 255, 0.05) 100%);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
     }
 
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .feature-single {
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .feature-box {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    .feature-icon {
-      flex-shrink: 0;
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent) 0%, #6ba3ff 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-    }
-
-    .feature-icon.install {
-      background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
-    }
-
-    .feature-text {
-      flex: 1;
-    }
-
-    .feature-title {
-      font-size: 1rem;
-      font-weight: 600;
-      margin: 0 0 4px 0;
-      color: var(--text-primary);
-    }
-
-    .feature-desc {
-      font-size: 0.9rem;
-      margin: 0;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .feature-desc code {
-      background: rgba(79, 140, 255, 0.15);
+    a {
       color: var(--accent);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
-      font-size: 0.85em;
+      text-underline-offset: 3px;
     }
 
-    /* Main content */
-    main {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 24px 48px;
-    }
-
-    /* Sample selector */
-    .sample-section {
-      margin-bottom: 32px;
-    }
-
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-    }
-
-    .sample-grid {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .sample-card {
-      position: relative;
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      width: 180px;
-      outline: none;
-    }
-
-    .sample-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .sample-card:focus-visible {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-
-    .sample-card.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 20px var(--accent-glow);
-    }
-
-    .sample-card.active::after {
-      content: '';
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 8px;
-      height: 8px;
-      background: var(--success);
-      border-radius: 50%;
-    }
-
-    .sample-thumb {
-      width: 100%;
-      aspect-ratio: 4/3;
-      object-fit: contain;
-      background: #fff;
-      border-radius: 6px;
-      margin-bottom: 10px;
-    }
-
-    .sample-name {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .sample-desc {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    /* Converter */
-    .converter {
-      max-width: 800px;
-      margin: 32px auto 48px;
-    }
-
-    .drop-zone {
-      display: block;
-      padding: 40px 24px;
-      border: 2px dashed var(--border);
-      border-radius: 16px;
-      background: var(--bg-card);
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.2s;
-    }
-
-    .drop-zone:hover,
-    .drop-zone.dragging,
+    :focus-visible,
     .drop-zone:focus-within {
-      border-color: var(--accent);
-    }
-
-    .drop-zone:focus-within {
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-
-    .drop-zone input {
-      position: absolute;
-      opacity: 0;
-      width: 1px;
-      height: 1px;
-    }
-
-    .drop-title {
-      font-size: 1.15rem;
-      font-weight: 600;
-    }
-
-    .drop-note {
-      margin: 12px 0 0;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: var(--text-secondary);
-    }
-
-    .result {
-      margin-top: 16px;
-      padding: 16px 20px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg-card);
-      overflow-wrap: anywhere;
-    }
-
-    .result ul {
-      margin: 8px 0 0;
-      padding-left: 20px;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: var(--text-secondary);
-      max-height: 200px;
-      overflow-y: auto;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 10px 20px;
-      border-radius: 8px;
-      background: var(--success);
-      color: #0f0f23;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .panel-link {
-      margin-left: auto;
-      color: var(--accent);
-      font-size: 0.85rem;
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
     }
 
     [hidden] {
       display: none !important;
     }
 
-    /* Comparison view */
+    code,
+    pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.875rem;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      border-radius: 6px;
+      background: var(--code);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4.2vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.375rem;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    /* Header */
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 24px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .top strong {
+      margin-right: auto;
+    }
+
+    .top a {
+      color: var(--muted);
+    }
+
+    .intro {
+      padding-top: 28px;
+      padding-bottom: 28px;
+    }
+
+    .intro p {
+      margin: 14px 0 0;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 1.0625rem;
+    }
+
+    /* Converter. The drop zone looks like the empty page of draw.io */
+    .drop-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      min-height: 260px;
+      padding: 32px 24px;
+      border: 2px dashed var(--line);
+      border-radius: 10px;
+      background-color: var(--surface);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 20px 20px;
+      background-position: center;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .drop-zone:hover,
+    .dragging .drop-zone {
+      border-color: var(--accent);
+    }
+
+    .drop-zone input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .drop-zone span:last-child {
+      padding: 2px 8px;
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    /* Phones cannot drop files */
+    @media (hover: none) {
+      .drop-zone span:last-child {
+        display: none;
+      }
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      filter: brightness(1.08);
+    }
+
+    .result {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+      margin-top: 16px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .result > div {
+      flex: 1 1 300px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .result ul {
+      max-height: 190px;
+      margin: 8px 0 0;
+      padding-left: 20px;
+      overflow-y: auto;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    .note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    /* Samples */
+    section {
+      margin-top: 64px;
+    }
+
+    .samples {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .sample {
+      padding: 0;
+      overflow: hidden;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .sample:hover {
+      border-color: var(--muted);
+    }
+
+    .sample[aria-pressed="true"] {
+      border-color: var(--accent);
+    }
+
+    .sample img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      padding: 8px;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .sample span {
+      display: block;
+      padding: 8px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
     .comparison {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      gap: 20px;
     }
 
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    figure {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      margin: 0;
+    }
+
+    figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0 16px;
+      padding-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .frame {
+      aspect-ratio: 4 / 3;
       overflow: hidden;
-    }
-
-    .panel-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-secondary);
-    }
-
-    .panel-icon {
-      width: 32px;
-      height: 32px;
+      border: 1px solid var(--line);
       border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #fff;
+    }
+
+    .frame img,
+    .frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: contain;
+    }
+
+    /* Get started */
+    .start {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 40px;
+      margin-top: 20px;
+    }
+
+    .start > div {
+      min-width: 0;
+    }
+
+    .start h3 {
+      margin: 0 0 10px;
       font-size: 1rem;
     }
 
-    .panel-icon.before {
-      background: linear-gradient(135deg, #ff9500 0%, #ff5e3a 100%);
-    }
-
-    .panel-icon.after {
-      background: linear-gradient(135deg, #34c759 0%, #30d158 100%);
-    }
-
-    .panel-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .panel-subtitle {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .panel-content {
-      padding: 20px;
-      min-height: 400px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .panel-content img {
-      max-width: 100%;
-      max-height: 60vh;
-      border-radius: 8px;
-      background: #fff;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .panel-content img.loaded {
-      opacity: 1;
-    }
-
-    .panel-content iframe {
-      width: 100%;
-      height: 60vh;
-      border: none;
-      border-radius: 8px;
-      background: #fff;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .panel-content iframe.loaded {
-      opacity: 1;
-    }
-
-    .loading-spinner {
-      position: absolute;
-      width: 40px;
-      height: 40px;
-      border: 3px solid var(--border);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .error-message {
-      color: var(--text-secondary);
-      text-align: center;
-      padding: 20px;
-    }
-
-    /* Arrow between panels */
-    .arrow-divider {
-      display: none;
-    }
-
-    /* Installation section */
-    .installation-section {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 32px 24px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .installation-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 24px;
-      margin-top: 16px;
-    }
-
-    .installation-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
-    }
-
-    .installation-text {
-      text-align: left;
-    }
-
-    .installation-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin: 0 0 4px 0;
-      color: var(--text-primary);
-    }
-
-    .installation-desc {
-      font-size: 0.85rem;
-      margin: 0;
-      color: var(--text-secondary);
-    }
-
-    .installation-desc a {
-      color: var(--accent);
-    }
-
-    .installation-desc code {
-      background: rgba(79, 140, 255, 0.15);
-      color: var(--accent);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
-      font-size: 0.9em;
-    }
-
-    /* Footer */
     footer {
-      text-align: center;
-      padding: 32px 24px;
-      border-top: 1px solid var(--border);
-      margin-top: 0;
+      margin-top: 72px;
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9375rem;
     }
 
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      flex-wrap: wrap;
+    footer p {
+      margin: 0;
     }
 
-    .footer-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.2s;
-    }
-
-    .footer-link:hover {
-      color: var(--accent);
-    }
-
-    .footer-link svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .comparison {
-        grid-template-columns: 1fr;
+    @media (max-width: 760px) {
+      .wrap {
+        padding-left: 16px;
+        padding-right: 16px;
       }
 
-      .sample-card {
-        width: calc(50% - 8px);
+      .intro {
+        padding-top: 8px;
+        padding-bottom: 20px;
       }
 
-      .panel-content {
-        min-height: 300px;
+      .drop-zone {
+        min-height: 200px;
       }
 
-      .panel-content iframe {
-        height: 50vh;
-      }
-    }
-
-    @media (max-width: 480px) {
-      header {
-        padding: 32px 16px 24px;
+      section {
+        margin-top: 48px;
       }
 
-      .logo {
-        font-size: 1.8rem;
+      .samples {
+        grid-template-columns: repeat(5, 132px);
+        margin-left: -16px;
+        margin-right: -16px;
+        padding: 4px 16px;
+        overflow-x: auto;
       }
 
-      .sample-card {
-        width: 100%;
+      .comparison,
+      .start {
+        grid-template-columns: minmax(0, 1fr);
       }
-
-      .feature-highlight {
-        padding: 24px 16px;
-      }
-
-      .feature-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .feature-box {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .installation-section {
-        padding: 24px 16px;
-      }
-
-      .installation-box {
-        flex-direction: column;
-        text-align: center;
-        padding: 16px;
-      }
-
-      .installation-text {
-        text-align: center;
-      }
-    }
-
-    /* Loading state */
-    .loading {
-      opacity: 0.5;
-      pointer-events: none;
-    }
-
-    /* Fade transition */
-    .fade-enter {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-
-    .fade-enter-active {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.3s, transform 0.3s;
     }
   </style>
 </head>
 <body>
 
-<header>
-  <h1 class="logo">drawio2pptx</h1>
-  <p class="tagline">Convert draw.io diagrams to PowerPoint presentations</p>
-  <div class="badge-row">
-    <span class="badge">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-      GitHub
-    </span>
-    <span class="badge">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v2.01h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
-      Python 3.10+
-    </span>
-    <span class="badge">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-      MIT License
-    </span>
-    <span class="badge warning">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-      Alpha - Under Development
-    </span>
-  </div>
+<header class="wrap top">
+  <strong>drawio2pptx</strong>
+  <a href="https://github.com/mashu3/drawio2pptx">GitHub</a>
+  <a href="https://pypi.org/project/drawio2pptx/">PyPI</a>
+  <a href="https://github.com/mashu3/drawio2pptx/blob/main/FEATURES.md">Features</a>
 </header>
 
-<div class="feature-highlight">
-  <div class="feature-single">
-    <div class="feature-box">
-      <div class="feature-icon">✏️</div>
-      <div class="feature-text">
-        <div class="feature-title">Editable PowerPoint Shapes</div>
-        <div class="feature-desc">
-          Converted diagrams are <strong>native PowerPoint shapes</strong>, not images. 
-          You can edit text, colors, sizes, and styles directly in PowerPoint after conversion.
-        </div>
-      </div>
-    </div>
+<main class="wrap">
+  <div class="intro">
+    <h1>Convert draw.io diagrams to PowerPoint</h1>
+    <p>You get native shapes, connectors and text that you can go on editing, not an image.</p>
   </div>
-</div>
 
-<main>
-  <section class="converter" aria-label="Converter">
-    <label class="drop-zone" id="dropZone">
-      <input type="file" id="fileInput" accept=".drawio,.xml">
-      <span class="drop-title">Drop a .drawio file here, or click to choose one</span>
-      <p class="drop-note">
-        The file is converted in your browser and is not uploaded.
-        Only icons and images that the diagram refers to are downloaded from the web.
-      </p>
-    </label>
-    <div class="result" id="result" role="status" hidden>
-      <div id="resultText"></div>
+  <label class="drop-zone">
+    <input type="file" id="fileInput" accept=".drawio,.xml">
+    <span class="button">Choose a .drawio file</span>
+    <span>or drop it anywhere on this page</span>
+  </label>
+  <div class="result" id="result" role="status" hidden>
+    <div>
+      <strong id="resultText"></strong>
       <ul id="warnings" hidden></ul>
-      <a class="button" id="download" hidden>Download PowerPoint file</a>
     </div>
+    <a class="button" id="download" hidden>Download .pptx</a>
+  </div>
+  <p class="note">
+    The file is converted in your browser and is not uploaded.
+    Only icons and images that the diagram refers to are downloaded from the web.
+  </p>
+
+  <section aria-labelledby="samplesTitle">
+    <h2 id="samplesTitle">No diagram at hand? Try a sample</h2>
+    <div class="samples" id="samples"></div>
+    <div class="comparison">
+      <figure>
+        <figcaption>draw.io</figcaption>
+        <div class="frame"><img id="before" alt=""></div>
+      </figure>
+      <figure>
+        <figcaption>PowerPoint <a id="sampleDownload" hidden>Download .pptx</a></figcaption>
+        <div class="frame"><iframe id="after" title="The converted diagram in PowerPoint for the web"></iframe></div>
+      </figure>
+    </div>
+    <p class="note" id="sampleStatus" role="status"></p>
   </section>
 
-  <section class="sample-section">
-    <div class="section-label">Or compare a sample</div>
-    <div class="sample-grid" id="sampleGrid">
-      <!-- Cards generated by JS -->
-    </div>
-  </section>
+  <section aria-labelledby="startTitle">
+    <h2 id="startTitle">Use it in your own work</h2>
+    <div class="start">
+      <div>
+        <h3>Command line and Python</h3>
+        <pre><code>pip install drawio2pptx
+drawio2pptx diagram.drawio diagram.pptx</code></pre>
+        <p class="note">
+          There is also a <a href="https://github.com/mashu3/drawio2pptx/tree/main/skills/drawio2pptx">skill for AI agents</a>
+          such as Claude Code.
+        </p>
+      </div>
+      <div>
+        <h3>Web pages</h3>
+        <pre><code>&lt;script src="drawio2pptx.min.js"&gt;&lt;/script&gt;
 
-  <section class="comparison">
-    <div class="panel">
-      <div class="panel-header">
-        <div class="panel-icon before">📐</div>
-        <div>
-          <div class="panel-title">Before</div>
-          <div class="panel-subtitle">draw.io (SVG export)</div>
-        </div>
-      </div>
-      <div class="panel-content">
-        <div class="loading-spinner" id="beforeSpinner"></div>
-        <img id="beforeImage" src="" alt="draw.io diagram" style="display: none;">
-        <div class="error-message" id="beforeError" style="display: none;">
-          Failed to load image
-        </div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-header">
-        <div class="panel-icon after">📊</div>
-        <div>
-          <div class="panel-title">After</div>
-          <div class="panel-subtitle">PowerPoint (converted)</div>
-        </div>
-        <a class="panel-link" id="sampleDownload" download>Download .pptx</a>
-      </div>
-      <div class="panel-content">
-        <div class="loading-spinner" id="afterSpinner"></div>
-        <iframe id="afterFrame" src="" title="PowerPoint preview" style="display: none;"></iframe>
-        <div class="error-message" id="afterError" style="display: none;">
-          Failed to load PowerPoint preview
-        </div>
+const { pptx } = await drawio2pptx.convert(file);</code></pre>
+        <p class="note">
+          One file without dependencies: <a href="drawio2pptx.min.js" download>drawio2pptx.min.js</a>.
+          <a href="https://github.com/mashu3/drawio2pptx/blob/main/js/README.md">How to use it</a>
+        </p>
       </div>
     </div>
   </section>
 </main>
 
-<div class="installation-section">
-  <div class="section-label">Get Started</div>
-  <div class="installation-box">
-    <div class="installation-icon">⚡</div>
-    <div class="installation-text">
-      <div class="installation-title">Use It in Your Own Work</div>
-      <div class="installation-desc">
-        Command line and Python: <code>pip install drawio2pptx</code><br>
-        Web pages: <a href="drawio2pptx.min.js" download>drawio2pptx.min.js</a>
-        (<a href="https://github.com/mashu3/drawio2pptx/blob/main/js/README.md">how to use it</a>)
-      </div>
-    </div>
-  </div>
-</div>
-
 <footer>
-  <div class="footer-links">
-    <a href="https://github.com/mashu3/drawio2pptx" class="footer-link" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-      GitHub Repository
-    </a>
-    <a href="https://pypi.org/project/drawio2pptx/" class="footer-link" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-      PyPI Package
-    </a>
-  </div>
+  <p class="wrap">
+    Alpha version, MIT License. drawio2pptx is not affiliated with draw.io or Microsoft.
+    Is something wrong in your slide? <a href="https://github.com/mashu3/drawio2pptx/issues">Report it</a>.
+  </p>
 </footer>
 
 <script src="drawio2pptx.min.js"></script>
 <script>
   // Converter
-  const dropZone = document.getElementById('dropZone');
-  const fileInput = document.getElementById('fileInput');
-  const result = document.getElementById('result');
-  const resultText = document.getElementById('resultText');
-  const warningList = document.getElementById('warnings');
-  const download = document.getElementById('download');
-  let latest = 0;
+  const byId = id => document.getElementById(id);
+  const fileInput = byId('fileInput');
+  const download = byId('download');
+  let latestFile = 0;
+
+  /** Let a link download a file, and forget the one it had before. */
+  function offer(link, pptx, name) {
+    if (link.href) URL.revokeObjectURL(link.href);
+    link.href = URL.createObjectURL(pptx);
+    link.download = name;
+    link.hidden = false;
+  }
 
   function showResult(text, warnings = []) {
-    result.hidden = false;
-    resultText.textContent = text;
-    warningList.hidden = !warnings.length;
-    warningList.replaceChildren(...warnings.map(warning => {
+    byId('result').hidden = false;
+    byId('resultText').textContent = text;
+    byId('warnings').hidden = !warnings.length;
+    byId('warnings').replaceChildren(...warnings.map(warning => {
       const item = document.createElement('li');
       item.textContent = warning;
       return item;
@@ -784,23 +487,17 @@
   }
 
   async function convertFile(file) {
-    const current = ++latest;
+    const current = ++latestFile;
     showResult(`Converting ${file.name} …`);
     try {
       const { pptx, warnings } = await drawio2pptx.convert(file);
-      if (current !== latest) return; // another file was chosen in the meantime
+      if (current !== latestFile) return; // another file was chosen in the meantime
       const count = warnings.length;
-      showResult(
-        count ? `${file.name} was converted. ${count} thing${count > 1 ? 's' : ''} could not be drawn as in draw.io:`
-              : `${file.name} was converted.`,
-        warnings,
-      );
-      URL.revokeObjectURL(download.href);
-      download.href = URL.createObjectURL(pptx);
-      download.download = file.name.replace(/(\.drawio)?(\.xml)?$/i, '') + '.pptx';
-      download.hidden = false;
+      const differences = ` ${count} thing${count === 1 ? '' : 's'} could not be drawn as in draw.io:`;
+      showResult(`${file.name} was converted.${count ? differences : ''}`, warnings);
+      offer(download, pptx, file.name.replace(/(\.drawio)?(\.xml)?$/i, '') + '.pptx');
     } catch (error) {
-      if (current === latest) showResult(`${file.name} could not be converted. ${error.message}`);
+      if (current === latestFile) showResult(`${file.name} could not be converted. ${error.message}`);
     }
   }
 
@@ -808,161 +505,77 @@
     if (fileInput.files.length) convertFile(fileInput.files[0]);
     fileInput.value = ''; // so that the same file can be chosen again
   });
-  // A file that misses the drop zone would otherwise replace this page
-  for (const name of ['dragover', 'drop']) {
-    document.addEventListener(name, event => event.preventDefault());
-  }
-  dropZone.addEventListener('dragover', () => dropZone.classList.add('dragging'));
-  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragging'));
-  dropZone.addEventListener('drop', event => {
-    dropZone.classList.remove('dragging');
-    if (event.dataTransfer.files.length) convertFile(event.dataTransfer.files[0]);
+  document.addEventListener('dragover', event => {
+    event.preventDefault();
+    document.body.classList.add('dragging');
+  });
+  document.addEventListener('dragleave', event => {
+    if (!event.relatedTarget) document.body.classList.remove('dragging');
+  });
+  document.addEventListener('drop', event => {
+    event.preventDefault();
+    document.body.classList.remove('dragging');
+    if (!event.dataTransfer.files.length) return;
+    convertFile(event.dataTransfer.files[0]);
+    byId('result').scrollIntoView({ block: 'nearest' });
   });
 
-  // Sample data - easy to extend
+  // Samples. js/site.js reads their ids, and "view" is the part of the diagram that the button shows
   const SAMPLES = [
-    {
-      id: 'barchart1',
-      name: 'Bar Chart',
-      description: 'Data visualization'
-    },
-    {
-      id: 'class_diagram',
-      name: 'Class Diagram',
-      description: 'UML structure'
-    },
-    {
-      id: 'swimlane',
-      name: 'Swimlane',
-      description: 'Process lanes'
-    },
-    {
-      id: 'flowchart',
-      name: 'Flowchart',
-      description: 'Process flow'
-    },
-    {
-      id: 'processbar',
-      name: 'Process Bar',
-      description: 'Progress indicator'
-    }
-    // Add more samples here:
+    { id: 'class_diagram', name: 'Class diagram', view: '110,112,600,436' },
+    { id: 'swimlane', name: 'Swimlane', view: '105,112,515,410' },
+    { id: 'flowchart', name: 'Flowchart', view: '55,75,550,440' },
+    { id: 'barchart1', name: 'Bar chart', view: '0,0,1217,875' },
+    { id: 'processbar', name: 'Process bar', view: '107,50,430,320' },
   ];
-
-  // The Office viewer loads the file itself, so it needs the full address
-  const BASE_URL = new URL('sample', location.href).href;
   const OFFICE_VIEWER = 'https://view.officeapps.live.com/op/embed.aspx?src=';
+  let currentSample = null;
 
-  const sampleGrid = document.getElementById('sampleGrid');
-  const beforeImage = document.getElementById('beforeImage');
-  const afterFrame = document.getElementById('afterFrame');
+  async function selectSample(sample) {
+    if (sample === currentSample) return;
+    currentSample = sample;
+    for (const button of byId('samples').children) {
+      button.setAttribute('aria-pressed', button.dataset.id === sample.id);
+    }
+    byId('before').src = `sample/${sample.id}.drawio.svg`;
+    byId('before').alt = `${sample.name} in draw.io`;
+    // Microsoft's viewer loads the file itself, so it needs a full address
+    const address = new URL(`sample/${sample.id}.pptx`, location.href).href;
+    byId('after').src = OFFICE_VIEWER + encodeURIComponent(address);
 
-  let currentSample = SAMPLES[0].id;
-
-  // Generate sample cards
-  function renderSampleCards() {
-    sampleGrid.innerHTML = SAMPLES.map(sample => `
-      <div 
-        class="sample-card ${sample.id === currentSample ? 'active' : ''}" 
-        data-id="${sample.id}"
-        role="button"
-        tabindex="0"
-        aria-label="Select ${sample.name} sample"
-        aria-pressed="${sample.id === currentSample}"
-      >
-        <img 
-          class="sample-thumb" 
-          src="${BASE_URL}/${sample.id}.drawio.svg" 
-          alt="${sample.name}"
-          loading="lazy"
-        >
-        <div class="sample-name">${sample.name}</div>
-        <div class="sample-desc">${sample.description}</div>
-      </div>
-    `).join('');
-
-    // Add event handlers
-    document.querySelectorAll('.sample-card').forEach(card => {
-      card.addEventListener('click', () => selectSample(card.dataset.id));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectSample(card.dataset.id);
-        }
-      });
-    });
+    byId('sampleDownload').hidden = true;
+    byId('sampleStatus').textContent = '';
+    try {
+      const response = await fetch(`sample/${sample.id}.drawio`);
+      if (!response.ok) throw new Error('The sample could not be loaded.');
+      const source = await response.blob();
+      const start = performance.now();
+      const { pptx } = await drawio2pptx.convert(source);
+      if (sample !== currentSample) return;
+      const time = Math.max(1, Math.round(performance.now() - start));
+      offer(byId('sampleDownload'), pptx, `${sample.id}.pptx`);
+      byId('sampleStatus').textContent =
+        `Your browser converted this sample in ${time} ms. The preview shows the same slide in PowerPoint for the web.`;
+    } catch (error) {
+      if (sample === currentSample) byId('sampleStatus').textContent = error.message;
+    }
   }
 
-  // Select a sample
-  function selectSample(id) {
-    if (id === currentSample) return;
-    
-    currentSample = id;
-
-    // Update active state
-    document.querySelectorAll('.sample-card').forEach(card => {
-      const isActive = card.dataset.id === id;
-      card.classList.toggle('active', isActive);
-      card.setAttribute('aria-pressed', isActive);
-    });
-
-    // Update preview
-    updatePreview(id);
-  }
-
-  // Update preview panels
-  function updatePreview(id) {
-    const beforeSpinner = document.getElementById('beforeSpinner');
-    const afterSpinner = document.getElementById('afterSpinner');
-    const beforeError = document.getElementById('beforeError');
-    const afterError = document.getElementById('afterError');
-
-    // Reset states
-    beforeImage.style.display = 'none';
-    beforeImage.classList.remove('loaded');
-    afterFrame.style.display = 'none';
-    afterFrame.classList.remove('loaded');
-    beforeError.style.display = 'none';
-    afterError.style.display = 'none';
-    beforeSpinner.style.display = 'block';
-    afterSpinner.style.display = 'block';
-
-    // Load before image
-    const img = new Image();
-    img.onload = () => {
-      beforeImage.src = img.src;
-      beforeImage.style.display = 'block';
-      beforeImage.classList.add('loaded');
-      beforeSpinner.style.display = 'none';
-    };
-    img.onerror = () => {
-      beforeError.style.display = 'block';
-      beforeSpinner.style.display = 'none';
-    };
-    img.src = `${BASE_URL}/${id}.drawio.svg`;
-
-    // Load after iframe
-    const iframeSrc = OFFICE_VIEWER + encodeURIComponent(`${BASE_URL}/${id}.pptx`);
-    document.getElementById('sampleDownload').href = `sample/${id}.pptx`;
-    afterFrame.onload = () => {
-      afterFrame.style.display = 'block';
-      afterFrame.classList.add('loaded');
-      afterSpinner.style.display = 'none';
-    };
-    afterFrame.onerror = () => {
-      afterError.style.display = 'block';
-      afterSpinner.style.display = 'none';
-    };
-    afterFrame.src = iframeSrc;
-  }
-
-  // Initialize
-  renderSampleCards();
-  
-  // Load initial preview
-  if (SAMPLES.length > 0) {
-    updatePreview(currentSample);
-  }
+  byId('samples').append(...SAMPLES.map(sample => {
+    const button = document.createElement('button');
+    const image = new Image();
+    const name = document.createElement('span');
+    button.type = 'button';
+    button.className = 'sample';
+    button.dataset.id = sample.id;
+    image.src = `sample/${sample.id}.drawio.svg#svgView(viewBox(${sample.view}))`;
+    image.alt = '';
+    name.textContent = sample.name;
+    button.append(image, name);
+    button.addEventListener('click', () => selectSample(sample));
+    return button;
+  }));
+  selectSample(SAMPLES[0]);
 </script>
 
 </body>

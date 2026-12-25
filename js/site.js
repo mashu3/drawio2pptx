@@ -10,8 +10,8 @@ cpSync(new URL("docs/index.html", ROOT), new URL("index.html", SITE));
 cpSync(new URL("dist/drawio2pptx.min.js", import.meta.url), new URL("drawio2pptx.min.js", SITE));
 
 const page = readFileSync(new URL("docs/index.html", ROOT), "utf8");
-for (const [, name] of page.matchAll(/^ {6}id: '(\w+)',$/gm)) {
-  for (const type of ["drawio.svg", "pptx"]) {
+for (const [, name] of page.matchAll(/\{ id: '(\w+)'/g)) {
+  for (const type of ["drawio", "drawio.svg", "pptx"]) {
     cpSync(new URL(`sample/${name}.${type}`, ROOT), new URL(`sample/${name}.${type}`, SITE));
   }
 }
