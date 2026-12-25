@@ -4938,73 +4938,6 @@
                   <a:pt x="285750" y="371475"/>
                 </a:lnTo>
                 <a:close/>
-              </a:path>
-            </a:pathLst>
-          </a:custGeom>
-          <a:solidFill>
-            <a:srgbClr val="DAE8FC"/>
-          </a:solidFill>
-          <a:ln w="9525">
-            <a:solidFill>
-              <a:srgbClr val="000000"/>
-            </a:solidFill>
-          </a:ln>
-          <a:effectLst/>
-        </p:spPr>
-        <p:style>
-          <a:lnRef idx="1">
-            <a:schemeClr val="accent1"/>
-          </a:lnRef>
-          <a:fillRef idx="3">
-            <a:schemeClr val="accent1"/>
-          </a:fillRef>
-          <a:effectRef idx="2">
-            <a:schemeClr val="accent1"/>
-          </a:effectRef>
-          <a:fontRef idx="minor">
-            <a:schemeClr val="lt1"/>
-          </a:fontRef>
-        </p:style>
-        <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr"/>
-          <a:lstStyle/>
-          <a:p>
-            <a:pPr algn="ctr"/>
-          </a:p>
-        </p:txBody>
-      </p:sp>
-      <p:sp>
-        <p:nvSpPr>
-          <p:cNvPr id="80" name="drawio2pptx:shape-part:v21:2"/>
-          <p:cNvSpPr/>
-          <p:nvPr/>
-        </p:nvSpPr>
-        <p:spPr>
-          <a:xfrm>
-            <a:off x="2286000" y="3238500"/>
-            <a:ext cx="571500" cy="571500"/>
-          </a:xfrm>
-          <a:custGeom>
-            <a:avLst/>
-            <a:gdLst/>
-            <a:ahLst/>
-            <a:cxnLst>
-              <a:cxn ang="3cd4">
-                <a:pos x="hc" y="t"/>
-              </a:cxn>
-              <a:cxn ang="cd2">
-                <a:pos x="l" y="vc"/>
-              </a:cxn>
-              <a:cxn ang="cd4">
-                <a:pos x="hc" y="b"/>
-              </a:cxn>
-              <a:cxn ang="0">
-                <a:pos x="r" y="vc"/>
-              </a:cxn>
-            </a:cxnLst>
-            <a:rect l="0" t="0" r="r" b="b"/>
-            <a:pathLst>
-              <a:path w="571500" h="571500">
                 <a:moveTo>
                   <a:pt x="285750" y="285750"/>
                 </a:moveTo>
@@ -5053,7 +4986,7 @@
     </p:grpSp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="81" name="drawio2pptx:shape-label:v21"/>
+        <p:cNvPr id="80" name="drawio2pptx:shape-label:v21"/>
         <p:cNvSpPr txBox="1"/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -5099,7 +5032,7 @@
     </p:sp>
     <p:grpSp>
       <p:nvGrpSpPr>
-        <p:cNvPr id="82" name="drawio2pptx:shape-group:v22"/>
+        <p:cNvPr id="81" name="drawio2pptx:shape-group:v22"/>
         <p:cNvGrpSpPr/>
         <p:nvPr/>
       </p:nvGrpSpPr>
@@ -5113,7 +5046,7 @@
       </p:grpSpPr>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="83" name="drawio2pptx:shape:v22"/>
+          <p:cNvPr id="82" name="drawio2pptx:shape:v22"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -5204,7 +5137,7 @@
       </p:sp>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="84" name="drawio2pptx:shape-part:v22:1"/>
+          <p:cNvPr id="83" name="drawio2pptx:shape-part:v22:1"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -5282,7 +5215,7 @@
     </p:grpSp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="85" name="drawio2pptx:shape-label:v22"/>
+        <p:cNvPr id="84" name="drawio2pptx:shape-label:v22"/>
         <p:cNvSpPr txBox="1"/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -5328,7 +5261,7 @@
     </p:sp>
     <p:grpSp>
       <p:nvGrpSpPr>
-        <p:cNvPr id="86" name="drawio2pptx:shape-group:v23"/>
+        <p:cNvPr id="85" name="drawio2pptx:shape-group:v23"/>
         <p:cNvGrpSpPr/>
         <p:nvPr/>
       </p:nvGrpSpPr>
@@ -5342,7 +5275,7 @@
       </p:grpSpPr>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="87" name="drawio2pptx:shape:v23"/>
+          <p:cNvPr id="86" name="drawio2pptx:shape:v23"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -5433,7 +5366,7 @@
       </p:sp>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="88" name="drawio2pptx:shape-part:v23:1"/>
+          <p:cNvPr id="87" name="drawio2pptx:shape-part:v23:1"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -5517,7 +5450,7 @@
     </p:grpSp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="89" name="drawio2pptx:shape-label:v23"/>
+        <p:cNvPr id="88" name="drawio2pptx:shape-label:v23"/>
         <p:cNvSpPr txBox="1"/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -5563,7 +5496,7 @@
     </p:sp>
     <p:grpSp>
       <p:nvGrpSpPr>
-        <p:cNvPr id="90" name="drawio2pptx:shape-group:v24"/>
+        <p:cNvPr id="89" name="drawio2pptx:shape-group:v24"/>
         <p:cNvGrpSpPr/>
         <p:nvPr/>
       </p:nvGrpSpPr>
@@ -5577,7 +5510,7 @@
       </p:grpSpPr>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="91" name="drawio2pptx:shape:v24"/>
+          <p:cNvPr id="90" name="drawio2pptx:shape:v24"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -5668,7 +5601,7 @@
       </p:sp>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="92" name="drawio2pptx:shape-part:v24:1"/>
+          <p:cNvPr id="91" name="drawio2pptx:shape-part:v24:1"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -5773,7 +5706,7 @@
     </p:grpSp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="93" name="drawio2pptx:shape-label:v24"/>
+        <p:cNvPr id="92" name="drawio2pptx:shape-label:v24"/>
         <p:cNvSpPr txBox="1"/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -5819,7 +5752,7 @@
     </p:sp>
     <p:grpSp>
       <p:nvGrpSpPr>
-        <p:cNvPr id="94" name="drawio2pptx:shape-group:v25"/>
+        <p:cNvPr id="93" name="drawio2pptx:shape-group:v25"/>
         <p:cNvGrpSpPr/>
         <p:nvPr/>
       </p:nvGrpSpPr>
@@ -5833,7 +5766,7 @@
       </p:grpSpPr>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="95" name="drawio2pptx:shape:v25"/>
+          <p:cNvPr id="94" name="drawio2pptx:shape:v25"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -5924,7 +5857,7 @@
       </p:sp>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="96" name="drawio2pptx:shape-part:v25:1"/>
+          <p:cNvPr id="95" name="drawio2pptx:shape-part:v25:1"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -6004,7 +5937,7 @@
       </p:sp>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="97" name="drawio2pptx:shape-part:v25:2"/>
+          <p:cNvPr id="96" name="drawio2pptx:shape-part:v25:2"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -6079,7 +6012,7 @@
     </p:grpSp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="98" name="drawio2pptx:shape-label:v25"/>
+        <p:cNvPr id="97" name="drawio2pptx:shape-label:v25"/>
         <p:cNvSpPr txBox="1"/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -6125,7 +6058,7 @@
     </p:sp>
     <p:grpSp>
       <p:nvGrpSpPr>
-        <p:cNvPr id="99" name="drawio2pptx:shape-group:v26"/>
+        <p:cNvPr id="98" name="drawio2pptx:shape-group:v26"/>
         <p:cNvGrpSpPr/>
         <p:nvPr/>
       </p:nvGrpSpPr>
@@ -6139,7 +6072,7 @@
       </p:grpSpPr>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="100" name="drawio2pptx:shape:v26"/>
+          <p:cNvPr id="99" name="drawio2pptx:shape:v26"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -6230,7 +6163,7 @@
       </p:sp>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="101" name="drawio2pptx:shape-part:v26:1"/>
+          <p:cNvPr id="100" name="drawio2pptx:shape-part:v26:1"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -6315,7 +6248,7 @@
     </p:grpSp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="102" name="drawio2pptx:shape-label:v26"/>
+        <p:cNvPr id="101" name="drawio2pptx:shape-label:v26"/>
         <p:cNvSpPr txBox="1"/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -6361,7 +6294,7 @@
     </p:sp>
     <p:grpSp>
       <p:nvGrpSpPr>
-        <p:cNvPr id="103" name="drawio2pptx:shape-group:v27"/>
+        <p:cNvPr id="102" name="drawio2pptx:shape-group:v27"/>
         <p:cNvGrpSpPr/>
         <p:nvPr/>
       </p:nvGrpSpPr>
@@ -6375,7 +6308,7 @@
       </p:grpSpPr>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="104" name="drawio2pptx:shape:v27"/>
+          <p:cNvPr id="103" name="drawio2pptx:shape:v27"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -6466,7 +6399,7 @@
       </p:sp>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="105" name="drawio2pptx:shape-part:v27:1"/>
+          <p:cNvPr id="104" name="drawio2pptx:shape-part:v27:1"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -6558,7 +6491,7 @@
     </p:grpSp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="106" name="drawio2pptx:shape-label:v27"/>
+        <p:cNvPr id="105" name="drawio2pptx:shape-label:v27"/>
         <p:cNvSpPr txBox="1"/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -6604,7 +6537,7 @@
     </p:sp>
     <p:grpSp>
       <p:nvGrpSpPr>
-        <p:cNvPr id="107" name="drawio2pptx:shape-group:v28"/>
+        <p:cNvPr id="106" name="drawio2pptx:shape-group:v28"/>
         <p:cNvGrpSpPr/>
         <p:nvPr/>
       </p:nvGrpSpPr>
@@ -6618,7 +6551,7 @@
       </p:grpSpPr>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="108" name="drawio2pptx:shape:v28"/>
+          <p:cNvPr id="107" name="drawio2pptx:shape:v28"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -6709,7 +6642,7 @@
       </p:sp>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="109" name="drawio2pptx:shape-part:v28:1"/>
+          <p:cNvPr id="108" name="drawio2pptx:shape-part:v28:1"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -6799,7 +6732,7 @@
     </p:grpSp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="110" name="drawio2pptx:shape-label:v28"/>
+        <p:cNvPr id="109" name="drawio2pptx:shape-label:v28"/>
         <p:cNvSpPr txBox="1"/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -6845,7 +6778,7 @@
     </p:sp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="111" name="drawio2pptx:shape:v29"/>
+        <p:cNvPr id="110" name="drawio2pptx:shape:v29"/>
         <p:cNvSpPr/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -6947,7 +6880,7 @@
     </p:sp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="112" name="drawio2pptx:shape-label:v29"/>
+        <p:cNvPr id="111" name="drawio2pptx:shape-label:v29"/>
         <p:cNvSpPr txBox="1"/>
         <p:nvPr/>
       </p:nvSpPr>

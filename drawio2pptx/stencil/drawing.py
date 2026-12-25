@@ -9,7 +9,7 @@ from dataclasses import replace
 from typing import Callable, Dict, List, Mapping, Optional, Tuple
 
 from lxml import etree as ET
-from PIL import Image, ImageChops, ImageColor, ImageDraw
+from PIL import ImageColor
 
 from ..data.shapes import style_number
 from ..model.intermediate import SHAPE_FILL, SHAPE_STROKE, VectorPart
@@ -329,13 +329,22 @@ def draw_stencil(
     return _merge(painter.parts, x, y, w, h)
 
 
-def _fill_mask(commands: List[tuple], x: float, y: float, scale: float) -> Image.Image:
-    """Rasterize the area filled by a path, with holes."""
-    mask = Image.new("1", (_MASK_SIZE, _MASK_SIZE))
+def _fill_mask(commands: List[tuple], x: float, y: float, scale: float) -> List[int]:
+    """The area filled by a path, with holes, on a grid: a number for each row, with a bit for each column."""
+    crossings: List[List[float]] = [[] for _ in range(_MASK_SIZE)]
     for outline in flatten(commands):
-        layer = Image.new("1", mask.size)
-        ImageDraw.Draw(layer).polygon([((px - x) * scale, (py - y) * scale) for px, py in outline], fill=1)
-        mask = ImageChops.logical_xor(mask, layer)
+        points = [((px - x) * scale - 0.5, (py - y) * scale - 0.5) for px, py in outline]
+        for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]):
+            low, high = min(y1, y2), max(y1, y2)
+            for row in range(max(math.ceil(low), 0), min(math.ceil(high), _MASK_SIZE)):
+                crossings[row].append(x1 + (row - y1) * (x2 - x1) / (y2 - y1))
+    mask = []
+    for row in crossings:
+        bits = 0
+        for crossing in row:
+            # Flip everything left of each crossing. What is flipped an odd number of times is inside
+            bits ^= (1 << min(max(math.ceil(crossing), 0), _MASK_SIZE)) - 1
+        mask.append(bits)
     return mask
 
 
@@ -346,17 +355,17 @@ def _merge(parts: List[VectorPart], x: float, y: float, w: float, h: float) -> L
     Overlapping areas would cancel out within one path, so overlapping parts stay separate.
     """
     merged: List[VectorPart] = []
-    covered = None
-    scale = (_MASK_SIZE - 1) / (max(w, h) or 1)
+    covered: List[int] = []
+    scale = _MASK_SIZE / (max(w, h) or 1)
     for index, part in enumerate(parts):
         alike = bool(merged) and merged[-1].same_paint(part)
         if not alike and not (index + 1 < len(parts) and part.same_paint(parts[index + 1])):
             merged.append(part)
             continue
-        mask = _fill_mask(part.commands, x, y, scale) if part.fill else None
-        if alike and (mask is None or not ImageChops.logical_and(covered, mask).getbbox()):
+        mask = _fill_mask(part.commands, x, y, scale) if part.fill else []
+        if alike and not any(old & new for old, new in zip(covered, mask)):
             merged[-1].commands.extend(part.commands)
-            covered = mask and ImageChops.logical_or(covered, mask)
+            covered = [old | new for old, new in zip(covered, mask)]
         else:
             merged.append(part)
             covered = mask
