@@ -1,0 +1,42 @@
+---
+name: drawio2pptx
+description: Converts draw.io (diagrams.net) diagrams to PowerPoint presentations with editable native shapes. Use it when the user wants a .drawio file, or an .xml file from draw.io, as a .pptx file or as PowerPoint slides.
+---
+
+# Convert draw.io diagrams to PowerPoint
+
+1. Install the converter if the command `drawio2pptx` is missing. It needs Python 3.10 or newer.
+
+   ```bash
+   pip install drawio2pptx
+   ```
+
+2. Convert the file. An existing output file is overwritten, so ask before you replace one that the user may have edited.
+
+   ```bash
+   drawio2pptx diagram.drawio diagram.pptx
+   ```
+
+3. Read the output. `Warnings` lists what could not be drawn as in draw.io, such as unsupported shapes or images that could not be loaded. Tell the user about it.
+
+If the command is not found after the installation, use `python -m drawio2pptx.main` in its place.
+
+## What to know
+
+- Each page becomes a slide. All slides have the size of the largest page.
+- The result consists of shapes, connectors and text that can be edited in PowerPoint, for example with python-pptx. The name of a shape contains its draw.io id: `drawio2pptx:shape:<id>`.
+- Icons such as those of AWS or Azure are downloaded from GitHub at the first conversion, and then kept in `~/.cache/drawio2pptx`. Without a network they are drawn as rectangles.
+- Local image files that a diagram refers to are left out. Embed them in draw.io instead.
+- Diagrams inside PNG, SVG, HTML or PDF files have to be exported as `.drawio` first.
+
+## In Python
+
+```python
+from drawio2pptx import ConversionConfig, convert
+
+warnings = convert("diagram.drawio", "diagram.pptx", ConversionConfig(dpi=300))
+```
+
+`dpi` is the resolution of SVG images (default 192). `font_replacements={"Helvetica": "Arial"}` uses other fonts.
+
+[FEATURES.md](https://github.com/mashu3/drawio2pptx/blob/main/FEATURES.md) lists all supported features.

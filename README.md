@@ -7,158 +7,104 @@
 
 **Convert your draw.io diagrams to PowerPoint presentations!** 🎨➡️📊
 
+**[Try it in your browser →](https://mashu3.github.io/drawio2pptx/)** Your diagram is not uploaded.
+
 ## 📖 Overview
 
-drawio2pptx is a Python package that converts [draw.io](https://www.drawio.com/) (diagrams.net) files to PowerPoint (.pptx) presentations. It performs conversion from **mxGraph** (the underlying format used by draw.io) to **PresentationML** (the XML format used by PowerPoint).
+drawio2pptx converts [draw.io](https://www.drawio.com/) (diagrams.net) files to PowerPoint (.pptx) presentations. The result consists of **native PowerPoint shapes, connectors and text**, not of images, so you can go on editing it in PowerPoint. Each page of a diagram becomes a slide.
 
-**Important**: One draw.io file corresponds to one PowerPoint presentation. Each page/diagram within the draw.io file becomes a separate slide in the resulting PowerPoint presentation.
+There are two versions, which pass the [same tests](https://github.com/mashu3/drawio2pptx/blob/main/spec/README.md):
+
+| Version | Use it for |
+| --- | --- |
+| [Python](#-python-and-command-line) | The command line, scripts and servers |
+| [JavaScript](#-javascript) | Web pages. It runs in the browser, without a server |
 
 **Note**: drawio2pptx is an unofficial tool and is not affiliated with draw.io. For draw.io itself, see the [official website](https://www.drawio.com/) and the [official repository](https://github.com/jgraph/drawio).
 
-**[Live Demo →](https://mashu3.github.io/drawio2pptx/)** — Convert your own diagrams in the browser, without uploading them, and see examples (draw.io vs PowerPoint).
-
----
-
 ## ✨ Features
 
-### 🔧 Core Functionality
-- ✅ Convert draw.io files (.drawio, .xml) to PowerPoint (.pptx)
-- ✅ **One file = One presentation**: One draw.io file becomes one PowerPoint presentation
-- ✅ **One page/diagram = One slide**: Each page/diagram becomes a separate slide
-- ✅ Support for multiple pages/diagrams in a single file
-- ✅ Automatic page size configuration (pageWidth, pageHeight)
-- ✅ Z-order preserved (shapes and connectors drawn in draw.io order; connectors kept above endpoints when needed)
+- **Shapes**: basic shapes, flowcharts, swimlanes, tables, UML and BPMN (older events and gateways)
+- **Icons**: AWS, Azure, Google Cloud, Kubernetes, Cisco and the other stencil libraries of draw.io, as vector shapes
+- **Connectors**: they take the same way as in draw.io, and most stay attached when you move a shape in PowerPoint
+- **Text**: fonts, colors, lists and other formats of plain and HTML labels
+- **Styles**: fills, gradients, lines, arrowheads, opacity, shadows, rotation and flipping
+- **Images and links**: PNG, JPEG, GIF and SVG images, and links to web pages
+- **Files**: `.drawio` and `.xml` files, compressed or not, with any number of pages and layers
 
-### 🔷 Shape Support
-- **Basic**: Rectangle, Square, Ellipse, Circle, Rounded Rectangle, Triangle (isosceles), Right Triangle, Hexagon, Octagon, Pentagon, Rhombus, Parallelogram, Trapezoid, Star (4/5/6/8-point), Smiley
-- **3D**: Cylinder
-- **Special**: Cloud, Swimlane (horizontal/vertical with header), BPMN (older events and gateways)
-- **Flowchart**: Process, Decision, Data, Document, Predefined Process, Internal Storage, Punched Tape, Stored Data, Manual Input, Extract, Merge
-- **Connectors**: Straight and orthogonal (elbow) lines; connection points (exit/entry); dashed lines; arrows (type, size, fill; open oval supported)
-- **Images**: SVG image support — SVG images are automatically converted to PNG format and embedded in PowerPoint presentations with high-quality rendering (configurable DPI, default 192 DPI)
+[FEATURES.md](https://github.com/mashu3/drawio2pptx/blob/main/FEATURES.md) lists what is supported, partly supported and not supported, with a test diagram for each feature. drawio2pptx is in **alpha**: the result can differ from draw.io, and a message tells you about shapes, icons, images and links that could not be converted.
 
-### 🎨 Styling & Formatting
-- **Colors**: Hex (#RRGGBB, #RGB), RGB, light-dark format
-- **Fill**: Solid, transparent, gradient (some shapes); rounded rectangles
-- **Stroke**: Color, width, dashes
-- **Text**: Font size, family, bold/italic/underline, horizontal/vertical alignment, padding, wrapping; plain and rich text (HTML: font, b, i, u, strong, em); line breaks; font color from style/HTML
-- **Effects**: Shadow, text background color (highlight)
+## 🐍 Python and Command Line
 
-### 📊 Feature Status
-
-This project is in **alpha** and under active development. [FEATURES.md](FEATURES.md) shows what is supported, partly supported and not supported, with a test diagram for each feature.
-
----
-
-## 📦 Installation
-
-### Requirements
-
-- Python 3.10 or higher
-- **python-pptx >= 0.6.21**: Used for creating and writing PowerPoint (.pptx) files in PresentationML format
-- **lxml >= 4.6.0**: Used for parsing and processing XML/mxGraph data from draw.io files, and for directly editing PresentationML XML elements that are not supported by python-pptx (e.g., gradients, highlights, advanced styling)
-- **resvg-py >= 0.6.0**: Used for converting SVG images to PNG for embedding in PowerPoint
-
-### Install Dependencies
-
-```bash
-pip install python-pptx lxml resvg-py
-```
-
-### Install as Package (Development Mode)
-
-Install the package in development mode to use the `drawio2pptx` command:
-
-```bash
-pip install -e .
-```
-
-Or install from PyPI:
+You need Python 3.10 or newer.
 
 ```bash
 pip install drawio2pptx
 ```
 
----
-
-## 🚀 Usage
-
-### Command Line Interface
-
-After installation, use the `drawio2pptx` command:
-
 ```bash
 drawio2pptx sample.drawio sample.pptx
 ```
 
-### Example
-
-```bash
-drawio2pptx sample.drawio sample.pptx
-```
-
-### Alternative: Python Module
-
-If the command is not found, you can run it as a Python module:
-
-```bash
-python -m drawio2pptx.main sample.drawio sample.pptx
-```
-
-### Python API
-
-```python
-from drawio2pptx import convert
-
-warnings = convert("sample.drawio", "sample.pptx")
-```
-
-`convert` returns a list of messages about anything that could not be drawn as in draw.io. Pass a `ConversionConfig` to change settings such as the resolution of embedded images:
+If the command is not found, use `python -m drawio2pptx.main` instead. In Python:
 
 ```python
 from drawio2pptx import ConversionConfig, convert
 
+warnings = convert("sample.drawio", "sample.pptx")
+
+# With settings, such as the resolution of SVG images
 convert("sample.drawio", "sample.pptx", ConversionConfig(dpi=300))
 ```
 
----
+`convert` returns a list of messages about what could not be drawn as in draw.io.
+
+## 🌐 JavaScript
+
+Download `drawio2pptx.min.js` from the [latest release](https://github.com/mashu3/drawio2pptx/releases/latest). It is one file without dependencies.
+
+```html
+<script src="drawio2pptx.min.js"></script>
+<input type="file" onchange="convertFile(this.files[0])">
+<script>
+  async function convertFile(file) {
+    const { pptx, warnings } = await drawio2pptx.convert(file);
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(pptx);
+    link.download = "diagram.pptx";
+    link.click();
+  }
+</script>
+```
+
+[js/README.md](https://github.com/mashu3/drawio2pptx/blob/main/js/README.md) describes the options.
+
+## 🤖 Skill for AI Agents
+
+[skills/drawio2pptx](https://github.com/mashu3/drawio2pptx/tree/main/skills/drawio2pptx) is a skill that tells agents such as Claude Code how to convert diagrams with the command line. Copy the folder to `~/.claude/skills/` to use it.
 
 ## 🎯 AWS, Azure and Other Icon Libraries
 
 Icons that draw.io stores as stencils (`shape=mxgraph.…`, such as AWS, Azure, Cisco, Google Cloud and Kubernetes) are drawn as **native PowerPoint vector shapes**, so they stay sharp and can be recolored and edited.
 
-**Important**: drawio2pptx does **not** redistribute any icons or stencils. The stencil definitions are downloaded from **[jgraph/drawio](https://github.com/jgraph/drawio/tree/v32.8.2)** at conversion time and cached on your computer:
+**Important**: drawio2pptx does **not** redistribute any icons or stencils. The stencil definitions are downloaded from **[jgraph/drawio](https://github.com/jgraph/drawio/tree/v32.8.2)** at conversion time and cached on your computer or by your browser:
 
 - A fixed, tested version (v32.8.2) is used first. Only shapes missing from it are looked up in the current draw.io version.
-- The first conversion that uses such icons needs an internet connection. `--clear-cache` removes the cached files, and `--no-cache` converts without storing them.
+- The first conversion that uses such icons needs an internet connection. On the command line, `--clear-cache` removes the cached files, and `--no-cache` converts without storing them.
 
 **Note**: Icons are subject to the licenses and terms of their respective owners. drawio2pptx is not affiliated with AWS, Microsoft, draw.io or any other icon provider.
 
----
-
-## 📄 Samples & Demo
-
-- **[Live Demo](https://mashu3.github.io/drawio2pptx/)** — Convert your own diagrams in the browser, or compare draw.io diagrams and converted PowerPoint side-by-side (Bar chart, Class diagram, Swimlane, Flowchart, Process bar, etc.).
+## 📄 Samples
 
 The `sample/` directory in this repository contains `.drawio` files used for demonstration and testing. `sample.drawio` was created by the author. The other diagrams (bar chart, class diagram, flowchart, process bar and swimlane) are based on the diagram templates of [draw.io](https://github.com/jgraph/drawio) and are subject to its [license terms](https://github.com/jgraph/drawio#license). Any third-party icons used in the diagrams remain the property of their respective owners.
 
----
-
 ## 🤝 Contributing
 
-Issues are welcome and encouraged for reporting bugs, proposing features, or sharing ideas.
-
-Currently, pull requests are not accepted, as development is being handled solely by the maintainer.
-
----
+Issues are welcome for reporting bugs, proposing features, or sharing ideas. Pull requests are currently not accepted, as development is handled solely by the maintainer.
 
 ## 📝 License
 
-MIT License
-
-See LICENSE file for details (or check pyproject.toml for license information).
-
----
+[MIT License](https://github.com/mashu3/drawio2pptx/blob/main/LICENSE)
 
 ## 👨‍💻 Author
 
