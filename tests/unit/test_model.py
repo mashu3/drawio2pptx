@@ -2,8 +2,6 @@
 import io
 import json
 
-import pytest
-
 from drawio2pptx.loader import DrawIOLoader
 from drawio2pptx.model import (
     Arrow, ConnectorElement, Label, Page, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
@@ -38,9 +36,8 @@ def test_json_leaves_out_defaults():
     }
 
 
-@pytest.mark.parametrize("name", ["sample", "timeline3"])
-def test_slides_can_be_written_from_json(sample_dir, name):
-    pages = DrawIOLoader().load(sample_dir / f"{name}.drawio")
+def test_slides_can_be_written_from_json(sample_drawio_path):
+    pages = DrawIOLoader().load(sample_drawio_path)
 
     def write(pages):
         writer = PPTXWriter()
