@@ -15,7 +15,7 @@ from .connectors import add_line
 from .images import add_image
 from .text import write_label
 from .vector_shape import add_vector_part
-from .xml import a, add_color, add_fill, p, set_line
+from .xml import a, add_color, add_fill, set_line
 
 
 

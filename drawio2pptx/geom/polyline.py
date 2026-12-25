@@ -2,7 +2,7 @@
 Positions along the path of a connector.
 """
 import math
-from typing import List, Sequence, Tuple
+from typing import Sequence, Tuple
 
 Point = Tuple[float, float]
 
