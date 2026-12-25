@@ -27,6 +27,32 @@ def _unwrap_objects(mgm_root: ET.Element) -> None:
                 cell.set("link", wrapper.get("link"))
 
 
+def _hide_collapsed_contents(mgm_root: ET.Element) -> None:
+    """Remove what is inside collapsed containers. Connectors to it end at the container instead, as in draw.io."""
+    cells = list(mgm_root.iter("mxCell"))
+    parents = {cell.get("id"): cell.get("parent") for cell in cells}
+    collapsed = {cell.get("id") for cell in cells if cell.get("collapsed") == "1" and cell.get("parent") not in (None, "0")}
+    if not collapsed:
+        return
+
+    def find_container(cell_id: Optional[str]) -> Optional[str]:
+        """The outermost collapsed container that a cell is in."""
+        container, seen = None, {cell_id}
+        while (cell_id := parents.get(cell_id)) and cell_id not in seen:
+            seen.add(cell_id)
+            container = cell_id if cell_id in collapsed else container
+        return container
+
+    for cell in cells:
+        if find_container(cell.get("id")):
+            cell.getparent().remove(cell)
+            continue
+        for end in ("source", "target"):
+            container = find_container(cell.get(end))
+            if container:
+                cell.set(end, container)
+
+
 def _remove_hidden_cells(mgm_root: ET.Element) -> None:
     """Remove hidden layers and shapes, their contents, and the connectors attached to them."""
     cells = list(mgm_root.iter("mxCell"))
@@ -104,4 +130,5 @@ def read_pages(path: Path, logger: Optional[ConversionLogger] = None) -> List[ET
     for diagram in diagrams:
         _unwrap_objects(diagram)
         _remove_hidden_cells(diagram)
+        _hide_collapsed_contents(diagram)
     return diagrams

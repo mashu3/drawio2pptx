@@ -24,7 +24,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Layers | 🔶 | – | Hidden layers are left out. The others are drawn in order, but PowerPoint has no layers | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
 | Groups and containers | 🔶 | – | Drawn at the right place, but not grouped in PowerPoint | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
 | Hidden shapes | ✅ | – | Left out, together with their connectors | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
-| Collapsed containers | ❌ | – | Their contents are still drawn |  |
+| Collapsed containers | ✅ | – | Connectors to their contents end at the container | [collapsed-containers](spec/cases/collapsed-containers) |
 | Page background, background image | ❌ | – |  |  |
 | Names of pages | ❌ | – | Slides have no title |  |
 | Diagrams inside PNG, SVG, HTML and PDF files | ❌ | – | Export them as `.drawio` first |  |
@@ -107,7 +107,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Formulas (LaTeX, AsciiMath) | ❌ | – | The source of the formula is shown |  |
 | Placeholders (`%name%`, `%date%`, `%page%`) | ❌ | – | Shown as they are |  |
 | `labelBorderColor`, `textShadow` | ❌ | – |  |  |
-| Hidden labels (`noLabel`) | ❌ | – | The label is shown |  |
+| Hidden labels (`noLabel`) | ✅ | – |  | [text-format](spec/cases/text-format) |
 | `align`, `verticalAlign`, `spacing…` | ✅ | – |  | [text-position](spec/cases/text-position) |
 | `whiteSpace=wrap` | ✅ | – |  | [text-position](spec/cases/text-position) |
 | `overflow` | 🔶 | – | `hidden` makes the text smaller instead of cutting it off | [text-position](spec/cases/text-position) |

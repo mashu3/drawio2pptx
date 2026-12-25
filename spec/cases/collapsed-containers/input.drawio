@@ -1,0 +1,40 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="outer" value="Collapsed" style="swimlane;startSize=30;" vertex="1" parent="1" collapsed="1">
+          <mxGeometry x="40" y="40" width="160" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="inner" value="Inner" style="swimlane;" vertex="1" parent="outer" collapsed="1">
+          <mxGeometry x="20" y="40" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="a" value="Hidden" style="" vertex="1" parent="inner">
+          <mxGeometry x="10" y="30" width="60" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="Hidden" style="" vertex="1" parent="outer">
+          <mxGeometry x="80" y="30" width="60" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="open" value="Open" style="swimlane;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="160" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="b" value="Shown" style="" vertex="1" parent="open">
+          <mxGeometry x="20" y="50" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="to-hidden" value="" style="" edge="1" parent="1" source="a" target="b">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="inside" value="" style="" edge="1" parent="outer" source="a" target="a2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="from-hidden" value="" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="b" target="a2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

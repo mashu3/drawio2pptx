@@ -368,3 +368,18 @@ def test_lid_of_a_cylinder_has_its_size(convert):
 @pytest.mark.parametrize("style, texts", [("", ["T"]), ("noLabel=0;", ["T"]), ("noLabel=1;", [])])
 def test_hidden_labels(convert, style, texts):
     assert find(convert(vertex(style, "T")), "//a:t/text()") == texts
+
+
+def test_contents_of_collapsed_containers(convert):
+    """They are hidden, and their connectors end at the outermost collapsed container."""
+    def cell(id, parent, attributes="", geometry='width="80" height="40"'):
+        return f'<mxCell id="{id}" parent="{parent}" {attributes}><mxGeometry {geometry} as="geometry"/></mxCell>'
+
+    slide = convert(
+        cell("outer", "1", 'vertex="1" collapsed="1"') + cell("inner", "outer", 'vertex="1" collapsed="1"')
+        + cell("a", "inner", 'vertex="1"') + cell("b", "1", 'vertex="1"', 'x="200" width="80" height="40"')
+        + cell("inside", "outer", 'edge="1" source="inner" target="b"') + cell("e", "1", 'edge="1" source="a" target="b"')
+    )
+    names = [name.split(":")[-1] for name in find(slide, "//p:cNvPr/@name")[1:]]
+    assert names == ["outer", "b", "e"]
+    assert find(slide, "//a:stCxn/@id") == find(slide, "//p:cNvPr[contains(@name, 'outer')]/@id")
