@@ -1,0 +1,28 @@
+/** Settings of a conversion, and the size of slides. */
+
+/** Slide size (px) if the page has none, and the largest one PowerPoint opens (56 inches). */
+export const DEFAULT_SLIDE_SIZE_PX: [number, number] = [960, 720];
+export const MAX_SLIDE_SIZE_PX = 5376;
+
+/** Space (px) around a diagram that is larger than its page. */
+export const SLIDE_MARGIN_PX = 20;
+
+export interface ConversionConfig {
+  /** Resolution of SVG images. */
+  dpi: number;
+  /** Fonts to use instead of others, by name. */
+  fontReplacements: Record<string, string>;
+  /** Loads images and the stencils of draw.io. Throws if the file is not available. */
+  download: (url: string) => Promise<Uint8Array>;
+}
+
+const DOWNLOAD_TIMEOUT_MS = 60_000;
+
+async function download(url: string): Promise<Uint8Array> {
+  const signal = AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS);
+  const response = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer", signal });
+  if (!response.ok) throw new Error(`${url}: ${response.status}`);
+  return new Uint8Array(await response.arrayBuffer());
+}
+
+export const defaultConfig: ConversionConfig = { dpi: 192, fontReplacements: {}, download };

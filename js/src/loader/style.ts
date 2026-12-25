@@ -1,0 +1,149 @@
+/** Reads the style of draw.io cells, such as "ellipse;fillColor=#FF0000;". */
+import { lookup } from "../data/lookup";
+import { NAMED_STYLES, SHAPE_NAMES, UNPREFIXED_SHAPES, type StyleValues } from "../data/shapes";
+import { attribute, findAll, parseHtml } from "../dom";
+import { parseNumber } from "../numbers";
+import { parseColor } from "./color";
+
+/** Finds a color in the style attribute of HTML elements. */
+const CSS_COLOR = /(?<![\w-])color:\s*([^;]+)/;
+
+/** Return all key=value entries of a style. The last one counts if a key is repeated. */
+export function parseStyle(style: string): StyleValues {
+  const values = Object.create(null) as StyleValues; // without inherited names such as "constructor"
+  for (const part of style.split(";")) {
+    const index = part.indexOf("=");
+    if (index >= 0) values[part.slice(0, index).trim()] = part.slice(index + 1).trim();
+  }
+  return values;
+}
+
+export function cssColor(css: string): string | null {
+  return parseColor(CSS_COLOR.exec(css)?.[1]);
+}
+
+/** Add what the named styles in a style (text, image, label) stand for. */
+export function expandNamedStyle(style: string): string {
+  const given = parseStyle(style);
+  const defaults: Record<string, string> = {};
+  for (const name of style.split(";")) Object.assign(defaults, lookup(NAMED_STYLES, name.trim()));
+  const extra = Object.entries(defaults).filter(([key]) => !(key in given)).map(([key, value]) => `${key}=${value}`);
+  return extra.length ? [style.replace(/;+$/, ""), ...extra].join(";") : style;
+}
+
+/** Return true if the style is the one of a text. */
+function isTextStyle(style: string): boolean {
+  const first = style.split(";").map((part) => part.trim().toLowerCase()).find(Boolean);
+  return first === "text" || (parseStyle(style).shape ?? "").toLowerCase() === "text";
+}
+
+/** Return true for draw.io's "group" style, which has no fill and no border by default. */
+function isGroupStyle(style: string): boolean {
+  return style.split(";").some((part) => part.trim() === "group");
+}
+
+/** Return a color as RRGGBB, or null if there is none. "default" stands for the given color. */
+function readColor(value: string | null, fallback: string | null = null): string | null {
+  const low = (value ?? "").trim().toLowerCase();
+  return low === "default" || low === "auto" ? fallback : parseColor(value);
+}
+
+/** Reads a cell. Attributes of the cell have priority over its style. */
+export class CellStyle {
+  readonly text: string;
+  readonly values: StyleValues;
+
+  constructor(private readonly cell: Element) {
+    this.text = attribute(cell, "style");
+    this.values = parseStyle(this.text);
+  }
+
+  private get(key: string): string | null {
+    return this.cell.getAttribute(key) ?? this.values[key] ?? null;
+  }
+
+  number(key: string, fallback: number): number {
+    return parseNumber(this.values[key]) ?? fallback;
+  }
+
+  /** The fill. Shapes are white if their style has none. */
+  get fill(): string | null {
+    const raw = this.get("fillColor");
+    const color = readColor(raw, "FFFFFF");
+    if (color || (raw ?? "").trim().toLowerCase() === "none") return color;
+    if (attribute(this.cell, "vertex") !== "1" || isTextStyle(this.text) || isGroupStyle(this.text)) return null;
+    return "FFFFFF";
+  }
+
+  get gradientColor(): string | null {
+    return readColor(this.get("gradientColor"), "E0E0E0");
+  }
+
+  /** The color below the header of a swimlane. */
+  get swimlaneFill(): string {
+    return readColor(this.values.swimlaneFillColor ?? null) ?? "FFFFFF";
+  }
+
+  /** The line of a connector, which is black by default. */
+  get connectorStroke(): string | null {
+    const raw = this.get("strokeColor");
+    if (!raw && isGroupStyle(this.text)) return null;
+    return raw?.trim().toLowerCase() === "none" ? null : readColor(raw) ?? "000000";
+  }
+
+  get stroke(): string | null {
+    return isTextStyle(this.text) ? null : this.connectorStroke;
+  }
+
+  /** The color of the text, which can also be set within an HTML label. */
+  get fontColor(): string | null {
+    const color = parseColor(this.get("fontColor"));
+    const value = attribute(this.cell, "value");
+    if (color || !value.includes("<font")) return color;
+    for (const font of findAll(parseHtml(value), "font")) {
+      const inner = cssColor(attribute(font, "style"));
+      if (inner) return inner;
+    }
+    return null;
+  }
+
+  get labelBackground(): string | null {
+    return readColor(this.get("labelBackgroundColor"));
+  }
+
+  hasShadow(page: Element): boolean {
+    return (this.get("shadow") ?? "").trim() === "1" || page.getAttribute("shadow") === "1";
+  }
+
+  /** The type of a shape, with one name for all its spellings. */
+  get shapeType(): string {
+    const shape = this.values.shape?.toLowerCase();
+    if (shape) {
+      // Some files leave out backgroundOutline, but only predefined processes have a size
+      const isPredefined = this.values.backgroundOutline === "1" || this.number("size", 0) > 0;
+      if (shape === "process" && isPredefined) return "predefinedprocess";
+      return lookup(SHAPE_NAMES, shape) ?? shape;
+    }
+    const first = this.text.split(";")[0].trim().toLowerCase();
+    return lookup(SHAPE_NAMES, first) ?? (UNPREFIXED_SHAPES.has(first) ? first : "rectangle");
+  }
+
+  /** The opacity (0 to 1) of the whole shape, its fill and its stroke. draw.io uses percent. */
+  get opacity(): { all: number; fill: number; stroke: number } {
+    const [all, fill, stroke] = ["opacity", "fillOpacity", "strokeOpacity"].map((key) =>
+      Math.min(Math.max(this.number(key, 100) / 100, 0), 1),
+    );
+    return { all, fill: all * fill, stroke: all * stroke };
+  }
+
+  /** The name of the dash pattern, or null for a solid line. */
+  get dash(): string | null {
+    const { dashed } = this.values;
+    return dashed === "1" || dashed === "true" ? "dashed" : dashed || null;
+  }
+
+  /** Whether lines wrap. draw.io does this only for whiteSpace=wrap. */
+  get wordWrap(): boolean {
+    return (this.values.whiteSpace ?? "").toLowerCase() === "wrap";
+  }
+}

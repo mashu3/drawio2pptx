@@ -1,0 +1,77 @@
+/** Fits the elements of a page on its slide. */
+import { DEFAULT_SLIDE_SIZE_PX, SLIDE_MARGIN_PX } from "../config";
+import type { Point } from "../geom/polyline";
+import type { Element, Page, ShapeElement } from "../model/model";
+import { modulo } from "../numbers";
+import { estimateTextSize } from "./text";
+
+type Bounds = [left: number, top: number, right: number, bottom: number];
+
+function join(boxes: Bounds[]): Bounds {
+  return boxes.reduce((a, b) => [
+    Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3]),
+  ]);
+}
+
+function around(x: number, y: number, w: number, h: number): Bounds {
+  return [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
+}
+
+function getShapeBounds(shape: ShapeElement): Bounds {
+  const { x, y, w, h, label } = shape;
+  const [centerX, centerY] = [x + w / 2, y + h / 2];
+  const isTurned = modulo(shape.transform.rotation, 180) === 90;
+  const box = around(centerX, centerY, isTurned ? h : w, isTurned ? w : h);
+  if (!label || label.inside) return box;
+  // Include the label. It is next to the shape and can be larger than it.
+  const [textWidth, height] = estimateTextSize(label.paragraphs);
+  const width = label.word_wrap ? label.w : textWidth;
+  /** How far the center of the text is from the center of the shape. */
+  const place = (away: number, size: number, text: number) =>
+    Math.abs(away) < 1e-6 ? 0 : ((size + text) / 2) * Math.sign(away);
+  const labelX = centerX + place(x + label.x + label.w / 2 - centerX, label.w, width);
+  const labelY = centerY + place(y + label.y + label.h / 2 - centerY, label.h, height);
+  return join([box, around(labelX, labelY, width, height)]);
+}
+
+function getBounds(element: Element): Bounds {
+  if (element.type === "shape") return getShapeBounds(element);
+  if (element.type === "connector") return join(element.points.map(([x, y]) => [x, y, x, y]));
+  return [element.x, element.y, element.x + element.label.w, element.y + element.label.h];
+}
+
+function getOffset(low: number, high: number, page: number, isOffPage: boolean): number {
+  if (!isOffPage && low >= -1) return 0;
+  if (high - low > page) return SLIDE_MARGIN_PX - low; // the slide grows
+  return isOffPage ? (page - (high - low)) / 2 - low : -low;
+}
+
+/**
+ * Move a diagram that is off its page, or continues past the left or top edge, and enlarge the
+ * page if the diagram is larger.
+ */
+export function fitPage(page: Page): void {
+  if (!page.elements.length) return;
+  const [width, height] = page.width && page.height ? [page.width, page.height] : DEFAULT_SLIDE_SIZE_PX;
+  const [left, top, right, bottom] = join(page.elements.map(getBounds));
+  const isOffPage = right < 0 || bottom < 0 || left > width || top > height;
+  const dx = getOffset(left, right, width, isOffPage);
+  const dy = getOffset(top, bottom, height, isOffPage);
+  if (dx || dy) {
+    for (const element of page.elements) {
+      if (element.type === "connector") {
+        element.points = element.points.map(([x, y]): Point => [x + dx, y + dy]);
+      } else {
+        element.x += dx;
+        element.y += dy;
+      }
+    }
+  }
+
+  // Lines and rounding may touch the edge
+  const [fitsX, fitsY] = [right + dx <= width + 1, bottom + dy <= height + 1];
+  if (!fitsX || !fitsY) {
+    page.width = fitsX ? width : right + dx + SLIDE_MARGIN_PX;
+    page.height = fitsY ? height : bottom + dy + SLIDE_MARGIN_PX;
+  }
+}

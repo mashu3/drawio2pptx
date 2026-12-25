@@ -1,0 +1,157 @@
+/** Loads images, and draws SVG images as PNG. */
+import type { ConversionConfig } from "../config";
+import { round } from "../numbers";
+import { decodeBase64 } from "../stencil/library";
+
+const MIN_SHORT_EDGE_PX = 100;
+const PX_PER_UNIT: Record<string, number> = {
+  "": 1, px: 1, pt: 96 / 72, pc: 16, in: 96, cm: 96 / 2.54, mm: 96 / 25.4,
+};
+
+type Size = [width: number, height: number];
+
+/** An image that PowerPoint can show. */
+export interface ImageFile {
+  content: Uint8Array;
+  type: "png" | "jpg" | "gif" | "bmp" | "tiff";
+  size: Size | null;
+}
+
+/** Return the size of an SVG image in px, or null if it has none. */
+function getSvgSize(root: Element): Size | null {
+  const viewBox = (root.getAttribute("viewBox") ?? "").trim().split(/[\s,]+/).map(Number);
+  const [, , boxWidth, boxHeight] = viewBox.length === 4 ? viewBox : [0, 0, 0, 0];
+  const length = (name: string): number => {
+    const match = /^\s*\+?([\d.]+(?:e[+-]?\d+)?)\s*([a-z]*)\s*$/i.exec(root.getAttribute(name) ?? "");
+    return match ? Number(match[1]) * (PX_PER_UNIT[match[2].toLowerCase()] ?? 0) : 0;
+  };
+  let [width, height] = [length("width"), length("height")];
+  if (boxWidth > 0 && boxHeight > 0) {
+    if (!width && !height) [width, height] = [boxWidth, boxHeight];
+    [width, height] = [width || (height * boxWidth) / boxHeight, height || (width * boxHeight) / boxWidth];
+  }
+  return width > 0 && height > 0 ? [width, height] : null;
+}
+
+/**
+ * Draw an SVG image as PNG. It fits into the area (px at 96 DPI) and keeps its aspect ratio.
+ *
+ * The resolution is raised for small areas, so that their short edge has at least 100 pixels.
+ * The browser loads nothing that the image refers to.
+ */
+async function svgToPng(svg: Uint8Array, area: Size, dpi: number): Promise<Uint8Array | null> {
+  const root = new DOMParser().parseFromString(new TextDecoder().decode(svg), "image/svg+xml").documentElement;
+  if (root.localName !== "svg" || root.getElementsByTagName("parsererror").length) return null;
+  const size = getSvgSize(root) ?? [100, 100];
+  if (!root.getAttribute("viewBox")) root.setAttribute("viewBox", `0 0 ${size[0]} ${size[1]}`);
+  const [areaW, areaH] = area[0] && area[1] ? area : size;
+  const scale = Math.max(dpi / 96, MIN_SHORT_EDGE_PX / Math.min(areaW, areaH));
+  let [width, height] = [Math.max(round(areaW * scale), 1), Math.max(round(areaH * scale), 1)];
+  // Rounded like in resvg, which the Python version uses
+  const [unitsW, unitsH] = size.map((length) => Math.ceil(length * 100 - 1e-6));
+  const fitted = Math.ceil((height * unitsW) / unitsH);
+  if (fitted < width) width = fitted;
+  else height = Math.ceil((width * unitsH) / unitsW);
+
+  root.setAttribute("width", String(width));
+  root.setAttribute("height", String(height));
+  const image = new Image(width, height);
+  image.src = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(root))}`;
+  await image.decode();
+  const canvas = document.createElement("canvas");
+  [canvas.width, canvas.height] = [width, height];
+  canvas.getContext("2d")!.drawImage(image, 0, 0, width, height);
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+  return blob && new Uint8Array(await blob.arrayBuffer());
+}
+
+/** Read a data URI. draw.io leaves out ";base64", because ";" separates style entries. */
+function readDataUri(uri: string): Uint8Array {
+  const comma = uri.indexOf(",");
+  const [header, data] = [uri.slice(0, comma), uri.slice(comma + 1)];
+  if (header.includes("base64")) return decodeBase64(decodeURIComponent(data));
+  const text = decodeURIComponent(data);
+  const plain = new TextEncoder().encode(text);
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(text) || text.length % 4) return plain;
+  const decoded = decodeBase64(text);
+  return header.includes("svg") && !isSvg(decoded) ? plain : decoded;
+}
+
+function startOf(content: Uint8Array): string {
+  return String.fromCharCode(...content.subarray(0, 1000));
+}
+
+function isSvg(content: Uint8Array): boolean {
+  return /^(<svg|<\?xml[^]*<svg)/.test(startOf(content));
+}
+
+/** Find out the type and size of an image from its first bytes. Returns null if PowerPoint cannot show it. */
+function identify(content: Uint8Array): ImageFile | null {
+  const start = startOf(content);
+  const view = new DataView(content.buffer, content.byteOffset, content.byteLength);
+  if (start.startsWith("\x89PNG\r\n\x1a\n")) {
+    return { content, type: "png", size: [view.getUint32(16), view.getUint32(20)] };
+  }
+  if (/^GIF8[79]a/.test(start)) {
+    return { content, type: "gif", size: [view.getUint16(6, true), view.getUint16(8, true)] };
+  }
+  if (start.startsWith("BM")) {
+    return { content, type: "bmp", size: [view.getInt32(18, true), Math.abs(view.getInt32(22, true))] };
+  }
+  if (start.startsWith("\xff\xd8\xff")) return { content, type: "jpg", size: readJpegSize(view) };
+  if (/^(II\*\0|MM\0\*)/.test(start)) return { content, type: "tiff", size: readTiffSize(view, start[0] === "I") };
+  return null;
+}
+
+function readJpegSize(view: DataView): Size | null {
+  let position = 2;
+  while (position + 9 < view.byteLength) {
+    const marker = view.getUint8(position + 1);
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      return [view.getUint16(position + 7), view.getUint16(position + 5)];
+    }
+    position += marker === 0xff ? 1 : 2 + view.getUint16(position + 2);
+  }
+  return null;
+}
+
+function readTiffSize(view: DataView, littleEndian: boolean): Size | null {
+  const directory = view.getUint32(4, littleEndian);
+  const values = new Map<number, number>();
+  for (let index = 0; index < view.getUint16(directory, littleEndian); index++) {
+    const entry = directory + 2 + 12 * index;
+    const isShort = view.getUint16(entry + 2, littleEndian) === 3;
+    const value = isShort ? view.getUint16(entry + 8, littleEndian) : view.getUint32(entry + 8, littleEndian);
+    values.set(view.getUint16(entry, littleEndian), value);
+  }
+  const [width, height] = [values.get(256), values.get(257)];
+  return width && height ? [width, height] : null;
+}
+
+/** Loads each image once. */
+export class ImageLoader {
+  private readonly images = new Map<string, Promise<ImageFile | null>>();
+
+  constructor(private readonly config: ConversionConfig) {}
+
+  /** Return an image for an area of the given size (px), or null if it cannot be loaded. */
+  load(source: string, area: Size): Promise<ImageFile | null> {
+    const key = JSON.stringify([source, area]);
+    let image = this.images.get(key);
+    if (!image) {
+      image = this.read(source, area).catch(() => null); // broken images raise all kinds of errors
+      this.images.set(key, image);
+    }
+    return image;
+  }
+
+  /** Paths of local files are never loaded, see normalizeImagePath. */
+  private async read(source: string, area: Size): Promise<ImageFile | null> {
+    const isData = source.startsWith("data:");
+    if (!isData && !/^https?:\/\//.test(source)) return null;
+    const content = isData ? readDataUri(source) : await this.config.download(source);
+    const isNamedSvg = isData ? /^[^,]*svg/i.test(source) : source.toLowerCase().endsWith(".svg");
+    const image = isNamedSvg || isSvg(content) ? await svgToPng(content, area, this.config.dpi) : content;
+    return image && identify(image);
+  }
+}

@@ -1,0 +1,144 @@
+/** Adds shapes to slides. */
+import type { ConversionConfig } from "../config";
+import { mapDashPattern } from "../data/lines";
+import type { Point } from "../geom/polyline";
+import { EMU_PER_PX, pxToEmu } from "../geom/units";
+import type { ConversionLogger } from "../logger";
+import { ImageLoader } from "../media/image_utils";
+import { create, Style, type Label, type ShapeElement } from "../model/model";
+import { round } from "../numbers";
+import { addLine } from "./connectors";
+import { presetNode, type Drawn, type Frame, type Slide } from "./slide";
+import { emptyText, writeLabel } from "./text";
+import { writeVectorPart } from "./vector_shape";
+import { colorNode, el, fillNode, lineNode, shadowNode, type XmlNode } from "./xml";
+
+function nameOf(kind: string, id: string | null, suffix = ""): string | null {
+  return id ? `drawio2pptx:${kind}:${id}${suffix}` : null;
+}
+
+function frameOf(x: number, y: number, w: number, h: number): Frame {
+  return { x: pxToEmu(x), y: pxToEmu(y), w: pxToEmu(w), h: pxToEmu(h) };
+}
+
+/** Add a label in a text box of its own. The position is the one of the element that the label belongs to. */
+export function addTextBox(
+  slide: Slide, name: string | null, label: Label, x: number, y: number, config: ConversionConfig,
+): void {
+  slide.addTextBox(name, frameOf(x + label.x, y + label.y, label.w, label.h), writeLabel(label, slide, config, true));
+}
+
+/** Writes shapes with their label, image and additional lines. */
+export class ShapeWriter {
+  private readonly images: ImageLoader;
+
+  constructor(private readonly config: ConversionConfig, private readonly logger: ConversionLogger) {
+    this.images = new ImageLoader(config);
+  }
+
+  /** Add a shape to a slide. Returns what connectors should be attached to. */
+  async add(slide: Slide, shape: ShapeElement): Promise<Drawn | null> {
+    const { id, label, picture, transform } = shape;
+    if (shape.w <= 0 || shape.h <= 0) return null;
+    if (shape.preset === "line") {
+      addMiddleLine(slide, shape);
+      return null;
+    }
+
+    // Mirroring a shape in PowerPoint mirrors its text too, so the label needs its own box
+    const isFlipped = transform.flip_h || transform.flip_v;
+    const text = label?.inside && !isFlipped ? writeLabel(label, slide, this.config, false) : emptyText();
+    const frame: Frame = {
+      ...frameOf(shape.x, shape.y, shape.w, shape.h),
+      rotation: transform.rotation, flipH: transform.flip_h, flipV: transform.flip_v,
+    };
+    let result = shape.parts.length ? addParts(slide, shape, frame, text) : addPreset(slide, shape, frame, text);
+    if (shape.header?.line && shape.style.stroke) addDivider(slide, shape);
+
+    if (picture) {
+      const added = await this.addPicture(slide, shape);
+      if (added && picture.w === shape.w && picture.h === shape.h) result = added;
+    }
+    if (label && (!label.inside || isFlipped)) {
+      const name = nameOf(label.inside ? "shape-text-overlay" : "shape-label", id);
+      addTextBox(slide, name, label, shape.x, shape.y, this.config);
+    }
+    return result;
+  }
+
+  private async addPicture(slide: Slide, shape: ShapeElement): Promise<Drawn | null> {
+    const { source, x, y, w, h, stretch, opacity } = shape.picture!;
+    const frame = { ...frameOf(shape.x + x, shape.y + y, w, h), rotation: shape.transform.rotation };
+    const image = await this.images.load(source, [Math.trunc(frame.w / EMU_PER_PX), Math.trunc(frame.h / EMU_PER_PX)]);
+    if (!image) {
+      const name = source.startsWith("data:") ? `${source.slice(0, 40)}...` : source;
+      this.logger.warn(`Image could not be loaded and was left out: ${name}`);
+      return null;
+    }
+    if (image.size?.[0] && image.size[1] && !stretch) {
+      const scale = Math.min(frame.w / image.size[0], frame.h / image.size[1]);
+      const [width, height] = image.size.map((length) => round(length * scale));
+      frame.x += Math.floor((frame.w - width) / 2);
+      frame.y += Math.floor((frame.h - height) / 2);
+      [frame.w, frame.h] = [width, height];
+    }
+    return slide.addPicture(nameOf("shape-image", shape.id), frame, image, opacity);
+  }
+}
+
+function addMiddleLine(slide: Slide, { id, x, y, w, h, style }: ShapeElement): void {
+  const [start, end]: Point[] = w >= h ? [[x, y + h / 2], [x + w, y + h / 2]] : [[x + w / 2, y], [x + w / 2, y + h]];
+  addLine(slide, nameOf("line", id), start, end, style);
+}
+
+/** Add one of PowerPoint's own shapes. */
+function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNode): Drawn {
+  const { preset, style, header } = shape;
+  // The presets that are adjusted have only one adjustment
+  const guides = Object.fromEntries(shape.adjustments.map((value) => ["adj", Math.trunc(value * 100000)]));
+  const hasHeader = header && style.fill && style.fill !== header.body_fill;
+  // Seen from the same side as in draw.io
+  const scene = preset === "cube"
+    ? el("a:scene3d", {}, el("a:camera", { prst: "isometricLeftDown" }), el("a:lightRig", { rig: "threePt", dir: "t" }))
+    : null;
+  return slide.addShape(nameOf("shape", shape.id), frame, preset, [
+    presetNode(preset, guides), hasHeader ? headerFill(shape) : fillNode(style.fill, style.fill_opacity),
+    lineNode(style.stroke, style.stroke_width, style.stroke_opacity, mapDashPattern(style.dash)),
+    shadowNode(style.has_shadow), scene,
+  ], text);
+}
+
+/** Draw the parts of a shape as freeforms, grouped if there is more than one. The first one has the text. */
+function addParts(slide: Slide, { id, parts, style }: ShapeElement, frame: Frame, text: XmlNode): Drawn {
+  const add = (): Drawn => {
+    const drawn = parts.map((part, index) => {
+      const name = index ? nameOf("shape-part", id, `:${index}`) : nameOf("shape", id);
+      // Every part has the full size of the shape, so all stay in place when they are rotated or flipped
+      const properties = [
+        ...writeVectorPart(part, style, frame.w, frame.h), shadowNode(style.has_shadow && index === 0),
+      ];
+      return slide.addShape(name, frame, null, properties, index ? emptyText() : text);
+    });
+    return drawn[0];
+  };
+  return parts.length > 1 ? slide.addGroup(nameOf("shape-group", id), frame, add) : add();
+}
+
+/** Color the header of a swimlane and its body: a gradient that changes at once between them. */
+function headerFill({ header, style, w, h }: ShapeElement): XmlNode {
+  const { size, horizontal, body_fill: bodyFill } = header!;
+  const position = Math.trunc(Math.min(1, Math.max(0, size / (horizontal ? h : w))) * 100000);
+  const stop = (pos: number, color: string) => el("a:gs", { pos }, colorNode(color, style.fill_opacity));
+  return el(
+    "a:gradFill", { rotWithShape: 1 },
+    el("a:gsLst", {}, stop(Math.max(0, position - 1), style.fill!), stop(Math.min(100000, position + 1), bodyFill)),
+    el("a:lin", { ang: horizontal ? 5400000 : 0, scaled: 1 }),
+  );
+}
+
+/** Draw the line between the header of a swimlane and its body. */
+function addDivider(slide: Slide, { id, header, style, x, y, w, h }: ShapeElement): void {
+  const { size, horizontal } = header!;
+  const [start, end]: Point[] = horizontal ? [[x, y + size], [x + w, y + size]] : [[x + size, y], [x + size, y + h]];
+  addLine(slide, nameOf("swimlane-divider", id), start, end, create(Style, { ...style, dash: null }));
+}

@@ -1,0 +1,17 @@
+{
+  "name": "drawio2pptx",
+  "description": "Converts draw.io diagrams to PowerPoint files in the browser",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc",
+    "build": "esbuild src/index.ts --bundle --minify --format=iife --global-name=drawio2pptx --target=es2022 --outfile=dist/drawio2pptx.min.js",
+    "test": "npm run build && node --test \"tests/*.test.js\""
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}

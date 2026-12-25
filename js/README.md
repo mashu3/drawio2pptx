@@ -1,0 +1,33 @@
+# drawio2pptx for browsers
+
+A port of the converter to TypeScript. It runs in the browser: diagrams are not uploaded, and only stencils and images that a diagram refers to are downloaded. `npm run build` bundles it into one file without dependencies, `dist/drawio2pptx.min.js`.
+
+```html
+<script src="drawio2pptx.min.js"></script>
+<script>
+  async function convertFile(file) {
+    const { pptx, warnings } = await drawio2pptx.convert(file);
+    console.log(URL.createObjectURL(pptx), warnings);
+  }
+</script>
+```
+
+`convert(source, options)` takes the content of a `.drawio` or `.xml` file as a string, `Blob` or `ArrayBuffer`. `pptx` is a `Blob`, and `warnings` has a message for everything that could not be drawn as in draw.io. If the file has no diagram, it throws an error with the name `NoDiagramError`.
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `dpi` | `192` | Resolution of SVG images |
+| `fontReplacements` | `{}` | Fonts to use instead of others, for example `{ Helvetica: "Arial" }` |
+| `download` | uses `fetch` | Function that returns the content of a URL as a `Promise<Uint8Array>` |
+
+## Development
+
+You need Node.js 22 or newer, and Google Chrome for the tests.
+
+```bash
+npm ci
+npm run check   # types
+npm test        # builds the file and runs the tests in Chrome
+```
+
+The folders and files have the same names as those of the [Python version](../drawio2pptx). Both have to pass the test cases in [spec/](../spec/README.md), so change them together.

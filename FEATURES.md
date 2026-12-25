@@ -5,7 +5,6 @@ What the converter keeps of a draw.io diagram.
 - ✅ supported
 - 🔶 partly supported, or with a difference that the notes describe
 - ❌ not supported, and not necessarily planned
-- – not available yet: the JavaScript version is planned for v0.1.0
 
 The tests link to diagrams that both versions have to convert in the same way. You can open their `input.drawio` in draw.io. [spec/README.md](spec/README.md) describes them.
 
@@ -15,143 +14,143 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| `.drawio` and `.xml` files, compressed or not | ✅ | – |  | [file-pages](spec/cases/file-pages) |
-| Several pages | ✅ | – | One slide per page. All slides have the size of the largest page, because PowerPoint has one size per file | [file-pages](spec/cases/file-pages) |
-| Page size and `pageScale` | ✅ | – | At most 56 inches, the limit of PowerPoint | [file-pages](spec/cases/file-pages) |
-| Diagrams outside the page | ✅ | – | Moved onto the slide | [page-off-the-page](spec/cases/page-off-the-page) |
-| Diagrams larger than the page | ✅ | – | The slide grows | [page-larger-than-the-page](spec/cases/page-larger-than-the-page) |
-| Stacking order | ✅ | – |  | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
-| Layers | 🔶 | – | Hidden layers are left out. The others are drawn in order, but PowerPoint has no layers | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
-| Groups and containers | 🔶 | – | Drawn at the right place, but not grouped in PowerPoint | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
-| Hidden shapes | ✅ | – | Left out, together with their connectors | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
-| Collapsed containers | ✅ | – | Connectors to their contents end at the container | [collapsed-containers](spec/cases/collapsed-containers) |
-| Page background, background image | ❌ | – |  |  |
-| Names of pages | ❌ | – | Slides have no title |  |
-| Diagrams inside PNG, SVG, HTML and PDF files | ❌ | – | Export them as `.drawio` first |  |
+| `.drawio` and `.xml` files, compressed or not | ✅ | ✅ |  | [file-pages](spec/cases/file-pages) |
+| Several pages | ✅ | ✅ | One slide per page. All slides have the size of the largest page, because PowerPoint has one size per file | [file-pages](spec/cases/file-pages) |
+| Page size and `pageScale` | ✅ | ✅ | At most 56 inches, the limit of PowerPoint | [file-pages](spec/cases/file-pages) |
+| Diagrams outside the page | ✅ | ✅ | Moved onto the slide | [page-off-the-page](spec/cases/page-off-the-page) |
+| Diagrams larger than the page | ✅ | ✅ | The slide grows | [page-larger-than-the-page](spec/cases/page-larger-than-the-page) |
+| Stacking order | ✅ | ✅ |  | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
+| Layers | 🔶 | 🔶 | Hidden layers are left out. The others are drawn in order, but PowerPoint has no layers | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
+| Groups and containers | 🔶 | 🔶 | Drawn at the right place, but not grouped in PowerPoint | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
+| Hidden shapes | ✅ | ✅ | Left out, together with their connectors | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
+| Collapsed containers | ✅ | ✅ | Connectors to their contents end at the container | [collapsed-containers](spec/cases/collapsed-containers) |
+| Page background, background image | ❌ | ❌ |  |  |
+| Names of pages | ❌ | ❌ | Slides have no title |  |
+| Diagrams inside PNG, SVG, HTML and PDF files | ❌ | ❌ | Export them as `.drawio` first |  |
 
 ## Colors, fills and lines
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| Colors: `#RRGGBB`, `#RGB`, `rgb()`, names, `light-dark()` | ✅ | – | `light-dark()` uses the light color | [colors](spec/cases/colors) |
-| Colors: `rgba()`, `hsl()`, `hsla()` | ❌ | – | The default color is used | [colors](spec/cases/colors) |
-| `fillColor`, `strokeColor` | ✅ | – | Including `none` and `default` | [colors](spec/cases/colors), [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
-| `strokeWidth` | ✅ | – |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
-| `dashed` | 🔶 | – | Always the same dashes: `dashPattern` is ignored | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles) |
-| `opacity`, `fillOpacity`, `strokeOpacity` | ✅ | – |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles) |
-| `textOpacity` | ❌ | – |  | [text-format](spec/cases/text-format) |
-| `gradientColor`, `gradientDirection` | 🔶 | – | Only for shapes drawn as freeforms, such as triangles and stencils. Others, such as rectangles and ellipses, get the plain fill color. Radial gradients become linear | [gradients](spec/cases/gradients) |
-| `shadow` | 🔶 | – | On cells and on the page. It looks like the theme's shadow, not like the one of draw.io | [shadow](spec/cases/shadow), [connector-styles](spec/cases/connector-styles) |
-| Color, offset, blur and opacity of shadows (`shadowColor`, …) | ❌ | – |  |  |
-| `glass` | ❌ | – |  |  |
-| Hand-drawn look and patterns (`sketch`, `comic`, `fillStyle`) | ❌ | – | Drawn with straight lines and a plain fill |  |
-| Double borders (`double`) | ❌ | – |  |  |
-| `linecap`, `linejoin` | ❌ | – |  |  |
+| Colors: `#RRGGBB`, `#RGB`, `rgb()`, names, `light-dark()` | ✅ | ✅ | `light-dark()` uses the light color | [colors](spec/cases/colors) |
+| Colors: `rgba()`, `hsl()`, `hsla()` | ❌ | ❌ | The default color is used | [colors](spec/cases/colors) |
+| `fillColor`, `strokeColor` | ✅ | ✅ | Including `none` and `default` | [colors](spec/cases/colors), [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
+| `strokeWidth` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
+| `dashed` | 🔶 | 🔶 | Always the same dashes: `dashPattern` is ignored | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles) |
+| `opacity`, `fillOpacity`, `strokeOpacity` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles) |
+| `textOpacity` | ❌ | ❌ |  | [text-format](spec/cases/text-format) |
+| `gradientColor`, `gradientDirection` | 🔶 | 🔶 | Only for shapes drawn as freeforms, such as triangles and stencils. Others, such as rectangles and ellipses, get the plain fill color. Radial gradients become linear | [gradients](spec/cases/gradients) |
+| `shadow` | 🔶 | 🔶 | On cells and on the page. It looks like the theme's shadow, not like the one of draw.io | [shadow](spec/cases/shadow), [connector-styles](spec/cases/connector-styles) |
+| Color, offset, blur and opacity of shadows (`shadowColor`, …) | ❌ | ❌ |  |  |
+| `glass` | ❌ | ❌ |  |  |
+| Hand-drawn look and patterns (`sketch`, `comic`, `fillStyle`) | ❌ | ❌ | Drawn with straight lines and a plain fill |  |
+| Double borders (`double`) | ❌ | ❌ |  |  |
+| `linecap`, `linejoin` | ❌ | ❌ |  |  |
 
 ## Position
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| `rotation`, `flipH`, `flipV` | ✅ | – |  | [rotation-and-flip](spec/cases/rotation-and-flip) |
-| `direction` | 🔶 | – | For shapes drawn as freeforms and for arrows. Other PowerPoint shapes keep pointing the same way | [rotation-and-flip](spec/cases/rotation-and-flip), [shapes-arrows](spec/cases/shapes-arrows) |
+| `rotation`, `flipH`, `flipV` | ✅ | ✅ |  | [rotation-and-flip](spec/cases/rotation-and-flip) |
+| `direction` | 🔶 | 🔶 | For shapes drawn as freeforms and for arrows. Other PowerPoint shapes keep pointing the same way | [rotation-and-flip](spec/cases/rotation-and-flip), [shapes-arrows](spec/cases/shapes-arrows) |
 
 ## Shapes
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| Rectangle, ellipse, rhombus, triangle, hexagon, parallelogram, trapezoid, cloud, line | 🔶 | – | The slant of hexagons, parallelograms and trapezoids is fixed (`size` is ignored) | [shapes-basic](spec/cases/shapes-basic) |
-| `rounded` | 🔶 | – | The radius is always the default of PowerPoint (`arcSize` is ignored) | [shapes-basic](spec/cases/shapes-basic) |
-| Step, cylinder, cube, note, folder, actor | ✅ | – |  | [shapes-basic](spec/cases/shapes-basic) |
-| Flowchart: process, predefined process, decision, data, document, tape, stored data, internal storage, manual input, extract, merge, off-page connector | ✅ | – |  | [shapes-flowchart](spec/cases/shapes-flowchart) |
-| UML: actor, boundary, entity, control, lifeline, frame, package, start and end state | ✅ | – |  | [shapes-uml](spec/cases/shapes-uml) |
-| Swimlanes, UML classes and lists | 🔶 | – | If the header has no fill, the color of the body is left out. `swimlaneHead`, `swimlaneBody` and `separatorColor` are ignored | [swimlanes](spec/cases/swimlanes) |
-| Tables | 🔶 | – | Drawn as rectangles, not as a PowerPoint table. Every cell gets a border, also where draw.io draws none | [tables](spec/cases/tables) |
-| Callout, card, cross, corner, tee, arrows, double ellipse, or, xor, delay, display, collate, sort, curly bracket, component, module, message, dimension, … | ❌ | – | Drawn as a rectangle, with a warning | [unsupported-shapes](spec/cases/unsupported-shapes), [shapes-arrows](spec/cases/shapes-arrows) |
-| Freehand drawings and shapes with edited geometry (`shape=stencil(…)`) | ❌ | – | Drawn as a rectangle, with a warning |  |
+| Rectangle, ellipse, rhombus, triangle, hexagon, parallelogram, trapezoid, cloud, line | 🔶 | 🔶 | The slant of hexagons, parallelograms and trapezoids is fixed (`size` is ignored) | [shapes-basic](spec/cases/shapes-basic) |
+| `rounded` | 🔶 | 🔶 | The radius is always the default of PowerPoint (`arcSize` is ignored) | [shapes-basic](spec/cases/shapes-basic) |
+| Step, cylinder, cube, note, folder, actor | ✅ | ✅ |  | [shapes-basic](spec/cases/shapes-basic) |
+| Flowchart: process, predefined process, decision, data, document, tape, stored data, internal storage, manual input, extract, merge, off-page connector | ✅ | ✅ |  | [shapes-flowchart](spec/cases/shapes-flowchart) |
+| UML: actor, boundary, entity, control, lifeline, frame, package, start and end state | ✅ | ✅ |  | [shapes-uml](spec/cases/shapes-uml) |
+| Swimlanes, UML classes and lists | 🔶 | 🔶 | If the header has no fill, the color of the body is left out. `swimlaneHead`, `swimlaneBody` and `separatorColor` are ignored | [swimlanes](spec/cases/swimlanes) |
+| Tables | 🔶 | 🔶 | Drawn as rectangles, not as a PowerPoint table. Every cell gets a border, also where draw.io draws none | [tables](spec/cases/tables) |
+| Callout, card, cross, corner, tee, arrows, double ellipse, or, xor, delay, display, collate, sort, curly bracket, component, module, message, dimension, … | ❌ | ❌ | Drawn as a rectangle, with a warning | [unsupported-shapes](spec/cases/unsupported-shapes), [shapes-arrows](spec/cases/shapes-arrows) |
+| Freehand drawings and shapes with edited geometry (`shape=stencil(…)`) | ❌ | ❌ | Drawn as a rectangle, with a warning |  |
 
 ## Shape libraries
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| Shapes stored as stencils | 🔶 | – | Drawn as freeforms that keep their colors. The stencils are downloaded from draw.io once. Text inside a stencil is left out | [stencils](spec/cases/stencils) |
-| AWS, Azure, Office, Cisco (old), Citrix, Dynamics 365, Active Directory, Alibaba Cloud, Allied Telesis, Cumulus, IBM Cloud, OpenStack, Veeam, VMware, Cloud & Enterprise, Signs, Sitemap, Fluid Power | ✅ | – | Including AWS icons in a box and AWS groups | [stencils](spec/cases/stencils) |
-| AWS 3D | 🔶 | – | Only a few icons | [stencils](spec/cases/stencils) |
-| Google Cloud, IBM, Salesforce, Atlassian (old), Network, Web Icons, Cabinets, Rack, Flowchart | 🔶 | – | Nearly all shapes | [stencils](spec/cases/stencils), [shapes-flowchart](spec/cases/shapes-flowchart) |
-| Cisco 19, Cisco Safe, Electrical, Floorplan, P&ID, Enterprise Integration, Material Design, iOS 7 | 🔶 | – | The shapes that are stencils. Others are rectangles, such as Cisco icons in a box, switches, walls and valves | [stencils](spec/cases/stencils) |
-| Basic | 🔶 | – | Pentagon, octagon, triangles, stars, smiley, heart, sun, moon, … Others are rectangles, such as arc, donut, pie, polygon and frame | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
-| Arrows | 🔶 | – | Arrow and stylised arrow, with a tip of fixed size. Others are rectangles, such as bent, two-way and callout arrows | [shapes-arrows](spec/cases/shapes-arrows) |
-| Infographic | 🔶 | – | Shaded cube, and what is made of basic shapes. Ribbons, banners, pyramids and others are rectangles | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
-| Entity Relation | 🔶 | – | Tables, entities and attributes. Associative entities and double lines are missing, and so are the arrowheads | [tables](spec/cases/tables), [swimlanes](spec/cases/swimlanes) |
-| UML, UML 2.5, SysML | 🔶 | – | The shapes above. States, components, modules, pins, ports and others are rectangles | [shapes-uml](spec/cases/shapes-uml) |
-| BPMN | 🔶 | – | Events and gateways of the older kind (`mxgraph.bpmn.shape`). New tasks, events, gateways, conversations and data objects are rectangles | [shapes-bpmn](spec/cases/shapes-bpmn) |
-| Data Flow, Threat Modeling, Lean Mapping, Bootstrap, Android, Mockups | 🔶 | – | Only some of the shapes. Others are rectangles | [unsupported-shapes](spec/cases/unsupported-shapes) |
-| Kubernetes | ✅ | – |  | [stencils-kubernetes](spec/cases/stencils-kubernetes) |
-| Networks 2025, SAP, Cloudflare, Atlassian (new) | ❌ | – | Icons in a box, drawn as rectangles |  |
-| C4 | 🔶 | – | People and browser windows are rectangles, and labels show the names of their placeholders | [shapes-basic](spec/cases/shapes-basic) |
-| ArchiMate, iOS 6 | ❌ | – | Drawn as rectangles |  |
+| Shapes stored as stencils | 🔶 | 🔶 | Drawn as freeforms that keep their colors. The stencils are downloaded from draw.io once. Text inside a stencil is left out | [stencils](spec/cases/stencils) |
+| AWS, Azure, Office, Cisco (old), Citrix, Dynamics 365, Active Directory, Alibaba Cloud, Allied Telesis, Cumulus, IBM Cloud, OpenStack, Veeam, VMware, Cloud & Enterprise, Signs, Sitemap, Fluid Power | ✅ | ✅ | Including AWS icons in a box and AWS groups | [stencils](spec/cases/stencils) |
+| AWS 3D | 🔶 | 🔶 | Only a few icons | [stencils](spec/cases/stencils) |
+| Google Cloud, IBM, Salesforce, Atlassian (old), Network, Web Icons, Cabinets, Rack, Flowchart | 🔶 | 🔶 | Nearly all shapes | [stencils](spec/cases/stencils), [shapes-flowchart](spec/cases/shapes-flowchart) |
+| Cisco 19, Cisco Safe, Electrical, Floorplan, P&ID, Enterprise Integration, Material Design, iOS 7 | 🔶 | 🔶 | The shapes that are stencils. Others are rectangles, such as Cisco icons in a box, switches, walls and valves | [stencils](spec/cases/stencils) |
+| Basic | 🔶 | 🔶 | Pentagon, octagon, triangles, stars, smiley, heart, sun, moon, … Others are rectangles, such as arc, donut, pie, polygon and frame | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
+| Arrows | 🔶 | 🔶 | Arrow and stylised arrow, with a tip of fixed size. Others are rectangles, such as bent, two-way and callout arrows | [shapes-arrows](spec/cases/shapes-arrows) |
+| Infographic | 🔶 | 🔶 | Shaded cube, and what is made of basic shapes. Ribbons, banners, pyramids and others are rectangles | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
+| Entity Relation | 🔶 | 🔶 | Tables, entities and attributes. Associative entities and double lines are missing, and so are the arrowheads | [tables](spec/cases/tables), [swimlanes](spec/cases/swimlanes) |
+| UML, UML 2.5, SysML | 🔶 | 🔶 | The shapes above. States, components, modules, pins, ports and others are rectangles | [shapes-uml](spec/cases/shapes-uml) |
+| BPMN | 🔶 | 🔶 | Events and gateways of the older kind (`mxgraph.bpmn.shape`). New tasks, events, gateways, conversations and data objects are rectangles | [shapes-bpmn](spec/cases/shapes-bpmn) |
+| Data Flow, Threat Modeling, Lean Mapping, Bootstrap, Android, Mockups | 🔶 | 🔶 | Only some of the shapes. Others are rectangles | [unsupported-shapes](spec/cases/unsupported-shapes) |
+| Kubernetes | ✅ | ✅ |  | [stencils-kubernetes](spec/cases/stencils-kubernetes) |
+| Networks 2025, SAP, Cloudflare, Atlassian (new) | ❌ | ❌ | Icons in a box, drawn as rectangles |  |
+| C4 | 🔶 | 🔶 | People and browser windows are rectangles, and labels show the names of their placeholders | [shapes-basic](spec/cases/shapes-basic) |
+| ArchiMate, iOS 6 | ❌ | ❌ | Drawn as rectangles |  |
 
 ## Text
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| `fontFamily`, `fontSize`, `fontColor`, `fontStyle` | ✅ | – |  | [text-format](spec/cases/text-format) |
-| Bold, italic, underline, strikethrough, superscript, subscript, fonts and colors in HTML | ✅ | – |  | [text-format](spec/cases/text-format) |
-| Letter spacing, case and background color in HTML | ❌ | – |  | [text-format](spec/cases/text-format) |
-| `labelBackgroundColor` | ✅ | – | As highlighted text | [text-format](spec/cases/text-format), [connector-labels](spec/cases/connector-labels) |
-| Line breaks, paragraphs and HTML entities | ✅ | – |  | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
-| Bulleted and numbered lists | ✅ | – |  | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
-| Headings | 🔶 | – | Bold, and larger only if the style has a `fontSize` | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
-| Tables and rules in HTML | 🔶 | – | Rows become lines of text, and rules are left out | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
-| Alignment, indentation and line height of single paragraphs in HTML | ❌ | – | All paragraphs are aligned like the label |  |
-| First number and style of HTML lists | ❌ | – | Lists start at 1 and have the default bullets |  |
-| Images in labels | ❌ | – |  |  |
-| Formulas (LaTeX, AsciiMath) | ❌ | – | The source of the formula is shown |  |
-| Placeholders (`%name%`, `%date%`, `%page%`) | ❌ | – | Shown as they are |  |
-| `labelBorderColor`, `textShadow` | ❌ | – |  |  |
-| Hidden labels (`noLabel`) | ✅ | – |  | [text-format](spec/cases/text-format) |
-| `align`, `verticalAlign`, `spacing…` | ✅ | – |  | [text-position](spec/cases/text-position) |
-| `whiteSpace=wrap` | ✅ | – |  | [text-position](spec/cases/text-position) |
-| `overflow` | 🔶 | – | `hidden` makes the text smaller instead of cutting it off | [text-position](spec/cases/text-position) |
-| Vertical text (`horizontal=0`) | ✅ | – |  | [text-position](spec/cases/text-position) |
-| `textDirection` | ❌ | – |  | [text-position](spec/cases/text-position) |
-| Labels beside a shape (`labelPosition`, `verticalLabelPosition`) | ✅ | – |  | [text-beside-shape](spec/cases/text-beside-shape) |
-| Labels of flipped shapes | ✅ | – | In a text box of their own, so that they stay readable | [text-position](spec/cases/text-position), [text-beside-shape](spec/cases/text-beside-shape) |
+| `fontFamily`, `fontSize`, `fontColor`, `fontStyle` | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
+| Bold, italic, underline, strikethrough, superscript, subscript, fonts and colors in HTML | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
+| Letter spacing, case and background color in HTML | ❌ | ❌ |  | [text-format](spec/cases/text-format) |
+| `labelBackgroundColor` | ✅ | ✅ | As highlighted text | [text-format](spec/cases/text-format), [connector-labels](spec/cases/connector-labels) |
+| Line breaks, paragraphs and HTML entities | ✅ | ✅ |  | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
+| Bulleted and numbered lists | ✅ | ✅ |  | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
+| Headings | 🔶 | 🔶 | Bold, and larger only if the style has a `fontSize` | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
+| Tables and rules in HTML | 🔶 | 🔶 | Rows become lines of text, and rules are left out | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
+| Alignment, indentation and line height of single paragraphs in HTML | ❌ | ❌ | All paragraphs are aligned like the label |  |
+| First number and style of HTML lists | ❌ | ❌ | Lists start at 1 and have the default bullets |  |
+| Images in labels | ❌ | ❌ |  |  |
+| Formulas (LaTeX, AsciiMath) | ❌ | ❌ | The source of the formula is shown |  |
+| Placeholders (`%name%`, `%date%`, `%page%`) | ❌ | ❌ | Shown as they are |  |
+| `labelBorderColor`, `textShadow` | ❌ | ❌ |  |  |
+| Hidden labels (`noLabel`) | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
+| `align`, `verticalAlign`, `spacing…` | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
+| `whiteSpace=wrap` | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
+| `overflow` | 🔶 | 🔶 | `hidden` makes the text smaller instead of cutting it off | [text-position](spec/cases/text-position) |
+| Vertical text (`horizontal=0`) | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
+| `textDirection` | ❌ | ❌ |  | [text-position](spec/cases/text-position) |
+| Labels beside a shape (`labelPosition`, `verticalLabelPosition`) | ✅ | ✅ |  | [text-beside-shape](spec/cases/text-beside-shape) |
+| Labels of flipped shapes | ✅ | ✅ | In a text box of their own, so that they stay readable | [text-position](spec/cases/text-position), [text-beside-shape](spec/cases/text-beside-shape) |
 
 ## Images and links
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| PNG, JPEG and GIF images, embedded or from the web | ✅ | – |  | [images](spec/cases/images), [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
-| SVG images | ✅ | – | Converted to PNG | [images](spec/cases/images) |
-| `imageAspect`, `opacity` and `rotation` of images | ✅ | – |  | [images](spec/cases/images) |
-| `flipH`, `flipV`, `imageBorder` and `imageBackground` of images | ❌ | – |  | [images](spec/cases/images) |
-| Icons in boxes (`imageAlign`, `imageWidth`, …) | ✅ | – |  | [images](spec/cases/images) |
-| Local image files | ❌ | – | Left out with a warning. Their path is never sent to a server | [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
-| Links to web pages and mail addresses | ✅ | – | On shapes and connectors, and in labels | [objects-and-links](spec/cases/objects-and-links) |
-| Links to pages and actions of draw.io | ❌ | – | Left out. A warning appears for links of shapes | [objects-and-links](spec/cases/objects-and-links) |
-| Shapes with custom data (`object`, `UserObject`) | 🔶 | – | Drawn like other shapes. The data and tooltips are left out | [objects-and-links](spec/cases/objects-and-links) |
+| PNG, JPEG and GIF images, embedded or from the web | ✅ | 🔶 | Browsers only load images from sites that allow it (CORS), such as the ones of draw.io | [images](spec/cases/images), [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
+| SVG images | ✅ | ✅ | Converted to PNG | [images](spec/cases/images) |
+| `imageAspect`, `opacity` and `rotation` of images | ✅ | ✅ |  | [images](spec/cases/images) |
+| `flipH`, `flipV`, `imageBorder` and `imageBackground` of images | ❌ | ❌ |  | [images](spec/cases/images) |
+| Icons in boxes (`imageAlign`, `imageWidth`, …) | ✅ | ✅ |  | [images](spec/cases/images) |
+| Local image files | ❌ | ❌ | Left out with a warning. Their path is never sent to a server | [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
+| Links to web pages and mail addresses | ✅ | ✅ | On shapes and connectors, and in labels | [objects-and-links](spec/cases/objects-and-links) |
+| Links to pages and actions of draw.io | ❌ | ❌ | Left out. A warning appears for links of shapes | [objects-and-links](spec/cases/objects-and-links) |
+| Shapes with custom data (`object`, `UserObject`) | 🔶 | 🔶 | Drawn like other shapes. The data and tooltips are left out | [objects-and-links](spec/cases/objects-and-links) |
 
 ## Connectors
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| Straight, orthogonal, elbow and entity relation connectors | ✅ | – | Native PowerPoint connectors if there is one with the same path, otherwise freeforms | [connector-routes](spec/cases/connector-routes) |
-| Segment and isometric connectors | 🔶 | – | Segment connectors take the way of orthogonal ones, and isometric connectors are straight | [connector-routes](spec/cases/connector-routes) |
-| Rounded corners and line jumps | ❌ | – | Corners are sharp | [connector-routes](spec/cases/connector-routes) |
-| `sideToSide…`, `topToBottom…`, `loop…` and `sequenceEdgeStyle` | ❌ | – | Drawn as straight lines |  |
-| Curved connectors | 🔶 | – | `bezier` is ignored | [connector-curves](spec/cases/connector-curves) |
-| Connectors from a shape to itself | ✅ | – |  | [connector-loops](spec/cases/connector-loops) |
-| Connectors that end at another connector | ✅ | – | They end at its middle, but do not follow it in PowerPoint | [connector-to-connector](spec/cases/connector-to-connector) |
-| Attached to shapes | ✅ | – | Connectors follow when a shape is moved in PowerPoint | [connector-routes](spec/cases/connector-routes), [connector-ends](spec/cases/connector-ends) |
-| Fixed connection points (`exitX`, `entryX`, …) | ✅ | – |  | [connector-ends](spec/cases/connector-ends), [connector-routes](spec/cases/connector-routes) |
-| Ends on the outline of a shape (`perimeter…`) | ✅ | – |  | [connector-ends](spec/cases/connector-ends) |
-| Loose ends | ✅ | – |  | [connector-ends](spec/cases/connector-ends) |
-| Color, width and dashes | 🔶 | – | As for shapes | [connector-styles](spec/cases/connector-styles) |
-| Double lines, block arrows, wires, pipes and tapered lines (`shape=link`, `flexArrow`, `arrow`, `wire`, `pipe`, `filledEdge`) | ❌ | – | Drawn as simple lines | [connector-styles](spec/cases/connector-styles) |
-| `flowAnimation` | ❌ | – |  |  |
-| Arrowheads: classic, block, open, oval, diamond | 🔶 | – | With the nearest arrowhead of PowerPoint. Of the hollow ones, only ovals stay hollow | [connector-arrows](spec/cases/connector-arrows) |
-| Arrowheads: cross, dash | 🔶 | – | Replaced by another arrowhead | [connector-arrows](spec/cases/connector-arrows) |
-| Arrowheads: entity relation (`ERone`, `ERmany`, …), async, circle, box, half circle, double block and SysML | ❌ | – | Left out | [connector-arrows](spec/cases/connector-arrows) |
-| Size of arrowheads (`startSize`, `endSize`) | 🔶 | – | PowerPoint has three sizes | [connector-arrows](spec/cases/connector-arrows) |
-| Default arrow of the page (`arrows`) | ✅ | – |  | [connector-default-arrow](spec/cases/connector-default-arrow) |
-| Labels | ✅ | – | At the start, middle and end, with offsets | [connector-labels](spec/cases/connector-labels) |
+| Straight, orthogonal, elbow and entity relation connectors | ✅ | ✅ | Native PowerPoint connectors if there is one with the same path, otherwise freeforms | [connector-routes](spec/cases/connector-routes) |
+| Segment and isometric connectors | 🔶 | 🔶 | Segment connectors take the way of orthogonal ones, and isometric connectors are straight | [connector-routes](spec/cases/connector-routes) |
+| Rounded corners and line jumps | ❌ | ❌ | Corners are sharp | [connector-routes](spec/cases/connector-routes) |
+| `sideToSide…`, `topToBottom…`, `loop…` and `sequenceEdgeStyle` | ❌ | ❌ | Drawn as straight lines |  |
+| Curved connectors | 🔶 | 🔶 | `bezier` is ignored | [connector-curves](spec/cases/connector-curves) |
+| Connectors from a shape to itself | ✅ | ✅ |  | [connector-loops](spec/cases/connector-loops) |
+| Connectors that end at another connector | ✅ | ✅ | They end at its middle, but do not follow it in PowerPoint | [connector-to-connector](spec/cases/connector-to-connector) |
+| Attached to shapes | ✅ | ✅ | Connectors follow when a shape is moved in PowerPoint | [connector-routes](spec/cases/connector-routes), [connector-ends](spec/cases/connector-ends) |
+| Fixed connection points (`exitX`, `entryX`, …) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends), [connector-routes](spec/cases/connector-routes) |
+| Ends on the outline of a shape (`perimeter…`) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends) |
+| Loose ends | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends) |
+| Color, width and dashes | 🔶 | 🔶 | As for shapes | [connector-styles](spec/cases/connector-styles) |
+| Double lines, block arrows, wires, pipes and tapered lines (`shape=link`, `flexArrow`, `arrow`, `wire`, `pipe`, `filledEdge`) | ❌ | ❌ | Drawn as simple lines | [connector-styles](spec/cases/connector-styles) |
+| `flowAnimation` | ❌ | ❌ |  |  |
+| Arrowheads: classic, block, open, oval, diamond | 🔶 | 🔶 | With the nearest arrowhead of PowerPoint. Of the hollow ones, only ovals stay hollow | [connector-arrows](spec/cases/connector-arrows) |
+| Arrowheads: cross, dash | 🔶 | 🔶 | Replaced by another arrowhead | [connector-arrows](spec/cases/connector-arrows) |
+| Arrowheads: entity relation (`ERone`, `ERmany`, …), async, circle, box, half circle, double block and SysML | ❌ | ❌ | Left out | [connector-arrows](spec/cases/connector-arrows) |
+| Size of arrowheads (`startSize`, `endSize`) | 🔶 | 🔶 | PowerPoint has three sizes | [connector-arrows](spec/cases/connector-arrows) |
+| Default arrow of the page (`arrows`) | ✅ | ✅ |  | [connector-default-arrow](spec/cases/connector-default-arrow) |
+| Labels | ✅ | ✅ | At the start, middle and end, with offsets | [connector-labels](spec/cases/connector-labels) |

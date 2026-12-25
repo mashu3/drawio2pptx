@@ -25,4 +25,5 @@ sample/*.pptx
 # Packaging / build artifacts
 dist/
 build/
+node_modules/
 *.egg-info/

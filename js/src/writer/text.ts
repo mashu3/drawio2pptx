@@ -1,0 +1,97 @@
+/** Writes the text of labels. */
+import type { ConversionConfig } from "../config";
+import { lookup } from "../data/lookup";
+import { DEFAULT_FONT_FAMILY } from "../fonts";
+import { PT_PER_PX, ptToHundredths, pxToEmu } from "../geom/units";
+import type { Label, TextParagraph, TextRun } from "../model/model";
+import type { Slide } from "./slide";
+import { colorNode, el, fillNode, type XmlNode } from "./xml";
+
+const DEFAULT_FONT_SIZE = 12;
+const ALIGN = { left: "l", center: "ctr", right: "r" };
+const ANCHOR = { top: "t", middle: "ctr", bottom: "b" };
+
+/** Indent (px) of each level of a list is twice this, which is close to the 40px of browsers. */
+const LIST_INDENT = 18;
+
+/** Links to pages or actions of draw.io (data:…) have no counterpart in PowerPoint. */
+export function isWebLink(link: string): boolean {
+  return /^(https?:\/\/|mailto:)/i.test(link);
+}
+
+/** The text of a shape without a label. */
+export function emptyText(): XmlNode {
+  return el(
+    "p:txBody", {}, el("a:bodyPr", { rtlCol: 0, anchor: "ctr" }), el("a:lstStyle"),
+    el("a:p", {}, el("a:pPr", { algn: "ctr" })),
+  );
+}
+
+/** The text of a shape, or of a text box. */
+export function writeLabel(label: Label, slide: Slide, config: ConversionConfig, isBox: boolean): XmlNode {
+  const [tIns, lIns, bIns, rIns] = label.insets.map(pxToEmu);
+  const body = el(
+    "a:bodyPr",
+    {
+      rtlCol: isBox ? null : 0, wrap: label.word_wrap ? "square" : "none", tIns, lIns, bIns, rIns,
+      anchor: ANCHOR[label.vertical_align], vert: label.vertical ? "vert270" : null,
+    },
+    label.shrink ? el("a:normAutofit") : null, // PowerPoint cannot clip text, so make it small enough
+  );
+  const paragraphs: XmlNode[] = [];
+  let previous: TextParagraph | null = null;
+  let start = 1;
+  for (const data of label.paragraphs) {
+    // PowerPoint counts on while neighboring items have the same start number
+    const follows =
+      previous?.bullet_style === data.bullet_style && previous.list_level === data.list_level &&
+      previous.bullet_number + 1 === data.bullet_number;
+    if (data.list_level && !follows) start = data.bullet_number;
+    previous = data;
+    const runs = data.runs.map((run) => writeRun(run, label.background, slide, config));
+    paragraphs.push(el("a:p", {}, writeFormat(data, start), ...runs));
+  }
+  return el("p:txBody", {}, body, el("a:lstStyle"), ...paragraphs);
+}
+
+/** The format of a paragraph. Lines of lists are indented and have a bullet or number. */
+function writeFormat(data: TextParagraph, start: number): XmlNode {
+  const indent = pxToEmu(LIST_INDENT);
+  const bullet = data.list_level ? data.bullet_style : null;
+  const spacing = (name: string, value: number) => el(name, {}, el("a:spcPts", { val: value }));
+  const bullets = {
+    number: [
+      el("a:buFont", { typeface: "+mj-lt" }),
+      el("a:buAutoNum", { type: "arabicPeriod", startAt: start === 1 ? null : start }),
+    ],
+    bullet: [el("a:buFont", { typeface: "Arial" }), el("a:buChar", { char: "•" })],
+  };
+  return el(
+    "a:pPr",
+    { algn: ALIGN[data.align], marL: data.list_level ? 2 * indent * data.list_level : null, indent: bullet && -indent },
+    el("a:lnSpc", {}, el("a:spcPct", { val: 100000 })), spacing("a:spcBef", 0),
+    spacing("a:spcAft", ptToHundredths(data.space_after_pt ?? 0)), ...(bullet ? bullets[bullet] : []),
+  );
+}
+
+function writeRun(data: TextRun, background: string | null, slide: Slide, config: ConversionConfig): XmlNode {
+  const family = data.font_family || DEFAULT_FONT_FAMILY;
+  const format = el(
+    "a:rPr",
+    {
+      sz: ptToHundredths((data.font_size || DEFAULT_FONT_SIZE) * PT_PER_PX), b: Number(data.bold), i: Number(data.italic),
+      u: data.underline ? "sng" : "none", strike: data.strike ? "sngStrike" : null,
+      baseline: data.baseline ? data.baseline * 1000 : null,
+    },
+    fillNode(data.font_color || "000000"),
+    background ? el("a:highlight", {}, colorNode(background)) : null,
+    el("a:latin", { typeface: lookup(config.fontReplacements, family) || family }),
+    data.link && isWebLink(data.link) ? el("a:hlinkClick", { "r:id": slide.relate({ link: data.link }) }) : null,
+  );
+  // This is how PowerPoint writes control characters
+  const text = data.text.replace(
+    /[\x00-\x08\x0b\x0c\x0e-\x1f]/g,
+    (char) => `_x${char.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")}_`,
+  );
+  return el("a:r", {}, format, el("a:t", {}, text));
+}

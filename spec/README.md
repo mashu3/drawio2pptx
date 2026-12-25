@@ -33,4 +33,4 @@ Add a folder with an `input.drawio`, or edit an existing one, and write the expe
 python -m tests.spec_tools
 ```
 
-Look at the changes before you commit them, and link new cases in [FEATURES.md](../FEATURES.md).
+Then make the [JavaScript version](../js/README.md) pass them. Look at the changes before you commit them, and link new cases in [FEATURES.md](../FEATURES.md).

@@ -1,0 +1,173 @@
+/**
+ * Intermediate model: what to draw on each slide.
+ *
+ * It is the same as the one of the Python version, see spec/model.schema.json, so the names are the ones
+ * of its JSON form. All lengths are in px, colors are RRGGBB, and null means "no color".
+ */
+import type { Point } from "../geom/polyline";
+
+/** Colors of a VectorPart that stand for the fill and stroke of its shape. */
+export const SHAPE_FILL = "shape-fill";
+export const SHAPE_STROKE = "shape-stroke";
+
+/** Text with the same format. */
+export class TextRun {
+  text = "";
+  font_family: string | null = null;
+  font_size: number | null = null; // px as in draw.io, 12 if null
+  font_color: string | null = null; // Black if null
+  bold = false;
+  italic = false;
+  underline = false;
+  strike = false;
+  baseline = 0; // Superscript (positive) or subscript (negative), in percent of the font size
+  link: string | null = null;
+}
+
+/** A line of a label, before wrapping. */
+export class TextParagraph {
+  runs: TextRun[] = [];
+  align: "left" | "center" | "right" = "center";
+  bullet_style: "bullet" | "number" | null = null; // Only for the first line of a list item
+  bullet_number = 1;
+  list_level = 0; // Nesting depth, 0 outside lists
+  space_after_pt: number | null = null;
+}
+
+/** top, left, bottom, right */
+export type Insets = [number, number, number, number];
+
+/** Text and the box it is in. The position counts from the top left of the element. */
+export class Label {
+  paragraphs: TextParagraph[] = [];
+  x = 0;
+  y = 0;
+  w = 0;
+  h = 0;
+  inside = true; // The text belongs to the shape itself. Otherwise it has a box of its own
+  insets: Insets = [0, 0, 0, 0];
+  vertical_align: "top" | "middle" | "bottom" = "middle";
+  word_wrap = true;
+  shrink = false; // Make the text smaller if it does not fit
+  vertical = false; // Turned counterclockwise by 90 degrees
+  background: string | null = null;
+}
+
+/** Rotation (degrees, clockwise) and mirroring around the center. */
+export class Transform {
+  rotation = 0;
+  flip_h = false;
+  flip_v = false;
+}
+
+/** How shapes and connectors are painted. */
+export class Style {
+  fill: string | null = null;
+  gradient_color: string | null = null; // Color at the end of a gradient that starts with the fill
+  gradient_direction: string | null = null; // north, south, east or west
+  stroke: string | null = null;
+  stroke_width = 1;
+  dash: string | null = null; // Dash pattern, named as in draw.io
+  fill_opacity = 1; // 0 to 1
+  stroke_opacity = 1;
+  has_shadow = false;
+}
+
+/** An image on a shape. The position counts from the top left of the shape. */
+export class Picture {
+  source = ""; // data URI, URL or path
+  x = 0;
+  y = 0;
+  w = 0;
+  h = 0;
+  stretch = false; // Fill the area, instead of fitting into it with the same aspect ratio
+  opacity = 1;
+}
+
+/** Header of a swimlane. The fill of the shape is the one of the header. */
+export class Header {
+  size = 0;
+  horizontal = true; // At the top. Otherwise it is on the left
+  line = true; // Draw a line below the header
+  body_fill = "FFFFFF";
+}
+
+export type Command = ["M" | "L", number, number] | ["C", number, number, number, number, number, number] | ["Z"];
+
+/**
+ * A path painted with one fill and stroke, relative to the top left of the shape.
+ * Colors are RRGGBB, SHAPE_FILL, SHAPE_STROKE, or null for no paint.
+ */
+export class VectorPart {
+  commands: Command[] = [];
+  fill: string | null = null;
+  stroke: string | null = null;
+  stroke_width = 1;
+  dashed = false;
+  fill_alpha = 1;
+  stroke_alpha = 1;
+}
+
+/** Arrowhead at the end of a connector. */
+export class Arrow {
+  type = ""; // Named as in draw.io
+  filled = true;
+  size: number | null = null;
+}
+
+/** A shape. It looks like its parts or, if there are none, like the preset. */
+export class ShapeElement {
+  readonly type = "shape";
+  id: string | null = null;
+  link: string | null = null;
+  x = 0;
+  y = 0;
+  w = 0;
+  h = 0;
+  preset = "rect"; // Name of a PowerPoint shape (DrawingML), or "line"
+  adjustments: number[] = []; // Adjustments of the preset, as fractions
+  parts: VectorPart[] = [];
+  transform = new Transform();
+  style = new Style();
+  label: Label | null = null;
+  picture: Picture | null = null;
+  header: Header | null = null;
+}
+
+/** A line between two shapes or points. */
+export class ConnectorElement {
+  readonly type = "connector";
+  id: string | null = null;
+  link: string | null = null;
+  points: Point[] = [];
+  curved = false;
+  source_id: string | null = null;
+  target_id: string | null = null;
+  start_arrow: Arrow | null = null;
+  end_arrow: Arrow | null = null;
+  style = new Style();
+}
+
+/** Text without a shape, such as the label of a connector. */
+export class TextElement {
+  readonly type = "text";
+  id: string | null = null;
+  link: string | null = null;
+  x = 0;
+  y = 0;
+  label = new Label();
+}
+
+export type Element = ShapeElement | ConnectorElement | TextElement;
+
+/** One page. Later elements are in front of earlier ones. */
+export class Page {
+  width: number | null = null; // null if the page has no size of its own
+  height: number | null = null;
+  elements: Element[] = [];
+}
+
+/** Create a part of the model. What is not given has its default. */
+export function create<T extends object>(type: new () => T, values: Partial<T>): T {
+  return Object.assign(new type(), values);
+}
