@@ -66,13 +66,13 @@ export function addConnector(slide: Slide, connector: ConnectorElement): XmlNode
     addFreeform(slide, name, path, curved, look);
   }
 
-  for (const [side, marker, tip, before] of [
-    ["start", startMarker, points[0], points[1]], ["end", endMarker, points[last], points[last - 1]],
-  ] as [string, Marker | null, Point, Point][]) {
+  for (const [side, arrow, marker, tip, before] of [
+    ["start", start, startMarker, points[0], points[1]], ["end", end, endMarker, points[last], points[last - 1]],
+  ] as [string, Arrow | null, Marker | null, Point, Point][]) {
     const length = distance(tip, before);
-    if (marker && length > 0) {
+    if (arrow && marker && length > 0) {
       const direction: Point = [(tip[0] - before[0]) / length, (tip[1] - before[1]) / length];
-      addMarker(slide, `drawio2pptx:marker:${connector.id}:${side}`, marker, tip, direction, style);
+      addMarker(slide, `drawio2pptx:marker:${connector.id}:${side}`, arrow, marker, tip, direction, style);
     }
   }
   return ends;

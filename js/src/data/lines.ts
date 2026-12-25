@@ -33,8 +33,9 @@ const ARROWS: Record<string, ArrowLook> = {
 /** Arrowheads that look the same whether they are filled or not. */
 const OPEN_ARROWS = ["open", "openthin"];
 
-/** Whether PowerPoint has this arrowhead. It has no hollow ones. */
+/** Whether PowerPoint has this arrowhead. It has no hollow ones, and none with a color of their own. */
 export function isNativeArrow(arrow: Arrow): boolean {
+  if (arrow.fill || arrow.stroke) return false;
   const name = arrow.type.toLowerCase();
   return lookup(ARROWS, name) !== undefined && (arrow.filled || OPEN_ARROWS.includes(name));
 }

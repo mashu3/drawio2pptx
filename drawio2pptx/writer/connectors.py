@@ -48,13 +48,13 @@ def add_connector(shapes, connector: ConnectorElement):
         line.name = f"drawio2pptx:connector:{connector.id}"
     _paint(line, style, start, end)
 
-    for side, marker, tip, before in (
-        ("start", start_marker, points[0], points[1]), ("end", end_marker, points[-1], points[-2]),
+    for side, arrow, marker, tip, before in (
+        ("start", start, start_marker, points[0], points[1]), ("end", end, end_marker, points[-1], points[-2]),
     ):
         length = math.dist(tip, before)
         if marker and length > 0:
             direction = ((tip[0] - before[0]) / length, (tip[1] - before[1]) / length)
-            add_marker(shapes, f"drawio2pptx:marker:{connector.id}:{side}", marker, tip, direction, style)
+            add_marker(shapes, f"drawio2pptx:marker:{connector.id}:{side}", arrow, marker, tip, direction, style)
     return line
 
 

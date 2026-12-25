@@ -2,7 +2,7 @@
 import { lookup } from "../data/lookup";
 import type { Point } from "../geom/polyline";
 import { pxToEmu } from "../geom/units";
-import { create, SHAPE_STROKE, Style, VectorPart, type Arrow, type Command } from "../model/model";
+import { create, SHAPE_FILL, SHAPE_STROKE, Style, VectorPart, type Arrow, type Command } from "../model/model";
 import type { Slide } from "./slide";
 import { emptyText } from "./text";
 import { writeVectorPart } from "./vector_shape";
@@ -107,7 +107,12 @@ export function findMarker(arrow: Arrow, strokeWidth: number, atStart: boolean):
     ],
   };
   const outline = lookup(outlines, name);
-  if (outline) return { parts: [[outline[0], arrow.filled ? SHAPE_STROKE : null]], cut: outline[1] };
+  if (outline) return { parts: [[outline[0], arrow.filled ? SHAPE_FILL : null]], cut: outline[1] };
+
+  if (name === "open" || name === "openthin") {
+    const spread = length / (name === "openthin" ? 3 : 2);
+    return { parts: [[path([tip + length, -spread], [tip, 0], [tip + length, spread]), null]], cut: tip * 2 };
+  }
 
   const fork = path([0, -half], [wide, 0], [0, half]);
   const dot = circle(half, size / 2);
@@ -138,13 +143,13 @@ export function findMarker(arrow: Arrow, strokeWidth: number, atStart: boolean):
     }
     mark = [...mark, ...path([wide, 0], [0, 0])];
     const cut = wide * 2 - strokeWidth / 2;
-    return { parts: arrow.filled ? [[ring, SHAPE_STROKE], [mark, null]] : [[[...ring, ...mark], null]], cut };
+    return { parts: arrow.filled ? [[ring, SHAPE_FILL], [mark, null]] : [[[...ring, ...mark], null]], cut };
   }
 
-  if (name === "sysmlfound") return { parts: [[dot, SHAPE_STROKE]], cut: 0 };
+  if (name === "sysmlfound") return { parts: [[dot, SHAPE_FILL]], cut: 0 };
   if (name === "sysmllost") {
     const head = path([wide + half, -half], [half, 0], [wide + half, half]);
-    return { parts: [[head, null], [dot, SHAPE_STROKE]], cut: 0 };
+    return { parts: [[head, null], [dot, SHAPE_FILL]], cut: 0 };
   }
   return null;
 }
@@ -160,7 +165,7 @@ function mapPoints(commands: Command[], move: (point: Point) => Point): Command[
 
 /** Draw an arrowhead at the end of a line with the given direction (a vector of length 1). */
 export function addMarker(
-  slide: Slide, name: string, marker: Marker, [x, y]: Point, [dx, dy]: Point, style: Style,
+  slide: Slide, name: string, arrow: Arrow, marker: Marker, [x, y]: Point, [dx, dy]: Point, style: Style,
 ): void {
   const paths = marker.parts.map(([commands, fill]) => ({
     fill, commands: mapPoints(commands, ([back, side]) => [x - back * dx + side * dy, y - back * dy - side * dx]),
@@ -178,7 +183,9 @@ export function addMarker(
   const frame = { x: pxToEmu(left), y: pxToEmu(top), w: pxToEmu(w), h: pxToEmu(h) };
 
   const { stroke, stroke_width, stroke_opacity } = style;
-  const painted = create(Style, { stroke, fill_opacity: stroke_opacity, stroke_opacity });
+  const painted = create(Style, {
+    fill: arrow.fill ?? stroke, stroke: arrow.stroke ?? stroke, fill_opacity: stroke_opacity, stroke_opacity,
+  });
   const add = () => paths.forEach(({ commands, fill }, index) => {
     const moved = mapPoints(commands, (point) => [point[0] - left, point[1] - top]);
     const part = create(VectorPart, { commands: moved, fill, stroke: SHAPE_STROKE, stroke_width });

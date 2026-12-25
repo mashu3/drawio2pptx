@@ -150,7 +150,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | `flowAnimation` | ❌ | ❌ |  |  |
 | Arrowheads: classic, block, open, oval, diamond | ✅ | ✅ | Hollow ones are drawn as shapes | [connector-arrows](spec/cases/connector-arrows), [connector-markers](spec/cases/connector-markers) |
 | Arrowheads: entity relation (`ERone`, `ERmany`, …), cross, dash, async, circle, box, half circle, double block, Mermaid and SysML | ✅ | ✅ | Drawn as shapes, because PowerPoint has none. They stay where they are when you move the line | [connector-markers](spec/cases/connector-markers) |
-| Colors of arrowheads (`startFillColor`, `endStrokeColor`, …) | ❌ | ❌ | They have the color of the line |  |
+| Colors of arrowheads (`startFillColor`, `endStrokeColor`, …) | ✅ | ✅ | Arrowheads with a color of their own are drawn as shapes | [connector-marker-colors](spec/cases/connector-marker-colors) |
 | Size of arrowheads (`startSize`, `endSize`) | 🔶 | 🔶 | Exact for those drawn as shapes. The others have the three sizes of PowerPoint | [connector-arrows](spec/cases/connector-arrows), [connector-markers](spec/cases/connector-markers) |
 | Default arrow of the page (`arrows`) | ✅ | ✅ |  | [connector-default-arrow](spec/cases/connector-default-arrow) |
 | Labels | ✅ | ✅ | At the start, middle and end, with offsets | [connector-labels](spec/cases/connector-labels) |

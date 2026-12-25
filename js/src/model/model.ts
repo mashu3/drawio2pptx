@@ -113,6 +113,8 @@ export class Arrow {
   type = ""; // Named as in draw.io
   filled = true;
   size: number | null = null;
+  fill: string | null = null; // The color of the line if null
+  stroke: string | null = null; // The color of the line if null
 }
 
 /** A shape. It looks like its parts or, if there are none, like the preset. */

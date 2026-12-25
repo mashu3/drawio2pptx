@@ -62,8 +62,10 @@ _OPEN_ARROWS = ("open", "openthin")
 
 
 def is_native_arrow(arrow: Arrow) -> bool:
-    """Whether PowerPoint has this arrowhead. It has no hollow ones."""
+    """Whether PowerPoint has this arrowhead. It has no hollow ones, and none with a color of their own."""
     name = arrow.type.lower()
+    if arrow.fill or arrow.stroke:
+        return False
     return bool(ARROW_TYPE_MAP.get(name)) and (arrow.filled or name in _OPEN_ARROWS)
 
 

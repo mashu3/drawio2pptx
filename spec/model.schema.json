@@ -13,7 +13,9 @@
       "properties": {
         "type": {"type": "string"},
         "filled": {"type": "boolean", "default": true},
-        "size": {"type": "number"}
+        "size": {"type": "number"},
+        "fill": {"type": "string"},
+        "stroke": {"type": "string"}
       },
       "required": ["type"],
       "additionalProperties": false

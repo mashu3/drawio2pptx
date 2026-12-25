@@ -1,0 +1,46 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="fill" value="" style="endArrow=block;endFillColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="40" as="sourcePoint"/>
+            <mxPoint x="200" y="40" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="stroke" value="" style="startArrow=diamond;endArrow=classic;startStrokeColor=#00AA00;endStrokeColor=#0000FF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="70" as="sourcePoint"/>
+            <mxPoint x="200" y="70" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="both" value="" style="strokeColor=#336699;startArrow=oval;startFillColor=#FFFFFF;endArrow=block;endFillColor=#FFCC00;endStrokeColor=#CC0000;endSize=14;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="100" as="sourcePoint"/>
+            <mxPoint x="200" y="100" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="open" value="" style="startArrow=openThin;endArrow=open;endStrokeColor=#FF0000;startStrokeColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="130" as="sourcePoint"/>
+            <mxPoint x="200" y="130" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="same" value="" style="strokeColor=#FF0000;endArrow=classic;endFillColor=#FF0000;endStrokeColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="160" as="sourcePoint"/>
+            <mxPoint x="200" y="160" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er" value="" style="startArrow=ERmany;endArrow=ERzeroToMany;startStrokeColor=#FF0000;endStrokeColor=#FF0000;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="190" as="sourcePoint"/>
+            <mxPoint x="200" y="190" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

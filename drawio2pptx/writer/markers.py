@@ -4,7 +4,7 @@ Arrowheads that PowerPoint does not have for lines. They are drawn as shapes.
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 
-from ..model.intermediate import SHAPE_STROKE, Arrow, Style, VectorPart
+from ..model.intermediate import SHAPE_FILL, SHAPE_STROKE, Arrow, Style, VectorPart
 from .vector_shape import add_vector_part
 
 Point = Tuple[float, float]
@@ -110,7 +110,11 @@ def find_marker(arrow: Arrow, stroke_width: float, at_start: bool) -> Optional[M
     }
     if name in closed:
         commands, cut = closed[name]
-        return Marker([(commands, SHAPE_STROKE if arrow.filled else None)], cut)
+        return Marker([(commands, SHAPE_FILL if arrow.filled else None)], cut)
+
+    if name in ("open", "openthin"):
+        spread = length / (3 if name == "openthin" else 2)
+        return Marker([(_path((tip + length, -spread), (tip, 0.0), (tip + length, spread)), None)], tip * 2)
 
     slash = _path((half, -half), (wide + half, half))
     fork = _path((0, -half), (wide, 0), (0, half))
@@ -142,17 +146,19 @@ def find_marker(arrow: Arrow, stroke_width: float, at_start: bool) -> Optional[M
         mark = mark + _path((wide, 0), (0, 0))
         cut = wide * 2 - stroke_width / 2
         if arrow.filled:
-            return Marker([(circle, SHAPE_STROKE), (mark, None)], cut)
+            return Marker([(circle, SHAPE_FILL), (mark, None)], cut)
         return Marker([(circle + mark, None)], cut)
 
     if name == "sysmlfound":
-        return Marker([(dot, SHAPE_STROKE)])
+        return Marker([(dot, SHAPE_FILL)])
     if name == "sysmllost":
-        return Marker([(_path((wide + half, -half), (half, 0), (wide + half, half)), None), (dot, SHAPE_STROKE)])
+        return Marker([(_path((wide + half, -half), (half, 0), (wide + half, half)), None), (dot, SHAPE_FILL)])
     return None
 
 
-def add_marker(shapes, name: str, marker: Marker, end: Point, direction: Point, style: Style) -> None:
+def add_marker(
+    shapes, name: str, arrow: Arrow, marker: Marker, end: Point, direction: Point, style: Style
+) -> None:
     """Draw an arrowhead at the end of a line with the given direction (a vector of length 1)."""
     (x, y), (dx, dy) = end, direction
 
@@ -179,7 +185,10 @@ def add_marker(shapes, name: str, marker: Marker, end: Point, direction: Point, 
             for op, *values in commands
         ]
         part = VectorPart(moved, fill=fill, stroke=SHAPE_STROKE, stroke_width=style.stroke_width)
-        painted = Style(stroke=style.stroke, fill_opacity=style.stroke_opacity, stroke_opacity=style.stroke_opacity)
+        painted = Style(
+            fill=arrow.fill or style.stroke, stroke=arrow.stroke or style.stroke,
+            fill_opacity=style.stroke_opacity, stroke_opacity=style.stroke_opacity,
+        )
         shape = add_vector_part(shapes, part, painted, left, top, w, h)
         shape.name = f"{name}:{index}" if len(paths) > 1 else name
         shape.shadow.inherit = False

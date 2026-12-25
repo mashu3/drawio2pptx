@@ -127,6 +127,8 @@ class Arrow:
     type: str  # Named as in draw.io
     filled: bool = True
     size: Optional[float] = None
+    fill: Optional[str] = None  # The color of the line if None
+    stroke: Optional[str] = None  # The color of the line if None
 
 
 @dataclass

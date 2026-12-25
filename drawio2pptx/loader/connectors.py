@@ -170,6 +170,7 @@ class ConnectorReader:
 
         edge_style = values.get("edgeStyle", "").lower()
         orthogonal = "orthogonal" in edge_style or "elbow" in edge_style
+        style = self._build_style(cell, page)
         connector = ConnectorElement(
             id=cell.get("id"),
             link=cell.get("link"),
@@ -177,14 +178,15 @@ class ConnectorReader:
             curved=values.get("curved") == "1" or (not orthogonal and "curved" in edge_style),
             source_id=source_id,
             target_id=target_id,
-            start_arrow=self._read_arrow(values, "start"),
-            end_arrow=self._read_arrow(values, "end", "classic" if page.get("arrows") == "1" else None),
-            style=self._build_style(cell, page),
+            start_arrow=self._read_arrow(values, "start", style.stroke),
+            end_arrow=self._read_arrow(values, "end", style.stroke, "classic" if page.get("arrows") == "1" else None),
+            style=style,
         )
         return connector, self._read_labels(cell, page, connector, orthogonal, outlines)
 
-    @staticmethod
-    def _read_arrow(values: Mapping[str, str], end: str, default: Optional[str] = None) -> Optional[Arrow]:
+    def _read_arrow(
+        self, values: Mapping[str, str], end: str, line_color: Optional[str], default: Optional[str] = None
+    ) -> Optional[Arrow]:
         name = values.get(f"{end}Arrow", default)
         if not name or name.lower() == "none":
             return None
@@ -192,7 +194,9 @@ class ConnectorReader:
             size = float(values[f"{end}Size"])
         except (KeyError, ValueError):
             size = None
-        return Arrow(name, filled=values.get(f"{end}Fill") != "0", size=size)
+        colors = [self.style_extractor.color_parser.parse(values.get(f"{end}{part}Color")) for part in ("Fill", "Stroke")]
+        fill, stroke = (None if color == line_color else color for color in colors)
+        return Arrow(name, filled=values.get(f"{end}Fill") != "0", size=size, fill=fill, stroke=stroke)
 
     def _build_style(self, cell: ET.Element, page: ET.Element) -> Style:
         extractor, style_str = self.style_extractor, cell.get("style", "")

@@ -9,6 +9,7 @@ import {
 } from "../geom/routing";
 import { Arrow, ConnectorElement, create, Label, Style, TextElement, type Insets } from "../model/model";
 import { parseNumber } from "../numbers";
+import { parseColor } from "./color";
 import { getParentPosition, readPosition } from "./geometry";
 import { buildStyle } from "./shapes";
 import { CellStyle } from "./style";
@@ -119,10 +120,19 @@ export function sortConnectors(cells: Element[]): Element[] {
   return result;
 }
 
-function readArrow(style: StyleValues, end: "start" | "end", fallback: string): Arrow | null {
+function readArrow(
+  style: StyleValues, end: "start" | "end", lineColor: string | null, fallback: string,
+): Arrow | null {
   const type = style[`${end}Arrow`] ?? fallback;
   if (!type || type.toLowerCase() === "none") return null;
-  return create(Arrow, { type, filled: style[`${end}Fill`] !== "0", size: parseNumber(style[`${end}Size`]) });
+  const readColor = (part: string) => {
+    const color = parseColor(style[`${end}${part}Color`]);
+    return color === lineColor ? null : color;
+  };
+  return create(Arrow, {
+    type, filled: style[`${end}Fill`] !== "0", size: parseNumber(style[`${end}Size`]),
+    fill: readColor("Fill"), stroke: readColor("Stroke"),
+  });
 }
 
 /**
@@ -207,8 +217,8 @@ export function readConnector(
     id: cell.getAttribute("id"), link: cell.getAttribute("link"), points,
     curved: values.curved === "1" || (!orthogonal && edgeStyle.includes("curved")),
     source_id: sourceId, target_id: targetId,
-    start_arrow: readArrow(values, "start", "none"),
-    end_arrow: readArrow(values, "end", attribute(page, "arrows") === "1" ? "classic" : "none"),
+    start_arrow: readArrow(values, "start", style.connectorStroke, "none"),
+    end_arrow: readArrow(values, "end", style.connectorStroke, attribute(page, "arrows") === "1" ? "classic" : "none"),
     style: create(Style, { ...buildStyle(style, page), stroke: style.connectorStroke }),
   });
   return [connector, ...readLabels(cell, style, page, connector, orthogonal, outlines)];
