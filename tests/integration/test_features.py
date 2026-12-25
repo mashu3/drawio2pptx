@@ -362,3 +362,9 @@ def test_label_of_a_folder(convert, style, insets):
 def test_lid_of_a_cylinder_has_its_size(convert):
     slide = convert(vertex("shape=cylinder3;size=10;"))
     assert find(slide, "//a:prstGeom[@prst='can']/a:avLst/a:gd/@fmla") == ["val 33333"]
+
+
+# ---- hidden parts ----
+@pytest.mark.parametrize("style, texts", [("", ["T"]), ("noLabel=0;", ["T"]), ("noLabel=1;", [])])
+def test_hidden_labels(convert, style, texts):
+    assert find(convert(vertex(style, "T")), "//a:t/text()") == texts

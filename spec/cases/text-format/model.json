@@ -306,6 +306,15 @@
             "insets": [2.0, 0.0, 2.0, 0.0],
             "word_wrap": false
           }
+        },
+        {
+          "type": "shape",
+          "id": "v15",
+          "x": 360.0,
+          "y": 340.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
         }
       ]
     }

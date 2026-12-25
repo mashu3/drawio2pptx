@@ -55,6 +55,8 @@ class TextReader:
     def extract_text(self, text_raw: str, font_color: Optional[str], style_str: str) -> List[TextParagraph]:
         """Convert the label of a cell to paragraphs."""
         extractor = self.style_extractor
+        if extractor.extract_style_value(style_str, "noLabel") == "1":
+            return []
         flags = extractor._parse_font_style(extractor.extract_style_value(style_str, "fontStyle"))
         base = TextRun(
             text="",
