@@ -8,7 +8,7 @@ from lxml import etree as ET
 
 from ..geom.perimeter import Outline, Rect, anchor_point, perimeter_point
 from ..geom.polyline import label_normal, point_along
-from ..geom.routing import End, elbow_bends, orthogonal_bends, relation_bends, tidy, waypoint_bends
+from ..geom.routing import End, elbow_bends, loop_bends, orthogonal_bends, relation_bends, tidy, waypoint_bends
 from ..model.intermediate import Arrow, ConnectorElement, Label, Style, TextElement
 from .geometry import get_parent_position
 from .style import StyleExtractor
@@ -223,7 +223,17 @@ class ConnectorReader:
 
         edge_style = values.get("edgeStyle", "").lower()
         orthogonal = any(name in edge_style for name in ("elbow", "orthogonal", "segment", "entityrelation"))
-        if "elbow" in edge_style:
+        # Connectors with orthogonalLoop=1 and a fixed end take the usual way
+        is_loop = source is not None and source is target and len(waypoints) < 2 and (
+            fixed == [None, None] or values.get("orthogonalLoop") != "1"
+        )
+        if is_loop and None not in fixed:
+            bends = list(waypoints)
+        elif is_loop:
+            bends = loop_bends(
+                source.area, waypoints[0] if waypoints else None, values.get("direction", "west"), number("segment", 10.0)
+            )
+        elif "elbow" in edge_style:
             bends = elbow_bends(*ends, waypoints[0] if waypoints else None, values.get("elbow") == "vertical")
         elif orthogonal and waypoints:
             bends = waypoint_bends(*ends, waypoints)

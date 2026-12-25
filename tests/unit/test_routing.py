@@ -131,3 +131,36 @@ def test_anchor_point_offset_and_off_the_outline():
     assert anchor_point(shape, 0.25, 0.4, on_outline=False) == pytest.approx((35, 40))
     assert anchor_point(shape, 0.5, 1, dx=2, dy=3, on_outline=False) == pytest.approx((62, 73))
     assert anchor_point(shape, 0, 0.5) == pytest.approx((10, 45))
+
+
+BOX = (100, 100, 120, 60)
+
+
+@pytest.mark.parametrize("style, waypoints, expected", [
+    ("", [], [(220, 122.5), (240, 120), (240, 140), (220, 137.5)]),
+    (ORTHOGONAL, [], [(220, 120), (240, 120), (240, 140), (220, 140)]),
+    ("direction=north;", [], [(154, 100), (150, 80), (170, 80), (166, 100)]),
+    ("direction=south;", [], [(154, 160), (150, 180), (170, 180), (166, 160)]),
+    ("direction=east;", [], [(100, 122.5), (80, 120), (80, 140), (100, 137.5)]),
+    ("segment=30;", [], [(220, 115), (280, 100), (280, 160), (220, 145)]),
+    ("", [(300, 90)], [(220, 112.857), (300, 90), (300, 170), (220, 147.143)]),
+    ("", [(150, 60)], [(155.714, 100), (150, 60), (170, 60), (164.286, 100)]),
+    ("", [(150, 120)], [(220, 122.5), (240, 120), (240, 140), (220, 137.5)]),
+    ("", [(260, 80), (260, 170)], [(220, 100), (260, 80), (260, 170), (220, 154)]),
+    (ORTHOGONAL, [(260, 200)], [(220, 100), (260, 60), (260, 200), (220, 160)]),
+    ("exitX=1;exitY=0;", [], [(220, 100), (240, 120), (240, 140), (220, 137.5)]),
+    ("exitX=1;exitY=0.5;entryX=0.5;entryY=0;", [], [(220, 130), (160, 100)]),
+    (ORTHOGONAL + "orthogonalLoop=1;exitX=1;exitY=0.25;entryX=1;entryY=0.75;", [],
+     [(220, 115), (230, 115), (230, 145), (220, 145)]),
+])
+def test_loop(style, waypoints, expected):
+    """A connector from a shape to itself."""
+    points = "".join(f'<mxPoint x="{x}" y="{y}"/>' for x, y in waypoints)
+    page = ET.fromstring(
+        '<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="a" vertex="1" parent="1">'
+        '<mxGeometry x="{}" y="{}" width="{}" height="{}" as="geometry"/></mxCell>'.format(*BOX)
+        + f'<mxCell id="e" style="{style}" edge="1" parent="1" source="a" target="a"><mxGeometry relative="1" as="geometry">'
+        f'<Array as="points">{points}</Array></mxGeometry></mxCell></root></mxGraphModel>'
+    )
+    actual = DrawIOLoader().extract_page(page).elements[1].points
+    assert [pytest.approx(point, abs=0.01) for point in expected] == actual

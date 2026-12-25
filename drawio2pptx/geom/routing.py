@@ -148,6 +148,28 @@ def relation_bends(source: End, target: End, stub: float = 30) -> List[Point]:
     return bends
 
 
+def loop_bends(shape: Rect, waypoint: Optional[Point], direction: str = "west", size: float = 10) -> List[Point]:
+    """
+    Bends of a connector from a shape to itself: a small loop beside the shape, or one through the waypoint.
+
+    The direction is the one draw.io uses: "west", the default, puts the loop on the right.
+    """
+    center_x, center_y = shape.center
+    if waypoint is not None and _inside(shape, *waypoint):
+        waypoint = None
+    if waypoint is not None and shape.x <= waypoint[0] <= shape.right:
+        reach = max(abs(center_x - waypoint[0]), 0.0 if direction in ("north", "south") else size)
+        return [(center_x - reach, waypoint[1]), (center_x + reach, waypoint[1])]
+    if waypoint is not None:
+        reach = max(abs(center_y - waypoint[1]), size)
+        return [(waypoint[0], center_y - reach), (waypoint[0], center_y + reach)]
+    if direction in ("north", "south"):
+        y = shape.y - 2 * size if direction == "north" else shape.bottom + 2 * size
+        return [(center_x - size, y), (center_x + size, y)]
+    x = shape.x - 2 * size if direction == "east" else shape.right + 2 * size
+    return [(x, center_y - size), (x, center_y + size)]
+
+
 def _sides(source: End, target: End) -> List[str]:
     """The sides at which an orthogonal connector without waypoints leaves and enters."""
     boxes = [end.bounds or Rect(*end.point, 1, 1) for end in (source, target)]

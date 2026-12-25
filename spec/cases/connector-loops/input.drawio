@@ -20,6 +20,71 @@
             <Array as="points"><mxPoint x="340" y="10"/><mxPoint x="400" y="10"/></Array>
           </mxGeometry>
         </mxCell>
+        <mxCell id="s0" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="" style="ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="1">
+          <mxGeometry x="300" y="200" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="560" y="200" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="380" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="300" y="380" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s5" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="560" y="380" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s6" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="560" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s7" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="300" y="560" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s8" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="560" y="560" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="l0" value="" style="" edge="1" parent="1" source="s0" target="s0">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l1" value="" style="endArrow=classic;" edge="1" parent="1" source="s1" target="s1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l2" value="" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;" edge="1" parent="1" source="s2" target="s2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l3" value="" style="direction=north;segment=20;" edge="1" parent="1" source="s3" target="s3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l4" value="" style="" edge="1" parent="1" source="s4" target="s4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="400" y="460"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l5" value="" style="direction=east;curved=1;" edge="1" parent="1" source="s5" target="s5">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l6" value="" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;exitX=1;exitY=0.25;entryX=1;entryY=0.75;" edge="1" parent="1" source="s6" target="s6">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l7" value="" style="exitX=1;exitY=0;" edge="1" parent="1" source="s7" target="s7">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l8" value="" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;" edge="1" parent="1" source="s8" target="s8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="640" y="520"/></Array>
+          </mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

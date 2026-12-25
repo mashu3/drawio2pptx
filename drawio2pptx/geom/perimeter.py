@@ -149,6 +149,9 @@ def perimeter_point(shape: Outline, towards: Point, orthogonal: bool = False, sp
             origin = (towards[0], center[1])
         elif bounds.y <= towards[1] <= bounds.bottom:
             origin = (center[0], towards[1])
+        elif kind == "rect":
+            corner = (min(max(towards[0], bounds.x), bounds.right), min(max(towards[1], bounds.y), bounds.bottom))
+            return rotate(mirror(corner), rotation, center)
     if math.dist(origin, towards) < 1e-6:
         towards = (origin[0] + 1, origin[1]) if origin[0] == center[0] else (origin[0], origin[1] + 1)
     point = _last_crossing(kind, style.get("direction"), bounds, origin, towards) or center
