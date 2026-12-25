@@ -48,7 +48,7 @@ Issues = "https://github.com/mashu3/drawio2pptx/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]
-exclude = ["tests*", "*.egg-info*"]
+include = ["drawio2pptx*"]
 
 [tool.setuptools.package-data]
 "*" = ["*.md", "*.txt"]
