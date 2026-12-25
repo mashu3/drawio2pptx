@@ -1,9 +1,10 @@
 /** Adds lines and connectors to slides. */
-import { mapArrow, mapDashPattern } from "../data/lines";
+import { isNativeArrow, mapArrow, mapDashPattern } from "../data/lines";
 import { distance, type Point } from "../geom/polyline";
 import { pxToEmu } from "../geom/units";
 import type { Arrow, ConnectorElement, Style } from "../model/model";
 import { elbowGeometry } from "./connector_shape";
+import { addMarker, findMarker, type Marker } from "./markers";
 import { presetNode, type Frame, type Slide } from "./slide";
 import { emptyText } from "./text";
 import { geometryNode } from "./vector_shape";
@@ -16,9 +17,6 @@ const STRAIGHT_TOLERANCE = 0.5;
 const THICK_LINE = 2.5;
 const LARGE_ARROW = 12;
 
-/** Size (px) of arrowheads in draw.io if the style has none. */
-const DEFAULT_ARROW_SIZE = 6;
-
 function straightFrame(start: Point, end: Point): Frame {
   const [x1, y1, x2, y2] = [...start, ...end].map(pxToEmu);
   return {
@@ -30,7 +28,7 @@ function straightFrame(start: Point, end: Point): Frame {
 function paint(style: Style, start: Arrow | null = null, end: Arrow | null = null): (XmlNode | null)[] {
   // The names are those of OOXML: the head is where the line starts
   const ends = ([["a:headEnd", start], ["a:tailEnd", end]] as const).flatMap(([tag, arrow]) => {
-    if (!arrow) return [];
+    if (!arrow || !isNativeArrow(arrow)) return [];
     const look = mapArrow(arrow.type, arrow.size ?? (style.stroke_width >= THICK_LINE ? LARGE_ARROW : null));
     return look ? [el(tag, { type: look[0], w: look[1], len: look[2] })] : [];
   });
@@ -43,10 +41,6 @@ export function addLine(slide: Slide, name: string | null, start: Point, end: Po
   slide.addConnector(name, straightFrame(start, end), [presetNode("line"), ...paint(style)]);
 }
 
-function isHollowOval(arrow: Arrow | null): arrow is Arrow {
-  return arrow !== null && arrow.type.toLowerCase() === "oval" && !arrow.filled;
-}
-
 /**
  * Add a native connector, or a freeform if PowerPoint has none with this path.
  *
@@ -55,12 +49,13 @@ function isHollowOval(arrow: Arrow | null): arrow is Arrow {
 export function addConnector(slide: Slide, connector: ConnectorElement): XmlNode | null {
   const { style, curved, start_arrow: start, end_arrow: end } = connector;
   const points = simplify(connector.points);
-  const gap = (arrow: Arrow | null) =>
-    isHollowOval(arrow) ? ovalDiameter(arrow, style) / 2 - style.stroke_width / 2 : 0;
-  const path = trim(trim(points, gap(start)).reverse(), gap(end)).reverse();
+  const last = points.length - 1;
+  const startMarker = start && !isNativeArrow(start) ? findMarker(start, style.stroke_width, true) : null;
+  const endMarker = end && !isNativeArrow(end) ? findMarker(end, style.stroke_width, false) : null;
+  const path = trim(trim(points, startMarker?.cut ?? 0).reverse(), endMarker?.cut ?? 0).reverse();
 
   const name = connector.id ? `drawio2pptx:connector:${connector.id}` : null;
-  const look = paint(style, isHollowOval(start) ? null : start, isHollowOval(end) ? null : end);
+  const look = paint(style, start, end);
   const elbow = elbowGeometry(path, curved);
   let ends: XmlNode | null = null;
   if (points.length === 2) {
@@ -71,28 +66,16 @@ export function addConnector(slide: Slide, connector: ConnectorElement): XmlNode
     addFreeform(slide, name, path, curved, look);
   }
 
-  // PowerPoint has no hollow ovals at the end of lines, so draw them as shapes
-  for (const [side, arrow, center] of [
-    ["start", start, points[0]], ["end", end, points[points.length - 1]],
-  ] as [string, Arrow | null, Point][]) {
-    if (isHollowOval(arrow)) {
-      addOval(slide, `drawio2pptx:marker:open-oval:${connector.id}:${side}`, center, ovalDiameter(arrow, style), style);
+  for (const [side, marker, tip, before] of [
+    ["start", startMarker, points[0], points[1]], ["end", endMarker, points[last], points[last - 1]],
+  ] as [string, Marker | null, Point, Point][]) {
+    const length = distance(tip, before);
+    if (marker && length > 0) {
+      const direction: Point = [(tip[0] - before[0]) / length, (tip[1] - before[1]) / length];
+      addMarker(slide, `drawio2pptx:marker:${connector.id}:${side}`, marker, tip, direction, style);
     }
   }
   return ends;
-}
-
-function ovalDiameter(arrow: Arrow, style: Style): number {
-  return Math.max(arrow.size ?? DEFAULT_ARROW_SIZE, 1, 6 + style.stroke_width * 1.25);
-}
-
-function addOval(slide: Slide, name: string, [x, y]: Point, diameter: number, style: Style): void {
-  const size = pxToEmu(diameter);
-  const frame = { x: pxToEmu(x - diameter / 2), y: pxToEmu(y - diameter / 2), w: size, h: size };
-  slide.addShape(name, frame, "ellipse", [
-    presetNode("ellipse"), el("a:noFill"), lineNode(style.stroke, style.stroke_width, style.stroke_opacity),
-    shadowNode(false),
-  ], emptyText());
 }
 
 /** Add an open path through the points. A curve passes the middle of each segment, as in draw.io. */

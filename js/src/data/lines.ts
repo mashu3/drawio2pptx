@@ -1,4 +1,5 @@
 /** Dash patterns and arrowheads of draw.io, and what they are called in PowerPoint. */
+import type { Arrow } from "../model/model";
 import { lookup } from "./lookup";
 
 const DASH_PATTERNS: Record<string, string> = {
@@ -14,26 +15,29 @@ const DASH_PATTERNS: Record<string, string> = {
   none: "solid",
 };
 
-/** Type, width and length of arrowheads. */
+/** Type, width and length of arrowheads. All others are drawn as shapes (see writer/markers.ts). */
 type ArrowLook = [type: string, width: string, length: string];
 
 const ARROWS: Record<string, ArrowLook> = {
   classic: ["stealth", "med", "med"],
-  block: ["stealth", "med", "med"],
+  block: ["triangle", "med", "med"],
   classicthin: ["stealth", "sm", "sm"],
-  blockthin: ["stealth", "sm", "sm"],
+  blockthin: ["triangle", "sm", "sm"],
   open: ["arrow", "med", "med"],
   openthin: ["arrow", "sm", "sm"],
   oval: ["oval", "med", "med"],
   diamond: ["diamond", "med", "med"],
   diamondthin: ["diamond", "sm", "sm"],
-  cross: ["stealth", "med", "med"],
-  crossthin: ["stealth", "sm", "sm"],
-  dash: ["triangle", "sm", "sm"],
-  dashthin: ["triangle", "sm", "sm"],
-  line: ["triangle", "sm", "sm"],
-  linethin: ["triangle", "sm", "sm"],
 };
+
+/** Arrowheads that look the same whether they are filled or not. */
+const OPEN_ARROWS = ["open", "openthin"];
+
+/** Whether PowerPoint has this arrowhead. It has no hollow ones. */
+export function isNativeArrow(arrow: Arrow): boolean {
+  const name = arrow.type.toLowerCase();
+  return lookup(ARROWS, name) !== undefined && (arrow.filled || OPEN_ARROWS.includes(name));
+}
 
 /** Return the name of a dash pattern in DrawingML, or null. */
 export function mapDashPattern(name: string | null): string | null {

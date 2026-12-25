@@ -80,7 +80,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Basic | 🔶 | 🔶 | Pentagon, octagon, triangles, stars, smiley, heart, sun, moon, … Others are rectangles, such as arc, donut, pie, polygon and frame | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
 | Arrows | 🔶 | 🔶 | Arrow and stylised arrow, with a tip of fixed size. Others are rectangles, such as bent, two-way and callout arrows | [shapes-arrows](spec/cases/shapes-arrows) |
 | Infographic | 🔶 | 🔶 | Shaded cube, and what is made of basic shapes. Ribbons, banners, pyramids and others are rectangles | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
-| Entity Relation | 🔶 | 🔶 | Tables, entities and attributes. Associative entities and double lines are missing, and so are the arrowheads | [tables](spec/cases/tables), [swimlanes](spec/cases/swimlanes) |
+| Entity Relation | 🔶 | 🔶 | Tables, entities and attributes. Associative entities and double lines are missing | [tables](spec/cases/tables), [swimlanes](spec/cases/swimlanes) |
 | UML, UML 2.5, SysML | 🔶 | 🔶 | The shapes above. States, components, modules, pins, ports and others are rectangles | [shapes-uml](spec/cases/shapes-uml) |
 | BPMN | 🔶 | 🔶 | Events and gateways of the older kind (`mxgraph.bpmn.shape`). New tasks, events, gateways, conversations and data objects are rectangles | [shapes-bpmn](spec/cases/shapes-bpmn) |
 | Data Flow, Threat Modeling, Lean Mapping, Bootstrap, Android, Mockups | 🔶 | 🔶 | Only some of the shapes. Others are rectangles | [unsupported-shapes](spec/cases/unsupported-shapes) |
@@ -148,9 +148,9 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Color, width and dashes | 🔶 | 🔶 | As for shapes | [connector-styles](spec/cases/connector-styles) |
 | Double lines, block arrows, wires, pipes and tapered lines (`shape=link`, `flexArrow`, `arrow`, `wire`, `pipe`, `filledEdge`) | ❌ | ❌ | Drawn as simple lines | [connector-styles](spec/cases/connector-styles) |
 | `flowAnimation` | ❌ | ❌ |  |  |
-| Arrowheads: classic, block, open, oval, diamond | 🔶 | 🔶 | With the nearest arrowhead of PowerPoint. Of the hollow ones, only ovals stay hollow | [connector-arrows](spec/cases/connector-arrows) |
-| Arrowheads: cross, dash | 🔶 | 🔶 | Replaced by another arrowhead | [connector-arrows](spec/cases/connector-arrows) |
-| Arrowheads: entity relation (`ERone`, `ERmany`, …), async, circle, box, half circle, double block and SysML | ❌ | ❌ | Left out | [connector-arrows](spec/cases/connector-arrows) |
-| Size of arrowheads (`startSize`, `endSize`) | 🔶 | 🔶 | PowerPoint has three sizes | [connector-arrows](spec/cases/connector-arrows) |
+| Arrowheads: classic, block, open, oval, diamond | ✅ | ✅ | Hollow ones are drawn as shapes | [connector-arrows](spec/cases/connector-arrows), [connector-markers](spec/cases/connector-markers) |
+| Arrowheads: entity relation (`ERone`, `ERmany`, …), cross, dash, async, circle, box, half circle, double block, Mermaid and SysML | ✅ | ✅ | Drawn as shapes, because PowerPoint has none. They stay where they are when you move the line | [connector-markers](spec/cases/connector-markers) |
+| Colors of arrowheads (`startFillColor`, `endStrokeColor`, …) | ❌ | ❌ | They have the color of the line |  |
+| Size of arrowheads (`startSize`, `endSize`) | 🔶 | 🔶 | Exact for those drawn as shapes. The others have the three sizes of PowerPoint | [connector-arrows](spec/cases/connector-arrows), [connector-markers](spec/cases/connector-markers) |
 | Default arrow of the page (`arrows`) | ✅ | ✅ |  | [connector-default-arrow](spec/cases/connector-default-arrow) |
 | Labels | ✅ | ✅ | At the start, middle and end, with offsets | [connector-labels](spec/cases/connector-labels) |

@@ -1,0 +1,468 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="classic" value="" style="startArrow=classic;endArrow=classic;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="40" as="sourcePoint"/>
+            <mxPoint x="200" y="40" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="classic-hollow" value="" style="startArrow=classic;endArrow=classic;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="40" as="sourcePoint"/>
+            <mxPoint x="400" y="40" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="classicThin" value="" style="startArrow=classicThin;endArrow=classicThin;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="70" as="sourcePoint"/>
+            <mxPoint x="200" y="70" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="classicThin-hollow" value="" style="startArrow=classicThin;endArrow=classicThin;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="70" as="sourcePoint"/>
+            <mxPoint x="400" y="70" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="block" value="" style="startArrow=block;endArrow=block;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="100" as="sourcePoint"/>
+            <mxPoint x="200" y="100" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="block-hollow" value="" style="startArrow=block;endArrow=block;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="100" as="sourcePoint"/>
+            <mxPoint x="400" y="100" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="blockThin" value="" style="startArrow=blockThin;endArrow=blockThin;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="130" as="sourcePoint"/>
+            <mxPoint x="200" y="130" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="blockThin-hollow" value="" style="startArrow=blockThin;endArrow=blockThin;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="130" as="sourcePoint"/>
+            <mxPoint x="400" y="130" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="diamond" value="" style="startArrow=diamond;endArrow=diamond;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="160" as="sourcePoint"/>
+            <mxPoint x="200" y="160" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="diamond-hollow" value="" style="startArrow=diamond;endArrow=diamond;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="160" as="sourcePoint"/>
+            <mxPoint x="400" y="160" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="diamondThin" value="" style="startArrow=diamondThin;endArrow=diamondThin;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="190" as="sourcePoint"/>
+            <mxPoint x="200" y="190" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="diamondThin-hollow" value="" style="startArrow=diamondThin;endArrow=diamondThin;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="190" as="sourcePoint"/>
+            <mxPoint x="400" y="190" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oval" value="" style="startArrow=oval;endArrow=oval;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="220" as="sourcePoint"/>
+            <mxPoint x="200" y="220" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oval-hollow" value="" style="startArrow=oval;endArrow=oval;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="220" as="sourcePoint"/>
+            <mxPoint x="400" y="220" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="doubleBlock" value="" style="startArrow=doubleBlock;endArrow=doubleBlock;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="250" as="sourcePoint"/>
+            <mxPoint x="200" y="250" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="doubleBlock-hollow" value="" style="startArrow=doubleBlock;endArrow=doubleBlock;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="250" as="sourcePoint"/>
+            <mxPoint x="400" y="250" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="async" value="" style="startArrow=async;endArrow=async;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="280" as="sourcePoint"/>
+            <mxPoint x="200" y="280" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="async-hollow" value="" style="startArrow=async;endArrow=async;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="280" as="sourcePoint"/>
+            <mxPoint x="400" y="280" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="openAsync" value="" style="startArrow=openAsync;endArrow=openAsync;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="310" as="sourcePoint"/>
+            <mxPoint x="200" y="310" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="openAsync-hollow" value="" style="startArrow=openAsync;endArrow=openAsync;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="310" as="sourcePoint"/>
+            <mxPoint x="400" y="310" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="box" value="" style="startArrow=box;endArrow=box;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="340" as="sourcePoint"/>
+            <mxPoint x="200" y="340" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="box-hollow" value="" style="startArrow=box;endArrow=box;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="340" as="sourcePoint"/>
+            <mxPoint x="400" y="340" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="circle" value="" style="startArrow=circle;endArrow=circle;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="370" as="sourcePoint"/>
+            <mxPoint x="200" y="370" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="circle-hollow" value="" style="startArrow=circle;endArrow=circle;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="370" as="sourcePoint"/>
+            <mxPoint x="400" y="370" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="circlePlus" value="" style="startArrow=circlePlus;endArrow=circlePlus;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="400" as="sourcePoint"/>
+            <mxPoint x="200" y="400" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="circlePlus-hollow" value="" style="startArrow=circlePlus;endArrow=circlePlus;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="400" as="sourcePoint"/>
+            <mxPoint x="400" y="400" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="halfCircle" value="" style="startArrow=halfCircle;endArrow=halfCircle;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="430" as="sourcePoint"/>
+            <mxPoint x="200" y="430" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="halfCircle-hollow" value="" style="startArrow=halfCircle;endArrow=halfCircle;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="430" as="sourcePoint"/>
+            <mxPoint x="400" y="430" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dash" value="" style="startArrow=dash;endArrow=dash;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="460" as="sourcePoint"/>
+            <mxPoint x="200" y="460" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dash-hollow" value="" style="startArrow=dash;endArrow=dash;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="460" as="sourcePoint"/>
+            <mxPoint x="400" y="460" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cross" value="" style="startArrow=cross;endArrow=cross;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="490" as="sourcePoint"/>
+            <mxPoint x="200" y="490" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cross-hollow" value="" style="startArrow=cross;endArrow=cross;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="490" as="sourcePoint"/>
+            <mxPoint x="400" y="490" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="baseDash" value="" style="startArrow=baseDash;endArrow=baseDash;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="520" as="sourcePoint"/>
+            <mxPoint x="200" y="520" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="baseDash-hollow" value="" style="startArrow=baseDash;endArrow=baseDash;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="520" as="sourcePoint"/>
+            <mxPoint x="400" y="520" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ERone" value="" style="startArrow=ERone;endArrow=ERone;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="550" as="sourcePoint"/>
+            <mxPoint x="200" y="550" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ERone-hollow" value="" style="startArrow=ERone;endArrow=ERone;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="550" as="sourcePoint"/>
+            <mxPoint x="400" y="550" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ERmandOne" value="" style="startArrow=ERmandOne;endArrow=ERmandOne;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="580" as="sourcePoint"/>
+            <mxPoint x="200" y="580" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ERmandOne-hollow" value="" style="startArrow=ERmandOne;endArrow=ERmandOne;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="580" as="sourcePoint"/>
+            <mxPoint x="400" y="580" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ERmany" value="" style="startArrow=ERmany;endArrow=ERmany;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="610" as="sourcePoint"/>
+            <mxPoint x="200" y="610" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ERmany-hollow" value="" style="startArrow=ERmany;endArrow=ERmany;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="610" as="sourcePoint"/>
+            <mxPoint x="400" y="610" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ERoneToMany" value="" style="startArrow=ERoneToMany;endArrow=ERoneToMany;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="640" as="sourcePoint"/>
+            <mxPoint x="200" y="640" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ERoneToMany-hollow" value="" style="startArrow=ERoneToMany;endArrow=ERoneToMany;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="640" as="sourcePoint"/>
+            <mxPoint x="400" y="640" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ERzeroToOne" value="" style="startArrow=ERzeroToOne;endArrow=ERzeroToOne;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="670" as="sourcePoint"/>
+            <mxPoint x="200" y="670" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ERzeroToOne-hollow" value="" style="startArrow=ERzeroToOne;endArrow=ERzeroToOne;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="670" as="sourcePoint"/>
+            <mxPoint x="400" y="670" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ERzeroToMany" value="" style="startArrow=ERzeroToMany;endArrow=ERzeroToMany;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="700" as="sourcePoint"/>
+            <mxPoint x="200" y="700" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ERzeroToMany-hollow" value="" style="startArrow=ERzeroToMany;endArrow=ERzeroToMany;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="700" as="sourcePoint"/>
+            <mxPoint x="400" y="700" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="manyOptional" value="" style="startArrow=manyOptional;endArrow=manyOptional;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="730" as="sourcePoint"/>
+            <mxPoint x="200" y="730" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="manyOptional-hollow" value="" style="startArrow=manyOptional;endArrow=manyOptional;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="730" as="sourcePoint"/>
+            <mxPoint x="400" y="730" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mermaidExtension" value="" style="startArrow=mermaidExtension;endArrow=mermaidExtension;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="760" as="sourcePoint"/>
+            <mxPoint x="200" y="760" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mermaidExtension-hollow" value="" style="startArrow=mermaidExtension;endArrow=mermaidExtension;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="760" as="sourcePoint"/>
+            <mxPoint x="400" y="760" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mermaidDiamond" value="" style="startArrow=mermaidDiamond;endArrow=mermaidDiamond;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="790" as="sourcePoint"/>
+            <mxPoint x="200" y="790" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mermaidDiamond-hollow" value="" style="startArrow=mermaidDiamond;endArrow=mermaidDiamond;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="790" as="sourcePoint"/>
+            <mxPoint x="400" y="790" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sysMLx" value="" style="startArrow=sysMLx;endArrow=sysMLx;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="820" as="sourcePoint"/>
+            <mxPoint x="200" y="820" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sysMLx-hollow" value="" style="startArrow=sysMLx;endArrow=sysMLx;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="820" as="sourcePoint"/>
+            <mxPoint x="400" y="820" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sysMLPackCont" value="" style="startArrow=sysMLPackCont;endArrow=sysMLPackCont;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="850" as="sourcePoint"/>
+            <mxPoint x="200" y="850" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sysMLPackCont-hollow" value="" style="startArrow=sysMLPackCont;endArrow=sysMLPackCont;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="850" as="sourcePoint"/>
+            <mxPoint x="400" y="850" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sysMLReqInt" value="" style="startArrow=sysMLReqInt;endArrow=sysMLReqInt;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="880" as="sourcePoint"/>
+            <mxPoint x="200" y="880" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sysMLReqInt-hollow" value="" style="startArrow=sysMLReqInt;endArrow=sysMLReqInt;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="880" as="sourcePoint"/>
+            <mxPoint x="400" y="880" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sysMLProvInt" value="" style="startArrow=sysMLProvInt;endArrow=sysMLProvInt;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="910" as="sourcePoint"/>
+            <mxPoint x="200" y="910" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sysMLProvInt-hollow" value="" style="startArrow=sysMLProvInt;endArrow=sysMLProvInt;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="910" as="sourcePoint"/>
+            <mxPoint x="400" y="910" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sysMLLost" value="" style="startArrow=sysMLLost;endArrow=sysMLLost;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="940" as="sourcePoint"/>
+            <mxPoint x="200" y="940" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sysMLLost-hollow" value="" style="startArrow=sysMLLost;endArrow=sysMLLost;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="940" as="sourcePoint"/>
+            <mxPoint x="400" y="940" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sysMLFound" value="" style="startArrow=sysMLFound;endArrow=sysMLFound;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="970" as="sourcePoint"/>
+            <mxPoint x="200" y="970" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sysMLFound-hollow" value="" style="startArrow=sysMLFound;endArrow=sysMLFound;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="970" as="sourcePoint"/>
+            <mxPoint x="400" y="970" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="unknown" value="" style="startArrow=unknown;endArrow=unknown;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="1000" as="sourcePoint"/>
+            <mxPoint x="200" y="1000" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="unknown-hollow" value="" style="startArrow=unknown;endArrow=unknown;startSize=12;endSize=12;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="1000" as="sourcePoint"/>
+            <mxPoint x="400" y="1000" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="default-size" value="" style="startArrow=ERone;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="40" as="sourcePoint"/>
+            <mxPoint x="600" y="40" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="thick" value="" style="startArrow=ERmany;endArrow=block;endFill=0;strokeWidth=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="80" as="sourcePoint"/>
+            <mxPoint x="600" y="80" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="color" value="" style="startArrow=diamondThin;endArrow=ERzeroToOne;startFill=0;startSize=14;strokeColor=#0000FF;opacity=50;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="120" as="sourcePoint"/>
+            <mxPoint x="600" y="120" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dashed" value="" style="startArrow=none;endArrow=block;endFill=0;endSize=12;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="160" as="sourcePoint"/>
+            <mxPoint x="600" y="160" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="up" value="" style="startArrow=ERmany;endArrow=block;endFill=0;endSize=16;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="460" y="320" as="sourcePoint"/>
+            <mxPoint x="460" y="200" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="diagonal" value="" style="startArrow=async;endArrow=async;startSize=14;endSize=14;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="200" as="sourcePoint"/>
+            <mxPoint x="600" y="320" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="elbow" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;endArrow=ERoneToMany;startSize=12;endSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="360" as="sourcePoint"/>
+            <mxPoint x="600" y="460" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="520" y="360"/>
+              <mxPoint x="520" y="460"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="curved" value="" style="curved=1;startArrow=circle;endArrow=diamond;startFill=0;endFill=0;endSize=14;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="500" as="sourcePoint"/>
+            <mxPoint x="600" y="600" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="520" y="500"/>
+              <mxPoint x="520" y="600"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="short" value="" style="startArrow=circlePlus;endArrow=box;startSize=20;endSize=20;startFill=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="660" as="sourcePoint"/>
+            <mxPoint x="470" y="660" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

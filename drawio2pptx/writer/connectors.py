@@ -5,12 +5,13 @@ import math
 from typing import List, Optional, Tuple
 
 from lxml import etree as ET
-from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.enum.shapes import MSO_CONNECTOR
 
-from ..data.lines import map_arrow_type_with_size, map_dash_pattern
+from ..data.lines import is_native_arrow, map_arrow_type_with_size, map_dash_pattern
 from ..geom.units import px_to_emu
 from ..model.intermediate import Arrow, ConnectorElement, Style
 from .connector_shape import set_elbow_geometry
+from .markers import add_marker, find_marker
 from .xml import a, add_fill, set_line
 
 Point = Tuple[float, float]
@@ -22,9 +23,6 @@ _STRAIGHT_TOLERANCE = 0.5
 _THICK_LINE = 2.5
 _LARGE_ARROW = 12.0
 
-# Size (px) of arrowheads in draw.io if the style has none
-_DEFAULT_ARROW_SIZE = 6.0
-
 
 def add_line(shapes, start: Point, end: Point, style: Style):
     """Add a straight line without arrowheads."""
@@ -35,15 +33,12 @@ def add_line(shapes, start: Point, end: Point, style: Style):
 
 def add_connector(shapes, connector: ConnectorElement):
     """Add a native connector, or a freeform if PowerPoint has none with this path."""
-    points = _simplify(connector.points)
-    ends = []
-    for arrow, name in ((connector.start_arrow, "start"), (connector.end_arrow, "end")):
-        ends.append(name if arrow and arrow.type.lower() == "oval" and not arrow.filled else None)
-    trims = [
-        _oval_diameter(arrow, connector.style) / 2 - connector.style.stroke_width / 2 if hollow else 0.0
-        for arrow, hollow in zip((connector.start_arrow, connector.end_arrow), ends)
-    ]
-    path = _trim(_trim(points, trims[0])[::-1], trims[1])[::-1]
+    points, style = _simplify(connector.points), connector.style
+    start, end = connector.start_arrow, connector.end_arrow
+    start_marker = None if start is None or is_native_arrow(start) else find_marker(start, style.stroke_width, True)
+    end_marker = None if end is None or is_native_arrow(end) else find_marker(end, style.stroke_width, False)
+    path = _trim(points, start_marker.cut if start_marker else 0.0)
+    path = _trim(path[::-1], end_marker.cut if end_marker else 0.0)[::-1]
 
     line = shapes.add_connector(MSO_CONNECTOR.STRAIGHT, *map(px_to_emu, (*path[0], *path[-1])))
     if len(points) > 2 and not set_elbow_geometry(line, path, connector.curved):
@@ -51,16 +46,15 @@ def add_connector(shapes, connector: ConnectorElement):
         line = _add_freeform(shapes, path, connector.curved)
     if connector.id:
         line.name = f"drawio2pptx:connector:{connector.id}"
-    _paint(
-        line, connector.style,
-        None if ends[0] else connector.start_arrow, None if ends[1] else connector.end_arrow,
-    )
+    _paint(line, style, start, end)
 
-    # PowerPoint has no hollow ovals at the end of lines, so draw them as shapes
-    for hollow, arrow, center in zip(ends, (connector.start_arrow, connector.end_arrow), (points[0], points[-1])):
-        if hollow:
-            marker = _add_oval(shapes, center, _oval_diameter(arrow, connector.style), connector.style)
-            marker.name = f"drawio2pptx:marker:open-oval:{connector.id}:{hollow}"
+    for side, marker, tip, before in (
+        ("start", start_marker, points[0], points[1]), ("end", end_marker, points[-1], points[-2]),
+    ):
+        length = math.dist(tip, before)
+        if marker and length > 0:
+            direction = ((tip[0] - before[0]) / length, (tip[1] - before[1]) / length)
+            add_marker(shapes, f"drawio2pptx:marker:{connector.id}:{side}", marker, tip, direction, style)
     return line
 
 
@@ -68,29 +62,14 @@ def _paint(line, style: Style, start: Optional[Arrow] = None, end: Optional[Arro
     element = set_line(line, style.stroke, style.stroke_width, style.stroke_opacity, map_dash_pattern(style.dash))
     # The names are those of OOXML: the head is where the line starts
     for tag, arrow in (("headEnd", start), ("tailEnd", end)):
-        if arrow is None:
+        if arrow is None or not is_native_arrow(arrow):
             continue
         size = arrow.size
         if size is None and style.stroke_width >= _THICK_LINE:
             size = _LARGE_ARROW
         look = map_arrow_type_with_size(arrow.type, size)
-        if look:
-            ET.SubElement(element, a(tag), type=look[0], w=look[1], len=look[2])
+        ET.SubElement(element, a(tag), type=look[0], w=look[1], len=look[2])
     line.shadow.inherit = style.has_shadow
-
-
-def _oval_diameter(arrow: Arrow, style: Style) -> float:
-    size = _DEFAULT_ARROW_SIZE if arrow.size is None else arrow.size
-    return max(size, 1.0, 6.0 + style.stroke_width * 1.25)
-
-
-def _add_oval(shapes, center: Point, diameter: float, style: Style):
-    x, y = center[0] - diameter / 2, center[1] - diameter / 2
-    oval = shapes.add_shape(MSO_SHAPE.OVAL, *map(px_to_emu, (x, y, diameter, diameter)))
-    add_fill(oval._element.spPr, None)
-    set_line(oval, style.stroke, style.stroke_width, style.stroke_opacity)
-    oval.shadow.inherit = False
-    return oval
 
 
 def _add_freeform(shapes, points: List[Point], curved: bool):

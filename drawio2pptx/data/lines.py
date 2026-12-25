@@ -3,6 +3,8 @@ Dash patterns and arrowheads of draw.io, and what they are called in PowerPoint
 """
 from typing import Dict, Optional, Tuple
 
+from ..model.intermediate import Arrow
+
 # Dash pattern mapping (draw.io → DrawingML prstDash)
 DASH_PATTERN_MAP: Dict[str, str] = {
     'dashed': 'dash',
@@ -24,23 +26,17 @@ DASH_PATTERN_MAP: Dict[str, str] = {
 
 # Arrow type mapping (draw.io → PowerPoint)
 ARROW_TYPE_MAP: Dict[str, Tuple[str, str, str]] = {
-    # (type, w, len) format. stealth = block arrow
+    # (type, w, len) format. All others are drawn as shapes (see writer/markers.py)
     'classic': ('stealth', 'med', 'med'),
-    'block': ('stealth', 'med', 'med'),
+    'block': ('triangle', 'med', 'med'),
     'classicthin': ('stealth', 'sm', 'sm'),
-    'blockthin': ('stealth', 'sm', 'sm'),
+    'blockthin': ('triangle', 'sm', 'sm'),
     # PowerPoint supports an "arrow" line-end type which corresponds to an open arrow head.
     'open': ('arrow', 'med', 'med'),
     'openthin': ('arrow', 'sm', 'sm'),
     'oval': ('oval', 'med', 'med'),
     'diamond': ('diamond', 'med', 'med'),
     'diamondthin': ('diamond', 'sm', 'sm'),
-    'cross': ('stealth', 'med', 'med'),
-    'crossthin': ('stealth', 'sm', 'sm'),
-    'dash': ('triangle', 'sm', 'sm'),
-    'dashthin': ('triangle', 'sm', 'sm'),
-    'line': ('triangle', 'sm', 'sm'),
-    'linethin': ('triangle', 'sm', 'sm'),
     'none': None,
 }
 
@@ -59,6 +55,16 @@ def map_dash_pattern(drawio_dash: Optional[str]) -> Optional[str]:
         return None
     
     return DASH_PATTERN_MAP.get(drawio_dash.lower(), None)
+
+
+# Arrowheads that look the same whether they are filled or not
+_OPEN_ARROWS = ("open", "openthin")
+
+
+def is_native_arrow(arrow: Arrow) -> bool:
+    """Whether PowerPoint has this arrowhead. It has no hollow ones."""
+    name = arrow.type.lower()
+    return bool(ARROW_TYPE_MAP.get(name)) and (arrow.filled or name in _OPEN_ARROWS)
 
 
 def map_arrow_type(drawio_arrow: Optional[str]) -> Optional[Tuple[str, str, str]]:

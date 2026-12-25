@@ -122,7 +122,7 @@ def test_generated_pptx_respects_endSize_for_filled_oval_arrow(
 def test_generated_pptx_emulates_open_oval_marker_when_startFill_is_zero(
     sample_dir: Path, tmp_path: Path
 ):
-    """Open circle (startArrow=oval, startFill=0) is emulated as oval outline in PPTX."""
+    """Open circle (startArrow=oval, startFill=0) is drawn as a shape in PPTX."""
     sample_path = sample_dir / "sample.drawio"
     out_path = tmp_path / "sample_open_oval_marker.pptx"
 
@@ -131,23 +131,23 @@ def test_generated_pptx_emulates_open_oval_marker_when_startFill_is_zero(
     with zipfile.ZipFile(out_path) as z:
         slide_xml = z.read("ppt/slides/slide1.xml").decode("utf-8", errors="ignore")
 
-    assert "drawio2pptx:marker:open-oval:GStdcLXKth4fSFfuQepI-8:start" in slide_xml
+    assert "drawio2pptx:marker:GStdcLXKth4fSFfuQepI-8:start" in slide_xml
     assert slide_xml.count('type="oval"') == 1
 
-    marker_name = "drawio2pptx:marker:open-oval:GStdcLXKth4fSFfuQepI-8:start"
+    marker_name = "drawio2pptx:marker:GStdcLXKth4fSFfuQepI-8:start"
     assert re.search(
         r'name="' + re.escape(marker_name) + r'".{0,2000}?<a:noFill/>',
         slide_xml,
-    ), "Expected the open-oval marker shape to have <a:noFill/>"
+    ), "Expected the hollow oval marker shape to have <a:noFill/>"
 
     m = re.search(
         r'name="' + re.escape(marker_name) + r'"[\s\S]*?<a:ext cx="(\d+)" cy="(\d+)"',
         slide_xml,
     )
-    assert m, "Expected to find open-oval marker shape extents in slide XML"
+    assert m, "Expected to find hollow oval marker shape extents in slide XML"
     cx, cy = int(m.group(1)), int(m.group(2))
-    assert abs(cx - 69056) <= 20
-    assert abs(cy - 69056) <= 20
+    assert abs(cx - 57150) <= 20
+    assert abs(cy - 57150) <= 20
 
 
 # ---- z-order: connectors behind node shapes ----
