@@ -4,9 +4,9 @@ from pathlib import Path
 from typing import List, Optional, Union
 
 from .config import ConversionConfig, default_config
-from .io.drawio_loader import DrawIOLoader
-from .io.pptx_writer import PPTXWriter
+from .loader import DrawIOLoader
 from .logger import ConversionLogger
+from .writer import PPTXWriter
 
 PathLike = Union[str, "os.PathLike[str]"]
 
@@ -20,20 +20,16 @@ def create_presentation(source: PathLike, config: ConversionConfig, logger: Conv
     path = Path(source)
     if not path.is_file():
         raise FileNotFoundError(f"Input file not found: {path}")
-    loader = DrawIOLoader(logger=logger, config=config)
-    diagrams = loader.load_file(path)
-    if not diagrams:
+    pages = DrawIOLoader(logger=logger, config=config).load(path)
+    if not pages:
         raise NoDiagramError("No diagrams found in file")
-    pages = [loader.extract_elements(diagram) for diagram in diagrams]
 
     # PowerPoint has one slide size per file, so use one that fits every page
-    slide_sizes = [size for size in map(loader.extract_slide_size, diagrams, pages) if size[0] and size[1]]
-    slide_size = tuple(map(max, zip(*slide_sizes))) if slide_sizes else (None, None)
-
+    sizes = [(page.width, page.height) for page in pages if page.width and page.height]
     writer = PPTXWriter(logger=logger, config=config)
-    presentation, blank_layout = writer.create_presentation(slide_size)
-    for elements in pages:
-        writer.add_slide(presentation, blank_layout, elements)
+    presentation, layout = writer.create_presentation(tuple(map(max, zip(*sizes))) if sizes else None)
+    for page in pages:
+        writer.add_slide(presentation, layout, page.elements)
     return presentation
 
 

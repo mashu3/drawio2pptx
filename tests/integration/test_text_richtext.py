@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from drawio2pptx.io.drawio_loader import DrawIOLoader
-from drawio2pptx.io.pptx_writer import PPTXWriter
+from drawio2pptx import convert
+from drawio2pptx.loader import DrawIOLoader
 
 
 def test_timeline3_richtext_heading_is_preserved(sample_dir: Path, tmp_path: Path) -> None:
@@ -21,14 +21,7 @@ def test_timeline3_richtext_heading_is_preserved(sample_dir: Path, tmp_path: Pat
 
     out_path = tmp_path / "timeline3_richtext_heading.pptx"
 
-    loader = DrawIOLoader()
-    diagrams = loader.load_file(sample_path)
-    page_size = loader.extract_page_size(diagrams[0])
-    writer = PPTXWriter()
-    prs, blank_layout = writer.create_presentation(page_size)
-    elements = loader.extract_elements(diagrams[0])
-    writer.add_slide(prs, blank_layout, elements)
-    prs.save(out_path)
+    convert(sample_path, out_path)
 
     with zipfile.ZipFile(out_path) as z:
         slide_xml = z.read("ppt/slides/slide1.xml").decode("utf-8", errors="ignore")
@@ -58,5 +51,5 @@ def test_timeline3_richtext_heading_is_preserved(sample_dir: Path, tmp_path: Pat
     ("&nbsp;Title", "rounded=0", "&nbsp;Title"),
 ])
 def test_html_entities_in_labels(value, style, expected):
-    paragraphs = DrawIOLoader()._extract_text(value, None, style)
+    paragraphs = DrawIOLoader().shape_reader.text_reader.extract_text(value, None, style)
     assert "".join(run.text for p in paragraphs for run in p.runs) == expected

@@ -11,12 +11,9 @@ from typing import Callable, Dict, List, Mapping, Optional, Tuple
 from lxml import etree as ET
 from PIL import Image, ImageChops, ImageColor, ImageDraw
 
-from ..model.intermediate import VectorPart
+from ..data.shapes import style_number
+from ..model.intermediate import SHAPE_FILL, SHAPE_STROKE, VectorPart
 from .winding import flatten, split_for_even_odd
-
-# Colors that refer to the shape's own style; the writer resolves them.
-SHAPE_FILL = "shape-fill"
-SHAPE_STROKE = "shape-stroke"
 
 FindStencil = Callable[[Optional[str]], Optional[ET._Element]]
 _DIRECTION_ANGLE = {"south": 90, "west": 180, "north": 270}
@@ -27,13 +24,6 @@ _MASK_SIZE = 256
 def _number(element: ET._Element, name: str, default: float = 0.0) -> float:
     try:
         return float(element.get(name))
-    except (TypeError, ValueError):
-        return default
-
-
-def style_number(style: Mapping[str, str], name: str, default: float) -> float:
-    try:
-        return float(style.get(name))
     except (TypeError, ValueError):
         return default
 

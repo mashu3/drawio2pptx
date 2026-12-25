@@ -5,22 +5,21 @@ import re
 from typing import Optional
 
 from PIL import ImageColor
-from pptx.dml.color import RGBColor
 
 
 class ColorParser:
-    """Convert draw.io color strings to RGBColor"""
+    """Convert draw.io color strings to RRGGBB"""
     
     @staticmethod
-    def parse(color_str: Optional[str]) -> Optional[RGBColor]:
+    def parse(color_str: Optional[str]) -> Optional[str]:
         """
-        Convert draw.io color string to RGBColor
+        Convert draw.io color string to RRGGBB
         
         Args:
             color_str: Color string (#RRGGBB, #RGB, rgb(r,g,b), light-dark(...), etc.)
         
         Returns:
-            RGBColor object, or None
+            Color as RRGGBB, or None
         """
         if not color_str:
             return None
@@ -59,26 +58,17 @@ class ColorParser:
         if hex_match:
             hex_val = hex_match.group(1)
             if len(hex_val) == 3:
-                # Expand short form (#RGB)
-                r = int(hex_val[0] * 2, 16)
-                g = int(hex_val[1] * 2, 16)
-                b = int(hex_val[2] * 2, 16)
-            else:
-                r = int(hex_val[0:2], 16)
-                g = int(hex_val[2:4], 16)
-                b = int(hex_val[4:6], 16)
-            return RGBColor(r, g, b)
+                hex_val = "".join(digit * 2 for digit in hex_val)
+            return hex_val.upper()
         
         # rgb(r, g, b) format
         rgb_match = re.match(r'^rgb\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$', color_str)
         if rgb_match:
-            r = int(rgb_match.group(1))
-            g = int(rgb_match.group(2))
-            b = int(rgb_match.group(3))
-            return RGBColor(r, g, b)
+            red, green, blue = (min(int(value), 255) for value in rgb_match.groups())
+            return f"{red:02X}{green:02X}{blue:02X}"
         
         # CSS color names
         if color_str.lower() in ImageColor.colormap:
-            return RGBColor(*ImageColor.getrgb(color_str))
+            return "%02X%02X%02X" % ImageColor.getrgb(color_str)[:3]
         
         return None

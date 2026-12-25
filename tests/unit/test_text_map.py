@@ -1,8 +1,7 @@
 """Test module for text mapping"""
 
 import pytest
-from pptx.dml.color import RGBColor
-from drawio2pptx.mapping.text_map import (
+from drawio2pptx.loader.html_text import (
     html_to_paragraphs,
     _parse_font_size,
 )
@@ -30,7 +29,7 @@ def test_html_to_paragraphs_plain_text():
 
 def test_html_to_paragraphs_with_defaults():
     """Test html_to_paragraphs with default values"""
-    default_color = RGBColor(255, 0, 0)
+    default_color = "FF0000"
     result = html_to_paragraphs("Hello", default_font_color=default_color,
                                default_font_family="Arial", default_font_size=12.0)
     assert len(result) == 1
@@ -208,7 +207,7 @@ def test_html_to_paragraphs_exception_fallback_to_plain_text() -> None:
     """On parse exception, fallback to plain text."""
     from unittest.mock import patch
     html = "Fallback content"
-    with patch("drawio2pptx.mapping.text_map.lxml_html.fromstring", side_effect=ValueError("parse error")):
+    with patch("drawio2pptx.loader.html_text.lxml_html.fromstring", side_effect=ValueError("parse error")):
         result = html_to_paragraphs(html, default_font_size=12.0)
     assert len(result) == 1
     assert len(result[0].runs) == 1
@@ -357,7 +356,7 @@ def test_html_to_paragraphs_inline_element_with_tail() -> None:
 def test_html_to_paragraphs_exception_empty_html_returns_empty_list() -> None:
     """Exception path with empty html_text returns [] (214)."""
     from unittest.mock import patch
-    with patch("drawio2pptx.mapping.text_map.lxml_html.fromstring", side_effect=ValueError()):
+    with patch("drawio2pptx.loader.html_text.lxml_html.fromstring", side_effect=ValueError()):
         result = html_to_paragraphs("")
     assert result == []
 

@@ -3,10 +3,9 @@
 from drawio2pptx.config import (
     ConversionConfig,
     default_config,
-    DASH_PATTERN_MAP,
-    ARROW_TYPE_MAP,
-    PARALLELOGRAM_SKEW,
 )
+from drawio2pptx.data.lines import ARROW_TYPE_MAP, DASH_PATTERN_MAP
+from drawio2pptx.data.shapes import PARALLELOGRAM_SKEW
 
 
 def test_conversion_config_default():

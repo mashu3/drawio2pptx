@@ -1,10 +1,48 @@
 """
-Style mapping module
-
-Maps draw.io styles such as dash patterns and arrows to PowerPoint format
+Dash patterns and arrowheads of draw.io, and what they are called in PowerPoint
 """
-from typing import Optional, Tuple
-from ..config import DASH_PATTERN_MAP, ARROW_TYPE_MAP
+from typing import Dict, Optional, Tuple
+
+# Dash pattern mapping (draw.io → DrawingML prstDash)
+DASH_PATTERN_MAP: Dict[str, str] = {
+    'dashed': 'dash',
+    'dash': 'dash',
+    'dotted': 'dot',
+    'dot': 'dot',
+    'dashDot': 'dashDot',
+    'dashdot': 'dashDot',
+    'dashDotDot': 'lgDashDotDot',
+    'dashdotdot': 'lgDashDotDot',
+    'longDash': 'lgDash',
+    'longdash': 'lgDash',
+    'longDashDot': 'lgDashDot',
+    'longdashdot': 'lgDashDot',
+    'solid': 'solid',
+    'none': 'solid',
+}
+
+
+# Arrow type mapping (draw.io → PowerPoint)
+ARROW_TYPE_MAP: Dict[str, Tuple[str, str, str]] = {
+    # (type, w, len) format. stealth = block arrow
+    'classic': ('stealth', 'med', 'med'),
+    'block': ('stealth', 'med', 'med'),
+    'classicthin': ('stealth', 'sm', 'sm'),
+    'blockthin': ('stealth', 'sm', 'sm'),
+    # PowerPoint supports an "arrow" line-end type which corresponds to an open arrow head.
+    'open': ('arrow', 'med', 'med'),
+    'openthin': ('arrow', 'sm', 'sm'),
+    'oval': ('oval', 'med', 'med'),
+    'diamond': ('diamond', 'med', 'med'),
+    'diamondthin': ('diamond', 'sm', 'sm'),
+    'cross': ('stealth', 'med', 'med'),
+    'crossthin': ('stealth', 'sm', 'sm'),
+    'dash': ('triangle', 'sm', 'sm'),
+    'dashthin': ('triangle', 'sm', 'sm'),
+    'line': ('triangle', 'sm', 'sm'),
+    'linethin': ('triangle', 'sm', 'sm'),
+    'none': None,
+}
 
 
 def map_dash_pattern(drawio_dash: Optional[str]) -> Optional[str]:

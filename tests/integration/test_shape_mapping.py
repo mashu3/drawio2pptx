@@ -9,8 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from drawio2pptx.io.drawio_loader import DrawIOLoader
-from drawio2pptx.io.pptx_writer import PPTXWriter
+from drawio2pptx import convert
 
 
 def test_cylinder_and_document_are_emitted_as_preset_shapes(
@@ -20,14 +19,7 @@ def test_cylinder_and_document_are_emitted_as_preset_shapes(
     sample_path = sample_dir / "sample.drawio"
     out_path = tmp_path / "sample_cylinder_document.pptx"
 
-    loader = DrawIOLoader()
-    diagrams = loader.load_file(sample_path)
-    page_size = loader.extract_page_size(diagrams[0])
-    writer = PPTXWriter()
-    prs, blank_layout = writer.create_presentation(page_size)
-    elements = loader.extract_elements(diagrams[0])
-    writer.add_slide(prs, blank_layout, elements)
-    prs.save(out_path)
+    convert(sample_path, out_path)
 
     with zipfile.ZipFile(out_path) as z:
         slide_xml = z.read("ppt/slides/slide1.xml").decode("utf-8", errors="ignore")
@@ -56,14 +48,7 @@ def test_tape_and_datastorage_are_emitted_as_preset_shapes(
     sample_path = sample_dir / "sample.drawio"
     out_path = tmp_path / "sample_tape_datastorage.pptx"
 
-    loader = DrawIOLoader()
-    diagrams = loader.load_file(sample_path)
-    page_size = loader.extract_page_size(diagrams[0])
-    writer = PPTXWriter()
-    prs, blank_layout = writer.create_presentation(page_size)
-    elements = loader.extract_elements(diagrams[0])
-    writer.add_slide(prs, blank_layout, elements)
-    prs.save(out_path)
+    convert(sample_path, out_path)
 
     with zipfile.ZipFile(out_path) as z:
         slide_xml = z.read("ppt/slides/slide1.xml").decode("utf-8", errors="ignore")
@@ -93,14 +78,7 @@ def test_offpage_connector_is_emitted_as_preset_shape_and_flipV_is_applied(
 
     out_path = tmp_path / "timeline3_offpage_connector.pptx"
 
-    loader = DrawIOLoader()
-    diagrams = loader.load_file(sample_path)
-    page_size = loader.extract_page_size(diagrams[0])
-    writer = PPTXWriter()
-    prs, blank_layout = writer.create_presentation(page_size)
-    elements = loader.extract_elements(diagrams[0])
-    writer.add_slide(prs, blank_layout, elements)
-    prs.save(out_path)
+    convert(sample_path, out_path)
 
     with zipfile.ZipFile(out_path) as z:
         slide_xml = z.read("ppt/slides/slide1.xml").decode("utf-8", errors="ignore")

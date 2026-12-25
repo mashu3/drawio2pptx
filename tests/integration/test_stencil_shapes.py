@@ -3,8 +3,8 @@ import pytest
 from pptx import Presentation
 
 from drawio2pptx.config import ConversionConfig
-from drawio2pptx.io.drawio_loader import DrawIOLoader
-from drawio2pptx.io.pptx_writer import PPTXWriter
+from drawio2pptx.loader import DrawIOLoader
+from drawio2pptx.writer import PPTXWriter
 from drawio2pptx.logger import ConversionLogger
 from drawio2pptx.stencil import library as library_module
 from tests.stencil_data import bundle
@@ -30,10 +30,10 @@ def convert(tmp_path, monkeypatch):
         )
         logger = ConversionLogger(config=config)
         loader = DrawIOLoader(logger=logger, config=config)
-        diagram = loader.load_file(source)[0]
+        page = loader.load(source)[0]
         writer = PPTXWriter(logger=logger, config=config)
-        presentation, blank = writer.create_presentation(loader.extract_page_size(diagram))
-        writer.add_slide(presentation, blank, loader.extract_elements(diagram))
+        presentation, blank = writer.create_presentation((page.width, page.height))
+        writer.add_slide(presentation, blank, page.elements)
         presentation.save(target)
         run.logger = logger
         return list(Presentation(target).slides[0].shapes)

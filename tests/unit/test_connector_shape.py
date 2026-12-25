@@ -8,7 +8,7 @@ from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.util import Emu
 
 from drawio2pptx.geom.units import px_to_emu
-from drawio2pptx.io.connector_shape import attach_connector, set_elbow_geometry
+from drawio2pptx.writer.connector_shape import attach_connector, set_elbow_geometry
 
 
 @pytest.fixture

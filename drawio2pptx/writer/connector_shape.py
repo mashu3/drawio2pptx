@@ -8,9 +8,8 @@ from typing import List, Tuple
 from lxml import etree as ET
 
 from ..geom.units import px_to_emu
+from .xml import a, p
 
-_NS_A = "http://schemas.openxmlformats.org/drawingml/2006/main"
-_NS_P = "http://schemas.openxmlformats.org/presentationml/2006/main"
 
 Point = Tuple[float, float]
 
@@ -40,10 +39,6 @@ _SITES = {
     "star8": ((1, 0.5), (0.85, 0.85), (0.5, 1), (0.15, 0.85), (0, 0.5), (0.15, 0.15), (0.5, 0), (0.85, 0.15)),
     "triangle": ((0.5, 0), (0.25, 0.5), (0, 1), (0.5, 1), (1, 1), (0.75, 0.5)),
 }
-
-
-def _a(tag: str) -> str:
-    return f"{{{_NS_A}}}{tag}"
 
 
 def set_elbow_geometry(connector, points: List[Point], curved: bool) -> bool:
@@ -83,7 +78,7 @@ def set_elbow_geometry(connector, points: List[Point], curved: bool) -> bool:
 
     center_x, center_y = (start[0] + end[0]) / 2, (start[1] + end[1]) / 2
     properties = connector._element.spPr
-    transform = properties.find(_a("xfrm"))
+    transform = properties.find(a("xfrm"))
     transform.attrib.clear()
     if not starts_horizontal:
         transform.set("rot", "5400000")
@@ -91,27 +86,27 @@ def set_elbow_geometry(connector, points: List[Point], curved: bool) -> bool:
         transform.set("flipH", "1")
     if flip_across:
         transform.set("flipV", "1")
-    transform.find(_a("off")).set("x", str(round(center_x - width / 2)))
-    transform.find(_a("off")).set("y", str(round(center_y - height / 2)))
-    transform.find(_a("ext")).set("cx", str(width))
-    transform.find(_a("ext")).set("cy", str(height))
+    transform.find(a("off")).set("x", str(round(center_x - width / 2)))
+    transform.find(a("off")).set("y", str(round(center_y - height / 2)))
+    transform.find(a("ext")).set("cx", str(width))
+    transform.find(a("ext")).set("cy", str(height))
 
-    geometry = properties.find(_a("prstGeom"))
+    geometry = properties.find(a("prstGeom"))
     geometry.set("prst", f"{'curved' if curved else 'bent'}Connector{segments}")
-    values = geometry.find(_a("avLst"))
+    values = geometry.find(a("avLst"))
     if values is None:
-        values = ET.SubElement(geometry, _a("avLst"))
+        values = ET.SubElement(geometry, a("avLst"))
     for index, value in enumerate(adjustments, 1):
-        ET.SubElement(values, _a("gd"), name=f"adj{index}", fmla=f"val {value}")
+        ET.SubElement(values, a("gd"), name=f"adj{index}", fmla=f"val {value}")
     return True
 
 
 def _connection_sites(shape) -> List[Point]:
     """Positions (EMU) of the connection sites of a python-pptx shape, by index."""
     properties = shape._element.spPr
-    preset = properties.find(_a("prstGeom"))
+    preset = properties.find(a("prstGeom"))
     sites = _SITES.get(preset.get("prst"), _FOUR_SIDES) if preset is not None else _FOUR_SIDES
-    transform = properties.find(_a("xfrm"))
+    transform = properties.find(a("xfrm"))
     angle = math.radians(shape.rotation)
     positions = []
     for x, y in sites:
@@ -129,10 +124,10 @@ def attach_connector(connector, points: List[Point], source, target) -> None:
     Attach the ends of a python-pptx connector to the nearest connection sites of two shapes
     (None leaves an end free). The path does not change until a shape is moved.
     """
-    properties = connector._element.find(f"{{{_NS_P}}}nvCxnSpPr/{{{_NS_P}}}cNvCxnSpPr")
+    properties = connector._element.find(f"{p('nvCxnSpPr')}/{p('cNvCxnSpPr')}")
     for tag, shape, (x, y) in (("stCxn", source, points[0]), ("endCxn", target, points[-1])):
         if shape is None:
             continue
         end = (px_to_emu(x), px_to_emu(y))
         distances = [math.dist(end, site) for site in _connection_sites(shape)]
-        ET.SubElement(properties, _a(tag), id=str(shape.shape_id), idx=str(distances.index(min(distances))))
+        ET.SubElement(properties, a(tag), id=str(shape.shape_id), idx=str(distances.index(min(distances))))

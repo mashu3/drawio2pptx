@@ -8,6 +8,8 @@ from typing import Mapping, Optional, Sequence
 
 from lxml import etree as ET
 
+from ..data.shapes import shape_size
+
 _TRIANGLE = """<shape w="100" h="100" strokewidth="inherit"><background><path>
     <move x="0" y="0"/><line x="100" y="50"/><line x="0" y="100"/><close/>
 </path></background><foreground><fillstroke/></foreground></shape>"""
@@ -37,16 +39,12 @@ _UML_FRAME = """<shape w="{w}" h="{h}" strokewidth="inherit"><background>{body}<
 _SHAPES = {"triangle": _TRIANGLE, "actor": _ACTOR, "note": _NOTE}
 
 
-def _number(style: Mapping[str, str], key: str, default: float, most: float) -> float:
-    try:
-        value = float(style.get(key, default))
-    except ValueError:
-        value = default
-    return max(0.0, min(most, value))
+def _size(shape_type: str, style: Mapping[str, str], key: str, most: float) -> float:
+    return max(0.0, min(most, shape_size(shape_type, style, key)))
 
 
 def _uml_frame(style: Mapping[str, str], w: float, h: float) -> str:
-    tag_w, tag_h = _number(style, "width", 60, w), _number(style, "height", 30, h)
+    tag_w, tag_h = _size("umlframe", style, "width", w), _size("umlframe", style, "height", h)
     color = style.get("swimlaneFillColor", "")
     body = ""
     if re.fullmatch("#[0-9A-Fa-f]{6}", color):
@@ -100,7 +98,7 @@ def has_symbol(name: str) -> bool:
 
 def _uml_lifeline(style: Mapping[str, str], w: float, h: float) -> str:
     """A box or symbol with a line from its bottom to the end of the shape."""
-    size = _number(style, "size", 40, h)
+    size = _size("umllifeline", style, "size", h)
     symbol = _SYMBOLS.get(style.get("participant", "").lower())
     box = "roundrect" if style.get("rounded") == "1" else "rect"
     head = symbol(w, size) if symbol else f'<{box} x="0" y="0" w="{w}" h="{size}"/><fillstroke/>'
@@ -127,5 +125,5 @@ def basic_shape(name: str, style: Mapping[str, str], w: float, h: float) -> Opti
     source = _SHAPES.get(name)
     if source is None:
         return None
-    size = _number(style, "size", 30, min(w, h))
+    size = _size("note", style, "size", min(w, h))
     return ET.fromstring(source.format(w=w, h=h, s=size, x=w - size))

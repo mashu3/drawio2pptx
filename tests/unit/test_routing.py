@@ -5,10 +5,9 @@ Paths of connectors. The expected paths are the ones that draw.io itself draws
 import pytest
 from lxml import etree as ET
 
-from drawio2pptx.geom.perimeter import anchor_point, perimeter_point
+from drawio2pptx.geom.perimeter import Outline, Rect, anchor_point, perimeter_point
 from drawio2pptx.geom.routing import tidy
-from drawio2pptx.io.drawio_loader import DrawIOLoader
-from drawio2pptx.model.intermediate import ShapeElement
+from drawio2pptx.loader import DrawIOLoader
 
 ELBOW = "edgeStyle=elbowEdgeStyle;"
 VERTICAL = "edgeStyle=elbowEdgeStyle;elbow=vertical;"
@@ -32,7 +31,7 @@ def path(style, source=(0, 0, 120, 60), target=(300, 240, 100, 40), waypoints=()
     cell.append(ET.fromstring(
         f'<mxGeometry relative="1" as="geometry">{ends}<Array as="points">{points}</Array></mxGeometry>'
     ))
-    elements = {e.id: e for e in DrawIOLoader().extract_elements(root)}
+    elements = {e.id: e for e in DrawIOLoader().extract_page(root).elements}
     # A diagram that leaves the page on the left or at the top is moved, so count from the source
     left, top = elements["source"].x - source[0], elements["source"].y - source[1]
     return [(round(x - left, 1), round(y - top, 1)) for x, y in elements["edge"].points]
@@ -109,12 +108,12 @@ def test_tidy_drops_points_that_change_nothing():
     ("triangle", {"flipH": "1"}, (-300, 50), False, (0, 50)),
 ])
 def test_perimeter_point(shape_type, style, towards, orthogonal, expected):
-    shape = ShapeElement(x=0, y=0, w=100, h=100, shape_type=shape_type, style_values=style)
+    shape = Outline(Rect(0, 0, 100, 100), shape_type, style)
     assert perimeter_point(shape, towards, orthogonal) == pytest.approx(expected)
 
 
 def test_perimeter_point_of_a_rotated_shape():
-    shape = ShapeElement(x=0, y=0, w=100, h=40, style_values={"rotation": "90"})
+    shape = Outline(Rect(0, 0, 100, 40), style={"rotation": "90"})
     assert perimeter_point(shape, (50, 300)) == pytest.approx((50, 70))
 
 
@@ -123,12 +122,12 @@ def test_perimeter_point_of_a_rotated_shape():
     ("north", (1, 0.5), (50, 0)), ("south", (1, 0.5), (50, 100)), ("west", (1, 0.5), (0, 50)),
 ])
 def test_anchor_points_turn_with_a_triangle(direction, rel, expected):
-    triangle = ShapeElement(x=0, y=0, w=100, h=100, shape_type="triangle", style_values={"direction": direction})
+    triangle = Outline(Rect(0, 0, 100, 100), "triangle", {"direction": direction})
     assert anchor_point(triangle, *rel) == pytest.approx(expected)
 
 
 def test_anchor_point_offset_and_off_the_outline():
-    shape = ShapeElement(x=10, y=20, w=100, h=50)
+    shape = Outline(Rect(10, 20, 100, 50))
     assert anchor_point(shape, 0.25, 0.4, on_outline=False) == pytest.approx((35, 40))
     assert anchor_point(shape, 0.5, 1, dx=2, dy=3, on_outline=False) == pytest.approx((62, 73))
     assert anchor_point(shape, 0, 0.5) == pytest.approx((10, 45))

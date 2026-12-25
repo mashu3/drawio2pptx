@@ -7,26 +7,26 @@ from PIL import Image
 from pptx.enum.shapes import MSO_SHAPE_TYPE
 
 from drawio2pptx.config import ConversionConfig, default_config
-from drawio2pptx.io.drawio_loader import DrawIOLoader
-from drawio2pptx.io.pptx_writer import PPTXWriter
+from drawio2pptx.loader import DrawIOLoader
+from drawio2pptx.writer import PPTXWriter
 from drawio2pptx.logger import ConversionLogger
-from drawio2pptx.model.intermediate import ImageData, ShapeElement
+from drawio2pptx.model.intermediate import Picture, ShapeElement
 
 
-@pytest.mark.parametrize("image, source", [
-    (ImageData(file_path="/nonexistent/icon.png"), "/nonexistent/icon.png"),
-    (ImageData(data_uri="data:image/svg+xml,broken"), "data:image/svg+xml,broken..."),
+@pytest.mark.parametrize("image, name", [
+    ("/nonexistent/icon.png", "/nonexistent/icon.png"),
+    ("data:image/svg+xml,broken", "data:image/svg+xml,broken..."),
 ])
-def test_failed_image_is_reported(image, source):
+def test_failed_image_is_reported(image, name):
     logger = ConversionLogger()
     writer = PPTXWriter(logger=logger)
     presentation, blank = writer.create_presentation((100, 100))
-    shape = ShapeElement(id="v", x=0, y=0, w=50, h=50, shape_type="image", image=image)
+    shape = ShapeElement(id="v", w=50, h=50, picture=Picture(image, w=50, h=50))
     writer.add_slide(presentation, blank, [shape])
 
     (warning,) = logger.get_warnings()
     assert (warning.element_id, warning.warning_type) == ("v", "image_failed")
-    assert warning.message.endswith(source)
+    assert warning.message.endswith(name)
 
 
 def test_logger_accepts_plain_warnings(caplog):
@@ -57,7 +57,7 @@ def convert_image(path):
     logger = ConversionLogger()
     writer = PPTXWriter(logger=logger)
     presentation, blank = writer.create_presentation((100, 100))
-    writer.add_slide(presentation, blank, DrawIOLoader(logger=logger).extract_elements(root))
+    writer.add_slide(presentation, blank, DrawIOLoader(logger=logger).extract_page(root).elements)
     return logger.get_warnings()
 
 
@@ -93,7 +93,7 @@ def test_each_conversion_has_its_own_settings(monkeypatch, tmp_path):
     """The settings of a writer apply to its images, and do not change those of another one."""
     svg = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><rect width="9" height="9"/></svg>'
     monkeypatch.setattr("urllib.request.urlopen", lambda *args, **options: io.BytesIO(svg))
-    shape = ShapeElement(id="v", w=200, h=200, shape_type="image", image=ImageData(file_path="https://example.com/a.svg"))
+    shape = ShapeElement(id="v", w=200, h=200, picture=Picture("https://example.com/a.svg", w=200, h=200))
     before = ConversionConfig(**vars(default_config))
 
     def convert(name, **settings):

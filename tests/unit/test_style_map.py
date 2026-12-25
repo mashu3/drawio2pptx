@@ -1,6 +1,6 @@
 """Test module for style mapping"""
 
-from drawio2pptx.mapping.style_map import (
+from drawio2pptx.data.lines import (
     map_dash_pattern,
     map_arrow_type,
     map_arrow_size_px_to_pptx,

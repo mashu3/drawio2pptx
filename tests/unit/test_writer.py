@@ -3,15 +3,13 @@ Unit tests for pptx_writer: create_presentation, add_slide with Shape/Connector/
 """
 from __future__ import annotations
 
-from pptx.dml.color import RGBColor
-
-from drawio2pptx.io.pptx_writer import PPTXWriter
+from drawio2pptx.writer import PPTXWriter
 from drawio2pptx.model.intermediate import (
     ShapeElement,
     ConnectorElement,
     TextElement,
     Style,
-    Transform,
+    Label,
     TextParagraph,
     TextRun,
 )
@@ -48,8 +46,7 @@ def test_add_slide_shape_element() -> None:
         y=50.0,
         w=100.0,
         h=60.0,
-        shape_type="rectangle",
-        style=Style(fill="default"),
+        style=Style(fill="FFFFFF"),
     )
     writer.add_slide(prs, layout, [shape])
     assert len(prs.slides) == 1
@@ -57,7 +54,7 @@ def test_add_slide_shape_element() -> None:
 
 
 def test_add_slide_shape_zero_size_not_added() -> None:
-    """Shape with w<=0 or h<=0 is not added (early return in _add_shape)."""
+    """Shape with w<=0 or h<=0 is not added ."""
     writer = PPTXWriter()
     prs, layout = writer.create_presentation((800.0, 600.0))
     shape = ShapeElement(
@@ -66,8 +63,7 @@ def test_add_slide_shape_zero_size_not_added() -> None:
         y=50.0,
         w=0.0,
         h=60.0,
-        shape_type="rectangle",
-        style=Style(fill="default"),
+        style=Style(fill="FFFFFF"),
     )
     writer.add_slide(prs, layout, [shape])
     # No shape should be added (zero width)
@@ -77,7 +73,7 @@ def test_add_slide_shape_zero_size_not_added() -> None:
 
 
 def test_add_slide_line_shape() -> None:
-    """Line shape uses _add_line_shape path."""
+    """A line shape is a line."""
     writer = PPTXWriter()
     prs, layout = writer.create_presentation((800.0, 600.0))
     shape = ShapeElement(
@@ -86,15 +82,15 @@ def test_add_slide_line_shape() -> None:
         y=10.0,
         w=200.0,
         h=2.0,
-        shape_type="line",
-        style=Style(stroke=RGBColor(0, 0, 0)),
+        preset="line",
+        style=Style(stroke="000000"),
     )
     writer.add_slide(prs, layout, [shape])
     assert len(prs.slides[0].shapes) >= 1
 
 
 def test_add_slide_rounded_rectangle() -> None:
-    """Shape with corner_radius uses ROUNDED_RECTANGLE."""
+    """A rounded rectangle."""
     writer = PPTXWriter()
     prs, layout = writer.create_presentation((800.0, 600.0))
     shape = ShapeElement(
@@ -103,8 +99,8 @@ def test_add_slide_rounded_rectangle() -> None:
         y=50.0,
         w=100.0,
         h=60.0,
-        shape_type="rectangle",
-        style=Style(fill="default", corner_radius=10.0),
+        preset="roundRect",
+        style=Style(fill="FFFFFF"),
     )
     writer.add_slide(prs, layout, [shape])
     assert len(prs.slides[0].shapes) >= 1
@@ -119,8 +115,7 @@ def test_add_slide_connector_element() -> None:
         source_id="s0",
         target_id="s1",
         points=[(100.0, 100.0), (200.0, 150.0)],
-        edge_style="straight",
-        style=Style(stroke=RGBColor(0, 0, 0)),
+        style=Style(stroke="000000"),
     )
     writer.add_slide(prs, layout, [conn])
     slide = prs.slides[0]
@@ -129,16 +124,14 @@ def test_add_slide_connector_element() -> None:
 
 
 def test_add_slide_text_element() -> None:
-    """Standalone TextElement is added via _add_text."""
+    """Standalone TextElement is added as a text box."""
     writer = PPTXWriter()
     prs, layout = writer.create_presentation((800.0, 600.0))
     text_el = TextElement(
         id="t1",
         x=50.0,
         y=50.0,
-        w=200.0,
-        h=30.0,
-        text=[TextParagraph(runs=[TextRun(text="Hello")])],
+        label=Label([TextParagraph(runs=[TextRun(text="Hello")])], w=200.0, h=30.0, inside=False),
     )
     writer.add_slide(prs, layout, [text_el])
     assert len(prs.slides[0].shapes) >= 1
@@ -154,15 +147,14 @@ def test_add_slide_shape_with_fill_rgb() -> None:
         y=50.0,
         w=80.0,
         h=50.0,
-        shape_type="rectangle",
-        style=Style(fill=RGBColor(255, 0, 0)),
+        style=Style(fill="FF0000"),
     )
     writer.add_slide(prs, layout, [shape])
     assert len(prs.slides[0].shapes) >= 1
 
 
 def test_add_slide_shape_no_stroke() -> None:
-    """Shape with no_stroke disables line."""
+    """Shape without a stroke."""
     writer = PPTXWriter()
     prs, layout = writer.create_presentation((800.0, 600.0))
     shape = ShapeElement(
@@ -171,8 +163,7 @@ def test_add_slide_shape_no_stroke() -> None:
         y=50.0,
         w=80.0,
         h=50.0,
-        shape_type="rectangle",
-        style=Style(fill="default", no_stroke=True),
+        style=Style(fill="FFFFFF"),
     )
     writer.add_slide(prs, layout, [shape])
     assert len(prs.slides[0].shapes) >= 1
@@ -188,8 +179,7 @@ def test_add_slide_shape_has_shadow() -> None:
         y=50.0,
         w=80.0,
         h=50.0,
-        shape_type="rectangle",
-        style=Style(fill="default", has_shadow=True),
+        style=Style(fill="FFFFFF", has_shadow=True),
     )
     writer.add_slide(prs, layout, [shape])
     assert len(prs.slides[0].shapes) >= 1
@@ -205,8 +195,9 @@ def test_add_slide_parallelogram() -> None:
         y=50.0,
         w=100.0,
         h=50.0,
-        shape_type="parallelogram",
-        style=Style(fill="default"),
+        preset="parallelogram",
+        adjustments=[0.2],
+        style=Style(fill="FFFFFF"),
     )
     writer.add_slide(prs, layout, [shape])
     assert len(prs.slides[0].shapes) >= 1
@@ -217,8 +208,8 @@ def test_add_slide_multiple_elements() -> None:
     writer = PPTXWriter()
     prs, layout = writer.create_presentation((800.0, 600.0))
     shapes = [
-        ShapeElement(id="a", x=10.0, y=10.0, w=50.0, h=30.0, shape_type="rectangle", style=Style(fill="default")),
-        ShapeElement(id="b", x=70.0, y=10.0, w=50.0, h=30.0, shape_type="ellipse", style=Style(fill="default")),
+        ShapeElement(id="a", x=10.0, y=10.0, w=50.0, h=30.0, style=Style(fill="FFFFFF")),
+        ShapeElement(id="b", x=70.0, y=10.0, w=50.0, h=30.0, preset="ellipse", style=Style(fill="FFFFFF")),
     ]
     writer.add_slide(prs, layout, shapes)
     assert len(prs.slides[0].shapes) >= 2

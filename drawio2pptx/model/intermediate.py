@@ -1,124 +1,115 @@
 """
-Intermediate model definitions
+Intermediate model: what to draw on each slide.
 
-Defines normalized intermediate representation extracted from draw.io's mxGraph
+The loader fills it in from draw.io, and the writer needs nothing else. All lengths are in px, colors are
+RRGGBB, and None means "no color". The model can be stored as JSON (see serialize.py).
 """
 from dataclasses import dataclass, field
-from typing import Optional, Dict, Union, List, Tuple
-from pptx.dml.color import RGBColor
+from typing import List, Optional, Tuple, Union
+
+# Colors of a VectorPart that stand for the fill and stroke of its shape
+SHAPE_FILL = "shape-fill"
+SHAPE_STROKE = "shape-stroke"
 
 
 @dataclass
 class TextRun:
-    """Text run (inline formatting unit)"""
+    """Text with the same format."""
     text: str
     font_family: Optional[str] = None
-    # NOTE: This is the draw.io fontSize unit (best-effort), later scaled to PPTX points in the writer.
-    font_size: Optional[float] = None
-    font_color: Optional[RGBColor] = None
+    font_size: Optional[float] = None  # px as in draw.io, 12 if None
+    font_color: Optional[str] = None  # Black if None
     bold: bool = False
     italic: bool = False
     underline: bool = False
     strike: bool = False
     baseline: int = 0  # Superscript (positive) or subscript (negative), in percent of the font size
-    link: Optional[str] = None  # Hyperlink URL
+    link: Optional[str] = None  # URL
 
 
 @dataclass
 class TextParagraph:
-    """Text paragraph"""
+    """A line of a label, before wrapping."""
     runs: List[TextRun] = field(default_factory=list)
-    align: Optional[str] = None  # 'left', 'center', 'right'
-    vertical_align: Optional[str] = None  # 'top', 'middle', 'bottom'
-    spacing_top: Optional[float] = None  # px
-    spacing_left: Optional[float] = None  # px
-    spacing_bottom: Optional[float] = None  # px
-    spacing_right: Optional[float] = None  # px
+    align: str = "center"  # left, center or right
     bullet_style: Optional[str] = None  # 'bullet' or 'number' for the first line of a list item
     bullet_number: int = 1  # Number of the item, for 'number'
     list_level: int = 0  # Nesting depth, 0 outside lists
-    # Paragraph spacing (PowerPoint paragraph spacing) in points.
-    # Used to emulate HTML block element margins (e.g., <h1> ... </h1> followed by <p> ...).
     space_after_pt: Optional[float] = None
 
 
 @dataclass
+class Label:
+    """Text and the box it is in. The position counts from the top left of the element."""
+    paragraphs: List[TextParagraph] = field(default_factory=list)
+    x: float = 0.0
+    y: float = 0.0
+    w: float = 0.0
+    h: float = 0.0
+    inside: bool = True  # The text belongs to the shape itself. Otherwise it has a box of its own
+    insets: Tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)  # top, left, bottom, right
+    vertical_align: str = "middle"  # top, middle or bottom
+    word_wrap: bool = True
+    shrink: bool = False  # Make the text smaller if it does not fit
+    vertical: bool = False  # Turned counterclockwise by 90 degrees
+    background: Optional[str] = None
+
+
+@dataclass
 class Transform:
-    """Transformation information (rotation, flip)"""
-    rotation: float = 0.0  # degrees
+    """Rotation and mirroring around the center."""
+    rotation: float = 0.0  # degrees, clockwise
     flip_h: bool = False
     flip_v: bool = False
 
 
 @dataclass
 class Style:
-    """Style information"""
-    fill: Optional[Union[RGBColor, str]] = None  # RGBColor, "default", or None
-    # draw.io gradient (style keys: gradientColor, gradientDirection). When present, PPTX should use <a:gradFill>.
-    # gradient_color accepts RGBColor, "default"/"auto" (theme-like), or None (no gradient).
-    gradient_color: Optional[Union[RGBColor, str]] = None
-    gradient_direction: Optional[str] = None
-    stroke: Optional[RGBColor] = None
-    stroke_width: float = 1.0  # px
-    dash: Optional[str] = None  # Dash pattern
-    # Opacity from 0 to 1: draw.io opacity, times fillOpacity or strokeOpacity
-    fill_opacity: float = 1.0
+    """How shapes and connectors are painted."""
+    fill: Optional[str] = None
+    gradient_color: Optional[str] = None  # Color at the end of a gradient that starts with the fill
+    gradient_direction: Optional[str] = None  # north, south, east or west
+    stroke: Optional[str] = None
+    stroke_width: float = 1.0
+    dash: Optional[str] = None  # Dash pattern, named as in draw.io
+    fill_opacity: float = 1.0  # 0 to 1
     stroke_opacity: float = 1.0
-    image_opacity: float = 1.0
-    corner_radius: Optional[float] = None  # px
-    # Text label background (draw.io: labelBackgroundColor). Best-effort mapping to PPTX highlight.
-    label_background_color: Optional[RGBColor] = None
-    arrow_start: Optional[str] = None  # Arrow type
-    arrow_end: Optional[str] = None
-    arrow_start_fill: bool = True
-    arrow_end_fill: bool = True
-    # draw.io style keys: startSize/endSize (unit: px in mxGraph style)
-    arrow_start_size_px: Optional[float] = None
-    arrow_end_size_px: Optional[float] = None
-    has_shadow: bool = False  # Whether shadow is present
-    # Text wrapping (draw.io: whiteSpace=wrap/nowrap). True for wrap, False for nowrap.
-    # Default is True (wrap) to match draw.io's default behavior.
-    word_wrap: bool = True
-    # Text overflow clipping (draw.io: overflow=hidden). When True, clip overflowing glyphs
-    # inside the text rectangle (best-effort; PowerPoint supports bodyPr@vertOverflow/horzOverflow="clip").
-    clip_text: bool = False
-    # Swimlane/container metadata (draw.io: swimlane; startSize; horizontal; swimlaneFillColor)
-    is_swimlane: bool = False
-    swimlane_start_size: Optional[float] = None  # px
-    swimlane_horizontal: Optional[bool] = None
-    swimlane_line: Optional[bool] = None
-    # Body fill color (draw.io: swimlaneFillColor). Header uses fillColor; body uses this. None = white.
-    swimlane_fill_color: Optional[Union[RGBColor, str]] = None
-    # Explicitly disable stroke (e.g. draw.io text shapes, strokeColor=none)
-    no_stroke: bool = False
-    # BPMN symbol (e.g., 'parallelGw' for parallel gateway)
-    bpmn_symbol: Optional[str] = None
-    # draw.io "step" shape size (style key: size), used for chevron inset
-    step_size_px: Optional[float] = None
-    # Side of the shape the label is on: labelPosition=left/center/right, verticalLabelPosition=top/middle/bottom
-    label_position: Optional[str] = None
-    vertical_label_position: Optional[str] = None
+    has_shadow: bool = False
 
 
 @dataclass
-class ImageData:
-    """Image data"""
-    data_uri: Optional[str] = None  # data URI
-    file_path: Optional[str] = None  # External file path
+class Picture:
+    """An image on a shape. The position counts from the top left of the shape."""
+    source: str = ""  # data URI, URL or path
+    x: float = 0.0
+    y: float = 0.0
+    w: float = 0.0
+    h: float = 0.0
+    stretch: bool = False  # Fill the area, instead of fitting into it with the same aspect ratio
+    opacity: float = 1.0
+
+
+@dataclass
+class Header:
+    """Header of a swimlane. The fill of the shape is the one of the header."""
+    size: float
+    horizontal: bool = True  # At the top. Otherwise it is on the left
+    line: bool = True  # Draw a line below the header
+    body_fill: str = "FFFFFF"
 
 
 @dataclass
 class VectorPart:
     """
-    A vector path painted with one fill and stroke, in px relative to the shape.
+    A path painted with one fill and stroke, relative to the top left of the shape.
 
     Commands are ("M", x, y), ("L", x, y), ("C", x1, y1, x2, y2, x3, y3) and ("Z",).
-    Colors are RRGGBB, a reference to the shape's own style, or None for no paint.
+    Colors are RRGGBB, SHAPE_FILL, SHAPE_STROKE, or None for no paint.
     """
     commands: List[tuple] = field(default_factory=list)
     fill: Optional[str] = None
     stroke: Optional[str] = None
-    stroke_width: float = 1.0  # px
+    stroke_width: float = 1.0
     dashed: bool = False
     fill_alpha: float = 1.0
     stroke_alpha: float = 1.0
@@ -131,113 +122,64 @@ class VectorPart:
 
 
 @dataclass
+class Arrow:
+    """Arrowhead at the end of a connector."""
+    type: str  # Named as in draw.io
+    filled: bool = True
+    size: Optional[float] = None
+
+
+@dataclass
 class BaseElement:
-    """Base element"""
+    """What shapes, connectors and texts have in common."""
     id: Optional[str] = None
-    x: float = 0.0  # px
-    y: float = 0.0  # px
-    w: float = 0.0  # px
-    h: float = 0.0  # px
-    z_index: int = 0
-    transform: Transform = field(default_factory=Transform)
-    style: Style = field(default_factory=Style)
-    link: Optional[str] = None  # Hyperlink URL
+    link: Optional[str] = None  # URL
 
 
 @dataclass
 class ShapeElement(BaseElement):
-    """Shape element"""
-    text: List[TextParagraph] = field(default_factory=list)
-    image: Optional[ImageData] = None
-    shape_type: str = 'rectangle'  # draw.io shape type
-    style_values: Dict[str, str] = field(default_factory=dict)  # Raw draw.io style entries
-
-    @property
-    def label_side(self) -> Tuple[int, int]:
-        """
-        Where the label is: (-1, 0) left, (1, 0) right, (0, -1) above, (0, 1) below, (0, 0) inside.
-
-        A label next to the shape gets an area as large as the shape itself, on that side.
-        """
-        side = (
-            {"left": -1, "right": 1}.get(self.style.label_position or "", 0),
-            {"top": -1, "bottom": 1}.get(self.style.vertical_label_position or "", 0),
-        )
-        # Text on top of an image would be hard to read
-        return (0, 1) if self.image and not self.has_icon and side == (0, 0) else side
-
-    def _number(self, key: str, default: float) -> float:
-        try:
-            return float(self.style_values.get(key, default))
-        except ValueError:
-            return default
-
-    @property
-    def has_icon(self) -> bool:
-        """Whether the image is a small icon inside a box, not the shape itself."""
-        return self.image is not None and (self.shape_type or "").lower() in ("rectangle", "label")
-
-    @property
-    def image_area(self) -> Tuple[float, float, float, float]:
-        """x, y, width and height of the image, from the top left of the shape."""
-        if not self.has_icon:
-            return (0.0, 0.0, self.w, self.h)
-        width, height = self._number("imageWidth", 24.0), self._number("imageHeight", 24.0)
-        gap = self._number("spacing", 2.0) + 5.0
-        x = {"center": (self.w - width) / 2, "right": self.w - width - gap}.get(self.style_values.get("imageAlign", ""), gap)
-        y = {"top": gap, "bottom": self.h - height - gap}.get(
-            self.style_values.get("imageVerticalAlign", ""), (self.h - height) / 2
-        )
-        return (x, y, width, height)
-
-    @property
-    def label_insets(self) -> Tuple[float, float, float, float]:
-        """
-        What to leave free (top, left, bottom, right) for a label inside the shape.
-
-        The label of swimlanes, tables, UML lifelines and UML frames is in their header, and
-        boundedLbl=1 keeps labels off the lid of a cylinder and the wave of a document.
-        """
-        shape_type = (self.shape_type or "").lower()
-        width, height, top, bottom = self.w, self.h, 0.0, 0.0
-        if self.style.is_swimlane or shape_type in ("table", "tablerow"):
-            header = self.style.swimlane_start_size if self.style.is_swimlane else self._number("startSize", 40.0)
-            if self.style_values.get("horizontal", "1") == "0":
-                width = header or width
-            else:
-                height = header or height
-        elif shape_type == "umllifeline":
-            height = self._number("size", 40.0)
-        elif shape_type == "umlframe":
-            width, height = self._number("width", 60.0), self._number("height", 30.0)
-        elif self.style_values.get("boundedLbl") == "1":
-            if shape_type == "document":
-                bottom = self.h * self._number("size", 0.3)
-            elif shape_type == "cylinder3":
-                top = self._number("size", 15.0) * (1 if self.style_values.get("lid") == "0" else 2)
-                bottom = top * 0.15
-        return (top, 0.0, max(self.h - height, 0.0) + bottom, max(self.w - width, 0.0))
+    """A shape. It looks like its parts or, if there are none, like the preset."""
+    x: float = 0.0
+    y: float = 0.0
+    w: float = 0.0
+    h: float = 0.0
+    preset: str = "rect"  # Name of a PowerPoint shape (DrawingML), or "line"
+    adjustments: List[float] = field(default_factory=list)  # Adjustments of the preset, as fractions
+    parts: List[VectorPart] = field(default_factory=list)
+    transform: Transform = field(default_factory=Transform)
+    style: Style = field(default_factory=Style)
+    label: Optional[Label] = None
+    picture: Optional[Picture] = None
+    header: Optional[Header] = None
+    symbol: Optional[str] = None  # "plus": the sign of a BPMN gateway
 
 
 @dataclass
 class ConnectorElement(BaseElement):
-    """Connector element"""
+    """A line between two shapes or points."""
+    points: List[Tuple[float, float]] = field(default_factory=list)
+    curved: bool = False
     source_id: Optional[str] = None
     target_id: Optional[str] = None
-    points: List[Tuple[float, float]] = field(default_factory=list)  # [(x, y), ...]
-    edge_style: str = 'straight'  # 'straight', 'orthogonal', 'curved'
-    curved: bool = False  # Draw the path as a curve
+    start_arrow: Optional[Arrow] = None
+    end_arrow: Optional[Arrow] = None
+    style: Style = field(default_factory=Style)
 
 
 @dataclass
 class TextElement(BaseElement):
-    """Text element (standalone text)"""
-    text: List[TextParagraph] = field(default_factory=list)
+    """Text without a shape, such as the label of a connector."""
+    x: float = 0.0
+    y: float = 0.0
+    label: Label = field(default_factory=Label)
 
 
-# Union of element types
-Element = Union[
-    ShapeElement,
-    ConnectorElement,
-    TextElement,
-]
+Element = Union[ShapeElement, ConnectorElement, TextElement]
+
+
+@dataclass
+class Page:
+    """One page. Later elements are in front of earlier ones."""
+    width: Optional[float] = None  # None if the page has no size of its own
+    height: Optional[float] = None
+    elements: List[Element] = field(default_factory=list)

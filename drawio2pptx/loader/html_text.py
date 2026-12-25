@@ -1,5 +1,5 @@
 """
-Text mapping module
+Text of labels in HTML
 
 HTML fragments → paragraph splitting, inline formatting → run splitting, bullet list processing
 """
@@ -8,7 +8,7 @@ from dataclasses import replace
 from typing import List, Optional
 from lxml import html as lxml_html
 from ..model.intermediate import TextParagraph, TextRun
-from pptx.dml.color import RGBColor
+from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..logger import get_logger
 from .color import ColorParser
 
@@ -107,7 +107,7 @@ class _ParagraphBuilder:
             self._bullet = None
 
 
-def html_to_paragraphs(html_text: str, default_font_color: RGBColor = None,
+def html_to_paragraphs(html_text: str, default_font_color: str = None,
                        default_font_family: Optional[str] = None,
                        default_font_size: Optional[float] = None) -> List[TextParagraph]:
     """
@@ -137,10 +137,10 @@ def html_to_paragraphs(html_text: str, default_font_color: RGBColor = None,
         return [TextParagraph(runs=[base])]
 
 
-def _create_run_from_element(elem, text: str, default_font_color: RGBColor = None,
+def _create_run_from_element(elem, text: str, default_font_color: str = None,
                              parent_font_family: Optional[str] = None,
                              parent_font_size: Optional[float] = None,
-                             parent_font_color: Optional[RGBColor] = None,
+                             parent_font_color: Optional[str] = None,
                              parent_bold: bool = False,
                              parent_italic: bool = False,
                              parent_underline: bool = False,
@@ -238,7 +238,6 @@ def _create_run_from_element(elem, text: str, default_font_color: RGBColor = Non
     
     # If still None, use draw.io's default font (final fallback)
     if not font_family:
-        from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
         font_family = DRAWIO_DEFAULT_FONT_FAMILY
     
     return TextRun(

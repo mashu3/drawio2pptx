@@ -1,0 +1,109 @@
+"""
+Reads the labels of draw.io cells, which are plain text or HTML.
+"""
+import html as html_module
+from dataclasses import replace
+from typing import List, Optional, Tuple
+
+from lxml import etree as ET
+from lxml import html as lxml_html
+
+from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
+from ..logger import ConversionLogger
+from ..model.intermediate import TextParagraph, TextRun
+from .html_text import html_to_paragraphs
+from .style import StyleExtractor
+
+
+def estimate_text_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
+    """Estimate text box size (px) from text content and font size."""
+    if not paragraphs:
+        return (10.0, 10.0)
+
+    lines: List[str] = []
+    font_size = None
+    for para in paragraphs:
+        text = "".join(run.text for run in para.runs if run.text)
+        if text:
+            lines.extend(text.splitlines() or [text])
+        if font_size is None:
+            for run in para.runs:
+                if run.font_size:
+                    font_size = run.font_size
+                    break
+
+    if not lines:
+        lines = [""]
+    if font_size is None:
+        font_size = 12.0
+
+    max_len = max(len(line) for line in lines)
+    avg_char_px = float(font_size) * 0.6
+    padding = float(font_size) * 0.6
+    width = max(max_len * avg_char_px + padding, float(font_size) * 1.5)
+    height = max(len(lines) * float(font_size) * 1.4, float(font_size) * 1.2)
+    return (width, height)
+
+
+class TextReader:
+    """Turns labels into paragraphs."""
+
+    def __init__(self, style_extractor: StyleExtractor, logger: Optional[ConversionLogger] = None):
+        self.style_extractor = style_extractor
+        self.logger = logger
+
+    def extract_text(self, text_raw: str, font_color: Optional[str], style_str: str) -> List[TextParagraph]:
+        """Convert the label of a cell to paragraphs."""
+        extractor = self.style_extractor
+        flags = extractor._parse_font_style(extractor.extract_style_value(style_str, "fontStyle"))
+        base = TextRun(
+            text="",
+            font_family=extractor.extract_style_value(style_str, "fontFamily") or DRAWIO_DEFAULT_FONT_FAMILY,
+            font_size=extractor.extract_style_float(style_str, "fontSize"),
+            font_color=font_color,
+            **flags,
+        )
+
+        # Decode HTML entities. Labels without html=1 are plain text, where "&nbsp;" stays as typed.
+        is_html = extractor.extract_style_value(style_str, "html") == "1"
+        if is_html or "&lt;" in text_raw or "&gt;" in text_raw or "&amp;" in text_raw:
+            text_raw = html_module.unescape(text_raw)
+        text = text_raw.replace("\r\n", "\n")
+
+        paragraphs: List[TextParagraph] = []
+        if "<" in text and ">" in text:
+            try:
+                # draw.io shows new lines in HTML labels as line breaks unless nl2Br=0
+                breaks = extractor.extract_style_value(style_str, "nl2Br") != "0"
+                root = lxml_html.fromstring(f"<div>{text.replace(chr(10), '<br>') if breaks else text}</div>")
+                paragraphs = self._extract_text_from_html(root, base)
+                if not paragraphs:
+                    text = lxml_html.fromstring(f"<div>{text}</div>").text_content()
+            except Exception as e:
+                if self.logger:
+                    self.logger.debug(f"Failed to parse HTML text: {e}")
+        if not paragraphs and text:
+            # One paragraph per line: PowerPoint ignores new line characters inside a run
+            paragraphs = [TextParagraph(runs=[replace(base, text=line)]) for line in text.split("\n")]
+
+        align = (extractor.extract_style_value(style_str, "align") or "").lower()
+        for paragraph in paragraphs:
+            paragraph.align = align if align in ("left", "right") else "center"
+        return paragraphs
+
+    @staticmethod
+    def _extract_text_from_html(root: ET.Element, base: TextRun) -> List[TextParagraph]:
+        """Convert the content of an element. What HTML does not set comes from the style of the cell."""
+        html_text = lxml_html.tostring(root, encoding="unicode", method="html")
+        if html_text.startswith("<div>") and html_text.endswith("</div>"):
+            html_text = html_text[5:-6]
+        paragraphs = html_to_paragraphs(html_text, base.font_color, base.font_family, base.font_size)
+        for run in (run for paragraph in paragraphs for run in paragraph.runs):
+            run.font_family = run.font_family or base.font_family
+            run.font_size = base.font_size if run.font_size is None else run.font_size
+            run.font_color = run.font_color or base.font_color
+            run.bold = run.bold or base.bold
+            run.italic = run.italic or base.italic
+            run.underline = run.underline or base.underline
+            run.strike = run.strike or base.strike
+        return paragraphs

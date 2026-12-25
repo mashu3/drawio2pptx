@@ -1,26 +1,24 @@
-"""Intermediate model module"""
+"""Intermediate model between the loader and the writer"""
 from .intermediate import (
+    Arrow,
     BaseElement,
-    ShapeElement,
     ConnectorElement,
-    TextElement,
-    TextRun,
-    TextParagraph,
-    Transform,
-    Style,
-    ImageData,
     Element,
+    Header,
+    Label,
+    Page,
+    Picture,
+    ShapeElement,
+    Style,
+    TextElement,
+    TextParagraph,
+    TextRun,
+    Transform,
+    VectorPart,
 )
+from .serialize import pages_from_json, pages_to_json
 
 __all__ = [
-    'BaseElement',
-    'ShapeElement',
-    'ConnectorElement',
-    'TextElement',
-    'TextRun',
-    'TextParagraph',
-    'Transform',
-    'Style',
-    'ImageData',
-    'Element',
+    "Arrow", "BaseElement", "ConnectorElement", "Element", "Header", "Label", "Page", "Picture", "ShapeElement",
+    "Style", "TextElement", "TextParagraph", "TextRun", "Transform", "VectorPart", "pages_from_json", "pages_to_json",
 ]

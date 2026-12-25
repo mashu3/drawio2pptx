@@ -2,9 +2,9 @@
 Points on the outline of a shape, where connectors start and end.
 """
 import math
-from typing import List, NamedTuple, Optional, Tuple
+from typing import List, Mapping, NamedTuple, Optional, Tuple
 
-from ..config import PARALLELOGRAM_SKEW
+from ..data.shapes import PARALLELOGRAM_SKEW, style_number
 
 Point = Tuple[float, float]
 
@@ -33,6 +33,14 @@ class Rect(NamedTuple):
         return Rect(self.x - by, self.y - by, self.w + 2 * by, self.h + 2 * by)
 
 
+class Outline(NamedTuple):
+    """What the ends of connectors depend on: the bounds of a shape, its type and its draw.io style."""
+
+    area: Rect
+    shape_type: str = "rectangle"
+    style: Mapping[str, str] = {}
+
+
 def rotate(point: Point, degrees: float, center: Point) -> Point:
     """Rotate a point clockwise (y points down) around a center."""
     if degrees % 360 == 0:
@@ -42,19 +50,12 @@ def rotate(point: Point, degrees: float, center: Point) -> Point:
     return (center[0] + dx * cos - dy * sin, center[1] + dx * sin + dy * cos)
 
 
-def _number(value: Optional[str], default: float = 0.0) -> float:
-    try:
-        return float(value) if value not in (None, "") else default
-    except ValueError:
-        return default
-
-
-def _outline_kind(shape) -> str:
+def _outline_kind(shape: Outline) -> str:
     """
     rect, ellipse, rhombus, triangle, parallelogram, hexagon, center (lines run to the center)
     or bar (lines run to the nearest point, as for the life lines of a sequence diagram).
     """
-    name = shape.style_values.get("perimeter")
+    name = shape.style.get("perimeter")
     if name:
         kind = name.replace("Perimeter2", "").replace("Perimeter", "")
         if kind in ("none", "center"):
@@ -62,7 +63,7 @@ def _outline_kind(shape) -> str:
         if kind in ("orthogonal", "backbone"):
             return "bar"
         return kind if kind in ("ellipse", "rhombus", "triangle", "parallelogram", "hexagon") else "rect"
-    shape_type = (shape.shape_type or "").lower()
+    shape_type = shape.shape_type.lower()
     if "parallelogram" in shape_type or shape_type.endswith("data"):
         return "parallelogram"
     if "rhombus" in shape_type:
@@ -117,20 +118,20 @@ def _last_crossing(kind: str, direction: Optional[str], b: Rect, origin: Point, 
     return (origin[0] + t * dx, origin[1] + t * dy)
 
 
-def perimeter_point(shape, towards: Point, orthogonal: bool = False, spacing: float = 0.0) -> Point:
+def perimeter_point(shape: Outline, towards: Point, orthogonal: bool = False, spacing: float = 0.0) -> Point:
     """
     Where a line that comes from the point "towards" ends at a shape.
 
     The line aims at the center of the shape. If orthogonal, it stays horizontal or vertical as
     long as it hits the shape that way.
     """
-    bounds = Rect(shape.x, shape.y, shape.w, shape.h)
+    bounds = shape.area
     center = bounds.center
     kind = _outline_kind(shape)
     if kind == "center" or bounds.w <= 0 or bounds.h <= 0:
         return center
-    style = shape.style_values
-    rotation = _number(style.get("rotation"))
+    style = shape.style
+    rotation = style_number(style, "rotation", 0.0)
     towards = rotate(towards, -rotation, center)
     mirror_x, mirror_y = style.get("flipH") == "1", style.get("flipV") == "1"
 
@@ -138,7 +139,7 @@ def perimeter_point(shape, towards: Point, orthogonal: bool = False, spacing: fl
         return (2 * center[0] - point[0] if mirror_x else point[0], 2 * center[1] - point[1] if mirror_y else point[1])
 
     towards = mirror(towards)
-    bounds = bounds.grow(spacing + _number(style.get("perimeterSpacing")))
+    bounds = bounds.grow(spacing + style_number(style, "perimeterSpacing", 0.0))
     if kind == "bar":
         point = (min(max(towards[0], bounds.x), bounds.right), min(max(towards[1], bounds.y), bounds.bottom))
         return rotate(mirror(point), rotation, center)
@@ -154,14 +155,16 @@ def perimeter_point(shape, towards: Point, orthogonal: bool = False, spacing: fl
     return rotate(mirror(point), rotation, center)
 
 
-def anchor_point(shape, rel_x: float, rel_y: float, dx: float = 0.0, dy: float = 0.0, on_outline: bool = True) -> Point:
+def anchor_point(
+    shape: Outline, rel_x: float, rel_y: float, dx: float = 0.0, dy: float = 0.0, on_outline: bool = True
+) -> Point:
     """
     The fixed connection point of a shape (exitX, exitY, ...): fractions of its size plus an offset (px).
 
     Unless on_outline is off (exitPerimeter=0), the point is moved to the outline.
     """
-    style = shape.style_values
-    bounds = Rect(shape.x, shape.y, shape.w, shape.h)
+    style = shape.style
+    bounds = shape.area
     center = bounds.center
     direction = style.get("direction")
     flip_x, flip_y = style.get("flipH") == "1", style.get("flipV") == "1"
@@ -172,6 +175,6 @@ def anchor_point(shape, rel_x: float, rel_y: float, dx: float = 0.0, dy: float =
     point = (2 * center[0] - x if flip_x else x, 2 * center[1] - y if flip_y else y)
     if style.get("anchorPointDirection") != "0":
         point = rotate(point, {"north": 270, "west": 180, "south": 90}.get(direction, 0), center)
-    rotation = _number(style.get("rotation"))
+    rotation = style_number(style, "rotation", 0.0)
     point = rotate(point, rotation, center)
     return perimeter_point(shape, point) if on_outline else point

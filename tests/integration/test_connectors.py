@@ -7,10 +7,9 @@ import re
 import zipfile
 from pathlib import Path
 
-import pytest
 
-from drawio2pptx.io.drawio_loader import DrawIOLoader
-from drawio2pptx.io.pptx_writer import PPTXWriter
+from drawio2pptx import convert
+from drawio2pptx.loader import DrawIOLoader
 from drawio2pptx.model.intermediate import ConnectorElement, ShapeElement
 
 
@@ -25,9 +24,7 @@ def test_connector_ellipse_side_goes_down_from_ellipse(sample_dir: Path):
     attaches to the bottom of the ellipse (segment adjacent to ellipse is vertical).
     """
     sample_path = sample_dir / "sample.drawio"
-    loader = DrawIOLoader()
-    diagrams = loader.load_file(sample_path)
-    elements = loader.extract_elements(diagrams[0])
+    elements = DrawIOLoader().load(sample_path)[0].elements
 
     shapes = {e.id: e for e in elements if isinstance(e, ShapeElement)}
     connectors = [e for e in elements if isinstance(e, ConnectorElement)]
@@ -36,7 +33,7 @@ def test_connector_ellipse_side_goes_down_from_ellipse(sample_dir: Path):
     conn = next(c for c in connectors if c.id == edge_id)
 
     target = shapes[conn.target_id]
-    assert "ellipse" in (target.shape_type or "").lower()
+    assert target.preset == "ellipse"
 
     end_x, end_y = conn.points[-1]
     assert _approx(end_y, target.y + target.h)
@@ -53,9 +50,7 @@ def test_connector_smiley_to_hexagon_respects_entry_side_left(sample_dir: Path):
     so the segment adjacent to the hexagon is horizontal (approaching from the left).
     """
     sample_path = sample_dir / "sample.drawio"
-    loader = DrawIOLoader()
-    diagrams = loader.load_file(sample_path)
-    elements = loader.extract_elements(diagrams[0])
+    elements = DrawIOLoader().load(sample_path)[0].elements
 
     shapes = {e.id: e for e in elements if isinstance(e, ShapeElement)}
     connectors = [e for e in elements if isinstance(e, ConnectorElement)]
@@ -64,8 +59,7 @@ def test_connector_smiley_to_hexagon_respects_entry_side_left(sample_dir: Path):
     conn = next(c for c in connectors if c.id == edge_id)
 
     target = shapes[conn.target_id]
-    assert "hexagon" in (target.shape_type or "").lower()
-    assert conn.edge_style == "orthogonal"
+    assert target.preset == "hexagon"
     assert len(conn.points) >= 2
 
     end_x, end_y = conn.points[-1]
@@ -79,13 +73,11 @@ def test_connector_smiley_to_hexagon_respects_entry_side_left(sample_dir: Path):
 def test_loader_applies_default_end_arrow_when_omitted(sample_dir: Path):
     """When draw.io omits endArrow, the loader applies classic as default."""
     sample_path = sample_dir / "sample.drawio"
-    loader = DrawIOLoader()
-    diagrams = loader.load_file(sample_path)
-    elements = loader.extract_elements(diagrams[0])
+    elements = DrawIOLoader().load(sample_path)[0].elements
 
     edge_id = "GStdcLXKth4fSFfuQepI-11"
     conn = next(e for e in elements if isinstance(e, ConnectorElement) and e.id == edge_id)
-    assert (conn.style.arrow_end or "").lower() == "classic"
+    assert conn.end_arrow.type == "classic"
 
 
 def test_generated_pptx_contains_triangle_arrow_type_for_default_end_arrow(
@@ -95,14 +87,7 @@ def test_generated_pptx_contains_triangle_arrow_type_for_default_end_arrow(
     sample_path = sample_dir / "sample.drawio"
     out_path = tmp_path / "sample_default_arrow.pptx"
 
-    loader = DrawIOLoader()
-    diagrams = loader.load_file(sample_path)
-    page_size = loader.extract_page_size(diagrams[0])
-    writer = PPTXWriter()
-    prs, blank_layout = writer.create_presentation(page_size)
-    elements = loader.extract_elements(diagrams[0])
-    writer.add_slide(prs, blank_layout, elements)
-    prs.save(out_path)
+    convert(sample_path, out_path)
 
     with zipfile.ZipFile(out_path) as z:
         slide_xml = z.read("ppt/slides/slide1.xml").decode("utf-8", errors="ignore")
@@ -120,14 +105,7 @@ def test_generated_pptx_respects_endSize_for_filled_oval_arrow(
     sample_path = sample_dir / "sample.drawio"
     out_path = tmp_path / "sample_endSize_oval.pptx"
 
-    loader = DrawIOLoader()
-    diagrams = loader.load_file(sample_path)
-    page_size = loader.extract_page_size(diagrams[0])
-    writer = PPTXWriter()
-    prs, blank_layout = writer.create_presentation(page_size)
-    elements = loader.extract_elements(diagrams[0])
-    writer.add_slide(prs, blank_layout, elements)
-    prs.save(out_path)
+    convert(sample_path, out_path)
 
     with zipfile.ZipFile(out_path) as z:
         slide_xml = z.read("ppt/slides/slide1.xml").decode("utf-8", errors="ignore")
@@ -148,14 +126,7 @@ def test_generated_pptx_emulates_open_oval_marker_when_startFill_is_zero(
     sample_path = sample_dir / "sample.drawio"
     out_path = tmp_path / "sample_open_oval_marker.pptx"
 
-    loader = DrawIOLoader()
-    diagrams = loader.load_file(sample_path)
-    page_size = loader.extract_page_size(diagrams[0])
-    writer = PPTXWriter()
-    prs, blank_layout = writer.create_presentation(page_size)
-    elements = loader.extract_elements(diagrams[0])
-    writer.add_slide(prs, blank_layout, elements)
-    prs.save(out_path)
+    convert(sample_path, out_path)
 
     with zipfile.ZipFile(out_path) as z:
         slide_xml = z.read("ppt/slides/slide1.xml").decode("utf-8", errors="ignore")
@@ -187,14 +158,7 @@ def test_connector_is_behind_target_shape_in_sample_drawio(
     sample_path = sample_dir / "sample.drawio"
     out_path = tmp_path / "sample_zorder.pptx"
 
-    loader = DrawIOLoader()
-    diagrams = loader.load_file(sample_path)
-    page_size = loader.extract_page_size(diagrams[0])
-    writer = PPTXWriter()
-    prs, blank_layout = writer.create_presentation(page_size)
-    elements = loader.extract_elements(diagrams[0])
-    writer.add_slide(prs, blank_layout, elements)
-    prs.save(out_path)
+    convert(sample_path, out_path)
 
     with zipfile.ZipFile(out_path) as z:
         slide_xml = z.read("ppt/slides/slide1.xml").decode("utf-8", errors="ignore")

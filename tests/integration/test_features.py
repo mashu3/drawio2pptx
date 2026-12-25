@@ -8,8 +8,8 @@ from PIL import Image
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
 
-from drawio2pptx.io.drawio_loader import DrawIOLoader
-from drawio2pptx.io.pptx_writer import PPTXWriter
+from drawio2pptx.loader import DrawIOLoader
+from drawio2pptx.writer import PPTXWriter
 
 NS = {
     "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
@@ -45,8 +45,8 @@ def convert(tmp_path):
         )
         loader, writer = DrawIOLoader(), PPTXWriter()
         presentation, layout = writer.create_presentation((800, 600))
-        for page in loader.load_file(source):
-            writer.add_slide(presentation, layout, loader.extract_elements(page))
+        for page in loader.load(source):
+            writer.add_slide(presentation, layout, page.elements)
         presentation.save(target)
         return Presentation(target).slides[0]
     return run
@@ -217,9 +217,8 @@ def test_slide_has_room_for_labels(style, larger):
         '<mxGraphModel pageWidth="300" pageHeight="300"><root><mxCell id="0"/><mxCell id="1" parent="0"/>'
         + vertex(style, "A long label that takes more room than the shape itself") + "</root></mxGraphModel>"
     )
-    loader = DrawIOLoader()
-    width, height = loader.extract_slide_size(page, loader.extract_elements(page))
-    assert (width > 300, height) == (larger, 300)
+    result = DrawIOLoader().extract_page(page)
+    assert (result.width > 300, result.height) == (larger, 300)
 
 
 # ---- stacking order ----
