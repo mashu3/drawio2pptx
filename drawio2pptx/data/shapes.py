@@ -32,8 +32,6 @@ SHAPE_NAMES: Dict[str, str] = {
     "mxgraph.flowchart.manual_input": "manualinput",
     "mxgraph.flowchart.extract": "extract",
     "mxgraph.flowchart.merge_or_storage": "merge",
-    # mxgraph.bpmn shapes (gateways are typically diamond-shaped)
-    "mxgraph.bpmn.shape": "rhombus",
     # Arrows (as vertex shapes)
     "mxgraph.arrows2.arrow": "right_arrow",
     # diagrams.net "Stylised Arrow" is closer to PPTX's notched block arrow than a plain right arrow.

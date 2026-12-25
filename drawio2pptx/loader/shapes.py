@@ -113,8 +113,6 @@ class ShapeReader:
                     line=values.get("swimlaneLine") != "0",
                     body_fill=self.style_extractor.extract_swimlane_fill_color(cell),
                 )
-        if "mxgraph.bpmn.shape" in values.get("shape", "").lower() and values.get("symbol", "").lower() == "parallelgw":
-            shape.symbol = "plus"
         self._fit_frame(shape, shape_type, values)
         return shape
 

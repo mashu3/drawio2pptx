@@ -9,6 +9,7 @@ from typing import Mapping, Optional, Sequence
 from lxml import etree as ET
 
 from ..data.shapes import shape_size
+from .bpmn import draw_bpmn_shape
 
 _TRIANGLE = """<shape w="100" h="100" strokewidth="inherit"><background><path>
     <move x="0" y="0"/><line x="100" y="50"/><line x="0" y="100"/><close/>
@@ -134,6 +135,8 @@ def basic_shape(name: str, style: Mapping[str, str], w: float, h: float) -> Opti
         return ET.fromstring(_folder(style, w, h))
     if name == "umllifeline":
         return _shape(w, h, _uml_lifeline(style, w, h))
+    if name == "mxgraph.bpmn.shape":
+        return _shape(w, h, draw_bpmn_shape(style, w, h))
     if name in _DRAWN:
         return _shape(w, h, _DRAWN[name](w, h))
     source = _SHAPES.get(name)

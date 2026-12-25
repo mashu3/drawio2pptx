@@ -151,7 +151,6 @@ class ShapeElement(BaseElement):
     label: Optional[Label] = None
     picture: Optional[Picture] = None
     header: Optional[Header] = None
-    symbol: Optional[Literal["plus"]] = None  # Sign of a BPMN gateway
 
 
 @dataclass

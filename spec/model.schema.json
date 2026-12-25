@@ -127,8 +127,7 @@
         "style": {"$ref": "#/$defs/Style"},
         "label": {"$ref": "#/$defs/Label"},
         "picture": {"$ref": "#/$defs/Picture"},
-        "header": {"$ref": "#/$defs/Header"},
-        "symbol": {"enum": ["plus"]}
+        "header": {"$ref": "#/$defs/Header"}
       },
       "required": ["type"],
       "additionalProperties": false

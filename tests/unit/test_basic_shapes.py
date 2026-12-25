@@ -104,3 +104,38 @@ def test_lifeline_starts_with_its_participant(name, head):
 
 def test_unknown_name():
     assert basic_shape("rectangle", {}, 10, 10) is None
+
+
+# ---- BPMN ----
+def bpmn(**style):
+    return draw("mxgraph.bpmn.shape", 100, 100, **style)
+
+
+def test_bpmn_gateway_is_a_diamond_with_a_sign():
+    diamond, sign = bpmn(background="gateway", symbol="parallelGw")
+    assert corners(diamond) == [(50, 0), (100, 50), (50, 100), (0, 50)]
+    assert box(sign) == (25, 25, 75, 75)
+    assert (diamond.fill, sign.fill, sign.stroke) == (SHAPE_FILL, SHAPE_STROKE, None)
+
+
+@pytest.mark.parametrize("outline, boxes, dashed, width", [
+    ("standard", [(0, 0, 100, 100)], False, 2),
+    ("eventNonint", [(0, 0, 100, 100)], True, 2),
+    ("catching", [(0, 0, 100, 100), (2, 2, 98, 98)], False, 2),
+    ("boundNonint", [(0, 0, 100, 100), (2, 2, 98, 98)], True, 2),
+    ("throwing", [(0, 0, 100, 100), (4, 4, 96, 96)], False, 2),
+    ("end", [(0, 0, 100, 100)], False, 6),
+])
+def test_bpmn_event_has_rings(outline, boxes, dashed, width):
+    rings = bpmn(outline=outline, strokeWidth="2")
+    assert [box(ring) for ring in rings] == [pytest.approx(expected) for expected in boxes]
+    assert {(ring.dashed, ring.stroke_width) for ring in rings} == {(dashed, width)}
+
+
+def test_bpmn_symbol_is_solid_if_the_event_throws():
+    assert [part.fill for part in bpmn(outline="catching", symbol="signal")][-1] == SHAPE_FILL
+    assert [part.fill for part in bpmn(outline="end", symbol="signal")][-1] == SHAPE_STROKE
+
+
+def test_unknown_bpmn_symbol_is_left_out():
+    assert len(bpmn(outline="standard", symbol="unknown")) == 1

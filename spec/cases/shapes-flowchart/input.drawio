@@ -55,12 +55,6 @@
         <mxCell id="v17" value="merge_or_storage" style="shape=mxgraph.flowchart.merge_or_storage;" vertex="1" parent="1">
           <mxGeometry x="40" y="440" width="120" height="60" as="geometry"/>
         </mxCell>
-        <mxCell id="v18" value="" style="shape=mxgraph.bpmn.shape;symbol=parallelGw;" vertex="1" parent="1">
-          <mxGeometry x="200" y="440" width="120" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="v19" value="" style="shape=mxgraph.bpmn.shape;symbol=exclusiveGw;" vertex="1" parent="1">
-          <mxGeometry x="360" y="440" width="120" height="60" as="geometry"/>
-        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

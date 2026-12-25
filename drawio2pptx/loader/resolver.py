@@ -12,6 +12,7 @@ from ..data.shapes import PARALLELOGRAM_SKEW, RECTANGULAR_SHAPES, find_preset, s
 from ..logger import ConversionLogger
 from ..model.intermediate import VectorPart
 from ..stencil.basic import basic_shape, has_symbol
+from ..stencil.bpmn import has_bpmn_symbol
 from ..stencil.drawing import AWS_COMPOSITES, draw_stencil
 from ..stencil.library import StencilLibrary
 from .labels import cylinder_lid
@@ -82,6 +83,9 @@ class ShapeResolver:
         participant = style.get("participant")
         if name == "umllifeline" and participant and not has_symbol(participant):
             self._warn(shape_id, participant, f"The '{participant}' of a lifeline was drawn as a box")
+        symbol = style.get("symbol", "general")
+        if name == "mxgraph.bpmn.shape" and not has_bpmn_symbol(symbol):
+            self._warn(shape_id, symbol, f"Unknown BPMN symbol '{symbol}' was left out")
         stencil = basic_shape(name, style, w, h)
         if stencil is None:
             stencil = self.library.find(name)

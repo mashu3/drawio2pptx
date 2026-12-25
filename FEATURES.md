@@ -83,7 +83,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Infographic | 🔶 | – | Shaded cube, and what is made of basic shapes. Ribbons, banners, pyramids and others are rectangles | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
 | Entity Relation | 🔶 | – | Tables, entities and attributes. Associative entities and double lines are missing, and so are the arrowheads | [tables](spec/cases/tables), [swimlanes](spec/cases/swimlanes) |
 | UML, UML 2.5, SysML | 🔶 | – | The shapes above. States, components, modules, pins, ports and others are rectangles | [shapes-uml](spec/cases/shapes-uml) |
-| BPMN | 🔶 | – | Old gateways are diamonds, of which only the parallel one has its sign. Old events are diamonds, too. New tasks, events, gateways, conversations and data objects are rectangles | [shapes-flowchart](spec/cases/shapes-flowchart) |
+| BPMN | 🔶 | – | Events and gateways of the older kind (`mxgraph.bpmn.shape`). New tasks, events, gateways, conversations and data objects are rectangles | [shapes-bpmn](spec/cases/shapes-bpmn) |
 | Data Flow, Threat Modeling, Lean Mapping, Bootstrap, Android, Mockups | 🔶 | – | Only some of the shapes. Others are rectangles | [unsupported-shapes](spec/cases/unsupported-shapes) |
 | Kubernetes, Networks 2025, SAP, Cloudflare, Atlassian (new) | ❌ | – | Icons in a box, drawn as rectangles |  |
 | C4 | 🔶 | – | People and browser windows are rectangles, and labels show the names of their placeholders | [shapes-basic](spec/cases/shapes-basic) |

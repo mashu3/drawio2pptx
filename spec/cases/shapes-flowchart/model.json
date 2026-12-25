@@ -292,27 +292,6 @@
             "insets": [2.0, 0.0, 2.0, 0.0],
             "word_wrap": false
           }
-        },
-        {
-          "type": "shape",
-          "id": "v18",
-          "x": 200.0,
-          "y": 440.0,
-          "w": 120.0,
-          "h": 60.0,
-          "preset": "diamond",
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
-          "symbol": "plus"
-        },
-        {
-          "type": "shape",
-          "id": "v19",
-          "x": 360.0,
-          "y": 440.0,
-          "w": 120.0,
-          "h": 60.0,
-          "preset": "diamond",
-          "style": {"fill": "FFFFFF", "stroke": "000000"}
         }
       ]
     }

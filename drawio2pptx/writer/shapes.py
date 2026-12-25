@@ -4,7 +4,6 @@ Adds shapes to slides.
 from typing import Optional
 
 from lxml import etree as ET
-from pptx.enum.shapes import MSO_CONNECTOR
 from pptx.shapes.autoshape import AutoShapeType
 
 from ..config import ConversionConfig
@@ -18,8 +17,6 @@ from .text import write_label
 from .vector_shape import add_vector_part
 from .xml import a, add_color, add_fill, p, set_line
 
-# Line width (px) of the sign in BPMN gateways
-_SYMBOL_WIDTH = 8 / 3
 
 
 def _set_name(shape, kind: str, element_id: Optional[str], suffix: str = "") -> None:
@@ -58,8 +55,6 @@ class ShapeWriter:
             write_label(result.text_frame, label, self.config)
         if shape.header and shape.header.line and shape.style.stroke:
             self._add_divider(shapes, shape)
-        if shape.symbol == "plus":
-            self._add_plus(shapes, shape)
 
         if shape.picture:
             picture = self._add_picture(shapes, shape)
@@ -161,17 +156,6 @@ class ShapeWriter:
             has_shadow=style.has_shadow,
         ))
         _set_name(divider, "swimlane-divider", shape.id)
-
-    @staticmethod
-    def _add_plus(shapes, shape: ShapeElement) -> None:
-        """Draw the sign of a parallel gateway."""
-        x, y, size = shape.x + shape.w / 2, shape.y + shape.h / 2, min(shape.w, shape.h) / 4
-        for name, ends in (("h", (x - size, y, x + size, y)), ("v", (x, y - size, x, y + size))):
-            line = shapes.add_connector(MSO_CONNECTOR.STRAIGHT, *map(px_to_emu, ends))
-            set_line(line, shape.style.stroke or "000000", _SYMBOL_WIDTH)
-            line.shadow.inherit = False
-            line._element.remove(line._element.find(p("style")))
-            _set_name(line, f"bpmn-symbol-{name}", shape.id)
 
     def _add_picture(self, shapes, shape: ShapeElement):
         try:

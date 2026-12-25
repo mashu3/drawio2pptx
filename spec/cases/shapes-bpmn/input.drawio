@@ -1,0 +1,97 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v1" value="general" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=rhombusPerimeter;background=gateway;outline=none;symbol=general;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="exclusiveGw" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=rhombusPerimeter;background=gateway;outline=none;symbol=exclusiveGw;" vertex="1" parent="1">
+          <mxGeometry x="140" y="40" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="parallelGw" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=rhombusPerimeter;background=gateway;outline=none;symbol=parallelGw;" vertex="1" parent="1">
+          <mxGeometry x="240" y="40" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="complexGw" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=rhombusPerimeter;background=gateway;outline=none;symbol=complexGw;" vertex="1" parent="1">
+          <mxGeometry x="340" y="40" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="star" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=rhombusPerimeter;background=gateway;outline=end;symbol=star;fillColor=#FFF2CC;" vertex="1" parent="1">
+          <mxGeometry x="440" y="40" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="standard" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=standard;symbol=general;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="540" y="40" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="eventInt" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=eventInt;symbol=general;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="eventNonint" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=eventNonint;symbol=general;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="140" y="140" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="catching" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=catching;symbol=general;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="240" y="140" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="boundInt" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=boundInt;symbol=general;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="340" y="140" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value="boundNonint" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=boundNonint;symbol=general;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="440" y="140" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value="throwing" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=throwing;symbol=general;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="540" y="140" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v13" value="end" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=end;symbol=general;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v14" value="message" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=standard;fillColor=#DAE8FC;symbol=message;" vertex="1" parent="1">
+          <mxGeometry x="140" y="240" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v15" value="timer" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=standard;fillColor=#DAE8FC;symbol=timer;" vertex="1" parent="1">
+          <mxGeometry x="240" y="240" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v16" value="escalation" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=standard;fillColor=#DAE8FC;symbol=escalation;" vertex="1" parent="1">
+          <mxGeometry x="340" y="240" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v17" value="conditional" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=standard;fillColor=#DAE8FC;symbol=conditional;" vertex="1" parent="1">
+          <mxGeometry x="440" y="240" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v18" value="link" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=standard;fillColor=#DAE8FC;symbol=link;" vertex="1" parent="1">
+          <mxGeometry x="540" y="240" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v19" value="error" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=standard;fillColor=#DAE8FC;symbol=error;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v20" value="cancel" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=standard;fillColor=#DAE8FC;symbol=cancel;" vertex="1" parent="1">
+          <mxGeometry x="140" y="340" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v21" value="compensation" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=standard;fillColor=#DAE8FC;symbol=compensation;" vertex="1" parent="1">
+          <mxGeometry x="240" y="340" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v22" value="signal" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=standard;fillColor=#DAE8FC;symbol=signal;" vertex="1" parent="1">
+          <mxGeometry x="340" y="340" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v23" value="multiple" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=standard;fillColor=#DAE8FC;symbol=multiple;" vertex="1" parent="1">
+          <mxGeometry x="440" y="340" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v24" value="parallelMultiple" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=standard;fillColor=#DAE8FC;symbol=parallelMultiple;" vertex="1" parent="1">
+          <mxGeometry x="540" y="340" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v25" value="message" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=end;symbol=message;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v26" value="error" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=end;symbol=error;" vertex="1" parent="1">
+          <mxGeometry x="140" y="440" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v27" value="terminate" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=end;symbol=terminate;" vertex="1" parent="1">
+          <mxGeometry x="240" y="440" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v28" value="unknown" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;perimeter=ellipsePerimeter;outline=throwing;symbol=unknown;" vertex="1" parent="1">
+          <mxGeometry x="340" y="440" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v29" value="no background" style="shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;symbol=parallelGw;" vertex="1" parent="1">
+          <mxGeometry x="440" y="440" width="60" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

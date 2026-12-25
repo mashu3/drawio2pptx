@@ -32,7 +32,7 @@ drawio2pptx is a Python package that converts [draw.io](https://www.drawio.com/)
 ### 🔷 Shape Support
 - **Basic**: Rectangle, Square, Ellipse, Circle, Rounded Rectangle, Triangle (isosceles), Right Triangle, Hexagon, Octagon, Pentagon, Rhombus, Parallelogram, Trapezoid, Star (4/5/6/8-point), Smiley
 - **3D**: Cylinder
-- **Special**: Cloud, Swimlane (horizontal/vertical with header), BPMN (rhombus / parallel gateway)
+- **Special**: Cloud, Swimlane (horizontal/vertical with header), BPMN (older events and gateways)
 - **Flowchart**: Process, Decision, Data, Document, Predefined Process, Internal Storage, Punched Tape, Stored Data, Manual Input, Extract, Merge
 - **Connectors**: Straight and orthogonal (elbow) lines; connection points (exit/entry); dashed lines; arrows (type, size, fill; open oval supported)
 - **Images**: SVG image support — SVG images are automatically converted to PNG format and embedded in PowerPoint presentations with high-quality rendering (configurable DPI, default 192 DPI)
