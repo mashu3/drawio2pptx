@@ -78,7 +78,7 @@ class PPTXWriter:
         """Link everything that was drawn for an element to its URL."""
         if not is_web_link(element.link):
             if self.logger:
-                self.logger.warning(f"[{element.id}] Link '{element.link[:60]}' was left out")
+                self.logger.warning(f"Link '{element.link[:60]}' was left out", element.id)
             return
         relation = slide.part.relate_to(element.link, RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
         for shape in shapes:

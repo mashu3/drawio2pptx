@@ -29,9 +29,11 @@ def test_failed_image_is_reported(image, name):
     assert warning.message.endswith(name)
 
 
-def test_logger_accepts_plain_warnings(caplog):
-    ConversionLogger().warning("careful")
-    assert "careful" in caplog.text
+def test_logger_records_other_warnings(caplog):
+    logger = ConversionLogger()
+    logger.warning("careful", "a")
+    assert "[a] careful" in caplog.text
+    assert [(warning.element_id, warning.message) for warning in logger.get_warnings()] == [("a", "careful")]
 
 
 @pytest.fixture

@@ -24,6 +24,7 @@ from typing import Dict, List, Optional
 from lxml import etree as ET
 
 from ..config import ConversionConfig, default_config
+from ..logger import ConversionLogger
 
 DRAWIO_VERSION = "v32.8.2"
 _BUNDLE_URL = "https://raw.githubusercontent.com/jgraph/drawio/{ref}/src/main/webapp/js/stencils.min.js"
@@ -174,8 +175,9 @@ def _download(url: str) -> bytes:
 class StencilLibrary:
     """Finds stencils by draw.io shape name (e.g. ``mxgraph.aws4.s3``)."""
 
-    def __init__(self, config: Optional[ConversionConfig] = None):
+    def __init__(self, config: Optional[ConversionConfig] = None, logger: Optional[ConversionLogger] = None):
         self._config = config or default_config
+        self._logger = logger
         self._unavailable = set()
 
     def find(self, shape_name: Optional[str]) -> Optional[ET._Element]:
@@ -198,7 +200,8 @@ class StencilLibrary:
             return _bundles[url]
         except (OSError, ValueError, IndexError, struct.error, zlib.error, binascii.Error) as e:
             self._unavailable.add(url)
-            _log.warning("Could not load the draw.io stencils from %s: %s", url, e)
+            if self._logger:
+                self._logger.warning(f"Could not load the draw.io stencils from {url}: {e}")
             return None
 
     def _load(self, url: str, max_age: Optional[float]) -> bytes:

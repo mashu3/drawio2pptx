@@ -595,6 +595,7 @@ def test_unreadable_page_is_reported_and_left_empty(tmp_path, caplog) -> None:
     logger.logger.propagate = True
     bad, good = read_pages(path, logger)
     assert "Page 'Bad' could not be read" in caplog.text
+    assert [warning.message for warning in logger.get_warnings()] == ["Page 'Bad' could not be read"]
     assert not bad.findall(".//mxCell") and good.findall(".//mxCell")
 
 

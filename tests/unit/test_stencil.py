@@ -3,6 +3,7 @@ import pytest
 from lxml import etree as ET
 
 from drawio2pptx.config import ConversionConfig
+from drawio2pptx.logger import ConversionLogger
 from drawio2pptx.stencil import library as library_module
 from drawio2pptx.stencil.drawing import COMPOSITES, SHAPE_FILL, SHAPE_STROKE, draw_stencil
 from drawio2pptx.stencil.library import LATEST_URL, PINNED_URL, StencilLibrary, decode_stencils
@@ -87,9 +88,12 @@ def test_unavailable_stencils_are_tried_once(downloads, config, tmp_path, conten
     downloads.served.clear()
     if content:
         downloads.served.update({PINNED_URL: content, LATEST_URL: content})
-    library = StencilLibrary(config)
+    logger = ConversionLogger(config=config)
+    library = StencilLibrary(config, logger)
     assert library.find("mxgraph.test.icons.glyph") is None
     assert library.find("mxgraph.test.icons.glyph") is None
+    messages = [warning.message for warning in logger.get_warnings()]
+    assert [f"stencils from {url}: " in message for url, message in zip((PINNED_URL, LATEST_URL), messages)] == [True] * 2
     assert downloads.requested == [PINNED_URL, LATEST_URL]
     assert not list(tmp_path.rglob("*.js"))
 

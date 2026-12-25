@@ -18,7 +18,6 @@ from .vector_shape import add_vector_part
 from .xml import a, add_color, add_fill, set_line
 
 
-
 def _set_name(shape, kind: str, element_id: Optional[str], suffix: str = "") -> None:
     if element_id:
         shape.name = f"drawio2pptx:{kind}:{element_id}{suffix}"

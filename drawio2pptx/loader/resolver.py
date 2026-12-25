@@ -50,7 +50,7 @@ class ShapeResolver:
         library: Optional[StencilLibrary] = None,
     ):
         self.logger = logger
-        self.library = library or StencilLibrary(config or default_config)
+        self.library = library or StencilLibrary(config or default_config, logger)
         self._warned = set()
 
     def resolve(

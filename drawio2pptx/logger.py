@@ -13,7 +13,7 @@ from .config import ConversionConfig, default_config
 class ConversionWarning:
     """Warning during conversion"""
     element_id: Optional[str]
-    warning_type: str  # 'unsupported_shape' or 'image_failed'
+    warning_type: str  # 'unsupported_shape', 'image_failed' or 'other'
     message: str
     details: Dict[str, Any] = field(default_factory=dict)
 
@@ -72,9 +72,10 @@ class ConversionLogger:
         ))
         self.logger.warning(f"[{element_id}] {message}")
 
-    def warning(self, message: str):
-        """Warning log"""
-        self.logger.warning(message)
+    def warning(self, message: str, element_id: Optional[str] = None):
+        """Record any other warning"""
+        self.warnings.append(ConversionWarning(element_id=element_id, warning_type='other', message=message))
+        self.logger.warning(f"[{element_id}] {message}" if element_id else message)
 
     def info(self, message: str):
         """Info log"""
