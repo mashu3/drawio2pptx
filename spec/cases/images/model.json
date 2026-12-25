@@ -168,6 +168,7 @@
           "w": 120.0,
           "h": 60.0,
           "preset": "roundRect",
+          "adjustments": [0.15],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "Label style", "font_family": "Helvetica", "bold": true}], "align": "left"}],
@@ -193,6 +194,7 @@
           "w": 120.0,
           "h": 60.0,
           "preset": "roundRect",
+          "adjustments": [0.15],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "Icon", "font_family": "Helvetica"}]}],

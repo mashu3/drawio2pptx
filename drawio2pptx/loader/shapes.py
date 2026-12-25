@@ -6,7 +6,7 @@ from typing import Mapping, Optional, Tuple
 
 from lxml import etree as ET
 
-from ..data.shapes import shape_size, style_number
+from ..data.shapes import corner_radius, shape_size, style_number
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..geom.perimeter import Outline, Rect
 from ..model.intermediate import (
@@ -20,9 +20,6 @@ from .text import TextReader, estimate_text_size
 
 # Where a line may break: at white space, and next to any Chinese, Japanese or Korean character
 _LINE_BREAK_RE = re.compile("[\\s\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\U00020000-\U0003ffff]")
-
-# Shapes that turn as a whole with "direction"
-_ARROWS = ("right_arrow", "notched_right_arrow")
 
 
 def normalize_image_path(image_path: str) -> str:
@@ -38,15 +35,11 @@ def normalize_image_path(image_path: str) -> str:
     return image_path
 
 
-def build_transform(style: Mapping[str, str], shape_type: str) -> Transform:
-    """Rotation and mirroring of a shape. The direction of an arrow is part of its rotation."""
-    rotation = style_number(style, "rotation", 0.0)
-    flip_h, flip_v = style.get("flipH") == "1", style.get("flipV") == "1"
-    turn = {"north": 270.0, "south": 90.0, "east": 0.0, "west": 180.0}.get(style.get("direction", "").lower())
-    if shape_type in _ARROWS and turn is not None:
-        # A mirrored arrow points the other way
-        return Transform(rotation=(turn + 180.0 * (flip_h + flip_v)) % 360.0)
-    return Transform(rotation=rotation, flip_h=flip_h, flip_v=flip_v)
+def build_transform(style: Mapping[str, str]) -> Transform:
+    """Rotation and mirroring of a shape. Its direction is part of its drawing."""
+    return Transform(
+        rotation=style_number(style, "rotation", 0.0), flip_h=style.get("flipH") == "1", flip_v=style.get("flipV") == "1"
+    )
 
 
 def _place_icon(style: Mapping[str, str], w: float, h: float) -> Tuple[float, float, float, float]:
@@ -87,7 +80,7 @@ class ShapeReader:
         (x, y, w, h), shape_type, values = outline.area, outline.shape_type, outline.style
         shape = ShapeElement(
             id=cell.get("id"), link=cell.get("link"), x=x, y=y, w=w, h=h,
-            transform=build_transform(values, shape_type), style=self._build_style(cell, page),
+            transform=build_transform(values), style=self._build_style(cell, page),
         )
         image = values.get("image")
         # Only shape=image is an image. Any other box keeps its look and shows a small icon
@@ -103,8 +96,11 @@ class ShapeReader:
         else:
             resolved = self.resolver.resolve(shape.id, shape_type, values, w, h)
             shape.preset, shape.adjustments, shape.parts = resolved.preset, resolved.adjustments, resolved.parts
+            if resolved.empty:
+                shape.style.fill = shape.style.stroke = None
         if shape.preset == "rect" and not shape.parts and values.get("rounded") == "1":
             shape.preset = "roundRect"
+            shape.adjustments = [corner_radius(values, w, h) / min(w, h)]
 
         self._add_label(shape, cell, shape_type, values, is_image)
         if shape_type == "swimlane":
@@ -116,7 +112,6 @@ class ShapeReader:
                     line=values.get("swimlaneLine") != "0",
                     body_fill=self.style_extractor.extract_swimlane_fill_color(cell),
                 )
-        self._fit_frame(shape, shape_type, values)
         return shape
 
     def _build_style(self, cell: ET.Element, page: ET.Element) -> Style:
@@ -140,7 +135,7 @@ class ShapeReader:
         )
         shape.label = build_label(
             paragraphs, shape_type, values, shape.w, shape.h, is_image, word_wrap,
-            self.style_extractor.extract_label_background_color(cell),
+            self.style_extractor.extract_label_background_color(cell), None if shape.parts else shape.preset,
         )
 
     @staticmethod
@@ -161,22 +156,3 @@ class ShapeReader:
             x=shape.x + (shape.w - w) / 2, y=shape.y + shape.h * y - h / 2,
             label=Label(paragraphs, w=w, h=h, inside=False, word_wrap=False),
         )
-
-    @staticmethod
-    def _fit_frame(shape: ShapeElement, shape_type: str, values: Mapping[str, str]) -> None:
-        """Adapt the frame of shapes for which PowerPoint uses it in another way than draw.io."""
-        x, y, w, h = shape.x, shape.y, shape.w, shape.h
-        if shape_type == "step" and "size" in values:
-            # Leave a gap to the next step
-            shape.w = max(w - max(0.0, min(style_number(values, "size", 0.0) * 0.1, w * 0.3)), 1.0)
-        elif shape_type in _ARROWS and values.get("direction", "").lower() in ("north", "south"):
-            # draw.io gives the frame of the turned arrow, and PowerPoint needs the one before turning it
-            shape.x, shape.y = x + (w - h) / 2, y + (h - w) / 2
-            shape.w, shape.h = h, w
-        else:
-            return
-        if shape.label and shape.label.inside:
-            shape.label.w, shape.label.h = shape.w, shape.h
-        elif shape.label:
-            shape.label.x += x - shape.x
-            shape.label.y += y - shape.y

@@ -156,9 +156,7 @@ export class CellStyle {
   get shapeType(): string {
     const shape = this.values.shape?.toLowerCase();
     if (shape) {
-      // Some files leave out backgroundOutline, but only predefined processes have a size
-      const isPredefined = this.values.backgroundOutline === "1" || this.number("size", 0) > 0;
-      if (shape === "process" && isPredefined) return "predefinedprocess";
+      if (shape === "process") return "predefinedprocess"; // Not the same as mxgraph.flowchart.process, a plain box
       return lookup(SHAPE_NAMES, shape) ?? shape;
     }
     const first = this.text.split(";")[0].trim().toLowerCase();

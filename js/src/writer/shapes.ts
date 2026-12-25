@@ -93,8 +93,11 @@ function addMiddleLine(slide: Slide, { id, x, y, w, h, style }: ShapeElement): v
 /** Add one of PowerPoint's own shapes. */
 function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNode): Drawn {
   const { preset, style, header } = shape;
-  // The presets that are adjusted have only one adjustment
-  const guides = Object.fromEntries(shape.adjustments.map((value) => ["adj", Math.trunc(value * 100000)]));
+  const isNumbered = shape.adjustments.length > 1; // adj1, adj2 and so on, or a single adj
+  const guides = Object.fromEntries(shape.adjustments.map((value, index) => [
+    isNumbered ? `adj${index + 1}` : "adj", Math.trunc(value * 100000),
+  ]));
+  if (preset === "hexagon") guides.vf = 115470; // The height, which python-pptx also writes
   const hasHeader = header && style.fill && style.fill !== header.body_fill;
   // Seen from the same side as in draw.io
   const scene = preset === "cube"

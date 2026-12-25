@@ -36,6 +36,12 @@
           "y": 70.0,
           "w": 120.0,
           "h": 40.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 40.0], ["L", 0.0, 40.0], ["Z"]],
+              "fill": "shape-fill"
+            }
+          ],
           "style": {"stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "cell 00", "font_family": "Helvetica"}]}],
@@ -51,6 +57,12 @@
           "y": 70.0,
           "w": 120.0,
           "h": 40.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 40.0], ["L", 0.0, 40.0], ["Z"]],
+              "fill": "shape-fill"
+            }
+          ],
           "style": {"stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "cell 01", "font_family": "Helvetica"}]}],
@@ -75,6 +87,12 @@
           "y": 110.0,
           "w": 120.0,
           "h": 40.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 40.0], ["L", 0.0, 40.0], ["Z"]],
+              "fill": "shape-fill"
+            }
+          ],
           "style": {"stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "cell 10", "font_family": "Helvetica"}]}],
@@ -90,6 +108,12 @@
           "y": 110.0,
           "w": 120.0,
           "h": 40.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 40.0], ["L", 0.0, 40.0], ["Z"]],
+              "fill": "shape-fill"
+            }
+          ],
           "style": {"stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "cell 11", "font_family": "Helvetica"}]}],

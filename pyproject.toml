@@ -51,7 +51,7 @@ where = ["."]
 include = ["drawio2pptx*"]
 
 [tool.setuptools.package-data]
-"*" = ["*.md", "*.txt"]
+"*" = ["*.json", "*.md", "*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

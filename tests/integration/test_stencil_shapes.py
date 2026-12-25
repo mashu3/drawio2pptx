@@ -73,7 +73,6 @@ def test_known_shape_stays_a_native_shape(convert):
 
 @pytest.mark.parametrize("style, message", [
     ("shape=mxgraph.test.icons.unknown", "Unsupported shape 'mxgraph.test.icons.unknown' was drawn as a rectangle"),
-    ("doubleEllipse;html=1", "Unsupported shape 'doubleellipse' was drawn as a rectangle"),
     ("shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.test.none", "Unknown icon 'mxgraph.test.none' was left out"),
     ("shape=mxgraph.test.icons.labelled", "Text inside the shape 'mxgraph.test.icons.labelled' was left out"),
 ])

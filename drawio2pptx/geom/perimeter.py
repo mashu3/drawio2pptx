@@ -4,7 +4,7 @@ Points on the outline of a shape, where connectors start and end.
 import math
 from typing import List, Mapping, NamedTuple, Optional, Sequence, Tuple
 
-from ..data.shapes import PARALLELOGRAM_SKEW, style_number
+from ..data.shapes import shape_size, slant_size, style_number
 from .polyline import middle_of
 
 Point = Tuple[float, float]
@@ -58,10 +58,16 @@ def rotate(point: Point, degrees: float, center: Point) -> Point:
     return (center[0] + dx * cos - dy * sin, center[1] + dx * sin + dy * cos)
 
 
+_KINDS = (
+    "ellipse", "rhombus", "triangle", "parallelogram", "trapezoid", "hexagon", "step", "callout", "lifeline",
+)
+
+
 def _outline_kind(shape: Outline) -> str:
     """
-    rect, ellipse, rhombus, triangle, parallelogram, hexagon, center (lines run to the center)
-    or bar (lines run to the nearest point, as for the life lines of a sequence diagram).
+    rect, ellipse, rhombus, triangle, parallelogram, trapezoid, hexagon, step, callout, center (lines
+    run to the center), bar (lines run to the nearest point, as for the bars of a sequence diagram)
+    or lifeline (they run to the line below its head).
     """
     name = shape.style.get("perimeter")
     if name:
@@ -70,7 +76,7 @@ def _outline_kind(shape: Outline) -> str:
             return "center"
         if kind in ("orthogonal", "backbone"):
             return "bar"
-        return kind if kind in ("ellipse", "rhombus", "triangle", "parallelogram", "hexagon") else "rect"
+        return kind if kind in _KINDS else "rect"
     shape_type = shape.shape_type.lower()
     if "parallelogram" in shape_type or shape_type.endswith("data"):
         return "parallelogram"
@@ -83,27 +89,37 @@ def _outline_kind(shape: Outline) -> str:
     return "rect"
 
 
-def _corners(kind: str, direction: Optional[str], b: Rect) -> List[Point]:
+def _corners(kind: str, style: Mapping[str, str], b: Rect) -> List[Point]:
+    direction = style.get("direction")
+    if direction in ("north", "south", "west") and kind != "rect":
+        # The shape is laid out in the frame it has before it is turned
+        center = b.center
+        if direction != "west":
+            b = Rect(center[0] - b.h / 2, center[1] - b.w / 2, b.h, b.w)
+        angle = {"north": 270, "south": 90, "west": 180}[direction]
+        return [rotate(corner, angle, center) for corner in _corners(kind, {**style, "direction": "east"}, b)]
     cx, cy = b.center
     if kind == "rhombus":
         return [(cx, b.y), (b.right, cy), (cx, b.bottom), (b.x, cy)]
     if kind == "triangle":
-        return {
-            "north": [(b.x, b.bottom), (cx, b.y), (b.right, b.bottom)],
-            "south": [(b.x, b.y), (cx, b.bottom), (b.right, b.y)],
-            "west": [(b.right, b.y), (b.x, cy), (b.right, b.bottom)],
-        }.get(direction, [(b.x, b.y), (b.right, cy), (b.x, b.bottom)])
+        return [(b.x, b.y), (b.right, cy), (b.x, b.bottom)]
+    cut = slant_size(kind, style, b.w)
     if kind == "parallelogram":
-        skew = max(0.0, min(PARALLELOGRAM_SKEW * b.h, b.w * 0.49))
-        return [(b.x + skew, b.y), (b.right, b.y), (b.right - skew, b.bottom), (b.x, b.bottom)]
+        return [(b.x + cut, b.y), (b.right, b.y), (b.right - cut, b.bottom), (b.x, b.bottom)]
+    if kind == "trapezoid":
+        return [(b.x + cut, b.y), (b.right - cut, b.y), (b.right, b.bottom), (b.x, b.bottom)]
+    if kind == "step":
+        return [(b.x, b.y), (b.right - cut, b.y), (b.right, cy),
+                (b.right - cut, b.bottom), (b.x, b.bottom), (b.x + cut, cy)]
+    if kind == "callout":
+        b = Rect(b.x, b.y, b.w, b.h - max(0.0, min(b.h, shape_size("callout", style, "size"))))
     if kind == "hexagon":
-        cut = b.w / 4
         return [(b.x + cut, b.y), (b.right - cut, b.y), (b.right, cy),
                 (b.right - cut, b.bottom), (b.x + cut, b.bottom), (b.x, cy)]
     return [(b.x, b.y), (b.right, b.y), (b.right, b.bottom), (b.x, b.bottom)]
 
 
-def _last_crossing(kind: str, direction: Optional[str], b: Rect, origin: Point, towards: Point) -> Optional[Point]:
+def _last_crossing(kind: str, style: Mapping[str, str], b: Rect, origin: Point, towards: Point) -> Optional[Point]:
     """Where the line through two points leaves the outline, in the direction of the second one."""
     dx, dy = towards[0] - origin[0], towards[1] - origin[1]
     crossings = []
@@ -114,7 +130,7 @@ def _last_crossing(kind: str, direction: Optional[str], b: Rect, origin: Point, 
         if p * p - q * r >= 0:
             crossings.append((-p + math.sqrt(p * p - q * r)) / q)
     else:
-        corners = _corners(kind, direction, b)
+        corners = _corners(kind, style, b)
         for a, e in zip(corners, corners[1:] + corners[:1]):
             ex, ey, ax, ay = e[0] - a[0], e[1] - a[1], a[0] - origin[0], a[1] - origin[1]
             det = dx * ey - dy * ex
@@ -153,6 +169,10 @@ def perimeter_point(shape: Outline, towards: Point, orthogonal: bool = False, sp
     if kind == "bar":
         point = (min(max(towards[0], bounds.x), bounds.right), min(max(towards[1], bounds.y), bounds.bottom))
         return rotate(mirror(point), rotation, center)
+    if kind == "lifeline":
+        head = min(max(shape_size("umllifeline", style, "size"), 0.0), bounds.h)
+        point = (center[0], min(max(towards[1], bounds.y + head), bounds.bottom))
+        return rotate(mirror(point), rotation, center)
     origin = center
     if orthogonal and rotation % 90 == 0:
         if bounds.x <= towards[0] <= bounds.right:
@@ -164,7 +184,7 @@ def perimeter_point(shape: Outline, towards: Point, orthogonal: bool = False, sp
             return rotate(mirror(corner), rotation, center)
     if math.dist(origin, towards) < 1e-6:
         towards = (origin[0] + 1, origin[1]) if origin[0] == center[0] else (origin[0], origin[1] + 1)
-    point = _last_crossing(kind, style.get("direction"), bounds, origin, towards) or center
+    point = _last_crossing(kind, style, bounds, origin, towards) or center
     return rotate(mirror(point), rotation, center)
 
 

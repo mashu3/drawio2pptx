@@ -41,10 +41,10 @@ def test_cylinder_and_document_are_emitted_as_preset_shapes(
     )
 
 
-def test_tape_and_datastorage_are_emitted_as_preset_shapes(
+def test_tape_is_a_preset_shape(
     sample_dir: Path, tmp_path: Path
 ) -> None:
-    """tape and dataStorage in sample.drawio are emitted as PPTX preset geometries."""
+    """The tape in sample.drawio is one of the shapes of PowerPoint."""
     sample_path = sample_dir / "sample.drawio"
     out_path = tmp_path / "sample_tape_datastorage.pptx"
 
@@ -60,18 +60,11 @@ def test_tape_and_datastorage_are_emitted_as_preset_shapes(
         slide_xml,
     )
 
-    ds_name = 'name="drawio2pptx:shape:fYnb-Lad83hC8_SQXFiI-6"'
-    assert ds_name in slide_xml
-    assert re.search(
-        ds_name + r"[\s\S]*?prst=\"flowChartOnlineStorage\"",
-        slide_xml,
-    )
 
-
-def test_offpage_connector_is_emitted_as_preset_shape_and_flipV_is_applied(
+def test_offpage_connector_is_drawn_and_flipV_is_applied(
     sample_dir: Path, tmp_path: Path
 ) -> None:
-    """offPageConnector in timeline3.drawio maps to flowChartOffpageConnector with flipV applied."""
+    """offPageConnector in timeline3.drawio is a freeform with flipV applied."""
     sample_path = sample_dir / "timeline3.drawio"
     if not sample_path.exists():
         pytest.skip(f"Sample file not found: {sample_path}")
@@ -94,9 +87,9 @@ def test_offpage_connector_is_emitted_as_preset_shape_and_flipV_is_applied(
         shape_name = f'name="drawio2pptx:shape:{sid}"'
         assert shape_name in slide_xml
         assert re.search(
-            shape_name + r"[\s\S]*?prst=\"flowChartOffpageConnector\"",
+            shape_name + r"((?!</p:sp>)[\s\S])*?<a:custGeom>",
             slide_xml,
-        ), f"Expected {sid} to map to prstGeom flowChartOffpageConnector"
+        ), f"Expected {sid} to be a freeform"
 
     for sid in ["4ec97bd9e5d20128-7", "4ec97bd9e5d20128-8"]:
         shape_name = f'name="drawio2pptx:shape:{sid}"'

@@ -1,6 +1,5 @@
 /** Turns the vertices of draw.io into shapes of the intermediate model. */
-import { lookup } from "../data/lookup";
-import { shapeSize, styleNumber, type StyleValues } from "../data/shapes";
+import { cornerRadius, shapeSize, styleNumber, type StyleValues } from "../data/shapes";
 import { attribute } from "../dom";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
 import type { Outline } from "../geom/perimeter";
@@ -8,7 +7,6 @@ import { Rect } from "../geom/rect";
 import {
   create, Header, Label, Picture, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
 } from "../model/model";
-import { modulo } from "../numbers";
 import { getAbsolutePosition, parseGeometry } from "./geometry";
 import { buildLabel } from "./labels";
 import type { ShapeResolver } from "./resolver";
@@ -17,9 +15,6 @@ import { estimateTextSize, readText } from "./text";
 
 /** Where a line may break: at white space, and next to any Chinese, Japanese or Korean character. */
 const LINE_BREAK = /[\s\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\u{20000}-\u{3ffff}]/u;
-
-/** Shapes that turn as a whole with "direction". */
-const ARROWS = ["right_arrow", "notched_right_arrow"];
 
 /**
  * Return the URL of an image that belongs to draw.io (img/...), and any other path unchanged.
@@ -32,15 +27,11 @@ function normalizeImagePath(path: string): string {
   return relative.startsWith("img/") && !path.startsWith("//") ? `https://app.diagrams.net/${relative}` : path;
 }
 
-/** Rotation and mirroring of a shape. The direction of an arrow is part of its rotation. */
-function buildTransform(style: StyleValues, shapeType: string): Transform {
-  const [flipH, flipV] = [style.flipH === "1", style.flipV === "1"];
-  const turn = lookup({ north: 270, south: 90, east: 0, west: 180 }, (style.direction ?? "").toLowerCase());
-  if (ARROWS.includes(shapeType) && turn !== undefined) {
-    // A mirrored arrow points the other way
-    return create(Transform, { rotation: modulo(turn + 180 * (Number(flipH) + Number(flipV)), 360) });
-  }
-  return create(Transform, { rotation: styleNumber(style, "rotation", 0), flip_h: flipH, flip_v: flipV });
+/** Rotation and mirroring of a shape. Its direction is part of its drawing. */
+function buildTransform(style: StyleValues): Transform {
+  return create(Transform, {
+    rotation: styleNumber(style, "rotation", 0), flip_h: style.flipH === "1", flip_v: style.flipV === "1",
+  });
 }
 
 /** Position and size of the image inside a box. */
@@ -82,7 +73,7 @@ export class ShapeReader {
     const { values } = style;
     const shape = create(ShapeElement, {
       id: cell.getAttribute("id"), link: cell.getAttribute("link"), x, y, w, h,
-      transform: buildTransform(values, shapeType),
+      transform: buildTransform(values),
       style: create(Style, {
         ...style.build(page, style.fill), gradient_color: style.gradientColor,
         gradient_direction: values.gradientDirection || null,
@@ -97,9 +88,17 @@ export class ShapeReader {
         stretch: !isImage || values.imageAspect === "0", opacity: style.opacity.all,
       });
     }
-    if (isImage) shape.style.fill = shape.style.stroke = null;
-    else Object.assign(shape, await this.resolver.resolve(shapeType, values, w, h));
-    if (shape.preset === "rect" && !shape.parts.length && values.rounded === "1") shape.preset = "roundRect";
+    let isEmpty = isImage;
+    if (!isImage) {
+      const { empty, ...look } = await this.resolver.resolve(shapeType, values, w, h);
+      Object.assign(shape, look);
+      isEmpty = empty;
+    }
+    if (isEmpty) shape.style.fill = shape.style.stroke = null;
+    if (shape.preset === "rect" && !shape.parts.length && values.rounded === "1") {
+      shape.preset = "roundRect";
+      shape.adjustments = [cornerRadius(values, w, h) / Math.min(w, h)];
+    }
 
     shape.label = readLabel(cell, style, shape, shapeType, isImage);
     if (shapeType === "swimlane" && shapeSize(shapeType, values, "startSize") > 0) {
@@ -108,7 +107,6 @@ export class ShapeReader {
         line: values.swimlaneLine !== "0", body_fill: style.swimlaneFill,
       });
     }
-    fitFrame(shape, shapeType, values);
     return shape;
   }
 }
@@ -122,6 +120,7 @@ function readLabel(
   const wordWrap = style.wordWrap && paragraphs.some(({ runs }) => LINE_BREAK.test(runs.map((run) => run.text).join("")));
   return buildLabel(
     paragraphs, shapeType, style.values, shape.w, shape.h, isImage, wordWrap, style.labelBackground,
+    shape.parts.length ? null : shape.preset,
   );
 }
 
@@ -142,24 +141,4 @@ function readCaption(shape: ShapeElement, { shapeType, style }: Outline): TextEl
     x: shape.x + (shape.w - w) / 2, y: shape.y + shape.h * (isTall ? 0.78 : 0.75) - h / 2,
     label: create(Label, { paragraphs, w, h, inside: false, word_wrap: false }),
   });
-}
-
-/** Adapt the frame of shapes for which PowerPoint uses it in another way than draw.io. */
-function fitFrame(shape: ShapeElement, shapeType: string, style: StyleValues): void {
-  const { x, y, w, h, label } = shape;
-  if (shapeType === "step" && "size" in style) {
-    // Leave a gap to the next step
-    shape.w = Math.max(w - Math.max(0, Math.min(styleNumber(style, "size", 0) * 0.1, w * 0.3)), 1);
-  } else if (ARROWS.includes(shapeType) && ["north", "south"].includes((style.direction ?? "").toLowerCase())) {
-    // draw.io gives the frame of the turned arrow, and PowerPoint needs the one before turning it
-    [shape.x, shape.y, shape.w, shape.h] = [x + (w - h) / 2, y + (h - w) / 2, h, w];
-  } else {
-    return;
-  }
-  if (label?.inside) {
-    [label.w, label.h] = [shape.w, shape.h];
-  } else if (label) {
-    label.x += x - shape.x;
-    label.y += y - shape.y;
-  }
 }

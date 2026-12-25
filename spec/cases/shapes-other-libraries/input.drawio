@@ -1,0 +1,34 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="760" pageHeight="300">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v0" value="" style="shape=mxgraph.uml25.action;rounded=1;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="20" y="40" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v1" value="" style="shape=mxgraph.uml25.actionParams;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="140" y="40" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="" style="shape=mxgraph.uml25.behaviorAction;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="260" y="40" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="" style="shape=mxgraph.uml25.behaviorAction;rounded=1;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="380" y="40" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="" style="shape=mxgraph.uml25.inputPin;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="500" y="40" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="" style="shape=mxgraph.gcp2.doubleRect;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="620" y="40" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="" style="shape=mxgraph.networks.bus;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="20" y="120" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="" style="shape=mxgraph.flowchart.document2;size=0.25;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="140" y="120" width="100" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

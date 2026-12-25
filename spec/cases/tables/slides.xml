@@ -120,14 +120,46 @@
           <a:off x="381000" y="666750"/>
           <a:ext cx="1143000" cy="381000"/>
         </a:xfrm>
-        <a:prstGeom prst="rect">
+        <a:custGeom>
           <a:avLst/>
-        </a:prstGeom>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst>
+            <a:cxn ang="3cd4">
+              <a:pos x="hc" y="t"/>
+            </a:cxn>
+            <a:cxn ang="cd2">
+              <a:pos x="l" y="vc"/>
+            </a:cxn>
+            <a:cxn ang="cd4">
+              <a:pos x="hc" y="b"/>
+            </a:cxn>
+            <a:cxn ang="0">
+              <a:pos x="r" y="vc"/>
+            </a:cxn>
+          </a:cxnLst>
+          <a:rect l="0" t="0" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1143000" h="381000">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="1143000" y="0"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="1143000" y="381000"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="0" y="381000"/>
+              </a:lnTo>
+              <a:close/>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
         <a:noFill/>
         <a:ln w="9525">
-          <a:solidFill>
-            <a:srgbClr val="000000"/>
-          </a:solidFill>
+          <a:noFill/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -183,14 +215,46 @@
           <a:off x="1524000" y="666750"/>
           <a:ext cx="1143000" cy="381000"/>
         </a:xfrm>
-        <a:prstGeom prst="rect">
+        <a:custGeom>
           <a:avLst/>
-        </a:prstGeom>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst>
+            <a:cxn ang="3cd4">
+              <a:pos x="hc" y="t"/>
+            </a:cxn>
+            <a:cxn ang="cd2">
+              <a:pos x="l" y="vc"/>
+            </a:cxn>
+            <a:cxn ang="cd4">
+              <a:pos x="hc" y="b"/>
+            </a:cxn>
+            <a:cxn ang="0">
+              <a:pos x="r" y="vc"/>
+            </a:cxn>
+          </a:cxnLst>
+          <a:rect l="0" t="0" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1143000" h="381000">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="1143000" y="0"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="1143000" y="381000"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="0" y="381000"/>
+              </a:lnTo>
+              <a:close/>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
         <a:noFill/>
         <a:ln w="9525">
-          <a:solidFill>
-            <a:srgbClr val="000000"/>
-          </a:solidFill>
+          <a:noFill/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -290,14 +354,46 @@
           <a:off x="381000" y="1047750"/>
           <a:ext cx="1143000" cy="381000"/>
         </a:xfrm>
-        <a:prstGeom prst="rect">
+        <a:custGeom>
           <a:avLst/>
-        </a:prstGeom>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst>
+            <a:cxn ang="3cd4">
+              <a:pos x="hc" y="t"/>
+            </a:cxn>
+            <a:cxn ang="cd2">
+              <a:pos x="l" y="vc"/>
+            </a:cxn>
+            <a:cxn ang="cd4">
+              <a:pos x="hc" y="b"/>
+            </a:cxn>
+            <a:cxn ang="0">
+              <a:pos x="r" y="vc"/>
+            </a:cxn>
+          </a:cxnLst>
+          <a:rect l="0" t="0" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1143000" h="381000">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="1143000" y="0"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="1143000" y="381000"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="0" y="381000"/>
+              </a:lnTo>
+              <a:close/>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
         <a:noFill/>
         <a:ln w="9525">
-          <a:solidFill>
-            <a:srgbClr val="000000"/>
-          </a:solidFill>
+          <a:noFill/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -353,14 +449,46 @@
           <a:off x="1524000" y="1047750"/>
           <a:ext cx="1143000" cy="381000"/>
         </a:xfrm>
-        <a:prstGeom prst="rect">
+        <a:custGeom>
           <a:avLst/>
-        </a:prstGeom>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst>
+            <a:cxn ang="3cd4">
+              <a:pos x="hc" y="t"/>
+            </a:cxn>
+            <a:cxn ang="cd2">
+              <a:pos x="l" y="vc"/>
+            </a:cxn>
+            <a:cxn ang="cd4">
+              <a:pos x="hc" y="b"/>
+            </a:cxn>
+            <a:cxn ang="0">
+              <a:pos x="r" y="vc"/>
+            </a:cxn>
+          </a:cxnLst>
+          <a:rect l="0" t="0" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1143000" h="381000">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="1143000" y="0"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="1143000" y="381000"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="0" y="381000"/>
+              </a:lnTo>
+              <a:close/>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
         <a:noFill/>
         <a:ln w="9525">
-          <a:solidFill>
-            <a:srgbClr val="000000"/>
-          </a:solidFill>
+          <a:noFill/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>

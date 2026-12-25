@@ -1,0 +1,738 @@
+{
+  "triangle": {"draw": "P 0 0 w h/2 0 h FS"},
+  "rhombus": {"draw": "P w/2 0 w h/2 w/2 h 0 h/2 FS"},
+  "box": {"draw": "RR 0 0 w h radius FS"},
+  "doubleellipse": {
+    "style": {"margin": "min(3+strokeWidth, w/5, h/5)"},
+    "draw": "E 0 0 w h FS E margin margin w-2*margin h-2*margin S",
+    "label": "margin margin margin margin"
+  },
+  "actor": {
+    "draw": "M 0 h C 0 h*3/5 0 h*2/5 w/2 h*2/5 C w/6 h*2/5 w/6 0 w/2 0 C w*5/6 0 w*5/6 h*2/5 w/2 h*2/5 C w h*2/5 w h*3/5 w h Z FS"
+  },
+  "cloud": {
+    "draw": [
+      "M w/4 h/4 C w*.05 h/4 0 h/2 w*.16 h*.55 C 0 h*.66 w*.18 h*.9 w*.31 h*.8 C w*.4 h w*.7 h w*.8 h*.8",
+      "C w h*.8 w h*.6 w*.875 h/2 C w h*.3 w*.8 h*.1 w*.625 h*.2 C w/2 h*.05 w*.3 h*.05 w/4 h/4 Z FS"
+    ]
+  },
+  "parallelogram": {
+    "style": {"fixedSize": 0, "size": "if(fixedSize, 20, .2)"},
+    "let": {"s": "if(fixedSize, clamp(size, w), w*clamp(size, 1))"},
+    "draw": "P 0 h s 0 w 0 w-s h FS"
+  },
+  "trapezoid": {
+    "style": {"fixedSize": 0, "size": "if(fixedSize, 20, .2)"},
+    "let": {"s": "if(fixedSize, clamp(size, w/2), w*clamp(size, .5))"},
+    "draw": "P 0 h s 0 w-s 0 w h FS"
+  },
+  "hexagon": {
+    "style": {"fixedSize": 0, "size": "if(fixedSize, 20, .25)"},
+    "let": {"s": "if(fixedSize, clamp(size, w/2), w*clamp(size, 1))"},
+    "draw": "P s 0 w-s 0 w h/2 w-s h s h 0 h/2 FS"
+  },
+  "step": {
+    "style": {"fixedSize": 0, "size": "if(fixedSize, 20, .2)"},
+    "let": {"s": "if(fixedSize, clamp(size, w), w*clamp(size, 1))"},
+    "draw": "P 0 0 w-s 0 w h/2 w-s h 0 h s h/2 FS"
+  },
+  "note": {
+    "style": {"size": 30, "darkOpacity": 0},
+    "let": {"s": "clamp(size, min(w, h))"},
+    "draw": [
+      "M 0 0 L w-s 0 L w s L w h L 0 h Z FS",
+      "SHADE darkOpacity M w-s 0 L w-s s L w s Z F end M w-s 0 L w-s s L w s S"
+    ]
+  },
+  "note2": {
+    "style": {"size": 15},
+    "draw": "USE note 0 0 w h",
+    "bounded": "size 0 size 0"
+  },
+  "card": {
+    "style": {"size": 30},
+    "let": {"s": "clamp(size, min(w, h))"},
+    "draw": "P s 0 w 0 w h 0 h 0 s FS"
+  },
+  "folder": {
+    "style": {
+      "tabWidth": 60, "tabHeight": 20, "left": "tabPosition=left", "header": "labelInHeader=1", "symbol": "folderSymbol=triangle",
+      "x": "tabWidth|15", "y": "tabHeight|15"
+    },
+    "let": {
+      "t": "clamp(tabHeight, h)", "r": "min(corner(.1), w/2, (h-t)/2)", "d": "min(max(clamp(tabWidth, w), r), w-r)",
+      "q": "if(rounded, r, 0)", "a": "if(left, q, w-d)", "b": "if(left, d, w-q)"
+    },
+    "draw": [
+      "M a t L a 0 L b 0 L b t",
+      "if rounded M 0 r+t A r r 0 1 r t L w-r t A r r 0 1 w r+t L w h-r A r r 0 1 w-r h L r h A r r 0 1 0 h-r",
+      "else M 0 t L w t L w h L 0 h end Z FS",
+      "if symbol M w-30 t+20 L w-20 t+10 L w-10 t+20 Z S end"
+    ],
+    "bounded": [
+      "if(header, 0, y)", "if(header*(1-left), max(w-x, 0), 0)", "if(header, max(h-y, 0), 0)",
+      "if(header*left, max(w-x, 0), 0)"
+    ]
+  },
+  "cube": {
+    "style": {"size": 20, "darkOpacity": 0, "darkOpacity2": 0},
+    "let": {"s": "clamp(size, min(w, h))"},
+    "draw": [
+      "M 0 0 L w-s 0 L w s L w h L s h L 0 h-s Z FS",
+      "SHADE darkOpacity M 0 0 L w-s 0 L w s L s s Z F end",
+      "SHADE darkOpacity2 M 0 0 L s s L s h L 0 h-s Z F end",
+      "M s h L s s L 0 0 M s s L w s S"
+    ],
+    "bounded": "size size 0 0"
+  },
+  "isorectangle": {
+    "let": {"m": "min(w, h/tan30)", "e": "m*(.5-tan30)/2", "x": "(w-m)/2", "y": "h/2-m/4"},
+    "draw": "M x y+m/4 L x+m/2 y+e L x+m y+m/4 L x+m/2 y+m/2-e Z FS"
+  },
+  "isocube": {
+    "let": {"m": "min(w, h/(.5+tan30))", "e": "m*(.5-tan30)/2", "x": "(w-m)/2", "y": "(h-m)/2"},
+    "draw": [
+      "M x y+m/4 L x+m/2 y+e L x+m y+m/4 L x+m y+m*3/4 L x+m/2 y+m-e L x y+m*3/4 Z FS",
+      "M x y+m/4 L x+m/2 y+m/2-e L x+m y+m/4 M x+m/2 y+m/2-e L x+m/2 y+m-e S"
+    ]
+  },
+  "isocube2": {
+    "style": {"isoAngle": 15},
+    "let": {"s": "min(w*tan(max(.01, min(94, isoAngle))*pi/200), h/2)"},
+    "draw": "M w/2 0 L w s L w h-s L w/2 h L 0 h-s L 0 s Z FS M 0 s L w/2 2*s L w s M w/2 2*s L w/2 h S"
+  },
+  "mxgraph.basic.isocube": "isocube2",
+  "cylinder": {
+    "let": {"s": "min(40, round(h/5))"},
+    "draw": "M 0 s C 0 -s/3 w -s/3 w s L w h-s C w h+s/3 0 h+s/3 0 h-s Z FS M 0 s C 0 2*s w 2*s w s S",
+    "label": "2*s 0 0 0"
+  },
+  "cylinder2": "cylinder3",
+  "cylinder3": {
+    "style": {"size": 15, "lid": 1},
+    "let": {"s": "clamp(size, h/2)"},
+    "draw": [
+      "if lid M 0 s A w/2 s 0 1 w/2 0 A w/2 s 0 1 w s else M 0 0 A w/2 s 0 0 w/2 s A w/2 s 0 0 w 0 end",
+      "L w h-s A w/2 s 0 1 w/2 h A w/2 s 0 1 0 h-s Z FS",
+      "if lid M w s A w/2 s 0 1 w/2 2*s A w/2 s 0 1 0 s S end"
+    ],
+    "bounded": "size*if(lid,2,1) 0 size*if(lid,.3,.15) 0"
+  },
+  "datastore": {
+    "let": {"d": "min(h/2, round(h/8)+strokeWidth-1)"},
+    "draw": [
+      "M 0 d C 0 -d/3 w -d/3 w d L w h-d C w h+d/3 0 h+d/3 0 h-d Z FS",
+      "M 0 d C 0 2*d w 2*d w d M 0 1.5*d C 0 2.5*d w 2.5*d w 1.5*d M 0 2*d C 0 3*d w 3*d w 2*d S"
+    ],
+    "label": "2.5*d 0 0 0"
+  },
+  "switch": {"draw": "M 0 0 Q w/2 h/2 w 0 Q w/2 h/2 w h Q w/2 h/2 0 h Q w/2 h/2 0 0 Z FS"},
+  "document": {
+    "style": {"size": 0.3},
+    "let": {"d": "h*clamp(size, 1)"},
+    "draw": "M 0 0 L w 0 L w h-d/2 Q w*3/4 h-1.4*d w/2 h-d/2 Q w/4 h+.4*d 0 h-d/2 Z FS",
+    "bounded": "0 0 h*size 0"
+  },
+  "mxgraph.flowchart.document2": {
+    "style": {"size": 0.5},
+    "let": {"d": "h*clamp(size, 1)"},
+    "draw": "M w-5 0 A 5 5 0 1 w 5 L w h-d/2 Q w*3/4 h-1.4*d w/2 h-d/2 Q w/4 h+.4*d 0 h-d/2 L 0 5 A 5 5 0 1 5 0 Z FS",
+    "bounded": "0 0 h*size 0"
+  },
+  "tape": {
+    "style": {"size": 0.4},
+    "let": {"d": "h*clamp(size, 1)"},
+    "draw": [
+      "M 0 d/2 Q w/4 1.4*d w/2 d/2 Q w*3/4 -.4*d w d/2 L w h-d/2",
+      "Q w*3/4 h-1.4*d w/2 h-d/2 Q w/4 h+.4*d 0 h-d/2 Z FS"
+    ],
+    "bounded": "h*size 0 h*size 0"
+  },
+  "process2": "predefinedprocess",
+  "predefinedprocess": {
+    "style": {"size": 0.1, "fixedSize": 0},
+    "let": {"s": "round(max(if(fixedSize, clamp(size, w), w*clamp(size, 1)), radius))"},
+    "draw": "RR 0 0 w h radius FS M s 0 L s h M w-s 0 L w-s h S",
+    "label": "0 s 0 s"
+  },
+  "callout": {
+    "style": {"size": 30, "position": 0.5, "position2": 0.5, "base": 20},
+    "let": {"s": "clamp(size, h)", "a": "w*clamp(position, 1)", "b": "clamp(base, w)"},
+    "draw": "P 0 0 w 0 w h-s min(w,a+b) h-s !w*clamp(position2,1) h a h-s 0 h-s FS",
+    "label": "0 0 size 0"
+  },
+  "wedgecallout": {
+    "style": {"tipX": -0.25, "tipY": 1, "base": 20},
+    "let": {
+      "tx": "max(-100, min(100, tipX))*w", "ty": "max(-100, min(100, tipY))*h", "px": "w/2+tx", "py": "h/2+ty",
+      "out": "(abs(tx)>w/2)+(abs(ty)>h/2)", "side": "abs(tx)*h>=abs(ty)*w", "c": "if(rounded, arc, 0)",
+      "i": "min(c, if(side, h, w)/2)", "b": "clamp(base, if(side, h, w)-2*i)/2",
+      "ey": "max(i+b, min(h-i-b, h/2+ty*w/2/abs(tx)))", "ex": "max(i+b, min(w-i-b, w/2+tx*h/2/abs(ty)))"
+    },
+    "draw": [
+      "if out if side if tx>0 P 0 0 w 0 !w ey-b !px py !w ey+b w h 0 h else P 0 0 w 0 w h 0 h !0 ey+b !px py !0 ey-b end",
+      "else if ty>0 P 0 0 w 0 w h !ex+b h !px py !ex-b h 0 h else P 0 0 !ex-b 0 !px py !ex+b 0 w 0 w h 0 h end end",
+      "else P 0 0 w 0 w h 0 h end FS"
+    ]
+  },
+  "curlybracket": {
+    "style": {"size": 0.5},
+    "let": {"s": "w*clamp(size, 1)"},
+    "draw": "PL w 0 s 0 s h/2 0 h/2 S PL 0 h/2 s h/2 s h w h S"
+  },
+  "parallelmarker": {
+    "draw": "width 1 fillcolor stroke R 0 0 w/5 h FS R w*2/5 0 w/5 h FS R w*4/5 0 w/5 h FS"
+  },
+  "waypoint": {
+    "style": {"size": 6},
+    "let": {"s": "max(0, size-2)+2*strokeWidth"},
+    "draw": "fillcolor stroke E (w-s)/2 (h-s)/2 s s F"
+  },
+  "transparent": {"draw": ""},
+  "plus": {
+    "let": {"b": "min(w, h)/5+1"},
+    "draw": "RR 0 0 w h radius FS M w/2 b L w/2 h-b M b h/2 L w-b h/2 S"
+  },
+  "ext": {
+    "style": {"double": 0, "margin": 0},
+    "let": {"m": "max(2, strokeWidth+1)+margin"},
+    "draw": "RR 0 0 w h radius FS if double RR m m w-2*m h-2*m max(radius-m,0) S end"
+  },
+  "message": {"draw": "R 0 0 w h FS M 0 0 L w/2 h/2 L w 0 S"},
+
+  "umlactor": {
+    "draw": "E w/4 0 w/2 h/4 FS M w/2 h/4 L w/2 h*2/3 M 0 h/3 L w h/3 M 0 h L w/2 h*2/3 M w/2 h*2/3 L w h S"
+  },
+  "umlboundary": {
+    "draw": "M 0 h/4 L 0 h*3/4 M 0 h/2 L w/6 h/2 S E w/6 0 w*5/6 h FS",
+    "label": "0 w/6 0 0"
+  },
+  "umlentity": {"draw": "E 0 0 w h FS M w/8 h L w*7/8 h S"},
+  "umlcontrol": {
+    "draw": "M w*3/8 h*.1375 L w*5/8 0 S E 0 h/8 w h*7/8 FS M w*3/8 h*.1375 L w*5/8 h/4 S",
+    "label": "h/8 0 0 0"
+  },
+  "umldestroy": {"draw": "M w 0 L 0 h M 0 0 L w h S"},
+  "umllifeline": {
+    "style": {"size": 40, "mirror": "lifelineMirror=1", "lifelineDashed": 1},
+    "let": {"s": "clamp(size, if(mirror, h/2, h))", "e": "if(mirror, h-s, h)"},
+    "draw": [
+      "USE participant 0 0 w s if mirror USE participant 0 h-s w s end",
+      "if s<e strokecolor lifelineColor:stroke dash lifelineDashed M w/2 s L w/2 e S end"
+    ],
+    "label": "0 0 h-s 0"
+  },
+  "umlframe": {
+    "style": {"width": 60, "height": 30},
+    "let": {"a": "min(w, max(10, width))", "b": "min(h, max(15, height))"},
+    "draw": [
+      "save fillcolor swimlaneFillColor R 0 0 w h F restore",
+      "M 0 0 L a 0 L a max(0,b-15) L max(0,a-10) b L 0 b Z FS M a 0 L w 0 L w h L 0 h L 0 b S"
+    ],
+    "label": "0 0 h-height w-width"
+  },
+  "lollipop": {"style": {"size": 10}, "draw": "E (w-size)/2 0 size size FS M w/2 size L w/2 h S"},
+  "requires": {
+    "style": {"size": 10, "inset": 2},
+    "let": {"i": "inset+strokeWidth", "b": "size+i"},
+    "draw": "M w/2 b L w/2 h S M (w-size)/2-i size/2 Q (w-size)/2-i b w/2 b Q (w+size)/2+i b (w+size)/2+i size/2 S"
+  },
+  "requiredinterface": {"draw": "M 0 0 Q w 0 w h/2 Q w h 0 h S"},
+  "providedrequiredinterface": {
+    "style": {"inset": 2},
+    "let": {"i": "inset+strokeWidth"},
+    "draw": "E 0 i w-2*i h-2*i FS M w/2 0 Q w 0 w h/2 Q w h w/2 h S"
+  },
+  "module": {
+    "style": {"jettyWidth": 20, "jettyHeight": 10},
+    "let": {"x": "jettyWidth/2", "d": "jettyHeight", "a": "min(d, h-d)", "b": "min(a+2*d, h-d)"},
+    "draw": [
+      "M x 0 L w 0 L w h L x h L x b+d L 0 b+d L 0 b L x b L x a+d L 0 a+d L 0 a L x a Z FS",
+      "M x a L 2*x a L 2*x a+d L x a+d M x b L 2*x b L 2*x b+d L x b+d S"
+    ]
+  },
+  "component": {
+    "style": {"jettyWidth": 32, "jettyHeight": 12},
+    "let": {"x": "jettyWidth/2", "d": "jettyHeight", "a": ".3*h-d/2", "b": ".7*h-d/2"},
+    "draw": [
+      "M x 0 L w 0 L w h L x h L x b+d L 0 b+d L 0 b L x b L x a+d L 0 a+d L 0 a L x a Z FS",
+      "M x a L 2*x a L 2*x a+d L x a+d M x b L 2*x b L 2*x b+d L x b+d S"
+    ]
+  },
+  "associativeentity": {"draw": "RR 0 0 w h radius FS P w/2 0 w h/2 w/2 h 0 h/2 S"},
+  "startstate": {"let": {"i": "min(4, w/5, h/5)"}, "draw": "E i i w-2*i h-2*i FS"},
+  "endstate": {"let": {"i": "min(4, w/5, h/5)"}, "draw": "E i i w-2*i h-2*i FS E 0 0 w h S"},
+  "umlstate": {
+    "style": {
+      "collapse": "umlStateSymbol=collapseState", "entry": "umlStateConnection=connPointRefEntry",
+      "exit": "umlStateConnection=connPointRefExit"
+    },
+    "let": {"d": "10*max(entry, exit)", "r": "if(rounded, min(corner(.1), w/2, h/2), 0)"},
+    "draw": [
+      "RR d 0 w-d h r FS",
+      "if collapse RR w-40 h-20 10 10 3 S RR w-20 h-20 10 10 3 S M w-30 h-15 L w-20 h-15 S end",
+      "if d E 0 h/2-10 20 20 FS end if exit M 5 h/2-5 L 15 h/2+5 M 15 h/2-5 L 5 h/2+5 S end"
+    ],
+    "bounded": "0 d 0 0"
+  },
+  "seqboundary": {
+    "let": {"s": "min(44, w, h)", "e": "w/2-s/2+s*.1575", "a": "e-s*.9", "c": "s/2"},
+    "draw": "M a c-s*.225 L a c+s*.225 M a c L e c S E w/2-s/2 0 s s FS"
+  },
+  "seqqueue": {
+    "let": {"r": "h/2", "a": "r/(2.5+h/50)"},
+    "draw": "M a 0 L w-a 0 A a r 0 1 w-a h L a h A a r 0 1 a 0 Z FS M w-a 0 A a r 0 0 w-a h S"
+  },
+  "seqcollections": {"draw": "R 6 -6 w h FS R 0 0 w h FS"},
+  "seqdatabase": {
+    "let": {"s": "w/3", "r": "s/2", "e": "r/(2.5+s/50)", "x": "(w-s)/2"},
+    "draw": "M x e A r e 0 0 x+s e A r e 0 0 x e L x s-e A r e 0 0 x+s s-e L x+s e FS M x e A r e 0 1 x+s e S"
+  },
+  "seqactorstick": {
+    "let": {"x": "w/2"},
+    "draw": "E x-15 0 30 30 FS M x 30 L x 50 M x-18 40 L x+18 40 M x 50 L x-16 65 M x 50 L x+16 65 S"
+  },
+  "mxgraph.uml25.action": {
+    "let": {"r": "clamp(corner10, min(w, h)/2)"},
+    "draw": "RR 0 0 w-10 h r FS R w-10 h/2-10 10 20 FS"
+  },
+  "mxgraph.uml25.actionparams": {
+    "let": {"r": "clamp(corner10, min(w, h)/2)"},
+    "draw": "RR 20 0 w-20 h r FS R 5 h/2-17 20 34 FS R 0 h/2-13 10 10 FS R 0 h/2+3 10 10 FS"
+  },
+  "mxgraph.uml25.behavioraction": {
+    "let": {"r": "if(rounded, clamp(corner10, min(w, h)/2), 0)", "y": "h/2"},
+    "draw": "RR 0 0 w h r FS if (w>=60)*(h>=40) M w-60 y+20 L w-60 y L w-20 y L w-20 y+20 M w-40 y-20 L w-40 y+20 S end"
+  },
+  "mxgraph.uml25.inputpin": {
+    "draw": "R 0 0 w h FS M .75*w h/2 L w/4 h/2 M .4*w .4*h L w/4 h/2 L .4*w .6*h S"
+  },
+
+  "manualinput": {
+    "style": {"size": 30},
+    "let": {"s": "clamp(size, h)"},
+    "draw": "P 0 h 0 s w 0 w h FS",
+    "bounded": "size 0 0 0"
+  },
+  "internalstorage": {
+    "style": {"dx": 20, "dy": 20},
+    "let": {"a": "max(radius, clamp(dx, w))", "b": "max(radius, clamp(dy, h))"},
+    "draw": "RR 0 0 w h radius FS M 0 b L w b M a 0 L a h S"
+  },
+  "corner": {
+    "style": {"dx": 20, "dy": 20},
+    "let": {"a": "clamp(dx, w)", "b": "clamp(dy, h)"},
+    "draw": "P 0 0 w 0 w b a b a h 0 h FS"
+  },
+  "crossbar": {"draw": "M 0 0 L 0 h M w 0 L w h M 0 h/2 L w h/2 S"},
+  "tee": {
+    "style": {"dx": 20, "dy": 20},
+    "let": {"a": "clamp(dx, w)", "b": "clamp(dy, h)"},
+    "draw": "P 0 0 w 0 w b (w+a)/2 b (w+a)/2 h (w-a)/2 h (w-a)/2 b 0 b FS"
+  },
+  "singlearrow": {
+    "style": {"arrowWidth": 0.3, "arrowSize": 0.2},
+    "let": {"t": "h*(1-clamp(arrowWidth, 1))/2", "x": "w*(1-clamp(arrowSize, 1))"},
+    "draw": "P 0 t x t x 0 w h/2 x h x h-t 0 h-t FS"
+  },
+  "doublearrow": {
+    "style": {"arrowWidth": 0.3, "arrowSize": 0.2},
+    "let": {"t": "h*(1-clamp(arrowWidth, 1))/2", "s": "w*clamp(arrowSize, 1)"},
+    "draw": "P 0 h/2 s 0 s t w-s t w-s 0 w h/2 w-s h w-s h-t s h-t s h FS"
+  },
+  "datastorage": {
+    "style": {"fixedSize": 0, "size": "if(fixedSize, 20, .1)"},
+    "let": {"s": "if(fixedSize, clamp(size, w), w*clamp(size, 1))"},
+    "draw": "M s 0 L w 0 Q w-2*s h/2 w h L s h Q -s h/2 s 0 Z FS"
+  },
+  "or": {"draw": "M 0 0 Q w 0 w h/2 Q w h 0 h Z FS"},
+  "xor": {"draw": "M 0 0 Q w 0 w h/2 Q w h 0 h Q w/2 h/2 0 0 Z FS"},
+  "looplimit": {
+    "style": {"size": 20},
+    "let": {"s": "clamp(size, min(w/2, h))"},
+    "draw": "P s 0 w-s 0 w s*.8 w h 0 h 0 s*.8 FS"
+  },
+  "offpageconnector": {
+    "style": {"size": 0.375},
+    "let": {"s": "h*clamp(size, 1)"},
+    "draw": "P 0 0 w 0 w h-s w/2 h 0 h-s FS"
+  },
+  "tapedata": {"draw": "E 0 0 w h FS M w/2 h L w h S"},
+  "orellipse": {"draw": "E 0 0 w h FS M 0 h/2 L w h/2 M w/2 0 L w/2 h S"},
+  "sumellipse": {"draw": "E 0 0 w h FS M .145*w .145*h L .855*w .855*h M .855*w .145*h L .145*w .855*h S"},
+  "sortshape": {"draw": "P w/2 0 w h/2 w/2 h 0 h/2 FS M 0 h/2 L w h/2 S"},
+  "collate": {"draw": "M 0 0 L w 0 L w/2 h/2 Z FS M 0 h L w h L w/2 h/2 Z FS"},
+  "dimension": {
+    "let": {"s": "strokeWidth/2", "a": "10+2*s", "y": "h-a/2"},
+    "draw": [
+      "M 0 0 L 0 h M s+a y-a/2 L s y L s+a y+a/2 M s y L w-s y",
+      "M w-s-a y-a/2 L w-s y L w-s-a y+a/2 M w 0 L w h S"
+    ]
+  },
+  "partialrectangle": {
+    "style": {"top": 1, "right": 1, "bottom": 1, "left": 1},
+    "draw": [
+      "R 0 0 w h F if top*right*bottom*left R 0 0 w h S else M 0 0 if top L w 0 else M w 0 end",
+      "if right L w h else M w h end if bottom L 0 h else M 0 h end if left L 0 0 end S end"
+    ]
+  },
+  "lineellipse": {
+    "style": {"vertical": "line=vertical"},
+    "draw": "E 0 0 w h FS if vertical M w/2 0 L w/2 h else M 0 h/2 L w h/2 end S"
+  },
+  "delay": {"let": {"d": "min(w, h/2)"}, "draw": "M 0 0 L w-d 0 Q w 0 w h/2 Q w h w-d h L 0 h Z FS"},
+  "cross": {
+    "style": {"size": 0.2},
+    "let": {"s": "min(w, h)*clamp(size, 1)", "l": "(w-s)/2", "t": "(h-s)/2"},
+    "draw": "M 0 t L l t L l 0 L w-l 0 L w-l t L w t L w h-t L w-l h-t L w-l h L l h L l h-t L 0 h-t Z FS"
+  },
+  "display": {
+    "style": {"size": 0.25},
+    "let": {"d": "min(w, h/2)", "s": "min(w-d, max(0, size)*w)"},
+    "draw": "M 0 h/2 L s 0 L w-d 0 Q w 0 w h/2 Q w h w-d h L s h Z FS"
+  },
+  "gittag": {
+    "style": {"tabSize": 8, "tabInset": 4, "holeSize": 1},
+    "let": {"s": "clamp(tabSize, w)", "i": "clamp(tabInset, h)", "r": "max(holeSize, 0)"},
+    "draw": [
+      "M 0 (h-i)/2 L 0 (h+i)/2 L s h L w h L w 0 L s 0 Z FS",
+      "if r fillcolor fontColor:#333333 strokecolor fontColor:#333333 E tabSize/2-r h/2-r 2*r 2*r FS end"
+    ],
+    "label": "0 tabSize 0 0"
+  },
+  "gitmergecommit": {
+    "let": {"d": "min(w, h)*.6"},
+    "draw": "E 0 0 w h FS fillcolor innerColor:#ECECFF E (w-d)/2 (h-d)/2 d d F"
+  },
+  "gitcherrypick": {
+    "let": {"s": "min(w, h)/20", "x": "w/2", "y": "h/2"},
+    "draw": [
+      "E 0 0 w h FS fillcolor featureColor:#FFFFFF strokecolor featureColor:#FFFFFF width s",
+      "E x-5.75*s y-.75*s 5.5*s 5.5*s F E x+.25*s y-.75*s 5.5*s 5.5*s F M x+3*s y+s L x y-5*s L x-3*s y+s S"
+    ]
+  },
+  "smileyface": {
+    "style": {"sad": "smileyType=sad", "neutral": "smileyType=neutral"},
+    "let": {"r": "min(w, h)/2", "s": "r/15", "x": "w/2", "y": "h/2", "e": "2.5*s"},
+    "draw": [
+      "E x-r y-r 2*r 2*r FS fillcolor smileyFeatureColor:#666666 strokecolor smileyFeatureColor:#666666",
+      "E x-5*s-e y-5*s-e 2*e 2*e F E x+5*s-e y-5*s-e 2*e 2*e F width s",
+      "if neutral M x-5*s y+7*s L x+5*s y+7*s S else if sad M x-7*s y+7*s A 7*s 7*s 0 1 x+7*s y+7*s S",
+      "else M x+7*s y+2*s A 7*s 7*s 0 1 x-7*s y+2*s S end end"
+    ]
+  },
+  "mindmapbang": {
+    "let": {"a": "w*.8", "b": "h*.8", "r": "a*.15", "q": "r*.8", "x": "a*.1", "y": "b*.1"},
+    "draw": [
+      "M x y A r r 0 0 x+a/4 y-b*.1 A r r 0 0 x+a/2 y-b*.1 A r r 0 0 x+a*.75 y-b*.1 A r r 0 0 x+a y",
+      "A r r 0 0 x+a*1.15 y+b*.33 A q q 0 0 x+a*1.15 y+b*.67 A r r 0 0 x+a y+b A r r 0 0 x+a*.75 y+b*1.15",
+      "A r r 0 0 x+a/2 y+b*1.15 A r r 0 0 x+a/4 y+b*1.15 A r r 0 0 x y+b A r r 0 0 x-a*.1 y+b*.67",
+      "A q q 0 0 x-a*.1 y+b*.33 A r r 0 0 x y Z FS"
+    ],
+    "label": "h*.1 w*.1 h*.1 w*.1"
+  },
+  "ishikawahead": {"draw": "M 0 0 L 0 h Q 2*w h/2 0 0 Z FS"},
+  "mermaidodd": {"draw": "M 0 0 L h/4 h/2 L 0 h L w h L w 0 Z FS", "label": "0 h/4 0 0"},
+
+  "right_arrow": "mxgraph.arrows2.arrow",
+  "mxgraph.arrows2.arrow": {
+    "style": {"dx": 20, "dy": 0.6, "notch": 0},
+    "let": {"t": "h/2*clamp(dy, 1)", "x": "w-clamp(dx, w)", "n": "clamp(notch, w)"},
+    "draw": "M 0 t L x t L x 0 L w h/2 L x h L x h-t L 0 h-t L n h/2 Z FS"
+  },
+  "mxgraph.arrows2.stylisedarrow": {
+    "style": {"dx": 40, "dy": 0.6, "notch": 15, "feather": 0.4},
+    "let": {"t": "h/2*clamp(dy, 1)", "x": "w-clamp(dx, w)", "n": "clamp(notch, w)", "f": "h/2*clamp(feather, 1)"},
+    "draw": "M 0 f L x t L x-10 0 L w h/2 L x-10 h L x h-t L 0 h-f L n h/2 Z FS"
+  },
+  "mxgraph.arrows2.bendarrow": {
+    "style": {"dx": 38, "dy": 15, "notch": 0, "arrowHead": 55},
+    "let": {"d": "clamp(dy, h)", "x": "w-clamp(dx, w)", "n": "clamp(notch, h)", "g": "clamp(arrowHead, h)", "y": "g/2"},
+    "draw": [
+      "M x 0 L w y L x g L x y+d if rounded L 2.2*d y+d A .2*d .2*d 0 0 2*d y+1.2*d else L 2*d y+d end",
+      "L 2*d h L d h-n L 0 h if rounded L 0 y+d A 2*d 2*d 0 1 2*d y-d else L 0 y-d end L x y-d Z FS"
+    ]
+  },
+  "mxgraph.arrows2.benddoublearrow": {
+    "style": {"dx": 38, "dy": 15, "arrowHead": 55},
+    "let": {"d": "clamp(dy, h)", "e": "clamp(dx, w)", "g": "clamp(arrowHead, w)", "y": "g/2"},
+    "draw": [
+      "M w-e 0 L w y L w-e g L w-e y+d if rounded L y+1.2*d y+d A .2*d .2*d 0 0 y+d y+1.2*d else L y+d y+d end",
+      "L y+d h-e L g h-e L y h L 0 h-e L y-d h-e if rounded L y-d y+d A 2*d 2*d 0 1 y+d y-d else L y-d y-d end",
+      "L w-e y-d Z FS"
+    ]
+  },
+  "mxgraph.arrows2.calloutarrow": {
+    "style": {"dx": 20, "dy": 10, "notch": 60, "arrowHead": 10},
+    "let": {"d": "clamp(dy, h)", "x": "w-clamp(dx, w)", "n": "clamp(notch, w)", "g": "clamp(arrowHead, h)", "y": "h/2"},
+    "draw": "M 0 0 L n 0 L n y-d L x y-d L x y-d-g L w y L x y+d+g L x y+d L n y+d L n h L 0 h Z FS"
+  },
+  "mxgraph.arrows2.calloutdouble90arrow": {
+    "style": {"dx1": 20, "dy1": 10, "dx2": 70, "dy2": 70, "arrowHead": 10},
+    "let": {
+      "d": "clamp(dy1, h)", "e": "clamp(dx1, w)", "a": "clamp(dx2, w)", "b": "clamp(dy2, w)",
+      "g": "clamp(arrowHead, h)", "x": "a/2", "y": "b/2"
+    },
+    "draw": [
+      "M 0 0 L a 0 L a y-d L w-e y-d L w-e y-d-g L w y L w-e y+d+g L w-e y+d L a y+d L a b L x+d b",
+      "L x+d h-e L x+d+g h-e L x h L x-d-g h-e L x-d h-e L x-d b L 0 b Z FS"
+    ]
+  },
+  "mxgraph.arrows2.calloutdoublearrow": {
+    "style": {"dx": 20, "dy": 10, "notch": 30, "arrowHead": 10},
+    "let": {
+      "d": "clamp(dy, h)", "e": "clamp(dx, w)", "n": "clamp(notch, w)", "g": "clamp(arrowHead, h)", "x": "w/2", "y": "h/2"
+    },
+    "draw": [
+      "M x-n 0 L x+n 0 L x+n y-d L w-e y-d L w-e y-d-g L w y L w-e y+d+g L w-e y+d L x+n y+d L x+n h",
+      "L x-n h L x-n y+d L e y+d L e y+d+g L 0 y L e y-d-g L e y-d L x-n y-d Z FS"
+    ]
+  },
+  "mxgraph.arrows2.calloutquadarrow": {
+    "style": {"dx": 20, "dy": 10, "notch": 30, "arrowHead": 10},
+    "let": {
+      "d": "clamp(dy, h)", "e": "clamp(dx, w)", "n": "clamp(notch, w)", "g": "clamp(arrowHead, h)", "x": "w/2", "y": "h/2"
+    },
+    "draw": [
+      "M x+d y-n L x+n y-n L x+n y-d L w-e y-d L w-e y-d-g L w y L w-e y+d+g L w-e y+d L x+n y+d L x+n y+n",
+      "L x+d y+n L x+d h-e L x+d+g h-e L x h L x-d-g h-e L x-d h-e L x-d y+n L x-n y+n L x-n y+d L e y+d",
+      "L e y+d+g L 0 y L e y-d-g L e y-d L x-n y-d L x-n y-n L x-d y-n L x-d e L x-d-g e L x 0 L x+d+g e L x+d e Z FS"
+    ]
+  },
+  "mxgraph.arrows2.jumpinarrow": {
+    "style": {"dx": 38, "dy": 15, "arrowHead": 55},
+    "let": {"d": "clamp(dy, h)", "x": "w-clamp(dx, w)", "g": "clamp(arrowHead, h)", "y": "g/2"},
+    "draw": "M x 0 L w y L x g L x y+d A x h-y-d 0 0 0 h A x h-y+d 0 1 x y-d Z FS"
+  },
+  "mxgraph.arrows2.quadarrow": {
+    "style": {"dx": 20, "dy": 10, "arrowHead": 10},
+    "let": {"d": "clamp(dy, h)", "e": "clamp(dx, w)", "g": "clamp(arrowHead, h)", "x": "w/2", "y": "h/2"},
+    "draw": [
+      "M x+d y-d L w-e y-d L w-e y-d-g L w y L w-e y+d+g L w-e y+d L x+d y+d L x+d h-e L x+d+g h-e L x h",
+      "L x-d-g h-e L x-d h-e L x-d y+d L e y+d L e y+d+g L 0 y L e y-d-g L e y-d L x-d y-d L x-d e",
+      "L x-d-g e L x 0 L x+d+g e L x+d e Z FS"
+    ]
+  },
+  "mxgraph.arrows2.sharparrow": {
+    "style": {"dx1": 18, "dy1": 0.67, "dx2": 18, "notch": 0},
+    "let": {
+      "t": "h/2*clamp(dy1, 1)", "a": "clamp(dx1, w)", "b": "clamp(dx2, w)", "n": "clamp(notch, w)",
+      "c": "a+b*clamp(dy1, h)"
+    },
+    "draw": "M 0 t L w-a t L w-c 0 L w-b 0 L w h/2 L w-b h L w-c h L w-a h-t L 0 h-t L n h/2 Z FS"
+  },
+  "mxgraph.arrows2.sharparrow2": {
+    "style": {"dx1": 18, "dy1": 0.67, "dx2": 18, "dy3": 0.15, "dx3": 27, "notch": 0},
+    "let": {
+      "t": "h/2*clamp(dy1, 1)", "a": "clamp(dx1, w)", "b": "clamp(dx2, w)", "n": "clamp(notch, w)",
+      "u": "h/2*clamp(dy3, 1)", "c": "clamp(dx3, w)"
+    },
+    "draw": "M 0 t L w-a t L w-c u L w-b 0 L w h/2 L w-b h L w-c h-u L w-a h-t L 0 h-t L n h/2 Z FS"
+  },
+  "mxgraph.arrows2.stripedarrow": {
+    "style": {"dx": 40, "dy": 0.6, "notch": 25},
+    "let": {"t": "h/2*clamp(dy, 1)", "x": "w-clamp(dx, w)", "n": "clamp(notch, w)"},
+    "draw": [
+      "M n t L x t L x 0 L w h/2 L x h L x h-t L n h-t Z",
+      "M 0 h-t L .16*n h-t L .16*n t L 0 t Z M .32*n h-t L .8*n h-t L .8*n t L .32*n t Z FS"
+    ]
+  },
+  "mxgraph.arrows2.tailedarrow": {
+    "style": {"dx1": 20, "dy1": 10, "dx2": 25, "dy2": 30, "notch": 0, "arrowHead": 20},
+    "let": {
+      "d": "clamp(dy1, h)", "x": "w-clamp(dx1, w)", "f": "clamp(dy2, h)", "k": "clamp(dx2, w)", "n": "clamp(notch, w)",
+      "g": "clamp(arrowHead, h)", "l": "k+f-d", "y": "h/2"
+    },
+    "draw": [
+      "M 0 y-f L k y-f L l y-d L x y-d L x y-d-g L w y L x y+d+g L x y+d L l y+d L k y+f L 0 y+f L n y Z FS"
+    ]
+  },
+  "mxgraph.arrows2.tailednotchedarrow": {
+    "style": {"dx1": 20, "dy1": 10, "dx2": 25, "dy2": 30, "notch": 0, "arrowHead": 20},
+    "let": {
+      "d": "clamp(dy1, h)", "x": "w-clamp(dx1, w)", "f": "clamp(dy2, h)", "k": "clamp(dx2, w)", "n": "clamp(notch, w)",
+      "g": "clamp(arrowHead, h)", "l": "k+n*(f-d)/f", "y": "h/2"
+    },
+    "draw": [
+      "M 0 y-f L k y-f L l y-d L x y-d L x y-d-g L w y L x y+d+g L x y+d L l y+d L k y+f L 0 y+f L n y Z FS"
+    ]
+  },
+  "mxgraph.arrows2.triadarrow": {
+    "style": {"dx": 20, "dy": 10, "arrowHead": 40},
+    "let": {"d": "clamp(dy, h)", "e": "clamp(dx, w)", "g": "clamp(arrowHead, h)", "x": "w/2", "y": "h-g"},
+    "draw": [
+      "M x+g/2-d y+d L w-e y+d L w-e y L w h-g/2 L w-e h L w-e h-d L e h-d L e h L 0 h-g/2 L e y L e y+d",
+      "L x-g/2+d y+d L x-g/2+d e L x-g/2 e L x 0 L x+g/2 e L x+g/2-d e Z FS"
+    ]
+  },
+  "mxgraph.arrows2.twowayarrow": {
+    "style": {"dx": 35, "dy": 0.6},
+    "let": {"t": "h/2*clamp(dy, 1)", "e": "clamp(dx, w)"},
+    "draw": "M e t L w-e t L w-e 0 L w h/2 L w-e h L w-e h-t L e h-t L e h L 0 h/2 L e 0 Z FS",
+    "bounded": "t e t e"
+  },
+  "mxgraph.arrows2.uturnarrow": {
+    "style": {"dy": 11, "arrowHead": 43, "dx2": 25},
+    "let": {"d": "clamp(dy, h)", "g": "clamp(arrowHead, h)", "x": "(h-g/2+d)/2", "y": "g/2", "e": "max(w, x)", "l": "max(dx2, 0)"},
+    "draw": [
+      "M x 0 L x+l y L x g L x y+d A x-2*d x-2*d 0 0 x h-2*d L e h-2*d L e h L x h A x x 0 1 x y-d Z FS"
+    ]
+  },
+
+  "mxgraph.basic.arc": {
+    "style": {"startAngle": 0.25, "endAngle": 0.75},
+    "draw": "ARC w/2 h/2 w/2 h/2 startAngle endAngle S"
+  },
+  "mxgraph.basic.pie": {
+    "style": {"startAngle": 0.25, "endAngle": 0.75},
+    "draw": "ARC w/2 h/2 w/2 h/2 startAngle endAngle L w/2 h/2 Z FS"
+  },
+  "mxgraph.basic.partconcellipse": {
+    "style": {"startAngle": 0.25, "endAngle": 0.75, "arcWidth": 0.5},
+    "let": {"k": "1-clamp(arcWidth, 1)"},
+    "draw": "ARC w/2 h/2 w/2 h/2 startAngle endAngle ARCBACK w/2 h/2 w/2*k h/2*k startAngle endAngle Z FS"
+  },
+  "mxgraph.basic.bendingarch": {
+    "style": {"startAngle": 0.25, "endAngle": 0.75, "arcWidth": 0.5},
+    "let": {"k": "1-clamp(arcWidth, 1)", "a": "max(w/2*k-5, 0)", "b": "max(h/2*k-5, 0)"},
+    "draw": [
+      "E w/2-a h/2-b 2*a 2*b FS",
+      "ARC w/2 h/2 w/2 h/2 startAngle endAngle ARCBACK w/2 h/2 w/2*k h/2*k startAngle endAngle Z FS"
+    ]
+  },
+  "mxgraph.basic.button": {
+    "style": {"dx": 10},
+    "let": {"d": "min(w/2, h/2, clamp(dx, w))"},
+    "draw": "R 0 0 w h FS R d d w-2*d h-2*d S M 0 0 L d d M w 0 L w-d d M w h L w-d h-d M 0 h L d h-d S"
+  },
+  "mxgraph.basic.shaded_button": {
+    "style": {"dx": 10},
+    "let": {"d": "min(w/2, h/2, clamp(dx, w))"},
+    "draw": [
+      "R 0 0 w h F SHADE -.25 M 0 h L 0 0 L d d L d h-d Z F end SHADE -.5 M 0 0 L w 0 L w-d d L d d Z F end",
+      "SHADE .25 M w 0 L w h L w-d h-d L w-d d Z F end SHADE .5 M 0 h L d h-d L w-d h-d L w h Z F end"
+    ]
+  },
+  "mxgraph.basic.cone2": {
+    "style": {"dx": 0.5, "dy": 0.9},
+    "let": {"x": "w*clamp(dx, 1)", "s": "h*(1-clamp(dy, 1))"},
+    "draw": "M x 0 L w h-s if s A w/2 s 0 1 w/2 h A w/2 s 0 1 0 h-s else L 0 h end Z FS"
+  },
+  "mxgraph.basic.corner_round_rect": {
+    "style": {"dx": 6},
+    "let": {"d": "min(w/2, h/2, 2*clamp(dx, w))"},
+    "draw": "M d 0 L w 0 L w h L 0 h L 0 d A d d 0 1 d 0 Z FS"
+  },
+  "mxgraph.basic.three_corner_round_rect": {
+    "style": {"dx": 6},
+    "let": {"d": "min(w/2, h/2, 2*clamp(dx, w))"},
+    "draw": "M d 0 L w-d 0 A d d 0 1 w d L w h-d A d d 0 1 w-d h L 0 h L 0 d A d d 0 1 d 0 Z FS"
+  },
+  "mxgraph.basic.diag_round_rect": {
+    "style": {"dx": 6},
+    "let": {"d": "min(w/2, h/2, 2*clamp(dx, w))"},
+    "draw": "M d 0 L w 0 L w h-d A d d 0 1 w-d h L 0 h L 0 d A d d 0 1 d 0 Z FS"
+  },
+  "mxgraph.basic.diag_snip_rect": {
+    "style": {"dx": 6},
+    "let": {"d": "min(w/2, h/2, 2*clamp(dx, w))"},
+    "draw": "M d 0 L w 0 L w h-d L w-d h L 0 h L 0 d Z FS"
+  },
+  "mxgraph.basic.cross2": {
+    "style": {"dx": 15},
+    "let": {"d": "clamp(dx, w)", "x": "w/2", "y": "h/2"},
+    "draw": "M x+d 0 L x+d y-d L w y-d L w y+d L x+d y+d L x+d h L x-d h L x-d y+d L 0 y+d L 0 y-d L x-d y-d L x-d 0 Z FS"
+  },
+  "mxgraph.basic.diag_stripe": {
+    "style": {"dx": 10},
+    "let": {"d": "min(w, h, max(dx, 0))"},
+    "draw": "M 0 h L w 0 L w min(100*d/w,h) L min(100*d/h,w) h Z FS"
+  },
+  "mxgraph.basic.donut": {
+    "style": {"dx": 25},
+    "let": {"d": "min(w/2, h/2, max(dx, 0))"},
+    "draw": [
+      "M 0 h/2 A w/2 h/2 0 1 w/2 0 A w/2 h/2 0 1 w h/2 A w/2 h/2 0 1 w/2 h A w/2 h/2 0 1 0 h/2 Z",
+      "M w/2 d A w/2-d h/2-d 0 0 d h/2 A w/2-d h/2-d 0 0 w/2 h-d A w/2-d h/2-d 0 0 w-d h/2 A w/2-d h/2-d 0 0 w/2 d Z FS"
+    ]
+  },
+  "mxgraph.basic.frame": {
+    "style": {"dx": 10},
+    "let": {"d": "min(w/2, h/2, max(dx, 0))"},
+    "draw": "M w 0 L w h L 0 h L 0 0 Z M d d L d h-d L w-d h-d L w-d d Z FS"
+  },
+  "mxgraph.basic.frame_corner": {
+    "style": {"dx": 10},
+    "let": {"d": "min(w/2, h/2, max(dx, 0))"},
+    "draw": "M 0 0 L w 0 L w-d d L d d L d h-d L 0 h Z FS"
+  },
+  "mxgraph.basic.layered_rect": {
+    "style": {"dx": 10},
+    "let": {"d": "min(w/2, h/2, max(dx, 0))"},
+    "draw": "R d d w-d h-d FS R d/2 d/2 w-d h-d FS R 0 0 w-d h-d FS",
+    "bounded": "0 0 d d"
+  },
+  "mxgraph.basic.obtuse_triangle": {
+    "style": {"dx": 0.25},
+    "draw": "M w*clamp(dx,1) h L 0 0 L w h Z FS"
+  },
+  "mxgraph.basic.plaque": {
+    "style": {"dx": 6},
+    "let": {"d": "min(w/2, h/2, 2*clamp(dx, w))"},
+    "draw": "M w-d 0 A d d 0 0 w d L w h-d A d d 0 0 w-d h L d h A d d 0 0 0 h-d L 0 d A d d 0 0 d 0 Z FS"
+  },
+  "mxgraph.basic.plaque_frame": {
+    "style": {"dx": 10},
+    "let": {"d": "min(w/4, h/4, max(dx, 0))", "e": "2*d"},
+    "draw": [
+      "M w-d 0 A d d 0 0 w d L w h-d A d d 0 0 w-d h L d h A d d 0 0 0 h-d L 0 d A d d 0 0 d 0 Z",
+      "M e d A e e 0 1 d e L d h-e A e e 0 1 e h-d L w-e h-d A e e 0 1 w-d h-e L w-d e A e e 0 1 w-e d Z FS"
+    ]
+  },
+  "mxgraph.basic.rounded_frame": {
+    "style": {"dx": 10},
+    "let": {"d": "min(w/4, h/4, max(dx, 0))", "e": "2*d"},
+    "draw": [
+      "M w-e 0 A e e 0 1 w e L w h-e A e e 0 1 w-e h L e h A e e 0 1 0 h-e L 0 e A e e 0 1 e 0 Z",
+      "M e d A d d 0 0 d e L d h-e A d d 0 0 e h-d L w-e h-d A d d 0 0 w-d h-e L w-d e A d d 0 0 w-e d Z FS"
+    ]
+  },
+  "mxgraph.basic.pyramid": {
+    "style": {"dx1": 0.4, "dx2": 0.6, "dy1": 0.9, "dy2": 0.8},
+    "let": {"a": "w*clamp(dx1, 1)", "b": "w*clamp(dx2, 1)", "c": "h*clamp(dy1, 1)", "d": "h*clamp(dy2, 1)"},
+    "draw": "M a 0 L w d L b h L 0 c Z FS M a 0 L b h S"
+  },
+  "mxgraph.basic.rectcallout": {
+    "style": {"dx": 30, "dy": 15},
+    "let": {"x": "clamp(dx, w)", "d": "clamp(dy, h)", "b": "h-d"},
+    "draw": "M x-d/2 b L 0 b L 0 0 L w 0 L w b L x+d/2 b L x-d h Z FS",
+    "bounded": "0 0 dy 0"
+  },
+  "mxgraph.basic.roundrectcallout": {
+    "style": {"dx": 30, "dy": 15, "size": 10},
+    "let": {
+      "d": "clamp(dy, h)", "b": "h-d", "r": "min(b/2, w/2, clamp(size, h))", "x": "min(w-r-d/2, max(r+d/2, clamp(dx, w)))"
+    },
+    "draw": [
+      "M x-d/2 b L r b A r r 0 1 0 b-r L 0 r A r r 0 1 r 0 L w-r 0 A r r 0 1 w r L w b-r A r r 0 1 w-r b",
+      "L x+d/2 b A 1.9*d 1.4*d 0 1 x-d h A .9*d 1.4*d 0 0 x-d/2 b Z FS"
+    ],
+    "bounded": "0 0 dy 0"
+  },
+  "mxgraph.basic.wave2": {
+    "style": {"dy": 0.3},
+    "let": {"d": "h*clamp(dy, 1)", "t": "d/2", "b": "h-d/2"},
+    "draw": [
+      "M 0 t Q w/6 -.4*d w/3 t Q w/2 1.4*d w*2/3 t Q w*5/6 -.4*d w t",
+      "L w b Q w*5/6 h-1.4*d w*2/3 b Q w/2 h+.4*d w/3 b Q w/6 h-1.4*d 0 b Z FS"
+    ]
+  },
+  "mxgraph.gcp2.doublerect": {"draw": "RR 8 8 w-8 h-8 1 FS RR 0 0 w-8 h-8 1 FS"},
+  "mxgraph.networks.bus": {
+    "let": {"y": "h/2"},
+    "draw": [
+      "M 8 y+10 A 12 12 0 1 8 y-10 L w-8 y-10 A 12 12 0 1 w-8 y+10 Z FS",
+      "fillcolor #FFFFFF M w-8 y-10 A 12 12 0 1 w-8 y+10 A 12 12 0 1 w-8 y-10 Z FS"
+    ]
+  }
+}

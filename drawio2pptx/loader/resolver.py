@@ -8,14 +8,18 @@ from dataclasses import dataclass, field
 from typing import List, Mapping, Optional
 
 from ..config import ConversionConfig, default_config
-from ..data.shapes import PARALLELOGRAM_SKEW, RECTANGULAR_SHAPES, find_preset, style_number
+from ..data.shapes import RECTANGULAR_SHAPES, find_preset, slant_size, style_number
 from ..logger import ConversionLogger
 from ..model.intermediate import VectorPart
-from ..stencil.basic import basic_shape, has_symbol
+from ..stencil.basic import basic_shape, has_round_corners, is_drawn
 from ..stencil.bpmn import has_bpmn_symbol
 from ..stencil.drawing import COMPOSITES, draw_stencil, icon_name
 from ..stencil.library import StencilLibrary
 from .labels import cylinder_lid
+
+
+# PowerPoint shapes with a fixed form, which only fits the default size of draw.io
+_DEFAULT_SIZES = {"document": 0.3, "tape": 0.4}
 
 
 @dataclass
@@ -24,20 +28,36 @@ class ResolvedShape:
     preset: str = "rect"
     adjustments: List[float] = field(default_factory=list)
     parts: List[VectorPart] = field(default_factory=list)
+    empty: bool = False  # Nothing is drawn, such as for a table cell without borders
 
 
 def _get_adjustments(preset: str, shape_type: str, style: Mapping[str, str], w: float, h: float) -> List[float]:
     """Adjustments that give a PowerPoint shape the proportions it has in draw.io."""
-    if preset == "parallelogram":
-        return [PARALLELOGRAM_SKEW]
+    side = min(w, h)
+    slant = slant_size(shape_type, style, w)
+    if slant is not None:
+        return [slant / side]
     if preset == "cube":
         return [0.51666]  # The top face is closer to a square
-    if shape_type == "cylinder3":
-        return [2 * cylinder_lid(style, h) / min(w, h)]
-    if shape_type == "step":
-        size = style_number(style, "size", 0.0)
-        return [max(0.02, min(0.6, size / w * 1.5))] if "size" in style else []
+    if preset == "can":
+        return [2 * cylinder_lid(shape_type, style, h) / side]
+    if preset == "rightArrow":
+        head = max(0.0, min(w, style_number(style, "dx", 20.0)))
+        return [1 - max(0.0, min(1.0, style_number(style, "dy", 0.6))), head / side]
     return []
+
+
+def _fits_preset(shape_type: str, style: Mapping[str, str]) -> bool:
+    """Whether the PowerPoint shape can look like the one of draw.io with this style."""
+    if not is_drawn(shape_type):
+        return True
+    if style.get("direction") in ("north", "south", "west") and shape_type != "rhombus":
+        return False
+    if style.get("rounded") == "1" and has_round_corners(shape_type):
+        return False
+    if shape_type in _DEFAULT_SIZES:
+        return style_number(style, "size", _DEFAULT_SIZES[shape_type]) == _DEFAULT_SIZES[shape_type]
+    return style.get("lid") != "0" and (shape_type != "right_arrow" or style_number(style, "notch", 0.0) == 0)
 
 
 class ShapeResolver:
@@ -57,12 +77,13 @@ class ShapeResolver:
         self, shape_id: Optional[str], shape_type: str, style: Mapping[str, str], w: float, h: float
     ) -> ResolvedShape:
         preset = find_preset(shape_type)
-        if preset is not None:
+        if preset is not None and _fits_preset(shape_type, style):
             return ResolvedShape(preset, _get_adjustments(preset, shape_type, style, w, h))
         parts = self._draw(shape_id, shape_type, style, w, h)
-        if not parts and shape_type not in RECTANGULAR_SHAPES:
+        known = is_drawn(shape_type) or shape_type in RECTANGULAR_SHAPES
+        if not parts and not known:
             self._warn(shape_id, shape_type, f"Unsupported shape '{shape_type}' was drawn as a rectangle")
-        return ResolvedShape(parts=parts)
+        return ResolvedShape(parts=parts, empty=not parts and is_drawn(shape_type))
 
     def _warn(self, shape_id: Optional[str], name: str, message: str) -> None:
         """Warn about a shape once per name, because diagrams often repeat the same icon."""
@@ -80,7 +101,7 @@ class ShapeResolver:
                 self._warn(shape_id, icon, f"Unknown icon '{icon}' was left out")
             return compose(self.library.find, style, w, h)
         participant = style.get("participant")
-        if name == "umllifeline" and participant and not has_symbol(participant):
+        if name == "umllifeline" and participant and not is_drawn(participant.lower()):
             self._warn(shape_id, participant, f"The '{participant}' of a lifeline was drawn as a box")
         symbol = style.get("symbol", "general")
         if name == "mxgraph.bpmn.shape" and not has_bpmn_symbol(symbol):

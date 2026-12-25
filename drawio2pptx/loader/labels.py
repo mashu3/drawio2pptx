@@ -5,6 +5,7 @@ from typing import List, Mapping, Optional, Tuple
 
 from ..data.shapes import shape_size, style_number
 from ..model.intermediate import Label, TextParagraph
+from ..stencil.basic import label_insets
 
 # Space (px) draw.io leaves around a label if the style has no "spacing", and what it adds at the top and bottom
 _SPACING = 2.0
@@ -51,57 +52,41 @@ def _get_title_insets(shape_type: str, style: Mapping[str, str], w: float, h: fl
     """
     What to leave free besides the title of a shape.
 
-    The label of swimlanes, tables, UML lifelines and UML frames is in their header, and
-    boundedLbl=1 keeps labels off the lid of a cylinder, the wave of a document and the tab of a folder.
+    The label of swimlanes and tables is in their header. shapes.json has the insets of other shapes.
     """
-    width, height, top, bottom, left = w, h, 0.0, 0.0, 0.0
+    width, height = w, h
     if shape_type in ("swimlane", "table", "tablerow"):
         header = shape_size(shape_type, style, "startSize")
         if style.get("horizontal", "1") == "0":
             width = header or width
         else:
             height = header or height
-    elif shape_type == "umllifeline":
-        height = shape_size(shape_type, style, "size")
-    elif shape_type == "umlframe":
-        width, height = shape_size(shape_type, style, "width"), shape_size(shape_type, style, "height")
-    elif style.get("boundedLbl") == "1":
-        if shape_type == "document":
-            bottom = h * shape_size(shape_type, style, "size")
-        elif shape_type == "cylinder3":
-            top = shape_size(shape_type, style, "size") * (1 if style.get("lid") == "0" else 2)
-            bottom = top * 0.15
-        elif shape_type == "folder":
-            # The defaults differ from the ones that draw.io draws the tab with
-            tab_width, tab_height = style_number(style, "tabWidth", 15.0), style_number(style, "tabHeight", 15.0)
-            if style.get("labelInHeader") == "1":
-                width, height = tab_width, tab_height
-                left = 0.0 if style.get("tabPosition") == "left" else max(w - width, 0.0)
-            else:
-                top = tab_height
-    return (top, left, max(h - height, 0.0) + bottom, max(w - width, 0.0) - left)
+    else:
+        return label_insets(shape_type, style, w, h)
+    return (0.0, 0.0, max(h - height, 0.0), max(w - width, 0.0))
 
 
-def cylinder_lid(style: Mapping[str, str], h: float) -> float:
+def cylinder_lid(shape_type: str, style: Mapping[str, str], h: float) -> float:
     """Height of the upper half of the lid of a cylinder."""
-    return max(0.0, min(shape_size("cylinder3", style, "size"), h / 2))
+    size = shape_size("cylinder3", style, "size") if shape_type == "cylinder3" else min(40.0, h / 5)
+    return max(0.0, min(size, h / 2))
 
 
-def _get_preset_insets(shape_type: str, style: Mapping[str, str], h: float) -> Tuple[float, float]:
+def _get_preset_insets(preset: Optional[str], shape_type: str, style: Mapping[str, str], h: float) -> Tuple[float, float]:
     """What the PowerPoint shape itself keeps free above and below its text."""
-    if shape_type == "cylinder3":
-        lid = cylinder_lid(style, h)
+    if preset == "can":
+        lid = cylinder_lid(shape_type, style, h)
         return 2 * lid, lid
-    if shape_type == "document":
+    if preset == "flowChartDocument":
         return 0.0, h * (1 - 17322 / 21600)
     return 0.0, 0.0
 
 
 def build_label(
     paragraphs: List[TextParagraph], shape_type: str, style: Mapping[str, str], w: float, h: float,
-    is_image: bool, word_wrap: bool, background: Optional[str],
+    is_image: bool, word_wrap: bool, background: Optional[str], preset: Optional[str] = None,
 ) -> Label:
-    """Place the text of a shape of the given size."""
+    """Place the text of a shape of the given size. preset is the PowerPoint shape, if it is one."""
     vertical_align = style.get("verticalAlign", "").lower() or None
     align = paragraphs[0].align
     side_x, side_y = get_label_side(style, is_image)
@@ -115,7 +100,7 @@ def build_label(
     else:
         margins = _get_margins(style, align, vertical_align)
         free = _get_title_insets(shape_type, style, w, h)
-        own_top, own_bottom = _get_preset_insets(shape_type, style, h)
+        own_top, own_bottom = _get_preset_insets(preset, shape_type, style, h)
         label.insets = (
             margins[0] + free[0] - own_top, margins[1] + free[1], margins[2] + free[2] - own_bottom, margins[3] + free[3]
         )

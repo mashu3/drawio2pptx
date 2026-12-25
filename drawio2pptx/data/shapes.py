@@ -1,7 +1,7 @@
 """
 Facts about the shapes of draw.io: names, defaults, and the PowerPoint shapes that look the same.
 """
-from typing import Dict, Mapping, Optional
+from typing import Dict, Mapping, Optional, Tuple
 
 # Short names for shapes that draw.io can name in more than one way
 SHAPE_NAMES: Dict[str, str] = {
@@ -27,17 +27,15 @@ SHAPE_NAMES: Dict[str, str] = {
     "mxgraph.flowchart.data": "data",
     "mxgraph.flowchart.document": "document",
     "mxgraph.flowchart.process": "process",
-    "mxgraph.flowchart.predefined_process": "predefinedprocess",
+    "mxgraph.flowchart.predefined_process": "predefined_process",
     "mxgraph.flowchart.paper_tape": "tape",
-    "mxgraph.flowchart.manual_input": "manualinput",
+    "mxgraph.flowchart.manual_input": "manual_input",
     "mxgraph.flowchart.extract": "extract",
     "mxgraph.flowchart.merge_or_storage": "merge",
     # Arrows (as vertex shapes)
     "mxgraph.arrows2.arrow": "right_arrow",
-    # diagrams.net "Stylised Arrow" is closer to PPTX's notched block arrow than a plain right arrow.
-    "mxgraph.arrows2.stylisedarrow": "notched_right_arrow",
     # mxgraph.infographic: 3D shaded cube -> PowerPoint 3D box (cuboid)
-    "mxgraph.infographic.shadedcube": "cube",
+    "mxgraph.infographic.shadedcube": "shaded_cube",
 }
 
 # Shapes that draw.io can also name without "shape="
@@ -62,29 +60,23 @@ _PRESETS: Dict[str, str] = {
     # 3D shapes
     "cylinder3": "can",
     "cylinder": "can",
-    "cube": "cube",
+    "shaded_cube": "cube",
     # Flowchart shapes
     "document": "flowChartDocument",
     "tape": "flowChartPunchedTape",
     "data": "flowChartInputOutput",
-    "datastorage": "flowChartOnlineStorage",
     "data_storage": "flowChartOnlineStorage",
     "data-storage": "flowChartOnlineStorage",
-    "internalstorage": "flowChartInternalStorage",
     "internal_storage": "flowChartInternalStorage",
     "internal-storage": "flowChartInternalStorage",
     "process": "flowChartProcess",
-    "predefinedprocess": "flowChartPredefinedProcess",
     "predefined_process": "flowChartPredefinedProcess",
     "predefined-process": "flowChartPredefinedProcess",
     "decision": "flowChartDecision",
-    "manualinput": "flowChartManualInput",
     "manual_input": "flowChartManualInput",
     "extract": "flowChartExtract",
     "merge": "flowChartMerge",
     "merge_or_storage": "flowChartMerge",
-    # Off-page connector (draw.io: offPageConnector; PowerPoint: Flowchart Off-page connector)
-    "offpageconnector": "flowChartOffpageConnector",
     # Polygon shapes
     "hexagon": "hexagon",
     "pentagon": "pentagon",
@@ -101,7 +93,6 @@ _PRESETS: Dict[str, str] = {
     "smiley": "smileyFace",
     # Arrows (vertex shapes)
     "right_arrow": "rightArrow",
-    "notched_right_arrow": "notchedRightArrow",
 }
 
 # Shapes without a PowerPoint counterpart that do look like a rectangle
@@ -123,15 +114,19 @@ _SIZES: Dict[str, Dict[str, float]] = {
     "table": {"startSize": 40.0},
     "tablerow": {"startSize": 40.0},
     "umllifeline": {"size": 40.0},
-    "umlframe": {"width": 60.0, "height": 30.0},
-    "note": {"size": 30.0},
-    "folder": {"tabWidth": 60.0, "tabHeight": 20.0},
+    "callout": {"size": 30.0},
     "cylinder3": {"size": 15.0},
     "document": {"size": 0.3},
 }
 
-# Slant of a parallelogram, as a fraction of its height
-PARALLELOGRAM_SKEW: float = 0.2
+# How far the slanted sides reach into a shape: the default and the largest value, as fractions of its width
+_SLANTS: Dict[str, Tuple[float, float]] = {
+    "parallelogram": (0.2, 1.0),
+    "trapezoid": (0.2, 0.5),
+    "hexagon": (0.25, 0.5),
+    "step": (0.2, 1.0),
+}
+_FIXED_SLANT = 20.0  # Default (px) if the style has fixedSize=1
 
 
 def find_preset(shape_type: Optional[str]) -> Optional[str]:
@@ -150,3 +145,22 @@ def style_number(style: Mapping[str, str], key: str, default: float) -> float:
 def shape_size(shape_type: str, style: Mapping[str, str], key: str) -> float:
     """Return a size of a shape: the one in its style or the default of draw.io."""
     return style_number(style, key, _SIZES[shape_type][key])
+
+
+def slant_size(shape_type: str, style: Mapping[str, str], w: float) -> Optional[float]:
+    """How far (px) the slanted sides of a shape reach into it, or None if it has none."""
+    if shape_type not in _SLANTS:
+        return None
+    default, most = _SLANTS[shape_type]
+    if style.get("fixedSize", "0") != "0":
+        return max(0.0, min(w * most, style_number(style, "size", _FIXED_SLANT)))
+    return w * max(0.0, min(most, style_number(style, "size", default)))
+
+
+def corner_radius(style: Mapping[str, str], w: float, h: float) -> float:
+    """Radius (px) of the corners of a rounded rectangle."""
+    if style.get("absoluteArcSize") == "1":
+        radius = style_number(style, "arcSize", 20.0) / 2
+    else:
+        radius = min(w, h) * style_number(style, "arcSize", 15.0) / 100
+    return max(0.0, min(radius, w / 2, h / 2))

@@ -44,7 +44,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Color, offset, blur and opacity of shadows (`shadowColor`, …) | ✅ | ✅ |  | [shadow](spec/cases/shadow) |
 | `glass` | ❌ | ❌ |  |  |
 | Hand-drawn look and hatchings (`sketch`, `comic`, `fillStyle`) | 🔶 | 🔶 | Hatchings become patterns of PowerPoint on white. Lines stay straight | [line-and-fill-styles](spec/cases/line-and-fill-styles) |
-| Double borders (`double`) | ❌ | ❌ |  |  |
+| Double borders (`double`) | ✅ | ✅ |  | [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
 | `linecap`, `linejoin` | ✅ | ✅ |  | [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 
 ## Position
@@ -52,20 +52,20 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
 | `rotation`, `flipH`, `flipV` | ✅ | ✅ |  | [rotation-and-flip](spec/cases/rotation-and-flip) |
-| `direction` | 🔶 | 🔶 | For shapes drawn as freeforms and for arrows. Other PowerPoint shapes keep pointing the same way | [rotation-and-flip](spec/cases/rotation-and-flip), [shapes-arrows](spec/cases/shapes-arrows) |
+| `direction` | ✅ | ✅ | Shapes that point elsewhere are freeforms | [rotation-and-flip](spec/cases/rotation-and-flip), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions), [shapes-arrows](spec/cases/shapes-arrows) |
 
 ## Shapes
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| Rectangle, ellipse, rhombus, triangle, hexagon, parallelogram, trapezoid, cloud, line | 🔶 | 🔶 | The slant of hexagons, parallelograms and trapezoids is fixed (`size` is ignored) | [shapes-basic](spec/cases/shapes-basic) |
-| `rounded` | 🔶 | 🔶 | The radius is always the default of PowerPoint (`arcSize` is ignored) | [shapes-basic](spec/cases/shapes-basic) |
-| Step, cylinder, cube, note, folder, actor | ✅ | ✅ |  | [shapes-basic](spec/cases/shapes-basic) |
+| Rectangle, ellipse, rhombus, triangle, hexagon, parallelogram, trapezoid, cloud, line | ✅ | ✅ |  | [shapes-basic](spec/cases/shapes-basic), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
+| `rounded`, `arcSize`, `absoluteArcSize` | ✅ | ✅ | Rounded rectangles are shapes of PowerPoint. Other shapes become freeforms | [shapes-basic](spec/cases/shapes-basic), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
+| Step, cylinder, cube, note, folder, actor | ✅ | ✅ | With their sizes (`size`, `fixedSize`, `tabWidth`, …) | [shapes-basic](spec/cases/shapes-basic), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
 | Flowchart: process, predefined process, decision, data, document, tape, stored data, internal storage, manual input, extract, merge, off-page connector | ✅ | ✅ |  | [shapes-flowchart](spec/cases/shapes-flowchart) |
 | UML: actor, boundary, entity, control, lifeline, frame, package, start and end state | ✅ | ✅ |  | [shapes-uml](spec/cases/shapes-uml) |
 | Swimlanes, UML classes and lists | 🔶 | 🔶 | If the header has no fill, the color of the body is left out. `swimlaneHead`, `swimlaneBody` and `separatorColor` are ignored | [swimlanes](spec/cases/swimlanes) |
-| Tables | 🔶 | 🔶 | Drawn as rectangles, not as a PowerPoint table. Every cell gets a border, also where draw.io draws none | [tables](spec/cases/tables) |
-| Callout, card, cross, corner, tee, arrows, double ellipse, or, xor, delay, display, collate, sort, curly bracket, component, module, message, dimension, … | ❌ | ❌ | Drawn as a rectangle, with a warning | [unsupported-shapes](spec/cases/unsupported-shapes), [shapes-arrows](spec/cases/shapes-arrows) |
+| Tables | 🔶 | 🔶 | Drawn as rectangles with their borders, not as a PowerPoint table | [tables](spec/cases/tables) |
+| Callout, card, cross, corner, tee, arrows, double ellipse, or, xor, delay, display, collate, sort, curly bracket, component, module, message, dimension, UML state, provided and required interface, … | ✅ | ✅ |  | [shapes-general](spec/cases/shapes-general), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions), [unsupported-shapes](spec/cases/unsupported-shapes) |
 | Freehand drawings and shapes with edited geometry (`shape=stencil(…)`) | ❌ | ❌ | Drawn as a rectangle, with a warning |  |
 
 ## Shape libraries
@@ -77,11 +77,11 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | AWS 3D | 🔶 | 🔶 | Only a few icons | [stencils](spec/cases/stencils) |
 | Google Cloud, IBM, Salesforce, Atlassian (old), Network, Web Icons, Cabinets, Rack, Flowchart | 🔶 | 🔶 | Nearly all shapes | [stencils](spec/cases/stencils), [shapes-flowchart](spec/cases/shapes-flowchart) |
 | Cisco 19, Cisco Safe, Electrical, Floorplan, P&ID, Enterprise Integration, Material Design, iOS 7 | 🔶 | 🔶 | The shapes that are stencils. Others are rectangles, such as Cisco icons in a box, switches, walls and valves | [stencils](spec/cases/stencils) |
-| Basic | 🔶 | 🔶 | Pentagon, octagon, triangles, stars, smiley, heart, sun, moon, … Others are rectangles, such as arc, donut, pie, polygon and frame | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
-| Arrows | 🔶 | 🔶 | Arrow and stylised arrow, with a tip of fixed size. Others are rectangles, such as bent, two-way and callout arrows | [shapes-arrows](spec/cases/shapes-arrows) |
+| Basic | 🔶 | 🔶 | All except polygons with free corners | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic), [shapes-basic-library](spec/cases/shapes-basic-library) |
+| Arrows | ✅ | ✅ |  | [shapes-arrows](spec/cases/shapes-arrows), [shapes-arrows-library](spec/cases/shapes-arrows-library) |
 | Infographic | 🔶 | 🔶 | Shaded cube, and what is made of basic shapes. Ribbons, banners, pyramids and others are rectangles | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
-| Entity Relation | 🔶 | 🔶 | Tables, entities and attributes. Associative entities and double lines are missing | [tables](spec/cases/tables), [swimlanes](spec/cases/swimlanes) |
-| UML, UML 2.5, SysML | 🔶 | 🔶 | The shapes above. States, components, modules, pins, ports and others are rectangles | [shapes-uml](spec/cases/shapes-uml) |
+| Entity Relation | 🔶 | 🔶 | Tables, entities, attributes and associative entities. Entities with double lines are missing | [tables](spec/cases/tables), [swimlanes](spec/cases/swimlanes), [shapes-general](spec/cases/shapes-general) |
+| UML, UML 2.5, SysML | 🔶 | 🔶 | The shapes above, and actions and pins of UML 2.5. Ports, packages and others of SysML are rectangles | [shapes-uml](spec/cases/shapes-uml), [shapes-general](spec/cases/shapes-general), [shapes-other-libraries](spec/cases/shapes-other-libraries) |
 | BPMN | 🔶 | 🔶 | Events and gateways of the older kind (`mxgraph.bpmn.shape`). New tasks, events, gateways, conversations and data objects are rectangles | [shapes-bpmn](spec/cases/shapes-bpmn) |
 | Data Flow, Threat Modeling, Lean Mapping, Bootstrap, Android, Mockups | 🔶 | 🔶 | Only some of the shapes. Others are rectangles | [unsupported-shapes](spec/cases/unsupported-shapes) |
 | Kubernetes | ✅ | ✅ |  | [stencils-kubernetes](spec/cases/stencils-kubernetes) |

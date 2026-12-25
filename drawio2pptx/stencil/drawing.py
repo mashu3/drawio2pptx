@@ -36,12 +36,13 @@ def _hex_color(value: Optional[str]) -> Optional[str]:
         return None
 
 
+_SHAPE_COLORS = {"fill": SHAPE_FILL, "fillColor": SHAPE_FILL, "stroke": SHAPE_STROKE, "strokeColor": SHAPE_STROKE}
+
+
 def _resolve_color(element: ET._Element, style: Mapping[str, str]) -> Optional[str]:
     value = (element.get("color") or "").strip()
-    if value in ("fill", "fillColor"):
-        return SHAPE_FILL
-    if value in ("stroke", "strokeColor"):
-        return SHAPE_STROKE
+    if value in _SHAPE_COLORS:
+        return _SHAPE_COLORS[value]
     if value.lower() == "none":
         return None
     if _hex_color(value):
@@ -53,6 +54,8 @@ def _resolve_color(element: ET._Element, style: Mapping[str, str]) -> Optional[s
         styled = element.get("default") or fallback
     if styled is None or styled.lower() == "none":
         return None
+    if styled in _SHAPE_COLORS:
+        return _SHAPE_COLORS[styled]
     return _hex_color(styled) or _hex_color(fallback)
 
 

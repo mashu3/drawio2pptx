@@ -467,7 +467,10 @@
           <a:ext cx="762000" cy="381000"/>
         </a:xfrm>
         <a:prstGeom prst="hexagon">
-          <a:avLst/>
+          <a:avLst>
+            <a:gd name="adj" fmla="val 50000"/>
+            <a:gd name="vf" fmla="val 115470"/>
+          </a:avLst>
         </a:prstGeom>
         <a:solidFill>
           <a:srgbClr val="FFFFFF"/>
@@ -513,7 +516,10 @@
           <a:ext cx="762000" cy="381000"/>
         </a:xfrm>
         <a:prstGeom prst="hexagon">
-          <a:avLst/>
+          <a:avLst>
+            <a:gd name="adj" fmla="val 50000"/>
+            <a:gd name="vf" fmla="val 115470"/>
+          </a:avLst>
         </a:prstGeom>
         <a:solidFill>
           <a:srgbClr val="FFFFFF"/>
@@ -599,7 +605,7 @@
         </a:xfrm>
         <a:prstGeom prst="parallelogram">
           <a:avLst>
-            <a:gd name="adj" fmla="val 20000"/>
+            <a:gd name="adj" fmla="val 40000"/>
           </a:avLst>
         </a:prstGeom>
         <a:solidFill>
@@ -647,7 +653,7 @@
         </a:xfrm>
         <a:prstGeom prst="parallelogram">
           <a:avLst>
-            <a:gd name="adj" fmla="val 20000"/>
+            <a:gd name="adj" fmla="val 40000"/>
           </a:avLst>
         </a:prstGeom>
         <a:solidFill>
@@ -693,8 +699,8 @@
       </p:nvCxnSpPr>
       <p:spPr>
         <a:xfrm>
-          <a:off x="3733800" y="2571750"/>
-          <a:ext cx="914400" cy="571500"/>
+          <a:off x="3672840" y="2533650"/>
+          <a:ext cx="1036320" cy="647700"/>
         </a:xfrm>
         <a:prstGeom prst="line">
           <a:avLst/>
@@ -733,7 +739,9 @@
           <a:ext cx="762000" cy="381000"/>
         </a:xfrm>
         <a:prstGeom prst="trapezoid">
-          <a:avLst/>
+          <a:avLst>
+            <a:gd name="adj" fmla="val 40000"/>
+          </a:avLst>
         </a:prstGeom>
         <a:solidFill>
           <a:srgbClr val="FFFFFF"/>
@@ -779,7 +787,9 @@
           <a:ext cx="762000" cy="381000"/>
         </a:xfrm>
         <a:prstGeom prst="trapezoid">
-          <a:avLst/>
+          <a:avLst>
+            <a:gd name="adj" fmla="val 40000"/>
+          </a:avLst>
         </a:prstGeom>
         <a:solidFill>
           <a:srgbClr val="FFFFFF"/>

@@ -23,10 +23,14 @@ function numberOf(element: Element, name: string, fallback = 0): number {
   return parseNumber(element.getAttribute(name)) ?? fallback;
 }
 
+const SHAPE_COLORS: Record<string, Color> = {
+  fill: SHAPE_FILL, fillColor: SHAPE_FILL, stroke: SHAPE_STROKE, strokeColor: SHAPE_STROKE,
+};
+
 function resolveColor(element: Element, style: StyleValues): Color {
   const value = attribute(element, "color").trim();
-  if (value === "fill" || value === "fillColor") return SHAPE_FILL;
-  if (value === "stroke" || value === "strokeColor") return SHAPE_STROKE;
+  const own = lookup(SHAPE_COLORS, value);
+  if (own) return own;
   if (value.toLowerCase() === "none") return null;
   const color = parseColor(value);
   if (color) return color;
@@ -35,7 +39,7 @@ function resolveColor(element: Element, style: StyleValues): Color {
   let styled = style[value] || element.getAttribute("default");
   if (styled === "default") styled = element.getAttribute("default") || fallback;
   if (styled === null || styled.toLowerCase() === "none") return null;
-  return parseColor(styled) ?? fallback;
+  return lookup(SHAPE_COLORS, styled) ?? parseColor(styled) ?? fallback;
 }
 
 /** Convert an SVG arc to Bezier curves (SVG 1.1, appendix F.6). */

@@ -255,26 +255,8 @@ class StyleExtractor:
             shape_type = shape_type.lower()
             if shape_type == "swimlane":
                 return "swimlane"
-            # draw.io flowchart: "Predefined process" is often represented as shape=process with backgroundOutline=1.
-            # Map it to a dedicated pseudo-type so we can use PowerPoint's predefined-process shape.
-            if shape_type == "process":
-                try:
-                    bg_outline = self.extract_style_value(style, "backgroundOutline")
-                    if (bg_outline or "").strip() == "1":
-                        return "predefinedprocess"
-                    # Some diagrams.net exports omit backgroundOutline for predefined process,
-                    # but keep a non-zero "size" parameter. Treat it as predefined process
-                    # to better match the expected appearance in PowerPoint.
-                    size_value = self.extract_style_value(style, "size")
-                    if size_value is not None:
-                        try:
-                            if float(size_value) > 0:
-                                return "predefinedprocess"
-                        except ValueError:
-                            pass
-                except Exception as e:
-                    if self.logger:
-                        self.logger.debug(f"Failed to check backgroundOutline: {e}")
+            if shape_type == "process":  # Not the same as mxgraph.flowchart.process, a plain box
+                return "predefinedprocess"
             # Use dictionary mapping
             normalized = SHAPE_NAMES.get(shape_type)
             if normalized:

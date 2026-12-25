@@ -1,134 +1,274 @@
 /**
- * Shapes that draw.io draws in code, for which PowerPoint has no shape that looks the same.
+ * Shapes that draw.io draws in code.
  *
- * They are described like a stencil, so direction, colors and line width work as for stencils.
+ * shapes.json describes them, for this version and the Python version. spec/README.md explains its
+ * format. They become stencils, so direction, colors and line width work as for stencils.
  */
+import source from "../../../drawio2pptx/stencil/shapes.json";
 import { lookup } from "../data/lookup";
-import { shapeSize, type StyleValues } from "../data/shapes";
+import { cornerRadius, styleNumber, type StyleValues } from "../data/shapes";
 import { parseXml } from "../dom";
+import type { Insets } from "../model/model";
 import { drawBpmnShape } from "./bpmn";
+import { calculate, FUNCTIONS } from "./expression";
 
-type Draw = (w: number, h: number, style: StyleValues) => string;
+interface Definition {
+  style?: Record<string, number | string>;
+  let?: Record<string, string>;
+  draw: string | string[];
+  label?: string | string[];
+  bounded?: string | string[];
+}
+type Corner = [x: number, y: number, sharp: boolean];
 
-const TRIANGLE = `<shape w="100" h="100" strokewidth="inherit"><background><path>
-    <move x="0" y="0"/><line x="100" y="50"/><line x="0" y="100"/><close/>
-</path></background><foreground><fillstroke/></foreground></shape>`;
+const DEFINITIONS = source as unknown as Record<string, Definition | string>;
 
-const ACTOR = `<shape w="30" h="50" strokewidth="inherit"><background><path>
-    <move x="0" y="50"/>
-    <curve x1="0" y1="30" x2="0" y2="20" x3="15" y3="20"/><curve x1="5" y1="20" x2="5" y2="0" x3="15" y3="0"/>
-    <curve x1="25" y1="0" x2="25" y2="20" x3="15" y3="20"/><curve x1="30" y1="20" x2="30" y2="30" x3="30" y3="50"/>
-    <close/>
-</path></background><foreground><fillstroke/></foreground></shape>`;
+/** Number of values after each command. The points of P and PL go on to the next command. */
+const VALUES: Record<string, number> = {
+  M: 2, L: 2, Q: 4, C: 6, A: 6, Z: 0, ARC: 6, ARCBACK: 6, R: 4, RR: 5, E: 4,
+  P: 0, PL: 0, F: 0, S: 0, FS: 0, USE: 5, SHADE: 1, if: 1, else: 0, end: 0,
+  save: 0, restore: 0, dash: 1, width: 1, fillcolor: 1, strokecolor: 1,
+};
+const PAINT: Record<string, string> = { F: "<fill/>", S: "<stroke/>", FS: "<fillstroke/>" };
 
-function sizeOf(shapeType: string, style: StyleValues, key: string, most: number): number {
-  return Math.max(0, Math.min(most, shapeSize(shapeType, style, key)));
+function find(name: string): Definition | undefined {
+  const definition = lookup(DEFINITIONS, name);
+  return typeof definition === "string" ? (DEFINITIONS[definition] as Definition) : definition;
 }
 
-/** A sheet whose folded corner keeps its size (px) when the shape is resized. */
-const drawNote: Draw = (w, h, style) => {
-  const size = sizeOf("note", style, "size", Math.min(w, h));
-  const x = w - size;
-  return `<path>
-    <move x="0" y="0"/><line x="${x}" y="0"/><line x="${w}" y="${size}"/><line x="${w}" y="${h}"/><line x="0" y="${h}"/>
-    <close/>
-  </path><fillstroke/><path>
-    <move x="${x}" y="0"/><line x="${x}" y="${size}"/><line x="${w}" y="${size}"/>
-  </path><stroke/>`;
-};
-
-/** Only the tag with the title is filled; the frame shows what is behind it. */
-const drawUmlFrame: Draw = (w, h, style) => {
-  const tagW = sizeOf("umlframe", style, "width", w);
-  const tagH = sizeOf("umlframe", style, "height", h);
-  const color = style.swimlaneFillColor ?? "";
-  const body = /^#[0-9A-F]{6}$/i.test(color)
-    ? `<save/><fillcolor color="${color}"/><rect x="0" y="0" w="${w}" h="${h}"/><fill/><restore/>`
-    : "";
-  return `${body}<path>
-    <move x="0" y="0"/><line x="${tagW}" y="0"/><line x="${tagW}" y="${Math.max(tagH - 15, 0)}"/>
-    <line x="${Math.max(tagW - 10, 0)}" y="${tagH}"/><line x="0" y="${tagH}"/><close/>
-  </path><fillstroke/><path>
-    <move x="${tagW}" y="0"/><line x="${w}" y="0"/><line x="${w}" y="${h}"/><line x="0" y="${h}"/><line x="0" y="${tagH}"/>
-  </path><stroke/>`;
-};
-
-/** A tab on top of a box. */
-const drawFolder: Draw = (w, h, style) => {
-  const tabW = sizeOf("folder", style, "tabWidth", w);
-  const tabH = sizeOf("folder", style, "tabHeight", h);
-  const left = style.tabPosition === "left" ? 0 : w - tabW;
-  const right = left + tabW;
-  return `<path>
-    <move x="${left}" y="${tabH}"/><line x="${left}" y="0"/><line x="${right}" y="0"/><line x="${right}" y="${tabH}"/>
-    <move x="0" y="${tabH}"/><line x="${w}" y="${tabH}"/><line x="${w}" y="${h}"/><line x="0" y="${h}"/><close/>
-  </path><fillstroke/>`;
-};
-
-function ellipse(x: number, y: number, w: number, h: number): string {
-  return `<ellipse x="${x}" y="${y}" w="${w}" h="${h}"/>`;
+/** An instruction for a point, or for the control points and the end of a curve. */
+function pointTag(command: string, values: number[]): string {
+  const [a, b, c, d, e, f] = values;
+  if (command === "Q") return `<quad x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+  if (command === "C") return `<curve x1="${a}" y1="${b}" x2="${c}" y2="${d}" x3="${e}" y3="${f}"/>`;
+  return `<${command === "M" ? "move" : "line"} x="${a}" y="${b}"/>`;
 }
 
-/** Separate lines, each given as x1, y1, x2, y2. */
-function lines(...items: [number, number, number, number][]): string {
-  const path = items.map(([x1, y1, x2, y2]) => `<move x="${x1}" y="${y1}"/><line x="${x2}" y="${y2}"/>`).join("");
-  return `<path>${path}</path><stroke/>`;
+function arcTag(rx: number, ry: number, large: number, sweep: number, x: number, y: number): string {
+  return `<arc rx="${rx}" ry="${ry}" x-axis-rotation="0" large-arc-flag="${large}" sweep-flag="${sweep}" x="${x}" y="${y}"/>`;
 }
 
-/** The dot of a start or end state, 4 px smaller than the shape on every side. */
-const drawState: Draw = (w, h) => {
-  const inset = Math.min(4, w / 2, h / 2);
-  return `${ellipse(inset, inset, w - 2 * inset, h - 2 * inset)}<fillstroke/>`;
-};
-
-/** Symbols that may also stand at the top of a lifeline. */
-const SYMBOLS: Record<string, Draw> = {
-  umlactor: (w, h) =>
-    `${ellipse(w / 4, 0, w / 2, h / 4)}<fillstroke/>` +
-    lines(
-      [w / 2, h / 4, w / 2, (h * 2) / 3], [0, h / 3, w, h / 3],
-      [0, h, w / 2, (h * 2) / 3], [w / 2, (h * 2) / 3, w, h],
-    ),
-  umlboundary: (w, h) =>
-    `${lines([0, h / 4, 0, (h * 3) / 4], [0, h / 2, w / 6, h / 2])}${ellipse(w / 6, 0, (w * 5) / 6, h)}<fillstroke/>`,
-  umlentity: (w, h) => `${ellipse(0, 0, w, h)}<fillstroke/>${lines([w / 8, h, (w * 7) / 8, h])}`,
-  umlcontrol: (w, h) =>
-    `${lines([(w * 3) / 8, h * 0.1375, (w * 5) / 8, 0])}${ellipse(0, h / 8, w, (h * 7) / 8)}<fillstroke/>` +
-    lines([(w * 3) / 8, h * 0.1375, (w * 5) / 8, h / 4]),
-};
-
-/** Whether a lifeline can start with this symbol. */
-export function hasSymbol(name: string): boolean {
-  return Object.hasOwn(SYMBOLS, name.toLowerCase());
+/** Part of an ellipse from one angle to another (0 to 1, clockwise from the top), or the way back. */
+function arcPath(back: boolean, dx: number, dy: number, values: number[]): string {
+  const [x, y, rx, ry] = values;
+  const [start, end] = values.slice(4).map((angle) => Math.max(0, Math.min(1, angle)));
+  const sweep = end > start ? (end - start === 1 ? 1 : end - start) : end < start ? end - start + 1 || 1 : 0;
+  const angles = [start, start + sweep / 2, start + sweep];
+  if (back) angles.reverse();
+  const [first, ...others] = angles.map((angle): [number, number] => [
+    x + dx + rx * Math.sin(2 * Math.PI * angle), y + dy - ry * Math.cos(2 * Math.PI * angle),
+  ]);
+  return pointTag(back ? "L" : "M", first) + others.map((point) => arcTag(rx, ry, 0, back ? 0 : 1, ...point)).join("");
 }
 
-/** A box or symbol with a line from its bottom to the end of the shape. */
-const drawUmlLifeline: Draw = (w, h, style) => {
-  const size = sizeOf("umllifeline", style, "size", h);
-  const symbol = lookup(SYMBOLS, (style.participant ?? "").toLowerCase());
-  const box = style.rounded === "1" ? "roundrect" : "rect";
-  const head = symbol ? symbol(w, size, style) : `<${box} x="0" y="0" w="${w}" h="${size}"/><fillstroke/>`;
-  if (size >= h) return head;
-  return `${head}<dashed dashed="${style.lifelineDashed === "0" ? 0 : 1}"/>${lines([w / 2, size, w / 2, h])}`;
-};
+/** A shape of shapes.json with a certain size and style. */
+class Shape {
+  private readonly names: Record<string, number>;
+  private readonly functions: typeof FUNCTIONS;
 
-const DRAWN: Record<string, Draw> = {
-  ...SYMBOLS,
-  startstate: drawState,
-  endstate: (w, h, style) => `${drawState(w, h, style)}${ellipse(0, 0, w, h)}<stroke/>`,
-  umlframe: drawUmlFrame,
-  folder: drawFolder,
-  note: drawNote,
-  umllifeline: drawUmlLifeline,
-  "mxgraph.bpmn.shape": (w, h, style) => drawBpmnShape(style, w, h),
-};
+  constructor(private readonly definition: Definition, private readonly style: StyleValues, w: number, h: number) {
+    const rounded = style.rounded === "1";
+    const scale = style.absoluteArcSize === "1" ? 1 : Math.min(w, h);
+    const corner = (size: number) => styleNumber(style, "arcSize", size) * scale;
+    this.functions = { ...FUNCTIONS, corner };
+    this.names = {
+      w, h, pi: Math.PI, tan30: Math.tan(Math.PI / 6), strokeWidth: styleNumber(style, "strokeWidth", 1),
+      rounded: Number(rounded), radius: rounded ? cornerRadius(style, w, h) : 0,
+      arc: styleNumber(style, "arcSize", 20) / 2, corner10: "arcSize" in style ? corner(0) : 10,
+    };
+    for (const [key, fallback] of Object.entries(definition.style ?? {})) {
+      this.names[key] = this.readStyle(key, String(fallback));
+    }
+    for (const [key, text] of Object.entries(definition.let ?? {})) this.names[key] = this.value(text);
+  }
+
+  private value(text: string): number {
+    return calculate(text, this.names, this.functions);
+  }
+
+  private readStyle(key: string, fallback: string): number {
+    // "left": "tabPosition=left" asks whether the style has this value
+    const question = /^(\w+)=(\w+)$/.exec(fallback);
+    if (question) return Number(this.style[question[1]] === question[2]);
+    // "y": "tabHeight|15" gives a value another name and default
+    const [other, source = key] = fallback.split("|").reverse();
+    const value = styleNumber(this.style, source, Number.NaN);
+    return Number.isFinite(value) ? value : this.value(other);
+  }
+
+  /** What the label keeps free at the top, left, bottom and right. */
+  insets(): Insets {
+    const text = this.definition.label ?? (this.style.boundedLbl === "1" ? this.definition.bounded : undefined);
+    if (text === undefined) return [0, 0, 0, 0];
+    const values = Array.isArray(text) ? text : text.split(" ");
+    return values.map((value) => Math.max(this.value(value), 0)) as Insets;
+  }
+
+  /** Return the drawing in the format of stencils, moved by dx and dy. */
+  draw(dx = 0, dy = 0): string {
+    const tokens = [this.definition.draw].flat().join(" ").split(/\s+/).filter(Boolean);
+    let drawing = "";
+    let path = "";
+    // For each block: whether what is around it is drawn, whether it is drawn, and its end
+    const blocks: { around: boolean; condition: boolean; end: string }[] = [];
+    let visible = true;
+    let index = 0;
+    while (index < tokens.length) {
+      const command = tokens[index++];
+      if (!visible && !["if", "else", "end", "SHADE"].includes(command)) continue;
+      const texts = tokens.slice(index, index + VALUES[command]);
+      index += texts.length;
+      const read = (from = 0) => texts.slice(from).map((text) => this.value(text));
+      switch (command) {
+        case "if":
+        case "SHADE": {
+          const value: number = visible ? this.value(texts[0]) : 0;
+          const isShade = command === "SHADE" && value !== 0;
+          blocks.push({ around: visible, condition: value !== 0, end: isShade ? "<restore/>" : "" });
+          visible &&= value !== 0;
+          if (isShade) {
+            const color = value < 0 ? "#FFFFFF" : "#000000";
+            drawing += `<save/><fillalpha alpha="${Math.min(Math.abs(value), 1)}"/><fillcolor color="${color}"/>`;
+          }
+          break;
+        }
+        case "else": {
+          const { around, condition } = blocks.at(-1)!;
+          visible = around && !condition;
+          break;
+        }
+        case "end": {
+          const block = blocks.pop()!;
+          visible = block.around;
+          drawing += block.end;
+          break;
+        }
+        case "F":
+        case "S":
+        case "FS":
+          if (path) drawing += `<path>${path}</path>`;
+          path = "";
+          drawing += PAINT[command];
+          break;
+        case "save":
+        case "restore":
+          drawing += `<${command}/>`;
+          break;
+        case "fillcolor":
+        case "strokecolor": {
+          const [color, fallback] = texts[0].split(":");
+          drawing += `<${command} color="${color}"${fallback ? ` default="${fallback}"` : ""}/>`;
+          break;
+        }
+        case "dash":
+          drawing += `<dashed dashed="${this.value(texts[0]) ? 1 : 0}"/>`;
+          break;
+        case "width":
+          drawing += `<strokewidth width="${this.value(texts[0])}" fixed="1"/>`;
+          break;
+        case "USE": {
+          const [x, y, w, h] = read(1);
+          const used = (this.style[texts[0]] ?? texts[0]).toLowerCase();
+          drawing += new Shape(find(used) ?? find("box")!, this.style, w, h).draw(dx + x, dy + y);
+          break;
+        }
+        case "P":
+        case "PL": {
+          const points: Corner[] = [];
+          for (; index < tokens.length && !Object.hasOwn(VALUES, tokens[index]); index += 2) {
+            const [x, y] = tokens.slice(index, index + 2);
+            points.push([this.value(x.replace("!", "")) + dx, this.value(y) + dy, x.startsWith("!")]);
+          }
+          path += this.outline(points, command === "P");
+          break;
+        }
+        case "R":
+        case "RR":
+        case "E": {
+          const [x, y, w, h, radius = 0] = read();
+          if (w > 0 && h > 0) {
+            const r = Math.min(radius, w / 2, h / 2);
+            const tag = command === "E" ? "ellipse" : r > 0 ? "roundrect" : "rect";
+            const size = r > 0 ? ` arcsize="${(r / Math.min(w, h)) * 100}"` : "";
+            drawing += `<${tag} x="${x + dx}" y="${y + dy}" w="${w}" h="${h}"${size}/>`;
+          } else {
+            drawing += "<path/>";
+          }
+          break;
+        }
+        case "Z":
+          path += "<close/>";
+          break;
+        case "ARC":
+        case "ARCBACK":
+          path += arcPath(command === "ARCBACK", dx, dy, read());
+          break;
+        case "A": {
+          const [rx, ry, large, sweep, x, y] = read();
+          path += arcTag(rx, ry, large, sweep, x + dx, y + dy);
+          break;
+        }
+        default:
+          path += pointTag(command, read().map((value, i) => value + (i % 2 ? dy : dx)));
+      }
+    }
+    return drawing;
+  }
+
+  /** A line through points. Its corners are round if the style says so, except for those with "!". */
+  private outline(points: Corner[], close: boolean): string {
+    const radius = this.names.rounded ? this.names.arc : 0;
+    const end = close ? "<close/>" : "";
+    if (!radius) return points.map(([x, y], i) => pointTag(i ? "L" : "M", [x, y])).join("") + end;
+    const last = points.length - 1;
+    let path = "";
+    for (const [i, [x, y, sharp]] of points.entries()) {
+      if (!close && (i === 0 || i === last)) {
+        path += pointTag(i ? "L" : "M", [x, y]);
+        continue;
+      }
+      const ends = [points[i ? i - 1 : last], points[i < last ? i + 1 : 0]].map(([px, py]) => {
+        const distance = Math.hypot(x - px, y - py);
+        const part = sharp || !distance ? 0 : Math.min(radius, distance / 2) / distance;
+        return [x + (px - x) * part, y + (py - y) * part];
+      });
+      path += pointTag(path ? "L" : "M", ends[0]);
+      if (!sharp) path += pointTag("Q", [x, y, ...ends[1]]);
+    }
+    return path + end;
+  }
+}
+
+/** Whether this shape is known here. */
+export function isDrawn(name: string): boolean {
+  return name === "mxgraph.bpmn.shape" || find(name) !== undefined;
+}
+
+/** Whether "rounded" changes the look of this shape. */
+export function hasRoundCorners(name: string): boolean {
+  return [find(name)?.draw ?? ""].flat().join(" ").includes("P ");
+}
 
 /** Return the drawing of a shape in stencil format, or null if the name is unknown. */
 export function basicShape(name: string, style: StyleValues, w: number, h: number): Element | null {
-  if (name === "triangle") return parseXml(TRIANGLE);
-  if (name === "actor") return parseXml(ACTOR);
-  const draw = lookup(DRAWN, name);
-  if (!draw) return null;
   if (style.direction === "north" || style.direction === "south") [w, h] = [h, w];
-  return parseXml(`<shape w="${w}" h="${h}" strokewidth="inherit"><background>${draw(w, h, style)}</background></shape>`);
+  const definition = find(name);
+  let drawing: string;
+  if (name === "mxgraph.bpmn.shape") drawing = drawBpmnShape(style, w, h);
+  else if (definition) drawing = new Shape(definition, style, w, h).draw();
+  else return null;
+  return parseXml(`<shape w="${w}" h="${h}" strokewidth="inherit"><background>${drawing}</background></shape>`);
+}
+
+/** What the label of a shape keeps free at the top, left, bottom and right. */
+export function labelInsets(name: string, style: StyleValues, w: number, h: number): Insets {
+  const definition = find(name);
+  if (!definition) return [0, 0, 0, 0];
+  const { direction } = style;
+  if (direction === "north" || direction === "south") [w, h] = [h, w];
+  const [top, left, bottom, right] = new Shape(definition, style, w, h).insets();
+  if (direction === "south") return [left, bottom, right, top];
+  if (direction === "west") return [bottom, right, top, left];
+  if (direction === "north") return [right, top, left, bottom];
+  return [top, left, bottom, right];
 }

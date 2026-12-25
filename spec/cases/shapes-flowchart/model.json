@@ -11,13 +11,23 @@
           "y": 40.0,
           "w": 120.0,
           "h": 60.0,
-          "preset": "flowChartProcess",
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 60.0], ["L", 0.0, 60.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [["M", 12.0, 0.0], ["L", 12.0, 60.0], ["M", 108.0, 0.0], ["L", 108.0, 60.0]],
+              "stroke": "shape-stroke"
+            }
+          ],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "process", "font_family": "Helvetica"}]}],
             "w": 120.0,
             "h": 60.0,
-            "insets": [2.0, 0.0, 2.0, 0.0],
+            "insets": [2.0, 12.0, 2.0, 12.0],
             "word_wrap": false
           }
         },
@@ -28,13 +38,23 @@
           "y": 40.0,
           "w": 120.0,
           "h": 60.0,
-          "preset": "flowChartPredefinedProcess",
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 60.0], ["L", 0.0, 60.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [["M", 12.0, 0.0], ["L", 12.0, 60.0], ["M", 108.0, 0.0], ["L", 108.0, 60.0]],
+              "stroke": "shape-stroke"
+            }
+          ],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "predefined", "font_family": "Helvetica"}]}],
             "w": 120.0,
             "h": 60.0,
-            "insets": [2.0, 0.0, 2.0, 0.0],
+            "insets": [2.0, 12.0, 2.0, 12.0],
             "word_wrap": false
           }
         },
@@ -79,7 +99,20 @@
           "y": 140.0,
           "w": 120.0,
           "h": 60.0,
-          "preset": "flowChartOnlineStorage",
+          "parts": [
+            {
+              "commands": [
+                ["M", 12.0, 0.0],
+                ["L", 120.0, 0.0],
+                ["C", 104.0, 20.0, 104.0, 40.0, 120.0, 60.0],
+                ["L", 12.0, 60.0],
+                ["C", -4.0, 40.0, -4.0, 20.0, 12.0, 0.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "dataStorage", "font_family": "Helvetica"}]}],
@@ -96,7 +129,17 @@
           "y": 140.0,
           "w": 120.0,
           "h": 60.0,
-          "preset": "flowChartInternalStorage",
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 60.0], ["L", 0.0, 60.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [["M", 0.0, 20.0], ["L", 120.0, 20.0], ["M", 20.0, 0.0], ["L", 20.0, 60.0]],
+              "stroke": "shape-stroke"
+            }
+          ],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "internalStorage", "font_family": "Helvetica"}]}],
@@ -113,7 +156,13 @@
           "y": 140.0,
           "w": 120.0,
           "h": 60.0,
-          "preset": "flowChartOffpageConnector",
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 37.5], ["L", 60.0, 60.0], ["L", 0.0, 37.5], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "offPageConnector", "font_family": "Helvetica"}]}],
@@ -130,7 +179,13 @@
           "y": 140.0,
           "w": 120.0,
           "h": 60.0,
-          "preset": "flowChartManualInput",
+          "parts": [
+            {
+              "commands": [["M", 0.0, 60.0], ["L", 0.0, 30.0], ["L", 120.0, 0.0], ["L", 120.0, 60.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "manualInput", "font_family": "Helvetica"}]}],

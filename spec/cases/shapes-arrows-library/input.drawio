@@ -1,0 +1,82 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="880" pageHeight="700">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v0" value="arrow" style="shape=mxgraph.arrows2.arrow;dx=20;dy=0.6;notch=0;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="20" y="40" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v1" value="stylisedarrow" style="shape=mxgraph.arrows2.stylisedArrow;dx=40;dy=0.6;notch=15;feather=0.4;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="140" y="40" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="bendarrow" style="shape=mxgraph.arrows2.bendArrow;dx=38;dy=15;notch=0;arrowHead=55;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="260" y="40" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="benddoublearrow" style="shape=mxgraph.arrows2.bendDoubleArrow;dx=38;dy=15;arrowHead=55;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="380" y="40" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="calloutarrow" style="shape=mxgraph.arrows2.calloutArrow;dx=20;dy=10;notch=60;arrowHead=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="500" y="40" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="calloutdouble90arrow" style="shape=mxgraph.arrows2.calloutDouble90Arrow;dx1=20;dy1=10;dx2=70;dy2=70;arrowHead=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="620" y="40" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="calloutdoublearrow" style="shape=mxgraph.arrows2.calloutDoubleArrow;dx=20;dy=10;notch=30;arrowHead=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="740" y="40" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="calloutquadarrow" style="shape=mxgraph.arrows2.calloutQuadArrow;dx=20;dy=10;notch=30;arrowHead=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="20" y="150" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="jumpinarrow" style="shape=mxgraph.arrows2.jumpInArrow;dx=38;dy=15;arrowHead=55;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="140" y="150" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="quadarrow" style="shape=mxgraph.arrows2.quadArrow;dx=20;dy=10;arrowHead=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="260" y="150" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="sharparrow" style="shape=mxgraph.arrows2.sharpArrow;dx1=18;dy1=0.67;dx2=18;notch=0;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="380" y="150" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value="sharparrow2" style="shape=mxgraph.arrows2.sharpArrow2;dx1=18;dy1=0.67;dx2=18;dy3=0.15;dx3=27;notch=0;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="500" y="150" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value="stripedarrow" style="shape=mxgraph.arrows2.stripedArrow;dx=40;dy=0.6;notch=25;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="620" y="150" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v13" value="tailedarrow" style="shape=mxgraph.arrows2.tailedArrow;dx1=20;dy1=10;dx2=25;dy2=30;notch=0;arrowHead=20;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="740" y="150" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v14" value="tailednotchedarrow" style="shape=mxgraph.arrows2.tailedNotchedArrow;dx1=20;dy1=10;dx2=25;dy2=30;notch=0;arrowHead=20;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v15" value="triadarrow" style="shape=mxgraph.arrows2.triadArrow;dx=20;dy=10;arrowHead=40;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="140" y="260" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v16" value="twowayarrow" style="shape=mxgraph.arrows2.twoWayArrow;dx=35;dy=0.6;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="260" y="260" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v17" value="uturnarrow" style="shape=mxgraph.arrows2.uTurnArrow;dy=11;arrowHead=43;dx2=25;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="380" y="260" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r0" value="" style="shape=mxgraph.arrows2.arrow;dx=30;dy=0.4;notch=0;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="500" y="260" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1" value="" style="shape=mxgraph.arrows2.arrow;dx=30;dy=0.4;notch=15;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="620" y="260" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="" style="shape=mxgraph.arrows2.arrow;dx=30;dy=0.6;direction=south;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="740" y="260" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="" style="shape=mxgraph.arrows2.bendArrow;dx=30;dy=12;arrowHead=45;rounded=1;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="20" y="370" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r4" value="" style="shape=mxgraph.arrows2.bendDoubleArrow;dx=30;dy=12;arrowHead=45;rounded=1;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="140" y="370" width="100" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r5" value="" style="shape=mxgraph.arrows2.bendArrow;dx=30;dy=12;arrowHead=45;notch=8;direction=west;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="260" y="370" width="100" height="90" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

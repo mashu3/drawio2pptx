@@ -165,6 +165,7 @@
           "w": 100.0,
           "h": 60.0,
           "preset": "roundRect",
+          "adjustments": [0.15],
           "style": {"fill": "FF0000", "gradient_color": "0000FF", "gradient_direction": "west", "stroke": "000000"}
         },
         {

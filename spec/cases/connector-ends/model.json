@@ -108,6 +108,7 @@
           "w": 80.0,
           "h": 40.0,
           "preset": "hexagon",
+          "adjustments": [0.5],
           "style": {"fill": "FFFFFF", "stroke": "000000"}
         },
         {
@@ -118,6 +119,7 @@
           "w": 80.0,
           "h": 40.0,
           "preset": "hexagon",
+          "adjustments": [0.5],
           "style": {"fill": "FFFFFF", "stroke": "000000"}
         },
         {
@@ -136,7 +138,7 @@
           "w": 80.0,
           "h": 40.0,
           "preset": "parallelogram",
-          "adjustments": [0.2],
+          "adjustments": [0.4],
           "style": {"fill": "FFFFFF", "stroke": "000000"}
         },
         {
@@ -147,13 +149,13 @@
           "w": 80.0,
           "h": 40.0,
           "preset": "parallelogram",
-          "adjustments": [0.2],
+          "adjustments": [0.4],
           "style": {"fill": "FFFFFF", "stroke": "000000"}
         },
         {
           "type": "connector",
           "id": "e4",
-          "points": [[392.0, 270.0], [488.0, 330.0]],
+          "points": [[385.6, 266.0], [494.4, 334.0]],
           "source_id": "a4",
           "target_id": "b4",
           "style": {"stroke": "000000"}
@@ -166,6 +168,7 @@
           "w": 80.0,
           "h": 40.0,
           "preset": "trapezoid",
+          "adjustments": [0.4],
           "style": {"fill": "FFFFFF", "stroke": "000000"}
         },
         {
@@ -176,6 +179,7 @@
           "w": 80.0,
           "h": 40.0,
           "preset": "trapezoid",
+          "adjustments": [0.4],
           "style": {"fill": "FFFFFF", "stroke": "000000"}
         },
         {

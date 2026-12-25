@@ -1,5 +1,6 @@
 /** Points on the outline of a shape, where connectors start and end. */
-import { PARALLELOGRAM_SKEW, styleNumber, type StyleValues } from "../data/shapes";
+import { lookup } from "../data/lookup";
+import { shapeSize, slantSize, styleNumber, type StyleValues } from "../data/shapes";
 import { modulo } from "../numbers";
 import { distance, middleOf, type Point } from "./polyline";
 import { Rect } from "./rect";
@@ -32,9 +33,14 @@ export function rotate(point: Point, degrees: number, center: Point): Point {
 }
 
 type Kind =
-  | "rect" | "ellipse" | "rhombus" | "triangle" | "parallelogram" | "hexagon"
+  | "rect" | "ellipse" | "rhombus" | "triangle" | "parallelogram" | "trapezoid" | "hexagon" | "step" | "callout"
   | "center" // lines run to the center
-  | "bar"; // lines run to the nearest point, as for the life lines of a sequence diagram
+  | "bar" // lines run to the nearest point, as for the bars of a sequence diagram
+  | "lifeline"; // lines run to the line below its head
+
+const KINDS: Kind[] = [
+  "ellipse", "rhombus", "triangle", "parallelogram", "trapezoid", "hexagon", "step", "callout", "lifeline",
+];
 
 function outlineKind(shape: Outline): Kind {
   const name = shape.style.perimeter;
@@ -42,8 +48,7 @@ function outlineKind(shape: Outline): Kind {
     const kind = name.replaceAll("Perimeter2", "").replaceAll("Perimeter", "");
     if (kind === "none" || kind === "center") return "center";
     if (kind === "orthogonal" || kind === "backbone") return "bar";
-    const known: Kind[] = ["ellipse", "rhombus", "triangle", "parallelogram", "hexagon"];
-    return known.find((item) => item === kind) ?? "rect";
+    return KINDS.find((item) => item === kind) ?? "rect";
   }
   const shapeType = shape.shapeType.toLowerCase();
   if (shapeType.includes("parallelogram") || shapeType.endsWith("data")) return "parallelogram";
@@ -53,32 +58,43 @@ function outlineKind(shape: Outline): Kind {
   return "rect";
 }
 
-function cornersOf(kind: Kind, direction: string | undefined, b: Rect): Point[] {
+function cornersOf(kind: Kind, style: StyleValues, b: Rect): Point[] {
+  const turn = lookup({ north: 270, south: 90, west: 180 }, style.direction ?? "");
   const [cx, cy] = b.center;
-  if (kind === "rhombus") return [[cx, b.y], [b.right, cy], [cx, b.bottom], [b.x, cy]];
-  if (kind === "triangle") {
-    if (direction === "north") return [[b.x, b.bottom], [cx, b.y], [b.right, b.bottom]];
-    if (direction === "south") return [[b.x, b.y], [cx, b.bottom], [b.right, b.y]];
-    if (direction === "west") return [[b.right, b.y], [b.x, cy], [b.right, b.bottom]];
-    return [[b.x, b.y], [b.right, cy], [b.x, b.bottom]];
+  if (turn && kind !== "rect") {
+    // The shape is laid out in the frame it has before it is turned
+    if (turn !== 180) b = new Rect(cx - b.h / 2, cy - b.w / 2, b.h, b.w);
+    return cornersOf(kind, { ...style, direction: "east" }, b).map((corner) => rotate(corner, turn, [cx, cy]));
   }
+  if (kind === "rhombus") return [[cx, b.y], [b.right, cy], [cx, b.bottom], [b.x, cy]];
+  if (kind === "triangle") return [[b.x, b.y], [b.right, cy], [b.x, b.bottom]];
+  const cut = slantSize(kind, style, b.w) ?? 0;
   if (kind === "parallelogram") {
-    const skew = Math.max(0, Math.min(PARALLELOGRAM_SKEW * b.h, b.w * 0.49));
-    return [[b.x + skew, b.y], [b.right, b.y], [b.right - skew, b.bottom], [b.x, b.bottom]];
+    return [[b.x + cut, b.y], [b.right, b.y], [b.right - cut, b.bottom], [b.x, b.bottom]];
+  }
+  if (kind === "trapezoid") {
+    return [[b.x + cut, b.y], [b.right - cut, b.y], [b.right, b.bottom], [b.x, b.bottom]];
+  }
+  if (kind === "step") {
+    return [
+      [b.x, b.y], [b.right - cut, b.y], [b.right, cy], [b.right - cut, b.bottom], [b.x, b.bottom], [b.x + cut, cy],
+    ];
   }
   if (kind === "hexagon") {
-    const cut = b.w / 4;
     return [
       [b.x + cut, b.y], [b.right - cut, b.y], [b.right, cy],
       [b.right - cut, b.bottom], [b.x + cut, b.bottom], [b.x, cy],
     ];
+  }
+  if (kind === "callout") {
+    b = new Rect(b.x, b.y, b.w, b.h - Math.max(0, Math.min(b.h, shapeSize("callout", style, "size"))));
   }
   return [[b.x, b.y], [b.right, b.y], [b.right, b.bottom], [b.x, b.bottom]];
 }
 
 /** Where the line through two points leaves the outline, in the direction of the second one. */
 function lastCrossing(
-  kind: Kind, direction: string | undefined, b: Rect, origin: Point, towards: Point,
+  kind: Kind, style: StyleValues, b: Rect, origin: Point, towards: Point,
 ): Point | null {
   const [dx, dy] = [towards[0] - origin[0], towards[1] - origin[1]];
   const crossings: number[] = [];
@@ -89,7 +105,7 @@ function lastCrossing(
     const [q, p, r] = [vx * vx + vy * vy, ux * vx + uy * vy, ux * ux + uy * uy - 1];
     if (p * p - q * r >= 0) crossings.push((-p + Math.sqrt(p * p - q * r)) / q);
   } else {
-    const corners = cornersOf(kind, direction, b);
+    const corners = cornersOf(kind, style, b);
     for (const [index, a] of corners.entries()) {
       const e = corners[(index + 1) % corners.length];
       const [ex, ey, ax, ay] = [e[0] - a[0], e[1] - a[1], a[0] - origin[0], a[1] - origin[1]];
@@ -129,6 +145,10 @@ export function perimeterPoint(shape: Outline, towards: Point, orthogonal = fals
   towards = mirror(rotate(towards, -rotation, center));
   const bounds = shape.area.grow(spacing + styleNumber(style, "perimeterSpacing", 0));
   if (kind === "bar") return toPage(clampInto(bounds, towards));
+  if (kind === "lifeline") {
+    const head = Math.min(Math.max(shapeSize("umllifeline", style, "size"), 0), bounds.h);
+    return toPage([center[0], Math.min(Math.max(towards[1], bounds.y + head), bounds.bottom)]);
+  }
   let origin = center;
   if (orthogonal && modulo(rotation, 90) === 0) {
     if (bounds.x <= towards[0] && towards[0] <= bounds.right) origin = [towards[0], center[1]];
@@ -138,7 +158,7 @@ export function perimeterPoint(shape: Outline, towards: Point, orthogonal = fals
   if (distance(origin, towards) < 1e-6) {
     towards = origin[0] === center[0] ? [origin[0] + 1, origin[1]] : [origin[0], origin[1] + 1];
   }
-  return toPage(lastCrossing(kind, style.direction, bounds, origin, towards) ?? center);
+  return toPage(lastCrossing(kind, style, bounds, origin, towards) ?? center);
 }
 
 /**

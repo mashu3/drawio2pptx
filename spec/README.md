@@ -34,3 +34,31 @@ python -m tests.spec_tools
 ```
 
 Then make the [JavaScript version](../js/README.md) pass them. Look at the changes before you commit them, and link new cases in [FEATURES.md](../FEATURES.md).
+
+## Shapes that draw.io draws in code
+
+[shapes.json](../drawio2pptx/stencil/shapes.json) describes them for all versions. Its keys are the names of the shapes in lower case. An entry that is only a text is another name for the shape of that name.
+
+| Property | Content |
+| --- | --- |
+| `style` | Numbers from the style of the cell, with their default. `"left": "tabPosition=left"` is 1 if the style has that value, and otherwise 0. `"y": "tabHeight\|15"` gives a value another name |
+| `let` | Values that are calculated in this order |
+| `draw` | The drawing. Its parts are separated by spaces |
+| `label` | What the label keeps free at the top, left, bottom and right |
+| `bounded` | The same, but only with `boundedLbl=1` |
+
+Expressions know `+ - * / ( ) < > <= >= ==`, `min`, `max`, `abs`, `sin`, `cos`, `tan`, `sqrt`, `floor`, `round`, `if(condition, yes, no)`, `clamp(value, most)`, and `corner(size)` for `arcSize`. They can use `w` and `h` (the size of the shape), `strokeWidth`, `rounded` (0 or 1), `radius` (of a rounded box, or 0), `arc` (of other round corners), `corner10`, `pi` and `tan30`.
+
+| Command | Meaning |
+| --- | --- |
+| `M x y`, `L x y`, `Q x1 y1 x y`, `C x1 y1 x2 y2 x y`, `Z` | Path, as in SVG |
+| `A rx ry large sweep x y` | Arc, as in SVG but without the rotation |
+| `ARC x y rx ry from to`, `ARCBACK …` | Part of an ellipse, with angles from 0 to 1, and the way back |
+| `P x y x y …`, `PL …` | Polygon or line whose corners are round if the style says so. A point that starts with `!` stays sharp |
+| `R x y w h`, `RR x y w h radius`, `E x y w h` | Rectangle, rounded rectangle, ellipse |
+| `F`, `S`, `FS` | Fill, draw the line, or both |
+| `fillcolor c`, `strokecolor c` | `fill`, `stroke`, a color or the name of a style, which may have a default after a colon |
+| `width n`, `dash n`, `save`, `restore` | Line width, dashes on (1) or off (0), and the state of all of these |
+| `if n … else … end` | Draw only if the value is not 0 |
+| `SHADE n … end` | Fill with black (n > 0) or white (n < 0) of this opacity, if n is not 0 |
+| `USE name x y w h` | Another shape. The name can be one of a style that contains the name |

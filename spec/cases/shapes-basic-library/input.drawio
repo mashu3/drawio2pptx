@@ -1,0 +1,85 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="880" pageHeight="700">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v0" value="arc" style="shape=mxgraph.basic.arc;startAngle=0.25;endAngle=0.75;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="20" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v1" value="pie" style="shape=mxgraph.basic.pie;startAngle=0.25;endAngle=0.75;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="140" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="partconcellipse" style="shape=mxgraph.basic.partConcEllipse;startAngle=0.25;endAngle=0.75;arcWidth=0.5;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="260" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="bendingarch" style="shape=mxgraph.basic.bendingArch;startAngle=0.25;endAngle=0.75;arcWidth=0.5;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="380" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="button" style="shape=mxgraph.basic.button;dx=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="500" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="shaded_button" style="shape=mxgraph.basic.shaded_button;dx=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="620" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="cone2" style="shape=mxgraph.basic.cone2;dx=0.5;dy=0.9;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="740" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="corner_round_rect" style="shape=mxgraph.basic.corner_round_rect;dx=6;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="20" y="130" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="three_corner_round_rect" style="shape=mxgraph.basic.three_corner_round_rect;dx=6;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="140" y="130" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="diag_round_rect" style="shape=mxgraph.basic.diag_round_rect;dx=6;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="260" y="130" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="diag_snip_rect" style="shape=mxgraph.basic.diag_snip_rect;dx=6;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="380" y="130" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value="cross2" style="shape=mxgraph.basic.cross2;dx=15;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="500" y="130" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value="diag_stripe" style="shape=mxgraph.basic.diag_stripe;dx=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="620" y="130" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v13" value="donut" style="shape=mxgraph.basic.donut;dx=25;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="740" y="130" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v14" value="frame" style="shape=mxgraph.basic.frame;dx=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="20" y="220" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v15" value="frame_corner" style="shape=mxgraph.basic.frame_corner;dx=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="140" y="220" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v16" value="layered_rect" style="shape=mxgraph.basic.layered_rect;dx=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="260" y="220" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v17" value="obtuse_triangle" style="shape=mxgraph.basic.obtuse_triangle;dx=0.25;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="380" y="220" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v18" value="plaque" style="shape=mxgraph.basic.plaque;dx=6;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="500" y="220" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v19" value="plaque_frame" style="shape=mxgraph.basic.plaque_frame;dx=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="620" y="220" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v20" value="rounded_frame" style="shape=mxgraph.basic.rounded_frame;dx=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="740" y="220" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v21" value="pyramid" style="shape=mxgraph.basic.pyramid;dx1=0.4;dx2=0.6;dy1=0.9;dy2=0.8;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="20" y="310" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v22" value="rectcallout" style="shape=mxgraph.basic.rectCallout;dx=30;dy=15;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="140" y="310" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v23" value="roundrectcallout" style="shape=mxgraph.basic.roundRectCallout;dx=30;dy=15;size=10;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="260" y="310" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v24" value="wave2" style="shape=mxgraph.basic.wave2;dy=0.3;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="380" y="310" width="100" height="70" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

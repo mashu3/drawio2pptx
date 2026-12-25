@@ -26,14 +26,13 @@ export const SHAPE_NAMES: Record<string, string> = {
   "mxgraph.flowchart.data": "data",
   "mxgraph.flowchart.document": "document",
   "mxgraph.flowchart.process": "process",
-  "mxgraph.flowchart.predefined_process": "predefinedprocess",
+  "mxgraph.flowchart.predefined_process": "predefined_process",
   "mxgraph.flowchart.paper_tape": "tape",
-  "mxgraph.flowchart.manual_input": "manualinput",
+  "mxgraph.flowchart.manual_input": "manual_input",
   "mxgraph.flowchart.extract": "extract",
   "mxgraph.flowchart.merge_or_storage": "merge",
   "mxgraph.arrows2.arrow": "right_arrow",
-  "mxgraph.arrows2.stylisedarrow": "notched_right_arrow",
-  "mxgraph.infographic.shadedcube": "cube",
+  "mxgraph.infographic.shadedcube": "shaded_cube",
 };
 
 /** Shapes that draw.io can also name without "shape=". */
@@ -56,27 +55,22 @@ const PRESETS: Record<string, string> = {
   step: "chevron",
   cylinder3: "can",
   cylinder: "can",
-  cube: "cube",
+  shaded_cube: "cube",
   document: "flowChartDocument",
   tape: "flowChartPunchedTape",
   data: "flowChartInputOutput",
-  datastorage: "flowChartOnlineStorage",
   data_storage: "flowChartOnlineStorage",
   "data-storage": "flowChartOnlineStorage",
-  internalstorage: "flowChartInternalStorage",
   internal_storage: "flowChartInternalStorage",
   "internal-storage": "flowChartInternalStorage",
   process: "flowChartProcess",
-  predefinedprocess: "flowChartPredefinedProcess",
   predefined_process: "flowChartPredefinedProcess",
   "predefined-process": "flowChartPredefinedProcess",
   decision: "flowChartDecision",
-  manualinput: "flowChartManualInput",
   manual_input: "flowChartManualInput",
   extract: "flowChartExtract",
   merge: "flowChartMerge",
   merge_or_storage: "flowChartMerge",
-  offpageconnector: "flowChartOffpageConnector",
   hexagon: "hexagon",
   pentagon: "pentagon",
   octagon: "octagon",
@@ -88,7 +82,6 @@ const PRESETS: Record<string, string> = {
   "8_point_star": "star8",
   smiley: "smileyFace",
   right_arrow: "rightArrow",
-  notched_right_arrow: "notchedRightArrow",
 };
 
 /** Shapes without a PowerPoint counterpart that do look like a rectangle. */
@@ -109,15 +102,18 @@ const SIZES: Record<string, Record<string, number>> = {
   table: {"startSize": 40.0},
   tablerow: {"startSize": 40.0},
   umllifeline: {"size": 40.0},
-  umlframe: {"width": 60.0, "height": 30.0},
-  note: {"size": 30.0},
-  folder: {"tabWidth": 60.0, "tabHeight": 20.0},
+  callout: {"size": 30.0},
   cylinder3: {"size": 15.0},
   document: {"size": 0.3},
 };
 
-/** Slant of a parallelogram, as a fraction of its height. */
-export const PARALLELOGRAM_SKEW = 0.2;
+/**
+ * How far the slanted sides reach into a shape: the default and the largest value, as fractions of its width.
+ */
+const SLANTS: Record<string, [usual: number, most: number]> = {
+  parallelogram: [0.2, 1], trapezoid: [0.2, 0.5], hexagon: [0.25, 0.5], step: [0.2, 1],
+};
+const FIXED_SLANT = 20; // Default (px) if the style has fixedSize=1
 
 /** Return the PowerPoint shape for a draw.io shape type, or null if there is none. */
 export function findPreset(shapeType: string): string | null {
@@ -132,4 +128,21 @@ export function styleNumber(style: StyleValues, key: string, fallback: number): 
 /** Return a size of a shape: the one in its style or the default of draw.io. */
 export function shapeSize(shapeType: string, style: StyleValues, key: string): number {
   return styleNumber(style, key, SIZES[shapeType][key]);
+}
+
+/** How far (px) the slanted sides of a shape reach into it, or null if it has none. */
+export function slantSize(shapeType: string, style: StyleValues, w: number): number | null {
+  const slant = lookup(SLANTS, shapeType);
+  if (!slant) return null;
+  const [usual, most] = slant;
+  if ((style.fixedSize ?? "0") !== "0") return Math.max(0, Math.min(w * most, styleNumber(style, "size", FIXED_SLANT)));
+  return w * Math.max(0, Math.min(most, styleNumber(style, "size", usual)));
+}
+
+/** Radius (px) of the corners of a rounded rectangle. */
+export function cornerRadius(style: StyleValues, w: number, h: number): number {
+  const radius = style.absoluteArcSize === "1"
+    ? styleNumber(style, "arcSize", 20) / 2
+    : (Math.min(w, h) * styleNumber(style, "arcSize", 15)) / 100;
+  return Math.max(0, Math.min(radius, w / 2, h / 2));
 }

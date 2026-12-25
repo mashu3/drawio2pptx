@@ -1,6 +1,7 @@
 /** Where the label of a shape goes, and how much space is around it. */
 import { shapeSize, styleNumber, type StyleValues } from "../data/shapes";
 import { create, Label, type Insets, type TextParagraph } from "../model/model";
+import { labelInsets } from "../stencil/basic";
 
 /** Space (px) draw.io leaves around a label if the style has no "spacing", and what it adds at the top and bottom. */
 const SPACING = 2;
@@ -49,54 +50,33 @@ function getMargins(style: StyleValues, align: string, verticalAlign: VerticalAl
 /**
  * What to leave free besides the title of a shape.
  *
- * The label of swimlanes, tables, UML lifelines and UML frames is in their header, and
- * boundedLbl=1 keeps labels off the lid of a cylinder, the wave of a document and the tab of a folder.
+ * The label of swimlanes and tables is in their header. shapes.json has the insets of other shapes.
  */
 function getTitleInsets(shapeType: string, style: StyleValues, w: number, h: number): Insets {
-  const size = (key: string) => shapeSize(shapeType, style, key);
-  let [width, height, top, bottom, left] = [w, h, 0, 0, 0];
-  if (["swimlane", "table", "tablerow"].includes(shapeType)) {
-    if (style.horizontal === "0") width = size("startSize") || width;
-    else height = size("startSize") || height;
-  } else if (shapeType === "umllifeline") {
-    height = size("size");
-  } else if (shapeType === "umlframe") {
-    [width, height] = [size("width"), size("height")];
-  } else if (style.boundedLbl === "1") {
-    if (shapeType === "document") {
-      bottom = h * size("size");
-    } else if (shapeType === "cylinder3") {
-      top = size("size") * (style.lid === "0" ? 1 : 2);
-      bottom = top * 0.15;
-    } else if (shapeType === "folder") {
-      // The defaults differ from the ones that draw.io draws the tab with
-      const [tabWidth, tabHeight] = [styleNumber(style, "tabWidth", 15), styleNumber(style, "tabHeight", 15)];
-      if (style.labelInHeader === "1") {
-        [width, height] = [tabWidth, tabHeight];
-        left = style.tabPosition === "left" ? 0 : Math.max(w - width, 0);
-      } else {
-        top = tabHeight;
-      }
-    }
-  }
-  return [top, left, Math.max(h - height, 0) + bottom, Math.max(w - width, 0) - left];
+  if (!["swimlane", "table", "tablerow"].includes(shapeType)) return labelInsets(shapeType, style, w, h);
+  const header = shapeSize(shapeType, style, "startSize");
+  if (style.horizontal === "0") return [0, 0, 0, Math.max(w - (header || w), 0)];
+  return [0, 0, Math.max(h - (header || h), 0), 0];
 }
 
 /** Height of the upper half of the lid of a cylinder. */
-export function cylinderLid(style: StyleValues, h: number): number {
-  return Math.max(0, Math.min(shapeSize("cylinder3", style, "size"), h / 2));
+export function cylinderLid(shapeType: string, style: StyleValues, h: number): number {
+  const size = shapeType === "cylinder3" ? shapeSize("cylinder3", style, "size") : Math.min(40, h / 5);
+  return Math.max(0, Math.min(size, h / 2));
 }
 
 /** What the PowerPoint shape itself keeps free above and below its text. */
-function getPresetInsets(shapeType: string, style: StyleValues, h: number): [top: number, bottom: number] {
-  if (shapeType === "cylinder3") return [2 * cylinderLid(style, h), cylinderLid(style, h)];
-  return shapeType === "document" ? [0, h * (1 - 17322 / 21600)] : [0, 0];
+function getPresetInsets(
+  preset: string | null, shapeType: string, style: StyleValues, h: number,
+): [top: number, bottom: number] {
+  if (preset === "can") return [2 * cylinderLid(shapeType, style, h), cylinderLid(shapeType, style, h)];
+  return preset === "flowChartDocument" ? [0, h * (1 - 17322 / 21600)] : [0, 0];
 }
 
-/** Place the text of a shape of the given size. */
+/** Place the text of a shape of the given size. preset is the PowerPoint shape, if it is one. */
 export function buildLabel(
   paragraphs: TextParagraph[], shapeType: string, style: StyleValues, w: number, h: number,
-  isImage: boolean, wordWrap: boolean, background: string | null,
+  isImage: boolean, wordWrap: boolean, background: string | null, preset: string | null,
 ): Label {
   const { align } = paragraphs[0];
   const [sideX, sideY] = getLabelSide(style, isImage);
@@ -113,7 +93,7 @@ export function buildLabel(
   }
   const margins = getMargins(style, align, label.vertical_align);
   const free = getTitleInsets(shapeType, style, w, h);
-  const [ownTop, ownBottom] = getPresetInsets(shapeType, style, h);
+  const [ownTop, ownBottom] = getPresetInsets(preset, shapeType, style, h);
   label.insets = [
     margins[0] + free[0] - ownTop, margins[1] + free[1], margins[2] + free[2] - ownBottom, margins[3] + free[3],
   ];

@@ -1,146 +1,256 @@
 """
-Shapes that draw.io draws in code, for which PowerPoint has no shape that looks the same.
+Shapes that draw.io draws in code.
 
-They are described like a stencil, so direction, colors and line width work as for stencils.
+shapes.json describes them, for this version and the JavaScript version. spec/README.md explains its
+format. They become stencils, so direction, colors and line width work as for stencils.
 """
+import json
+import math
 import re
-from typing import Mapping, Optional, Sequence
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 from lxml import etree as ET
 
-from ..data.shapes import shape_size
+from ..data.shapes import corner_radius, style_number
 from .bpmn import draw_bpmn_shape
+from .expression import FUNCTIONS, calculate
 
-_TRIANGLE = """<shape w="100" h="100" strokewidth="inherit"><background><path>
-    <move x="0" y="0"/><line x="100" y="50"/><line x="0" y="100"/><close/>
-</path></background><foreground><fillstroke/></foreground></shape>"""
-
-_ACTOR = """<shape w="30" h="50" strokewidth="inherit"><background><path>
-    <move x="0" y="50"/>
-    <curve x1="0" y1="30" x2="0" y2="20" x3="15" y3="20"/><curve x1="5" y1="20" x2="5" y2="0" x3="15" y3="0"/>
-    <curve x1="25" y1="0" x2="25" y2="20" x3="15" y3="20"/><curve x1="30" y1="20" x2="30" y2="30" x3="30" y3="50"/>
-    <close/>
-</path></background><foreground><fillstroke/></foreground></shape>"""
-
-# The folded corner keeps its size (px) when the shape is resized.
-_NOTE = """<shape w="{w}" h="{h}" strokewidth="inherit"><background><path>
-    <move x="0" y="0"/><line x="{x}" y="0"/><line x="{w}" y="{s}"/><line x="{w}" y="{h}"/><line x="0" y="{h}"/><close/>
-</path><fillstroke/><path>
-    <move x="{x}" y="0"/><line x="{x}" y="{s}"/><line x="{w}" y="{s}"/>
-</path><stroke/></background></shape>"""
-
-# Only the tag with the title is filled; the frame shows what is behind it.
-_UML_FRAME = """<shape w="{w}" h="{h}" strokewidth="inherit"><background>{body}<path>
-    <move x="0" y="0"/><line x="{tag_w}" y="0"/><line x="{tag_w}" y="{notch_y}"/>
-    <line x="{notch_x}" y="{tag_h}"/><line x="0" y="{tag_h}"/><close/>
-</path><fillstroke/><path>
-    <move x="{tag_w}" y="0"/><line x="{w}" y="0"/><line x="{w}" y="{h}"/><line x="0" y="{h}"/><line x="0" y="{tag_h}"/>
-</path><stroke/></background></shape>"""
-
-# A tab on top of a box
-_FOLDER = """<shape w="{w}" h="{h}" strokewidth="inherit"><background><path>
-    <move x="{left}" y="{tab_h}"/><line x="{left}" y="0"/><line x="{right}" y="0"/><line x="{right}" y="{tab_h}"/>
-    <move x="0" y="{tab_h}"/><line x="{w}" y="{tab_h}"/><line x="{w}" y="{h}"/><line x="0" y="{h}"/><close/>
-</path><fillstroke/></background></shape>"""
-
-_SHAPES = {"triangle": _TRIANGLE, "actor": _ACTOR, "note": _NOTE}
+# Number of values after each command. The points of P and PL go on to the next command
+_VALUES = {
+    "M": 2, "L": 2, "Q": 4, "C": 6, "A": 6, "Z": 0, "ARC": 6, "ARCBACK": 6, "R": 4, "RR": 5, "E": 4,
+    "P": 0, "PL": 0, "F": 0, "S": 0, "FS": 0, "USE": 5, "SHADE": 1, "if": 1, "else": 0, "end": 0,
+    "save": 0, "restore": 0, "dash": 1, "width": 1, "fillcolor": 1, "strokecolor": 1,
+}
+_POINT_TAGS = {
+    "M": '<move x="{}" y="{}"/>', "L": '<line x="{}" y="{}"/>', "Q": '<quad x1="{}" y1="{}" x2="{}" y2="{}"/>',
+    "C": '<curve x1="{}" y1="{}" x2="{}" y2="{}" x3="{}" y3="{}"/>',
+}
+_PAINT = {"F": "<fill/>", "S": "<stroke/>", "FS": "<fillstroke/>"}
 
 
-def _size(shape_type: str, style: Mapping[str, str], key: str, most: float) -> float:
-    return max(0.0, min(most, shape_size(shape_type, style, key)))
+@lru_cache(maxsize=None)
+def _definitions() -> Dict[str, Any]:
+    return json.loads((Path(__file__).parent / "shapes.json").read_text(encoding="utf-8"))
 
 
-def _uml_frame(style: Mapping[str, str], w: float, h: float) -> str:
-    tag_w, tag_h = _size("umlframe", style, "width", w), _size("umlframe", style, "height", h)
-    color = style.get("swimlaneFillColor", "")
-    body = ""
-    if re.fullmatch("#[0-9A-Fa-f]{6}", color):
-        body = f'<save/><fillcolor color="{color}"/><rect x="0" y="0" w="{w}" h="{h}"/><fill/><restore/>'
-    return _UML_FRAME.format(
-        w=w, h=h, tag_w=tag_w, tag_h=tag_h, notch_x=max(tag_w - 10, 0), notch_y=max(tag_h - 15, 0), body=body
+def _find(name: str) -> Optional[Dict[str, Any]]:
+    definition = _definitions().get(name)
+    return _definitions()[definition] if isinstance(definition, str) else definition
+
+
+class _Shape:
+    """A shape of shapes.json with a certain size and style."""
+
+    def __init__(self, definition: Mapping[str, Any], style: Mapping[str, str], w: float, h: float):
+        self.definition = definition
+        self.style = style
+        absolute = style.get("absoluteArcSize") == "1"
+        self.names: Dict[str, float] = {
+            "w": w, "h": h, "pi": math.pi, "tan30": math.tan(math.pi / 6),
+            "strokeWidth": style_number(style, "strokeWidth", 1.0),
+            "rounded": float(style.get("rounded") == "1"),
+            "radius": corner_radius(style, w, h) if style.get("rounded") == "1" else 0.0,
+            "arc": style_number(style, "arcSize", 20.0) / 2,
+        }
+        self.functions = {
+            **FUNCTIONS,
+            "corner": lambda size: style_number(style, "arcSize", size) * (1 if absolute else min(w, h)),
+        }
+        self.names["corner10"] = self.functions["corner"](0) if "arcSize" in style else 10.0
+        for key, default in definition.get("style", {}).items():
+            self.names[key] = self._read_style(key, default)
+        for key, text in definition.get("let", {}).items():
+            self.names[key] = self.value(text)
+
+    def value(self, text: str) -> float:
+        return calculate(text, self.names, self.functions)
+
+    def _read_style(self, key: str, default: Any) -> float:
+        # "left": "tabPosition=left" asks whether the style has this value
+        question = re.fullmatch(r"(\w+)=(\w+)", str(default))
+        if question:
+            return float(self.style.get(question[1]) == question[2])
+        # "y": "tabHeight|15" gives a value another name and default
+        source, _, other = str(default).rpartition("|")
+        value = style_number(self.style, source or key, math.nan)
+        return value if math.isfinite(value) else self.value(other)
+
+    def insets(self) -> Tuple[float, float, float, float]:
+        """What the label keeps free at the top, left, bottom and right."""
+        text = self.definition.get("label")
+        if text is None and self.style.get("boundedLbl") == "1":
+            text = self.definition.get("bounded")
+        if text is None:
+            return (0.0, 0.0, 0.0, 0.0)
+        values = text if isinstance(text, list) else text.split()
+        return tuple(max(self.value(value), 0.0) for value in values)
+
+    def draw(self, dx: float = 0.0, dy: float = 0.0) -> str:
+        """Return the drawing in the format of stencils, moved by dx and dy."""
+        text = self.definition["draw"]
+        tokens = (text if isinstance(text, str) else " ".join(text)).split()
+        drawing: List[str] = []
+        path: List[str] = []
+        blocks: List[Tuple[bool, bool, str]] = []  # Whether the block and what is around it are drawn, and its end
+        visible = True
+        index = 0
+
+        def add(tag: str) -> None:
+            drawing.append(tag)
+
+        while index < len(tokens):
+            command = tokens[index]
+            index += 1
+            if not visible and command not in ("if", "else", "end", "SHADE"):
+                continue
+            values = tokens[index:index + _VALUES[command]]
+            index += len(values)
+            if command in ("if", "SHADE"):
+                value = self.value(values[0]) if visible else 0.0
+                blocks.append((visible, bool(value), "<restore/>" if command == "SHADE" and value else ""))
+                visible = visible and bool(value)
+                if command == "SHADE" and visible:
+                    color = "#FFFFFF" if value < 0 else "#000000"
+                    add(f'<save/><fillalpha alpha="{min(abs(value), 1)}"/><fillcolor color="{color}"/>')
+            elif command == "else":
+                around, condition, _ = blocks[-1]
+                visible = around and not condition
+            elif command == "end":
+                visible, _, end = blocks.pop()
+                add(end)
+            elif command in _PAINT:
+                if path:
+                    add(f"<path>{''.join(path)}</path>")
+                    path = []
+                add(_PAINT[command])
+            elif command in ("save", "restore"):
+                add(f"<{command}/>")
+            elif command in ("fillcolor", "strokecolor"):
+                color, _, default = values[0].partition(":")
+                add(f'<{command} color="{color}"' + (f' default="{default}"/>' if default else "/>"))
+            elif command == "dash":
+                add(f'<dashed dashed="{int(self.value(values[0]) != 0)}"/>')
+            elif command == "width":
+                add(f'<strokewidth width="{self.value(values[0])}" fixed="1"/>')
+            elif command == "USE":
+                x, y, w, h = map(self.value, values[1:])
+                used = self.style.get(values[0], values[0]).lower()
+                add(_Shape(_find(used) or _find("box"), self.style, w, h).draw(dx + x, dy + y))
+            elif command in ("P", "PL"):
+                points = []
+                while index < len(tokens) and tokens[index] not in _VALUES:
+                    x, y = tokens[index:index + 2]
+                    points.append((self.value(x.lstrip("!")) + dx, self.value(y) + dy, x.startswith("!")))
+                    index += 2
+                path += self._outline(points, command == "P")
+            elif command in ("R", "RR", "E"):
+                x, y, w, h, *radius = map(self.value, values)
+                if w > 0 and h > 0:
+                    r = min(radius[0], w / 2, h / 2) if radius else 0
+                    tag = "ellipse" if command == "E" else "roundrect" if r > 0 else "rect"
+                    size = f' arcsize="{r / min(w, h) * 100}"' if r > 0 else ""
+                    add(f'<{tag} x="{x + dx}" y="{y + dy}" w="{w}" h="{h}"{size}/>')
+                else:
+                    add("<path/>")
+            elif command == "Z":
+                path.append("<close/>")
+            elif command in ("ARC", "ARCBACK"):
+                path += self._arc(command == "ARCBACK", dx, dy, *map(self.value, values))
+            elif command == "A":
+                rx, ry, large, sweep, x, y = map(self.value, values)
+                path.append(_arc_tag(rx, ry, large, sweep, x + dx, y + dy))
+            else:
+                numbers = [self.value(value) + (dy if i % 2 else dx) for i, value in enumerate(values)]
+                path.append(_POINT_TAGS[command].format(*numbers))
+        return "".join(drawing)
+
+    def _outline(self, points: List[Tuple[float, float, bool]], close: bool) -> List[str]:
+        """A line through points. Its corners are round if the style says so, except for those with "!"."""
+        radius = self.names["arc"] if self.names["rounded"] else 0.0
+        if not radius:
+            path = [_POINT_TAGS["L" if i else "M"].format(x, y) for i, (x, y, _) in enumerate(points)]
+            return path + ["<close/>"] * close
+        count = len(points)
+        path = []
+        if not close:
+            path.append(_POINT_TAGS["M"].format(*points[0][:2]))
+        for i, (x, y, sharp) in enumerate(points):
+            if not close and i in (0, count - 1):
+                if i:
+                    path.append(_POINT_TAGS["L"].format(x, y))
+                continue
+            ends = []
+            for px, py, _ in (points[i - 1], points[(i + 1) % count]):
+                distance = math.dist((x, y), (px, py))
+                part = 0.0 if sharp or not distance else min(radius, distance / 2) / distance
+                ends.append((x + (px - x) * part, y + (py - y) * part))
+            path.append(_POINT_TAGS["L" if path else "M"].format(*ends[0]))
+            if not sharp:
+                path.append(_POINT_TAGS["Q"].format(x, y, *ends[1]))
+        return path + ["<close/>"] * close
+
+    @staticmethod
+    def _arc(back: bool, dx: float, dy: float, *values: float) -> List[str]:
+        """Part of an ellipse from one angle to another (0 to 1, clockwise from the top), or the way back."""
+        x, y, rx, ry, start, end = values
+        start, end = (max(0.0, min(1.0, angle)) for angle in (start, end))
+        sweep = (end - start) % 1 or (1.0 if start != end else 0.0)
+        angles = [start, start + sweep / 2, start + sweep]
+        points = [
+            (x + dx + rx * math.sin(2 * math.pi * angle), y + dy - ry * math.cos(2 * math.pi * angle))
+            for angle in (angles[::-1] if back else angles)
+        ]
+        first = _POINT_TAGS["L" if back else "M"].format(*points[0])
+        return [first] + [_arc_tag(rx, ry, 0, not back, *point) for point in points[1:]]
+
+
+def _arc_tag(rx: float, ry: float, large: float, sweep: float, x: float, y: float) -> str:
+    return (
+        f'<arc rx="{rx}" ry="{ry}" x-axis-rotation="0" large-arc-flag="{int(large)}" '
+        f'sweep-flag="{int(sweep)}" x="{x}" y="{y}"/>'
     )
 
 
-def _folder(style: Mapping[str, str], w: float, h: float) -> str:
-    tab_w, tab_h = _size("folder", style, "tabWidth", w), _size("folder", style, "tabHeight", h)
-    left = 0.0 if style.get("tabPosition") == "left" else w - tab_w
-    return _FOLDER.format(w=w, h=h, tab_h=tab_h, left=left, right=left + tab_w)
+def is_drawn(name: str) -> bool:
+    """Whether this shape is known here."""
+    return name == "mxgraph.bpmn.shape" or _find(name) is not None
 
 
-def _ellipse(x: float, y: float, w: float, h: float) -> str:
-    return f'<ellipse x="{x}" y="{y}" w="{w}" h="{h}"/>'
-
-
-def _lines(*lines: Sequence[float]) -> str:
-    """Separate lines, each given as x1, y1, x2, y2."""
-    path = "".join(f'<move x="{x1}" y="{y1}"/><line x="{x2}" y="{y2}"/>' for x1, y1, x2, y2 in lines)
-    return f"<path>{path}</path><stroke/>"
-
-
-def _state(w: float, h: float) -> str:
-    """The dot of a start or end state, 4 px smaller than the shape on every side."""
-    inset = min(4.0, w / 2, h / 2)
-    return _ellipse(inset, inset, w - 2 * inset, h - 2 * inset) + "<fillstroke/>"
-
-
-# Symbols that may also stand at the top of a lifeline
-_SYMBOLS = {
-    "umlactor": lambda w, h: _ellipse(w / 4, 0, w / 2, h / 4) + "<fillstroke/>" + _lines(
-        (w / 2, h / 4, w / 2, h * 2 / 3), (0, h / 3, w, h / 3), (0, h, w / 2, h * 2 / 3), (w / 2, h * 2 / 3, w, h)
-    ),
-    "umlboundary": lambda w, h: (
-        _lines((0, h / 4, 0, h * 3 / 4), (0, h / 2, w / 6, h / 2)) + _ellipse(w / 6, 0, w * 5 / 6, h) + "<fillstroke/>"
-    ),
-    "umlentity": lambda w, h: _ellipse(0, 0, w, h) + "<fillstroke/>" + _lines((w / 8, h, w * 7 / 8, h)),
-    "umlcontrol": lambda w, h: (
-        _lines((w * 3 / 8, h * 0.1375, w * 5 / 8, 0)) + _ellipse(0, h / 8, w, h * 7 / 8) + "<fillstroke/>"
-        + _lines((w * 3 / 8, h * 0.1375, w * 5 / 8, h / 4))
-    ),
-}
-_DRAWN = {
-    **_SYMBOLS,
-    "startstate": _state,
-    "endstate": lambda w, h: _state(w, h) + _ellipse(0, 0, w, h) + "<stroke/>",
-}
-
-
-def has_symbol(name: str) -> bool:
-    """Whether a lifeline can start with this symbol."""
-    return name.lower() in _SYMBOLS
-
-
-def _uml_lifeline(style: Mapping[str, str], w: float, h: float) -> str:
-    """A box or symbol with a line from its bottom to the end of the shape."""
-    size = _size("umllifeline", style, "size", h)
-    symbol = _SYMBOLS.get(style.get("participant", "").lower())
-    box = "roundrect" if style.get("rounded") == "1" else "rect"
-    head = symbol(w, size) if symbol else f'<{box} x="0" y="0" w="{w}" h="{size}"/><fillstroke/>'
-    if size >= h:
-        return head
-    dashed = "0" if style.get("lifelineDashed") == "0" else "1"
-    return f'{head}<dashed dashed="{dashed}"/>' + _lines((w / 2, size, w / 2, h))
-
-
-def _shape(w: float, h: float, drawing: str) -> ET._Element:
-    return ET.fromstring(f'<shape w="{w}" h="{h}" strokewidth="inherit"><background>{drawing}</background></shape>')
+def has_round_corners(name: str) -> bool:
+    """Whether "rounded" changes the look of this shape."""
+    drawing = (_find(name) or {}).get("draw", "")
+    return "P " in (drawing if isinstance(drawing, str) else " ".join(drawing))
 
 
 def basic_shape(name: str, style: Mapping[str, str], w: float, h: float) -> Optional[ET._Element]:
     """Return the drawing of a shape in stencil format, or None if the name is unknown."""
     if style.get("direction") in ("north", "south"):
         w, h = h, w
-    if name == "umlframe":
-        return ET.fromstring(_uml_frame(style, w, h))
-    if name == "folder":
-        return ET.fromstring(_folder(style, w, h))
-    if name == "umllifeline":
-        return _shape(w, h, _uml_lifeline(style, w, h))
+    definition = _find(name)
     if name == "mxgraph.bpmn.shape":
-        return _shape(w, h, draw_bpmn_shape(style, w, h))
-    if name in _DRAWN:
-        return _shape(w, h, _DRAWN[name](w, h))
-    source = _SHAPES.get(name)
-    if source is None:
+        drawing = draw_bpmn_shape(style, w, h)
+    elif definition is not None:
+        drawing = _Shape(definition, style, w, h).draw()
+    else:
         return None
-    size = _size("note", style, "size", min(w, h))
-    return ET.fromstring(source.format(w=w, h=h, s=size, x=w - size))
+    return ET.fromstring(f'<shape w="{w}" h="{h}" strokewidth="inherit"><background>{drawing}</background></shape>')
+
+
+def label_insets(name: str, style: Mapping[str, str], w: float, h: float) -> Tuple[float, float, float, float]:
+    """What the label of a shape keeps free at the top, left, bottom and right."""
+    definition = _find(name)
+    if definition is None:
+        return (0.0, 0.0, 0.0, 0.0)
+    direction = style.get("direction")
+    if direction in ("north", "south"):
+        w, h = h, w
+    top, left, bottom, right = _Shape(definition, style, w, h).insets()
+    if direction == "south":
+        return (left, bottom, right, top)
+    if direction == "west":
+        return (bottom, right, top, left)
+    if direction == "north":
+        return (right, top, left, bottom)
+    return (top, left, bottom, right)

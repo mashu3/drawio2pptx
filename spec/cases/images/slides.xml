@@ -773,7 +773,9 @@
           <a:ext cx="1143000" cy="571500"/>
         </a:xfrm>
         <a:prstGeom prst="roundRect">
-          <a:avLst/>
+          <a:avLst>
+            <a:gd name="adj" fmla="val 15000"/>
+          </a:avLst>
         </a:prstGeom>
         <a:solidFill>
           <a:srgbClr val="FFFFFF"/>
@@ -865,7 +867,9 @@
           <a:ext cx="1143000" cy="571500"/>
         </a:xfrm>
         <a:prstGeom prst="roundRect">
-          <a:avLst/>
+          <a:avLst>
+            <a:gd name="adj" fmla="val 15000"/>
+          </a:avLst>
         </a:prstGeom>
         <a:solidFill>
           <a:srgbClr val="FFFFFF"/>

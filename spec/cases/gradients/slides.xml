@@ -855,7 +855,9 @@
           <a:ext cx="952500" cy="571500"/>
         </a:xfrm>
         <a:prstGeom prst="roundRect">
-          <a:avLst/>
+          <a:avLst>
+            <a:gd name="adj" fmla="val 15000"/>
+          </a:avLst>
         </a:prstGeom>
         <a:gradFill rotWithShape="1">
           <a:gsLst>

@@ -28,6 +28,7 @@
           "w": 120.0,
           "h": 60.0,
           "preset": "roundRect",
+          "adjustments": [0.15],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "rounded", "font_family": "Helvetica"}]}],
@@ -45,6 +46,7 @@
           "w": 120.0,
           "h": 60.0,
           "preset": "roundRect",
+          "adjustments": [0.5],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "arcSize=50", "font_family": "Helvetica"}]}],
@@ -136,6 +138,7 @@
           "w": 120.0,
           "h": 60.0,
           "preset": "hexagon",
+          "adjustments": [0.5],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "hexagon", "font_family": "Helvetica"}]}],
@@ -153,7 +156,7 @@
           "w": 120.0,
           "h": 60.0,
           "preset": "parallelogram",
-          "adjustments": [0.2],
+          "adjustments": [0.4],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "parallelogram", "font_family": "Helvetica"}]}],
@@ -171,6 +174,7 @@
           "w": 120.0,
           "h": 60.0,
           "preset": "trapezoid",
+          "adjustments": [0.4],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "trapezoid", "font_family": "Helvetica"}]}],
@@ -205,6 +209,7 @@
           "w": 120.0,
           "h": 60.0,
           "preset": "chevron",
+          "adjustments": [0.4],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "step", "font_family": "Helvetica"}]}],
@@ -219,14 +224,14 @@
           "id": "v13",
           "x": 40.0,
           "y": 340.0,
-          "w": 118.0,
+          "w": 120.0,
           "h": 60.0,
           "preset": "chevron",
-          "adjustments": [0.25],
+          "adjustments": [2.0],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "step 20", "font_family": "Helvetica"}]}],
-            "w": 118.0,
+            "w": 120.0,
             "h": 60.0,
             "insets": [2.0, 0.0, 2.0, 0.0],
             "word_wrap": false
@@ -239,8 +244,25 @@
           "y": 340.0,
           "w": 120.0,
           "h": 60.0,
-          "preset": "cube",
-          "adjustments": [0.51666],
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 0.0],
+                ["L", 100.0, 0.0],
+                ["L", 120.0, 20.0],
+                ["L", 120.0, 60.0],
+                ["L", 20.0, 60.0],
+                ["L", 0.0, 40.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [["M", 20.0, 60.0], ["L", 20.0, 20.0], ["L", 0.0, 0.0], ["M", 20.0, 20.0], ["L", 120.0, 20.0]],
+              "stroke": "shape-stroke"
+            }
+          ],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "cube", "font_family": "Helvetica"}]}],
@@ -276,12 +298,13 @@
           "w": 120.0,
           "h": 60.0,
           "preset": "can",
+          "adjustments": [0.4],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "cylinder", "font_family": "Helvetica"}]}],
             "w": 120.0,
             "h": 60.0,
-            "insets": [2.0, 0.0, 2.0, 0.0],
+            "insets": [2.0, 0.0, -10.0, 0.0],
             "word_wrap": false
           }
         },

@@ -5,7 +5,6 @@ from drawio2pptx.config import (
     default_config,
 )
 from drawio2pptx.data.lines import ARROW_TYPE_MAP, DASH_PATTERN_MAP
-from drawio2pptx.data.shapes import PARALLELOGRAM_SKEW
 
 
 def test_conversion_config_default():
@@ -46,10 +45,3 @@ def test_arrow_type_map():
 def test_default_config():
     """Test default_config instance"""
     assert isinstance(default_config, ConversionConfig)
-
-
-def test_parallelogram_skew_constant():
-    """PARALLELOGRAM_SKEW is in valid range for PPTX adjustments (0..0.49)."""
-    assert PARALLELOGRAM_SKEW >= 0.0
-    assert PARALLELOGRAM_SKEW <= 0.49
-    assert isinstance(PARALLELOGRAM_SKEW, float)
