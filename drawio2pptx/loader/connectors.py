@@ -178,7 +178,7 @@ class ConnectorReader:
         extractor, style_str = self.style_extractor, cell.get("style", "")
         opacity = extractor.extract_opacity(style_str)
         return Style(
-            stroke=extractor.extract_stroke_color(cell),
+            stroke=None if extractor.extract_no_stroke(cell) else extractor.extract_stroke_color(cell),
             stroke_width=extractor.extract_style_float(style_str, "strokeWidth", 1.0),
             dash=extractor.extract_dash(style_str),
             fill_opacity=opacity["fill"],

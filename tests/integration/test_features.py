@@ -149,6 +149,17 @@ def test_connector_is_attached_to_its_shapes(convert):
     assert [names[int(end.get("id"))] for end in ends] == ["drawio2pptx:shape:a", "drawio2pptx:shape:b"]
 
 
+@pytest.mark.parametrize("cells", [
+    edge("strokeColor=none;endArrow=classic;"), edge("strokeColor=none;endArrow=oval;endFill=0;"),
+    vertex("line;strokeColor=none;"),
+])
+def test_lines_without_a_color_are_invisible(convert, cells):
+    slide = convert(cells)
+    lines = find(slide, "//p:cxnSp/p:spPr/a:ln")
+    markers = find(slide, "//p:sp[contains(p:nvSpPr/p:cNvPr/@name, 'marker')]/p:spPr/a:ln")
+    assert lines and all(line.xpath("a:noFill") and not line.xpath("a:solidFill") for line in lines + markers)
+
+
 def test_curved_connectors(convert):
     slide = convert(edge("edgeStyle=orthogonalEdgeStyle;curved=1;"))
     assert find(slide, "//p:cxnSp/p:spPr/a:prstGeom/@prst")[0].startswith("curvedConnector")
