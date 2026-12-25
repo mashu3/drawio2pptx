@@ -63,7 +63,6 @@ class PPTXWriter:
         self.config = config or default_config
         self.logger = logger
         self.resolver = ShapeResolver(self.config, logger)
-        self._svg_backend_logged = False
 
     def _set_shape_name(self, shape_obj, name: Optional[str]) -> None:
         """Set debug name on a shape/connector/textbox; log on failure."""
@@ -2176,12 +2175,12 @@ class PPTXWriter:
         left, top, width, height = (px_to_emu(value) for value in (shape.x + x, shape.y + y, w, h))
         target_width_px = int(width / 9525) if width else None
         target_height_px = int(height / 9525) if height else None
-        image_bytes, img_width_px, img_height_px, is_svg = prepare_image_for_pptx(
+        image_bytes, img_width_px, img_height_px, _ = prepare_image_for_pptx(
             data_uri=image_data.data_uri,
             file_path=image_data.file_path,
             target_width_px=target_width_px,
             target_height_px=target_height_px,
-            base_dpi=self.config.dpi if hasattr(self.config, "dpi") else 192.0,
+            config=self.config,
         )
 
         if not image_bytes:
@@ -2190,11 +2189,6 @@ class PPTXWriter:
                 self.logger.warn_image_failed(shape.id, source)
             return
 
-        if is_svg and self.logger and not getattr(self, "_svg_backend_logged", False):
-            backend = getattr(self.config, "svg_backend", "cairosvg")
-            self.logger.info(f"SVG to PNG: using {backend}")
-            self._svg_backend_logged = True
-        
         # Add image as a separate picture shape
         try:
             # Fit the image inside the shape, or stretch it if the style says so

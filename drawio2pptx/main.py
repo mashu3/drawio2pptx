@@ -11,7 +11,7 @@ from drawio2pptx.io.drawio_loader import DrawIOLoader
 from drawio2pptx.io.pptx_writer import PPTXWriter
 from drawio2pptx.logger import ConversionLogger
 from drawio2pptx.analysis import compare_conversion
-from drawio2pptx.config import ConversionConfig, default_config
+from drawio2pptx.config import ConversionConfig
 from drawio2pptx.media.image_utils import (
     clear_image_cache,
     get_image_cache_stats,
@@ -93,8 +93,6 @@ Examples:
         config.image_cache_enabled = bool(args.image_cache)
         if args.image_cache_dir:
             config.image_cache_dir = args.image_cache_dir
-        default_config.image_cache_enabled = config.image_cache_enabled
-        default_config.image_cache_dir = config.image_cache_dir
         if args.clear_image_cache:
             clear_image_cache(config.image_cache_dir)
             print(f"Cleared image cache: {config.image_cache_dir}")

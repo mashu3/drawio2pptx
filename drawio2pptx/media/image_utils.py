@@ -1,307 +1,92 @@
 """
 Image processing module
 
-SVG → PNG rasterization (cairosvg default, resvg optional), image extraction from data URIs, and DPI calculation.
-CairoSVG is LGPL; used as library only (no modification).
+Loads images, draws SVG images as PNG with resvg, and caches the results.
 """
 from typing import Optional, Tuple
 import base64
-import re
 import io
 import os
+import re
 import hashlib
 import shutil
 import urllib.request
 from pathlib import Path
 from urllib.parse import unquote
-from ..config import default_config
 
+import resvg_py
+from lxml import etree as ET
+
+from ..config import ConversionConfig, default_config
+
+_MIN_SHORT_EDGE_PX = 100
+_PX_PER_UNIT = {"": 1.0, "px": 1.0, "pt": 96 / 72, "pc": 16.0, "in": 96.0, "cm": 96 / 2.54, "mm": 96 / 25.4}
 _IMAGE_CACHE_STATS = {"hits": 0, "misses": 0, "writes": 0}
 
 
-def _svg_to_png_cairosvg(svg_data: str, dpi: float, output_width: Optional[int] = None, output_height: Optional[int] = None) -> Optional[bytes]:
+def _get_svg_size(root: ET._Element) -> Optional[Tuple[float, float]]:
+    """Return the size of an SVG image in px, or None if it has none."""
+    view_box = [float(value) for value in re.split(r"[\s,]+", root.get("viewBox", "").strip()) if value]
+    box_width, box_height = view_box[2:] if len(view_box) == 4 else (0.0, 0.0)
+
+    def length(name: str) -> float:
+        match = re.fullmatch(r"\s*\+?([\d.]+(?:e[+-]?\d+)?)\s*([a-z]*)\s*", root.get(name, ""), re.IGNORECASE)
+        return float(match[1]) * _PX_PER_UNIT.get(match[2].lower(), 0.0) if match else 0.0
+
+    width, height = length("width"), length("height")
+    if box_width > 0 and box_height > 0:
+        if not width and not height:
+            width, height = box_width, box_height
+        width, height = width or height * box_width / box_height, height or width * box_height / box_width
+    return (width, height) if width > 0 and height > 0 else None
+
+
+def _drop_file_references(root: ET._Element) -> None:
     """
-    Rasterize SVG to PNG using cairosvg (LGPL; use as library only, no modification).
-    
+    Remove references to files from an SVG image, except for images inside the SVG itself.
+
+    A diagram from someone else could otherwise pull files of the person who converts it into the presentation.
+    """
+    for element in root.iter(ET.Element):
+        for name, value in element.items():
+            if ET.QName(name).localname == "href" and not value.strip().startswith(("#", "data:")):
+                del element.attrib[name]
+            else:
+                element.set(name, value)  # writes out entities, whose declarations svg_to_png leaves out
+
+
+def svg_to_png(
+    svg: bytes, width: Optional[int] = None, height: Optional[int] = None, dpi: float = 192.0
+) -> Optional[bytes]:
+    """
+    Draw an SVG image as PNG, or return None if it is broken.
+
     Args:
-        svg_data: SVG data as string
-        dpi: DPI setting (affects how SVG units are interpreted)
-        output_width: Output width in pixels (scaled by DPI if provided)
-        output_height: Output height in pixels (scaled by DPI if provided)
+        svg: SVG file contents
+        width: Width (px at 96 DPI) of the area the image has to fit in; its aspect ratio is kept
+        height: Height of this area
+        dpi: Resolution. It is raised for small areas, so that their short edge has at least 100 pixels
     """
-    import cairosvg
-    # Scale output dimensions by DPI ratio (96 DPI is baseline)
-    # This ensures high-resolution output
-    scale = dpi / 96.0
-    kwargs = {'dpi': dpi}
-    
-    if output_width is not None:
-        kwargs['output_width'] = int(output_width * scale)
-    if output_height is not None:
-        kwargs['output_height'] = int(output_height * scale)
-    
-    # cairosvg.svg2png(bytestring=..., dpi=..., output_width=..., output_height=...) returns bytes when write_to is omitted
-    out = cairosvg.svg2png(bytestring=svg_data.encode('utf-8'), **kwargs)
-    return bytes(out) if out else None
+    try:
+        root = ET.fromstring(svg, ET.XMLParser(resolve_entities=False, no_network=True, huge_tree=True))
+        _drop_file_references(root)
+        size = _get_svg_size(root) or (100.0, 100.0)
+        # resvg-py rounds the size before it enlarges the image, which would cut off the edges of small ones
+        if not root.get("viewBox"):
+            root.set("viewBox", f"0 0 {size[0]} {size[1]}")
+        root.set("width", str(size[0] * 100))
+        root.set("height", str(size[1] * 100))
 
-
-def _svg_to_png_resvg(svg_data: str, dpi: float) -> Optional[bytes]:
-    """
-    Rasterize SVG to PNG using resvg.
-    resvg's render function scales content using transform matrix, but
-    output size is determined by SVG width/height attributes.
-    To output at 2x resolution, scale SVG size to 2x before rendering.
-    """
-    from resvg import render, usvg
-    import affine
-
-    scale = dpi / 96.0
-
-    if scale != 1.0:
-        def scale_svg_size(match, scale_factor):
-            """Scale SVG width/height attribute values"""
-            attr_name = match.group(1)
-            value = match.group(2)
-            num_match = re.search(r'(\d+(?:\.\d+)?)', value)
-            if num_match:
-                num = float(num_match.group(1))
-                new_num = num * scale_factor
-                unit = value.replace(num_match.group(1), '').strip()
-                return f'{attr_name}="{new_num}{unit}"'
-            return match.group(0)
-
-        svg_data = re.sub(
-            r'(width)=["\']([^"\']+)["\']',
-            lambda m: scale_svg_size(m, scale),
-            svg_data
+        area = (width, height) if width and height else size
+        scale = max(dpi / 96.0, _MIN_SHORT_EDGE_PX / min(area))
+        return resvg_py.svg_to_bytes(
+            svg_string=ET.tostring(root, encoding="unicode", with_tail=False),
+            width=max(round(area[0] * scale), 1),
+            height=max(round(area[1] * scale), 1),
+            dpi=96,
         )
-        svg_data = re.sub(
-            r'(height)=["\']([^"\']+)["\']',
-            lambda m: scale_svg_size(m, scale),
-            svg_data
-        )
-
-        viewbox_match = re.search(r'viewBox=["\']([^"\']+)["\']', svg_data)
-        if viewbox_match:
-            viewbox_values = viewbox_match.group(1).split()
-            if len(viewbox_values) >= 4:
-                try:
-                    viewbox_x = float(viewbox_values[0])
-                    viewbox_y = float(viewbox_values[1])
-                    viewbox_width = float(viewbox_values[2])
-                    viewbox_height = float(viewbox_values[3])
-                    scaled_width = viewbox_width * scale
-                    scaled_height = viewbox_height * scale
-                    new_viewbox = f'{viewbox_x} {viewbox_y} {scaled_width} {scaled_height}'
-                    svg_data = re.sub(
-                        r'viewBox=["\'][^"\']+["\']',
-                        f'viewBox="{new_viewbox}"',
-                        svg_data,
-                        count=1
-                    )
-                    svg_data = re.sub(
-                        r'width=["\'][^"\']+["\']',
-                        f'width="{scaled_width}"',
-                        svg_data,
-                        count=1
-                    )
-                    svg_data = re.sub(
-                        r'height=["\'][^"\']+["\']',
-                        f'height="{scaled_height}"',
-                        svg_data,
-                        count=1
-                    )
-                    if not re.search(r'width=["\']', svg_data):
-                        svg_data = re.sub(
-                            r'(<svg[^>]*?)>',
-                            lambda m: f'{m.group(1)} width="{scaled_width}">',
-                            svg_data,
-                            count=1
-                        )
-                    if not re.search(r'height=["\']', svg_data):
-                        svg_data = re.sub(
-                            r'(<svg[^>]*?)>',
-                            lambda m: f'{m.group(1)} height="{scaled_height}">',
-                            svg_data,
-                            count=1
-                        )
-                except (ValueError, IndexError):
-                    pass
-
-    db = usvg.FontDatabase.default()
-    db.load_system_fonts()
-    options = usvg.Options.default()
-    tree = usvg.Tree.from_str(svg_data, options, db)
-    transform = affine.Affine.scale(scale, scale)
-    transform_tuple = transform[0:6]
-    png_data = render(tree, transform_tuple)
-    return bytes(png_data)
-
-
-def svg_to_png(svg_data: str, dpi: float = None, output_width: Optional[int] = None, output_height: Optional[int] = None) -> Optional[bytes]:
-    """
-    Rasterize SVG to PNG using the configured backend (default: cairosvg).
-
-    Backends:
-        - cairosvg (default): LGPL, used as library only.
-        - resvg: set config.svg_backend = 'resvg' and install resvg, affine.
-
-    Args:
-        svg_data: SVG data (string)
-        dpi: DPI setting (uses default_config.dpi if None, defaults to 192 DPI)
-        output_width: Output width in pixels (optional, scaled by DPI for high resolution)
-        output_height: Output height in pixels (optional, scaled by DPI for high resolution)
-
-    Returns:
-        PNG data (bytes), or None on conversion failure.
-
-    Raises:
-        ImportError: When the selected backend is not installed.
-    """
-    if dpi is None:
-        dpi = default_config.dpi if hasattr(default_config, 'dpi') else 192.0
-
-    backend = getattr(default_config, 'svg_backend', 'cairosvg')
-    try:
-        if backend == 'resvg':
-            return _svg_to_png_resvg(svg_data, dpi)
-        else:
-            return _svg_to_png_cairosvg(svg_data, dpi, output_width, output_height)
-    except ImportError as e:
-        if backend == 'resvg':
-            raise ImportError(
-                "SVG backend is set to 'resvg' but resvg or affine is not installed. "
-                "Install with: pip install resvg affine"
-            ) from e
-        raise ImportError(
-            "SVG backend is 'cairosvg' (default) but cairosvg is not installed. "
-            "Install with: pip install cairosvg. "
-            "Alternatively use resvg: pip install resvg affine and set config.svg_backend = 'resvg'."
-        ) from e
-    except Exception:
+    except (ValueError, SyntaxError, OSError):  # XML errors are syntax errors
         return None
-
-
-def svg_bytes_to_png(svg_bytes: bytes, target_width: Optional[int] = None, target_height: Optional[int] = None, dpi: Optional[float] = None) -> Optional[bytes]:
-    """
-    Convert SVG bytes to PNG bytes (for PowerPoint conversion).
-
-    Uses the configured SVG backend (default: cairosvg; optional: resvg).
-    Renders SVG with specified DPI; higher DPI gives higher resolution PNG.
-    For cairosvg, output_width and output_height are scaled by DPI for high resolution.
-
-    Args:
-        svg_bytes: SVG image data as bytes
-        target_width: Target width in pixels (optional, scaled by DPI for high resolution)
-        target_height: Target height in pixels (optional, scaled by DPI for high resolution)
-        dpi: DPI for rendering (uses default_config.dpi if None, defaults to 192 DPI)
-
-    Returns:
-        PNG image data as bytes, or None if conversion fails
-
-    Raises:
-        ImportError: If the selected SVG backend (cairosvg or resvg) is not installed
-    """
-    try:
-        # Convert bytes to string
-        svg_str = svg_bytes.decode('utf-8')
-        
-        # Use svg_to_png which handles DPI scaling correctly
-        if dpi is None:
-            dpi = default_config.dpi if hasattr(default_config, 'dpi') else 192.0
-        
-        return svg_to_png(svg_str, dpi=dpi, output_width=target_width, output_height=target_height)
-    except ImportError:
-        # Explicitly fail if library is not available
-        raise
-    except Exception:
-        return None
-
-
-def extract_svg_dimensions(svg_bytes: bytes) -> Tuple[Optional[float], Optional[float]]:
-    """
-    Extract width and height from SVG bytes
-    
-    Args:
-        svg_bytes: SVG image data as bytes
-    
-    Returns:
-        Tuple of (width, height) in pixels, or (None, None) if not found
-    """
-    try:
-        svg_str = svg_bytes.decode('utf-8') if isinstance(svg_bytes, bytes) else svg_bytes
-        svg_width = None
-        svg_height = None
-        
-        # Try to get size from viewBox first (preferred)
-        viewbox_match = re.search(r'viewBox=["\']([^"\']+)["\']', svg_str)
-        if viewbox_match:
-            viewbox_values = viewbox_match.group(1).split()
-            if len(viewbox_values) >= 4:
-                try:
-                    svg_width = float(viewbox_values[2])
-                    svg_height = float(viewbox_values[3])
-                except (ValueError, IndexError):
-                    pass
-        
-        # If viewBox not found, try width/height attributes
-        if svg_width is None or svg_height is None:
-            width_match = re.search(r'width=["\']([^"\']+)["\']', svg_str)
-            height_match = re.search(r'height=["\']([^"\']+)["\']', svg_str)
-            
-            if width_match:
-                width_str = width_match.group(1).replace('px', '').strip()
-                try:
-                    svg_width = float(width_str)
-                except ValueError:
-                    pass
-            
-            if height_match:
-                height_str = height_match.group(1).replace('px', '').strip()
-                try:
-                    svg_height = float(height_str)
-                except ValueError:
-                    pass
-        
-        return svg_width, svg_height
-    except Exception:
-        return None, None
-
-
-def calculate_optimal_dpi(svg_bytes: bytes, base_dpi: float = None) -> float:
-    """
-    Calculate optimal DPI for SVG to PNG conversion
-    
-    Ensures minimum short edge of 100px for better quality.
-    
-    Args:
-        svg_bytes: SVG image data as bytes
-        base_dpi: Base DPI setting (uses default_config.dpi if None, defaults to 192 DPI)
-    
-    Returns:
-        Optimal DPI value (at least base_dpi, higher if needed for 100px short edge)
-    """
-    if base_dpi is None:
-        base_dpi = default_config.dpi if hasattr(default_config, 'dpi') else 192.0
-    
-    # Extract SVG dimensions
-    svg_width, svg_height = extract_svg_dimensions(svg_bytes)
-    
-    if svg_width is None or svg_height is None or svg_width <= 0 or svg_height <= 0:
-        # Use base DPI if size cannot be determined
-        return base_dpi
-    
-    # Calculate short edge
-    short_edge = min(svg_width, svg_height)
-    
-    # Calculate DPI needed for short edge to be at least 100px
-    # At 96 DPI, short_edge units = short_edge pixels
-    # We need: short_edge * (dpi / 96) >= 100
-    # So: dpi >= 100 * 96 / short_edge
-    min_dpi_for_100px = (100.0 * 96.0) / short_edge
-    
-    # Use the higher of: base DPI or minimum for 100px
-    return max(base_dpi, min_dpi_for_100px)
 
 
 def extract_data_uri_image(data_uri: str) -> Optional[bytes]:
@@ -336,21 +121,8 @@ def extract_data_uri_image(data_uri: str) -> Optional[bytes]:
         return None
 
 
-def _image_cache_dir() -> Path:
-    cache_dir = getattr(
-        default_config,
-        "image_cache_dir",
-        str(Path.home() / ".cache" / "drawio2pptx" / "images"),
-    )
-    return Path(cache_dir).expanduser()
-
-
-def _image_cache_enabled() -> bool:
-    return bool(getattr(default_config, "image_cache_enabled", True))
-
-
-def _cache_file_path(cache_key: str) -> Path:
-    return _image_cache_dir() / f"{cache_key}.png"
+def _cache_file_path(cache_key: str, config: ConversionConfig) -> Path:
+    return Path(config.image_cache_dir).expanduser() / f"{cache_key}.png"
 
 
 def _build_cache_key(*parts: object) -> str:
@@ -358,10 +130,10 @@ def _build_cache_key(*parts: object) -> str:
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
-def _read_cached_png(cache_key: str) -> Optional[bytes]:
-    if not _image_cache_enabled():
+def _read_cached_png(cache_key: str, config: ConversionConfig) -> Optional[bytes]:
+    if not config.image_cache_enabled:
         return None
-    path = _cache_file_path(cache_key)
+    path = _cache_file_path(cache_key, config)
     try:
         if path.exists() and path.is_file():
             _IMAGE_CACHE_STATS["hits"] += 1
@@ -372,10 +144,10 @@ def _read_cached_png(cache_key: str) -> Optional[bytes]:
     return None
 
 
-def _write_cached_png(cache_key: str, png_bytes: bytes) -> None:
-    if not _image_cache_enabled():
+def _write_cached_png(cache_key: str, png_bytes: bytes, config: ConversionConfig) -> None:
+    if not config.image_cache_enabled:
         return
-    path = _cache_file_path(cache_key)
+    path = _cache_file_path(cache_key, config)
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp_path = path.with_suffix(".tmp")
@@ -387,11 +159,11 @@ def _write_cached_png(cache_key: str, png_bytes: bytes) -> None:
         return
 
 
-def clear_image_cache(cache_dir: Optional[str] = None) -> None:
+def clear_image_cache(cache_dir: str) -> None:
     """
     Clear the local cache directory (converted images and draw.io stencils).
     """
-    path = Path(cache_dir).expanduser() if cache_dir else _image_cache_dir()
+    path = Path(cache_dir).expanduser()
     try:
         if path.exists():
             shutil.rmtree(path)
@@ -460,16 +232,17 @@ def prepare_image_for_pptx(
     file_path: Optional[str] = None,
     target_width_px: Optional[int] = None,
     target_height_px: Optional[int] = None,
-    base_dpi: float = 192.0,
+    config: Optional[ConversionConfig] = None,
 ) -> Tuple[Optional[bytes], Optional[int], Optional[int], bool]:
     """
     End-to-end image preparation for PPTX placement.
 
     Steps:
-      1) Load bytes from data URI / URL / local file.
+      1) Load bytes from data URI / URL.
       2) Convert SVG -> PNG with high-resolution settings.
       3) Return final bytes and pixel dimensions.
     """
+    config = config or default_config
     cache_key = None
     if file_path and file_path.startswith(("http://", "https://")):
         lower_path = file_path.lower()
@@ -484,10 +257,10 @@ def prepare_image_for_pptx(
                 file_path,
                 target_width_px,
                 target_height_px,
-                base_dpi,
-                getattr(default_config, "svg_backend", "cairosvg"),
+                config.dpi,
+                "resvg",
             )
-            cached_png = _read_cached_png(cache_key)
+            cached_png = _read_cached_png(cache_key, config)
             if cached_png:
                 w_cached, h_cached = get_image_size(cached_png)
                 return cached_png, w_cached, h_cached, True
@@ -498,18 +271,12 @@ def prepare_image_for_pptx(
 
     svg = is_svg_image(image_bytes, data_uri=data_uri, file_path=file_path)
     if svg:
-        dpi = calculate_optimal_dpi(image_bytes, base_dpi=base_dpi)
-        image_bytes = svg_bytes_to_png(
-            image_bytes,
-            target_width=target_width_px,
-            target_height=target_height_px,
-            dpi=dpi,
-        )
+        image_bytes = svg_to_png(image_bytes, target_width_px, target_height_px, config.dpi)
         if not image_bytes:
             return None, None, None, True
 
     if cache_key and image_bytes:
-        _write_cached_png(cache_key, image_bytes)
+        _write_cached_png(cache_key, image_bytes, config)
 
     w, h = get_image_size(image_bytes)
     return image_bytes, w, h, svg

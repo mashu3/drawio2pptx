@@ -1,9 +1,11 @@
 """Test module for image utilities"""
-
+import base64
+import io
 from urllib.parse import quote
 
 import pytest
-import base64
+from PIL import Image
+
 from drawio2pptx.media.image_utils import extract_data_uri_image, is_svg_image, svg_to_png
 
 
@@ -42,12 +44,77 @@ def test_extract_data_uri_image_malformed():
     assert result is None
 
 
-def test_svg_to_png():
-    pytest.importorskip("cairosvg", reason="The Cairo library is not installed", exc_type=OSError)
-    result = svg_to_png("<svg></svg>")
-    assert result is None
+def svg(content: str, size: str = 'viewBox="0 0 40 20"') -> bytes:
+    links = 'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"'
+    return f"<svg {links} {size}>{content}</svg>".encode()
 
 
+def draw(data: bytes, *args) -> Image.Image:
+    return Image.open(io.BytesIO(svg_to_png(data, *args))).convert("RGBA")
+
+
+RED = '<rect width="40" height="20" fill="red"/>'
+
+
+@pytest.mark.parametrize("area, size", [
+    ((200, 200), (400, 200)), ((200, 60), (240, 120)), ((60, 40), (150, 75)), ((None, None), (200, 100)),
+])
+def test_svg_fits_its_area(area, size):
+    """192 DPI are 2 pixels per px, and more if the short edge of the area had less than 100 pixels."""
+    image = draw(svg(RED), *area)
+    assert (image.size, image.getpixel((5, 5))) == (size, (255, 0, 0, 255))
+
+
+@pytest.mark.parametrize("size", [
+    'viewBox="0 0 9 6.75"', 'viewBox="0,0,9,6.75" width="100%" height="100%"', 'width="9px" height="6.75"',
+    'width="1in" height="19.05mm" viewBox="0 0 9 6.75"', 'width="3" viewBox="0 0 9 6.75"',
+    'height="6.75pt" viewBox="0 0 9 6.75"',
+])
+def test_svg_is_complete_at_any_size(size):
+    """The size may have units or fractions, and the image is not cut off."""
+    image = draw(svg('<rect width="9" height="6.75"/><rect x="8" y="6" width="1" height="0.75" fill="red"/>', size), 200, 200)
+    assert image.size == (400, 300)
+    assert (image.getpixel((399, 299)), image.getpixel((340, 299))) == ((255, 0, 0, 255), (0, 0, 0, 255))
+
+
+def test_svg_without_size():
+    assert draw(svg(RED, ""), 50, 50).size == (100, 100)
+
+
+@pytest.mark.parametrize("data", [b"broken", b"", b"<svg", b"\xff\xfe"])
+def test_broken_svg(data):
+    assert svg_to_png(data, 50, 50) is None
+
+
+def test_svg_with_entities():
+    data = b'<!DOCTYPE svg [<!ENTITY color "red">]>' + svg(RED.replace("red", "&color;"))
+    assert draw(data).getpixel((5, 5)) == (255, 0, 0, 255)
+
+
+def test_svg_shows_only_images_it_contains(tmp_path):
+    """Files of the person who converts a diagram must not get into the presentation."""
+    path = tmp_path / "private.png"
+    Image.new("RGB", (4, 4), (0, 255, 0)).save(path)
+    embedded = "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode()
+
+    def color(attribute, target, wrap=svg):
+        image = f'<image {attribute}="{target}" width="40" height="20" preserveAspectRatio="none"/>'
+        return draw(wrap(image)).getpixel((20, 10))
+
+    def inside_svg(image):
+        inner = base64.b64encode(svg(image)).decode()
+        return svg(f'<image href="data:image/svg+xml;base64,{inner}" width="40" height="20"/>')
+
+    def inside_entity(image):
+        return f"<!DOCTYPE svg [<!ENTITY image '{image}'>]>".encode() + svg(RED + "&image;")
+
+    for attribute in ("href", "xlink:href"):
+        assert color(attribute, embedded) == (0, 255, 0, 255)
+        for target in (path, path.as_uri()):
+            assert color(attribute, target) == (0, 0, 0, 0)
+            assert color(attribute, target, inside_svg) == (0, 0, 0, 0)
+    image = f'<image href="{path}" width="40" height="20"/>'
+    assert svg_to_png(inside_entity(image)) is None
 
 
 @pytest.mark.parametrize("data", [b"\x89PNG binary", b"\xff\xd8\xff JPEG", b"<svg/>"])

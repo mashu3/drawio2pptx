@@ -351,9 +351,9 @@ This document provides a detailed checklist of implemented and planned features 
 
 - [x] Image embedding (image) — ImageElement written to PPTX
 - [x] SVG image support — SVG images are automatically converted to PNG format for embedding
-  - [x] SVG to PNG conversion: cairosvg (default) or resvg (optional)
+  - [x] SVG to PNG conversion: resvg
   - [x] High-quality rendering with configurable DPI (default 192 DPI)
-  - [x] Optimal DPI calculation to ensure minimum 100px short edge
+  - [x] Higher DPI for small images, so that their short edge has at least 100 pixels
   - [x] Support for SVG images from data URIs and file paths
 - [x] draw.io stencils (AWS, Azure, Cisco, etc.) — drawn as native vector shapes; text inside stencils is not drawn
 - [x] Image size adjustment — images maintain their size from draw.io
