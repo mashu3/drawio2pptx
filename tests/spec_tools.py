@@ -21,7 +21,7 @@ from drawio2pptx.config import ConversionConfig
 from drawio2pptx.loader import DrawIOLoader
 from drawio2pptx.logger import ConversionLogger
 from drawio2pptx.model import Element, Page, pages_from_json, pages_to_json
-from drawio2pptx.model.intermediate import ConnectorElement, ShapeElement, TextElement
+from drawio2pptx.model.intermediate import ConnectorElement, GroupElement, ShapeElement, TextElement
 from drawio2pptx.stencil import library
 from drawio2pptx.writer import PPTXWriter
 
@@ -64,25 +64,26 @@ def write_slides(model: Any, folder: Path) -> Tuple[ET._Element, List[str]]:
     """Convert the JSON data of a model to slides. Returns their shapes as XML and the warnings."""
     config = _config(folder)
     logger = ConversionLogger(config=config)
-    writer = PPTXWriter(logger=logger, config=config)
-    pages = pages_from_json(json.dumps(model))
-    sizes = [(page.width, page.height) for page in pages if page.width and page.height]
-    presentation, layout = writer.create_presentation(tuple(map(max, zip(*sizes))) if sizes else None)
     with _offline():
-        slides = [writer.add_slide(presentation, layout, page.elements) for page in pages]
+        presentation = PPTXWriter(logger=logger, config=config).write(pages_from_json(json.dumps(model)))
     presentation.save(io.BytesIO())
 
     result = ET.Element("slides", width=str(presentation.slide_width), height=str(presentation.slide_height))
-    for slide in slides:
+    for slide in presentation.slides:
         parent = ET.SubElement(result, "slide")
-        tree = ET.fromstring(slide.part.blob).find(f"{_NS_P}cSld/{_NS_P}spTree")
+        data = ET.fromstring(slide.part.blob).find(f"{_NS_P}cSld")
+        if data.get("name"):
+            parent.set("name", data.get("name"))
+        parent.extend(data.findall(f"{_NS_P}bg"))
+        tree = data.find(f"{_NS_P}spTree")
         parent.extend(child for child in list(tree) if child.tag not in (f"{_NS_P}nvGrpSpPr", f"{_NS_P}grpSpPr"))
         for element in parent.iter():
             for name in (f"{_NS_R}id", f"{_NS_R}embed"):
                 if element.get(name):
                     # The number of a relation says nothing, unlike its target
                     relation = slide.part.rels[element.get(name)]
-                    element.set(name, relation.target_ref if relation.is_external else "image")
+                    target = "slide" if relation.reltype.endswith("/slide") else "image"
+                    element.set(name, relation.target_ref if relation.is_external else target)
     ET.cleanup_namespaces(result, top_nsmap={
         "a": "http://schemas.openxmlformats.org/drawingml/2006/main", "p": _NS_P[1:-1], "r": _NS_R[1:-1],
     })
@@ -128,7 +129,7 @@ def find_xml_differences(expected: ET._Element, actual: ET._Element) -> List[str
 # ---- JSON schema ----
 def make_schema() -> Dict[str, Any]:
     """Describe the JSON form of the model, from its classes."""
-    names = {ShapeElement: "shape", ConnectorElement: "connector", TextElement: "text"}
+    names = {ShapeElement: "shape", ConnectorElement: "connector", TextElement: "text", GroupElement: "group"}
     definitions: Dict[str, Any] = {}
 
     def describe(hint: Any) -> Dict[str, Any]:

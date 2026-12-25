@@ -1,16 +1,17 @@
 """
 Writes the intermediate model to a PowerPoint presentation.
 """
-from typing import List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from lxml import etree as ET
 from pptx import Presentation
+from pptx.dml.color import RGBColor
 from pptx.opc.constants import RELATIONSHIP_TYPE
 
 from ..config import MAX_SLIDE_SIZE_PX, ConversionConfig, default_config
 from ..geom.units import px_to_emu
 from ..logger import ConversionLogger
-from ..model.intermediate import ConnectorElement, Element, ShapeElement
+from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement
 from .connector_shape import attach_connector
 from .connectors import add_connector
 from .shapes import ShapeWriter, add_text_box
@@ -18,6 +19,8 @@ from .text import is_web_link
 from .xml import RELATION_ID, a, p
 
 _BLANK_LAYOUT = 6
+# How draw.io links to a page: this and the id of the page
+_PAGE_LINK = "data:page/id,"
 
 
 class PPTXWriter:
@@ -32,6 +35,25 @@ class PPTXWriter:
         self.config = config or default_config
         self.logger = logger
         self.shape_writer = ShapeWriter(self.config, logger)
+        self._page_links: List[Tuple[object, Element, List[ET._Element]]] = []
+
+    def write(self, pages: List[Page]) -> Presentation:
+        """Create a presentation with a slide for each page."""
+        # PowerPoint has one slide size per file, so use one that fits every page
+        sizes = [(page.width, page.height) for page in pages if page.width and page.height]
+        presentation, layout = self.create_presentation(tuple(map(max, zip(*sizes))) if sizes else None)
+        names = set()
+        for page in pages:
+            slide = self.add_slide(presentation, layout, page.elements)
+            if page.name and page.name not in names:  # The names of slides are unique
+                names.add(page.name)
+                slide._element.cSld.set("name", page.name)
+            if page.background:
+                fill = slide.background.fill
+                fill.solid()
+                fill.fore_color.rgb = RGBColor.from_string(page.background)
+        self._link_pages(pages, list(presentation.slides))
+        return presentation
 
     def create_presentation(self, page_size: Optional[Tuple[float, float]] = None) -> Tuple[Presentation, object]:
         """
@@ -51,10 +73,24 @@ class PPTXWriter:
     def add_slide(self, presentation: Presentation, layout, elements: List[Element]):
         """Add a slide with the given elements. Later elements are in front of earlier ones."""
         slide = presentation.slides.add_slide(layout)
-        shapes, connectors = {}, []
+        shapes: Dict[Optional[str], object] = {}
+        connectors: List[Tuple[object, ConnectorElement]] = []
+        self._add_elements(slide, elements, shapes, connectors)
+
+        # Shapes can be in front of their connectors, so attach connectors when all shapes exist
+        for line, element in connectors:
+            attach_connector(line, element.points, shapes.get(element.source_id), shapes.get(element.target_id))
+        return slide
+
+    def _add_elements(self, slide, elements: List[Element], shapes: dict, connectors: list) -> None:
+        """Add elements to a slide, and collect the shapes and connectors to attach to each other."""
+        tree = slide.shapes._spTree
         for element in elements:
-            count = len(slide.shapes)
-            if isinstance(element, ShapeElement):
+            count = len(tree)
+            if isinstance(element, GroupElement):
+                self._add_elements(slide, element.elements, shapes, connectors)
+                self._add_group(slide, element, tree[count:])
+            elif isinstance(element, ShapeElement):
                 shape = self.shape_writer.add(slide.shapes, element)
                 if shape is not None and shape._element.tag != p("cxnSp"):
                     shapes[element.id] = shape
@@ -66,22 +102,50 @@ class PPTXWriter:
                 box = add_text_box(slide.shapes, element.label, element.x, element.y, self.config)
                 if element.id:
                     box.name = f"drawio2pptx:text:{element.id}"
+            nodes = tree[count:]
+            if element.description and nodes:
+                next(nodes[0].iter(p("cNvPr"))).set("descr", element.description)
             if element.link:
-                self._add_link(slide, element, list(slide.shapes)[count:])
+                self._add_link(slide, element, nodes)
 
-        # Shapes can be in front of their connectors, so attach connectors when all shapes exist
-        for line, element in connectors:
-            attach_connector(line, element.points, shapes.get(element.source_id), shapes.get(element.target_id))
-        return slide
+    @staticmethod
+    def _add_group(slide, element: GroupElement, nodes: List[ET._Element]) -> None:
+        """Put what was drawn for the elements of a group into a group of PowerPoint."""
+        if not nodes:
+            return
+        group = slide.shapes.add_group_shape()
+        if element.id:
+            group.name = f"drawio2pptx:group:{element.id}"
+        group._element.extend(nodes)
+        group._element.recalculate_extents()
 
-    def _add_link(self, slide, element: Element, shapes: list) -> None:
-        """Link everything that was drawn for an element to its URL."""
+    def _add_link(self, slide, element: Element, nodes: List[ET._Element]) -> None:
+        """Link everything that was drawn for an element to its URL. Links to pages follow when all slides exist."""
+        if element.link.startswith(_PAGE_LINK):
+            self._page_links.append((slide, element, nodes))
+            return
         if not is_web_link(element.link):
             if self.logger:
                 self.logger.warning(f"Link '{element.link[:60]}' was left out", element.id)
             return
         relation = slide.part.relate_to(element.link, RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
-        for shape in shapes:
-            for properties in shape._element.iter(p("cNvPr")):
+        self._set_link(nodes, {RELATION_ID: relation})
+
+    def _link_pages(self, pages: List[Page], slides: list) -> None:
+        """Add the links from shapes to other pages."""
+        targets = {page.id: slide for page, slide in zip(pages, slides)}
+        for slide, element, nodes in self._page_links:
+            target = targets.get(element.link[len(_PAGE_LINK):])
+            if target is not None:
+                relation = slide.part.relate_to(target.part, RELATIONSHIP_TYPE.SLIDE)
+                self._set_link(nodes, {RELATION_ID: relation, "action": "ppaction://hlinksldjump"})
+            elif self.logger:
+                self.logger.warning(f"Link '{element.link[:60]}' was left out", element.id)
+        self._page_links = []
+
+    @staticmethod
+    def _set_link(nodes: List[ET._Element], attributes: Dict[str, str]) -> None:
+        for node in nodes:
+            for properties in node.iter(p("cNvPr")):
                 if properties.getparent().tag != p("nvGrpSpPr"):
-                    ET.SubElement(properties, a("hlinkClick"), {RELATION_ID: relation})
+                    ET.SubElement(properties, a("hlinkClick"), attributes)

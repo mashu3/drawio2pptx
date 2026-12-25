@@ -2,13 +2,16 @@
 import { DEFAULT_SLIDE_SIZE_PX, MAX_SLIDE_SIZE_PX, type ConversionConfig } from "../config";
 import { pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
-import type { ConnectorElement, Element, Page } from "../model/model";
+import type { ConnectorElement, Element, GroupElement, Page } from "../model/model";
 import { attachConnector } from "./connector_shape";
 import { addConnector } from "./connectors";
 import { addTextBox, ShapeWriter } from "./shapes";
 import { Slide, type Drawn } from "./slide";
 import { isWebLink } from "./text";
 import { descendants, el, type XmlNode } from "./xml";
+
+/** How draw.io links to a page: this and the id of the page. */
+const PAGE_LINK = "data:page/id,";
 
 /** Slides and their size (EMU). */
 export interface Presentation {
@@ -32,19 +35,65 @@ export async function writePages(
   const [width, height] = size.map((length) => pxToEmu(Math.min(length, MAX_SLIDE_SIZE_PX)));
   const shapeWriter = new ShapeWriter(config, logger);
   const slides: Slide[] = [];
-  for (const page of pages) slides.push(await writeSlide(page.elements, shapeWriter, config, logger));
+  const pageLinks: PageLink[] = [];
+  const names = new Set<string>();
+  for (const page of pages) {
+    const slide = new Slide();
+    await writeSlide(slide, page.elements, { shapeWriter, config, logger, pageLinks });
+    if (page.name && !names.has(page.name)) { // The names of slides are unique
+      names.add(page.name);
+      slide.name = page.name;
+    }
+    slide.background = page.background;
+    slides.push(slide);
+  }
+
+  // Links to pages, now that all slides exist
+  for (const { slide, link, nodes } of pageLinks) {
+    const target = pages.findLastIndex(({ id }) => id === link.slice(PAGE_LINK.length));
+    if (target < 0) logger.warn(`Link '${link.slice(0, 60)}' was left out`);
+    else setLink(nodes, { "r:id": slide.relate({ slide: target + 1 }), action: "ppaction://hlinksldjump" });
+  }
   return { width, height, slides };
 }
 
-async function writeSlide(
-  elements: Element[], shapeWriter: ShapeWriter, config: ConversionConfig, logger: ConversionLogger,
-): Promise<Slide> {
-  const slide = new Slide();
+/** A link from what was drawn for an element to another page. */
+interface PageLink {
+  slide: Slide;
+  link: string;
+  nodes: XmlNode[];
+}
+
+interface Context {
+  shapeWriter: ShapeWriter;
+  config: ConversionConfig;
+  logger: ConversionLogger;
+  pageLinks: PageLink[];
+}
+
+async function writeSlide(slide: Slide, elements: Element[], context: Context): Promise<void> {
   const shapes = new Map<string | null, Drawn>();
   const connectors: [ends: XmlNode, element: ConnectorElement][] = [];
+  await addElements(slide, elements, context, shapes, connectors);
+
+  // Shapes can be in front of their connectors, so attach connectors when all shapes exist
+  for (const [ends, element] of connectors) {
+    attachConnector(ends, element.points, shapes.get(element.source_id), shapes.get(element.target_id));
+  }
+}
+
+/** Add elements to a slide, and collect the shapes and connectors to attach to each other. */
+async function addElements(
+  slide: Slide, elements: Element[], context: Context,
+  shapes: Map<string | null, Drawn>, connectors: [ends: XmlNode, element: ConnectorElement][],
+): Promise<void> {
+  const { shapeWriter, config } = context;
   for (const element of elements) {
     const count = slide.nodes.length;
-    if (element.type === "shape") {
+    if (element.type === "group") {
+      await addElements(slide, element.elements, context, shapes, connectors);
+      addGroup(slide, element, count);
+    } else if (element.type === "shape") {
       const shape = await shapeWriter.add(slide, element);
       if (shape) shapes.set(element.id, shape);
     } else if (element.type === "connector") {
@@ -54,27 +103,37 @@ async function writeSlide(
       const name = element.id ? `drawio2pptx:text:${element.id}` : null;
       addTextBox(slide, name, element.label, element.x, element.y, config);
     }
-    if (element.link) addLink(slide, element, slide.nodes.slice(count), logger);
+    const nodes = slide.nodes.slice(count);
+    if (element.description && nodes.length) {
+      descendants(nodes[0]).find(({ name }) => name === "p:cNvPr")!.attributes.descr = element.description;
+    }
+    if (element.link) addLink(slide, element, nodes, context);
   }
-
-  // Shapes can be in front of their connectors, so attach connectors when all shapes exist
-  for (const [ends, element] of connectors) {
-    attachConnector(ends, element.points, shapes.get(element.source_id), shapes.get(element.target_id));
-  }
-  return slide;
 }
 
-/** Link everything that was drawn for an element to its URL. */
-function addLink(slide: Slide, { link }: Element, nodes: XmlNode[], logger: ConversionLogger): void {
+/** Put what was drawn for the elements of a group into a group of PowerPoint. */
+function addGroup(slide: Slide, { id }: GroupElement, start: number): void {
+  if (slide.nodes.length > start) slide.groupFrom(start, id ? `drawio2pptx:group:${id}` : null);
+}
+
+/** Link everything that was drawn for an element to its URL. Links to pages follow when all slides exist. */
+function addLink(slide: Slide, { link }: Element, nodes: XmlNode[], { logger, pageLinks }: Context): void {
+  if (link?.startsWith(PAGE_LINK)) {
+    pageLinks.push({ slide, link, nodes });
+    return;
+  }
   if (!link || !isWebLink(link)) {
     logger.warn(`Link '${link?.slice(0, 60)}' was left out`);
     return;
   }
-  const target = slide.relate({ link });
+  setLink(nodes, { "r:id": slide.relate({ link }) });
+}
+
+function setLink(nodes: XmlNode[], attributes: XmlNode["attributes"]): void {
   for (const { name, children } of nodes.flatMap(descendants)) {
     if (name === "p:nvGrpSpPr") continue;
     for (const child of children) {
-      if (typeof child !== "string" && child.name === "p:cNvPr") child.children.push(el("a:hlinkClick", { "r:id": target }));
+      if (typeof child !== "string" && child.name === "p:cNvPr") child.children.push(el("a:hlinkClick", attributes));
     }
   }
 }

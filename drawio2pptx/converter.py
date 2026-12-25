@@ -24,13 +24,7 @@ def create_presentation(source: PathLike, config: ConversionConfig, logger: Conv
     if not pages:
         raise NoDiagramError("No diagrams found in file")
 
-    # PowerPoint has one slide size per file, so use one that fits every page
-    sizes = [(page.width, page.height) for page in pages if page.width and page.height]
-    writer = PPTXWriter(logger=logger, config=config)
-    presentation, layout = writer.create_presentation(tuple(map(max, zip(*sizes))) if sizes else None)
-    for page in pages:
-        writer.add_slide(presentation, layout, page.elements)
-    return presentation
+    return PPTXWriter(logger=logger, config=config).write(pages)
 
 
 def convert(source: PathLike, target: PathLike, config: Optional[ConversionConfig] = None) -> List[str]:

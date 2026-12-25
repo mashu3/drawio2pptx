@@ -1,6 +1,8 @@
 {
   "pages": [
     {
+      "id": "p1",
+      "name": "Page-1",
       "width": 850.0,
       "height": 1100.0,
       "elements": [
@@ -22,37 +24,43 @@
           "header": {"size": 30.0}
         },
         {
-          "type": "shape",
+          "type": "group",
           "id": "open",
-          "x": 300.0,
-          "y": 40.0,
-          "w": 160.0,
-          "h": 120.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
-          "label": {
-            "paragraphs": [{"runs": [{"text": "Open", "font_family": "Helvetica"}]}],
-            "w": 160.0,
-            "h": 120.0,
-            "insets": [2.0, 0.0, 92.0, 0.0],
-            "word_wrap": false
-          },
-          "header": {"size": 30.0}
-        },
-        {
-          "type": "shape",
-          "id": "b",
-          "x": 320.0,
-          "y": 90.0,
-          "w": 80.0,
-          "h": 40.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
-          "label": {
-            "paragraphs": [{"runs": [{"text": "Shown", "font_family": "Helvetica"}]}],
-            "w": 80.0,
-            "h": 40.0,
-            "insets": [2.0, 0.0, 2.0, 0.0],
-            "word_wrap": false
-          }
+          "elements": [
+            {
+              "type": "shape",
+              "id": "open",
+              "x": 300.0,
+              "y": 40.0,
+              "w": 160.0,
+              "h": 120.0,
+              "style": {"fill": "FFFFFF", "stroke": "000000"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "Open", "font_family": "Helvetica"}]}],
+                "w": 160.0,
+                "h": 120.0,
+                "insets": [2.0, 0.0, 92.0, 0.0],
+                "word_wrap": false
+              },
+              "header": {"size": 30.0}
+            },
+            {
+              "type": "shape",
+              "id": "b",
+              "x": 320.0,
+              "y": 90.0,
+              "w": 80.0,
+              "h": 40.0,
+              "style": {"fill": "FFFFFF", "stroke": "000000"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "Shown", "font_family": "Helvetica"}]}],
+                "w": 80.0,
+                "h": 40.0,
+                "insets": [2.0, 0.0, 2.0, 0.0],
+                "word_wrap": false
+              }
+            }
+          ]
         },
         {
           "type": "connector",

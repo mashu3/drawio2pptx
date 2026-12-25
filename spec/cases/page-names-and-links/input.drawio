@@ -1,0 +1,33 @@
+<mxfile>
+  <diagram id="one" name="Overview">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="l1" label="To the second page" link="data:page/id,two"><mxCell style="" vertex="1" parent="1"><mxGeometry x="40" y="40" width="160" height="60" as="geometry"/></mxCell></object>
+        <object id="l2" label="" link="data:page/id,three"><mxCell style="shape=mxgraph.basic.donut;" vertex="1" parent="1"><mxGeometry x="240" y="40" width="160" height="60" as="geometry"/></mxCell></object>
+        <object id="l3" label="To no page" link="data:page/id,gone"><mxCell style="" vertex="1" parent="1"><mxGeometry x="440" y="40" width="160" height="60" as="geometry"/></mxCell></object>
+        <object id="l4" label="Action" link="data:action/json,{}"><mxCell style="" vertex="1" parent="1"><mxGeometry x="40" y="140" width="160" height="60" as="geometry"/></mxCell></object>
+        <object id="t1" label="Tooltip" tooltip="More about this shape"><mxCell style="" vertex="1" parent="1"><mxGeometry x="240" y="140" width="160" height="60" as="geometry"/></mxCell></object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="two" name="Details">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="b1" label="Back" link="data:page/id,one"><mxCell style="" vertex="1" parent="1"><mxGeometry x="40" y="40" width="160" height="60" as="geometry"/></mxCell></object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="three" name="Details">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

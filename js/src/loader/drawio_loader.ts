@@ -3,36 +3,38 @@ import type { ConversionConfig } from "../config";
 import { attribute } from "../dom";
 import { outlineOfLine, type Outline } from "../geom/perimeter";
 import type { ConversionLogger } from "../logger";
-import { create, Page, type Element as ModelElement } from "../model/model";
+import { create, Page, Picture, ShapeElement, type Element as ModelElement } from "../model/model";
 import { StencilLibrary } from "../stencil/library";
 import { fitPage } from "./bounds";
+import { parseColor } from "./color";
 import { readConnector, sortConnectors } from "./connectors";
 import { extractPageSize, getDrawOrder } from "./geometry";
+import { groupElements } from "./groups";
 import { readPages } from "./pages";
 import { ShapeResolver } from "./resolver";
-import { ShapeReader } from "./shapes";
+import { normalizeImagePath, ShapeReader } from "./shapes";
 import { expandNamedStyle } from "./style";
 
 /** Return the pages of a draw.io file. The list is empty if the file has no diagram. */
 export async function loadPages(content: string, config: ConversionConfig, logger: ConversionLogger): Promise<Page[]> {
   const reader = new ShapeReader(new ShapeResolver(new StencilLibrary(config, logger), logger));
   const pages: Page[] = [];
-  for (const page of await readPages(content, logger)) pages.push(await extractPage(page, reader));
+  for (const page of await readPages(content, logger)) pages.push(await extractPage(page, reader, logger));
   return pages;
 }
 
 /** Convert the <mxGraphModel> element of a page. */
-async function extractPage(xml: Element, reader: ShapeReader): Promise<Page> {
+async function extractPage(xml: Element, reader: ShapeReader, logger: ConversionLogger): Promise<Page> {
   const [cells, drawOrder] = getDrawOrder(xml);
   for (const cell of cells) {
     if (attribute(cell, "style")) cell.setAttribute("style", expandNamedStyle(attribute(cell, "style")));
   }
 
-  const elements: [order: number, element: ModelElement][] = [];
-  const add = (cell: Element, added: ModelElement[]) => {
-    // Captions and labels are in front of the shape or line they belong to
-    const order = drawOrder.get(cell.getAttribute("id") ?? "") ?? 0;
-    elements.push(...added.map((element): [number, ModelElement] => [order, element]));
+  const items: [cell: Element, elements: ModelElement[]][] = [];
+  const add = (cell: Element, elements: ModelElement[]) => {
+    if (!elements.length) return;
+    elements[0].description = attribute(cell, "tooltip") || null;
+    items.push([cell, elements]);
   };
 
   // Shapes come first, because connectors depend on them
@@ -52,11 +54,33 @@ async function extractPage(xml: Element, reader: ShapeReader): Promise<Page> {
     if (id) outlines.set(id, outlineOfLine(connector.points));
   }
 
-  elements.sort((a, b) => a[0] - b[0]);
+  const orderOf = ([cell]: [Element, unknown]) => drawOrder.get(cell.getAttribute("id") ?? "") ?? 0;
+  items.sort((a, b) => orderOf(a) - orderOf(b));
   const size = extractPageSize(xml);
+  const background = parseColor(attribute(xml, "background"));
   const page = create(Page, {
-    width: size?.[0] ?? null, height: size?.[1] ?? null, elements: elements.map(([, element]) => element),
+    id: attribute(xml, "diagramId") || null, name: attribute(xml, "diagramName") || null,
+    width: size?.[0] ?? null, height: size?.[1] ?? null, background: background === "FFFFFF" ? null : background,
+    elements: [...readBackgroundImage(xml, logger), ...groupElements(items, cells)],
   });
   fitPage(page);
   return page;
+}
+
+/** Return a list with the image behind the diagram, or an empty one. */
+function readBackgroundImage(xml: Element, logger: ConversionLogger): ModelElement[] {
+  let image: { src?: string; width?: number; height?: number } | null;
+  try {
+    image = JSON.parse(attribute(xml, "backgroundImage") || "null") as typeof image;
+  } catch {
+    return [];
+  }
+  const [source, w, h] = [image?.src, Number(image?.width), Number(image?.height)];
+  if (source?.startsWith("data:page/")) {
+    logger.warn("The page in the background was left out");
+    return [];
+  }
+  if (!source || Number.isNaN(w) || Number.isNaN(h)) return [];
+  const picture = create(Picture, { source: normalizeImagePath(source), w, h, stretch: true });
+  return [create(ShapeElement, { id: "background", w, h, picture })];
 }

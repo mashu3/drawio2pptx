@@ -2,7 +2,7 @@
 import type { ImageFile } from "../media/image_utils";
 import type { Presentation } from "./pptx_writer";
 import type { Slide } from "./slide";
-import { el, serialize, type XmlNode } from "./xml";
+import { colorNode, el, serialize, type XmlNode } from "./xml";
 import { createZip } from "./zip";
 
 const PPTX_TYPE = "application/vnd.openxmlformats-officedocument.presentationml.presentation";
@@ -86,7 +86,10 @@ function layoutXml(): string {
 }
 
 export function slideXml(slide: Slide): string {
-  return serialize(el("p:sld", {}, slideData({}, null, slide.nodes), masterColors()));
+  const background = slide.background && el(
+    "p:bg", {}, el("p:bgPr", {}, el("a:solidFill", {}, colorNode(slide.background)), el("a:effectLst")),
+  );
+  return serialize(el("p:sld", {}, slideData({ name: slide.name }, background || null, slide.nodes), masterColors()));
 }
 
 function presentationXml({ width, height, slides }: Presentation): string {
@@ -155,8 +158,10 @@ export async function createPackage(presentation: Presentation): Promise<Blob> {
     files.set(`ppt/slides/slide${index + 1}.xml`, slideXml(slide));
     files.set(`ppt/slides/_rels/slide${index + 1}.xml.rels`, relationsXml([
       ["slideLayout", "../slideLayouts/slideLayout1.xml"],
-      ...slide.relations.map((relation): [string, string] =>
-        "link" in relation ? ["hyperlink", relation.link] : ["image", `../${images.get(relation.image)}`]),
+      ...slide.relations.map((relation): [string, string] => {
+        if ("link" in relation) return ["hyperlink", relation.link];
+        return "slide" in relation ? ["slide", `slide${relation.slide}.xml`] : ["image", `../${images.get(relation.image)}`];
+      }),
     ]));
   }
   for (const [{ content }, path] of images) files.set(`ppt/${path}`, content);

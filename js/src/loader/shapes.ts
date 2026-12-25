@@ -22,7 +22,7 @@ const LINE_BREAK = /[\s\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff0
  * Other paths can be local files. They must never be sent to a server, because they can
  * contain names of users and folders.
  */
-function normalizeImagePath(path: string): string {
+export function normalizeImagePath(path: string): string {
   const relative = path.replace(/^\/+/, "");
   return relative.startsWith("img/") && !path.startsWith("//") ? `https://app.diagrams.net/${relative}` : path;
 }

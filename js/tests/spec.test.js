@@ -23,13 +23,16 @@ function slidesToXml(presentation) {
   for (const slide of presentation.slides) {
     const xml = new DOMParser().parseFromString(drawio2pptx.slideXml(slide), "text/xml");
     const parent = result.documentElement.appendChild(result.createElement("slide"));
+    const [data] = xml.getElementsByTagName("p:cSld");
+    if (data.hasAttribute("name")) parent.setAttribute("name", data.getAttribute("name"));
+    parent.append(...xml.getElementsByTagName("p:bg"));
     const [, , ...shapes] = xml.getElementsByTagName("p:spTree")[0].children;
     parent.append(...shapes);
     for (const element of parent.getElementsByTagName("*")) {
       for (const name of ["r:id", "r:embed"]) {
         // The number of a relation says nothing, unlike its target. rId1 is the layout
         const relation = slide.relations[Number(element.getAttribute(name)?.slice(3)) - 2];
-        if (relation) element.setAttribute(name, relation.link ?? "image");
+        if (relation) element.setAttribute(name, relation.link ?? (relation.slide ? "slide" : "image"));
       }
     }
   }

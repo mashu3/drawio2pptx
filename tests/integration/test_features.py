@@ -237,7 +237,8 @@ def test_shapes_with_children_keep_their_place(convert):
     """A card on a panel stays in front of the panel, and its content in front of the card."""
     child = '<mxCell id="icon" vertex="1" parent="card"><mxGeometry x="5" y="5" width="20" height="20" as="geometry"/></mxCell>'
     slide = convert(child + vertex(id="panel") + vertex("container=1;", id="card") + vertex(id="last"))
-    assert [shape.name.split(":")[-1] for shape in slide.shapes] == ["panel", "card", "icon", "last"]
+    assert [shape.name.split(":")[-1] for shape in slide.shapes] == ["panel", "card", "last"]
+    assert [shape.name for shape in slide.shapes[1].shapes] == ["drawio2pptx:shape:card", "drawio2pptx:shape:icon"]
 
 
 # ---- space around labels ----

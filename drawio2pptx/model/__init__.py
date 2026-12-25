@@ -4,6 +4,7 @@ from .intermediate import (
     BaseElement,
     ConnectorElement,
     Element,
+    GroupElement,
     Header,
     Label,
     Page,
@@ -19,6 +20,6 @@ from .intermediate import (
 from .serialize import pages_from_json, pages_to_json
 
 __all__ = [
-    "Arrow", "BaseElement", "ConnectorElement", "Element", "Header", "Label", "Page", "Picture", "ShapeElement",
-    "Style", "TextElement", "TextParagraph", "TextRun", "Transform", "VectorPart", "pages_from_json", "pages_to_json",
+    "Arrow", "BaseElement", "ConnectorElement", "Element", "GroupElement", "Header", "Label", "Page", "Picture",
+    "ShapeElement", "Style", "TextElement", "TextParagraph", "TextRun", "Transform", "VectorPart", "pages_from_json", "pages_to_json",
 ]

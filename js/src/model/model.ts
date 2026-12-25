@@ -134,7 +134,8 @@ export class Arrow {
 export class ShapeElement {
   readonly type = "shape";
   id: string | null = null;
-  link: string | null = null;
+  link: string | null = null; // URL, or data:page/id, and the id of a page
+  description: string | null = null; // Alternative text
   x = 0;
   y = 0;
   w = 0;
@@ -154,6 +155,7 @@ export class ConnectorElement {
   readonly type = "connector";
   id: string | null = null;
   link: string | null = null;
+  description: string | null = null;
   points: Point[] = [];
   curved = false;
   source_id: string | null = null;
@@ -168,17 +170,30 @@ export class TextElement {
   readonly type = "text";
   id: string | null = null;
   link: string | null = null;
+  description: string | null = null;
   x = 0;
   y = 0;
   label = new Label();
 }
 
-export type Element = ShapeElement | ConnectorElement | TextElement;
+/** Elements that move together, such as a container and its contents. */
+export class GroupElement {
+  readonly type = "group";
+  id: string | null = null;
+  link: string | null = null;
+  description: string | null = null;
+  elements: Element[] = [];
+}
+
+export type Element = ShapeElement | ConnectorElement | TextElement | GroupElement;
 
 /** One page. Later elements are in front of earlier ones. */
 export class Page {
+  id: string | null = null; // For links to the page
+  name: string | null = null;
   width: number | null = null; // null if the page has no size of its own
   height: number | null = null;
+  background: string | null = null;
   elements: Element[] = [];
 }
 

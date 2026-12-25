@@ -1,41 +1,49 @@
 {
   "pages": [
     {
+      "id": "p1",
+      "name": "Page-1",
       "width": 850.0,
       "height": 1100.0,
       "elements": [
         {
-          "type": "shape",
+          "type": "group",
           "id": "a",
-          "x": 40.0,
-          "y": 40.0,
-          "w": 200.0,
-          "h": 120.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
-          "label": {
-            "paragraphs": [{"runs": [{"text": "Title", "font_family": "Helvetica"}]}],
-            "w": 200.0,
-            "h": 120.0,
-            "insets": [2.0, 0.0, 99.0, 0.0],
-            "word_wrap": false
-          },
-          "header": {"size": 23.0}
-        },
-        {
-          "type": "shape",
-          "id": "v2",
-          "x": 40.0,
-          "y": 70.0,
-          "w": 200.0,
-          "h": 26.0,
-          "label": {
-            "paragraphs": [{"runs": [{"text": "- field", "font_family": "Helvetica"}], "align": "left"}],
-            "w": 200.0,
-            "h": 26.0,
-            "insets": [7.0, 2.0, 2.0, 0.0],
-            "vertical_align": "top",
-            "word_wrap": false
-          }
+          "elements": [
+            {
+              "type": "shape",
+              "id": "a",
+              "x": 40.0,
+              "y": 40.0,
+              "w": 200.0,
+              "h": 120.0,
+              "style": {"fill": "FFFFFF", "stroke": "000000"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "Title", "font_family": "Helvetica"}]}],
+                "w": 200.0,
+                "h": 120.0,
+                "insets": [2.0, 0.0, 99.0, 0.0],
+                "word_wrap": false
+              },
+              "header": {"size": 23.0}
+            },
+            {
+              "type": "shape",
+              "id": "v2",
+              "x": 40.0,
+              "y": 70.0,
+              "w": 200.0,
+              "h": 26.0,
+              "label": {
+                "paragraphs": [{"runs": [{"text": "- field", "font_family": "Helvetica"}], "align": "left"}],
+                "w": 200.0,
+                "h": 26.0,
+                "insets": [7.0, 2.0, 2.0, 0.0],
+                "vertical_align": "top",
+                "word_wrap": false
+              }
+            }
+          ]
         },
         {
           "type": "shape",

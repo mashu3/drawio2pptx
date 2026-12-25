@@ -1,0 +1,136 @@
+{
+  "pages": [
+    {
+      "id": "one",
+      "name": "Overview",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "l1",
+          "link": "data:page/id,two",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "To the second page", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "l2",
+          "link": "data:page/id,three",
+          "x": 240.0,
+          "y": 40.0,
+          "w": 160.0,
+          "h": 60.0,
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 30.0],
+                ["C", 0.0, 13.431458, 35.81722, 0.0, 80.0, 0.0],
+                ["C", 124.18278, 0.0, 160.0, 13.431458, 160.0, 30.0],
+                ["C", 160.0, 46.568542, 124.18278, 60.0, 80.0, 60.0],
+                ["C", 35.81722, 60.0, 0.0, 46.568542, 0.0, 30.0],
+                ["Z"],
+                ["M", 80.0, 25.0],
+                ["C", 49.624339, 25.0, 25.0, 27.238576, 25.0, 30.0],
+                ["C", 25.0, 32.761424, 49.624339, 35.0, 80.0, 35.0],
+                ["C", 110.375661, 35.0, 135.0, 32.761424, 135.0, 30.0],
+                ["C", 135.0, 27.238576, 110.375661, 25.0, 80.0, 25.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "l3",
+          "link": "data:page/id,gone",
+          "x": 440.0,
+          "y": 40.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "To no page", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "l4",
+          "link": "data:action/json,{}",
+          "x": 40.0,
+          "y": 140.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Action", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "t1",
+          "description": "More about this shape",
+          "x": 240.0,
+          "y": 140.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Tooltip", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "name": "Details",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "b1",
+          "link": "data:page/id,one",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Back", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    },
+    {"id": "three", "name": "Details", "width": 850.0, "height": 1100.0}
+  ]
+}

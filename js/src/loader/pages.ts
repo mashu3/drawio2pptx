@@ -2,9 +2,10 @@
 import { attribute, findAll, findChildren, findFirst, parseXml, unescapeHtml } from "../dom";
 import type { ConversionLogger } from "../logger";
 import { decodeBase64, inflate } from "../stencil/library";
+import { fillInPlaceholders } from "./placeholders";
 
 /**
- * Copy id, label and link to the cell of shapes with a link, tooltip or custom data.
+ * Copy id, label, link and tooltip to the cell of shapes with a link, tooltip or custom data.
  * draw.io stores these as <UserObject id="…" label="…"><mxCell …/></UserObject>.
  */
 function unwrapObjects(page: Element): void {
@@ -13,7 +14,9 @@ function unwrapObjects(page: Element): void {
     if (!cell) continue;
     cell.setAttribute("id", attribute(wrapper, "id"));
     cell.setAttribute("value", attribute(wrapper, "label"));
-    if (attribute(wrapper, "link")) cell.setAttribute("link", attribute(wrapper, "link"));
+    for (const key of ["link", "tooltip"]) {
+      if (attribute(wrapper, key)) cell.setAttribute(key, attribute(wrapper, key));
+    }
   }
 }
 
@@ -81,7 +84,19 @@ async function parsePageText(text: string): Promise<Element | null> {
   return page && (page.tagName === "mxGraphModel" ? page : findFirst(page, "mxGraphModel") ?? page);
 }
 
-/** Return the pages of a file as <mxGraphModel> elements. The list is empty if the file has none. */
+/** The variables of a file, which its labels can show. */
+function readVariables(root: Element): [string, string][] {
+  try {
+    return Object.entries(JSON.parse(attribute(root, "vars") || "{}") as object).map(([name, value]) => [name, String(value)]);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Return the pages of a file as <mxGraphModel> elements. The list is empty if the file has none.
+ * They get the id and name of their diagram as "diagramId" and "diagramName".
+ */
 export async function readPages(content: string, logger: ConversionLogger): Promise<Element[]> {
   const root = parseXml(content);
   if (!root) throw new Error("The file is not a draw.io diagram: it is no valid XML");
@@ -96,15 +111,22 @@ export async function readPages(content: string, logger: ConversionLogger): Prom
         page = parseXml("<mxGraphModel/>"); // so that the other pages keep their numbers
       }
     }
-    if (page) pages.push(page);
+    if (!page) continue;
+    page.setAttribute("diagramId", attribute(diagram, "id"));
+    page.setAttribute("diagramName", attribute(diagram, "name"));
+    pages.push(page);
   }
   if (!pages.length) {
     const page = findFirst(root, "mxGraphModel");
     if (page) pages.push(page);
     else if (root.tagName === "mxGraphModel" || findFirst(root, "mxCell")) pages.push(root);
   }
-  for (const page of pages) {
+  for (const [index, page] of pages.entries()) {
     unwrapObjects(page);
+    fillInPlaceholders(page, new Map([
+      ...readVariables(root), ["pagenumber", String(index + 1)], ["pagecount", String(pages.length)],
+      ["page", attribute(page, "diagramName") || `Page-${index + 1}`],
+    ]));
     removeHiddenCells(page);
     hideCollapsedContents(page);
   }

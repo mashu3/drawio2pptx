@@ -1,0 +1,113 @@
+{
+  "pages": [
+    {
+      "id": "c",
+      "name": "Color",
+      "width": 850.0,
+      "height": 1100.0,
+      "background": "DAE8FC",
+      "elements": [
+        {
+          "type": "shape",
+          "id": "c1",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "On a color", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "i",
+      "name": "Image",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "background",
+          "w": 400.0,
+          "h": 300.0,
+          "picture": {
+            "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAOklEQVR4nO3QIRIAIBDDwCP//zPY2oBipvFrsvbcx4OdYhkWZMUyLMiKZViQFcuwICuWYUFWLPt02AEE5gFPND/IPwAAAABJRU5ErkJggg==",
+            "w": 400.0,
+            "h": 300.0,
+            "stretch": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "i1",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "On an image", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "p",
+      "name": "Page",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "p1",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "On another page", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "x",
+      "name": "Broken",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "x1",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Broken", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 {
   "pages": [
     {
+      "id": "p1",
+      "name": "Page-1",
       "width": 850.0,
       "height": 1100.0,
       "elements": [
@@ -23,6 +25,8 @@
       ]
     },
     {
+      "id": "p2",
+      "name": "Page-2",
       "width": 850.0,
       "height": 1100.0,
       "elements": [
@@ -45,6 +49,8 @@
       ]
     },
     {
+      "id": "p3",
+      "name": "Page-3",
       "width": 800.0,
       "height": 600.0,
       "elements": [
@@ -67,6 +73,8 @@
       ]
     },
     {
+      "id": "p4",
+      "name": "Page-4",
       "elements": [
         {
           "type": "shape",

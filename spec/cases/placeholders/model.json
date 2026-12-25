@@ -1,0 +1,157 @@
+{
+  "pages": [
+    {
+      "id": "a",
+      "name": "First page",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "n1",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {"runs": [{"text": "Web", "font_family": "Helvetica", "bold": true}]},
+              {"runs": [{"text": "[Container]", "font_family": "Helvetica"}]}
+            ],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "n2",
+          "x": 240.0,
+          "y": 40.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "First page: 1 of 2, next 2", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "n3",
+          "x": 440.0,
+          "y": 40.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "n3 is 160 x 60, 100 %, %unknown%", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "n4",
+          "x": 40.0,
+          "y": 140.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "%name% and Demo", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "n5",
+          "x": 240.0,
+          "y": 140.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "%name%", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "group",
+          "id": "n6",
+          "elements": [
+            {
+              "type": "shape",
+              "id": "n6",
+              "x": 440.0,
+              "y": 140.0,
+              "w": 160.0,
+              "h": 140.0,
+              "style": {"fill": "FFFFFF", "stroke": "000000"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "Box", "font_family": "Helvetica"}]}],
+                "w": 160.0,
+                "h": 140.0,
+                "insets": [7.0, 0.0, 2.0, 0.0],
+                "vertical_align": "top",
+                "word_wrap": false
+              }
+            },
+            {
+              "type": "shape",
+              "id": "n7",
+              "x": 450.0,
+              "y": 190.0,
+              "w": 140.0,
+              "h": 60.0,
+              "style": {"fill": "FFFFFF", "stroke": "000000"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "owned by Parent", "font_family": "Helvetica"}]}],
+                "w": 140.0,
+                "h": 60.0,
+                "insets": [2.0, 0.0, 2.0, 0.0],
+                "word_wrap": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "m1",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Page-2", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    }
+  ]
+}

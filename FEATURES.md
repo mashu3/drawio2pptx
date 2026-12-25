@@ -21,11 +21,11 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Diagrams larger than the page | ✅ | ✅ | The slide grows | [page-larger-than-the-page](spec/cases/page-larger-than-the-page) |
 | Stacking order | ✅ | ✅ |  | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
 | Layers | 🔶 | 🔶 | Hidden layers are left out. The others are drawn in order, but PowerPoint has no layers | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
-| Groups and containers | 🔶 | 🔶 | Drawn at the right place, but not grouped in PowerPoint | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
+| Groups and containers | ✅ | ✅ | Groups of PowerPoint, so that the contents move together with their container | [order-groups-and-layers](spec/cases/order-groups-and-layers), [swimlanes](spec/cases/swimlanes), [tables](spec/cases/tables) |
 | Hidden shapes | ✅ | ✅ | Left out, together with their connectors | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
 | Collapsed containers | ✅ | ✅ | Connectors to their contents end at the container | [collapsed-containers](spec/cases/collapsed-containers) |
-| Page background, background image | ❌ | ❌ |  |  |
-| Names of pages | ❌ | ❌ | Slides have no title |  |
+| Page background | 🔶 | 🔶 | Colors and images. Pages used as a background are left out, with a warning | [page-background](spec/cases/page-background) |
+| Names of pages | 🔶 | 🔶 | As the name of the slide, which macros can use. Slides have no title | [page-names-and-links](spec/cases/page-names-and-links) |
 | Diagrams inside PNG, SVG, HTML and PDF files | ❌ | ❌ | Export them as `.drawio` first |  |
 
 ## Colors, fills and lines
@@ -87,7 +87,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Data Flow, Threat Modeling, Enterprise Integration | ✅ | ✅ |  | [shapes-other-libraries](spec/cases/shapes-other-libraries), [shapes-icons-in-boxes](spec/cases/shapes-icons-in-boxes) |
 | Lean Mapping, Bootstrap, Android, Mockups | 🔶 | 🔶 | Only some of the shapes. Others are rectangles, with a warning | [unsupported-shapes](spec/cases/unsupported-shapes) |
 | Kubernetes | ✅ | ✅ |  | [stencils-kubernetes](spec/cases/stencils-kubernetes) |
-| C4 | 🔶 | 🔶 | Labels show the names of their placeholders | [shapes-c4](spec/cases/shapes-c4) |
+| C4 | ✅ | ✅ |  | [shapes-c4](spec/cases/shapes-c4) |
 | ArchiMate | ✅ | ✅ |  | [shapes-archimate](spec/cases/shapes-archimate) |
 | iOS 6 | ❌ | ❌ | Drawn as rectangles |  |
 
@@ -107,7 +107,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | First number and style of HTML lists | ❌ | ❌ | Lists start at 1 and have the default bullets |  |
 | Images in labels | ❌ | ❌ |  |  |
 | Formulas (LaTeX, AsciiMath) | ❌ | ❌ | The source of the formula is shown |  |
-| Placeholders (`%name%`, `%date%`, `%page%`) | ❌ | ❌ | Shown as they are |  |
+| Placeholders (`%name%`, `%date%`, `%page%`) | ✅ | ✅ | Data of the shape and its containers, variables of the file, size, date and page number | [placeholders](spec/cases/placeholders), [shapes-c4](spec/cases/shapes-c4) |
 | `labelBorderColor`, `textShadow` | ❌ | ❌ |  |  |
 | Hidden labels (`noLabel`) | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
 | `align`, `verticalAlign`, `spacing…` | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
@@ -129,8 +129,8 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Icons in boxes (`imageAlign`, `imageWidth`, …) | ✅ | ✅ |  | [images](spec/cases/images) |
 | Local image files | ❌ | ❌ | Left out with a warning. Their path is never sent to a server | [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
 | Links to web pages and mail addresses | ✅ | ✅ | On shapes and connectors, and in labels | [objects-and-links](spec/cases/objects-and-links) |
-| Links to pages and actions of draw.io | ❌ | ❌ | Left out. A warning appears for links of shapes | [objects-and-links](spec/cases/objects-and-links) |
-| Shapes with custom data (`object`, `UserObject`) | 🔶 | 🔶 | Drawn like other shapes. The data and tooltips are left out | [objects-and-links](spec/cases/objects-and-links) |
+| Links to pages | ✅ | ✅ | On shapes and connectors. Links in labels and actions of draw.io are left out | [page-names-and-links](spec/cases/page-names-and-links), [objects-and-links](spec/cases/objects-and-links) |
+| Shapes with custom data (`object`, `UserObject`) | 🔶 | 🔶 | Drawn like other shapes. The tooltip becomes the alternative text, and the data is left out | [objects-and-links](spec/cases/objects-and-links), [page-names-and-links](spec/cases/page-names-and-links) |
 
 ## Connectors
 

@@ -1,7 +1,7 @@
 /** Collects the shapes of a slide, and what they refer to. */
 import { modulo, round } from "../numbers";
 import type { ImageFile } from "../media/image_utils";
-import { el, type XmlNode } from "./xml";
+import { descendants, el, type XmlNode } from "./xml";
 
 /** Position and size in EMU, and the rotation in degrees. */
 export interface Frame {
@@ -21,8 +21,8 @@ export interface Drawn {
   preset: string | null;
 }
 
-/** Other files that a slide refers to: links, and images. */
-export type Relation = { link: string } | { image: ImageFile };
+/** What a slide refers to: links, other slides by their number, and images. */
+export type Relation = { link: string } | { slide: number } | { image: ImageFile };
 
 export function frameNode({ x, y, w, h, rotation, flipH, flipV }: Frame): XmlNode {
   const angle = modulo(round((rotation ?? 0) * 60000), 360 * 60000);
@@ -47,7 +47,34 @@ function styleNode(line: number, fill: number, effect: number, fontColor: string
   );
 }
 
+/** The area that shapes take up. */
+function frameOf(nodes: XmlNode[]): Frame {
+  const boxes = nodes.map((node) => {
+    const [offset, size] = descendants(node).find(({ name }) => name === "a:xfrm")!.children as XmlNode[];
+    return [offset.attributes.x, offset.attributes.y, size.attributes.cx, size.attributes.cy].map(Number);
+  });
+  const x = Math.min(...boxes.map((box) => box[0]));
+  const y = Math.min(...boxes.map((box) => box[1]));
+  return {
+    x, y, w: Math.max(...boxes.map((box) => box[0] + box[2])) - x, h: Math.max(...boxes.map((box) => box[1] + box[3])) - y,
+  };
+}
+
+function groupNode(description: XmlNode, { x, y, w, h }: Frame, nodes: XmlNode[]): XmlNode {
+  return el(
+    "p:grpSp", {}, el("p:nvGrpSpPr", {}, description, el("p:cNvGrpSpPr"), el("p:nvPr")),
+    el("p:grpSpPr", {}, el(
+      "a:xfrm", {}, el("a:off", { x, y }), el("a:ext", { cx: w, cy: h }),
+      el("a:chOff", { x, y }), el("a:chExt", { cx: w, cy: h }),
+    )),
+    ...nodes,
+  );
+}
+
 export class Slide {
+  name: string | null = null;
+  /** Color of the background. Without one, it is the one of the theme. */
+  background: string | null = null;
   /** The shapes. Later ones are in front of earlier ones. */
   readonly nodes: XmlNode[] = [];
   /** The first relation, rId1, is the one to the layout. */
@@ -59,7 +86,8 @@ export class Slide {
   relate(relation: Relation): string {
     const isSame = (other: Relation) =>
       "link" in relation ? "link" in other && other.link === relation.link
-        : "image" in other && other.image === relation.image;
+        : "slide" in relation ? "slide" in other && other.slide === relation.slide
+          : "image" in other && other.image === relation.image;
     let index = this.relations.findIndex(isSame);
     if (index < 0) index = this.relations.push(relation) - 1;
     return `rId${index + 2}`;
@@ -117,20 +145,20 @@ export class Slide {
   }
 
   /** Put everything that is added by a function into one group, whose content fills the given frame. */
-  addGroup<T>(name: string | null, { x, y, w, h }: Frame, add: () => T): T {
+  addGroup<T>(name: string | null, frame: Frame, add: () => T): T {
     const [, description] = this.describe("Group", name);
     const outer = this.target;
     this.target = [];
     const result = add();
-    outer.push(el(
-      "p:grpSp", {}, el("p:nvGrpSpPr", {}, description, el("p:cNvGrpSpPr"), el("p:nvPr")),
-      el("p:grpSpPr", {}, el(
-        "a:xfrm", {}, el("a:off", { x, y }), el("a:ext", { cx: w, cy: h }),
-        el("a:chOff", { x, y }), el("a:chExt", { cx: w, cy: h }),
-      )),
-      ...this.target,
-    ));
+    outer.push(groupNode(description, frame, this.target));
     this.target = outer;
     return result;
+  }
+
+  /** Put the shapes from this position on into one group. */
+  groupFrom(start: number, name: string | null): void {
+    const [, description] = this.describe("Group", name);
+    const nodes = this.nodes.splice(start);
+    this.nodes.push(groupNode(description, frameOf(nodes), nodes));
   }
 }

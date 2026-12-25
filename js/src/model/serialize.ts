@@ -4,14 +4,16 @@
  * Values that are equal to the default are left out, so that the files stay short.
  */
 import {
-  Arrow, ConnectorElement, Header, Label, Page, Picture, Shadow, ShapeElement, Style, TextElement, TextParagraph, TextRun,
+  Arrow, ConnectorElement, GroupElement, Header, Label, Page, Picture, Shadow, ShapeElement, Style, TextElement, TextParagraph, TextRun,
   Transform, VectorPart, type Element,
 } from "./model";
 
 type Data = Record<string, unknown>;
 type Type = new () => object;
 
-const ELEMENTS: Record<Element["type"], Type> = { shape: ShapeElement, connector: ConnectorElement, text: TextElement };
+const ELEMENTS: Record<Element["type"], Type> = {
+  shape: ShapeElement, connector: ConnectorElement, text: TextElement, group: GroupElement,
+};
 
 /** The types of values that are not plain numbers, texts or lists of them, by their name. */
 const TYPES: Record<string, Type> = {
@@ -38,7 +40,8 @@ function decode(type: Type, data: Data): object {
   for (const [name, value] of Object.entries(data)) {
     const inner = TYPES[name];
     let content = value;
-    if (inner && Array.isArray(value)) content = value.map((item) => decode(inner, item));
+    if (name === "elements") content = (value as (Data & Element)[]).map((item) => decode(ELEMENTS[item.type], item));
+    else if (inner && Array.isArray(value)) content = value.map((item) => decode(inner, item));
     else if (inner && value !== null) content = decode(inner, value as Data);
     Object.assign(result, { [name]: content });
   }
@@ -52,10 +55,6 @@ export function pagesToJson(pages: Page[]): string {
 
 /** Read pages written by pagesToJson. */
 export function pagesFromJson(text: string): Page[] {
-  const { pages } = JSON.parse(text) as { pages: (Data & { elements?: (Data & Element)[] })[] };
-  return pages.map((data) => {
-    const page = decode(Page, { ...data, elements: [] }) as Page;
-    page.elements = (data.elements ?? []).map((element) => decode(ELEMENTS[element.type], element) as Element);
-    return page;
-  });
+  const { pages } = JSON.parse(text) as { pages: Data[] };
+  return pages.map((data) => decode(Page, data) as Page);
 }

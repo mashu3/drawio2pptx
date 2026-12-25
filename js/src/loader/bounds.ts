@@ -37,6 +37,7 @@ function getShapeBounds(shape: ShapeElement): Bounds {
 function getBounds(element: Element): Bounds {
   if (element.type === "shape") return getShapeBounds(element);
   if (element.type === "connector") return join(element.points.map(([x, y]) => [x, y, x, y]));
+  if (element.type === "group") return join(element.elements.map(getBounds));
   return [element.x, element.y, element.x + element.label.w, element.y + element.label.h];
 }
 
@@ -44,6 +45,17 @@ function getOffset(low: number, high: number, page: number, isOffPage: boolean):
   if (!isOffPage && low >= -1) return 0;
   if (high - low > page) return SLIDE_MARGIN_PX - low; // the slide grows
   return isOffPage ? (page - (high - low)) / 2 - low : -low;
+}
+
+function move(elements: Element[], dx: number, dy: number): void {
+  for (const element of elements) {
+    if (element.type === "connector") element.points = element.points.map(([x, y]): Point => [x + dx, y + dy]);
+    else if (element.type === "group") move(element.elements, dx, dy);
+    else {
+      element.x += dx;
+      element.y += dy;
+    }
+  }
 }
 
 /**
@@ -57,16 +69,7 @@ export function fitPage(page: Page): void {
   const isOffPage = right < 0 || bottom < 0 || left > width || top > height;
   const dx = getOffset(left, right, width, isOffPage);
   const dy = getOffset(top, bottom, height, isOffPage);
-  if (dx || dy) {
-    for (const element of page.elements) {
-      if (element.type === "connector") {
-        element.points = element.points.map(([x, y]): Point => [x + dx, y + dy]);
-      } else {
-        element.x += dx;
-        element.y += dy;
-      }
-    }
-  }
+  if (dx || dy) move(page.elements, dx, dy);
 
   // Lines and rounding may touch the edge
   const [fitsX, fitsY] = [right + dx <= width + 1, bottom + dy <= height + 1];

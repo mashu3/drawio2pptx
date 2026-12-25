@@ -147,9 +147,10 @@ class Arrow:
 
 @dataclass
 class BaseElement:
-    """What shapes, connectors and texts have in common."""
+    """What all elements have in common."""
     id: Optional[str] = None
-    link: Optional[str] = None  # URL
+    link: Optional[str] = None  # URL, or data:page/id, and the id of a page
+    description: Optional[str] = None  # Alternative text
 
 
 @dataclass
@@ -189,12 +190,21 @@ class TextElement(BaseElement):
     label: Label = field(default_factory=Label)
 
 
-Element = Union[ShapeElement, ConnectorElement, TextElement]
+@dataclass
+class GroupElement(BaseElement):
+    """Elements that move together, such as a container and its contents."""
+    elements: List["Element"] = field(default_factory=list)
+
+
+Element = Union[ShapeElement, ConnectorElement, TextElement, GroupElement]
 
 
 @dataclass
 class Page:
     """One page. Later elements are in front of earlier ones."""
+    id: Optional[str] = None  # For links to the page
+    name: Optional[str] = None
     width: Optional[float] = None  # None if the page has no size of its own
     height: Optional[float] = None
+    background: Optional[str] = None
     elements: List[Element] = field(default_factory=list)

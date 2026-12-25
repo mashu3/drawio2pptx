@@ -3,19 +3,21 @@ Reads .drawio and .xml files and returns their pages as XML.
 """
 import base64
 import html as html_module
+import json
 import zlib
 from pathlib import Path
-from typing import List, Optional
+from typing import Dict, List, Optional
 from urllib.parse import unquote
 
 from lxml import etree as ET
 
 from ..logger import ConversionLogger
+from .placeholders import fill_in_placeholders
 
 
 def _unwrap_objects(mgm_root: ET.Element) -> None:
     """
-    Copy id, label and link to the cell of shapes with a link, tooltip or custom data.
+    Copy id, label, link and tooltip to the cell of shapes with a link, tooltip or custom data.
     draw.io stores these as <UserObject id="…" label="…"><mxCell …/></UserObject>.
     """
     for wrapper in mgm_root.iter("UserObject", "object"):
@@ -23,8 +25,9 @@ def _unwrap_objects(mgm_root: ET.Element) -> None:
         if cell is not None:
             cell.set("id", wrapper.get("id", ""))
             cell.set("value", wrapper.get("label", ""))
-            if wrapper.get("link"):
-                cell.set("link", wrapper.get("link"))
+            for key in ("link", "tooltip"):
+                if wrapper.get(key):
+                    cell.set(key, wrapper.get(key))
 
 
 def _hide_collapsed_contents(mgm_root: ET.Element) -> None:
@@ -92,6 +95,15 @@ def _parse_page_text(text: str, logger: Optional[ConversionLogger] = None) -> Op
     return page if nested is None else nested
 
 
+def _read_variables(root: ET.Element) -> Dict[str, str]:
+    """The variables of a file, which its labels can show."""
+    try:
+        variables = json.loads(root.get("vars") or "{}")
+    except ValueError:
+        return {}
+    return {name: str(value) for name, value in variables.items()} if isinstance(variables, dict) else {}
+
+
 def read_pages(path: Path, logger: Optional[ConversionLogger] = None) -> List[ET.Element]:
     """
     Load draw.io file and return list of diagrams
@@ -100,7 +112,8 @@ def read_pages(path: Path, logger: Optional[ConversionLogger] = None) -> List[ET
         path: File path
 
     Returns:
-        List of mxGraphModel elements (corresponding to each diagram), empty if the file has none
+        List of mxGraphModel elements (corresponding to each diagram), empty if the file has none.
+        They get the id and name of their diagram as "diagramId" and "diagramName".
     """
     tree = ET.parse(path)
     root = tree.getroot()
@@ -117,6 +130,8 @@ def read_pages(path: Path, logger: Optional[ConversionLogger] = None) -> List[ET
                 # Keep an empty page, so that the other pages keep their numbers
                 mgm = ET.Element("mxGraphModel")
         if mgm is not None:
+            mgm.set("diagramId", d.get("id", ""))
+            mgm.set("diagramName", d.get("name", ""))
             diagrams.append(mgm)
 
     # If <diagram> tag is not present
@@ -127,8 +142,12 @@ def read_pages(path: Path, logger: Optional[ConversionLogger] = None) -> List[ET
         elif root.tag == "mxGraphModel" or root.find(".//mxCell") is not None:
             diagrams.append(root)
 
-    for diagram in diagrams:
+    for number, diagram in enumerate(diagrams, 1):
         _unwrap_objects(diagram)
+        fill_in_placeholders(diagram, {
+            **_read_variables(root), "pagenumber": str(number), "pagecount": str(len(diagrams)),
+            "page": diagram.get("diagramName") or f"Page-{number}",
+        })
         _remove_hidden_cells(diagram)
         _hide_collapsed_contents(diagram)
     return diagrams

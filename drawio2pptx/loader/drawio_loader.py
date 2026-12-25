@@ -1,6 +1,7 @@
 """
 Reads draw.io files into the intermediate model.
 """
+import json
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -9,13 +10,14 @@ from lxml import etree as ET
 from ..config import ConversionConfig, default_config
 from ..geom.perimeter import Outline, outline_of_line
 from ..logger import ConversionLogger
-from ..model.intermediate import Element, Page
+from ..model.intermediate import Element, Page, Picture, ShapeElement
 from .bounds import fit_page
 from .connectors import ConnectorReader, sort_connectors
 from .geometry import extract_page_size, get_draw_order
+from .groups import group_elements
 from .pages import read_pages
 from .resolver import ShapeResolver
-from .shapes import ShapeReader
+from .shapes import ShapeReader, normalize_image_path
 from .style import StyleExtractor
 from .text import TextReader
 
@@ -48,7 +50,7 @@ class DrawIOLoader:
                 cell.set("style", self.style_extractor.expand_named_style(cell.get("style")))
 
         # Shapes come first, because connectors depend on them
-        elements: List[Tuple[int, Element]] = []
+        items: List[Tuple[ET.Element, List[Element]]] = []
         outlines: Dict[str, Outline] = {}
         for cell in cells:
             result = self.shape_reader.read(cell, xml) if cell.get("vertex") == "1" else None
@@ -56,19 +58,42 @@ class DrawIOLoader:
                 shape, outline = result
                 if shape:
                     caption = self.shape_reader.read_caption(shape, outline)
-                    elements += [(draw_order.get(shape.id, 0), element) for element in (shape, caption) if element]
+                    items.append((cell, [shape, caption] if caption else [shape]))
                 if cell.get("id"):
                     outlines[cell.get("id")] = outline
         for cell in sort_connectors([cell for cell in cells if cell.get("edge") == "1"]):
             connector, labels = self.connector_reader.read(cell, xml, outlines)
             if connector:
                 # The labels are in front of the line
-                elements += [(draw_order.get(connector.id, 0), element) for element in (connector, *labels)]
+                items.append((cell, [connector, *labels]))
                 if connector.id:
                     outlines[connector.id] = outline_of_line(connector.points)
 
-        elements.sort(key=lambda item: item[0])
+        for cell, (element, *_) in items:
+            element.description = cell.get("tooltip")
+        items.sort(key=lambda item: draw_order.get(item[0].get("id"), 0))
         width, height = extract_page_size(xml)
-        page = Page(width, height, [element for _, element in elements])
+        background = self.style_extractor.color_parser.parse(xml.get("background"))
+        page = Page(
+            id=xml.get("diagramId") or None, name=xml.get("diagramName") or None, width=width, height=height,
+            background=None if background == "FFFFFF" else background,
+            elements=[*self._read_background_image(xml), *group_elements(items, cells)],
+        )
         fit_page(page)
         return page
+
+    def _read_background_image(self, xml: ET.Element) -> List[Element]:
+        """Return a list with the image behind the diagram, or an empty one."""
+        try:
+            image = json.loads(xml.get("backgroundImage") or "null")
+            source = str(image["src"])
+            if source.startswith("data:page/"):
+                if self.logger:
+                    self.logger.warning("The page in the background was left out")
+                return []
+            w, h = float(image["width"]), float(image["height"])
+        except (ValueError, TypeError, KeyError):
+            return []
+        return [ShapeElement(
+            id="background", w=w, h=h, picture=Picture(normalize_image_path(source), w=w, h=h, stretch=True),
+        )]

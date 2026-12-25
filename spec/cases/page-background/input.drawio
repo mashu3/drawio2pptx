@@ -1,0 +1,38 @@
+<mxfile>
+  <diagram id="c" name="Color">
+    <mxGraphModel pageWidth="850" pageHeight="1100" background="#DAE8FC">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="c1" label="On a color" ><mxCell style="" vertex="1" parent="1"><mxGeometry x="40" y="40" width="160" height="60" as="geometry"/></mxCell></object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="i" name="Image">
+    <mxGraphModel pageWidth="850" pageHeight="1100" background="none" backgroundImage="{&quot;src&quot;:&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAOklEQVR4nO3QIRIAIBDDwCP//zPY2oBipvFrsvbcx4OdYhkWZMUyLMiKZViQFcuwICuWYUFWLPt02AEE5gFPND/IPwAAAABJRU5ErkJggg==&quot;,&quot;width&quot;:400,&quot;height&quot;:300}">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="i1" label="On an image" ><mxCell style="" vertex="1" parent="1"><mxGeometry x="40" y="40" width="160" height="60" as="geometry"/></mxCell></object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p" name="Page">
+    <mxGraphModel pageWidth="850" pageHeight="1100" backgroundImage="{&quot;src&quot;:&quot;data:page/id,c&quot;}">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="p1" label="On another page" ><mxCell style="" vertex="1" parent="1"><mxGeometry x="40" y="40" width="160" height="60" as="geometry"/></mxCell></object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="x" name="Broken">
+    <mxGraphModel pageWidth="850" pageHeight="1100" background="#FFFFFF" backgroundImage="{">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="x1" label="Broken" ><mxCell style="" vertex="1" parent="1"><mxGeometry x="40" y="40" width="160" height="60" as="geometry"/></mxCell></object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,6 +1,8 @@
 {
   "pages": [
     {
+      "id": "p1",
+      "name": "Page-1",
       "width": 850.0,
       "height": 1100.0,
       "elements": [
@@ -20,88 +22,100 @@
             "word_wrap": false
           }
         },
-        {"type": "shape", "id": "g", "x": 300.0, "y": 40.0, "w": 200.0, "h": 120.0},
         {
-          "type": "shape",
-          "id": "g1",
-          "x": 310.0,
-          "y": 50.0,
-          "w": 120.0,
-          "h": 60.0,
-          "preset": "ellipse",
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
-          "label": {
-            "paragraphs": [{"runs": [{"text": "In a group", "font_family": "Helvetica"}]}],
-            "w": 120.0,
-            "h": 60.0,
-            "insets": [2.0, 0.0, 2.0, 0.0],
-            "word_wrap": false
-          }
+          "type": "group",
+          "id": "g",
+          "elements": [
+            {"type": "shape", "id": "g", "x": 300.0, "y": 40.0, "w": 200.0, "h": 120.0},
+            {
+              "type": "shape",
+              "id": "g1",
+              "x": 310.0,
+              "y": 50.0,
+              "w": 120.0,
+              "h": 60.0,
+              "preset": "ellipse",
+              "style": {"fill": "FFFFFF", "stroke": "000000"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "In a group", "font_family": "Helvetica"}]}],
+                "w": 120.0,
+                "h": 60.0,
+                "insets": [2.0, 0.0, 2.0, 0.0],
+                "word_wrap": false
+              }
+            },
+            {
+              "type": "shape",
+              "id": "g2",
+              "x": 370.0,
+              "y": 90.0,
+              "w": 120.0,
+              "h": 60.0,
+              "style": {"fill": "FFFFFF", "stroke": "000000"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "In a group", "font_family": "Helvetica"}]}],
+                "w": 120.0,
+                "h": 60.0,
+                "insets": [2.0, 0.0, 2.0, 0.0],
+                "word_wrap": false
+              }
+            }
+          ]
         },
         {
-          "type": "shape",
-          "id": "g2",
-          "x": 370.0,
-          "y": 90.0,
-          "w": 120.0,
-          "h": 60.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
-          "label": {
-            "paragraphs": [{"runs": [{"text": "In a group", "font_family": "Helvetica"}]}],
-            "w": 120.0,
-            "h": 60.0,
-            "insets": [2.0, 0.0, 2.0, 0.0],
-            "word_wrap": false
-          }
-        },
-        {
-          "type": "shape",
+          "type": "group",
           "id": "c",
-          "x": 540.0,
-          "y": 40.0,
-          "w": 200.0,
-          "h": 160.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
-          "label": {
-            "paragraphs": [{"runs": [{"text": "Container", "font_family": "Helvetica"}]}],
-            "w": 200.0,
-            "h": 160.0,
-            "insets": [7.0, 0.0, 2.0, 0.0],
-            "vertical_align": "top",
-            "word_wrap": false
-          }
-        },
-        {
-          "type": "shape",
-          "id": "c1",
-          "x": 560.0,
-          "y": 80.0,
-          "w": 120.0,
-          "h": 60.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
-          "label": {
-            "paragraphs": [{"runs": [{"text": "Inside", "font_family": "Helvetica"}]}],
-            "w": 120.0,
-            "h": 60.0,
-            "insets": [2.0, 0.0, 2.0, 0.0],
-            "word_wrap": false
-          }
-        },
-        {
-          "type": "shape",
-          "id": "rel",
-          "x": 640.0,
-          "y": 200.0,
-          "w": 40.0,
-          "h": 20.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
-          "label": {
-            "paragraphs": [{"runs": [{"text": "50 % of the parent", "font_family": "Helvetica"}]}],
-            "w": 40.0,
-            "h": 20.0,
-            "insets": [2.0, 0.0, 2.0, 0.0],
-            "word_wrap": false
-          }
+          "elements": [
+            {
+              "type": "shape",
+              "id": "c",
+              "x": 540.0,
+              "y": 40.0,
+              "w": 200.0,
+              "h": 160.0,
+              "style": {"fill": "FFFFFF", "stroke": "000000"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "Container", "font_family": "Helvetica"}]}],
+                "w": 200.0,
+                "h": 160.0,
+                "insets": [7.0, 0.0, 2.0, 0.0],
+                "vertical_align": "top",
+                "word_wrap": false
+              }
+            },
+            {
+              "type": "shape",
+              "id": "c1",
+              "x": 560.0,
+              "y": 80.0,
+              "w": 120.0,
+              "h": 60.0,
+              "style": {"fill": "FFFFFF", "stroke": "000000"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "Inside", "font_family": "Helvetica"}]}],
+                "w": 120.0,
+                "h": 60.0,
+                "insets": [2.0, 0.0, 2.0, 0.0],
+                "word_wrap": false
+              }
+            },
+            {
+              "type": "shape",
+              "id": "rel",
+              "x": 640.0,
+              "y": 200.0,
+              "w": 40.0,
+              "h": 20.0,
+              "style": {"fill": "FFFFFF", "stroke": "000000"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "50 % of the parent", "font_family": "Helvetica"}]}],
+                "w": 40.0,
+                "h": 20.0,
+                "insets": [2.0, 0.0, 2.0, 0.0],
+                "word_wrap": false
+              }
+            }
+          ]
         },
         {
           "type": "connector",
