@@ -1,6 +1,6 @@
 # drawio2pptx for browsers
 
-A port of the converter to TypeScript. It runs in the browser: diagrams are not uploaded, and only stencils and images that a diagram refers to are downloaded. `npm run build` bundles it into one file without dependencies, `dist/drawio2pptx.min.js`.
+A port of the converter to TypeScript. It runs in the browser: diagrams are not uploaded, and only stencils and images that a diagram refers to are downloaded. `npm run build` bundles it into one file without dependencies, `dist/drawio2pptx.min.js`. Each [release](https://github.com/mashu3/drawio2pptx/releases) has this file, too.
 
 ```html
 <script src="drawio2pptx.min.js"></script>
@@ -28,6 +28,7 @@ You need Node.js 22 or newer, and Google Chrome for the tests.
 npm ci
 npm run check   # types
 npm test        # builds the file and runs the tests in Chrome
+npm run site    # puts the files of the live demo into dist/site
 ```
 
 The folders and files have the same names as those of the [Python version](../drawio2pptx). Both have to pass the test cases in [spec/](../spec/README.md), so change them together.

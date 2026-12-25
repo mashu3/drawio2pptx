@@ -15,7 +15,7 @@ drawio2pptx is a Python package that converts [draw.io](https://www.drawio.com/)
 
 **Note**: drawio2pptx is an unofficial tool and is not affiliated with draw.io. For draw.io itself, see the [official website](https://www.drawio.com/) and the [official repository](https://github.com/jgraph/drawio).
 
-**[Live Demo →](https://mashu3.github.io/drawio2pptx/)** — See conversion examples (draw.io vs PowerPoint) in your browser.
+**[Live Demo →](https://mashu3.github.io/drawio2pptx/)** — Convert your own diagrams in the browser, without uploading them, and see examples (draw.io vs PowerPoint).
 
 ---
 
@@ -138,7 +138,7 @@ Icons that draw.io stores as stencils (`shape=mxgraph.…`, such as AWS, Azure, 
 
 ## 📄 Samples & Demo
 
-- **[Live Demo](https://mashu3.github.io/drawio2pptx/)** — Compare draw.io diagrams and converted PowerPoint side-by-side in the browser (Bar chart, Class diagram, Swimlane, Flowchart, Process bar, etc.).
+- **[Live Demo](https://mashu3.github.io/drawio2pptx/)** — Convert your own diagrams in the browser, or compare draw.io diagrams and converted PowerPoint side-by-side (Bar chart, Class diagram, Swimlane, Flowchart, Process bar, etc.).
 
 The `sample/` directory in this repository contains `.drawio` files used for demonstration and testing. `sample.drawio` was created by the author. The other diagrams (bar chart, class diagram, flowchart, process bar and swimlane) are based on the diagram templates of [draw.io](https://github.com/jgraph/drawio) and are subject to its [license terms](https://github.com/jgraph/drawio#license). Any third-party icons used in the diagrams remain the property of their respective owners.
 

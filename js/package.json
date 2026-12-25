@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "check": "tsc",
-    "build": "esbuild src/index.ts --bundle --minify --format=iife --global-name=drawio2pptx --target=es2022 --outfile=dist/drawio2pptx.min.js",
+    "build": "esbuild src/index.ts --bundle --minify --format=iife --global-name=drawio2pptx --target=es2022 --banner:js=\"/*! drawio2pptx | MIT License | https://github.com/mashu3/drawio2pptx */\" --outfile=dist/drawio2pptx.min.js",
+    "site": "npm run build && node site.js",
     "test": "npm run build && node --test \"tests/*.test.js\""
   },
   "devDependencies": {
