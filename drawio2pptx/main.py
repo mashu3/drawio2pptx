@@ -7,11 +7,9 @@ import sys
 import argparse
 from pathlib import Path
 
-from drawio2pptx.io.drawio_loader import DrawIOLoader
-from drawio2pptx.io.pptx_writer import PPTXWriter
-from drawio2pptx.logger import ConversionLogger
-from drawio2pptx.analysis import compare_conversion
 from drawio2pptx.config import ConversionConfig
+from drawio2pptx.converter import NoDiagramError, create_presentation
+from drawio2pptx.logger import ConversionLogger
 from drawio2pptx.media.image_utils import (
     clear_image_cache,
     get_image_cache_stats,
@@ -27,17 +25,13 @@ def main():
         epilog="""
 Examples:
   drawio2pptx input.drawio output.pptx
-  drawio2pptx input.drawio output.pptx --analyze
   drawio2pptx input.drawio output.pptx --no-cache
   drawio2pptx input.drawio output.pptx --clear-cache
   drawio2pptx --clear-cache
-  drawio2pptx input.drawio output.pptx -a
         """
     )
     parser.add_argument('input', nargs='?', type=str, help='Path to input draw.io file')
     parser.add_argument('output', nargs='?', type=str, help='Path to output PowerPoint file')
-    parser.add_argument('-a', '--analyze', action='store_true',
-                       help='Display analysis results after conversion')
     parser.set_defaults(image_cache=True)
     parser.add_argument(
         '--cache',
@@ -101,30 +95,9 @@ Examples:
         logger = ConversionLogger(config=config)
         reset_image_cache_stats()
         
-        # Load draw.io file
-        loader = DrawIOLoader(logger=logger, config=config)
-        diagrams = loader.load_file(input_path)
-        
-        if not diagrams:
-            print("No diagrams found in file")
-            sys.exit(1)
-        
-        pages = [loader.extract_elements(mgm) for mgm in diagrams]
-        
-        # PowerPoint has one slide size per file, so use one that fits every page
-        slide_sizes = [size for size in map(loader.extract_slide_size, diagrams, pages) if size[0] and size[1]]
-        slide_size = tuple(map(max, zip(*slide_sizes))) if slide_sizes else (None, None)
-        
-        # Create PowerPoint presentation
-        writer = PPTXWriter(logger=logger, config=config)
-        prs, blank_layout = writer.create_presentation(slide_size)
-        
-        for elements in pages:
-            writer.add_slide(prs, blank_layout, elements)
-        
-        # Save
-        prs.save(output_path)
-        print(f"Saved {output_path} ({len(pages)} slides)")
+        presentation = create_presentation(input_path, config, logger)
+        presentation.save(output_path)
+        print(f"Saved {output_path} ({len(presentation.slides)} slides)")
         if config.image_cache_enabled:
             stats = get_image_cache_stats()
             hits = int(stats.get("hits", 0))
@@ -142,11 +115,10 @@ Examples:
             print(f"\nWarnings ({len(warnings)}):")
             for warning in warnings:
                 print(f"  - {warning.message}")
-        
-        # Execute analysis if analysis option is specified
-        if args.analyze:
-            compare_conversion(input_path, output_path)
-    
+
+    except NoDiagramError as e:
+        print(e)
+        sys.exit(1)
     except Exception as e:
         print(f"Error: {e}")
         import traceback

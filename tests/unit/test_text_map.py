@@ -4,11 +4,8 @@ import pytest
 from pptx.dml.color import RGBColor
 from drawio2pptx.mapping.text_map import (
     html_to_paragraphs,
-    plain_text_to_paragraphs,
     _parse_font_size,
-    _extract_runs_from_text,
 )
-from drawio2pptx.model.intermediate import TextParagraph, TextRun
 
 
 def test_html_to_paragraphs_empty():
@@ -309,59 +306,6 @@ def test_parse_font_size_numeric() -> None:
 def test_parse_font_size_invalid_returns_none() -> None:
     assert _parse_font_size("big") is None
     assert _parse_font_size("abc12") is None
-
-
-# ---- plain_text_to_paragraphs, _extract_runs_from_text ----
-def test_plain_text_to_paragraphs_empty() -> None:
-    assert plain_text_to_paragraphs("") == []
-    assert plain_text_to_paragraphs(None) == []
-
-
-def test_plain_text_to_paragraphs_splits_newlines() -> None:
-    result = plain_text_to_paragraphs("Line1\nLine2\nLine3")
-    assert len(result) == 3
-    assert result[0].runs[0].text == "Line1"
-    assert result[1].runs[0].text == "Line2"
-    assert result[2].runs[0].text == "Line3"
-
-
-def test_plain_text_to_paragraphs_skips_empty_lines() -> None:
-    result = plain_text_to_paragraphs("A\n\nB")
-    assert len(result) == 2
-    assert result[0].runs[0].text == "A"
-    assert result[1].runs[0].text == "B"
-
-
-def test_plain_text_to_paragraphs_all_empty_returns_one_empty_paragraph() -> None:
-    result = plain_text_to_paragraphs("\n\n")
-    assert len(result) == 1
-    assert result[0].runs[0].text == ""
-
-
-def test_plain_text_to_paragraphs_default_font_color() -> None:
-    red = RGBColor(255, 0, 0)
-    result = plain_text_to_paragraphs("Hi", default_font_color=red)
-    assert len(result) == 1
-    assert result[0].runs[0].font_color == red
-
-
-def test_extract_runs_from_text_empty() -> None:
-    assert _extract_runs_from_text("") == []
-    assert _extract_runs_from_text(None) == []
-
-
-def test_extract_runs_from_text_simple() -> None:
-    runs = _extract_runs_from_text("Hello")
-    assert len(runs) == 1
-    assert runs[0].text == "Hello"
-    assert runs[0].font_color is None
-
-
-def test_extract_runs_from_text_with_color() -> None:
-    red = RGBColor(255, 0, 0)
-    runs = _extract_runs_from_text("Hi", default_font_color=red)
-    assert len(runs) == 1
-    assert runs[0].font_color == red
 
 
 # ---- More edge cases for coverage ----

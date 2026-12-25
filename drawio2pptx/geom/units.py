@@ -4,13 +4,11 @@ Unit conversion module
 Provides conversions between px/pt/EMU with precision management
 """
 from pptx.util import Emu, Pt
-from typing import Union
 
 
 # Conversion constants
 EMU_PER_PX = 9525  # Conversion from screen pixels to EMU (assuming 96 DPI)
 PT_PER_PX = 0.75   # For 96 DPI: 1px = 0.75pt
-EMU_PER_PT = 12700  # 1pt = 12700 EMU
 
 # Font size scale factor
 # Scale for converting draw.io font size (points) to PowerPoint font size
@@ -43,66 +41,6 @@ def px_to_pt(px: float) -> Pt:
         Pt object
     """
     return Pt(px * PT_PER_PX)
-
-
-def pt_to_emu(pt: float) -> Emu:
-    """
-    Convert points to EMU
-    
-    Args:
-        pt: Point value
-    
-    Returns:
-        EMU object
-    """
-    return Emu(int(pt * EMU_PER_PT))
-
-
-def emu_to_px(emu: Union[Emu, int]) -> float:
-    """
-    Convert EMU to pixels
-    
-    Args:
-        emu: EMU value (Emu object or int)
-    
-    Returns:
-        Pixel value (float)
-    """
-    if isinstance(emu, Emu):
-        emu_value = emu
-    else:
-        emu_value = int(emu)
-    return emu_value / EMU_PER_PX
-
-
-def emu_to_pt(emu: Union[Emu, int]) -> float:
-    """
-    Convert EMU to points
-    
-    Args:
-        emu: EMU value (Emu object or int)
-    
-    Returns:
-        Point value (float)
-    """
-    if isinstance(emu, Emu):
-        emu_value = emu
-    else:
-        emu_value = int(emu)
-    return emu_value / EMU_PER_PT
-
-
-def pt_to_px(pt: float) -> float:
-    """
-    Convert points to pixels
-    
-    Args:
-        pt: Point value
-    
-    Returns:
-        Pixel value (float)
-    """
-    return pt / PT_PER_PX
 
 
 def scale_font_size_for_pptx(font_size_drawio: float) -> float:

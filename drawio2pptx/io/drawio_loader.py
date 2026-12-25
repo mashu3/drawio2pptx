@@ -17,7 +17,7 @@ from lxml import html as lxml_html
 from pptx.dml.color import RGBColor  # type: ignore[import]
 
 from ..model.intermediate import (
-    ShapeElement, ConnectorElement, BaseElement, TextElement, PolygonElement,
+    ShapeElement, ConnectorElement, BaseElement, TextElement,
     Transform, Style, TextParagraph, TextRun, ImageData
 )
 from ..logger import ConversionLogger
@@ -387,7 +387,7 @@ class DrawIOLoader:
             path: File path
         
         Returns:
-            List of mxGraphModel elements (corresponding to each diagram)
+            List of mxGraphModel elements (corresponding to each diagram), empty if the file has none
         """
         tree = ET.parse(path)
         root = tree.getroot()
@@ -411,7 +411,7 @@ class DrawIOLoader:
             mgm_global = root.find(".//mxGraphModel")
             if mgm_global is not None:
                 diagrams.append(mgm_global)
-            else:
+            elif root.tag == "mxGraphModel" or root.find(".//mxCell") is not None:
                 diagrams.append(root)
         
         for diagram in diagrams:
@@ -678,7 +678,7 @@ class DrawIOLoader:
 
     def _get_element_bounds(self, element: BaseElement) -> Optional[tuple[float, float, float, float]]:
         """Get bounding box for a single element."""
-        if isinstance(element, (ConnectorElement, PolygonElement)) and element.points:
+        if isinstance(element, ConnectorElement) and element.points:
             xs = [p[0] for p in element.points]
             ys = [p[1] for p in element.points]
             return (min(xs), min(ys), max(xs), max(ys))
@@ -706,7 +706,7 @@ class DrawIOLoader:
         for element in elements:
             element.x += dx
             element.y += dy
-            if isinstance(element, (ConnectorElement, PolygonElement)) and element.points:
+            if isinstance(element, ConnectorElement) and element.points:
                 element.points = [(x + dx, y + dy) for x, y in element.points]
     
     @staticmethod

@@ -1,10 +1,10 @@
 """
 Style mapping module
 
-Maps draw.io styles such as dash patterns, arrows, and corner radius to PowerPoint format
+Maps draw.io styles such as dash patterns and arrows to PowerPoint format
 """
 from typing import Optional, Tuple
-from ..config import DASH_PATTERN_MAP, ARROW_TYPE_MAP, rounded_to_arc_size
+from ..config import DASH_PATTERN_MAP, ARROW_TYPE_MAP
 
 
 def map_dash_pattern(drawio_dash: Optional[str]) -> Optional[str]:
@@ -71,18 +71,3 @@ def map_arrow_type_with_size(drawio_arrow: Optional[str], size_px: Optional[floa
         return base
     arrow_type, _w, _len = base
     return (arrow_type, override, override)
-
-
-def map_corner_radius(rounded: bool, width: float, height: float) -> Optional[int]:
-    """
-    Map corner radius
-    
-    Args:
-        rounded: Whether corner radius is enabled
-        width: Shape width (px)
-        height: Shape height (px)
-    
-    Returns:
-        arcSize value (0-100000), or None
-    """
-    return rounded_to_arc_size(rounded, width, height)

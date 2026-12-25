@@ -1,30 +1,13 @@
 """
-Font validation and replacement module
-
-Provides font validation and replacement
+Font replacement module
 """
-from typing import Optional, Dict
+from typing import Optional
 from .config import ConversionConfig, default_config
 
 # draw.io's default font family
 # In draw.io, Helvetica is used when font is not specified
 # Falls back to Arial if Helvetica is not available
 DRAWIO_DEFAULT_FONT_FAMILY = "Helvetica"
-
-
-def validate_font(font_family: Optional[str]) -> bool:
-    """
-    Validate if font is available
-    
-    Args:
-        font_family: Font family name
-    
-    Returns:
-        True if available
-    """
-    # Simple implementation: always return True
-    # In actual implementation, check system font list
-    return True
 
 
 def replace_font(font_family: Optional[str], config: Optional[ConversionConfig] = None) -> Optional[str]:

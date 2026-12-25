@@ -1,17 +1,7 @@
-"""Test module for font validation and replacement"""
+"""Test module for font replacement"""
 
-import pytest
-from drawio2pptx.fonts import validate_font, replace_font, DRAWIO_DEFAULT_FONT_FAMILY
+from drawio2pptx.fonts import replace_font, DRAWIO_DEFAULT_FONT_FAMILY
 from drawio2pptx.config import ConversionConfig, default_config
-
-
-def test_validate_font():
-    """Test font validation"""
-    # Simple implementation always returns True
-    assert validate_font("Arial") is True
-    assert validate_font("Helvetica") is True
-    assert validate_font(None) is True
-    assert validate_font("") is True
 
 
 def test_replace_font_none():

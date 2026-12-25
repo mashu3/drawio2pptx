@@ -105,12 +105,20 @@ If the command is not found, you can run it as a Python module:
 python -m drawio2pptx.main sample.drawio sample.pptx
 ```
 
-### Analysis Mode
+### Python API
 
-You can use the `--analyze` (or `-a`) option to display analysis results after conversion:
+```python
+from drawio2pptx import convert
 
-```bash
-drawio2pptx sample.drawio sample.pptx --analyze
+warnings = convert("sample.drawio", "sample.pptx")
+```
+
+`convert` returns a list of messages about anything that could not be drawn as in draw.io. Pass a `ConversionConfig` to change settings such as the resolution of embedded images:
+
+```python
+from drawio2pptx import ConversionConfig, convert
+
+convert("sample.drawio", "sample.pptx", ConversionConfig(dpi=300))
 ```
 
 ---

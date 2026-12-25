@@ -3,13 +3,13 @@ Tests for CLI entry point (drawio2pptx.main).
 """
 from __future__ import annotations
 
-import sys
 from pathlib import Path
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 
 import pytest
 from pptx import Presentation
 
+from drawio2pptx import ConversionConfig, NoDiagramError, convert
 from drawio2pptx.main import main
 
 
@@ -33,87 +33,6 @@ def test_main_missing_input_exits_with_error(tmp_path: Path) -> None:
     with patch("sys.argv", argv):
         with pytest.raises(SystemExit) as exc_info:
             main()
-
-    assert exc_info.value.code == 1
-    assert not out_pptx.exists()
-
-
-def test_main_with_analyze_flag(sample_drawio_path: Path, tmp_path: Path) -> None:
-    """Main runs and creates pptx when --analyze is passed; compare_conversion is invoked."""
-    out_pptx = tmp_path / "out.pptx"
-    argv = ["drawio2pptx", str(sample_drawio_path), str(out_pptx), "--analyze"]
-
-    with patch("sys.argv", argv):
-        with patch("drawio2pptx.main.compare_conversion", MagicMock()) as mock_compare:
-            main()
-
-    assert out_pptx.exists()
-    mock_compare.assert_called_once_with(sample_drawio_path, out_pptx)
-
-
-def test_main_short_analyze_flag(sample_drawio_path: Path, tmp_path: Path) -> None:
-    """Main runs with -a (short analyze flag)."""
-    out_pptx = tmp_path / "out.pptx"
-    argv = ["drawio2pptx", str(sample_drawio_path), str(out_pptx), "-a"]
-
-    with patch("sys.argv", argv):
-        with patch("drawio2pptx.main.compare_conversion", MagicMock()):
-            main()
-
-    assert out_pptx.exists()
-
-
-def test_main_no_diagrams_exits_with_error(sample_drawio_path: Path, tmp_path: Path) -> None:
-    """Main exits with code 1 when the file contains no diagrams."""
-    out_pptx = tmp_path / "out.pptx"
-    argv = ["drawio2pptx", str(sample_drawio_path), str(out_pptx)]
-
-    with patch("sys.argv", argv):
-        with patch("drawio2pptx.main.DrawIOLoader") as mock_loader_cls:
-            mock_loader = MagicMock()
-            mock_loader.load_file.return_value = []  # no diagrams
-            mock_loader_cls.return_value = mock_loader
-
-            with pytest.raises(SystemExit) as exc_info:
-                main()
-
-    assert exc_info.value.code == 1
-    assert not out_pptx.exists()
-
-
-def test_main_prints_warnings_when_present(sample_drawio_path: Path, tmp_path: Path, capsys) -> None:
-    """Main prints warnings when the logger reports any."""
-    from drawio2pptx.logger import ConversionLogger
-
-    out_pptx = tmp_path / "out.pptx"
-    argv = ["drawio2pptx", str(sample_drawio_path), str(out_pptx)]
-
-    real_logger = ConversionLogger()
-    real_logger.warn_unsupported_effect("elem1", "test_effect", {})
-
-    with patch("sys.argv", argv):
-        with patch("drawio2pptx.main.ConversionLogger", return_value=real_logger):
-            main()
-
-    assert out_pptx.exists()
-    out, _ = capsys.readouterr()
-    assert "Warnings (1):" in out
-    assert "test_effect" in out
-
-
-def test_main_exception_exits_with_error(sample_drawio_path: Path, tmp_path: Path) -> None:
-    """Main exits with code 1 and prints error when conversion raises."""
-    out_pptx = tmp_path / "out.pptx"
-    argv = ["drawio2pptx", str(sample_drawio_path), str(out_pptx)]
-
-    with patch("sys.argv", argv):
-        with patch("drawio2pptx.main.DrawIOLoader") as mock_loader_cls:
-            mock_loader = MagicMock()
-            mock_loader.load_file.side_effect = RuntimeError("load failed")
-            mock_loader_cls.return_value = mock_loader
-
-            with pytest.raises(SystemExit) as exc_info:
-                main()
 
     assert exc_info.value.code == 1
     assert not out_pptx.exists()
@@ -174,3 +93,53 @@ def test_main_slide_fits_diagram(tmp_path: Path, page: str, slide_size: tuple, f
     assert (presentation.slide_width / 9525, presentation.slide_height / 9525) == slide_size
     shape = presentation.slides[0].shapes[0]
     assert (shape.left / 9525, shape.top / 9525) == first_box
+
+
+def write(path: Path, content: str) -> Path:
+    path.write_text(content)
+    return path
+
+
+UNKNOWN_SHAPE = _page((10, 10, 100, 50)).replace('id="b0"', 'id="b0" style="shape=unknownBlob;"')
+
+
+def test_convert_returns_what_it_could_not_draw(tmp_path: Path) -> None:
+    source, target = write(tmp_path / "in.drawio", f"<mxfile>{UNKNOWN_SHAPE}</mxfile>"), tmp_path / "out.pptx"
+
+    message, = convert(str(source), str(target))
+    assert "unknownblob" in message
+    assert len(Presentation(target).slides) == 1
+    assert convert(source, target, ConversionConfig(warn_unsupported_effects=False)) == []
+
+
+def test_convert_reports_bad_input(tmp_path: Path) -> None:
+    target = tmp_path / "out.pptx"
+    with pytest.raises(FileNotFoundError):
+        convert(tmp_path / "missing.drawio", target)
+    with pytest.raises(NoDiagramError):
+        convert(write(tmp_path / "empty.drawio", "<mxfile/>"), target)
+    assert not target.exists()
+
+
+def test_main_prints_warnings(tmp_path: Path, capsys) -> None:
+    source = write(tmp_path / "in.drawio", f"<mxfile>{UNKNOWN_SHAPE}</mxfile>")
+    with patch("sys.argv", ["drawio2pptx", str(source), str(tmp_path / "out.pptx")]):
+        main()
+    output = capsys.readouterr().out
+    assert "1 slides" in output and "Warnings (1):" in output and "unknownblob" in output
+
+
+@pytest.mark.parametrize("content, message", [("<mxfile/>", "No diagrams found in file"), ("not XML", "Error: ")])
+def test_main_exits_with_error_for_bad_files(tmp_path: Path, capsys, content: str, message: str) -> None:
+    source, target = write(tmp_path / "in.drawio", content), tmp_path / "out.pptx"
+    with patch("sys.argv", ["drawio2pptx", str(source), str(target)]), pytest.raises(SystemExit) as error:
+        main()
+    assert error.value.code == 1 and message in capsys.readouterr().out
+    assert not target.exists()
+
+
+def test_file_without_mxfile_is_converted(tmp_path: Path) -> None:
+    model = '<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/></root></mxGraphModel>'
+    target = tmp_path / "out.pptx"
+    assert convert(write(tmp_path / "in.xml", model), target) == []
+    assert len(Presentation(target).slides) == 1

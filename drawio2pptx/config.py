@@ -1,11 +1,11 @@
 """
 Configuration and policy module
 
-Manages settings such as approximation tables, scale policies, margins, DPI, font replacements for conversion
+Settings of a conversion (such as DPI and font replacements), constants and approximation tables
 """
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Optional, Tuple
+from typing import Dict, Tuple
 
 
 # EMU conversion constants (conversion from screen pixels to EMU)
@@ -35,13 +35,6 @@ DRAWIO_LABEL_EXTRA_BOTTOM_PX: float = 1.0
 @dataclass
 class ConversionConfig:
     """Conversion configuration"""
-    # Scale policy: 'fit-to-width', 'fit-to-height', 'contain', 'cover', 'none'
-    scale_policy: str = 'none'
-    
-    # Margin (px)
-    margin_x: float = 0.0
-    margin_y: float = 0.0
-    
     # DPI setting (default 192)
     dpi: float = 192.0
 
@@ -53,11 +46,8 @@ class ConversionConfig:
     # Font replacement map
     font_replacements: Dict[str, str] = None
     
-    # Whether to warn about unsupported effects
+    # Whether to warn about shapes that cannot be drawn as in draw.io
     warn_unsupported_effects: bool = True
-    
-    # Tolerance for coordinate errors (px)
-    coordinate_tolerance: float = 0.1
     
     def __post_init__(self):
         if self.font_replacements is None:
@@ -104,34 +94,6 @@ ARROW_TYPE_MAP: Dict[str, Tuple[str, str, str]] = {
     'linethin': ('triangle', 'sm', 'sm'),
     'none': None,
 }
-
-
-# Corner radius approximation (rounded → arcSize)
-# arcSize is a value from 0-100000, where 100000 is a complete circle
-def rounded_to_arc_size(rounded: bool, width: float, height: float) -> Optional[int]:
-    """
-    Calculate arcSize from rounded flag and size
-    
-    Args:
-        rounded: Whether corner radius is enabled
-        width: Shape width (px)
-        height: Shape height (px)
-    
-    Returns:
-        arcSize value (0-100000), or None (no corner radius)
-    """
-    if not rounded:
-        return None
-    
-    # Assume default corner radius (approximately 10% of size)
-    radius = min(width, height) * 0.1
-    
-    # arcSize = (radius / min(width, height)) * 100000
-    if min(width, height) > 0:
-        arc_size = int((radius / min(width, height)) * 100000)
-        return min(arc_size, 100000)
-    
-    return 50000  # Default value
 
 
 # Default configuration instance

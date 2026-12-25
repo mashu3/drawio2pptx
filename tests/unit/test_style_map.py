@@ -1,12 +1,10 @@
 """Test module for style mapping"""
 
-import pytest
 from drawio2pptx.mapping.style_map import (
     map_dash_pattern,
     map_arrow_type,
     map_arrow_size_px_to_pptx,
     map_arrow_type_with_size,
-    map_corner_radius,
 )
 
 
@@ -133,16 +131,3 @@ def test_map_arrow_type_with_size_with_override():
     
     result = map_arrow_type_with_size("diamond", 15.0)
     assert result == ("diamond", "lg", "lg")
-
-
-def test_map_corner_radius_not_rounded():
-    """Test map_corner_radius when not rounded"""
-    result = map_corner_radius(False, 100.0, 50.0)
-    assert result is None
-
-
-def test_map_corner_radius_rounded():
-    """Test map_corner_radius when rounded"""
-    result = map_corner_radius(True, 100.0, 50.0)
-    assert result is not None
-    assert 0 <= result <= 100000

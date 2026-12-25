@@ -4,7 +4,7 @@ Intermediate model definitions
 Defines normalized intermediate representation extracted from draw.io's mxGraph
 """
 from dataclasses import dataclass, field
-from typing import Optional, Dict, Any, Union, List, Tuple
+from typing import Optional, Dict, Union, List, Tuple
 from pptx.dml.color import RGBColor
 
 
@@ -34,26 +34,20 @@ class TextParagraph:
     spacing_left: Optional[float] = None  # px
     spacing_bottom: Optional[float] = None  # px
     spacing_right: Optional[float] = None  # px
-    line_spacing: Optional[float] = None
     bullet_style: Optional[str] = None  # 'bullet' or 'number' for the first line of a list item
     bullet_number: int = 1  # Number of the item, for 'number'
     list_level: int = 0  # Nesting depth, 0 outside lists
     # Paragraph spacing (PowerPoint paragraph spacing) in points.
     # Used to emulate HTML block element margins (e.g., <h1> ... </h1> followed by <p> ...).
-    space_before_pt: Optional[float] = None
     space_after_pt: Optional[float] = None
 
 
 @dataclass
 class Transform:
-    """Transformation information (rotation, scale, flip)"""
+    """Transformation information (rotation, flip)"""
     rotation: float = 0.0  # degrees
-    scale_x: float = 1.0
-    scale_y: float = 1.0
     flip_h: bool = False
     flip_v: bool = False
-    translate_x: float = 0.0  # px
-    translate_y: float = 0.0  # px
 
 
 @dataclass
@@ -111,8 +105,6 @@ class ImageData:
     """Image data"""
     data_uri: Optional[str] = None  # data URI
     file_path: Optional[str] = None  # External file path
-    dpi: float = 96.0
-    transparent: bool = False
 
 
 @dataclass
@@ -147,8 +139,6 @@ class BaseElement:
     w: float = 0.0  # px
     h: float = 0.0  # px
     z_index: int = 0
-    group_id: Optional[str] = None
-    tags: List[str] = field(default_factory=list)
     transform: Transform = field(default_factory=Transform)
     style: Style = field(default_factory=Style)
     link: Optional[str] = None  # Hyperlink URL
@@ -157,12 +147,10 @@ class BaseElement:
 @dataclass
 class ShapeElement(BaseElement):
     """Shape element"""
-    element_type: str = 'shape'  # 'shape', 'rectangle', 'ellipse', 'polygon', etc.
     text: List[TextParagraph] = field(default_factory=list)
     image: Optional[ImageData] = None
     shape_type: str = 'rectangle'  # draw.io shape type
     style_values: Dict[str, str] = field(default_factory=dict)  # Raw draw.io style entries
-    parent_id: Optional[str] = None  # Parent shape ID (for container children)
 
     @property
     def label_side(self) -> Tuple[int, int]:
@@ -234,7 +222,6 @@ class ShapeElement(BaseElement):
 @dataclass
 class ConnectorElement(BaseElement):
     """Connector element"""
-    element_type: str = 'connector'
     source_id: Optional[str] = None
     target_id: Optional[str] = None
     points: List[Tuple[float, float]] = field(default_factory=list)  # [(x, y), ...]
@@ -245,36 +232,7 @@ class ConnectorElement(BaseElement):
 @dataclass
 class TextElement(BaseElement):
     """Text element (standalone text)"""
-    element_type: str = 'text'
     text: List[TextParagraph] = field(default_factory=list)
-
-
-@dataclass
-class ImageElement(BaseElement):
-    """Image element"""
-    element_type: str = 'image'
-    image: ImageData = field(default_factory=ImageData)
-
-
-@dataclass
-class GroupElement(BaseElement):
-    """Group element"""
-    element_type: str = 'group'
-    children: List[BaseElement] = field(default_factory=list)
-
-
-@dataclass
-class PolygonElement(BaseElement):
-    """Polygon element"""
-    element_type: str = 'polygon'
-    points: List[Tuple[float, float]] = field(default_factory=list)  # Vertex coordinates
-
-
-@dataclass
-class PathElement(BaseElement):
-    """Path element (Bezier curves, etc.)"""
-    element_type: str = 'path'
-    path_data: str = ""  # SVG path data (M, L, C, Q, etc.)
 
 
 # Union of element types
@@ -282,8 +240,4 @@ Element = Union[
     ShapeElement,
     ConnectorElement,
     TextElement,
-    ImageElement,
-    GroupElement,
-    PolygonElement,
-    PathElement,
 ]

@@ -6,7 +6,7 @@ Generates PowerPoint presentations from intermediate models using python-pptx + 
 from typing import List, Optional, Tuple
 from lxml import etree as ET
 from pptx import Presentation  # type: ignore[import]
-from pptx.util import Emu, Pt  # type: ignore[import]
+from pptx.util import Pt  # type: ignore[import]
 from pptx.opc.constants import RELATIONSHIP_TYPE as RT  # type: ignore[import]
 from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR  # type: ignore[import]
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR  # type: ignore[import]
@@ -16,7 +16,7 @@ import io
 from ..model.intermediate import BaseElement, ShapeElement, ConnectorElement, Style, TextElement, TextParagraph, VectorPart
 from ..media.image_utils import prepare_image_for_pptx
 from ..geom.units import px_to_emu, px_to_pt, scale_font_size_for_pptx
-from ..mapping.style_map import map_arrow_type, map_arrow_type_with_size, map_dash_pattern
+from ..mapping.style_map import map_arrow_type_with_size, map_dash_pattern
 from ..logger import ConversionLogger
 from ..resolver import ShapeResolver
 from .connector_shape import attach_connector, set_elbow_geometry
@@ -1339,18 +1339,12 @@ class PPTXWriter:
         previous, list_start = None, 1
         for para_data in paragraphs:
             p = text_frame.add_paragraph()
-            try:
-                p.space_before = Pt(float(para_data.space_before_pt)) if getattr(para_data, "space_before_pt", None) is not None else Pt(0)
-            except Exception:
-                p.space_before = Pt(0)
+            p.space_before = Pt(0)
             try:
                 p.space_after = Pt(float(para_data.space_after_pt)) if getattr(para_data, "space_after_pt", None) is not None else Pt(0)
             except Exception:
                 p.space_after = Pt(0)
-            try:
-                p.line_spacing = float(para_data.line_spacing) if para_data.line_spacing is not None else 1.0
-            except Exception:
-                p.line_spacing = 1.0
+            p.line_spacing = 1.0
             HORIZONTAL_ALIGN_MAP = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT}
             p.alignment = HORIZONTAL_ALIGN_MAP.get(para_data.align or "center", PP_ALIGN.CENTER)
             if para_data.list_level:
@@ -1785,127 +1779,6 @@ class PPTXWriter:
             if self.logger:
                 self.logger.debug(f"Failed to set swimlane gradient fill: {e}")
 
-    def _set_linear_gradient_fill_xml(
-        self,
-        shape,
-        base_fill: Optional[object],
-        gradient_color: Optional[object],
-        gradient_direction: Optional[str] = None,
-    ) -> None:
-        """
-        Set a simple 2-stop linear gradient via DrawingML XML (<a:gradFill>).
-
-        Notes:
-            - draw.io uses style keys: fillColor (start) and gradientColor (end).
-            - When either side is "default", we use white (FFFFFF) for start, light gray (E0E0E0) for end.
-            - This is best-effort; PowerPoint themes may render slightly differently than draw.io.
-        """
-
-        def _rgb_to_hex(rgb: RGBColor) -> str:
-            return f"{rgb[0]:02X}{rgb[1]:02X}{rgb[2]:02X}"
-
-        def _darken(rgb: RGBColor, amount: float = 0.25) -> RGBColor:
-            # amount in [0, 1]; 0.25 means 25% closer to black
-            r = max(0, int(round(rgb[0] * (1.0 - amount))))
-            g = max(0, int(round(rgb[1] * (1.0 - amount))))
-            b = max(0, int(round(rgb[2] * (1.0 - amount))))
-            return RGBColor(r, g, b)
-
-        def _direction_to_ang(direction: Optional[str]) -> str:
-            # OpenXML uses 60000ths of a degree.
-            DIRECTION_DEGREE_MAP = {
-                "east": 0,
-                "right": 0,
-                "west": 180,
-                "left": 180,
-                "north": 270,
-                "up": 270,
-                "south": 90,
-                "down": 90,
-            }
-            d = (direction or "").strip().lower()
-            deg = DIRECTION_DEGREE_MAP.get(d, 90)  # default: vertical (top->bottom)
-            return str(int(deg * 60000))
-
-        try:
-            if not hasattr(shape, "_element"):
-                return
-
-            shape_element = shape._element
-
-            # spPr is often a direct child in python-pptx shapes.
-            sp_pr = None
-            for child in shape_element:
-                if child.tag.endswith("}spPr") or "spPr" in child.tag:
-                    sp_pr = child
-                    break
-            if sp_pr is None:
-                sp_pr = shape_element.find(".//a:spPr", namespaces=NSMAP_DRAWINGML)
-            if sp_pr is None:
-                return
-
-            # Remove existing fill elements to avoid duplicates.
-            for tag in ("noFill", "solidFill", "gradFill", "pattFill", "blipFill"):
-                for elem in sp_pr.findall(f".//a:{tag}", namespaces=NSMAP_DRAWINGML):
-                    try:
-                        sp_pr.remove(elem)
-                    except Exception as e:
-                        if self.logger:
-                            self.logger.debug(f"Failed to remove gradient fill element {tag}: {e}")
-
-            grad_fill = ET.SubElement(sp_pr, _a("gradFill"))
-            grad_fill.set("rotWithShape", "1")
-
-            gs_lst = ET.SubElement(grad_fill, _a("gsLst"))
-
-            # Determine start (fillColor) and end (gradientColor)
-            start_is_default = (base_fill in (None, "default", "auto"))
-            end_is_default = (gradient_color in ("default", "auto"))
-
-            start_rgb = base_fill if isinstance(base_fill, RGBColor) else None
-            end_rgb = gradient_color if isinstance(gradient_color, RGBColor) else None
-
-            # If gradientColor is "default" but we have an explicit fillColor, derive a darker end.
-            if end_is_default and start_rgb is not None:
-                end_rgb = _darken(start_rgb, 0.25)
-                end_is_default = False
-
-            # Stop 1 (pos=0)
-            gs1 = ET.SubElement(gs_lst, _a("gs"))
-            gs1.set("pos", "0")
-            if start_rgb is not None:
-                clr1 = ET.SubElement(gs1, _a("srgbClr"))
-                clr1.set("val", _rgb_to_hex(start_rgb))
-            else:
-                # Default: white
-                clr1 = ET.SubElement(gs1, _a("srgbClr"))
-                clr1.set("val", "FFFFFF")
-
-            # Stop 2 (pos=100000)
-            gs2 = ET.SubElement(gs_lst, _a("gs"))
-            gs2.set("pos", "100000")
-            if end_rgb is not None:
-                clr2 = ET.SubElement(gs2, _a("srgbClr"))
-                clr2.set("val", _rgb_to_hex(end_rgb))
-            elif end_is_default or start_is_default:
-                # Default: slightly darker gray (for gradient effect)
-                clr2 = ET.SubElement(gs2, _a("srgbClr"))
-                clr2.set("val", "E0E0E0")
-            elif start_rgb is not None:
-                # Fallback: derive darker from start
-                clr2 = ET.SubElement(gs2, _a("srgbClr"))
-                clr2.set("val", _rgb_to_hex(_darken(start_rgb, 0.25)))
-            else:
-                # Default: slightly darker gray (for gradient effect)
-                clr2 = ET.SubElement(gs2, _a("srgbClr"))
-                clr2.set("val", "E0E0E0")
-
-            lin = ET.SubElement(grad_fill, _a("lin"))
-            lin.set("ang", _direction_to_ang(gradient_direction))
-            lin.set("scaled", "1")
-        except Exception:
-            return
-    
     def _set_stroke_color_xml(self, shape, stroke_color: RGBColor):
         """Set stroke color via XML"""
         try:
