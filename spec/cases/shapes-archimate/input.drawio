@@ -1,0 +1,202 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="a0" value="comp" style="shape=mxgraph.archimate3.application;appType=comp;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" value="collab" style="shape=mxgraph.archimate3.application;appType=collab;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="20" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="interface" style="shape=mxgraph.archimate3.application;appType=interface;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="20" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" value="interface2" style="shape=mxgraph.archimate3.application;appType=interface2;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="20" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" value="facility" style="shape=mxgraph.archimate3.application;appType=facility;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="20" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a5" value="func" style="shape=mxgraph.archimate3.application;appType=func;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="20" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a6" value="gap" style="shape=mxgraph.archimate3.application;appType=gap;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="20" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a7" value="interaction" style="shape=mxgraph.archimate3.application;appType=interaction;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="720" y="20" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a8" value="location" style="shape=mxgraph.archimate3.application;appType=location;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a9" value="serv" style="shape=mxgraph.archimate3.application;appType=serv;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="80" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a10" value="equipment" style="shape=mxgraph.archimate3.application;appType=equipment;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="80" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a11" value="event" style="shape=mxgraph.archimate3.application;appType=event;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="80" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a12" value="event2" style="shape=mxgraph.archimate3.application;appType=event2;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="80" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a13" value="node" style="shape=mxgraph.archimate3.application;appType=node;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="80" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a14" value="netw" style="shape=mxgraph.archimate3.application;appType=netw;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="80" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a15" value="commPath" style="shape=mxgraph.archimate3.application;appType=commPath;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="720" y="80" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a16" value="artifact" style="shape=mxgraph.archimate3.application;appType=artifact;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="140" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a17" value="actor" style="shape=mxgraph.archimate3.application;appType=actor;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="140" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a18" value="role" style="shape=mxgraph.archimate3.application;appType=role;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="140" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a19" value="passive" style="shape=mxgraph.archimate3.application;appType=passive;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="140" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a20" value="plateau" style="shape=mxgraph.archimate3.application;appType=plateau;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="140" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a21" value="product" style="shape=mxgraph.archimate3.application;appType=product;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="140" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a22" value="contract" style="shape=mxgraph.archimate3.application;appType=contract;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="140" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a23" value="proc" style="shape=mxgraph.archimate3.application;appType=proc;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="720" y="140" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a24" value="deliverable" style="shape=mxgraph.archimate3.application;appType=deliverable;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="200" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a25" value="device" style="shape=mxgraph.archimate3.application;appType=device;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="200" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a26" value="driver" style="shape=mxgraph.archimate3.application;appType=driver;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="200" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a27" value="assess" style="shape=mxgraph.archimate3.application;appType=assess;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="200" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a28" value="goal" style="shape=mxgraph.archimate3.application;appType=goal;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="200" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a29" value="grouping" style="shape=mxgraph.archimate3.application;appType=grouping;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="200" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a30" value="outcome" style="shape=mxgraph.archimate3.application;appType=outcome;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="200" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a31" value="principle" style="shape=mxgraph.archimate3.application;appType=principle;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="720" y="200" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a32" value="representation" style="shape=mxgraph.archimate3.application;appType=representation;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a33" value="requirement" style="shape=mxgraph.archimate3.application;appType=requirement;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="260" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a34" value="constraint" style="shape=mxgraph.archimate3.application;appType=constraint;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="260" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a35" value="material" style="shape=mxgraph.archimate3.application;appType=material;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="260" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a36" value="distribution" style="shape=mxgraph.archimate3.application;appType=distribution;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="260" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a37" value="resource" style="shape=mxgraph.archimate3.application;appType=resource;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="260" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a38" value="capability" style="shape=mxgraph.archimate3.application;appType=capability;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="260" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a39" value="course" style="shape=mxgraph.archimate3.application;appType=course;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="720" y="260" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a40" value="sysSw" style="shape=mxgraph.archimate3.application;appType=sysSw;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="320" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a41" value="path" style="shape=mxgraph.archimate3.application;appType=path;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="320" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a42" value="amValue" style="shape=mxgraph.archimate3.application;appType=amValue;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="320" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a43" value="valueStream" style="shape=mxgraph.archimate3.application;appType=valueStream;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="320" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a44" value="workPackage" style="shape=mxgraph.archimate3.application;appType=workPackage;archiType=oct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="320" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a45" value="meaning" style="shape=mxgraph.archimate3.application;appType=meaning;archiType=square;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="320" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="o0" value="" style="shape=mxgraph.archimate3.tech;techType=plateau;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="420" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o1" value="" style="shape=mxgraph.archimate3.gap;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="420" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o2" value="" style="shape=mxgraph.archimate3.location;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="420" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o3" value="" style="shape=mxgraph.archimate3.businessObject;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="420" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o4" value="" style="shape=mxgraph.archimate3.contract;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="420" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o5" value="" style="shape=mxgraph.archimate3.product;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="420" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o6" value="" style="shape=mxgraph.archimate3.representation;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="420" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o7" value="" style="shape=mxgraph.archimate3.component;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="720" y="420" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o8" value="" style="shape=mxgraph.archimate3.equipment;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="490" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o9" value="" style="shape=mxgraph.archimate3.locationIcon;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="490" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o10" value="" style="shape=mxgraph.archimate3.outcome;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="490" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o11" value="" style="shape=mxgraph.archimate3.workPackage;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="490" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o12" value="" style="shape=mxgraph.archimate.application;appType=node;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="490" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o13" value="" style="shape=mxgraph.archimate.business;busType=service;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="490" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o14" value="" style="shape=mxgraph.archimate.motiv;motivType=goal;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="490" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o15" value="" style="shape=mxgraph.archimate.tech;techType=device;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="720" y="490" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o16" value="" style="shape=mxgraph.archimate4.element;appType=serv;archiType=rounded;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="560" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="o17" value="" style="shape=mxgraph.archimate4.element;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="560" width="90" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

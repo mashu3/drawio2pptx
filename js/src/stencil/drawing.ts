@@ -123,6 +123,9 @@ interface PaintState {
   strokeAlpha: number;
 }
 
+/** Stencils that are part of another one. */
+export type Icons = ReadonlyMap<string, Element>;
+
 /** Runs the drawing instructions of one stencil. */
 class StencilPainter {
   readonly parts: VectorPart[] = [];
@@ -138,6 +141,7 @@ class StencilPainter {
 
   constructor(
     stencil: Element, private readonly style: StyleValues, [x, y, w, h]: Bounds, fill: Color, stroke: Color,
+    private readonly icons: Icons,
   ) {
     this.angle = lookup({ south: 90, west: 180, north: 270 }, style.direction ?? "") ?? 0;
     this.center = [x + w / 2, y + h / 2];
@@ -177,6 +181,7 @@ class StencilPainter {
         break;
       }
       case "ellipse": this.commands = ellipseCommands(...this.boundsOf(element)); break;
+      case "include-shape": this.include(element); break;
       case "fill": this.finish(true, false); break;
       case "stroke": this.finish(false, true); break;
       case "fillstroke": this.finish(true, true); break;
@@ -191,6 +196,23 @@ class StencilPainter {
       case "alpha": state.alpha = numberOf(element, "alpha", 1); break;
       case "fillalpha": state.fillAlpha = numberOf(element, "alpha", 1); break;
       case "strokealpha": state.strokeAlpha = numberOf(element, "alpha", 1); break;
+    }
+  }
+
+  /** Draw another stencil with the current colors. */
+  private include(element: Element): void {
+    const stencil = this.icons.get(attribute(element, "name"));
+    if (!stencil) return;
+    const { direction: _, ...style } = this.style;
+    const painter = new StencilPainter(stencil, style, this.boundsOf(element), null, null, this.icons);
+    const isInherited = stencil.getAttribute("strokewidth") === "inherit";
+    painter.state = { ...this.state, strokeWidth: isInherited ? this.state.strokeWidth : painter.state.strokeWidth };
+    painter.paint(findChildren(stencil, "background")[0]);
+    painter.paint(findChildren(stencil, "foreground")[0]);
+    for (const part of painter.parts) {
+      part.commands = this.rotate(part.commands);
+      if (element.hasAttribute("strokewidth")) part.stroke_width = numberOf(element, "strokewidth", 1);
+      this.parts.push(part);
     }
   }
 
@@ -297,8 +319,9 @@ class StencilPainter {
 /** Draw a stencil into the given bounds. */
 export function drawStencil(
   stencil: Element, style: StyleValues, bounds: Bounds, fill: Color = SHAPE_FILL, stroke: Color = SHAPE_STROKE,
+  icons: Icons = new Map(),
 ): VectorPart[] {
-  const painter = new StencilPainter(stencil, style, bounds, fill, stroke);
+  const painter = new StencilPainter(stencil, style, bounds, fill, stroke, icons);
   painter.paint(findChildren(stencil, "background")[0]);
   painter.paint(findChildren(stencil, "foreground")[0]);
   return merge(painter.parts, bounds);

@@ -1,0 +1,1023 @@
+{
+  "mxgraph.basic.rect": {
+    "style": {
+      "size": 10, "indent": 2, "double": "rectOutline=double", "frame": "rectOutline=frame",
+      "allr": "rectStyle=rounded", "alls": "rectStyle=snip", "alli": "rectStyle=invRound",
+      "allf": "rectStyle=fold", "notop": "top=0", "noright": "right=0", "nobottom": "bottom=0", "noleft": "left=0",
+      "tlr": "topLeftStyle=rounded", "tli": "topLeftStyle=invRound", "tlf": "topLeftStyle=fold",
+      "tlq": "topLeftStyle=square", "tls": "topLeftStyle=snip", "trr": "topRightStyle=rounded",
+      "tri": "topRightStyle=invRound", "trf": "topRightStyle=fold", "trq": "topRightStyle=square",
+      "trs": "topRightStyle=snip", "brr": "bottomRightStyle=rounded", "bri": "bottomRightStyle=invRound",
+      "brf": "bottomRightStyle=fold", "brq": "bottomRightStyle=square", "brs": "bottomRightStyle=snip",
+      "blr": "bottomLeftStyle=rounded", "bli": "bottomLeftStyle=invRound", "blf": "bottomLeftStyle=fold",
+      "blq": "bottomLeftStyle=square", "bls": "bottomLeftStyle=snip"
+    },
+    "let": {
+      "s": "min(size, min(w, h)/2)", "i": "min(indent, min(w, h)/2)", "tlu": "1-min(1, tlq+tlr+tls+tli+tlf)",
+      "tlR": "tlr+tlu*allr", "tlI": "tli+tlu*alli", "tlF": "tlf+tlu*allf",
+      "tl": "s*(1-notop)*(1-noleft)*min(1, tlR+tlI+tlF+tls+tlu*alls)",
+      "tln": "if(tl, if(tlR, max(tl-i, 0), if(tlI, sqrt(s*s+2*s*i)-i, max(tl-.586*i, 0))), 0)",
+      "tru": "1-min(1, trq+trr+trs+tri+trf)", "trR": "trr+tru*allr", "trI": "tri+tru*alli", "trF": "trf+tru*allf",
+      "tr": "s*(1-notop)*(1-noright)*min(1, trR+trI+trF+trs+tru*alls)",
+      "trn": "if(tr, if(trR, max(tr-i, 0), if(trI, sqrt(s*s+2*s*i)-i, max(tr-.586*i, 0))), 0)",
+      "bru": "1-min(1, brq+brr+brs+bri+brf)", "brR": "brr+bru*allr", "brI": "bri+bru*alli", "brF": "brf+bru*allf",
+      "br": "s*(1-nobottom)*(1-noright)*min(1, brR+brI+brF+brs+bru*alls)",
+      "brn": "if(br, if(brR, max(br-i, 0), if(brI, sqrt(s*s+2*s*i)-i, max(br-.586*i, 0))), 0)",
+      "blu": "1-min(1, blq+blr+bls+bli+blf)", "blR": "blr+blu*allr", "blI": "bli+blu*alli", "blF": "blf+blu*allf",
+      "bl": "s*(1-nobottom)*(1-noleft)*min(1, blR+blI+blF+bls+blu*alls)",
+      "bln": "if(bl, if(blR, max(bl-i, 0), if(blI, sqrt(s*s+2*s*i)-i, max(bl-.586*i, 0))), 0)",
+      "open": "max(max(notop, noright), max(nobottom, noleft))"
+    },
+    "draw": [
+      "if frame",
+      "M 0 tl if tlR A tl tl 0 1 tl 0 else if tlI A s s 0 0 tl 0 else L tl 0 end end L w-tr 0 if trR A tr tr 0 1",
+      "w tr else if trI A s s 0 0 w tr else L w tr end end",
+      "L w h-br if brR A br br 0 1 w-br h else if brI A s s 0 0 w-br h else L w-br h end end L bl h if blR A bl",
+      "bl 0 1 0 h-bl else if blI A s s 0 0 0 h-bl else L 0 h-bl end end Z",
+      "M i+tln i if tlR A tln tln 0 0 i i+tln else if tlI A s+i s+i 0 1 i i+tln else L i i+tln end end L i",
+      "h-i-bln if blR A bln bln 0 0 i+bln h-i else if blI A s+i s+i 0 1 i+bln h-i else L i+bln h-i end end",
+      "L w-i-brn h-i if brR A brn brn 0 0 w-i h-i-brn else if brI A s+i s+i 0 1 w-i h-i-brn else L w-i h-i-brn",
+      "end end L w-i i+trn if trR A trn trn 0 0 w-i-trn i else if trI A s+i s+i 0 1 w-i-trn i else L w-i-trn i",
+      "end end Z",
+      "FS else",
+      "M 0 tl if tlR A tl tl 0 1 tl 0 else if tlI A s s 0 0 tl 0 else L tl 0 end end L w-tr 0 if trR A tr tr 0 1",
+      "w tr else if trI A s s 0 0 w tr else L w tr end end",
+      "L w h-br if brR A br br 0 1 w-br h else if brI A s s 0 0 w-br h else L w-br h end end L bl h if blR A bl",
+      "bl 0 1 0 h-bl else if blI A s s 0 0 0 h-bl else L 0 h-bl end end Z",
+      "if open F",
+      "if 1-notop if noleft M tl 0 else M 0 tl if tlR A tl tl 0 1 tl 0 else if tlI A s s 0 0 tl 0 else L tl 0",
+      "end end end L w-tr 0 S end",
+      "if 1-noright if notop M w tr else M w-tr 0 if trR A tr tr 0 1 w tr else if trI A s s 0 0 w tr else L w tr",
+      "end end end L w h-br S end",
+      "if 1-nobottom if noright M w-br h else M w h-br if brR A br br 0 1 w-br h else if brI A s s 0 0 w-br h",
+      "else L w-br h end end end L bl h S end",
+      "if 1-noleft if nobottom M 0 h-bl else M bl h if blR A bl bl 0 1 0 h-bl else if blI A s s 0 0 0 h-bl else",
+      "L 0 h-bl end end end L 0 tl S end",
+      "else FS end",
+      "if double",
+      "M i i+tln if tlR A tln tln 0 1 i+tln i else if tlI A s+i s+i 0 0 i+tln i else L i+tln i end end L w-i-trn",
+      "i if trR A trn trn 0 1 w-i i+trn else if trI A s+i s+i 0 0 w-i i+trn else L w-i i+trn end end",
+      "L w-i h-i-brn if brR A brn brn 0 1 w-i-brn h-i else if brI A s+i s+i 0 0 w-i-brn h-i else L w-i-brn h-i",
+      "end end L i+bln h-i if blR A bln bln 0 1 i h-i-bln else if blI A s+i s+i 0 0 i h-i-bln else L i h-i-bln",
+      "end end Z",
+      "S end end",
+      "if tlF M tl 0 L tl tl L 0 tl S end if trF M w-tr 0 L w-tr tr L w tr S end",
+      "if brF M w-br h L w-br h-br L w h-br S end if blF M bl h L bl h-bl L 0 h-bl S end"
+    ]
+  },
+  "mxgraph.bpmn.conversation": {
+    "style": {"call": "bpmnConversationType=call", "isLoopSub": 0},
+    "draw": [
+      "save if call width 4*strokeWidth end M 0 h/2 L w/4 0 L .75*w 0 L w h/2 L .75*w h L w/4 h Z FS restore",
+      "if isLoopSub USE bpmn.plus w/2-7 h-14 14 14 end"
+    ]
+  },
+  "mxgraph.bpmn.conversation2": "mxgraph.bpmn.conversation",
+  "bpmn.plus": {"draw": "R 0 0 w h S M .286*w h/2 L .714*w h/2 M w/2 .286*h L w/2 .714*h S"},
+  "bpmn.parallel": {"draw": "M .2*w 0 L .2*w h M w/2 0 L w/2 h M .8*w 0 L .8*w h S"},
+  "bpmn.sequential": {"draw": "M 0 .2*h L w .2*h M 0 h/2 L w h/2 M 0 .8*h L w .8*h S"},
+  "mxgraph.bpmn.sendmarker": {"draw": "R 0 0 w h FS M 0 0 L w/2 h/2 L w 0 S"},
+  "mxgraph.bpmn.data": {
+    "style": {"input": "bpmnTransferType=input", "output": "bpmnTransferType=output", "isCollection": 0},
+    "draw": [
+      "USE note 0 0 w h if input+output M 3 6.6 L 10.7 6.6 L 10.7 3 L 17 9 L 10.7 15 L 10.7 11.4 L 3 11.4 Z",
+      "if output save fillcolor stroke FS restore else S end end",
+      "if isCollection USE bpmn.parallel w/2-6 h-12 12 12 end"
+    ]
+  },
+  "mxgraph.bpmn.data2": "mxgraph.bpmn.data",
+  "mxgraph.bpmn.task": {
+    "style": {
+      "transaction": "bpmnShapeType=transaction", "sub": "bpmnShapeType=subprocess", "call": "bpmnShapeType=call",
+      "indent": 3, "size": 10, "round": "rectStyle=rounded", "isLoopStandard": 0, "isLoopMultiParallel": 0,
+      "isLoopMultiSeq": 0, "isLoopComp": 0, "isLoopSub": 0, "isAdHoc": 0, "isservice": "taskMarker=service",
+      "issend": "taskMarker=send", "isreceive": "taskMarker=receive", "isuser": "taskMarker=user",
+      "ismanual": "taskMarker=manual", "isbusinessRule": "taskMarker=businessRule", "isscript": "taskMarker=script"
+    },
+    "let": {
+      "o": "0", "y": "h-14-o-if(transaction, indent, 0)",
+      "x0": "w/2-7*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub+isAdHoc)",
+      "x1": "w/2-7*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub+isAdHoc)+14*(isLoopStandard)",
+      "x2": "w/2-7*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub+isAdHoc)+14*(isLoopStandard+isLoopMultiParallel)",
+      "x3": "w/2-7*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub+isAdHoc)+14*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq)",
+      "x4": "w/2-7*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub+isAdHoc)+14*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp)",
+      "x5": "w/2-7*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub+isAdHoc)+14*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub)"
+    },
+    "draw": [
+      "save if call width 4 end if sub dash 1 end USE mxgraph.basic.rect 0 0 w h",
+      "if transaction RR 3 3 w-6 h-6 if(round,max(size-3,0),0) S end restore",
+      "save dash 0",
+      "if isLoopStandard ICON mxgraph.bpmn.loop x0+1 y+1 12 12 end",
+      "if isLoopMultiParallel USE bpmn.parallel x1+1 y+1 12 12 end",
+      "if isLoopMultiSeq USE bpmn.sequential x2+1 y+1 12 12 end",
+      "if isLoopComp ICON mxgraph.bpmn.compensation x3 y+1 14 12 end",
+      "if isLoopSub USE bpmn.plus x4 y 14 14 end",
+      "if isAdHoc save fillcolor stroke strokecolor none ICON mxgraph.bpmn.ad_hoc x5+1 y+4 12 6 restore end",
+      "if isservice ICON mxgraph.bpmn.service_task o+2 o+2 16 16 end",
+      "if issend save strokecolor fill fillcolor stroke USE mxgraph.bpmn.sendmarker o+4 o+4 18 13 restore end",
+      "if isreceive USE mxgraph.bpmn.sendmarker o+4 o+4 18 13 end",
+      "if isuser ICON mxgraph.bpmn.user_task o+2 o+2 16 16 end",
+      "if ismanual ICON mxgraph.bpmn.manual_task o+3 o+3 18 14 end",
+      "if isbusinessRule ICON mxgraph.bpmn.business_rule_task o+4 o+4 18 14 end",
+      "if isscript ICON mxgraph.bpmn.script_task o+3 o+3 19 18 end",
+      "restore"
+    ]
+  },
+  "mxgraph.bpmn.task2": {
+    "style": {
+      "transaction": "bpmnShapeType=transaction", "sub": "bpmnShapeType=subprocess", "call": "bpmnShapeType=call",
+      "indent": 3, "size": 10, "round": "rectStyle=rounded", "isLoopStandard": 0, "isLoopMultiParallel": 0,
+      "isLoopMultiSeq": 0, "isLoopComp": 0, "isLoopSub": 0, "isAdHoc": 0, "isservice": "taskMarker=service",
+      "issend": "taskMarker=send", "isreceive": "taskMarker=receive", "isuser": "taskMarker=user",
+      "ismanual": "taskMarker=manual", "isbusinessRule": "taskMarker=businessRule", "isscript": "taskMarker=script"
+    },
+    "let": {
+      "o": "if(call, 2, .5)*strokeWidth", "y": "h-14-o-if(transaction, indent, 0)",
+      "x0": "w/2-7*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub+isAdHoc)",
+      "x1": "w/2-7*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub+isAdHoc)+14*(isLoopStandard)",
+      "x2": "w/2-7*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub+isAdHoc)+14*(isLoopStandard+isLoopMultiParallel)",
+      "x3": "w/2-7*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub+isAdHoc)+14*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq)",
+      "x4": "w/2-7*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub+isAdHoc)+14*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp)",
+      "x5": "w/2-7*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub+isAdHoc)+14*(isLoopStandard+isLoopMultiParallel+isLoopMultiSeq+isLoopComp+isLoopSub)"
+    },
+    "draw": [
+      "save if call width 4*strokeWidth end if sub dash 1 end USE mxgraph.basic.rect 0 0 w h",
+      "if transaction RR 3 3 w-6 h-6 if(round,max(size-3,0),0) S end restore",
+      "save dash 0 width 1",
+      "if isLoopStandard ICON1 mxgraph.bpmn.loop x0+1 y+1 12 12 end",
+      "if isLoopMultiParallel USE bpmn.parallel x1+1 y+1 12 12 end",
+      "if isLoopMultiSeq USE bpmn.sequential x2+1 y+1 12 12 end",
+      "if isLoopComp ICON1 mxgraph.bpmn.compensation x3 y+1 14 12 end",
+      "if isLoopSub USE bpmn.plus x4 y 14 14 end",
+      "if isAdHoc save fillcolor stroke strokecolor none ICON mxgraph.bpmn.ad_hoc x5+1 y+4 12 6 restore end",
+      "if isservice ICON1 mxgraph.bpmn.service_task o+2 o+2 16 16 end",
+      "if issend save strokecolor fill fillcolor stroke USE mxgraph.bpmn.sendmarker o+4 o+4 18 13 restore end",
+      "if isreceive USE mxgraph.bpmn.sendmarker o+4 o+4 18 13 end",
+      "if isuser ICON1 mxgraph.bpmn.user_task o+2 o+2 16 16 end",
+      "if ismanual ICON1 mxgraph.bpmn.manual_task o+3 o+3 18 14 end",
+      "if isbusinessRule ICON1 mxgraph.bpmn.business_rule_task o+4 o+4 18 14 end",
+      "if isscript ICON1 mxgraph.bpmn.script_task o+3 o+3 19 18 end",
+      "restore"
+    ]
+  },
+  "mxgraph.c4.person": {
+    "let": {"d": "min(w/2, h/3)", "r": "d/2"},
+    "draw": [
+      "E w/2-d/2 0 d d FS",
+      "M 0 .8*d+r A r r 0 1 r .8*d L w-r .8*d A r r 0 1 w .8*d+r L w h-r A r r 0 1 w-r h L r h A r r 0 1 0 h-r Z",
+      "FS",
+      "E w/2-d/2 0 d d FS"
+    ],
+    "label": ".8*d 0 0 0"
+  },
+  "mxgraph.c4.person2": {
+    "let": {"d": ".45*min(w, h)", "r": "d/2"},
+    "draw": [
+      "E w/2-d/2 0 d d FS",
+      "M 0 .8*d+r A r r 0 1 r .8*d L w-r .8*d A r r 0 1 w .8*d+r L w h-r A r r 0 1 w-r h L r h A r r 0 1 0 h-r Z",
+      "FS",
+      "E w/2-d/2 0 d d FS"
+    ],
+    "label": ".8*d 0 0 0"
+  },
+  "mxgraph.c4.webbrowsercontainer": {
+    "draw": [
+      "RR 0 0 w h 8 FS if (w>61)*(h>39) fillcolor #23A2D9",
+      "RR 5 5 w-61 12 3 F RR w-51 5 12 12 3 F RR w-34 5 12 12 3 F RR w-17 5 12 12 3 F RR 5 22 w-10 h-27 8 F",
+      "end"
+    ]
+  },
+  "mxgraph.c4.webbrowsercontainer2": {
+    "draw": [
+      "strokecolor strokeColor2:#0E7DAD save fillcolor stroke RR 0 0 w h 8 FS restore if (w>61)*(h>39)",
+      "RR 5 5 w-61 12 3 F RR w-51 5 12 12 3 F RR w-34 5 12 12 3 F RR w-17 5 12 12 3 F RR 5 22 w-10 h-27 8 F",
+      "end"
+    ]
+  },
+  "mxgraph.c4.mobiledevicecontainer": {
+    "let": {"up": "h>w", "x": "if(up, 8, 24)", "y": "if(up, 24, 8)"},
+    "draw": [
+      "strokecolor strokeColor2:#0E7DAD save fillcolor stroke RR 0 0 w h 12 FS restore if (w>2*x+24)*(h>2*y+24)",
+      "RR x y w-2*x h-2*y 4 F",
+      "if up RR w/2-12 10 24 4 2 F E w/2-5 h-17 10 10 F else RR 10 h/2-12 4 24 2 F E w-17 h/2-5 10 10 F end end"
+    ],
+    "bounded": "y x y x"
+  },
+  "mxgraph.dfd.archive": {"draw": "M 0 0 L w 0 L w/2 h Z FS M .1*w .2*h L .9*w .2*h S"},
+  "mxgraph.dfd.check2": {
+    "let": {"d": "min(w, h)/2"},
+    "draw": "M 0 h/2 L d 0 L w-d 0 L w h/2 L w-d h L d h Z FS M w-d 0 L w-2*d h/2 L w-d h S"
+  },
+  "mxgraph.dfd.datastoreid": {"let": {"d": "min(30, w)"}, "draw": "M w h L 0 h L 0 0 L w 0 FS M d 0 L d h S"},
+  "mxgraph.dfd.externalentity": {
+    "draw": [
+      "M 0 0 L w-10 0 L w 10 L w h L 10 h L 0 h-10 Z F SHADE .5 M 0 0 L w-10 0 L w 10 L 10 10 L 10 h L 0 h-10 Z",
+      "F end M 0 0 L w-10 0 L w 10 L w h L 10 h L 0 h-10 Z M 10 h L 10 10 L w 10 M 0 0 L 10 10 S"
+    ]
+  },
+  "mxgraph.dfd.loop": {
+    "let": {"d": ".8*min(w, h)"},
+    "draw": "M w-d/4 0 A d d 0 1 w-d/4 h L d/4 h A d d 0 1 d/4 0 Z FS"
+  },
+  "mxgraph.dfd.start": {"let": {"d": "min(w, h)/2"}, "draw": "RR 0 h/2-d w 2*d d FS"},
+  "mxgraph.er.rrect": {"style": {"rSize": 10}, "draw": "RR 0 0 w h rSize FS"},
+  "mxgraph.eip.messagechannel": {
+    "let": {"y": "h/2"},
+    "draw": [
+      "save fillcolor channelColor2:#B3B3B3 M 8 y+10 A 12 12 0 1 8 y-10 L w-8 y-10 A 12 12 0 1 w-8 y+10 Z FS",
+      "fillcolor channelColor1:#E6E6E6 M w-8 y-10 A 12 12 0 1 w-8 y+10 A 12 12 0 1 w-8 y-10 Z FS restore"
+    ]
+  },
+  "mxgraph.eip.datachannel": {
+    "let": {"y": "h/2"},
+    "draw": [
+      "save fillcolor channelColor2:#B3B3B3 M 8 y+10 A 12 12 0 1 8 y-10 L w-8 y-10 A 12 12 0 1 w-8 y+10 Z FS",
+      "fillcolor channelColor1:#E6E6E6 M w-8 y-10 A 12 12 0 1 w-8 y+10 A 12 12 0 1 w-8 y-10 Z FS restore",
+      "save width 1 fillcolor markerColor:#FFFBC0",
+      "if 44<w R 20 y-5 10 10 FS end",
+      "if 64<w R 40 y-5 10 10 FS end",
+      "if 84<w R 60 y-5 10 10 FS end",
+      "if 104<w R 80 y-5 10 10 FS end",
+      "if 124<w R 100 y-5 10 10 FS end",
+      "if 144<w R 120 y-5 10 10 FS end",
+      "if 164<w R 140 y-5 10 10 FS end",
+      "if 184<w R 160 y-5 10 10 FS end",
+      "if 204<w R 180 y-5 10 10 FS end",
+      "if 224<w R 200 y-5 10 10 FS end",
+      "if 244<w R 220 y-5 10 10 FS end",
+      "if 264<w R 240 y-5 10 10 FS end",
+      "if 284<w R 260 y-5 10 10 FS end",
+      "if 304<w R 280 y-5 10 10 FS end",
+      "if 324<w R 300 y-5 10 10 FS end",
+      "if 344<w R 320 y-5 10 10 FS end",
+      "if 364<w R 340 y-5 10 10 FS end",
+      "if 384<w R 360 y-5 10 10 FS end",
+      "if 404<w R 380 y-5 10 10 FS end",
+      "if 424<w R 400 y-5 10 10 FS end",
+      "restore"
+    ]
+  },
+  "mxgraph.eip.deadletterchannel": {
+    "let": {"y": "h/2"},
+    "draw": [
+      "save fillcolor channelColor2:#B3B3B3 M 8 y+10 A 12 12 0 1 8 y-10 L w-8 y-10 A 12 12 0 1 w-8 y+10 Z FS",
+      "fillcolor channelColor1:#E6E6E6 M w-8 y-10 A 12 12 0 1 w-8 y+10 A 12 12 0 1 w-8 y-10 Z FS restore",
+      "fillcolor markerColor:#FF0000 width 1 M w/2-6 y-3 L w/2-3 y-6 L w/2+3 y-6 L w/2+6 y-3 L w/2+6 y+3 L w/2+3",
+      "y+6 L w/2-3 y+6 L w/2-6 y+3 Z FS width 2 strokecolor markerIconColor:#FFFFFF M w/2-4 y L w/2+4 y S"
+    ]
+  },
+  "mxgraph.eip.invalidmessagechannel": {
+    "let": {"y": "h/2"},
+    "draw": [
+      "save fillcolor channelColor2:#B3B3B3 M 8 y+10 A 12 12 0 1 8 y-10 L w-8 y-10 A 12 12 0 1 w-8 y+10 Z FS",
+      "fillcolor channelColor1:#E6E6E6 M w-8 y-10 A 12 12 0 1 w-8 y+10 A 12 12 0 1 w-8 y-10 Z FS restore",
+      "fillcolor markerColor:#FFE040 width 1 M w/2-6 y+5 L w/2 y-5 L w/2+6 y+5 Z FS M w/2 y-2 L w/2 y+2 M w/2",
+      "y+3 L w/2 y+4 S"
+    ]
+  },
+  "mxgraph.eip.messexp": {"draw": "E 0 0 w h S strokecolor handsColor:#808080 M w/2 .1*h L w/2 h/2 L .6*w .8*h S"},
+  "mxgraph.eip.retaddr": {
+    "draw": [
+      "R 0 0 w h FS width 2 M .05*w .11*h L .25*w .11*h M .05*w .18*h L .25*w .18*h M .05*w .25*h L .25*w .25*h",
+      "M .3*w .63*h L .8*w .63*h M .3*w .72*h L .8*w .72*h M .3*w .8*h L .8*w .8*h S fillcolor",
+      "stampColor:#EDEDED R .8*w .1*h .12*w .19*h FS"
+    ]
+  },
+  "mxgraph.archimate3.component": {"draw": "R w/4 0 .75*w h FS R 0 h/4 w/2 .15*h FS R 0 .6*h w/2 .15*h FS"},
+  "mxgraph.archimate3.collaboration": {"draw": "E 0 0 .6*w h FS E .4*w 0 .6*w h FS"},
+  "mxgraph.archimate3.interface": {"draw": "E w/2 0 w/2 h FS M 0 h/2 L w/2 h/2 S"},
+  "mxgraph.archimate3.interface2": {"draw": "M 0 h/2 L .6*w h/2 M w 0 A .4*w h/2 0 0 w h S"},
+  "mxgraph.archimate3.contractsmall": {"draw": "R 0 0 w h FS M 0 .2*h L w .2*h M 0 .8*h L w .8*h S"},
+  "mxgraph.archimate3.representationsmall": {
+    "draw": "M 0 0 L w 0 L w .85*h A .35*w .35*h 0 0 w/2 .85*h A .35*w .35*h 0 1 0 .85*h Z FS M 0 .2*h L w .2*h S"
+  },
+  "mxgraph.archimate3.passive": {"draw": "R 0 0 w h FS M 0 .2*h L w .2*h S"},
+  "mxgraph.archimate3.plateau": {
+    "draw": "save fillcolor stroke R .4*w 0 .6*w .2*h F R .2*w .4*h .6*w .2*h F R 0 .8*h .6*w .2*h F restore"
+  },
+  "mxgraph.archimate3.productsmall": {"draw": "R 0 0 w h FS M 0 .2*h L w/2 .2*h L w/2 0 S"},
+  "mxgraph.archimate3.process": {"draw": "M 0 .3*h L .6*w .3*h L .6*w 0 L w h/2 L .6*w h L .6*w .7*h L 0 .7*h Z FS"},
+  "mxgraph.archimate3.driver": {
+    "draw": [
+      "M 0 h/2 L w h/2 M w/2 0 L w/2 h M .145*w .145*h L .855*w .855*h M .145*w .855*h L .855*w .145*h S save",
+      "fillcolor stroke E .35*w .35*h .3*w .3*h FS width 2 E .1*w .1*h .8*w .8*h S restore"
+    ]
+  },
+  "mxgraph.archimate3.assess": {"draw": "E .2*w 0 .8*w .8*h FS M 0 h L .32*w .68*h S"},
+  "mxgraph.archimate3.goal": {
+    "draw": "E 0 0 w h FS E .15*w .15*h .7*w .7*h S save fillcolor stroke E .3*w .3*h .4*w .4*h FS restore"
+  },
+  "mxgraph.archimate3.outcome": {
+    "draw": [
+      "E 0 .2*w .8*w .8*h FS E .15*w .35*w w/2 h/2 S E .3*w w/2 .2*w .2*h S save width 3*strokeWidth M .4*w .6*h",
+      "L .9*w .1*h M .42*w .4*h L .4*w .6*h L .6*w .58*h M .8*w 0 L .75*w h/4 L w .2*h S restore"
+    ]
+  },
+  "mxgraph.archimate3.principle": {
+    "draw": [
+      "M .05*w .05*h A 2.3*w 2.3*h 0 1 .95*w .05*h A 2.3*w 2.3*h 0 1 .95*w .95*h A 2.3*w 2.3*h 0 1 .05*w .95*h A",
+      "2.3*w 2.3*h 0 1 .05*w .05*h Z FS save fillcolor stroke M .45*w .7*h L .42*w .15*h L .58*w .15*h L .55*w",
+      ".7*h Z F R .45*w .75*h .1*w .1*h F restore"
+    ]
+  },
+  "mxgraph.archimate3.facility": {
+    "draw": [
+      "M 0 h L 0 0 L .13*w 0 L .13*w .7*h L .42*w .55*h L .42*w .7*h L .71*w .55*h L .71*w .7*h L w .55*h L w h",
+      "Z FS"
+    ]
+  },
+  "mxgraph.archimate3.function": {"draw": "M w/2 0 L w .2*h L w h L w/2 .8*h L 0 h L 0 .2*h Z FS"},
+  "mxgraph.archimate3.grouping": {"draw": "R 0 .3*h w .7*h FS M 0 .3*h L 0 0 L .75*w 0 L .75*w .3*h FS"},
+  "mxgraph.archimate3.interaction": {
+    "draw": "M .55*w 0 A .45*w h/2 0 1 .55*w h Z M .45*w 0 A .45*w h/2 0 0 .45*w h Z FS"
+  },
+  "mxgraph.archimate3.material": {
+    "draw": [
+      "M 0 h/2 L w/4 0 L .75*w 0 L w h/2 L .75*w h L w/4 h Z FS M .15*w h/2 L .31*w .2*h M .69*w .2*h L .85*w",
+      "h/2 M .68*w .8*h L .32*w .8*h S"
+    ]
+  },
+  "mxgraph.archimate3.locationicon": {
+    "draw": [
+      "M w/2 h Q w/2 .8*h .2*w .6*h Q 3 .5*h 3 .3*h A w/2-3 .3*h 0 1 w-3 .3*h Q w-3 .5*h .8*w .6*h Q w/2 .8*h",
+      "w/2 h Z FS"
+    ]
+  },
+  "mxgraph.archimate3.service": {
+    "let": {"a": "max(w-h/2, w/2)", "b": "min(h, w)/2"},
+    "draw": "M a 0 A h/2 h/2 0 1 a h L b h A h/2 h/2 0 1 b 0 Z FS"
+  },
+  "mxgraph.archimate3.requirement": {"draw": "M w/4 0 L w 0 L .75*w h L 0 h Z FS"},
+  "mxgraph.archimate3.constraint": {"draw": "M w/4 0 L w 0 L .75*w h L 0 h Z FS M .45*w 0 L .2*w h S"},
+  "mxgraph.archimate3.equipment": {
+    "draw": [
+      "M 0.674*w 0.061*h L 0.683*w -0.007*h L 0.767*w -0.007*h L 0.776*w 0.061*h L 0.829*w 0.083*h L 0.884*w",
+      "0.042*h L 0.943*w 0.101*h L 0.902*w 0.156*h L 0.924*w 0.209*h L 0.992*w 0.218*h L 0.992*w 0.302*h L",
+      "0.924*w 0.311*h L 0.902*w 0.364*h L 0.943*w 0.419*h L 0.884*w 0.478*h L 0.829*w 0.437*h L 0.776*w 0.459*h",
+      "L 0.767*w 0.527*h L 0.683*w 0.527*h L 0.674*w 0.459*h L 0.621*w 0.437*h L 0.566*w 0.478*h L 0.507*w",
+      "0.419*h L 0.548*w 0.364*h L 0.526*w 0.311*h L 0.458*w 0.302*h L 0.458*w 0.218*h L 0.526*w 0.209*h L",
+      "0.548*w 0.156*h L 0.507*w 0.101*h L 0.566*w 0.042*h L 0.621*w 0.083*h Z M 0.595*w 0.26*h A 0.13*w 0.13*h",
+      "0 0 0.855*w 0.26*h A 0.13*w 0.13*h 0 0 0.595*w 0.26*h Z FS",
+      "M 0.29*w 0.411*h L 0.301*w 0.324*h L 0.409*w 0.324*h L 0.42*w 0.411*h L 0.488*w 0.439*h L 0.558*w 0.386*h",
+      "L 0.634*w 0.462*h L 0.581*w 0.532*h L 0.609*w 0.6*h L 0.696*w 0.611*h L 0.696*w 0.719*h L 0.609*w 0.73*h",
+      "L 0.581*w 0.798*h L 0.634*w 0.868*h L 0.558*w 0.944*h L 0.488*w 0.891*h L 0.42*w 0.919*h L 0.409*w",
+      "1.006*h L 0.301*w 1.006*h L 0.29*w 0.919*h L 0.222*w 0.891*h L 0.152*w 0.944*h L 0.076*w 0.868*h L",
+      "0.129*w 0.798*h L 0.101*w 0.73*h L 0.014*w 0.719*h L 0.014*w 0.611*h L 0.101*w 0.6*h L 0.129*w 0.532*h L",
+      "0.076*w 0.462*h L 0.152*w 0.386*h L 0.222*w 0.439*h Z M 0.19*w 0.665*h A 0.165*w 0.165*h 0 0 0.52*w",
+      "0.665*h A 0.165*w 0.165*h 0 0 0.19*w 0.665*h Z FS"
+    ]
+  },
+  "mxgraph.archimate3.event": {"draw": "M w-h/2 0 A h/2 h/2 0 1 w-h/2 h L 0 h L h/2 h/2 L 0 0 Z FS"},
+  "mxgraph.archimate3.event2": {"draw": "M w-h/2 0 A h/2 h/2 0 1 w-h/2 h L 0 h A h/2 h/2 0 0 0 0 Z FS"},
+  "mxgraph.archimate3.actor": {
+    "draw": "E .2*w 0 .6*w .3*h FS M w/2 .3*h L w/2 .75*h M 0 .45*h L w .45*h M 0 h L w/2 .75*h L w h S"
+  },
+  "mxgraph.archimate3.role": {"draw": "M .8*w 0 L .2*w 0 A .2*w h/2 0 0 .2*w h L .8*w h FS E .6*w 0 .4*w h FS"},
+  "mxgraph.archimate3.businessobject": {"draw": "R 0 0 w h FS if h>=15 M 0 15 L w 15 S end"},
+  "mxgraph.archimate3.contract": {
+    "draw": "R 0 0 w h FS if h>=15 M 0 15 L w 15 S end if h>=30 M 0 h-15 L w h-15 S end"
+  },
+  "mxgraph.archimate3.product": {"draw": "R 0 0 w h FS if h>=15 M 0 15 L .6*w 15 L .6*w 0 S end"},
+  "mxgraph.archimate3.representation": {
+    "draw": [
+      "M 0 0 L w 0 L w .85*h A .35*w .35*h 0 0 w/2 .85*h A .35*w .35*h 0 1 0 .85*h Z FS if h>=20 M 0 15 L w 15 S",
+      "end"
+    ]
+  },
+  "mxgraph.archimate3.deliverable": {
+    "draw": "M 0 0 L w 0 L w .85*h A .35*w .35*h 0 0 w/2 .85*h A .35*w .35*h 0 1 0 .85*h Z FS"
+  },
+  "mxgraph.archimate3.gapicon": {
+    "draw": "E .15*w 2 .7*w h-4 FS M 0 .35*h+.6 L w .35*h+.6 M 0 .65*h-.6 L w .65*h-.6 S"
+  },
+  "mxgraph.archimate3.distribution": {
+    "draw": [
+      "M .1*w h/4 L .9*w h/4 L w h/2 L .9*w .75*h L .1*w .75*h L 0 h/2 Z FS M .2*w 0 L 0 h/2 L .2*w h M .8*w 0 L",
+      "w h/2 L .8*w h S"
+    ]
+  },
+  "mxgraph.archimate3.resource": {
+    "draw": [
+      "RR 0 .2*h .9*w .6*h .08*w FS M .19*w .34*h L .19*w .65*h M .35*w .34*h L .35*w .65*h M .51*w .34*h L",
+      ".51*w .65*h M .9*w .4*h L w .4*h L w .6*h L .9*w .6*h S"
+    ]
+  },
+  "mxgraph.archimate3.capability": {
+    "draw": [
+      "M w 0 L w h L 0 h L 0 .67*h L .33*w .67*h L .33*w .33*h L .67*w .33*h L .67*w 0 Z FS M .67*w .33*h L w",
+      ".33*h M .33*w .67*h L w .67*h M .33*w .67*h L .33*w h M .67*w .33*h L .67*w h S"
+    ]
+  },
+  "mxgraph.archimate3.course": {
+    "draw": [
+      "E .4*w 0 .6*w .6*h FS E w/2 .1*h .4*w .4*h S save fillcolor stroke E .6*w .2*h .2*w .2*h F width",
+      "3*strokeWidth M 0 h A .7*w .7*h 0 1 .41*w .56*h M .14*w .54*h L .41*w .56*h L .3*w .78*h S restore"
+    ]
+  },
+  "mxgraph.archimate3.node": {
+    "draw": "M 0 h/4 L w/4 0 L w 0 L w .75*h L .75*w h L 0 h Z FS M 0 h/4 L .75*w h/4 L .75*w h M w 0 L .75*w h/4 S"
+  },
+  "mxgraph.archimate3.network": {
+    "draw": [
+      "M .4*w .2*h L .85*w .2*h L .6*w .8*h L .15*w .8*h Z S save fillcolor stroke E w/4 0 .3*w .4*h F E .7*w 0",
+      ".3*w .4*h F E 0 .6*h .3*w .4*h F E .45*w .6*h .3*w .4*h F restore"
+    ]
+  },
+  "mxgraph.archimate3.device": {"draw": "RR 0 0 w .88*h .1*min(w,h) FS M .1*w .88*h L 0 h L w h L .9*w .88*h FS"},
+  "mxgraph.archimate3.syssw": {"draw": "E .3*w 0 .7*w .7*h FS E 0 .02*h .98*w .98*h FS"},
+  "mxgraph.archimate3.artifact": {
+    "draw": "M 0 0 L .7*w 0 L w .22*h L w h L 0 h Z FS M .7*w 0 L .7*w .22*h L w .22*h S"
+  },
+  "mxgraph.archimate3.commnetw": {"draw": "M .2*w h L 0 h/2 L .2*w 0 M .8*w h L w h/2 L .8*w 0 M 0 h/2 L w h/2 S"},
+  "mxgraph.archimate3.path": {
+    "draw": "M .2*w h L 0 h/2 L .2*w 0 M .8*w h L w h/2 L .8*w 0 S save dash 1 M 0 h/2 L w h/2 S restore"
+  },
+  "mxgraph.archimate3.valuestream": {"draw": "M 0 0 L .75*w 0 L w h/2 L .75*w h L 0 h L w/4 h/2 Z FS"},
+  "mxgraph.archimate3.workpackage": {
+    "draw": [
+      "M .73*w .78*h L .33*w .78*h A .3*w .37*h 0 1 .33*w .04*h A .3*w .37*h 0 1 .48*w .67*h S save fillcolor",
+      "stroke M .725*w .91*h L .725*w .64*h L .915*w .775*h Z FS restore"
+    ]
+  },
+  "mxgraph.archimate3.value": {"draw": "E 0 0 w h FS"},
+  "archimate.icon.comp": {"draw": "USE mxgraph.archimate3.component 1 0 w-2 h"},
+  "archimate.icon.collab": {"draw": "USE mxgraph.archimate3.collaboration 0 3 w h-6"},
+  "archimate.icon.interface": {"draw": "USE mxgraph.archimate3.interface 0 4 w h-8"},
+  "archimate.icon.interface2": {"draw": "USE mxgraph.archimate3.interface2 0 1 w h-2"},
+  "archimate.icon.facility": {"draw": "USE mxgraph.archimate3.facility 0 0 w h"},
+  "archimate.icon.func": {"draw": "USE mxgraph.archimate3.function 0 0 w h"},
+  "archimate.icon.gap": {"draw": "USE mxgraph.archimate3.gapicon 0 0 w h"},
+  "archimate.icon.interaction": {"draw": "USE mxgraph.archimate3.interaction 0 0 w h"},
+  "archimate.icon.location": {"draw": "USE mxgraph.archimate3.locationicon 0 0 w h"},
+  "archimate.icon.serv": {"draw": "USE mxgraph.archimate3.service 0 3 w h-6"},
+  "archimate.icon.equipment": {"draw": "USE mxgraph.archimate3.equipment 0 0 w h"},
+  "archimate.icon.event": {"draw": "USE mxgraph.archimate3.event 0 3 w h-6"},
+  "archimate.icon.event2": {"draw": "USE mxgraph.archimate3.event2 0 3 w h-6"},
+  "archimate.icon.node": {"draw": "USE mxgraph.archimate3.node 0 0 w h"},
+  "archimate.icon.netw": {"draw": "USE mxgraph.archimate3.network 0 2 w h-4"},
+  "archimate.icon.commpath": {"draw": "USE mxgraph.archimate3.path 0 5 w h-10"},
+  "archimate.icon.artifact": {"draw": "USE mxgraph.archimate3.artifact 2 0 w-4 h"},
+  "archimate.icon.actor": {"draw": "USE mxgraph.archimate3.actor 3 0 w-6 h"},
+  "archimate.icon.role": {"draw": "USE mxgraph.archimate3.role 0 3 w h-6"},
+  "archimate.icon.passive": {"draw": "USE mxgraph.archimate3.passive 0 3 w h-6"},
+  "archimate.icon.plateau": {"draw": "USE mxgraph.archimate3.plateau 0 2 w h-4"},
+  "archimate.icon.product": {"draw": "USE mxgraph.archimate3.productsmall 0 3 w h-6"},
+  "archimate.icon.contract": {"draw": "USE mxgraph.archimate3.contractsmall 0 3 w h-6"},
+  "archimate.icon.proc": {"draw": "USE mxgraph.archimate3.process 0 3 w h-6"},
+  "archimate.icon.deliverable": {"draw": "USE mxgraph.archimate3.deliverable 0 2 w h-4"},
+  "archimate.icon.device": {"draw": "USE mxgraph.archimate3.device 0 0 w h"},
+  "archimate.icon.driver": {"draw": "USE mxgraph.archimate3.driver 0 0 w h"},
+  "archimate.icon.assess": {"draw": "USE mxgraph.archimate3.assess 0 0 w h"},
+  "archimate.icon.goal": {"draw": "USE mxgraph.archimate3.goal 0 0 w h"},
+  "archimate.icon.grouping": {"draw": "dash 1 USE mxgraph.archimate3.grouping 0 2 w h-4"},
+  "archimate.icon.outcome": {"draw": "USE mxgraph.archimate3.outcome 0 0 w h"},
+  "archimate.icon.principle": {"draw": "USE mxgraph.archimate3.principle 0 0 w h"},
+  "archimate.icon.representation": {"draw": "USE mxgraph.archimate3.representationsmall 0 3 w h-6"},
+  "archimate.icon.requirement": {"draw": "USE mxgraph.archimate3.requirement 0 4 w h-8"},
+  "archimate.icon.constraint": {"draw": "USE mxgraph.archimate3.constraint 0 4 w h-8"},
+  "archimate.icon.material": {"draw": "USE mxgraph.archimate3.material 0 1 w h-2"},
+  "archimate.icon.distribution": {"draw": "USE mxgraph.archimate3.distribution 0 4 w h-8"},
+  "archimate.icon.resource": {"draw": "USE mxgraph.archimate3.resource 0 1 w h-2"},
+  "archimate.icon.capability": {"draw": "USE mxgraph.archimate3.capability 0 0 w h"},
+  "archimate.icon.course": {"draw": "USE mxgraph.archimate3.course 0 0 w h"},
+  "archimate.icon.syssw": {"draw": "USE mxgraph.archimate3.syssw 0 0 w h"},
+  "archimate.icon.path": {"draw": "USE mxgraph.archimate3.path 0 5 w h-10"},
+  "archimate.icon.amvalue": {"draw": "USE mxgraph.archimate3.value 0 3 w h-6"},
+  "archimate.icon.valuestream": {"draw": "USE mxgraph.archimate3.valuestream 0 2 w h-4"},
+  "archimate.icon.workpackage": {"draw": "USE mxgraph.archimate3.workpackage 0 1 w h-2"},
+  "archimate.icon.meaning": {"draw": "USE cloud 0 2 w h-4"},
+  "archimate.icon.generic": {"draw": ""},
+  "archimate.icon.function": "archimate.icon.func",
+  "archimate.icon.service": "archimate.icon.serv",
+  "archimate.icon.network": "archimate.icon.netw",
+  "archimate.icon.process": "archimate.icon.proc",
+  "archimate.icon.stake": "archimate.icon.role",
+  "archimate.icon.req": "archimate.icon.requirement",
+  "archimate.icon.const": "archimate.icon.constraint",
+  "archimate.icon.princ": "archimate.icon.principle",
+  "mxgraph.archimate3.application": {
+    "style": {"round": "archiType=rounded", "oct": "archiType=oct"},
+    "draw": [
+      "if round RR 0 0 w h 10 else if oct*(w>=20)*(h>=20) M 0 10 L 10 0 L w-10 0 L w 10 L w h-10 L w-10 h L 10 h",
+      "L 0 h-10 Z else R 0 0 w h end end FS",
+      "dash 0 ICON archimate.icon.{appType|generic} w-20 5 15 15"
+    ]
+  },
+  "mxgraph.archimate4.element": "mxgraph.archimate3.application",
+  "mxgraph.archimate3.location": {"draw": "R 0 0 w h FS dash 0 USE mxgraph.archimate3.locationicon w-20 5 15 15"},
+  "mxgraph.archimate3.gap": {
+    "draw": [
+      "M 0 0 L w 0 L w .85*h A .35*w .35*h 0 0 w/2 .85*h A .35*w .35*h 0 1 0 .85*h Z FS dash 0 USE",
+      "mxgraph.archimate3.gapicon w-20 5 15 15"
+    ]
+  },
+  "mxgraph.archimate3.tech": {
+    "draw": [
+      "M 0 10 L 10 0 L w 0 L w h-10 L w-10 h L 0 h Z FS M 0 10 L w-10 10 L w-10 h M w 0 L w-10 10 S dash 0 ICON",
+      "archimate.icon.{techType|device} w-30 15 15 15"
+    ]
+  },
+  "mxgraph.archimate.application": {"draw": "R 0 0 w h FS dash 0 ICON archimate.icon.{appType|comp} w-20 5 15 15"},
+  "mxgraph.archimate.business": {
+    "draw": "RR 0 0 w h 10 FS dash 0 ICON archimate.icon.{busType|process} w-20 5 15 15"
+  },
+  "mxgraph.archimate.motiv": {
+    "draw": [
+      "M 10 0 L w-10 0 L w 10 L w h-10 L w-10 h L 10 h L 0 h-10 L 0 10 Z FS dash 0 ICON",
+      "archimate.icon.{motivType|stake} w-20 5 15 15"
+    ]
+  },
+  "mxgraph.archimate.businessobject": "mxgraph.archimate3.businessobject",
+  "mxgraph.archimate.gap": "mxgraph.archimate3.gap",
+  "mxgraph.archimate.location": "mxgraph.archimate3.location",
+  "mxgraph.archimate.product": "mxgraph.archimate3.product",
+  "mxgraph.archimate.tech": "mxgraph.archimate3.tech",
+  "mxgraph.archimate.representation": "mxgraph.archimate3.deliverable",
+  "mxgraph.sysml.package": {
+    "style": {"labelX": 90},
+    "let": {"t": "min(labelX, w)"},
+    "draw": ["R 0 0 w h FS if t>20 M 0 20 L t-10 20 L t 10 L t 0 S end"]
+  },
+  "mxgraph.sysml.package2": {
+    "style": {"labelX": 90},
+    "let": {"t": "min(labelX, w)"},
+    "draw": ["R 0 0 w h S if t>20 M 0 20 L t-10 20 L t 10 L t 0 L 0 0 Z FS end"]
+  },
+  "mxgraph.sysml.none": {"draw": ""},
+  "mxgraph.sysml.rect": {"draw": "R 0 0 w h FS"},
+  "mxgraph.sysml.port1": {"draw": "R .05*w 0 .9*w h FS"},
+  "mxgraph.sysml.port2": {"draw": "R .05*w 0 .8*w h FS"},
+  "mxgraph.sysml.port4": {"draw": "R .05*w 0 .95*w h FS"},
+  "sysml.right": {"draw": "M 0 h/2 L w h/2 M .75*w 0 L w h/2 L .75*w h S"},
+  "sysml.left": {"draw": "M 0 h/2 L w h/2 M w/4 0 L 0 h/2 L w/4 h S"},
+  "sysml.up": {"draw": "M w/2 h L w/2 0 M 0 h/4 L w/2 0 L w h/4 S"},
+  "sysml.down": {"draw": "M w/2 0 L w/2 h M 0 .75*h L w/2 h L w .75*h S"},
+  "mxgraph.sysml.port3": {
+    "draw": [
+      "R .07*w 0 .86*w h FS R 0 h/8 .14*w h/4 FS R 0 .625*h .14*w h/4 FS R .86*w .375*h .14*w h/4 FS USE",
+      "sysml.right .01*w .2*h .11*w .1*h USE sysml.left .02*w .7*h .11*w .1*h",
+      "M .955*w .45*h L .98*w h/2 L .955*w .55*h M .905*w .45*h L .88*w h/2 L .905*w .55*h S"
+    ]
+  },
+  "mxgraph.sysml.itemflow": {
+    "style": {
+      "n": "flowDir=n", "s": "flowDir=s", "west": "flowDir=w", "e": "flowDir=e", "in": "flowType=in",
+      "out": "flowType=out"
+    },
+    "draw": [
+      "if n R 0 10 w h-10 FS R w/2-10 0 20 20 FS if in USE sysml.down w/2-5 2 10 16 end if out USE sysml.up",
+      "w/2-5 2 10 16 end end",
+      "if s R 0 0 w h-10 FS R w/2-10 h-20 20 20 FS if in USE sysml.up w/2-5 h-18 10 16 end if out USE sysml.down",
+      "w/2-5 h-18 10 16 end end",
+      "if west R 10 0 w-10 h FS R 0 h/2-10 20 20 FS if in USE sysml.right 2 h/2-5 16 10 end if out USE",
+      "sysml.left 2 h/2-5 16 10 end end",
+      "if e R 0 0 w-10 h FS R w-20 h/2-10 20 20 FS if in USE sysml.left w-18 h/2-5 16 10 end if out USE",
+      "sysml.right w-18 h/2-5 16 10 end end"
+    ]
+  },
+  "mxgraph.sysml.itemflowleft": {
+    "draw": "R 10 0 w-10 h FS R 0 h/4-10 20 20 FS R 0 h/2-10 20 20 FS R 0 .75*h-10 20 20 FS"
+  },
+  "mxgraph.sysml.itemflowright": {
+    "draw": "R 0 0 w-10 h FS R w-20 h/4-10 20 20 FS R w-20 h/2-10 20 20 FS R w-20 .75*h-10 20 20 FS"
+  },
+  "mxgraph.sysml.nestedport": {
+    "draw": [
+      "R .08*w 0 .92*w h FS R .03*w .1*h .1*w .8*h FS R 0 .15*h .06*w .16*h FS R 0 .42*h .06*w .16*h FS R 0",
+      ".69*h .06*w .16*h FS"
+    ]
+  },
+  "mxgraph.sysml.paramdgm": {"draw": "RR 0 0 w h 10 FS if h>60 R 0 h/4-10 20 20 S R 0 .75*h-10 20 20 S end"},
+  "mxgraph.sysml.consprop": {"draw": "R 0 0 w h FS if h>60 R 0 50 20 20 S R 0 80 20 20 S end"},
+  "mxgraph.sysml.callbehact": {
+    "draw": [
+      "RR 0 0 w h 10 FS if (h>30)*(w>40) M w-20 h-30 L w-20 h-10 M w-30 h-10 L w-30 h-20 L w-10 h-20 L w-10 h-10",
+      "S end"
+    ]
+  },
+  "mxgraph.sysml.accevent": {"draw": "M 0 0 L w 0 L w h L 0 h L .3*h h/2 Z FS"},
+  "mxgraph.sysml.timeevent": {"draw": "M 0 0 L w 0 L 0 h L w h Z FS"},
+  "mxgraph.sysml.sendsigact": {"draw": "M 0 0 L w-.3*h 0 L w h/2 L w-.3*h h L 0 h Z FS"},
+  "mxgraph.sysml.actfinal": {"draw": "E 0 0 w h FS save fillcolor stroke E 5 5 w-10 h-10 FS restore"},
+  "mxgraph.sysml.actparamnode": {
+    "let": {"a": "max(.35*w, 70)", "b": "min(.65*w, w-10)", "t": "min(50, w)"},
+    "draw": [
+      "M a h L 10 h L 10 0 L a 0 M b h L w-10 h L w-10 0 L b 0 S if t>20 M 10 20 L t-10 20 L t 10 L t 0 L 10 0 Z",
+      "FS end R 0 .35*h-10 20 20 FS R 0 .65*h-10 20 20 FS R w-20 h/2-10 20 20 FS"
+    ]
+  },
+  "mxgraph.sysml.contoper": {
+    "let": {"t": "min(130, w)"},
+    "draw": "R 0 0 w h FS if t>20 M 0 20 L t-10 20 L t 10 L t 0 S end"
+  },
+  "mxgraph.sysml.flowfinal": {
+    "draw": "E 0 0 w h FS M .145*w .145*h L .855*w .855*h M .855*w .145*h L .145*w .855*h S"
+  },
+  "mxgraph.sysml.iscontrol": {"draw": "R 0 h/2-10 10 20 FS RR 10 0 w-20 h 10 FS R w-10 h/2-10 10 20 FS"},
+  "mxgraph.sysml.isstream": {
+    "draw": "save fillcolor stroke R 0 h/2-10 10 20 FS R w-10 h/2-10 10 20 FS restore RR 10 0 w-20 h 10 FS"
+  },
+  "mxgraph.sysml.isactstream": {
+    "let": {"t": "min(40, w)"},
+    "draw": "R 0 0 w-10 h FS if t>20 M 0 20 L t-10 20 L t 10 L t 0 L 0 0 Z FS end R w-20 h/2-10 20 20 FS"
+  },
+  "mxgraph.sysml.paramset": {
+    "draw": [
+      "R 0 h/2-28 10 56 FS RR 10 0 w-20 h 10 FS R w-10 h/2-28 10 56 FS R 4 h/2-24 6 20 FS R 4 h/2+4 6 20 FS R",
+      "w-10 h/2-24 6 20 FS R w-10 h/2+4 6 20 FS"
+    ]
+  },
+  "mxgraph.sysml.paramactset": {
+    "let": {"t": "min(50, w)"},
+    "draw": [
+      "R 10 0 w-20 h FS if t>20 M 10 20 L t-10 20 L t 10 L t 0 L 10 0 Z FS end",
+      "if h>70 R 0 h/2-28 15 56 FS R 4 h/2-24 15 20 FS R 4 h/2+4 15 20 FS R w-15 h/2-28 15 56 FS R w-19 h/2-24",
+      "15 20 FS R w-19 h/2+4 15 20 FS end"
+    ]
+  },
+  "mxgraph.sysml.probability": {
+    "draw": [
+      "RR 0 0 w-10 h 10 FS R w-10 h/4-28 10 56 FS R w-10 .75*h-28 10 56 FS R w-10 h/4-24 6 20 FS R w-10 h/4+4 6",
+      "20 FS R w-10 .75*h-24 6 20 FS R w-10 .75*h+4 6 20 FS"
+    ]
+  },
+  "mxgraph.sysml.actprob": {
+    "let": {"t": "min(40, w)"},
+    "draw": [
+      "R 0 0 w-10 h FS if t>20 M 0 20 L t-10 20 L t 10 L t 0 L 0 0 Z FS end",
+      "if h>70 R w-15 h/4-28 15 56 FS R w-19 h/4-24 15 20 FS R w-19 h/4+4 15 20 FS R w-15 .75*h-28 15 56 FS R",
+      "w-19 .75*h-24 15 20 FS R w-19 .75*h+4 15 20 FS end"
+    ]
+  },
+  "mxgraph.sysml.objflowr": {"draw": "RR 0 0 w-10 h 10 FS R w-10 h/2-10 10 20 FS"},
+  "mxgraph.sysml.objflowl": {"draw": "R 0 h/2-10 10 20 FS RR 10 0 w-10 h 10 FS"},
+  "mxgraph.sysml.actpart": {"draw": "M 0 0 L 0 h M w 0 L w h S"},
+  "mxgraph.sysml.cont": {"draw": "RR 0 0 w h min(w,h)/2 FS"},
+  "mxgraph.sysml.coregion": {
+    "let": {"d": "min(10, h)"},
+    "draw": "M 0 d L 0 0 L w 0 L w d M 0 h-d L 0 h L w h L w h-d S"
+  },
+  "mxgraph.sysml.dimension": {
+    "draw": "M 0 20 L w 20 M 10 15 L 0 20 L 10 25 M w-10 15 L w 20 L w-10 25 M 0 15 L 0 h M w 15 L w h S"
+  },
+  "mxgraph.sysml.compstate": {"draw": "RR 0 20 w h-20 10 FS R 15 0 110 20 FS"},
+  "mxgraph.sysml.region": {
+    "draw": "RR 0 20 w h-20 10 FS save width 2*strokeWidth R 15 0 50 20 FS restore dash 1 M w/2 20 L w/2 h S"
+  },
+  "mxgraph.sysml.simplestate": {"draw": "RR 0 0 w h 10 FS"},
+  "mxgraph.sysml.statemachine": {
+    "draw": "RR 0 0 w-10 h 10 FS E w-20 h/2-10 20 20 S save fillcolor stroke E w-17 h/2-7 14 14 FS restore"
+  },
+  "mxgraph.sysml.submstate": "mxgraph.sysml.statemachine",
+  "mxgraph.sysml.usecaseextpt": {"draw": "E 0 0 w h FS M .02*w .35*h L .98*w .35*h S"},
+  "mxgraph.sysml.x": {"draw": "M 0 0 L w h M 0 h L w 0 S"},
+  "mxgraph.sysml.port": {
+    "style": {
+      "isflowN": "sysMLPortType=flowN", "isflowE": "sysMLPortType=flowE", "isflowS": "sysMLPortType=flowS",
+      "isflowW": "sysMLPortType=flowW", "isdoubleH": "sysMLPortType=doubleH", "isdoubleV": "sysMLPortType=doubleV"
+    },
+    "draw": [
+      "R 0 0 w h FS",
+      "if isflowN M w/4 h/2 L w/2 h/4 L .75*w h/2 M w/2 h/4 L w/2 .75*h S end",
+      "if isflowE M w/2 h/4 L .75*w h/2 L w/2 .75*h M .75*w h/2 L w/4 h/2 S end",
+      "if isflowS M w/4 h/2 L w/2 .75*h L .75*w h/2 M w/2 .75*h L w/2 h/4 S end",
+      "if isflowW M w/2 h/4 L w/4 h/2 L w/2 .75*h M w/4 h/2 L .75*w h/2 S end",
+      "if isdoubleH M .6*w h/4 L .85*w h/2 L .6*w .75*h M .4*w h/4 L .15*w h/2 L .4*w .75*h S end",
+      "if isdoubleV M w/4 .6*h L w/2 .85*h L .75*w .6*h M w/4 .4*h L w/2 .15*h L .75*w .4*h S end"
+    ]
+  },
+  "mxgraph.networks2.icon": {
+    "style": {
+      "iw": "network2IconW|1", "ih": "network2IconH|1", "ox": "network2IconXOffset|0",
+      "oy": "network2IconYOffset|0", "framed": "network2bgFillColor=?"
+    },
+    "let": {
+      "x": "if(framed, w/7, 0)", "y": "if(framed, h/7, 0)", "a": "w-2*x", "b": "h-2*y", "p": "if(framed, iw, 1)",
+      "q": "if(framed, ih, 1)", "px": "if(framed, ox, 0)", "py": "if(framed, oy, 0)"
+    },
+    "draw": [
+      "if framed save fillcolor network2bgFillColor:none RR 0 0 w h .03571*min(w,h) F restore end",
+      "ICON {network2Icon} x+a*(1-p)/2+px*a y+b*(1-q)/2+py*b a*p b*q"
+    ]
+  },
+  "mxgraph.ibm.box": {
+    "draw": ["R 0 0 w h FS save fillcolor stroke strokecolor none ICON mxgraph.ibm.{prType}tag 0 0 25 25 restore"]
+  },
+  "mxgraph.cloudflare.card": {
+    "style": {
+      "iconSize": 40, "iconSpacing": 14, "off": "iconPosition=none", "atLeft": "iconPosition=left",
+      "corner": "iconPosition=topLeft", "center": "iconPosition=center"
+    },
+    "let": {
+      "s": "if(off, 0, min(iconSize, min(w, h)))", "x": "if(atLeft+corner, min(iconSpacing, w-s), (w-s)/2)",
+      "y": "if(atLeft+center, (h-s)/2, min(iconSpacing, h-s))"
+    },
+    "draw": [
+      "RR 0 0 w h radius FS if s>0 save dash 0 fillcolor iconColor:#F6821F strokecolor iconColor:#F6821F ICON",
+      "mxgraph.cloudflare.{cfIcon} x y s s restore end"
+    ]
+  },
+  "mxgraph.ios7ui.horlines": {"draw": "R 0 0 w h F M 0 0 L w 0 M 0 h L w h S"},
+  "mxgraph.gcp2.hexicon": {
+    "style": {
+      "isdynamic": "prType=dynamic", "ismultiple": "prType=multiple", "ishighmem": "prType=highmem",
+      "ishighcomp": "prType=highcomp", "isbackend": "prType=backend", "isinput": "prType=input"
+    },
+    "draw": [
+      "if isdynamic save alpha .5 strokecolor none ICON mxgraph.gcp2.outline_blank_2 .21*w .12*h .58*w .76*h",
+      "restore end",
+      "if ismultiple save alpha .5 strokecolor none ICON mxgraph.gcp2.outline_blank_2 .21*w .12*h .58*w .76*h",
+      "alpha .7 ICON mxgraph.gcp2.outline_blank_3 .17*w .13*h .66*w .74*h restore end",
+      "if ishighmem save alpha .5 strokecolor none ICON mxgraph.gcp2.outline_highmem 0 .56*h w .28*h restore end",
+      "if ishighcomp save alpha .5 strokecolor none ICON mxgraph.gcp2.outline_highcomp 0 .16*h w .28*h restore",
+      "end",
+      "if isbackend save fillcolor #FCC64D ICON mxgraph.gcp2.outline_blank_1 .12*w .11*h .76*w .78*h restore end",
+      "if isinput save fillcolor #A5DA40 ICON mxgraph.gcp2.outline_blank_1 .12*w .11*h .76*w .78*h restore end",
+      "strokecolor none ICON mxgraph.gcp2.{prIcon|compute_engine} .17*w .16*h .66*w .68*h"
+    ]
+  },
+  "mxgraph.cabinets.cabinet": {
+    "draw": "R 0 0 w h FS R 0 0 w 15 S M 15 15 L 15 h M w-15 15 L w-15 h S R 0 h-15 w 15 FS"
+  },
+  "mxgraph.cabinets.coverplate": {
+    "draw": "M 0 0 L w 0 L w h L 0 h Z M 10 h/2-12.5 L 10 h/2+12.5 L w-10 h/2+12.5 L w-10 h/2-12.5 Z FS"
+  },
+  "mxgraph.cabinets.dimension": "mxgraph.sysml.dimension",
+  "mxgraph.cabinets.dimensionbottom": {
+    "draw": [
+      "M 0 h-20 L w h-20 M 10 h-15 L 0 h-20 L 10 h-25 M w-10 h-15 L w h-20 L w-10 h-25 M 0 h-15 L 0 0 M w h-15 L",
+      "w 0 S"
+    ]
+  },
+  "mxgraph.lean_mapping.physical_pull": {
+    "draw": "M .73*w .07*h A .483*w .496*h 1 0 .955*w .62*h S M .907*w .62*h L .98*w .495*h L w .644*h Z FS"
+  },
+  "mxgraph.lean_mapping.fifo_lane": {
+    "style": {"fontSize": 8},
+    "let": {"a": "min(1.5*fontSize, h)"},
+    "draw": [
+      "M 0 a L w a M 0 h L w h S R .02*w a+4 .26*w h-a-8 FS E .35*w a+4 .26*w h-a-8 FS M .69*w a+4 L .98*w a+4 L",
+      ".835*w h-4 Z FS"
+    ]
+  },
+  "mxgraph.lean_mapping.truck_shipment": {
+    "draw": [
+      "R 0 0 .6*w .8*h FS R .6*w .35*h .4*w .45*h FS save fillcolor stroke E .15*w .8*h .2*w .2*h FS E .65*w",
+      ".8*h .2*w .2*h FS restore"
+    ]
+  },
+  "mxgraph.cisco19.rect": {
+    "style": {
+      "wireless": "prIcon=wireless_router",
+      "circle": "prIcon=router|csr_1000v|wireless_router|l3_modular3|ucs_express|router_with_voice|router_with_firewall|netflow_router|secure_router|ip_telephone_router|asr_9000|clock|vbond|vmanage|vsmart|vts2",
+      "aci": "prIcon=aci|aci2", "bg2": "prIcon=l2_modular|l3_modular|6500_vss|nexus_9500|nexus_7k",
+      "bg3": "prIcon=l2_switch_with_dual_supervisor|l3_switch_with_dual_supervisor", "bg4": "prIcon=l2_modular2",
+      "bg5": "prIcon=l3_modular2|6500_vss2|hypervisor|collab1",
+      "bg6": "prIcon=content_router|router_with_firewall2|netflow_router2|nam_virtual_service_blade|ucs_5108_blade_chassis|storage|nexus_1kv_vsm|nexus_1k|nexus_1010|dual mode access point|wireless_lan_controller|primary_codec|virtual_desktop_service|video_gateway|video_analytics|telepresence_exchange|meeting_scheduling_and_management_server|content_recording_streaming_server|communications_manager|cisco_unified_presence_service|cisco_unified_contact_center_enterprise_and_hosted|h323|monitor|telepresence_endpoint_twin_data_display|operations_manager|transcoder|contact_center_express|ip_ip_gateway|shield|set_top|da_encoder|ad_encoder|da_decoder|ad_decoder|acs|email_security|vpn_concentrator|ssl_terminator|cisco_security_manager|web_security|nac_appliance|ironport|ips_ids|firewall|asa_5500|flow_collector|load_balancer|web_application_firewall|analysis_correlation|flow_analytics|virtual_private_network2|web_security_services|web_security_services2|virtual_private_network_connector",
+      "bg7": "prIcon=asr_1000", "bg8": "prIcon=fibre_channel_director_mds_9000|fibre_channel_fabric_switch",
+      "bg9": "prIcon=ucs_c_series_server", "bg10": "prIcon=immersive_telepresence_endpoint"
+    },
+    "draw": [
+      "if wireless E 0 .17*h w .83*h F else if circle E 0 0 w h F end end",
+      "if aci ICON mxgraph.cisco19.acibg .195*w .195*h .61*w .61*h end",
+      "if bg2 ICON mxgraph.cisco19.bg2 0 0 w h end",
+      "if bg3 ICON mxgraph.cisco19.bg3 0 0 w h end",
+      "if bg4 ICON mxgraph.cisco19.bg4 0 0 w h end",
+      "if bg5 ICON mxgraph.cisco19.bg5 0 0 w h end",
+      "if bg6 ICON mxgraph.cisco19.bg6 0 0 w h end",
+      "if bg7 ICON mxgraph.cisco19.bg7 0 0 w h end",
+      "if bg8 ICON mxgraph.cisco19.bg8 0 0 w h end",
+      "if bg9 ICON mxgraph.cisco19.bg9 0 0 w h end",
+      "if bg10 ICON mxgraph.cisco19.bg10 0 0 w h end",
+      "if circle+aci+bg2+bg3+bg4+bg5+bg6+bg7+bg8+bg9+bg10 else ICON mxgraph.cisco19.bg1 0 0 w h end",
+      "fillcolor stroke ICON mxgraph.cisco19.{prIcon|l2_switch} 0 0 w h"
+    ]
+  },
+  "mxgraph.atlassian2.icon": {
+    "style": {"tile": "tileColor=?", "outlined": "tileOutlineColor=?", "hex": "tileShape=hex", "glyphScale": 1},
+    "let": {"o": "if(outlined, max(1, w/24)/2, 0)", "a": "w/2-o", "g": "if(hex, w/.8971, w)"},
+    "draw": [
+      "if tile save fillcolor tileColor:none if outlined strokecolor tileOutlineColor:none width 2*o end",
+      "if hex M w/2 o L w/2+a h/4+o/2 L w/2+a .75*h-o/2 L w/2 h-o L w/2-a .75*h-o/2 L w/2-a h/4+o/2 Z else RR o",
+      "o w-2*o h-2*o w/4-o end if outlined FS else F end restore end",
+      "strokecolor none if tile ICON {atlassian2Icon} (w-g*glyphScale)/2 (h-h*glyphScale)/2 g*glyphScale",
+      "h*glyphScale else ICON {atlassian2Icon} (w-1.5*w*glyphScale)/2 (h-1.5*h*glyphScale)/2 1.5*w*glyphScale",
+      "1.5*h*glyphScale end"
+    ]
+  },
+  "mxgraph.sap.icon": {"draw": "E 0 0 w h FS"},
+  "mxgraph.infographic.barcallout": {
+    "style": {"dx": 0.5, "dy": 0.5},
+    "let": {"x": "clamp(dx, w)", "y": "clamp(dy, h)"},
+    "draw": "M 0 0 L w 0 L w h-y L min(x+.35*y,w) h-y L x h L max(x-.35*y,0) h-y L 0 h-y Z FS"
+  },
+  "mxgraph.infographic.banner": {
+    "style": {"dx": 0.5, "dy": 0.5, "notch": 0.5},
+    "let": {"y": "clamp(dy, h/2)", "x": "min(w/2-2*y, clamp(dx, w/2))", "n": "min(x, clamp(notch, w))"},
+    "draw": [
+      "M 0 y L x y L x 0 L w-x 0 L w-x y L w y L w-n (h+y)/2 L w h L w-x-2*y h L w-x-2*y h-y L x+2*y h-y L x+2*y",
+      "h L 0 h L n (h+y)/2 Z FS",
+      "SHADE .2 M 0 y L x y L x h-y L x+2*y h L 0 h L n (h+y)/2 Z M w y L w-x y L w-x h-y L w-x-2*y h L w h L",
+      "w-n (h+y)/2 Z F end",
+      "SHADE .4 M x h-y L x+2*y h-y L x+2*y h Z M w-x h-y L w-x-2*y h-y L w-x-2*y h Z F end"
+    ]
+  },
+  "mxgraph.infographic.bannerhalffold": {
+    "style": {"dx": 0.5, "dx2": 0.5, "notch": 0.5},
+    "let": {"x": "clamp(dx, w)", "a": "clamp(dx2, w-x)", "n": "clamp(notch, h-x)"},
+    "draw": [
+      "M a 0 L w-x 0 L w x L w h L w-x/2 h-n L w-x h L w-x x L a x L 0 x/2 Z FS",
+      "SHADE .2 M w-x x L w x L w h L w-x/2 h-n L w-x h Z F end",
+      "M a 0 L w-x 0 L w x L w h L w-x/2 h-n L w-x h L w-x x L a x L 0 x/2 Z S"
+    ]
+  },
+  "mxgraph.infographic.bannersinglefold": {
+    "style": {"dx": 0.5, "dy": 0.5, "notch": 0.5, "dx2": 0.5},
+    "let": {
+      "y": "clamp(dy, h/2)", "x": "min(w-2*y, clamp(dx, w))", "a": "clamp(dx2, w-x-2*y)",
+      "n": "min(x, clamp(notch, w))"
+    },
+    "draw": [
+      "M a 0 L w-x 0 L w-x y L w y L w-n (h+y)/2 L w h L w-x-2*y h L w-x-2*y h-y L a h-y L 0 (h-y)/2 Z FS",
+      "SHADE .05 M w y L w-x y L w-x h-y L w-x-2*y h L w h L w-n (h+y)/2 Z F end",
+      "SHADE .4 M w-x h-y L w-x-2*y h-y L w-x-2*y h Z F end",
+      "M a 0 L w-x 0 L w-x y L w y L w-n (h+y)/2 L w h L w-x-2*y h L w-x-2*y h-y L a h-y L 0 (h-y)/2 Z S"
+    ]
+  },
+  "mxgraph.infographic.bendingarch": {
+    "style": {"startAngle": 0.25, "endAngle": 0.75, "arcWidth": 0.5},
+    "let": {
+      "s": "clamp(startAngle, 1)", "e": "clamp(endAngle, 1)", "k": "1-clamp(arcWidth, 1)", "a": "k*w/2",
+      "b": "k*h/2"
+    },
+    "draw": ["E w/2-a+5 h/2-b+5 2*a-10 2*b-10 FS", "ARC w/2 h/2 w/2 h/2 s e ARCBACK w/2 h/2 a b s e Z FS"]
+  },
+  "mxgraph.infographic.partconcellipse": {
+    "style": {"startAngle": 0.25, "endAngle": 0.75, "arcWidth": 0.5},
+    "let": {
+      "s": "clamp(startAngle, 1)", "e": "clamp(endAngle, 1)", "k": "1-clamp(arcWidth, 1)", "a": "k*w/2",
+      "b": "k*h/2", "p": "a+(w/2-a)/4", "q": "b+(h/2-b)/4"
+    },
+    "draw": [
+      "ARC w/2 h/2 w/2 h/2 0 1 Z M w/2 h/2-b ARCBACK w/2 h/2 a b 0 1 Z FS",
+      "SHADE -.2 ARC w/2 h/2 w/2 h/2 e s ARCBACK w/2 h/2 a b e s Z F end",
+      "SHADE .2 ARC w/2 h/2 p q 0 1 Z M w/2 h/2-b ARCBACK w/2 h/2 a b 0 1 Z F end"
+    ]
+  },
+  "mxgraph.infographic.circularcallout": {
+    "style": {"dy": 0.5},
+    "let": {"y": "clamp(dy, h/2)", "a": "max(w/2-y, 0)", "b": "h/2-y"},
+    "draw": [
+      "M w h/2 A w/2 h/2 0 1 w/2 h A w/2 h/2 0 1 0 h/2 A w/2 h/2 0 1 w/2 0 L w 0 Z M w/2 y ARCBACK w/2 h/2 a b 0",
+      "1 Z FS"
+    ]
+  },
+  "mxgraph.infographic.circulardial": {
+    "style": {"dy": 0.5},
+    "let": {"r": "max(0, min(w/2, h/2-10))", "y": "max(0, min(dy, r))", "q": "r-y"},
+    "draw": [
+      "M w/2-r h L w/2-r r A r r 0 1 w/2+r r L w/2+r h Z M w/2 y ARCBACK w/2 r q q 0 1 Z FS",
+      "SHADE .2 R w/2-r 2*r 2*r h-2*r F end"
+    ]
+  },
+  "mxgraph.infographic.circularcallout2": {
+    "let": {"r": "max(0, min(w/2, min(.4*h, h/2-7)))", "q": "max(.1*r, 6)"},
+    "draw": [
+      "save fillcolor stroke R w/2-2 1.95*r 4 h-1.95*r-1.7*q F E w/2-r 0 2*r 2*r F E w/2-q h-2*q 2*q 2*q F",
+      "restore",
+      "E w/2-.8*r .2*r 1.6*r 1.6*r F E w/2-.75*q h-1.75*q 1.5*q 1.5*q F"
+    ]
+  },
+  "mxgraph.infographic.cylinder": {
+    "draw": [
+      "M 0 10 A w/2 10 0 1 w 10 L w h-10 A w/2 10 0 1 0 h-10 Z FS",
+      "SHADE .15 M 0 10 A w/2 10 0 0 w 10 L w h-10 A w/2 10 0 1 0 h-10 Z F end"
+    ]
+  },
+  "mxgraph.infographic.flag": {
+    "style": {"dx": 0.5, "dy": 0.5},
+    "let": {"x": "clamp(dx, w)", "y": "clamp(dy, h)"},
+    "draw": [
+      "M 0 0 L w 0 L w h-y L x h-y L x/2 h L 0 h-y Z FS",
+      "SHADE -.2 M 0 0 L x 0 L x h-y L x/2 h L 0 h-y Z F end"
+    ]
+  },
+  "mxgraph.infographic.parallelogram": {
+    "style": {"dx": 10},
+    "let": {"x": "clamp(dx, w/2)"},
+    "draw": "M 0 h L 2*x 0 L w 0 L w-2*x h Z FS"
+  },
+  "mxgraph.infographic.pyramidstep": {
+    "draw": [
+      "M 0 .1*w L w/2 0 L w .1*w L w h L 0 h Z FS",
+      "SHADE -.2 M 0 .1*w L w/2 0 L w/2 h L 0 h Z F end",
+      "SHADE .2 M w .1*w L w h L w/2 h L w/2 0 Z F end",
+      "M 0 .1*w L w/2 0 L w .1*w L w h L 0 h Z S"
+    ]
+  },
+  "mxgraph.infographic.ribbonbackfolded": {
+    "style": {"dx": 0.5, "dy": 0.5, "notch": 0.5},
+    "let": {"x": "clamp(dx, w)", "y": "clamp(dy, h/2)", "n": "clamp(notch, w-x)"},
+    "draw": [
+      "M 0 y L x 0 L x y L w y L w-n (h+y)/2 L w h L 0 h Z FS",
+      "SHADE .2 M 0 y L x 0 L x y Z F end",
+      "M 0 y L x 0 L x y L w y L w-n (h+y)/2 L w h L 0 h Z S"
+    ]
+  },
+  "mxgraph.infographic.ribbonfrontfolded": {
+    "style": {"dx": 0.5, "dy": 0.5, "notch": 0.5},
+    "let": {"x": "clamp(dx, w)", "y": "clamp(dy, h/2)", "n": "clamp(notch, w-x)"},
+    "draw": [
+      "M 0 y L x 0 L x y L w y L w-n (h+y)/2 L w h L 0 h Z FS",
+      "SHADE .2 M 0 y L x 0 L x h-y L 0 h Z F end",
+      "M 0 y L x 0 L x y L w y L w-n (h+y)/2 L w h L 0 h Z S"
+    ]
+  },
+  "mxgraph.infographic.ribbondoublefolded": {
+    "style": {"dx": 25, "dy": 15},
+    "let": {"x": "clamp(dx, w)", "y": "clamp(dy, h/2)"},
+    "draw": [
+      "M 0 y L x 0 L x y L w y L w h-y L w-x h L w-x h-y L 0 h-y Z FS",
+      "SHADE .2 M 0 y L x 0 L x h-2*y L 0 h-y Z M w h-y L w-x h L w-x h-y Z F end",
+      "M 0 y L x 0 L x y L w y L w h-y L w-x h L w-x h-y L 0 h-y Z S"
+    ]
+  },
+  "mxgraph.infographic.ribbonrolled": {
+    "style": {"dx": 185, "dy": 15},
+    "let": {"x": "clamp(dx, w)", "y": "clamp(dy, h/2)"},
+    "draw": [
+      "M 0 y L x 0 L x y L w y L w h-y L w-x h L w-x h-y L 0 h-y Z FS",
+      "SHADE .2 M 0 y L x 0 L x y Z M w h-y L w-x h L w-x h-y Z F end",
+      "M 0 y L x 0 L x y L w y L w h-y L w-x h L w-x h-y L 0 h-y Z S"
+    ]
+  },
+  "mxgraph.infographic.ribbonsimple": {
+    "style": {"notch1": 0.5, "notch2": 0.5},
+    "let": {"a": "clamp(notch1, w)", "b": "clamp(notch2, w)"},
+    "draw": "M 0 h L a h/2 L 0 0 L w-b 0 L w h/2 L w-b h Z FS"
+  },
+  "mxgraph.infographic.shadedpyramid": {
+    "let": {"y": "max(h-.3*w, 0)"},
+    "draw": [
+      "M 0 y L w/2 0 L w y L w/2 h Z FS",
+      "SHADE -.2 M 0 y L w/2 0 L w/2 h Z F end",
+      "SHADE .2 M w y L w/2 h L w/2 0 Z F end",
+      "M 0 y L w/2 0 L w y L w/2 h Z S"
+    ]
+  },
+  "mxgraph.infographic.shadedtriangle": {
+    "draw": [
+      "M 0 h L w/2 0 L w h Z FS",
+      "SHADE -.2 M 0 h L w/2 0 L w/2 .67*h Z F end",
+      "SHADE .2 M w h L w/2 .67*h L w/2 0 Z F end",
+      "M 0 h L w/2 0 L w h Z S"
+    ]
+  },
+  "mxgraph.infographic.numberedentryvert": {
+    "style": {"dy": 0.5},
+    "let": {"y": "max(0, min(dy, min(w-10, h-5)))"},
+    "draw": ["E (w-y)/2 0 y y FS", "M 0 y/2 L w/2-y/2-5 y/2 A y/2+5 y/2+5 0 0 w/2+y/2+5 y/2 L w y/2 L w h L 0 h Z FS"]
+  },
+  "mxgraph.er.anchor": {"draw": ""},
+  "mxgraph.ios.anchor": {"draw": ""},
+  "mxgraph.ios7ui.anchor": {"draw": ""},
+  "mxgraph.bootstrap.anchor": {"draw": ""},
+  "mxgraph.android.anchor": {"draw": ""},
+  "mxgraph.eip.anchor": {"draw": ""},
+  "mxgraph.mockup.anchor": {"draw": ""},
+  "mxgraph.archimate4.role": "mxgraph.archimate3.role",
+  "mxgraph.archimate4.collaboration": "mxgraph.archimate3.collaboration",
+  "mxgraph.archimate4.path": "mxgraph.archimate3.path",
+  "mxgraph.archimate4.service": "mxgraph.archimate3.service",
+  "mxgraph.archimate4.process": "mxgraph.archimate3.process",
+  "mxgraph.archimate4.function": "mxgraph.archimate3.function",
+  "mxgraph.archimate4.event": "mxgraph.archimate3.event",
+  "mxgraph.archimate4.grouping": "mxgraph.archimate3.grouping",
+  "mxgraph.archimate4.locationicon": "mxgraph.archimate3.locationicon",
+  "mxgraph.archimate4.driver": "mxgraph.archimate3.driver",
+  "mxgraph.archimate4.assess": "mxgraph.archimate3.assess",
+  "mxgraph.archimate4.goal": "mxgraph.archimate3.goal",
+  "mxgraph.archimate4.outcome": "mxgraph.archimate3.outcome",
+  "mxgraph.archimate4.principle": "mxgraph.archimate3.principle",
+  "mxgraph.archimate4.requirement": "mxgraph.archimate3.requirement",
+  "mxgraph.archimate4.resource": "mxgraph.archimate3.resource",
+  "mxgraph.archimate4.capability": "mxgraph.archimate3.capability",
+  "mxgraph.archimate4.valuestream": "mxgraph.archimate3.valuestream",
+  "mxgraph.archimate4.course": "mxgraph.archimate3.course",
+  "mxgraph.archimate4.actor": "mxgraph.archimate3.actor",
+  "mxgraph.archimate4.interface": "mxgraph.archimate3.interface",
+  "mxgraph.archimate4.businessobject": "mxgraph.archimate3.businessobject",
+  "mxgraph.archimate4.product": "mxgraph.archimate3.product",
+  "mxgraph.archimate4.component": "mxgraph.archimate3.component",
+  "mxgraph.archimate4.node": "mxgraph.archimate3.node",
+  "mxgraph.archimate4.device": "mxgraph.archimate3.device",
+  "mxgraph.archimate4.syssw": "mxgraph.archimate3.syssw",
+  "mxgraph.archimate4.network": "mxgraph.archimate3.network",
+  "mxgraph.archimate4.equipment": "mxgraph.archimate3.equipment",
+  "mxgraph.archimate4.facility": "mxgraph.archimate3.facility",
+  "mxgraph.archimate4.distribution": "mxgraph.archimate3.distribution",
+  "mxgraph.archimate4.material": "mxgraph.archimate3.material",
+  "mxgraph.archimate4.workpackage": "mxgraph.archimate3.workpackage",
+  "mxgraph.archimate4.deliverable": "mxgraph.archimate3.deliverable",
+  "mxgraph.archimate4.plateau": "mxgraph.archimate3.plateau"
+}

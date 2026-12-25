@@ -1,0 +1,28 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c0" value="Person" style="shape=mxgraph.c4.person;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="120" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1" value="Person 2" style="shape=mxgraph.c4.person2;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="160" y="20" width="120" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="Web" style="shape=mxgraph.c4.webBrowserContainer;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="160" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="Web 2" style="shape=mxgraph.c4.webBrowserContainer2;strokeColor2=#0E7DAD;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="20" width="160" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="Phone" style="shape=mxgraph.c4.mobileDeviceContainer;boundedLbl=1;strokeColor2=#0E7DAD;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="660" y="20" width="90" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="Tablet" style="shape=mxgraph.c4.mobileDeviceContainer;direction=east;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="220" width="200" height="120" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -20,6 +20,7 @@ import urllib.request
 import zlib
 from pathlib import Path
 from typing import Dict, List, Optional
+from urllib.parse import unquote
 
 from lxml import etree as ET
 
@@ -128,6 +129,16 @@ def decode_stencils(data: bytes, root_only: bool = False) -> ET._Element:
         if not op & 1:
             current = element
     return root[0]
+
+
+def read_inline_stencil(shape: str) -> Optional[ET._Element]:
+    """Read a stencil that is part of a style: stencil(…) with compressed XML. Returns None if unreadable."""
+    try:
+        data = base64.b64decode(shape[len("stencil("):].rstrip(")"))
+        stencil = ET.fromstring(unquote(zlib.decompress(data, -15).decode("utf-8")))
+    except (ValueError, zlib.error, ET.ParseError):
+        return None
+    return stencil if stencil.tag == "shape" else None
 
 
 class StencilBundle:

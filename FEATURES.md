@@ -66,7 +66,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Swimlanes, UML classes and lists | 🔶 | 🔶 | If the header has no fill, the color of the body is left out. `swimlaneHead`, `swimlaneBody` and `separatorColor` are ignored | [swimlanes](spec/cases/swimlanes) |
 | Tables | 🔶 | 🔶 | Drawn as rectangles with their borders, not as a PowerPoint table | [tables](spec/cases/tables) |
 | Callout, card, cross, corner, tee, arrows, double ellipse, or, xor, delay, display, collate, sort, curly bracket, component, module, message, dimension, UML state, provided and required interface, … | ✅ | ✅ |  | [shapes-general](spec/cases/shapes-general), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions), [unsupported-shapes](spec/cases/unsupported-shapes) |
-| Freehand drawings and shapes with edited geometry (`shape=stencil(…)`) | ❌ | ❌ | Drawn as a rectangle, with a warning |  |
+| Freehand drawings, polygons and shapes with edited geometry (`shape=stencil(…)`) | ✅ | ✅ |  | [shapes-free-forms](spec/cases/shapes-free-forms) |
 
 ## Shape libraries
 
@@ -75,19 +75,21 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Shapes stored as stencils | 🔶 | 🔶 | Drawn as freeforms that keep their colors. The stencils are downloaded from draw.io once. Text inside a stencil is left out | [stencils](spec/cases/stencils) |
 | AWS, Azure, Office, Cisco (old), Citrix, Dynamics 365, Active Directory, Alibaba Cloud, Allied Telesis, Cumulus, IBM Cloud, OpenStack, Veeam, VMware, Cloud & Enterprise, Signs, Sitemap, Fluid Power | ✅ | ✅ | Including AWS icons in a box and AWS groups | [stencils](spec/cases/stencils) |
 | AWS 3D | 🔶 | 🔶 | Only a few icons | [stencils](spec/cases/stencils) |
-| Google Cloud, IBM, Salesforce, Atlassian (old), Network, Web Icons, Cabinets, Rack, Flowchart | 🔶 | 🔶 | Nearly all shapes | [stencils](spec/cases/stencils), [shapes-flowchart](spec/cases/shapes-flowchart) |
-| Cisco 19, Cisco Safe, Electrical, Floorplan, P&ID, Enterprise Integration, Material Design, iOS 7 | 🔶 | 🔶 | The shapes that are stencils. Others are rectangles, such as Cisco icons in a box, switches, walls and valves | [stencils](spec/cases/stencils) |
-| Basic | 🔶 | 🔶 | All except polygons with free corners | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic), [shapes-basic-library](spec/cases/shapes-basic-library) |
+| Google Cloud, IBM, Network, Networks 2025, Cisco 19, SAP, Cloudflare, Atlassian, Salesforce, Web Icons, Cabinets, Flowchart | ✅ | ✅ | Including icons in a box | [stencils](spec/cases/stencils), [shapes-icons-in-boxes](spec/cases/shapes-icons-in-boxes), [shapes-flowchart](spec/cases/shapes-flowchart) |
+| Rack, Cisco Safe, Electrical, Floorplan, P&ID, Material Design, iOS 7 | 🔶 | 🔶 | The shapes that are stencils. Others are rectangles, such as rack frames, switches, walls and valves | [stencils](spec/cases/stencils) |
+| Basic | ✅ | ✅ |  | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic), [shapes-basic-library](spec/cases/shapes-basic-library), [shapes-basic-rectangle](spec/cases/shapes-basic-rectangle), [shapes-free-forms](spec/cases/shapes-free-forms) |
 | Arrows | ✅ | ✅ |  | [shapes-arrows](spec/cases/shapes-arrows), [shapes-arrows-library](spec/cases/shapes-arrows-library) |
-| Infographic | 🔶 | 🔶 | Shaded cube, and what is made of basic shapes. Ribbons, banners, pyramids and others are rectangles | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
-| Entity Relation | 🔶 | 🔶 | Tables, entities, attributes and associative entities. Entities with double lines are missing | [tables](spec/cases/tables), [swimlanes](spec/cases/swimlanes), [shapes-general](spec/cases/shapes-general) |
-| UML, UML 2.5, SysML | 🔶 | 🔶 | The shapes above, and actions and pins of UML 2.5. Ports, packages and others of SysML are rectangles | [shapes-uml](spec/cases/shapes-uml), [shapes-general](spec/cases/shapes-general), [shapes-other-libraries](spec/cases/shapes-other-libraries) |
-| BPMN | 🔶 | 🔶 | Events and gateways of the older kind (`mxgraph.bpmn.shape`). New tasks, events, gateways, conversations and data objects are rectangles | [shapes-bpmn](spec/cases/shapes-bpmn) |
-| Data Flow, Threat Modeling, Lean Mapping, Bootstrap, Android, Mockups | 🔶 | 🔶 | Only some of the shapes. Others are rectangles | [unsupported-shapes](spec/cases/unsupported-shapes) |
+| Infographic | ✅ | ✅ |  | [shapes-infographic](spec/cases/shapes-infographic), [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
+| Entity Relation | 🔶 | 🔶 | All shapes of the palette. Older shapes that draw.io no longer offers are rectangles | [tables](spec/cases/tables), [swimlanes](spec/cases/swimlanes), [shapes-general](spec/cases/shapes-general), [shapes-other-libraries](spec/cases/shapes-other-libraries) |
+| UML, UML 2.5 | ✅ | ✅ |  | [shapes-uml](spec/cases/shapes-uml), [shapes-general](spec/cases/shapes-general), [shapes-other-libraries](spec/cases/shapes-other-libraries) |
+| SysML | 🔶 | 🔶 | All except composite blocks with ports | [shapes-sysml](spec/cases/shapes-sysml) |
+| BPMN | ✅ | ✅ | Tasks, events, gateways, conversations, data objects and choreographies | [shapes-bpmn](spec/cases/shapes-bpmn), [shapes-bpmn-library](spec/cases/shapes-bpmn-library) |
+| Data Flow, Threat Modeling, Enterprise Integration | ✅ | ✅ |  | [shapes-other-libraries](spec/cases/shapes-other-libraries), [shapes-icons-in-boxes](spec/cases/shapes-icons-in-boxes) |
+| Lean Mapping, Bootstrap, Android, Mockups | 🔶 | 🔶 | Only some of the shapes. Others are rectangles, with a warning | [unsupported-shapes](spec/cases/unsupported-shapes) |
 | Kubernetes | ✅ | ✅ |  | [stencils-kubernetes](spec/cases/stencils-kubernetes) |
-| Networks 2025, SAP, Cloudflare, Atlassian (new) | ❌ | ❌ | Icons in a box, drawn as rectangles |  |
-| C4 | 🔶 | 🔶 | People and browser windows are rectangles, and labels show the names of their placeholders | [shapes-basic](spec/cases/shapes-basic) |
-| ArchiMate, iOS 6 | ❌ | ❌ | Drawn as rectangles |  |
+| C4 | 🔶 | 🔶 | Labels show the names of their placeholders | [shapes-c4](spec/cases/shapes-c4) |
+| ArchiMate | ✅ | ✅ |  | [shapes-archimate](spec/cases/shapes-archimate) |
+| iOS 6 | ❌ | ❌ | Drawn as rectangles |  |
 
 ## Text
 

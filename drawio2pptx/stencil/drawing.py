@@ -16,6 +16,7 @@ from ..model.intermediate import SHAPE_FILL, SHAPE_STROKE, VectorPart
 from .winding import flatten, split_for_even_odd
 
 FindStencil = Callable[[Optional[str]], Optional[ET._Element]]
+Icons = Mapping[str, ET._Element]  # Stencils that are part of another one
 _DIRECTION_ANGLE = {"south": 90, "west": 180, "north": 270}
 _KAPPA = 0.5522847498
 _MASK_SIZE = 256
@@ -141,9 +142,10 @@ class _StencilPainter:
     def __init__(
         self, stencil: ET._Element, style: Mapping[str, str],
         x: float, y: float, w: float, h: float,
-        fill: Optional[str], stroke: Optional[str], stroke_width: float,
+        fill: Optional[str], stroke: Optional[str], stroke_width: float, icons: Icons,
     ):
         self.style = style
+        self.icons = icons
         self.parts: List[VectorPart] = []
         self.commands: List[tuple] = []
         self.position = (0.0, 0.0)
@@ -177,7 +179,7 @@ class _StencilPainter:
 
     def paint(self, section: Optional[ET._Element]) -> None:
         for element in section if section is not None else ():
-            handler = getattr(self, "_do_" + str(element.tag), None)
+            handler = getattr(self, "_do_" + str(element.tag).replace("-", "_"), None)
             if handler:
                 handler(element)
 
@@ -279,6 +281,25 @@ class _StencilPainter:
             rotated.append((op, *points))
         return rotated
 
+    def _do_include_shape(self, element: ET._Element) -> None:
+        """Draw another stencil with the current colors."""
+        stencil = self.icons.get(element.get("name") or "")
+        if stencil is None:
+            return
+        style = {key: value for key, value in self.style.items() if key != "direction"}
+        painter = _StencilPainter(stencil, style, *self._bounds(element), None, None, 1.0, self.icons)
+        own_width = painter.state["stroke_width"]
+        painter.state = dict(self.state)
+        if stencil.get("strokewidth") != "inherit":
+            painter.state["stroke_width"] = own_width
+        painter.paint(stencil.find("background"))
+        painter.paint(stencil.find("foreground"))
+        for part in painter.parts:
+            part.commands = self._rotate(part.commands)
+            if element.get("strokewidth"):
+                part.stroke_width = _number(element, "strokewidth", 1)
+            self.parts.append(part)
+
     def _do_fill(self, _: ET._Element) -> None:
         self._finish(True, False)
 
@@ -321,11 +342,11 @@ class _StencilPainter:
 def draw_stencil(
     stencil: ET._Element, style: Mapping[str, str],
     x: float, y: float, w: float, h: float,
-    fill: Optional[str] = SHAPE_FILL, stroke: Optional[str] = SHAPE_STROKE,
+    fill: Optional[str] = SHAPE_FILL, stroke: Optional[str] = SHAPE_STROKE, icons: Optional[Icons] = None,
 ) -> List[VectorPart]:
     """Draw a stencil into the given bounds."""
     painter = _StencilPainter(
-        stencil, style, x, y, w, h, fill, stroke, style_number(style, "strokeWidth", 1.0)
+        stencil, style, x, y, w, h, fill, stroke, style_number(style, "strokeWidth", 1.0), icons or {}
     )
     painter.paint(stencil.find("background"))
     painter.paint(stencil.find("foreground"))

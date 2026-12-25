@@ -37,11 +37,11 @@ Then make the [JavaScript version](../js/README.md) pass them. Look at the chang
 
 ## Shapes that draw.io draws in code
 
-[shapes.json](../drawio2pptx/stencil/shapes.json) describes them for all versions. Its keys are the names of the shapes in lower case. An entry that is only a text is another name for the shape of that name.
+[shapes.json](../drawio2pptx/stencil/shapes.json) (general shapes, Arrows and Basic) and [libraries.json](../drawio2pptx/stencil/libraries.json) (other libraries) describe them for all versions. Their keys are the names of the shapes in lower case. An entry that is only a text is another name for the shape of that name.
 
 | Property | Content |
 | --- | --- |
-| `style` | Numbers from the style of the cell, with their default. `"left": "tabPosition=left"` is 1 if the style has that value, and otherwise 0. `"y": "tabHeight\|15"` gives a value another name |
+| `style` | Numbers from the style of the cell, with their default. `"left": "tabPosition=left"` is 1 if the style has that value (or one of several, separated by `\|`), and otherwise 0. `"framed": "tileColor=?"` is 1 if it has any value but `none`. `"y": "tabHeight\|15"` gives a value another name |
 | `let` | Values that are calculated in this order |
 | `draw` | The drawing. Its parts are separated by spaces |
 | `label` | What the label keeps free at the top, left, bottom and right |
@@ -62,3 +62,5 @@ Expressions know `+ - * / ( ) < > <= >= ==`, `min`, `max`, `abs`, `sin`, `cos`, 
 | `if n … else … end` | Draw only if the value is not 0 |
 | `SHADE n … end` | Fill with black (n > 0) or white (n < 0) of this opacity, if n is not 0 |
 | `USE name x y w h` | Another shape. The name can be one of a style that contains the name |
+| `alpha n` | Opacity of what follows |
+| `ICON name x y w h` | A shape of these files or a stencil of draw.io. `{prIcon\|default}` in the name is a value of the style. Nothing is drawn without a value. `ICON1` draws lines of 1 px |

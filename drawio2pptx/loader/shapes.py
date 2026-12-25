@@ -91,6 +91,10 @@ class ShapeReader:
                 stretch=not is_image or values.get("imageAspect") == "0",
                 opacity=self.style_extractor.extract_opacity(cell.get("style", ""))["all"],
             )
+        if shape_type == "mxgraph.sap.icon" and values.get("SAPIcon"):
+            shape.picture = Picture(
+                normalize_image_path(f"img/lib/sap/{values['SAPIcon']}.svg"), 0.2 * w, 0.2 * h, 0.6 * w, 0.6 * h
+            )
         if is_image:
             shape.style.fill = shape.style.stroke = None
         else:

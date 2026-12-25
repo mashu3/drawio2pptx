@@ -1,5 +1,5 @@
 """
-Events and gateways of BPMN (mxgraph.bpmn.shape), which draw.io draws in code.
+Events and gateways of BPMN, which draw.io draws in code.
 
 A shape has up to three layers: the diamond of a gateway, the rings of an event and a symbol.
 """
@@ -7,6 +7,8 @@ import math
 from typing import Dict, List, Mapping, Sequence, Tuple
 
 from ..data.shapes import style_number
+
+BPMN_SHAPES = ("mxgraph.bpmn.shape", "mxgraph.bpmn.event", "mxgraph.bpmn.gateway2")
 
 _Points = Sequence[Tuple[float, float]]
 
@@ -58,12 +60,13 @@ _LINES: Dict[str, List[_Points]] = {
         [(50 + r * math.sin(i * math.pi / 6), 50 - r * math.cos(i * math.pi / 6)) for r in (34, 39)] for i in range(12)
     ] + [[(52, 17), (50, 50), (72, 51)]],
 }
+_NO_SYMBOL = ("general", "standard", "none")
 _CIRCLES = {"timer": 39, "terminate": 45}  # Radius in percent
 _SIGNS = ("exclusiveGw", "parallelGw", "complexGw")
 
 
 def has_bpmn_symbol(name: str) -> bool:
-    return name == "general" or name in _OUTLINES or name in _CIRCLES
+    return name in _NO_SYMBOL or name in _OUTLINES or name in _CIRCLES
 
 
 def _ellipse(x: float, y: float, w: float, h: float) -> str:
@@ -80,7 +83,7 @@ def _path(lines: Sequence[_Points], box: Sequence[float], close: bool) -> str:
     return f"<path>{path}</path>"
 
 
-def _draw_event(kind: str, box: Sequence[float], stroke_width: float) -> str:
+def _draw_rings(kind: str, box: Sequence[float], stroke_width: float) -> str:
     """The one or two rings of an event."""
     x, y, w, h = box
     if kind == "end":
@@ -113,16 +116,30 @@ def _draw_symbol(name: str, box: Sequence[float], solid: bool) -> str:
     return f"<save/>{colors}{drawing}<restore/>"
 
 
-def draw_bpmn_shape(style: Mapping[str, str], w: float, h: float) -> str:
-    """Return the drawing of a shape in stencil format."""
-    box = (0.0, 0.0, w, h)
+def draw_event(style: Mapping[str, str], box: Sequence[float]) -> str:
+    """The rings and the symbol that the style asks for."""
     drawing = ""
-    if style.get("background") == "gateway":
-        drawing = _path([[(50, 0), (100, 50), (50, 100), (0, 50)]], box, close=True) + "<fillstroke/>"
-        box = (w / 4, h / 4, w / 2, h / 2)
     kind, symbol = style.get("outline", "none"), style.get("symbol", "general")
     if kind in ("standard", "eventInt", "eventNonint", "catching", "boundInt", "boundNonint", "throwing", "end"):
-        drawing += _draw_event(kind, box, style_number(style, "strokeWidth", 1.0))
-    if symbol != "general" and has_bpmn_symbol(symbol):
+        drawing += _draw_rings(kind, box, style_number(style, "strokeWidth", 1.0))
+    if symbol not in _NO_SYMBOL and has_bpmn_symbol(symbol):
         drawing += _draw_symbol(symbol, box, solid=kind in ("throwing", "end"))
     return drawing
+
+
+def draw_bpmn_shape(name: str, style: Mapping[str, str], w: float, h: float) -> str:
+    """Return the drawing of a shape in stencil format."""
+    box = (0.0, 0.0, w, h)
+    is_new = name == "mxgraph.bpmn.gateway2"
+    if not is_new and (name == "mxgraph.bpmn.event" or style.get("background") != "gateway"):
+        return draw_event(style, box)
+    diamond = _path([[(50, 0), (100, 50), (50, 100), (0, 50)]], box, close=True) + "<fillstroke/>"
+    middle = (w / 4, h / 4, w / 2, h / 2)
+    if not is_new:
+        return diamond + draw_event(style, middle)
+    sign = style.get("gwType", "event") + "Gw"
+    if sign in _SIGNS:
+        return diamond + _draw_symbol(sign, middle, solid=False)
+    if style.get("outline", "none") == "none":
+        return diamond
+    return diamond + draw_event(style, (0.2 * w, 0.2 * h, 0.6 * w, 0.6 * h))

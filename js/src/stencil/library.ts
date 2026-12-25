@@ -9,7 +9,7 @@
  * current draw.io version, so a format change there cannot break shapes that already work.
  */
 import type { ConversionConfig } from "../config";
-import { attribute, findAll } from "../dom";
+import { attribute, findAll, parseXml } from "../dom";
 import type { ConversionLogger } from "../logger";
 
 export const DRAWIO_VERSION = "v32.8.2";
@@ -108,6 +108,17 @@ export function decodeStencils(data: Uint8Array, rootOnly = false): Element {
     if (!(op & 1)) current = element;
   }
   return document.documentElement;
+}
+
+/** Read a stencil that is part of a style: stencil(…) with compressed XML. Returns null if unreadable. */
+export async function readInlineStencil(shape: string): Promise<Element | null> {
+  try {
+    const data = await inflate(decodeBase64(shape.replace(/^stencil\(|\)$/g, "")));
+    const stencil = parseXml(decodeURIComponent(new TextDecoder().decode(data)));
+    return stencil?.tagName === "shape" ? stencil : null;
+  } catch {
+    return null;
+  }
 }
 
 /** All stencil libraries of one draw.io version. Libraries are decoded on first use. */

@@ -1,15 +1,16 @@
 /**
  * Shapes that draw.io draws in code.
  *
- * shapes.json describes them, for this version and the Python version. spec/README.md explains its
- * format. They become stencils, so direction, colors and line width work as for stencils.
+ * shapes.json and libraries.json describe them, for this version and the Python version. spec/README.md
+ * explains their format. They become stencils, so direction, colors and line width work as for stencils.
  */
-import source from "../../../drawio2pptx/stencil/shapes.json";
+import libraries from "../../../drawio2pptx/stencil/libraries.json";
+import shapes from "../../../drawio2pptx/stencil/shapes.json";
 import { lookup } from "../data/lookup";
 import { cornerRadius, styleNumber, type StyleValues } from "../data/shapes";
 import { parseXml } from "../dom";
 import type { Insets } from "../model/model";
-import { drawBpmnShape } from "./bpmn";
+import { BPMN_SHAPES, drawBpmnShape, drawEvent } from "./bpmn";
 import { calculate, FUNCTIONS } from "./expression";
 
 interface Definition {
@@ -21,13 +22,13 @@ interface Definition {
 }
 type Corner = [x: number, y: number, sharp: boolean];
 
-const DEFINITIONS = source as unknown as Record<string, Definition | string>;
+const DEFINITIONS = { ...shapes, ...libraries } as unknown as Record<string, Definition | string>;
 
 /** Number of values after each command. The points of P and PL go on to the next command. */
 const VALUES: Record<string, number> = {
   M: 2, L: 2, Q: 4, C: 6, A: 6, Z: 0, ARC: 6, ARCBACK: 6, R: 4, RR: 5, E: 4,
-  P: 0, PL: 0, F: 0, S: 0, FS: 0, USE: 5, SHADE: 1, if: 1, else: 0, end: 0,
-  save: 0, restore: 0, dash: 1, width: 1, fillcolor: 1, strokecolor: 1,
+  P: 0, PL: 0, F: 0, S: 0, FS: 0, USE: 5, ICON: 5, ICON1: 5, SHADE: 1, if: 1, else: 0, end: 0,
+  save: 0, restore: 0, dash: 1, width: 1, alpha: 1, fillcolor: 1, strokecolor: 1,
 };
 const PAINT: Record<string, string> = { F: "<fill/>", S: "<stroke/>", FS: "<fillstroke/>" };
 
@@ -87,9 +88,12 @@ class Shape {
   }
 
   private readStyle(key: string, fallback: string): number {
-    // "left": "tabPosition=left" asks whether the style has this value
-    const question = /^(\w+)=(\w+)$/.exec(fallback);
-    if (question) return Number(this.style[question[1]] === question[2]);
+    // "left": "tabPosition=left" asks whether the style has this value. "|" separates several values
+    const question = /^(\w+)=([\w| ]+)$/.exec(fallback);
+    if (question) return Number(question[2].split("|").includes(this.style[question[1]] ?? ""));
+    if (fallback.endsWith("=?")) { // Whether the style has any value but "none"
+      return Number(!["", "none"].includes(this.style[fallback.slice(0, -2)] ?? ""));
+    }
     // "y": "tabHeight|15" gives a value another name and default
     const [other, source = key] = fallback.split("|").reverse();
     const value = styleNumber(this.style, source, Number.NaN);
@@ -102,6 +106,18 @@ class Shape {
     if (text === undefined) return [0, 0, 0, 0];
     const values = Array.isArray(text) ? text : text.split(" ");
     return values.map((value) => Math.max(this.value(value), 0)) as Insets;
+  }
+
+  /** Fill in values of the style, as in "mxgraph.gcp2.{prIcon|default}". Null if there is no value. */
+  private iconName(template: string): string | null {
+    let complete = true;
+    const name = template.replace(/{(.*?)}/g, (_, text: string) => {
+      const [key, fallback = ""] = text.split("|");
+      const value = this.style[key] || fallback;
+      complete &&= value !== "";
+      return value;
+    });
+    return complete ? name : null;
   }
 
   /** Return the drawing in the format of stencils, moved by dx and dy. */
@@ -166,6 +182,23 @@ class Shape {
         case "width":
           drawing += `<strokewidth width="${this.value(texts[0])}" fixed="1"/>`;
           break;
+        case "alpha":
+          drawing += `<alpha alpha="${this.value(texts[0])}"/>`;
+          break;
+        case "ICON":
+        case "ICON1": {
+          const name = this.iconName(texts[0]);
+          const [x, y, w, h] = read(1);
+          const icon = name ? find(name.toLowerCase()) : undefined;
+          if (icon) {
+            drawing += new Shape(icon, this.style, w, h).draw(dx + x, dy + y);
+          } else if (name) {
+            const line = command === "ICON1" ? ' strokewidth="1"' : "";
+            const size = `x="${x + dx}" y="${y + dy}" w="${w}" h="${h}"`;
+            drawing += `<include-shape name="${name.replace(/[<&"]/g, "")}" ${size}${line}/>`;
+          }
+          break;
+        }
         case "USE": {
           const [x, y, w, h] = read(1);
           const used = (this.style[texts[0]] ?? texts[0]).toLowerCase();
@@ -239,9 +272,37 @@ class Shape {
   }
 }
 
+const POLYGON = "mxgraph.basic.polygon";
+
+/** A polygon or line whose points, as parts of the size, are in the style. */
+function drawPolygon(style: StyleValues, w: number, h: number): string {
+  let points: number[][];
+  let curves: (number[] | null)[];
+  try {
+    const place = (x: unknown, y: unknown): number[] => {
+      const point = [Number(x) * w, Number(y) * h];
+      if (!point.every(Number.isFinite)) throw new Error("not a point");
+      return point;
+    };
+    points = (JSON.parse(style.polyCoords ?? "[]") as number[][]).map(([x, y]) => place(x, y));
+    curves = (JSON.parse(style.polyCurves ?? "[]") as (unknown[] | null)[]).map((curve) =>
+      curve?.[0] === "Q" ? place(curve[1], curve[2]) : null);
+  } catch {
+    return "";
+  }
+  const isOpen = !["0", ""].includes(style.polyline ?? "0");
+  let path = "";
+  for (const [index, point] of (isOpen ? points : [...points, ...points.slice(0, 1)]).entries()) {
+    const curve = index > 0 ? curves[index - 1] : null;
+    if (curve) path += pointTag("Q", [...curve, ...point]);
+    else if (index < points.length) path += pointTag(index ? "L" : "M", point);
+  }
+  return `<path>${path}${isOpen ? "" : "<close/>"}</path><fillstroke/>`;
+}
+
 /** Whether this shape is known here. */
 export function isDrawn(name: string): boolean {
-  return name === "mxgraph.bpmn.shape" || find(name) !== undefined;
+  return BPMN_SHAPES.includes(name) || name === POLYGON || find(name) !== undefined;
 }
 
 /** Whether "rounded" changes the look of this shape. */
@@ -254,9 +315,11 @@ export function basicShape(name: string, style: StyleValues, w: number, h: numbe
   if (style.direction === "north" || style.direction === "south") [w, h] = [h, w];
   const definition = find(name);
   let drawing: string;
-  if (name === "mxgraph.bpmn.shape") drawing = drawBpmnShape(style, w, h);
+  if (BPMN_SHAPES.includes(name)) drawing = drawBpmnShape(name, style, w, h);
+  else if (name === POLYGON) drawing = drawPolygon(style, w, h);
   else if (definition) drawing = new Shape(definition, style, w, h).draw();
   else return null;
+  if (name.startsWith("mxgraph.bpmn.task")) drawing += drawEvent(style, [0, 0, 20, 20]);
   return parseXml(`<shape w="${w}" h="${h}" strokewidth="inherit"><background>${drawing}</background></shape>`);
 }
 

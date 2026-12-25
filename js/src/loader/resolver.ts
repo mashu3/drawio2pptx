@@ -6,13 +6,13 @@
  */
 import { lookup } from "../data/lookup";
 import { findPreset, RECTANGULAR_SHAPES, slantSize, styleNumber, type StyleValues } from "../data/shapes";
-import { findFirst } from "../dom";
+import { attribute, findAll, findFirst } from "../dom";
 import type { ConversionLogger } from "../logger";
 import type { VectorPart } from "../model/model";
 import { basicShape, hasRoundCorners, isDrawn } from "../stencil/basic";
-import { hasBpmnSymbol } from "../stencil/bpmn";
-import { COMPOSITES, drawStencil, iconName } from "../stencil/drawing";
-import type { StencilLibrary } from "../stencil/library";
+import { BPMN_SHAPES, hasBpmnSymbol } from "../stencil/bpmn";
+import { COMPOSITES, drawStencil, iconName, type Icons } from "../stencil/drawing";
+import { readInlineStencil, type StencilLibrary } from "../stencil/library";
 import { cylinderLid } from "./labels";
 
 /** PowerPoint shapes with a fixed form, which only fits the default size of draw.io. */
@@ -63,6 +63,7 @@ export class ShapeResolver {
       return { preset, adjustments: getAdjustments(preset, shapeType, style, w, h), parts: [], empty: false };
     }
     const parts = await this.draw(shapeType, style, w, h);
+    if (shapeType.startsWith("stencil(")) shapeType = "stencil(…)";
     if (!parts.length && !isDrawn(shapeType) && !RECTANGULAR_SHAPES.has(shapeType)) {
       this.warn(shapeType, `Unsupported shape '${shapeType}' was drawn as a rectangle`);
     }
@@ -87,12 +88,34 @@ export class ShapeResolver {
     if (name === "umllifeline" && participant && !isDrawn(participant.toLowerCase())) {
       this.warn(participant, `The '${participant}' of a lifeline was drawn as a box`);
     }
-    if (name === "mxgraph.bpmn.shape" && !hasBpmnSymbol(symbol)) {
+    if (BPMN_SHAPES.includes(name) && !hasBpmnSymbol(symbol)) {
       this.warn(symbol, `Unknown BPMN symbol '${symbol}' was left out`);
     }
-    const stencil = basicShape(name, style, w, h) ?? (await this.library.find(name));
+    const stencil = name.startsWith("stencil(")
+      ? await readInlineStencil(style.shape ?? "")
+      : basicShape(name, style, w, h) ?? (await this.library.find(name));
     if (!stencil) return [];
     if (findFirst(stencil, "text")) this.warn(name, `Text inside the shape '${name}' was left out`);
-    return drawStencil(stencil, style, [0, 0, w, h]);
+    return drawStencil(stencil, style, [0, 0, w, h], undefined, undefined, await this.findIcons(stencil));
+  }
+
+  /** The stencils that are part of this one. */
+  private async findIcons(stencil: Element): Promise<Icons> {
+    const icons = new Map<string, Element>();
+    const waiting = [stencil];
+    while (waiting.length) {
+      for (const element of findAll(waiting.pop()!, "include-shape")) {
+        const name = attribute(element, "name");
+        if (icons.has(name)) continue;
+        const icon = await this.library.find(name);
+        if (icon) {
+          icons.set(name, icon);
+          waiting.push(icon);
+        } else {
+          this.warn(name, `Unknown icon '${name}' was left out`);
+        }
+      }
+    }
+    return icons;
   }
 }

@@ -1,11 +1,15 @@
 /**
- * Events and gateways of BPMN (mxgraph.bpmn.shape), which draw.io draws in code.
+ * Events and gateways of BPMN, which draw.io draws in code.
  *
  * A shape has up to three layers: the diamond of a gateway, the rings of an event and a symbol.
  */
 import { lookup } from "../data/lookup";
 import { styleNumber, type StyleValues } from "../data/shapes";
 import type { Point } from "../geom/polyline";
+
+export const BPMN_SHAPES = ["mxgraph.bpmn.shape", "mxgraph.bpmn.event", "mxgraph.bpmn.gateway2"];
+
+const NO_SYMBOL = ["general", "standard", "none"];
 
 type Box = [x: number, y: number, w: number, h: number];
 
@@ -59,7 +63,7 @@ const RADII: Record<string, number> = { timer: 39, terminate: 45 };
 const SIGNS = ["exclusiveGw", "parallelGw", "complexGw"];
 
 export function hasBpmnSymbol(name: string): boolean {
-  return name === "general" || Object.hasOwn(OUTLINES, name) || Object.hasOwn(RADII, name);
+  return NO_SYMBOL.includes(name) || Object.hasOwn(OUTLINES, name) || Object.hasOwn(RADII, name);
 }
 
 function ellipse(x: number, y: number, w: number, h: number): string {
@@ -77,7 +81,7 @@ function path(lines: Point[][], [x, y, w, h]: Box, close: boolean): string {
 }
 
 /** The one or two rings of an event. */
-function drawEvent(kind: string, box: Box, strokeWidth: number): string {
+function drawRings(kind: string, box: Box, strokeWidth: number): string {
   const [x, y, w, h] = box;
   if (kind === "end") {
     return `<save/><strokewidth width="${3 * strokeWidth}" fixed="1"/>${ellipse(...box)}<fillstroke/><restore/>`;
@@ -110,20 +114,29 @@ function drawSymbol(name: string, box: Box, solid: boolean): string {
   return `<save/>${colors}${drawing}<restore/>`;
 }
 
-/** Return the drawing of a shape in stencil format. */
-export function drawBpmnShape(style: StyleValues, w: number, h: number): string {
-  let box: Box = [0, 0, w, h];
+/** The rings and the symbol that the style asks for. */
+export function drawEvent(style: StyleValues, box: Box): string {
   let drawing = "";
-  if (style.background === "gateway") {
-    drawing = `${path([[[50, 0], [100, 50], [50, 100], [0, 50]]], box, true)}<fillstroke/>`;
-    box = [w / 4, h / 4, w / 2, h / 2];
-  }
   const kind = style.outline ?? "none";
   const symbol = style.symbol ?? "general";
   const kinds = ["standard", "eventInt", "eventNonint", "catching", "boundInt", "boundNonint", "throwing", "end"];
-  if (kinds.includes(kind)) drawing += drawEvent(kind, box, styleNumber(style, "strokeWidth", 1));
-  if (symbol !== "general" && hasBpmnSymbol(symbol)) {
+  if (kinds.includes(kind)) drawing += drawRings(kind, box, styleNumber(style, "strokeWidth", 1));
+  if (!NO_SYMBOL.includes(symbol) && hasBpmnSymbol(symbol)) {
     drawing += drawSymbol(symbol, box, kind === "throwing" || kind === "end");
   }
   return drawing;
+}
+
+/** Return the drawing of a shape in stencil format. */
+export function drawBpmnShape(name: string, style: StyleValues, w: number, h: number): string {
+  const box: Box = [0, 0, w, h];
+  const isNew = name === "mxgraph.bpmn.gateway2";
+  if (!isNew && (name === "mxgraph.bpmn.event" || style.background !== "gateway")) return drawEvent(style, box);
+  const diamond = `${path([[[50, 0], [100, 50], [50, 100], [0, 50]]], box, true)}<fillstroke/>`;
+  const middle: Box = [w / 4, h / 4, w / 2, h / 2];
+  if (!isNew) return diamond + drawEvent(style, middle);
+  const sign = `${style.gwType ?? "event"}Gw`;
+  if (SIGNS.includes(sign)) return diamond + drawSymbol(sign, middle, false);
+  if ((style.outline ?? "none") === "none") return diamond;
+  return diamond + drawEvent(style, [0.2 * w, 0.2 * h, 0.6 * w, 0.6 * h]);
 }

@@ -5,16 +5,18 @@ Order: a matching PowerPoint shape, the draw.io stencil, and finally a rectangle
 Loader and writer contain no icon-library specific decisions.
 """
 from dataclasses import dataclass, field
-from typing import List, Mapping, Optional
+from typing import Dict, List, Mapping, Optional
+
+from lxml import etree as ET
 
 from ..config import ConversionConfig, default_config
 from ..data.shapes import RECTANGULAR_SHAPES, find_preset, slant_size, style_number
 from ..logger import ConversionLogger
 from ..model.intermediate import VectorPart
 from ..stencil.basic import basic_shape, has_round_corners, is_drawn
-from ..stencil.bpmn import has_bpmn_symbol
+from ..stencil.bpmn import BPMN_SHAPES, has_bpmn_symbol
 from ..stencil.drawing import COMPOSITES, draw_stencil, icon_name
-from ..stencil.library import StencilLibrary
+from ..stencil.library import StencilLibrary, read_inline_stencil
 from .labels import cylinder_lid
 
 
@@ -80,6 +82,8 @@ class ShapeResolver:
         if preset is not None and _fits_preset(shape_type, style):
             return ResolvedShape(preset, _get_adjustments(preset, shape_type, style, w, h))
         parts = self._draw(shape_id, shape_type, style, w, h)
+        if not parts and shape_type.startswith("stencil("):
+            shape_type = "stencil(…)"
         known = is_drawn(shape_type) or shape_type in RECTANGULAR_SHAPES
         if not parts and not known:
             self._warn(shape_id, shape_type, f"Unsupported shape '{shape_type}' was drawn as a rectangle")
@@ -104,13 +108,30 @@ class ShapeResolver:
         if name == "umllifeline" and participant and not is_drawn(participant.lower()):
             self._warn(shape_id, participant, f"The '{participant}' of a lifeline was drawn as a box")
         symbol = style.get("symbol", "general")
-        if name == "mxgraph.bpmn.shape" and not has_bpmn_symbol(symbol):
+        if name in BPMN_SHAPES and not has_bpmn_symbol(symbol):
             self._warn(shape_id, symbol, f"Unknown BPMN symbol '{symbol}' was left out")
         stencil = basic_shape(name, style, w, h)
-        if stencil is None:
+        if name.startswith("stencil("):
+            stencil = read_inline_stencil(style.get("shape", ""))
+        elif stencil is None:
             stencil = self.library.find(name)
         if stencil is None:
             return []
         if stencil.find(".//text") is not None:
             self._warn(shape_id, name, f"Text inside the shape '{name}' was left out")
-        return draw_stencil(stencil, style, 0, 0, w, h)
+        return draw_stencil(stencil, style, 0, 0, w, h, icons=self._find_icons(shape_id, stencil))
+
+    def _find_icons(self, shape_id: Optional[str], stencil: ET._Element) -> Dict[str, ET._Element]:
+        """The stencils that are part of this one."""
+        icons: Dict[str, ET._Element] = {}
+        waiting = [stencil]
+        while waiting:
+            for element in waiting.pop().iter("include-shape"):
+                name = element.get("name") or ""
+                icon = None if name in icons else self.library.find(name)
+                if icon is not None:
+                    icons[name] = icon
+                    waiting.append(icon)
+                elif name not in icons:
+                    self._warn(shape_id, name, f"Unknown icon '{name}' was left out")
+        return icons

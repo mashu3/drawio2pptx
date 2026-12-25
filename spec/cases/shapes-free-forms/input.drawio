@@ -1,0 +1,31 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="f0" value="Stencil" style="shape=stencil(XZFNEoMgDIVPw16h03Fv7T2ipJWRigX8u70wsVbcMPmSlzwCTJSuhQEZz2YmHozzPMvCGbglLnYEN2DjKTeBVVBrpIrz1nQ4K+n3FtW3aJWPVVExUdbQdG9rxl4SDxCVMfqYKVov1Lc7rUQ3wicpvyPIqMypKH7aPGld+GWJ9Uich2nVn2zvqW+RSBttHB4Ugv/lA1w3exmLCSut6XnOI66qkKJPENUG);html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="f1" value="" style="shape=stencil(XZFNEoMgDIVPw16h03Fv7T2ipJWRigX8u70wsVbcMPmSlzwCTJSuhQEZz2YmHozzPMvCGbglLnYEN2DjKTeBVVBrpIrz1nQ4K+n3FtW3aJWPVVExUdbQdG9rxl4SDxCVMfqYKVov1Lc7rUQ3wicpvyPIqMypKH7aPGld+GWJ9Uich2nVn2zvqW+RSBttHB4Ugv/lA1w3exmLCSut6XnOI66qkKJPENUG);direction=south;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="170" y="40" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2" value="Broken" style="shape=stencil(abc);html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3" value="Polygon" style="shape=mxgraph.basic.polygon;polyCoords=[[0.25,0],[0.75,0],[1,0.5],[0.5,1],[0,0.5]];polyline=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="430" y="40" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="f4" value="" style='shape=mxgraph.basic.polygon;polyCoords=[[0,1],[0.5,0],[1,1]];polyCurves=[["Q",0,0]];polyline=1;fillColor=none;strokeColor=#000000;' vertex="1" parent="1">
+          <mxGeometry x="40" y="150" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="f5" value="" style='shape=mxgraph.basic.polygon;polyCoords=[[0,0],[1,0],[1,1]];polyCurves=[null,null,["Q",0,1]];html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;' vertex="1" parent="1">
+          <mxGeometry x="170" y="150" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="f6" value="Broken" style="shape=mxgraph.basic.polygon;polyCoords=[[0,;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="300" y="150" width="100" height="80" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

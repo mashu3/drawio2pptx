@@ -1,0 +1,115 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="m0" value="" style="shape=mxgraph.dfd.archive;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1" value="" style="shape=mxgraph.dfd.check2;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="115" y="20" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" value="" style="shape=mxgraph.dfd.dataStoreID;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="210" y="20" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3" value="" style="shape=mxgraph.dfd.externalEntity;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="305" y="20" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m4" value="" style="shape=mxgraph.dfd.loop;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m5" value="" style="shape=mxgraph.dfd.start;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="495" y="20" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m6" value="" style="shape=mxgraph.er.rrect;rSize=15;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="590" y="20" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m7" value="" style="shape=mxgraph.eip.messageChannel;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="685" y="20" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m8" value="" style="shape=mxgraph.eip.dataChannel;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="115" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m9" value="" style="shape=mxgraph.eip.deadLetterChannel;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="115" y="115" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m10" value="" style="shape=mxgraph.eip.invalidMessageChannel;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="210" y="115" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m11" value="" style="shape=mxgraph.eip.messExp;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="305" y="115" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m12" value="" style="shape=mxgraph.eip.retAddr;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="400" y="115" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m13" value="" style="shape=mxgraph.networks2.icon;network2bgFillColor=#99CCFF;network2IconW=.8;network2Icon=mxgraph.networks2.server;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="495" y="115" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m14" value="" style="shape=mxgraph.networks2.icon;network2Icon=mxgraph.networks2.server;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="590" y="115" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m15" value="" style="shape=mxgraph.networks2.icon;network2Icon=mxgraph.networks2.missing;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="685" y="115" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m16" value="" style="shape=mxgraph.cisco19.rect;prIcon=l2_switch;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="210" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m17" value="" style="shape=mxgraph.cisco19.rect;prIcon=l2_modular;direction=south;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="115" y="210" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m18" value="" style="shape=mxgraph.cisco19.rect;prIcon=router;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="210" y="210" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m19" value="" style="shape=mxgraph.cisco19.rect;prIcon=aci;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="305" y="210" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m20" value="" style="shape=mxgraph.ibm.box;prType=cloud;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="400" y="210" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m21" value="" style="shape=mxgraph.cloudflare.card;rounded=1;cfIcon=workers;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="495" y="210" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m22" value="" style="shape=mxgraph.cloudflare.card;cfIcon=workers;iconPosition=left;iconSize=20;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="590" y="210" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m23" value="" style="shape=mxgraph.ios7ui.horLines;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="685" y="210" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m24" value="" style="shape=mxgraph.gcp2.hexIcon;prIcon=compute_engine;prType=multiple;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="305" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m25" value="" style="shape=mxgraph.gcp2.hexIcon;prIcon=compute_engine;prType=highmem;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="115" y="305" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m26" value="" style="shape=mxgraph.gcp2.hexIcon;prIcon=compute_engine;prType=backend;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="210" y="305" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m27" value="" style="shape=mxgraph.atlassian2.icon;atlassian2Icon=mxgraph.atlassian2.cube;tileColor=#1868DB;tileOutlineColor=#DDDEE1;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="305" y="305" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m28" value="" style="shape=mxgraph.atlassian2.icon;atlassian2Icon=mxgraph.atlassian2.cube;tileColor=#FFFFFF;tileShape=hex;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="400" y="305" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m29" value="" style="shape=mxgraph.cabinets.cabinet;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="495" y="305" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m30" value="" style="shape=mxgraph.cabinets.coverPlate;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="590" y="305" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m31" value="" style="shape=mxgraph.cabinets.dimensionBottom;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="685" y="305" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m32" value="" style="shape=mxgraph.lean_mapping.physical_pull;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="400" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m33" value="" style="shape=mxgraph.lean_mapping.fifo_lane;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="115" y="400" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m34" value="" style="shape=mxgraph.lean_mapping.truck_shipment;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="210" y="400" width="80" height="80" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

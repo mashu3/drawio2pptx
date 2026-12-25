@@ -1,0 +1,94 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t0" value="Task" style="shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=abstract;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t1" value="Service" style="shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=service;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="170" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t2" value="Send" style="shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=send;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t3" value="Receive" style="shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=receive;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="430" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t4" value="User" style="shape=mxgraph.bpmn.task;rectStyle=rounded;size=10;taskMarker=user;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t5" value="Manual" style="shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=manual;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="690" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t6" value="Rule" style="shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=businessRule;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t7" value="Script" style="shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=script;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="170" y="140" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t8" value="Loop" style="shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;isLoopStandard=1;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="300" y="140" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t9" value="Many" style="shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;isLoopMultiParallel=1;isLoopMultiSeq=1;isLoopComp=1;isLoopSub=1;isAdHoc=1;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="430" y="140" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t10" value="Transaction" style="shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;bpmnShapeType=transaction;isLoopSub=1;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="560" y="140" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t11" value="Call" style="shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;bpmnShapeType=call;isLoopSub=1;strokeWidth=2;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="690" y="140" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t12" value="Event" style="shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;bpmnShapeType=subprocess;isLoopSub=1;outline=eventNonint;symbol=message;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t13" value="Data" style="shape=mxgraph.bpmn.data2;size=15;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="170" y="240" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t14" value="Input" style="shape=mxgraph.bpmn.data2;size=15;bpmnTransferType=input;isCollection=1;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="300" y="240" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t15" value="Output" style="shape=mxgraph.bpmn.data2;size=15;bpmnTransferType=output;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="430" y="240" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t16" value="Talk" style="shape=mxgraph.bpmn.conversation2;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="560" y="240" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t17" value="Call" style="shape=mxgraph.bpmn.conversation2;bpmnConversationType=call;isLoopSub=1;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="690" y="240" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="s0" value="" style="shape=mxgraph.bpmn.event;outline=standard;symbol=message;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="" style="shape=mxgraph.bpmn.event;outline=eventNonint;symbol=timer;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="360" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="" style="shape=mxgraph.bpmn.event;outline=throwing;symbol=signal;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="360" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="" style="shape=mxgraph.bpmn.event;outline=end;symbol=terminate;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="280" y="360" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="" style="shape=mxgraph.bpmn.event;outline=end;symbol=error;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360" y="360" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="s5" value="" style="shape=mxgraph.bpmn.gateway2;gwType=exclusive;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="440" y="360" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="s6" value="" style="shape=mxgraph.bpmn.gateway2;gwType=parallel;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="360" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="s7" value="" style="shape=mxgraph.bpmn.gateway2;gwType=complex;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="600" y="360" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="s8" value="" style="shape=mxgraph.bpmn.gateway2;outline=none;symbol=none;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="680" y="360" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="s9" value="" style="shape=mxgraph.bpmn.gateway2;outline=boundInt;symbol=multiple;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="760" y="360" width="50" height="50" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

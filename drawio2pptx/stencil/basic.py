@@ -1,7 +1,7 @@
 """
 Shapes that draw.io draws in code.
 
-shapes.json describes them, for this version and the JavaScript version. spec/README.md explains its
+shapes.json and libraries.json describe them, for this version and the JavaScript version. spec/README.md explains its
 format. They become stencils, so direction, colors and line width work as for stencils.
 """
 import json
@@ -10,29 +10,32 @@ import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Tuple
+from xml.sax.saxutils import quoteattr
 
 from lxml import etree as ET
 
 from ..data.shapes import corner_radius, style_number
-from .bpmn import draw_bpmn_shape
+from .bpmn import BPMN_SHAPES, draw_bpmn_shape, draw_event
 from .expression import FUNCTIONS, calculate
 
 # Number of values after each command. The points of P and PL go on to the next command
 _VALUES = {
     "M": 2, "L": 2, "Q": 4, "C": 6, "A": 6, "Z": 0, "ARC": 6, "ARCBACK": 6, "R": 4, "RR": 5, "E": 4,
-    "P": 0, "PL": 0, "F": 0, "S": 0, "FS": 0, "USE": 5, "SHADE": 1, "if": 1, "else": 0, "end": 0,
-    "save": 0, "restore": 0, "dash": 1, "width": 1, "fillcolor": 1, "strokecolor": 1,
+    "P": 0, "PL": 0, "F": 0, "S": 0, "FS": 0, "USE": 5, "ICON": 5, "ICON1": 5, "SHADE": 1, "if": 1, "else": 0, "end": 0,
+    "save": 0, "restore": 0, "dash": 1, "width": 1, "alpha": 1, "fillcolor": 1, "strokecolor": 1,
 }
 _POINT_TAGS = {
     "M": '<move x="{}" y="{}"/>', "L": '<line x="{}" y="{}"/>', "Q": '<quad x1="{}" y1="{}" x2="{}" y2="{}"/>',
     "C": '<curve x1="{}" y1="{}" x2="{}" y2="{}" x3="{}" y3="{}"/>',
 }
+_POLYGON = "mxgraph.basic.polygon"
 _PAINT = {"F": "<fill/>", "S": "<stroke/>", "FS": "<fillstroke/>"}
 
 
 @lru_cache(maxsize=None)
 def _definitions() -> Dict[str, Any]:
-    return json.loads((Path(__file__).parent / "shapes.json").read_text(encoding="utf-8"))
+    files = (Path(__file__).parent / name for name in ("shapes.json", "libraries.json"))
+    return {name: shape for file in files for name, shape in json.loads(file.read_text(encoding="utf-8")).items()}
 
 
 def _find(name: str) -> Optional[Dict[str, Any]]:
@@ -68,10 +71,12 @@ class _Shape:
         return calculate(text, self.names, self.functions)
 
     def _read_style(self, key: str, default: Any) -> float:
-        # "left": "tabPosition=left" asks whether the style has this value
-        question = re.fullmatch(r"(\w+)=(\w+)", str(default))
+        # "left": "tabPosition=left" asks whether the style has this value. "|" separates several values
+        question = re.fullmatch(r"(\w+)=([\w| ]+)", str(default))
         if question:
-            return float(self.style.get(question[1]) == question[2])
+            return float(self.style.get(question[1]) in question[2].split("|"))
+        if str(default).endswith("=?"):  # Whether the style has any value but "none"
+            return float(self.style.get(default[:-2], "none") not in ("", "none"))
         # "y": "tabHeight|15" gives a value another name and default
         source, _, other = str(default).rpartition("|")
         value = style_number(self.style, source or key, math.nan)
@@ -86,6 +91,12 @@ class _Shape:
             return (0.0, 0.0, 0.0, 0.0)
         values = text if isinstance(text, list) else text.split()
         return tuple(max(self.value(value), 0.0) for value in values)
+
+    def _icon_name(self, template: str) -> Optional[str]:
+        """Fill in values of the style, as in "mxgraph.gcp2.{prIcon|default}". None if there is no value."""
+        keys = [text.partition("|") for text in re.findall(r"{(.*?)}", template)]
+        values = [self.style.get(key) or default for key, _, default in keys]
+        return re.sub(r"{.*?}", lambda _: values.pop(0), template) if all(values) else None
 
     def draw(self, dx: float = 0.0, dy: float = 0.0) -> str:
         """Return the drawing in the format of stencils, moved by dx and dy."""
@@ -134,6 +145,18 @@ class _Shape:
                 add(f'<dashed dashed="{int(self.value(values[0]) != 0)}"/>')
             elif command == "width":
                 add(f'<strokewidth width="{self.value(values[0])}" fixed="1"/>')
+            elif command == "alpha":
+                add(f'<alpha alpha="{self.value(values[0])}"/>')
+            elif command in ("ICON", "ICON1"):
+                name = self._icon_name(values[0])
+                x, y, w, h = map(self.value, values[1:])
+                icon = _find(name.lower()) if name else None
+                if icon is not None:
+                    add(_Shape(icon, self.style, w, h).draw(dx + x, dy + y))
+                elif name:
+                    line = ' strokewidth="1"' if command == "ICON1" else ""
+                    size = f'x="{x + dx}" y="{y + dy}" w="{w}" h="{h}"'
+                    add(f"<include-shape name={quoteattr(name)} {size}{line}/>")
             elif command == "USE":
                 x, y, w, h = map(self.value, values[1:])
                 used = self.style.get(values[0], values[0]).lower()
@@ -213,9 +236,30 @@ def _arc_tag(rx: float, ry: float, large: float, sweep: float, x: float, y: floa
     )
 
 
+def _draw_polygon(style: Mapping[str, str], w: float, h: float) -> str:
+    """mxgraph.basic.polygon: a polygon or line whose points, as parts of the size, are in the style."""
+    try:
+        points = [(float(x) * w, float(y) * h) for x, y in json.loads(style.get("polyCoords", "[]"))]
+        curves = [
+            (float(curve[1]) * w, float(curve[2]) * h) if curve and curve[0] == "Q" else None
+            for curve in json.loads(style.get("polyCurves", "[]"))
+        ]
+    except (ValueError, TypeError, IndexError, KeyError):
+        return ""
+    is_open = style.get("polyline", "0") not in ("0", "")
+    path = ""
+    for index, point in enumerate(points if is_open else points + points[:1]):
+        curve = curves[index - 1] if 0 < index <= len(curves) else None
+        if curve:
+            path += _POINT_TAGS["Q"].format(*curve, *point)
+        elif index < len(points):
+            path += _POINT_TAGS["L" if index else "M"].format(*point)
+    return f"<path>{path}{'' if is_open else '<close/>'}</path><fillstroke/>"
+
+
 def is_drawn(name: str) -> bool:
     """Whether this shape is known here."""
-    return name == "mxgraph.bpmn.shape" or _find(name) is not None
+    return name in BPMN_SHAPES or name == _POLYGON or _find(name) is not None
 
 
 def has_round_corners(name: str) -> bool:
@@ -229,10 +273,14 @@ def basic_shape(name: str, style: Mapping[str, str], w: float, h: float) -> Opti
     if style.get("direction") in ("north", "south"):
         w, h = h, w
     definition = _find(name)
-    if name == "mxgraph.bpmn.shape":
-        drawing = draw_bpmn_shape(style, w, h)
+    if name in BPMN_SHAPES:
+        drawing = draw_bpmn_shape(name, style, w, h)
+    elif name == _POLYGON:
+        drawing = _draw_polygon(style, w, h)
     elif definition is not None:
         drawing = _Shape(definition, style, w, h).draw()
+        if name.startswith("mxgraph.bpmn.task"):
+            drawing += draw_event(style, (0.0, 0.0, 20.0, 20.0))
     else:
         return None
     return ET.fromstring(f'<shape w="{w}" h="{h}" strokewidth="inherit"><background>{drawing}</background></shape>')

@@ -88,6 +88,11 @@ export class ShapeReader {
         stretch: !isImage || values.imageAspect === "0", opacity: style.opacity.all,
       });
     }
+    if (shapeType === "mxgraph.sap.icon" && values.SAPIcon) {
+      shape.picture = create(Picture, {
+        source: normalizeImagePath(`img/lib/sap/${values.SAPIcon}.svg`), x: 0.2 * w, y: 0.2 * h, w: 0.6 * w, h: 0.6 * h,
+      });
+    }
     let isEmpty = isImage;
     if (!isImage) {
       const { empty, ...look } = await this.resolver.resolve(shapeType, values, w, h);

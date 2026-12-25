@@ -1,0 +1,160 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="y0" value="" style="shape=mxgraph.sysml.package;labelX=70;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y1" value="" style="shape=mxgraph.sysml.package2;labelX=70;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="20" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y2" value="" style="shape=mxgraph.sysml.none;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="20" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y3" value="" style="shape=mxgraph.sysml.port1;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="20" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y4" value="" style="shape=mxgraph.sysml.port2;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="20" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y5" value="" style="shape=mxgraph.sysml.port3;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="20" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y6" value="" style="shape=mxgraph.sysml.port4;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="20" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y7" value="" style="shape=mxgraph.sysml.itemFlow;flowDir=n;flowType=in;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="720" y="20" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y8" value="" style="shape=mxgraph.sysml.itemFlow;flowDir=s;flowType=out;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="130" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y9" value="" style="shape=mxgraph.sysml.itemFlow;flowDir=w;flowType=in;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="130" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y10" value="" style="shape=mxgraph.sysml.itemFlow;flowDir=e;flowType=out;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="130" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y11" value="" style="shape=mxgraph.sysml.itemFlowLeft;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="130" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y12" value="" style="shape=mxgraph.sysml.itemFlowRight;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="130" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y13" value="" style="shape=mxgraph.sysml.nestedPort;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="130" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y14" value="" style="shape=mxgraph.sysml.paramDgm;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="130" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y15" value="" style="shape=mxgraph.sysml.consProp;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="720" y="130" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y16" value="" style="shape=mxgraph.sysml.callBehAct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="240" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y17" value="" style="shape=mxgraph.sysml.accEvent;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="240" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y18" value="" style="shape=mxgraph.sysml.timeEvent;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="240" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y19" value="" style="shape=mxgraph.sysml.sendSigAct;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="240" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y20" value="" style="shape=mxgraph.sysml.actFinal;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="240" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y21" value="" style="shape=mxgraph.sysml.actParamNode;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="240" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y22" value="" style="shape=mxgraph.sysml.contOper;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="240" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y23" value="" style="shape=mxgraph.sysml.flowFinal;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="720" y="240" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y24" value="" style="shape=mxgraph.sysml.isControl;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="350" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y25" value="" style="shape=mxgraph.sysml.isStream;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="350" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y26" value="" style="shape=mxgraph.sysml.isActStream;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="350" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y27" value="" style="shape=mxgraph.sysml.paramSet;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="350" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y28" value="" style="shape=mxgraph.sysml.paramActSet;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="350" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y29" value="" style="shape=mxgraph.sysml.probability;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="350" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y30" value="" style="shape=mxgraph.sysml.actProb;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="350" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y31" value="" style="shape=mxgraph.sysml.objFlowR;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="720" y="350" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y32" value="" style="shape=mxgraph.sysml.objFlowL;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="460" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y33" value="" style="shape=mxgraph.sysml.actPart;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="460" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y34" value="" style="shape=mxgraph.sysml.cont;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="460" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y35" value="" style="shape=mxgraph.sysml.coregion;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="460" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y36" value="" style="shape=mxgraph.sysml.dimension;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="460" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y37" value="" style="shape=mxgraph.sysml.compState;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="460" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y38" value="" style="shape=mxgraph.sysml.region;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="460" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y39" value="" style="shape=mxgraph.sysml.simpleState;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="720" y="460" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y40" value="" style="shape=mxgraph.sysml.stateMachine;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="570" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y41" value="" style="shape=mxgraph.sysml.submState;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="570" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y42" value="" style="shape=mxgraph.sysml.useCaseExtPt;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="570" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y43" value="" style="shape=mxgraph.sysml.x;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="570" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y44" value="" style="shape=mxgraph.sysml.port;sysMLPortType=flowN;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="570" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y45" value="" style="shape=mxgraph.sysml.port;sysMLPortType=flowE;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="570" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y46" value="" style="shape=mxgraph.sysml.port;sysMLPortType=flowS;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="570" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y47" value="" style="shape=mxgraph.sysml.port;sysMLPortType=flowW;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="720" y="570" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y48" value="" style="shape=mxgraph.sysml.port;sysMLPortType=doubleH;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="680" width="90" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="y49" value="" style="shape=mxgraph.sysml.port;sysMLPortType=doubleV;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="680" width="90" height="100" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
