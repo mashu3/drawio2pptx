@@ -7,7 +7,6 @@ from lxml import etree as ET
 from pptx.shapes.autoshape import AutoShapeType
 
 from ..config import ConversionConfig
-from ..data.lines import map_dash_pattern
 from ..geom.units import px_to_emu
 from ..logger import ConversionLogger
 from ..model.intermediate import Label, ShapeElement, Style, Transform
@@ -15,7 +14,7 @@ from .connectors import add_line
 from .images import add_image
 from .text import write_label
 from .vector_shape import add_vector_part
-from .xml import a, add_color, add_fill, set_line
+from .xml import a, add_color, add_shape_fill, set_line, set_shadow
 
 
 def _set_name(shape, kind: str, element_id: Optional[str], suffix: str = "") -> None:
@@ -90,9 +89,9 @@ class ShapeWriter:
         if shape.header and style.fill and style.fill != shape.header.body_fill:
             self._add_header_fill(properties, shape)
         else:
-            add_fill(properties, style.fill, style.fill_opacity)
-        set_line(result, style.stroke, style.stroke_width, style.stroke_opacity, map_dash_pattern(style.dash))
-        result.shadow.inherit = style.has_shadow
+            add_shape_fill(properties, style)
+        set_line(result, style)
+        set_shadow(result, style.shadow)
         if shape.preset == "cube":
             # Seen from the same side as in draw.io
             scene = ET.SubElement(properties, a("scene3d"))
@@ -110,7 +109,7 @@ class ShapeWriter:
         for index, part in enumerate(shape.parts):
             result = add_vector_part(shapes, part, shape.style, shape.x, shape.y, shape.w, shape.h)
             self._transform(result, shape.transform)
-            result.shadow.inherit = shape.style.has_shadow and index == 0
+            set_shadow(result, shape.style.shadow if index == 0 else None)
             if first is None:
                 first = result
                 _set_name(result, "shape", shape.id)
@@ -152,7 +151,6 @@ class ShapeWriter:
             end = (start[0], shape.y + shape.h)
         divider = add_line(shapes, start, end, Style(
             stroke=style.stroke, stroke_width=style.stroke_width, stroke_opacity=style.stroke_opacity,
-            has_shadow=style.has_shadow,
         ))
         _set_name(divider, "swimlane-divider", shape.id)
 

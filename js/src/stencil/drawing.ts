@@ -4,7 +4,7 @@
  * Follows the drawing rules of draw.io's mxStencil.js. The AWS and Kubernetes shapes that
  * draw.io composes in code are handled by COMPOSITES.
  */
-import { parseColorName } from "../loader/color";
+import { parseColor } from "../loader/color";
 import { lookup } from "../data/lookup";
 import { styleNumber, type StyleValues } from "../data/shapes";
 import { attribute, findChildren } from "../dom";
@@ -28,14 +28,14 @@ function resolveColor(element: Element, style: StyleValues): Color {
   if (value === "fill" || value === "fillColor") return SHAPE_FILL;
   if (value === "stroke" || value === "strokeColor") return SHAPE_STROKE;
   if (value.toLowerCase() === "none") return null;
-  const color = parseColorName(value);
+  const color = parseColor(value);
   if (color) return color;
   // Any other value names a style key, with an optional default color.
   const fallback = element.tagName === "fillcolor" ? "FFFFFF" : "000000";
   let styled = style[value] || element.getAttribute("default");
   if (styled === "default") styled = element.getAttribute("default") || fallback;
   if (styled === null || styled.toLowerCase() === "none") return null;
-  return parseColorName(styled) ?? fallback;
+  return parseColor(styled) ?? fallback;
 }
 
 /** Convert an SVG arc to Bezier curves (SVG 1.1, appendix F.6). */

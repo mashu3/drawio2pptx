@@ -3,13 +3,14 @@ Reads the style of draw.io cells, such as "ellipse;fillColor=#FF0000;".
 """
 import re
 from functools import lru_cache
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 
 from lxml import etree as ET
 from lxml import html as lxml_html
 
 from ..data.shapes import NAMED_STYLES, SHAPE_NAMES, UNPREFIXED_SHAPES
 from ..logger import ConversionLogger
+from ..model.intermediate import Shadow, Style
 from .color import ColorParser
 
 
@@ -184,17 +185,64 @@ class StyleExtractor:
         """Extract labelBackgroundColor (draw.io label background color; equivalent to highlight)."""
         return self._parse_color_value(self._get_attr_or_style_value(cell, "labelBackgroundColor"))
 
-    def extract_shadow(self, cell: ET.Element, mgm_root: Optional[ET.Element]) -> bool:
-        """Extract shadow setting."""
-        val = self._get_attr_or_style_value(cell, "shadow")
-        if val is not None and val.strip() == "1":
-            return True
-        if mgm_root is not None:
-            mgm_shadow = mgm_root.attrib.get("shadow")
-            if mgm_shadow == "1":
-                return True
-        
-        return False
+    def extract_shadow(self, cell: ET.Element, page: ET.Element) -> Optional[Shadow]:
+        """Return the shadow set on a cell or on the whole page, or None."""
+        if (self._get_attr_or_style_value(cell, "shadow") or "").strip() != "1" and page.get("shadow") != "1":
+            return None
+        style_str, default = cell.get("style", ""), Shadow()
+        return Shadow(
+            color=self.color_parser.parse(self.extract_style_value(style_str, "shadowColor")) or default.color,
+            dx=self.extract_style_float(style_str, "shadowOffsetX", default.dx),
+            dy=self.extract_style_float(style_str, "shadowOffsetY", default.dy),
+            blur=max(self.extract_style_float(style_str, "shadowBlur", default.blur), 0.0),
+            opacity=min(max(self.extract_style_float(style_str, "shadowOpacity", 100.0) / 100, 0.0), 1.0),
+        )
+
+    def _extract_dash_pattern(self, style_str: str, stroke_width: float) -> List[float]:
+        """Return dashPattern in line widths. draw.io uses px if fixDash is on."""
+        try:
+            pattern = [float(value) for value in (self.extract_style_value(style_str, "dashPattern") or "").split()]
+        except ValueError:
+            return []
+        if min(pattern, default=0) < 0 or not any(pattern):
+            return []
+        scale = 1.0
+        if self.extract_style_value(style_str, "fixDash") == "1":
+            scale = 1 / stroke_width if stroke_width > 0 else 1.0
+        return [value * scale for value in pattern * (1 + len(pattern) % 2)]
+
+    def _extract_fill_pattern(self, style_str: str, fill: Optional[str]) -> Optional[str]:
+        """Return the hatching, which is the default of sketched shapes, or None for a plain fill."""
+        name = self.extract_style_value(style_str, "fillStyle") or "auto"
+        if name == "auto":
+            sketched = self.extract_style_value(style_str, "sketch") == "1"
+            return "hachure" if sketched and fill not in (None, "FFFFFF") else None
+        return None if name == "solid" else name
+
+    def build_style(self, cell: ET.Element, page: ET.Element, fill: Optional[str] = None) -> Style:
+        """How a shape or connector is painted, except for the gradient."""
+        style_str = cell.get("style", "")
+        stroke_width = self.extract_style_float(style_str, "strokeWidth", 1.0)
+        dash = self.extract_dash(style_str)
+        cap, join = self.extract_style_value(style_str, "linecap"), self.extract_style_value(style_str, "linejoin")
+        opacity = self.extract_opacity(style_str)
+        no_stroke = self.is_text_style(style_str) or self.extract_no_stroke(cell)
+        return Style(
+            fill=fill,
+            fill_pattern=self._extract_fill_pattern(style_str, fill),
+            stroke=None if no_stroke else self.extract_stroke_color(cell),
+            stroke_width=stroke_width,
+            dash=dash,
+            dash_pattern=self._extract_dash_pattern(style_str, stroke_width) if dash else [],
+            line_cap=cap if cap in ("round", "square") else None,
+            line_join=join if join in ("round", "bevel", "miter") else None,
+            fill_opacity=opacity["fill"] * self._extract_alpha(cell, "fillColor"),
+            stroke_opacity=opacity["stroke"] * self._extract_alpha(cell, "strokeColor"),
+            shadow=self.extract_shadow(cell, page),
+        )
+
+    def _extract_alpha(self, cell: ET.Element, key: str) -> float:
+        return self.color_parser.parse_alpha(self._get_attr_or_style_value(cell, key))
     
     def extract_shape_type(self, cell: ET.Element) -> str:
         """Extract and normalize shape type"""

@@ -60,17 +60,30 @@ export class Transform {
   flip_v = false;
 }
 
+/** Shadow behind a shape or connector. */
+export class Shadow {
+  color = "808080";
+  dx = 2;
+  dy = 3;
+  blur = 2;
+  opacity = 1;
+}
+
 /** How shapes and connectors are painted. */
 export class Style {
   fill: string | null = null;
   gradient_color: string | null = null; // Color at the end of a gradient that starts with the fill
-  gradient_direction: string | null = null; // north, south, east or west
+  gradient_direction: string | null = null; // north, south, east, west or radial
+  fill_pattern: string | null = null; // Hatching instead of a plain fill, named as in draw.io
   stroke: string | null = null;
   stroke_width = 1;
   dash: string | null = null; // Dash pattern, named as in draw.io
+  dash_pattern: number[] = []; // Its dashes and gaps in turn, in line widths
+  line_cap: "round" | "square" | null = null;
+  line_join: "round" | "bevel" | "miter" | null = null;
   fill_opacity = 1; // 0 to 1
   stroke_opacity = 1;
-  has_shadow = false;
+  shadow: Shadow | null = null;
 }
 
 /** An image on a shape. The position counts from the top left of the shape. */

@@ -64,17 +64,31 @@ class Transform:
 
 
 @dataclass
+class Shadow:
+    """Shadow behind a shape or connector."""
+    color: str = "808080"
+    dx: float = 2.0
+    dy: float = 3.0
+    blur: float = 2.0
+    opacity: float = 1.0
+
+
+@dataclass
 class Style:
     """How shapes and connectors are painted."""
     fill: Optional[str] = None
     gradient_color: Optional[str] = None  # Color at the end of a gradient that starts with the fill
-    gradient_direction: Optional[str] = None  # north, south, east or west
+    gradient_direction: Optional[str] = None  # north, south, east, west or radial
+    fill_pattern: Optional[str] = None  # Hatching instead of a plain fill, named as in draw.io
     stroke: Optional[str] = None
     stroke_width: float = 1.0
     dash: Optional[str] = None  # Dash pattern, named as in draw.io
+    dash_pattern: List[float] = field(default_factory=list)  # Its dashes and gaps in turn, in line widths
+    line_cap: Optional[Literal["round", "square"]] = None
+    line_join: Optional[Literal["round", "bevel", "miter"]] = None
     fill_opacity: float = 1.0  # 0 to 1
     stroke_opacity: float = 1.0
-    has_shadow: bool = False
+    shadow: Optional[Shadow] = None
 
 
 @dataclass

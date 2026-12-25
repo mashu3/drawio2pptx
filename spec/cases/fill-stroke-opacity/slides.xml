@@ -204,7 +204,9 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
-          <a:prstDash val="dash"/>
+          <a:custDash>
+            <a:ds d="100000" sp="400000"/>
+          </a:custDash>
         </a:ln>
         <a:effectLst/>
       </p:spPr>

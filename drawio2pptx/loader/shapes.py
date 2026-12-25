@@ -120,20 +120,11 @@ class ShapeReader:
         return shape
 
     def _build_style(self, cell: ET.Element, page: ET.Element) -> Style:
-        extractor, style_str = self.style_extractor, cell.get("style", "")
-        no_stroke = extractor.is_text_style(style_str) or extractor.extract_no_stroke(cell)
-        opacity = extractor.extract_opacity(style_str)
-        return Style(
-            fill=extractor.extract_fill_color(cell),
-            gradient_color=extractor.extract_gradient_color(cell),
-            gradient_direction=extractor.extract_gradient_direction(cell),
-            stroke=None if no_stroke else extractor.extract_stroke_color(cell),
-            stroke_width=extractor.extract_style_float(style_str, "strokeWidth", 1.0),
-            dash=extractor.extract_dash(style_str),
-            fill_opacity=opacity["fill"],
-            stroke_opacity=opacity["stroke"],
-            has_shadow=extractor.extract_shadow(cell, page),
-        )
+        extractor = self.style_extractor
+        style = extractor.build_style(cell, page, extractor.extract_fill_color(cell))
+        style.gradient_color = extractor.extract_gradient_color(cell)
+        style.gradient_direction = extractor.extract_gradient_direction(cell)
+        return style
 
     def _add_label(
         self, shape: ShapeElement, cell: ET.Element, shape_type: str, values: Mapping[str, str], is_image: bool

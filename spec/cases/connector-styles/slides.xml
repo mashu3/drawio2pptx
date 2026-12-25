@@ -642,6 +642,11 @@
             <a:srgbClr val="000000"/>
           </a:solidFill>
         </a:ln>
+        <a:effectLst>
+          <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+            <a:srgbClr val="808080"/>
+          </a:outerShdw>
+        </a:effectLst>
       </p:spPr>
       <p:style>
         <a:lnRef idx="2">

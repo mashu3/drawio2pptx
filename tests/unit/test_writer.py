@@ -8,7 +8,7 @@ from drawio2pptx.model.intermediate import (
     ShapeElement,
     ConnectorElement,
     TextElement,
-    Style,
+    Shadow, Style,
     Label,
     TextParagraph,
     TextRun,
@@ -179,7 +179,7 @@ def test_add_slide_shape_has_shadow() -> None:
         y=50.0,
         w=80.0,
         h=50.0,
-        style=Style(fill="FFFFFF", has_shadow=True),
+        style=Style(fill="FFFFFF", shadow=Shadow()),
     )
     writer.add_slide(prs, layout, [shape])
     assert len(prs.slides[0].shapes) >= 1

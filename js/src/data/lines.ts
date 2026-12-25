@@ -15,6 +15,15 @@ const DASH_PATTERNS: Record<string, string> = {
   none: "solid",
 };
 
+/** Hatchings, by their name in DrawingML. All others look like "hachure". */
+export const FILL_PATTERNS: Record<string, string> = {
+  hachure: "wdUpDiag",
+  "cross-hatch": "openDmnd",
+  dots: "pct20",
+  dashed: "dashUpDiag",
+  "zigzag-line": "zigZag",
+};
+
 /** Type, width and length of arrowheads. All others are drawn as shapes (see writer/markers.ts). */
 type ArrowLook = [type: string, width: string, length: string];
 

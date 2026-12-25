@@ -644,7 +644,9 @@
           <a:avLst/>
         </a:prstGeom>
         <a:solidFill>
-          <a:srgbClr val="FFFFFF"/>
+          <a:srgbClr val="FF0000">
+            <a:alpha val="50000"/>
+          </a:srgbClr>
         </a:solidFill>
         <a:ln w="9525">
           <a:solidFill>
@@ -709,7 +711,7 @@
           <a:avLst/>
         </a:prstGeom>
         <a:solidFill>
-          <a:srgbClr val="FFFFFF"/>
+          <a:srgbClr val="008000"/>
         </a:solidFill>
         <a:ln w="9525">
           <a:solidFill>

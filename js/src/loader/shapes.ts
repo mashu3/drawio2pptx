@@ -53,15 +53,6 @@ function placeIcon(style: StyleValues, boxW: number, boxH: number): Partial<Pict
   return { x, y, w, h };
 }
 
-/** What shapes and connectors have in common. */
-export function buildStyle(cell: CellStyle, page: Element): Partial<Style> {
-  const opacity = cell.opacity;
-  return {
-    stroke_width: cell.number("strokeWidth", 1), dash: cell.dash, fill_opacity: opacity.fill,
-    stroke_opacity: opacity.stroke, has_shadow: cell.hasShadow(page),
-  };
-}
-
 /** Reads vertices. */
 export class ShapeReader {
   constructor(private readonly resolver: ShapeResolver) {}
@@ -93,7 +84,7 @@ export class ShapeReader {
       id: cell.getAttribute("id"), link: cell.getAttribute("link"), x, y, w, h,
       transform: buildTransform(values, shapeType),
       style: create(Style, {
-        ...buildStyle(style, page), fill: style.fill, stroke: style.stroke, gradient_color: style.gradientColor,
+        ...style.build(page, style.fill), gradient_color: style.gradientColor,
         gradient_direction: values.gradientDirection || null,
       }),
     });

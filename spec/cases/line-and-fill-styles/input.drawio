@@ -1,0 +1,76 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="dash-1-2" value="" style="fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=1 2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="dash-width" value="" style="fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=8 4 1 4;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="170" y="40" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="dash-fixed" value="" style="fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=12 6;fixDash=1;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="dash-odd" value="" style="fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="40" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="dash-off" value="" style="fillColor=#DAE8FC;strokeColor=#6C8EBF;dashPattern=1 2;" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="dash-broken" value="" style="fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=a b;" vertex="1" parent="1">
+          <mxGeometry x="690" y="40" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cap-round" value="" style="fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=0 3;linecap=round;strokeWidth=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cap-square" value="" style="fillColor=#DAE8FC;strokeColor=#6C8EBF;linecap=square;linejoin=bevel;strokeWidth=6;" vertex="1" parent="1">
+          <mxGeometry x="170" y="130" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="join-round" value="join-round" style="fillColor=#DAE8FC;strokeColor=#6C8EBF;linejoin=round;strokeWidth=6;" vertex="1" parent="1">
+          <mxGeometry x="300" y="130" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="join-miter" value="join-miter" style="triangle;fillColor=#DAE8FC;strokeColor=#6C8EBF;linejoin=miter;strokeWidth=6;dashed=1;dashPattern=4 2;" vertex="1" parent="1">
+          <mxGeometry x="430" y="130" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="hachure" value="hachure" style="fillColor=#DAE8FC;strokeColor=#6C8EBF;fillStyle=hachure;" vertex="1" parent="1">
+          <mxGeometry x="560" y="130" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cross-hatch" value="cross-hatch" style="fillColor=#DAE8FC;strokeColor=#6C8EBF;fillStyle=cross-hatch;" vertex="1" parent="1">
+          <mxGeometry x="690" y="130" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="dots" value="dots" style="ellipse;fillColor=#DAE8FC;strokeColor=#6C8EBF;fillStyle=dots;opacity=50;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="zigzag" value="zigzag" style="triangle;fillColor=#DAE8FC;strokeColor=#6C8EBF;fillStyle=zigzag;" vertex="1" parent="1">
+          <mxGeometry x="170" y="220" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="sketch" value="sketch" style="fillColor=#DAE8FC;strokeColor=#6C8EBF;sketch=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="220" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="sketch-white" value="sketch-white" style="sketch=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="220" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="sketch-solid" value="sketch-solid" style="fillColor=#DAE8FC;strokeColor=#6C8EBF;sketch=1;fillStyle=solid;" vertex="1" parent="1">
+          <mxGeometry x="560" y="220" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="alpha" value="alpha" style="fillColor=rgba(255, 0, 0, 0.5);strokeColor=#0000FF80;strokeWidth=4;opacity=50;" vertex="1" parent="1">
+          <mxGeometry x="690" y="220" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge" value="" style="dashed=1;dashPattern=1 1;linecap=round;strokeWidth=3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="360" as="sourcePoint"/>
+            <mxPoint x="400" y="360" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" value="" style="strokeColor=rgba(0,0,255,0.5);endArrow=block;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="380" as="sourcePoint"/>
+            <mxPoint x="400" y="380" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

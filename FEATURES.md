@@ -32,20 +32,20 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| Colors: `#RRGGBB`, `#RGB`, `rgb()`, names, `light-dark()` | ✅ | ✅ | `light-dark()` uses the light color | [colors](spec/cases/colors) |
-| Colors: `rgba()`, `hsl()`, `hsla()` | ❌ | ❌ | The default color is used | [colors](spec/cases/colors) |
+| Colors: `#RRGGBB`, `#RGB`, `rgb()`, `hsl()`, names, `light-dark()` | ✅ | ✅ | `light-dark()` uses the light color | [colors](spec/cases/colors) |
+| Colors with opacity: `#RRGGBBAA`, `rgba()`, `hsla()` | ✅ | ✅ | The opacity counts for fills and lines, but not for text | [colors](spec/cases/colors), [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 | `fillColor`, `strokeColor` | ✅ | ✅ | Including `none` and `default` | [colors](spec/cases/colors), [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
 | `strokeWidth` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
-| `dashed` | 🔶 | 🔶 | Always the same dashes: `dashPattern` is ignored | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles) |
+| `dashed`, `dashPattern`, `fixDash` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [line-and-fill-styles](spec/cases/line-and-fill-styles), [connector-styles](spec/cases/connector-styles) |
 | `opacity`, `fillOpacity`, `strokeOpacity` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles) |
 | `textOpacity` | ❌ | ❌ |  | [text-format](spec/cases/text-format) |
-| `gradientColor`, `gradientDirection` | 🔶 | 🔶 | Only for shapes drawn as freeforms, such as triangles and stencils. Others, such as rectangles and ellipses, get the plain fill color. Radial gradients become linear | [gradients](spec/cases/gradients) |
-| `shadow` | 🔶 | 🔶 | On cells and on the page. It looks like the theme's shadow, not like the one of draw.io | [shadow](spec/cases/shadow), [connector-styles](spec/cases/connector-styles) |
-| Color, offset, blur and opacity of shadows (`shadowColor`, …) | ❌ | ❌ |  |  |
+| `gradientColor`, `gradientDirection` | ✅ | ✅ | Including radial gradients. Headers of swimlanes get the plain fill color | [gradients](spec/cases/gradients) |
+| `shadow` | ✅ | ✅ | On cells and on the page. If a shape has several parts, only the first one has a shadow | [shadow](spec/cases/shadow), [connector-styles](spec/cases/connector-styles) |
+| Color, offset, blur and opacity of shadows (`shadowColor`, …) | ✅ | ✅ |  | [shadow](spec/cases/shadow) |
 | `glass` | ❌ | ❌ |  |  |
-| Hand-drawn look and patterns (`sketch`, `comic`, `fillStyle`) | ❌ | ❌ | Drawn with straight lines and a plain fill |  |
+| Hand-drawn look and hatchings (`sketch`, `comic`, `fillStyle`) | 🔶 | 🔶 | Hatchings become patterns of PowerPoint on white. Lines stay straight | [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 | Double borders (`double`) | ❌ | ❌ |  |  |
-| `linecap`, `linejoin` | ❌ | ❌ |  |  |
+| `linecap`, `linejoin` | ✅ | ✅ |  | [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 
 ## Position
 
@@ -145,7 +145,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Fixed connection points (`exitX`, `entryX`, …) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends), [connector-routes](spec/cases/connector-routes) |
 | Ends on the outline of a shape (`perimeter…`) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends) |
 | Loose ends | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends) |
-| Color, width and dashes | 🔶 | 🔶 | As for shapes | [connector-styles](spec/cases/connector-styles) |
+| Color, width and dashes | ✅ | ✅ |  | [connector-styles](spec/cases/connector-styles), [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 | Double lines, block arrows, wires, pipes and tapered lines (`shape=link`, `flexArrow`, `arrow`, `wire`, `pipe`, `filledEdge`) | ❌ | ❌ | Drawn as simple lines | [connector-styles](spec/cases/connector-styles) |
 | `flowAnimation` | ❌ | ❌ |  |  |
 | Arrowheads: classic, block, open, oval, diamond | ✅ | ✅ | Hollow ones are drawn as shapes | [connector-arrows](spec/cases/connector-arrows), [connector-markers](spec/cases/connector-markers) |

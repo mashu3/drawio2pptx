@@ -111,6 +111,18 @@
       },
       "additionalProperties": false
     },
+    "Shadow": {
+      "type": "object",
+      "description": "Shadow behind a shape or connector.",
+      "properties": {
+        "color": {"type": "string", "default": "808080"},
+        "dx": {"type": "number", "default": 2.0},
+        "dy": {"type": "number", "default": 3.0},
+        "blur": {"type": "number", "default": 2.0},
+        "opacity": {"type": "number", "default": 1.0}
+      },
+      "additionalProperties": false
+    },
     "ShapeElement": {
       "type": "object",
       "description": "A shape. It looks like its parts or, if there are none, like the preset.",
@@ -141,12 +153,16 @@
         "fill": {"type": "string"},
         "gradient_color": {"type": "string"},
         "gradient_direction": {"type": "string"},
+        "fill_pattern": {"type": "string"},
         "stroke": {"type": "string"},
         "stroke_width": {"type": "number", "default": 1.0},
         "dash": {"type": "string"},
+        "dash_pattern": {"type": "array", "items": {"type": "number"}},
+        "line_cap": {"enum": ["round", "square"]},
+        "line_join": {"enum": ["round", "bevel", "miter"]},
         "fill_opacity": {"type": "number", "default": 1.0},
         "stroke_opacity": {"type": "number", "default": 1.0},
-        "has_shadow": {"type": "boolean", "default": false}
+        "shadow": {"$ref": "#/$defs/Shadow"}
       },
       "additionalProperties": false
     },

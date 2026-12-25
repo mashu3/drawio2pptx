@@ -11,7 +11,7 @@
           "y": 40.0,
           "w": 120.0,
           "h": 60.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000", "has_shadow": true}
+          "style": {"fill": "FFFFFF", "stroke": "000000", "shadow": {}}
         },
         {
           "type": "shape",
@@ -36,7 +36,7 @@
               "stroke": "shape-stroke"
             }
           ],
-          "style": {"fill": "FFFFFF", "stroke": "000000", "has_shadow": true}
+          "style": {"fill": "FFFFFF", "stroke": "000000", "shadow": {}}
         }
       ]
     },
@@ -51,7 +51,30 @@
           "y": 40.0,
           "w": 120.0,
           "h": 60.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000", "has_shadow": true}
+          "style": {"fill": "FFFFFF", "stroke": "000000", "shadow": {}}
+        },
+        {
+          "type": "shape",
+          "id": "v5",
+          "x": 40.0,
+          "y": 400.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {
+            "fill": "FFFFFF",
+            "stroke": "000000",
+            "shadow": {"color": "FF0000", "dx": -6.0, "dy": 4.0, "blur": 8.0, "opacity": 0.5}
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v6",
+          "x": 170.0,
+          "y": 400.0,
+          "w": 100.0,
+          "h": 60.0,
+          "preset": "ellipse",
+          "style": {"fill": "FFFFFF", "stroke": "000000", "shadow": {"dx": 0.0, "dy": 0.0, "blur": 0.0}}
         }
       ]
     }

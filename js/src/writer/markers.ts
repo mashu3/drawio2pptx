@@ -189,7 +189,7 @@ export function addMarker(
   const add = () => paths.forEach(({ commands, fill }, index) => {
     const moved = mapPoints(commands, (point) => [point[0] - left, point[1] - top]);
     const part = create(VectorPart, { commands: moved, fill, stroke: SHAPE_STROKE, stroke_width });
-    const properties = [...writeVectorPart(part, painted, frame.w, frame.h), shadowNode(false)];
+    const properties = [...writeVectorPart(part, painted, frame.w, frame.h), shadowNode(null)];
     slide.addShape(paths.length > 1 ? `${name}:${index}` : name, frame, null, properties, emptyText());
   });
   if (paths.length > 1) slide.addGroup(name, frame, add);

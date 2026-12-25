@@ -127,6 +127,54 @@
           "w": 120.0,
           "h": 60.0,
           "style": {"fill": "FF0000", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "v10",
+          "x": 40.0,
+          "y": 400.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "gradient_direction": "radial", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "v11",
+          "x": 170.0,
+          "y": 400.0,
+          "w": 100.0,
+          "h": 60.0,
+          "preset": "ellipse",
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "gradient_direction": "radial", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "v12",
+          "x": 300.0,
+          "y": 400.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "stroke": "000000"},
+          "header": {"size": 23.0}
+        },
+        {
+          "type": "shape",
+          "id": "v13",
+          "x": 430.0,
+          "y": 400.0,
+          "w": 100.0,
+          "h": 60.0,
+          "preset": "roundRect",
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "gradient_direction": "west", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "v14",
+          "x": 560.0,
+          "y": 400.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {"gradient_color": "0000FF", "stroke": "000000"}
         }
       ]
     }

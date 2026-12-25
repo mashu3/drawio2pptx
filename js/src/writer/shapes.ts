@@ -1,6 +1,5 @@
 /** Adds shapes to slides. */
 import type { ConversionConfig } from "../config";
-import { mapDashPattern } from "../data/lines";
 import type { Point } from "../geom/polyline";
 import { EMU_PER_PX, pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
@@ -11,7 +10,7 @@ import { addLine } from "./connectors";
 import { presetNode, type Drawn, type Frame, type Slide } from "./slide";
 import { emptyText, writeLabel } from "./text";
 import { writeVectorPart } from "./vector_shape";
-import { colorNode, el, fillNode, lineNode, shadowNode, type XmlNode } from "./xml";
+import { colorNode, el, lineNode, shadowNode, shapeFillNode, type XmlNode } from "./xml";
 
 function nameOf(kind: string, id: string | null, suffix = ""): string | null {
   return id ? `drawio2pptx:${kind}:${id}${suffix}` : null;
@@ -102,9 +101,9 @@ function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNod
     ? el("a:scene3d", {}, el("a:camera", { prst: "isometricLeftDown" }), el("a:lightRig", { rig: "threePt", dir: "t" }))
     : null;
   return slide.addShape(nameOf("shape", shape.id), frame, preset, [
-    presetNode(preset, guides), hasHeader ? headerFill(shape) : fillNode(style.fill, style.fill_opacity),
-    lineNode(style.stroke, style.stroke_width, style.stroke_opacity, mapDashPattern(style.dash)),
-    shadowNode(style.has_shadow), scene,
+    presetNode(preset, guides), hasHeader ? headerFill(shape) : shapeFillNode(style),
+    lineNode(style),
+    shadowNode(style.shadow), scene,
   ], text);
 }
 
@@ -115,7 +114,7 @@ function addParts(slide: Slide, { id, parts, style }: ShapeElement, frame: Frame
       const name = index ? nameOf("shape-part", id, `:${index}`) : nameOf("shape", id);
       // Every part has the full size of the shape, so all stay in place when they are rotated or flipped
       const properties = [
-        ...writeVectorPart(part, style, frame.w, frame.h), shadowNode(style.has_shadow && index === 0),
+        ...writeVectorPart(part, style, frame.w, frame.h), shadowNode(index ? null : style.shadow),
       ];
       return slide.addShape(name, frame, null, properties, index ? emptyText() : text);
     });
@@ -140,5 +139,7 @@ function headerFill({ header, style, w, h }: ShapeElement): XmlNode {
 function addDivider(slide: Slide, { id, header, style, x, y, w, h }: ShapeElement): void {
   const { size, horizontal } = header!;
   const [start, end]: Point[] = horizontal ? [[x, y + size], [x + w, y + size]] : [[x + size, y], [x + size, y + h]];
-  addLine(slide, nameOf("swimlane-divider", id), start, end, create(Style, { ...style, dash: null }));
+  addLine(slide, nameOf("swimlane-divider", id), start, end, create(Style, {
+    stroke: style.stroke, stroke_width: style.stroke_width, stroke_opacity: style.stroke_opacity,
+  }));
 }

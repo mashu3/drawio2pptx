@@ -1,15 +1,20 @@
 """
 Helpers for the parts of DrawingML that python-pptx has no functions for.
 """
+import math
 from typing import Optional
 
 from lxml import etree as ET
 
-from ..geom.units import px_to_pt
+from ..data.lines import FILL_PATTERNS, map_dash_pattern
+from ..geom.units import px_to_emu, px_to_pt
+from ..model.intermediate import Shadow, Style
 
 _NS_A = "http://schemas.openxmlformats.org/drawingml/2006/main"
 _NS_P = "http://schemas.openxmlformats.org/presentationml/2006/main"
 _NS_R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+
+_GRADIENT_ANGLES = {"east": 0, "south": 90, "west": 180, "north": 270}
 
 RELATION_ID = f"{{{_NS_R}}}id"
 
@@ -38,14 +43,69 @@ def add_fill(parent: ET._Element, color: Optional[str], opacity: float = 1.0) ->
         add_color(ET.SubElement(parent, a("solidFill")), color, opacity)
 
 
-def set_line(shape, color: Optional[str], width: float, opacity: float = 1.0, dash: Optional[str] = None) -> ET._Element:
-    """Set the line (width in px) of a python-pptx shape or connector and return its element."""
+def add_shape_fill(parent: ET._Element, style: Style, opacity: float = 1.0) -> None:
+    """Add the fill of a shape: a plain color, a gradient or a hatching."""
+    opacity *= style.fill_opacity
+    if style.fill and style.gradient_color:
+        _add_gradient(parent, style, opacity)
+    elif style.fill and style.fill_pattern:
+        pattern = ET.SubElement(parent, a("pattFill"), prst=FILL_PATTERNS.get(style.fill_pattern, "wdUpDiag"))
+        add_color(ET.SubElement(pattern, a("fgClr")), style.fill, opacity)
+        add_color(ET.SubElement(pattern, a("bgClr")), "FFFFFF", opacity)
+    else:
+        add_fill(parent, style.fill, opacity)
+
+
+def _add_gradient(parent: ET._Element, style: Style, opacity: float) -> None:
+    gradient = ET.SubElement(parent, a("gradFill"), rotWithShape="1")
+    stops = ET.SubElement(gradient, a("gsLst"))
+    for position, color in (("0", style.fill), ("100000", style.gradient_color)):
+        add_color(ET.SubElement(stops, a("gs"), pos=position), color, opacity)
+    direction = (style.gradient_direction or "").lower()
+    if direction == "radial":
+        path = ET.SubElement(gradient, a("path"), path="circle")
+        ET.SubElement(path, a("fillToRect"), l="50000", t="50000", r="50000", b="50000")
+    else:
+        ET.SubElement(gradient, a("lin"), ang=str(_GRADIENT_ANGLES.get(direction, 90) * 60000), scaled="0")
+
+
+def set_line(shape, style: Style) -> ET._Element:
+    """Set the line of a python-pptx shape or connector and return its element."""
     line = shape._element.spPr.get_or_add_ln()
     for child in list(line):
         line.remove(child)
-    if color is not None and width > 0:
-        line.set("w", str(int(px_to_pt(width))))
-    add_fill(line, color, opacity)
-    if color is not None and dash and dash != "solid":
-        ET.SubElement(line, a("prstDash"), val=dash)
+    if style.stroke is not None and style.stroke_width > 0:
+        line.set("w", str(int(px_to_pt(style.stroke_width))))
+    add_fill(line, style.stroke, style.stroke_opacity)
+    if style.stroke is not None:
+        add_line_details(line, style, map_dash_pattern(style.dash))
     return line
+
+
+def add_line_details(line: ET._Element, style: Style, dash: Optional[str]) -> None:
+    """Add the dashes, ends and corners of a line. Without a pattern of its own, it gets the given dashes."""
+    if style.line_cap:
+        line.set("cap", {"round": "rnd", "square": "sq"}[style.line_cap])
+    if dash and dash != "solid":
+        if style.dash_pattern:
+            dashes = ET.SubElement(line, a("custDash"))
+            for length, gap in zip(style.dash_pattern[::2], style.dash_pattern[1::2]):
+                ET.SubElement(dashes, a("ds"), d=str(int(length * 100000)), sp=str(int(gap * 100000)))
+        else:
+            ET.SubElement(line, a("prstDash"), val=dash)
+    if style.line_join:
+        ET.SubElement(line, a(style.line_join), **({"lim": "800000"} if style.line_join == "miter" else {}))
+
+
+def set_shadow(shape, shadow: Optional[Shadow]) -> None:
+    """Set the shadow of a python-pptx shape or connector. Without one, it does not get the one of the theme."""
+    shape.shadow.inherit = False
+    if shadow is None:
+        return
+    effect = ET.SubElement(
+        shape._element.spPr.find(a("effectLst")), a("outerShdw"),
+        blurRad=str(int(px_to_emu(shadow.blur))), dist=str(int(px_to_emu(math.hypot(shadow.dx, shadow.dy)))),
+        dir=str(round(math.degrees(math.atan2(shadow.dy, shadow.dx)) * 60000) % (360 * 60000)),
+        algn="ctr", rotWithShape="0",
+    )
+    add_color(effect, shadow.color, shadow.opacity)

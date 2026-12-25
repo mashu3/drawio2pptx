@@ -7,11 +7,10 @@ import type { Rect } from "../geom/rect";
 import {
   elbowBends, End, loopBends, orthogonalBends, relationBends, tidy, waypointBends,
 } from "../geom/routing";
-import { Arrow, ConnectorElement, create, Label, Style, TextElement, type Insets } from "../model/model";
+import { Arrow, ConnectorElement, create, Label, TextElement, type Insets } from "../model/model";
 import { parseNumber } from "../numbers";
 import { parseColor } from "./color";
 import { getParentPosition, readPosition } from "./geometry";
-import { buildStyle } from "./shapes";
 import { CellStyle } from "./style";
 import { estimateTextSize, readText } from "./text";
 
@@ -217,9 +216,9 @@ export function readConnector(
     id: cell.getAttribute("id"), link: cell.getAttribute("link"), points,
     curved: values.curved === "1" || (!orthogonal && edgeStyle.includes("curved")),
     source_id: sourceId, target_id: targetId,
-    start_arrow: readArrow(values, "start", style.connectorStroke, "none"),
-    end_arrow: readArrow(values, "end", style.connectorStroke, attribute(page, "arrows") === "1" ? "classic" : "none"),
-    style: create(Style, { ...buildStyle(style, page), stroke: style.connectorStroke }),
+    start_arrow: readArrow(values, "start", style.stroke, "none"),
+    end_arrow: readArrow(values, "end", style.stroke, attribute(page, "arrows") === "1" ? "classic" : "none"),
+    style: style.build(page),
   });
   return [connector, ...readLabels(cell, style, page, connector, orthogonal, outlines)];
 }

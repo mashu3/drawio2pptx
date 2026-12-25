@@ -132,7 +132,7 @@
           "points": [[392.0, 270.0], [488.0, 330.0]],
           "source_id": "a4",
           "target_id": "b4",
-          "style": {"stroke": "000000", "has_shadow": true}
+          "style": {"stroke": "000000", "shadow": {}}
         },
         {
           "type": "shape",

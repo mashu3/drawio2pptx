@@ -9,7 +9,7 @@ from lxml import etree as ET
 from ..geom.perimeter import Outline, Rect, anchor_point, perimeter_point
 from ..geom.polyline import label_normal, point_along
 from ..geom.routing import End, elbow_bends, loop_bends, orthogonal_bends, relation_bends, tidy, waypoint_bends
-from ..model.intermediate import Arrow, ConnectorElement, Label, Style, TextElement
+from ..model.intermediate import Arrow, ConnectorElement, Label, TextElement
 from .geometry import get_parent_position
 from .style import StyleExtractor
 from .text import TextReader, estimate_text_size
@@ -170,7 +170,7 @@ class ConnectorReader:
 
         edge_style = values.get("edgeStyle", "").lower()
         orthogonal = "orthogonal" in edge_style or "elbow" in edge_style
-        style = self._build_style(cell, page)
+        style = self.style_extractor.build_style(cell, page)
         connector = ConnectorElement(
             id=cell.get("id"),
             link=cell.get("link"),
@@ -197,18 +197,6 @@ class ConnectorReader:
         colors = [self.style_extractor.color_parser.parse(values.get(f"{end}{part}Color")) for part in ("Fill", "Stroke")]
         fill, stroke = (None if color == line_color else color for color in colors)
         return Arrow(name, filled=values.get(f"{end}Fill") != "0", size=size, fill=fill, stroke=stroke)
-
-    def _build_style(self, cell: ET.Element, page: ET.Element) -> Style:
-        extractor, style_str = self.style_extractor, cell.get("style", "")
-        opacity = extractor.extract_opacity(style_str)
-        return Style(
-            stroke=None if extractor.extract_no_stroke(cell) else extractor.extract_stroke_color(cell),
-            stroke_width=extractor.extract_style_float(style_str, "strokeWidth", 1.0),
-            dash=extractor.extract_dash(style_str),
-            fill_opacity=opacity["fill"],
-            stroke_opacity=opacity["stroke"],
-            has_shadow=extractor.extract_shadow(cell, page),
-        )
 
     @staticmethod
     def _resolve_points(

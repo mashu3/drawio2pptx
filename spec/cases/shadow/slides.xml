@@ -22,6 +22,11 @@
             <a:srgbClr val="000000"/>
           </a:solidFill>
         </a:ln>
+        <a:effectLst>
+          <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+            <a:srgbClr val="808080"/>
+          </a:outerShdw>
+        </a:effectLst>
       </p:spPr>
       <p:style>
         <a:lnRef idx="1">
@@ -144,6 +149,11 @@
             <a:srgbClr val="000000"/>
           </a:solidFill>
         </a:ln>
+        <a:effectLst>
+          <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+            <a:srgbClr val="808080"/>
+          </a:outerShdw>
+        </a:effectLst>
       </p:spPr>
       <p:style>
         <a:lnRef idx="1">
@@ -191,6 +201,113 @@
             <a:srgbClr val="000000"/>
           </a:solidFill>
         </a:ln>
+        <a:effectLst>
+          <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+            <a:srgbClr val="808080"/>
+          </a:outerShdw>
+        </a:effectLst>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="3" name="drawio2pptx:shape:v5"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="381000" y="3810000"/>
+          <a:ext cx="952500" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst>
+          <a:outerShdw blurRad="76200" dist="68685" dir="8778596" algn="ctr" rotWithShape="0">
+            <a:srgbClr val="FF0000">
+              <a:alpha val="50000"/>
+            </a:srgbClr>
+          </a:outerShdw>
+        </a:effectLst>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="4" name="drawio2pptx:shape:v6"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1619250" y="3810000"/>
+          <a:ext cx="952500" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="ellipse">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst>
+          <a:outerShdw blurRad="0" dist="0" dir="0" algn="ctr" rotWithShape="0">
+            <a:srgbClr val="808080"/>
+          </a:outerShdw>
+        </a:effectLst>
       </p:spPr>
       <p:style>
         <a:lnRef idx="1">

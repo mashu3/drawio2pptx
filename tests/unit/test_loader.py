@@ -22,7 +22,7 @@ from drawio2pptx.loader.pages import read_pages
 from drawio2pptx.loader.shapes import build_transform
 from drawio2pptx.loader.style import StyleExtractor
 from drawio2pptx.logger import ConversionLogger
-from drawio2pptx.model.intermediate import Arrow, Style
+from drawio2pptx.model.intermediate import Arrow, Shadow, Style
 
 
 # ---- ColorParser ----
@@ -188,12 +188,12 @@ def test_style_extractor_extract_label_background_color() -> None:
 def test_style_extractor_extract_shadow() -> None:
     ext = StyleExtractor()
     cell = _cell({"style": "shadow=1"})
-    assert ext.extract_shadow(cell, None) is True
+    assert ext.extract_shadow(cell, ET.Element("root")) == Shadow()
     cell = _cell({"style": "shadow=0"})
-    assert ext.extract_shadow(cell, None) is False
+    assert ext.extract_shadow(cell, ET.Element("root")) is None
     root = ET.Element("root")
     root.set("shadow", "1")
-    assert ext.extract_shadow(_cell({}), root) is True
+    assert ext.extract_shadow(_cell({}), root) == Shadow()
 
 
 def test_style_extractor_extract_shape_type_swimlane() -> None:
@@ -430,7 +430,7 @@ def test_style_of_a_connector() -> None:
     connector = read_edge(
         "strokeColor=#0000FF;strokeWidth=2;dashed=1;startArrow=oval;startFill=0;startSize=8;endArrow=block;shadow=1"
     )
-    assert connector.style == Style(stroke="0000FF", stroke_width=2.0, dash="dashed", has_shadow=True)
+    assert connector.style == Style(stroke="0000FF", stroke_width=2.0, dash="dashed", shadow=Shadow())
     assert connector.start_arrow == Arrow("oval", filled=False, size=8.0)
     assert connector.end_arrow == Arrow("block")
 

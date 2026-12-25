@@ -1,6 +1,9 @@
 /** Builds XML, and the parts of DrawingML that shapes and connectors have in common. */
-import { lineWidthToEmu } from "../geom/units";
-import { round } from "../numbers";
+import { FILL_PATTERNS, mapDashPattern } from "../data/lines";
+import { lookup } from "../data/lookup";
+import { lineWidthToEmu, pxToEmu } from "../geom/units";
+import type { Shadow, Style } from "../model/model";
+import { modulo, round } from "../numbers";
 
 const NAMESPACES = {
   "xmlns:a": "http://schemas.openxmlformats.org/drawingml/2006/main",
@@ -57,17 +60,63 @@ export function fillNode(color: string | null, opacity = 1): XmlNode {
   return color === null ? el("a:noFill") : el("a:solidFill", {}, colorNode(color, opacity));
 }
 
-/** A line. Its width is in px. */
-export function lineNode(
-  color: string | null, width: number, opacity = 1, dash: string | null = null, ends: XmlNode[] = [],
-): XmlNode {
+const GRADIENT_ANGLES: Record<string, number> = { east: 0, south: 90, west: 180, north: 270 };
+
+function gradientNode(style: Style, opacity: number): XmlNode {
+  const stop = (pos: number, color: string) => el("a:gs", { pos }, colorNode(color, opacity));
+  const direction = (style.gradient_direction ?? "").toLowerCase();
   return el(
-    "a:ln", { w: color !== null && width > 0 ? lineWidthToEmu(width) : null }, fillNode(color, opacity),
-    color !== null && dash && dash !== "solid" ? el("a:prstDash", { val: dash }) : null, ...ends,
+    "a:gradFill", { rotWithShape: 1 }, el("a:gsLst", {}, stop(0, style.fill!), stop(100000, style.gradient_color!)),
+    direction === "radial"
+      ? el("a:path", { path: "circle" }, el("a:fillToRect", { l: 50000, t: 50000, r: 50000, b: 50000 }))
+      : el("a:lin", { ang: (lookup(GRADIENT_ANGLES, direction) ?? 90) * 60000, scaled: 0 }),
   );
 }
 
-/** Shapes have the shadow of the theme unless they have an empty list of effects. */
-export function shadowNode(hasShadow: boolean): XmlNode | null {
-  return hasShadow ? null : el("a:effectLst");
+/** The fill of a shape: a plain color, a gradient or a hatching. */
+export function shapeFillNode(style: Style, opacity = 1): XmlNode {
+  opacity *= style.fill_opacity;
+  if (style.fill && style.gradient_color) return gradientNode(style, opacity);
+  if (!style.fill || !style.fill_pattern) return fillNode(style.fill, opacity);
+  return el(
+    "a:pattFill", { prst: lookup(FILL_PATTERNS, style.fill_pattern) ?? "wdUpDiag" },
+    el("a:fgClr", {}, colorNode(style.fill, opacity)), el("a:bgClr", {}, colorNode("FFFFFF", opacity)),
+  );
+}
+
+/** The line of a shape or connector. */
+export function lineNode(style: Style, ends: XmlNode[] = []): XmlNode {
+  const { stroke, stroke_width: width } = style;
+  const { cap, nodes } = lineDetails(style, mapDashPattern(style.dash));
+  return el(
+    "a:ln", { w: stroke !== null && width > 0 ? lineWidthToEmu(width) : null, cap: stroke === null ? null : cap },
+    fillNode(stroke, style.stroke_opacity), ...(stroke === null ? [] : nodes), ...ends,
+  );
+}
+
+/** The ends, dashes and corners of a line. Without a pattern of its own, it gets the given dashes. */
+export function lineDetails(style: Style, dash: string | null): { cap: string | null; nodes: XmlNode[] } {
+  const { line_cap: cap, line_join: join, dash_pattern: pattern } = style;
+  const nodes: XmlNode[] = [];
+  if (dash && dash !== "solid" && pattern.length) {
+    const lengths = pattern.map((length) => Math.trunc(length * 100000));
+    const dashes = lengths.flatMap((d, index) => (index % 2 ? [] : [el("a:ds", { d, sp: lengths[index + 1] })]));
+    nodes.push(el("a:custDash", {}, ...dashes));
+  } else if (dash && dash !== "solid") {
+    nodes.push(el("a:prstDash", { val: dash }));
+  }
+  if (join) nodes.push(el(`a:${join}`, { lim: join === "miter" ? 800000 : null }));
+  return { cap: cap && { round: "rnd", square: "sq" }[cap], nodes };
+}
+
+/** The shadow. Without one, the empty list keeps away the shadow of the theme. */
+export function shadowNode(shadow: Shadow | null): XmlNode {
+  if (!shadow) return el("a:effectLst");
+  const { dx, dy, blur, color, opacity } = shadow;
+  const angle = modulo(round(((Math.atan2(dy, dx) * 180) / Math.PI) * 60000), 360 * 60000);
+  return el("a:effectLst", {}, el(
+    "a:outerShdw",
+    { blurRad: pxToEmu(blur), dist: pxToEmu(Math.hypot(dx, dy)), dir: angle, algn: "ctr", rotWithShape: 0 },
+    colorNode(color, opacity),
+  ));
 }

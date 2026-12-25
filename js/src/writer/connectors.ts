@@ -1,5 +1,5 @@
 /** Adds lines and connectors to slides. */
-import { isNativeArrow, mapArrow, mapDashPattern } from "../data/lines";
+import { isNativeArrow, mapArrow } from "../data/lines";
 import { distance, type Point } from "../geom/polyline";
 import { pxToEmu } from "../geom/units";
 import type { Arrow, ConnectorElement, Style } from "../model/model";
@@ -32,8 +32,8 @@ function paint(style: Style, start: Arrow | null = null, end: Arrow | null = nul
     const look = mapArrow(arrow.type, arrow.size ?? (style.stroke_width >= THICK_LINE ? LARGE_ARROW : null));
     return look ? [el(tag, { type: look[0], w: look[1], len: look[2] })] : [];
   });
-  const line = lineNode(style.stroke, style.stroke_width, style.stroke_opacity, mapDashPattern(style.dash), ends);
-  return [line, shadowNode(style.has_shadow)];
+  const line = lineNode(style, ends);
+  return [line, shadowNode(style.shadow)];
 }
 
 /** Add a straight line without arrowheads. */

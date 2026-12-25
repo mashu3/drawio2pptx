@@ -8,23 +8,13 @@ from pptx.enum.shapes import MSO_SHAPE
 
 from ..geom.units import px_to_emu
 from ..model.intermediate import SHAPE_FILL, SHAPE_STROKE, Style, VectorPart
-from .xml import a, add_color, add_fill
+from .xml import a, add_fill, add_line_details, add_shape_fill
 
 _COMMAND_TAGS = {"M": "moveTo", "L": "lnTo", "C": "cubicBezTo"}
-_GRADIENT_ANGLE = {"east": 0, "south": 90, "west": 180, "north": 270}
 
 
 def _resolve_color(color: Optional[str], style: Style) -> Optional[str]:
     return {SHAPE_FILL: style.fill, SHAPE_STROKE: style.stroke}.get(color, color)
-
-
-def _add_gradient(parent: ET._Element, start: str, end: str, direction: Optional[str], alpha: float) -> None:
-    gradient = ET.SubElement(parent, a("gradFill"), rotWithShape="1")
-    stops = ET.SubElement(gradient, a("gsLst"))
-    for position, color in (("0", start), ("100000", end)):
-        add_color(ET.SubElement(stops, a("gs"), pos=position), color, alpha)
-    angle = _GRADIENT_ANGLE.get((direction or "").lower(), 90)
-    ET.SubElement(gradient, a("lin"), ang=str(angle * 60000), scaled="0")
 
 
 def _add_geometry(parent: ET._Element, part: VectorPart, w: float, h: float) -> None:
@@ -62,14 +52,12 @@ def add_vector_part(shapes, part: VectorPart, style: Style, x: float, y: float, 
             properties.remove(child)
     _add_geometry(properties, part, w, h)
 
-    fill, fill_opacity = _resolve_color(part.fill, style), part.fill_alpha * style.fill_opacity
-    if fill and part.fill == SHAPE_FILL and style.gradient_color:
-        _add_gradient(properties, fill, style.gradient_color, style.gradient_direction, fill_opacity)
+    if part.fill == SHAPE_FILL:
+        add_shape_fill(properties, style, part.fill_alpha)
     else:
-        add_fill(properties, fill, fill_opacity)
+        add_fill(properties, _resolve_color(part.fill, style), part.fill_alpha * style.fill_opacity)
 
     line = ET.SubElement(properties, a("ln"), w=str(int(px_to_emu(part.stroke_width))))
     add_fill(line, _resolve_color(part.stroke, style), part.stroke_alpha * style.stroke_opacity)
-    if part.dashed:
-        ET.SubElement(line, a("prstDash"), val="dash")
+    add_line_details(line, style, "dash" if part.dashed else None)
     return shp

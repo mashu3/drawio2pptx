@@ -164,7 +164,7 @@
           "y": 240.0,
           "w": 120.0,
           "h": 60.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "style": {"fill": "FF0000", "stroke": "000000", "fill_opacity": 0.5},
           "label": {
             "paragraphs": [{"runs": [{"text": "rgba(255,0,0,0.5)", "font_family": "Helvetica"}]}],
             "w": 120.0,
@@ -180,7 +180,7 @@
           "y": 240.0,
           "w": 120.0,
           "h": 60.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "style": {"fill": "008000", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "hsl(120, 100%, 25%)", "font_family": "Helvetica"}]}],
             "w": 120.0,

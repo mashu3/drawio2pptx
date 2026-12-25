@@ -6,6 +6,7 @@ from typing import Dict, List, Optional, Tuple
 
 from ..model.intermediate import SHAPE_FILL, SHAPE_STROKE, Arrow, Style, VectorPart
 from .vector_shape import add_vector_part
+from .xml import set_shadow
 
 Point = Tuple[float, float]
 Commands = List[tuple]
@@ -191,4 +192,4 @@ def add_marker(
         )
         shape = add_vector_part(shapes, part, painted, left, top, w, h)
         shape.name = f"{name}:{index}" if len(paths) > 1 else name
-        shape.shadow.inherit = False
+        set_shadow(shape, None)

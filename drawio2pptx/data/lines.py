@@ -24,6 +24,16 @@ DASH_PATTERN_MAP: Dict[str, str] = {
 }
 
 
+# Hatchings (draw.io → DrawingML pattFill). All others look like "hachure"
+FILL_PATTERNS: Dict[str, str] = {
+    "hachure": "wdUpDiag",
+    "cross-hatch": "openDmnd",
+    "dots": "pct20",
+    "dashed": "dashUpDiag",
+    "zigzag-line": "zigZag",
+}
+
+
 # Arrow type mapping (draw.io → PowerPoint)
 ARROW_TYPE_MAP: Dict[str, Tuple[str, str, str]] = {
     # (type, w, len) format. All others are drawn as shapes (see writer/markers.py)

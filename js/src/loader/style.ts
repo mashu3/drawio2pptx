@@ -2,8 +2,9 @@
 import { lookup } from "../data/lookup";
 import { NAMED_STYLES, SHAPE_NAMES, UNPREFIXED_SHAPES, type StyleValues } from "../data/shapes";
 import { attribute, findAll, parseHtml } from "../dom";
+import { create, Shadow, Style } from "../model/model";
 import { parseNumber } from "../numbers";
-import { parseColor } from "./color";
+import { parseAlpha, parseColor } from "./color";
 
 /** Finds a color in the style attribute of HTML elements. */
 const CSS_COLOR = /(?<![\w-])color:\s*([^;]+)/;
@@ -84,15 +85,12 @@ export class CellStyle {
     return readColor(this.values.swimlaneFillColor ?? null) ?? "FFFFFF";
   }
 
-  /** The line of a connector, which is black by default. */
-  get connectorStroke(): string | null {
+  /** The line, which is black by default. */
+  get stroke(): string | null {
+    if (isTextStyle(this.text)) return null;
     const raw = this.get("strokeColor");
     if (!raw && isGroupStyle(this.text)) return null;
     return raw?.trim().toLowerCase() === "none" ? null : readColor(raw) ?? "000000";
-  }
-
-  get stroke(): string | null {
-    return isTextStyle(this.text) ? null : this.connectorStroke;
   }
 
   /** The color of the text, which can also be set within an HTML label. */
@@ -111,8 +109,47 @@ export class CellStyle {
     return readColor(this.get("labelBackgroundColor"));
   }
 
-  hasShadow(page: Element): boolean {
-    return (this.get("shadow") ?? "").trim() === "1" || page.getAttribute("shadow") === "1";
+  /** The shadow set on the cell or on the whole page, or null. */
+  private getShadow(page: Element): Shadow | null {
+    if ((this.get("shadow") ?? "").trim() !== "1" && page.getAttribute("shadow") !== "1") return null;
+    const { color, dx, dy, blur } = new Shadow();
+    return create(Shadow, {
+      color: parseColor(this.values.shadowColor) ?? color,
+      dx: this.number("shadowOffsetX", dx), dy: this.number("shadowOffsetY", dy),
+      blur: Math.max(this.number("shadowBlur", blur), 0),
+      opacity: Math.min(Math.max(this.number("shadowOpacity", 100) / 100, 0), 1),
+    });
+  }
+
+  /** The dashes and gaps in line widths. draw.io uses px if fixDash is on. */
+  private getDashPattern(strokeWidth: number): number[] {
+    const pattern = (this.values.dashPattern ?? "").split(/\s+/).filter(Boolean).map(parseNumber);
+    if (!pattern.every((value) => value !== null && value >= 0) || !pattern.some(Boolean)) return [];
+    const scale = this.values.fixDash === "1" && strokeWidth > 0 ? 1 / strokeWidth : 1;
+    return (pattern.length % 2 ? [...pattern, ...pattern] : pattern).map((value) => value! * scale);
+  }
+
+  /** The hatching, which is the default of sketched shapes, or null for a plain fill. */
+  private getFillPattern(fill: string | null): string | null {
+    const name = this.values.fillStyle || "auto";
+    if (name === "auto") return this.values.sketch === "1" && fill !== null && fill !== "FFFFFF" ? "hachure" : null;
+    return name === "solid" ? null : name;
+  }
+
+  /** How a shape or connector is painted, except for the gradient. */
+  build(page: Element, fill: string | null = null): Style {
+    const strokeWidth = this.number("strokeWidth", 1);
+    const { dash, opacity } = this;
+    const { linecap: cap, linejoin: join } = this.values;
+    return create(Style, {
+      fill, fill_pattern: this.getFillPattern(fill), stroke: this.stroke, stroke_width: strokeWidth, dash,
+      dash_pattern: dash ? this.getDashPattern(strokeWidth) : [],
+      line_cap: cap === "round" || cap === "square" ? cap : null,
+      line_join: join === "round" || join === "bevel" || join === "miter" ? join : null,
+      fill_opacity: opacity.fill * parseAlpha(this.get("fillColor")),
+      stroke_opacity: opacity.stroke * parseAlpha(this.get("strokeColor")),
+      shadow: this.getShadow(page),
+    });
   }
 
   /** The type of a shape, with one name for all its spellings. */

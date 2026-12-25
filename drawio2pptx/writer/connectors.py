@@ -7,12 +7,12 @@ from typing import List, Optional, Tuple
 from lxml import etree as ET
 from pptx.enum.shapes import MSO_CONNECTOR
 
-from ..data.lines import is_native_arrow, map_arrow_type_with_size, map_dash_pattern
+from ..data.lines import is_native_arrow, map_arrow_type_with_size
 from ..geom.units import px_to_emu
 from ..model.intermediate import Arrow, ConnectorElement, Style
 from .connector_shape import set_elbow_geometry
 from .markers import add_marker, find_marker
-from .xml import a, add_fill, set_line
+from .xml import a, add_fill, set_line, set_shadow
 
 Point = Tuple[float, float]
 
@@ -59,7 +59,7 @@ def add_connector(shapes, connector: ConnectorElement):
 
 
 def _paint(line, style: Style, start: Optional[Arrow] = None, end: Optional[Arrow] = None) -> None:
-    element = set_line(line, style.stroke, style.stroke_width, style.stroke_opacity, map_dash_pattern(style.dash))
+    element = set_line(line, style)
     # The names are those of OOXML: the head is where the line starts
     for tag, arrow in (("headEnd", start), ("tailEnd", end)):
         if arrow is None or not is_native_arrow(arrow):
@@ -69,7 +69,7 @@ def _paint(line, style: Style, start: Optional[Arrow] = None, end: Optional[Arro
             size = _LARGE_ARROW
         look = map_arrow_type_with_size(arrow.type, size)
         ET.SubElement(element, a(tag), type=look[0], w=look[1], len=look[2])
-    line.shadow.inherit = style.has_shadow
+    set_shadow(line, style.shadow)
 
 
 def _add_freeform(shapes, points: List[Point], curved: bool):
