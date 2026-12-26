@@ -99,7 +99,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| `fontFamily`, `fontSize`, `fontColor`, `fontStyle` | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
+| `fontFamily`, `fontSize`, `fontColor`, `fontStyle` | ✅ | ✅ | Japanese, Chinese and Korean text gets its language, so that PowerPoint shows it in a sans-serif font | [text-format](spec/cases/text-format) |
 | Bold, italic, underline, strikethrough, superscript, subscript, fonts and colors in HTML | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
 | Letter spacing, case and background color in HTML | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-format](spec/cases/text-format) |
 | `labelBackgroundColor` | ✅ | ✅ | As highlighted text | [text-format](spec/cases/text-format), [connector-labels](spec/cases/connector-labels) |
