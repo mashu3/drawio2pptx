@@ -4,6 +4,7 @@ Adds shapes to slides.
 from typing import Optional
 
 from lxml import etree as ET
+from pptx.enum.shapes import MSO_SHAPE
 from pptx.shapes.autoshape import AutoShapeType
 
 from ..config import ConversionConfig
@@ -13,8 +14,8 @@ from ..model.intermediate import GLASS_FILL, Label, ShapeElement, Style, Transfo
 from .connectors import add_line
 from .images import add_image
 from .text import write_label
-from .vector_shape import add_vector_part, set_half_filled_box
-from .xml import a, add_color, add_fill, add_shape_fill, set_line, set_shadow
+from .vector_shape import add_vector_part, set_partly_filled_box
+from .xml import a, add_fill, add_shape_fill, set_line, set_shadow
 
 
 def _set_name(shape, kind: str, element_id: Optional[str], suffix: str = "") -> None:
@@ -83,6 +84,8 @@ class ShapeWriter:
 
     def _add_preset(self, shapes, shape: ShapeElement):
         """Add one of PowerPoint's own shapes."""
+        if shape.header and shape.style.fill and shape.header.body_fill not in (None, shape.style.fill):
+            self._add_header(shapes, shape)
         result = shapes.add_shape(
             AutoShapeType.id_from_prst(shape.preset), *map(px_to_emu, (shape.x, shape.y, shape.w, shape.h))
         )
@@ -93,12 +96,8 @@ class ShapeWriter:
 
         style, properties = shape.style, result._element.spPr
         if shape.header and style.fill != shape.header.body_fill:
-            if style.fill and shape.header.body_fill:
-                self._add_header_fill(properties, shape)
-            else:
-                # PowerPoint blurs such a gradient if one of its colors is transparent
-                set_half_filled_box(properties, shape)
-                add_fill(properties, style.fill or shape.header.body_fill, style.fill_opacity)
+            set_partly_filled_box(properties, shape, is_header=not shape.header.body_fill)
+            add_fill(properties, shape.header.body_fill or style.fill, style.fill_opacity)
         else:
             add_shape_fill(properties, style)
         set_line(result, style)
@@ -142,17 +141,15 @@ class ShapeWriter:
         if transform.flip_v:
             frame.set("flipV", "1")
 
-    @staticmethod
-    def _add_header_fill(properties: ET._Element, shape: ShapeElement) -> None:
-        """Color the header of a swimlane and its body: a gradient that changes at once between them."""
-        header = shape.header
-        ratio = min(1.0, max(0.0, header.size / (shape.h if header.horizontal else shape.w)))
-        position = int(ratio * 100000)
-        gradient = ET.SubElement(properties, a("gradFill"), rotWithShape="1")
-        stops = ET.SubElement(gradient, a("gsLst"))
-        for stop, color in ((max(0, position - 1), shape.style.fill), (min(100000, position + 1), header.body_fill)):
-            add_color(ET.SubElement(stops, a("gs"), pos=str(stop)), color, shape.style.fill_opacity)
-        ET.SubElement(gradient, a("lin"), ang="5400000" if header.horizontal else "0", scaled="1")
+    def _add_header(self, shapes, shape: ShapeElement) -> None:
+        """Draw the background of the header of a swimlane whose body has another color."""
+        result = shapes.add_shape(MSO_SHAPE.RECTANGLE, *map(px_to_emu, (shape.x, shape.y, shape.w, shape.h)))
+        _set_name(result, "swimlane-header", shape.id)
+        self._transform(result, shape.transform)
+        set_partly_filled_box(result._element.spPr, shape, is_header=True, has_outline=False)
+        add_fill(result._element.spPr, shape.style.fill, shape.style.fill_opacity)
+        set_line(result, Style())
+        set_shadow(result, None)
 
     @staticmethod
     def _add_divider(shapes, shape: ShapeElement) -> None:

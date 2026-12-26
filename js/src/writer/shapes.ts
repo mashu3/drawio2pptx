@@ -9,8 +9,8 @@ import { round } from "../numbers";
 import { addLine } from "./connectors";
 import { presetNode, type Drawn, type Frame, type Slide } from "./slide";
 import { emptyText, writeLabel } from "./text";
-import { halfFilledBox, writeVectorPart } from "./vector_shape";
-import { colorNode, el, fillNode, lineNode, shadowNode, shapeFillNode, type XmlNode } from "./xml";
+import { partlyFilledBox, writeVectorPart } from "./vector_shape";
+import { el, fillNode, lineNode, shadowNode, shapeFillNode, type XmlNode } from "./xml";
 
 function nameOf(kind: string, id: string | null, suffix = ""): string | null {
   return id ? `drawio2pptx:${kind}:${id}${suffix}` : null;
@@ -107,10 +107,16 @@ function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNod
   if (preset === "hexagon") guides.vf = 115470; // The height, which python-pptx also writes
   const hasHeader = header && style.fill !== header.body_fill;
   let look = [presetNode(preset, guides), shapeFillNode(style)];
-  if (hasHeader && style.fill && header.body_fill) look[1] = headerFill(shape);
-  else if (hasHeader) {
-    // PowerPoint blurs such a gradient if one of its colors is transparent
-    look = [halfFilledBox(shape, frame), fillNode(style.fill || header.body_fill, style.fill_opacity)];
+  if (hasHeader) {
+    const { body_fill: bodyFill } = header;
+    if (style.fill && bodyFill) {
+      // The background of the header is a shape of its own, because the body has another color
+      slide.addShape(nameOf("swimlane-header", shape.id), frame, null, [
+        partlyFilledBox(shape, frame, true, false), fillNode(style.fill, style.fill_opacity), lineNode(create(Style, {})),
+        shadowNode(null),
+      ], emptyText());
+    }
+    look = [partlyFilledBox(shape, frame, !bodyFill), fillNode(bodyFill || style.fill, style.fill_opacity)];
   }
   // Seen from the same side as in draw.io
   const scene = preset === "cube"
@@ -142,18 +148,6 @@ function addParts(slide: Slide, { id, parts, style }: ShapeElement, frame: Frame
     return drawn[0];
   };
   return parts.length > 1 ? slide.addGroup(nameOf("shape-group", id), frame, add) : add();
-}
-
-/** Color the header of a swimlane and its body: a gradient that changes at once between them. */
-function headerFill({ header, style, w, h }: ShapeElement): XmlNode {
-  const { size, horizontal, body_fill: bodyFill } = header!;
-  const position = Math.trunc(Math.min(1, Math.max(0, size / (horizontal ? h : w))) * 100000);
-  const stop = (pos: number, color: string) => el("a:gs", { pos }, colorNode(color, style.fill_opacity));
-  return el(
-    "a:gradFill", { rotWithShape: 1 },
-    el("a:gsLst", {}, stop(Math.max(0, position - 1), style.fill!), stop(Math.min(100000, position + 1), bodyFill!)),
-    el("a:lin", { ang: horizontal ? 5400000 : 0, scaled: 1 }),
-  );
 }
 
 /** Draw the line between the header of a swimlane and its body. */

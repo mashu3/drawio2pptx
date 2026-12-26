@@ -54,8 +54,14 @@ def _box_commands(x0: float, y0: float, x1: float, y1: float, radii: Sequence[fl
     return [*commands, ("Z",)]
 
 
-def set_half_filled_box(properties: ET._Element, shape: ShapeElement) -> None:
-    """Make a swimlane a freeform, of which only the header or only the body gets the fill."""
+def set_partly_filled_box(
+    properties: ET._Element, shape: ShapeElement, is_header: bool, has_outline: bool = True
+) -> None:
+    """
+    Make a swimlane a freeform, of which only the header or only the body gets the fill.
+
+    PowerPoint blurs gradients with two stops at almost the same place, so they cannot be used for this.
+    """
     w, h, header = shape.w, shape.h, shape.header
     size = min(header.size, h if header.horizontal else w)
     r = shape.adjustments[0] * min(w, h) if shape.preset == "roundRect" else 0.0
@@ -63,10 +69,12 @@ def set_half_filled_box(properties: ET._Element, shape: ShapeElement) -> None:
         boxes = (0.0, 0.0, w, size, (r, r, 0.0, 0.0)), (0.0, size, w, h, (0.0, 0.0, r, r))
     else:
         boxes = (0.0, 0.0, size, h, (r, 0.0, 0.0, r)), (size, 0.0, w, h, (0.0, r, r, 0.0))
-    filled = _box_commands(*boxes[0 if shape.style.fill else 1])
-    outline = _box_commands(0.0, 0.0, w, h, (r, r, r, r))
+    filled = _box_commands(*boxes[0 if is_header else 1])
+    paths = [(filled, {"stroke": "0"})]
+    if has_outline:
+        paths.append((_box_commands(0.0, 0.0, w, h, (r, r, r, r)), {"fill": "none"}))
     properties.remove(properties.find(a("prstGeom")))
-    _add_geometry(properties, ((filled, {"stroke": "0"}), (outline, {"fill": "none"})), w, h)
+    _add_geometry(properties, paths, w, h)
 
 
 def add_vector_part(shapes, part: VectorPart, style: Style, x: float, y: float, w: float, h: float):

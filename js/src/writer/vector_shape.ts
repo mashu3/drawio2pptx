@@ -51,8 +51,14 @@ function boxCommands(x0: number, y0: number, x1: number, y1: number, radii: numb
   return [...commands, ["Z"]];
 }
 
-/** The geometry of a swimlane of which only the header or only the body gets the fill. Its size is in EMU. */
-export function halfFilledBox({ w, h, header, style, preset, adjustments }: ShapeElement, frame: Frame): XmlNode {
+/**
+ * The geometry of a swimlane of which only the header or only the body gets the fill.
+ *
+ * PowerPoint blurs gradients with two stops at almost the same place, so they cannot be used for this.
+ */
+export function partlyFilledBox(
+  { w, h, header, preset, adjustments }: ShapeElement, frame: Frame, isHeader: boolean, hasOutline = true,
+): XmlNode {
   const { horizontal } = header!;
   const size = Math.min(header!.size, horizontal ? h : w);
   const r = preset === "roundRect" ? adjustments[0] * Math.min(w, h) : 0;
@@ -61,8 +67,10 @@ export function halfFilledBox({ w, h, header, style, preset, adjustments }: Shap
     : [boxCommands(0, 0, size, h, [r, 0, 0, r]), boxCommands(size, 0, w, h, [0, r, r, 0])];
   const bounds = { w: frame.w, h: frame.h };
   return customGeometry([
-    el("a:path", { ...bounds, stroke: 0 }, ...boxes[style.fill ? 0 : 1].map(commandNode)),
-    el("a:path", { ...bounds, fill: "none" }, ...boxCommands(0, 0, w, h, [r, r, r, r]).map(commandNode)),
+    el("a:path", { ...bounds, stroke: 0 }, ...boxes[isHeader ? 0 : 1].map(commandNode)),
+    ...(hasOutline
+      ? [el("a:path", { ...bounds, fill: "none" }, ...boxCommands(0, 0, w, h, [r, r, r, r]).map(commandNode))]
+      : []),
   ], true);
 }
 
