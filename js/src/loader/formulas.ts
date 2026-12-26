@@ -126,7 +126,7 @@ function splitParagraph(paragraph: TextParagraph): TextParagraph[] {
     if (isBlock(run.formula)) lines.push([run], []);
     else lines.at(-1)!.push(run);
   }
-  lines = lines.filter((runs) => runs.some((run) => run.text.trim()));
+  lines = lines.filter((runs) => runs.some((run) => run.image || run.text.trim()));
   return lines.map((runs, index) => create(TextParagraph, {
     ...paragraph, runs, bullet_style: index ? null : paragraph.bullet_style,
     space_before_pt: index ? 0 : paragraph.space_before_pt,

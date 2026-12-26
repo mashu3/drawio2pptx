@@ -9,6 +9,7 @@ from lxml import etree as ET
 from ..data.shapes import corner_radius, shape_size, style_number
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..geom.perimeter import Outline, Rect
+from ..media.image_utils import normalize_image_path
 from ..model.intermediate import (
     Header, Label, Picture, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
 )
@@ -21,19 +22,6 @@ from .text import TextReader, estimate_text_size
 
 # Where a line may break: at white space, and next to any Chinese, Japanese or Korean character
 _LINE_BREAK_RE = re.compile("[\\s\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\U00020000-\U0003ffff]")
-
-
-def normalize_image_path(image_path: str) -> str:
-    """
-    Return the URL of an image that belongs to draw.io (img/...), and any other path unchanged.
-
-    Other paths can be local files. They must never be sent to a server, because they can
-    contain names of users and folders.
-    """
-    relative_path = image_path.lstrip("/")
-    if relative_path.startswith("img/") and not image_path.startswith("//"):
-        return f"https://app.diagrams.net/{relative_path}"
-    return image_path
 
 
 def build_transform(style: Mapping[str, str]) -> Transform:

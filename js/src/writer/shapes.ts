@@ -4,11 +4,13 @@ import type { Point } from "../geom/polyline";
 import { EMU_PER_PX, pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
 import { ImageLoader } from "../media/image_utils";
-import { create, GLASS_FILL, Style, type Insets, type Label, type ShapeElement } from "../model/model";
+import {
+  create, GLASS_FILL, Picture, ShapeElement, Style, Transform, type Insets, type Label,
+} from "../model/model";
 import { round } from "../numbers";
 import { addLine } from "./connectors";
 import { presetNode, type Drawn, type Frame, type Slide } from "./slide";
-import { emptyText, writeLabel } from "./text";
+import { emptyText, isWebLink, writeLabel } from "./text";
 import { textAreaInsets } from "./text_area";
 import { partlyFilledBox, writeVectorPart } from "./vector_shape";
 import { el, fillNode, lineNode, shadowNode, shapeFillNode, type XmlNode } from "./xml";
@@ -90,10 +92,38 @@ export class ShapeWriter {
       const name = nameOf(label.inside ? "shape-text-overlay" : "shape-label", id);
       addTextBox(slide, name, label, shape.x, shape.y, this.config);
     }
+    const isTurned = label?.inside && !isFlipped;
+    if (label) await this.addLabelImages(slide, label, shape, isTurned ? transform.rotation : 0, [shape.w, shape.h]);
     return result;
   }
 
-  private async addPicture(slide: Slide, shape: ShapeElement): Promise<Drawn | null> {
+  /**
+   * Put the images of a label on the spaces for them. The label belongs to an element at the given position.
+   * The rotation and size are the ones of this element, if the label turns with it.
+   */
+  async addLabelImages(
+    slide: Slide, label: Label, { id, link, x, y }: Pick<ShapeElement, "id" | "link" | "x" | "y">,
+    rotation = 0, area: [number, number] = [0, 0],
+  ): Promise<void> {
+    const runs = label.paragraphs.flatMap((paragraph) => paragraph.runs).filter((run) => run.image);
+    for (const [index, run] of runs.entries()) {
+      const image = run.image!;
+      const { w, h } = image;
+      let position: Point = [label.x + image.x, label.y + image.y];
+      if (rotation) position = rotateWith(position, [w, h], area, rotation);
+      const shape = create(ShapeElement, {
+        id, x: x + position[0], y: y + position[1], w, h,
+        transform: create(Transform, { rotation: label.vertical ? rotation - 90 : rotation }),
+        picture: create(Picture, { source: image.source, w, h, stretch: image.stretch, opacity: image.opacity }),
+      });
+      const isLinked = run.link && isWebLink(run.link) && !link;
+      await this.addPicture(slide, shape, "label-image", index ? `:${index}` : "", isLinked ? run.link : null);
+    }
+  }
+
+  private async addPicture(
+    slide: Slide, shape: ShapeElement, kind = "shape-image", suffix = "", link: string | null = null,
+  ): Promise<Drawn | null> {
     const { source, w, h, stretch, opacity } = shape.picture!;
     const { rotation, flip_h: flipH, flip_v: flipV } = shape.transform;
     let x = flipH ? shape.w - shape.picture!.x - w : shape.picture!.x;
@@ -113,7 +143,7 @@ export class ShapeWriter {
       frame.y += Math.floor((frame.h - height) / 2);
       [frame.w, frame.h] = [width, height];
     }
-    return slide.addPicture(nameOf("shape-image", shape.id), frame, image, opacity);
+    return slide.addPicture(nameOf(kind, shape.id, suffix), frame, image, opacity, link);
   }
 }
 

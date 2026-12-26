@@ -128,6 +128,29 @@ function readTiffSize(view: DataView, littleEndian: boolean): Size | null {
   return width && height ? [width, height] : null;
 }
 
+/**
+ * Return the URL of an image that belongs to draw.io (img/...), and any other path unchanged.
+ *
+ * Other paths can be local files. They must never be sent to a server, because they can
+ * contain names of users and folders.
+ */
+export function normalizeImagePath(path: string): string {
+  const relative = path.replace(/^\/+/, "");
+  return relative.startsWith("img/") && !path.startsWith("//") ? `https://app.diagrams.net/${relative}` : path;
+}
+
+/** Return the size of an image in a data URI, or null if it is not known. */
+export function getDataUriSize(uri: string): Size | null {
+  if (!uri.startsWith("data:")) return null;
+  try {
+    const content = readDataUri(uri);
+    if (!/^[^,]*svg/i.test(uri) && !isSvg(content)) return identify(content)?.size ?? null;
+    return getSvgSize(new DOMParser().parseFromString(new TextDecoder().decode(content), "image/svg+xml").documentElement);
+  } catch {
+    return null; // broken images raise all kinds of errors
+  }
+}
+
 /** Loads each image once. */
 export class ImageLoader {
   private readonly images = new Map<string, Promise<ImageFile | null>>();

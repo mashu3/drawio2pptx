@@ -3,6 +3,7 @@ import type { ConversionConfig } from "../config";
 import { attribute } from "../dom";
 import { outlineOfLine, type Outline } from "../geom/perimeter";
 import type { ConversionLogger } from "../logger";
+import { normalizeImagePath } from "../media/image_utils";
 import { create, Page, Picture, ShapeElement, type Element as ModelElement } from "../model/model";
 import { StencilLibrary } from "../stencil/library";
 import { fitPage } from "./bounds";
@@ -13,7 +14,7 @@ import { extractPageSize, getDrawOrder } from "./geometry";
 import { groupElements } from "./groups";
 import { readPages } from "./pages";
 import { ShapeResolver } from "./resolver";
-import { normalizeImagePath, ShapeReader } from "./shapes";
+import { ShapeReader } from "./shapes";
 import { expandNamedStyle, inheritColors, parseStyle } from "./style";
 import { convertTables } from "./tables";
 
@@ -25,9 +26,13 @@ export async function loadPages(content: string, config: ConversionConfig, logge
   return pages;
 }
 
-/** Warn about images in labels, and find the formulas. */
+/** Warn about images that cannot be placed, and find the formulas. */
 function prepareLabels(xml: Element, cells: Element[], logger: ConversionLogger): void {
-  if (cells.some((cell) => /<img\b/i.test(attribute(cell, "value")))) logger.warn("Images inside labels were left out");
+  const hasVerticalImage = cells.some((cell) => {
+    const { html, textDirection } = parseStyle(attribute(cell, "style"));
+    return html === "1" && textDirection?.startsWith("vertical") && /<img\b/i.test(attribute(cell, "value"));
+  });
+  if (hasVerticalImage) logger.warn("Images in vertical text were left out");
   if (attribute(xml, "math") !== "1") return;
   for (const cell of cells) {
     const label = attribute(cell, "value");

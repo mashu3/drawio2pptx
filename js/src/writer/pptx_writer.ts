@@ -99,12 +99,19 @@ async function addElements(
       if (shape) shapes.set(element.id, shape);
     } else if (element.type === "table") {
       shapes.set(element.id, addTable(slide, element, config));
+      const { id, link, columns, rows, cells } = element;
+      for (const { label, row, column } of cells) {
+        const x = columns.slice(0, column).reduce((sum, size) => sum + size, element.x);
+        const y = rows.slice(0, row).reduce((sum, size) => sum + size, element.y);
+        if (label) await shapeWriter.addLabelImages(slide, label, { id, link, x, y });
+      }
     } else if (element.type === "connector") {
       const ends = addConnector(slide, element);
       if (ends) connectors.push([ends, element]);
     } else {
       const name = element.id ? `drawio2pptx:text:${element.id}` : null;
       addTextBox(slide, name, element.label, element.x, element.y, config);
+      await shapeWriter.addLabelImages(slide, element.label, element);
     }
     const nodes = slide.nodes.slice(count);
     if (element.description && nodes.length) {

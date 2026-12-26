@@ -7,16 +7,23 @@ import { parseNumber } from "../numbers";
 import { readFormulas } from "./formulas";
 import { htmlToParagraphs } from "./html_text";
 import { parseColor } from "./color";
+import { placeImages, reserveSpace } from "./label_images";
 import { parseStyle, type CellStyle } from "./style";
 
 /** Estimate the size of a text (px) from its content and font size. */
 export function estimateTextSize(paragraphs: TextParagraph[]): [width: number, height: number] {
   if (!paragraphs.length) return [10, 10];
+  const allRuns = paragraphs.flatMap(({ runs }) => runs);
+  const size =
+    (allRuns.find((run) => run.font_size && !run.image) ?? allRuns.find((run) => run.font_size))?.font_size ?? 12;
   let extraLines = 0;
-  const lines = paragraphs.flatMap(({ runs }) => {
+  const lines = paragraphs.flatMap(({ runs, line_height: fixedHeight }) => {
     let [text, lineHeight] = ["", 1];
     for (const run of runs) {
-      if (run.formula) {
+      if (run.image) {
+        text += "x".repeat(Math.ceil(run.image.w / size / 0.6));
+        lineHeight = Math.max(lineHeight, (((fixedHeight || run.font_size! * 1.2) * 1.4) / 1.2 / size) / 1.4);
+      } else if (run.formula) {
         const [width, height] = measure(run.formula);
         text += "x".repeat(Math.ceil(width / 0.6));
         lineHeight = Math.max(lineHeight, height / 1.4);
@@ -27,7 +34,6 @@ export function estimateTextSize(paragraphs: TextParagraph[]): [width: number, h
     extraLines += lineHeight - 1;
     return text ? text.split(/\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/) : [];
   });
-  const size = paragraphs.flatMap(({ runs }) => runs).find((run) => run.font_size)?.font_size ?? 12;
   const longest = Math.max(0, ...lines.map((line) => Array.from(line).length));
   return [
     Math.max(longest * (size * 0.6) + size * 0.6, size * 1.5),
@@ -63,7 +69,7 @@ export function readText(text: string, fontColor: string | null, styleText: stri
       create(TextParagraph, { align, runs: [create(TextRun, { ...base, text: line })] }),
     );
   }
-  return readFormulas(paragraphs);
+  return reserveSpace(readFormulas(paragraphs));
 }
 
 /** The direction of a text for the value of textDirection. "auto" goes by the first letter. */
@@ -84,5 +90,7 @@ export function formatLabel(label: Label, style: CellStyle): Label {
   if (values.textShadow === "1") label.shadow = style.shadow;
   label.direction = getDirection(values.textDirection, label.paragraphs);
   if (label.direction.startsWith("vertical") && values.html !== "1") label.direction = "ltr"; // as in draw.io
-  return label;
+  const runs = label.paragraphs.flatMap((paragraph) => paragraph.runs).filter((run) => run.image);
+  if (label.direction.startsWith("vertical")) for (const run of runs) run.image = null;
+  return placeImages(label);
 }

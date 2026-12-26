@@ -17,6 +17,7 @@ from ..logger import ConversionLogger
 from ..model.intermediate import Label, TextParagraph, TextRun
 from .formulas import read_formulas
 from .html_text import html_to_paragraphs
+from .label_images import place_images, reserve_space
 from .style import StyleExtractor
 
 # A letter of a script that is written from left to right or, for Hebrew and Arabic, from right to left
@@ -29,29 +30,29 @@ def estimate_text_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
         return (10.0, 10.0)
 
     lines: List[str] = []
-    font_size = None
+    runs = [run for para in paragraphs for run in para.runs]
+    font_size = next((run.font_size for run in runs if run.font_size and not run.image), None)
+    if font_size is None:
+        font_size = next((run.font_size for run in runs if run.font_size), 12.0)
+    em = float(font_size)
     extra_lines = 0.0
     for para in paragraphs:
         text, height = "", 1.0
         for run in para.runs:
-            if run.formula:
+            if run.image:
+                size = (run.image.w / em, (para.line_height or run.font_size * 1.2) * 1.4 / 1.2 / em)
+            elif run.formula:
                 size = measure(run.formula)
-                text, height = text + "x" * math.ceil(size[0] / 0.6), max(height, size[1] / 1.4)
             else:
                 text += run.text
+                continue
+            text, height = text + "x" * math.ceil(size[0] / 0.6), max(height, size[1] / 1.4)
         extra_lines += height - 1
         if text:
             lines.extend(text.splitlines() or [text])
-        if font_size is None:
-            for run in para.runs:
-                if run.font_size:
-                    font_size = run.font_size
-                    break
 
     if not lines:
         lines = [""]
-    if font_size is None:
-        font_size = 12.0
 
     max_len = max(len(line) for line in lines)
     avg_char_px = float(font_size) * 0.6
@@ -113,7 +114,9 @@ class TextReader:
         if not paragraphs and text:
             # One paragraph per line: PowerPoint ignores new line characters inside a run
             paragraphs = [TextParagraph(runs=[replace(base, text=line)], align=align) for line in text.split("\n")]
-        return read_formulas(paragraphs, extractor.color_parser.parse)
+        paragraphs = read_formulas(paragraphs, extractor.color_parser.parse)
+        reserve_space(paragraphs)
+        return paragraphs
 
     def format_label(self, label: Label, cell: ET.Element) -> None:
         """Set what applies to the whole text of a cell."""
@@ -128,6 +131,10 @@ class TextReader:
         label.direction = get_direction(values.get("textDirection", ""), label.paragraphs)
         if label.direction.startswith("vertical") and values.get("html") != "1":
             label.direction = "ltr"  # as in draw.io
+        if label.direction.startswith("vertical"):
+            for run in (run for paragraph in label.paragraphs for run in paragraph.runs):
+                run.image = None
+        label.paragraphs = place_images(label).paragraphs
 
     @staticmethod
     def _extract_text_from_html(root: ET.Element, base: TextRun, align: str) -> List[TextParagraph]:

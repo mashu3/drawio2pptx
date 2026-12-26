@@ -105,7 +105,9 @@ function writeFormat(data: TextParagraph, margin: number, start: number, label: 
       algn: ALIGN[data.align], marL: pxToEmu(margin) || null, indent: bullet && -pxToEmu(LIST_INDENT),
       rtl: label.direction === "rtl" ? 1 : null,
     },
-    el("a:lnSpc", {}, el("a:spcPct", { val: Math.trunc(data.line_spacing * 100000) })),
+    data.line_height
+      ? spacing("a:lnSpc", ptToHundredths(data.line_height * PT_PER_PX))
+      : el("a:lnSpc", {}, el("a:spcPct", { val: Math.trunc(data.line_spacing * 100000) })),
     spacing("a:spcBef", ptToHundredths(data.space_before_pt)),
     spacing("a:spcAft", ptToHundredths(data.space_after_pt ?? 0)), ...(bullet ? bullets : []),
     data.rule ? el("a:tabLst", {}, el("a:tab", { pos: pxToEmu(width), algn: "l" })) : null,
@@ -127,7 +129,9 @@ function writeRun(data: TextRun, label: Label, slide: Slide, config: ConversionC
     label.shadow ? shadowNode(label.shadow) : null,
     background ? el("a:highlight", {}, colorNode(background)) : null,
     el("a:latin", { typeface: lookup(config.fontReplacements, family) || family }),
-    data.link && isWebLink(data.link) ? el("a:hlinkClick", { "r:id": slide.relate({ link: data.link }) }) : null,
+    data.link && isWebLink(data.link) && !data.image
+      ? el("a:hlinkClick", { "r:id": slide.relate({ link: data.link }) })
+      : null,
   );
   // This is how PowerPoint writes control characters
   const text = data.text.replace(

@@ -129,8 +129,9 @@ export class Slide {
     return ends;
   }
 
-  addPicture(name: string | null, frame: Frame, image: ImageFile, opacity: number): Drawn {
+  addPicture(name: string | null, frame: Frame, image: ImageFile, opacity: number, link: string | null = null): Drawn {
     const [id, description] = this.describe("Picture", name, { descr: `image.${image.type}` });
+    if (link) description.children.push(el("a:hlinkClick", { "r:id": this.relate({ link }) }));
     const alpha = opacity < 1 ? el("a:alphaModFix", { amt: round(opacity * 100000) }) : null;
     this.target.push(el(
       "p:pic", {},

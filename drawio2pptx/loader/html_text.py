@@ -7,10 +7,12 @@ import re
 from dataclasses import replace
 from typing import Dict, List, Optional
 from lxml import html as lxml_html
+from ..media.image_utils import normalize_image_path
 from ..model.intermediate import TextParagraph, TextRun
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..logger import get_logger
 from .color import ColorParser
+from .label_images import SPACE, read_image
 
 
 # Elements that start and end a line, as in a browser.
@@ -112,6 +114,23 @@ class _ParagraphBuilder:
         if text:
             self._runs.append(replace(style, text=text))
 
+    def add_image(self, elem, css: Dict[str, str], style: TextRun, font_size: float) -> None:
+        source = (elem.get("src") or "").strip()
+        display = css.get("display")
+        if not source or display == "none":
+            return
+        width, height = (
+            _parse_length(css.get(name), font_size) or _parse_length(elem.get(name), font_size) or None
+            for name in ("width", "height")
+        )
+        if display == "block":
+            self.end_line()
+        align = (css.get("vertical-align") or elem.get("align") or "").lower()
+        image = read_image(normalize_image_path(source), width, height, align, font_size)
+        self._runs.append(replace(style, text=SPACE, image=image))
+        if display == "block":
+            self.end_line()
+
     def end_line(self, keep_empty: bool = False, space_after_pt: Optional[float] = None) -> None:
         if self._runs:
             self._runs[-1].text = self._runs[-1].text.rstrip(" ")
@@ -195,6 +214,10 @@ class _ParagraphBuilder:
         style.background = (
             ColorParser.parse(css.get("background-color") or css.get("background")) or parent.background
         )
+
+        if tag == "img":
+            self.add_image(elem, css, style, font_size)
+            return
 
         outer = self._block, self._case
         self._case = css.get("text-transform", self._case)

@@ -42,6 +42,23 @@ def _get_svg_size(root: ET._Element) -> Optional[Tuple[float, float]]:
     return (width, height) if width > 0 and height > 0 else None
 
 
+def normalize_image_path(image_path: str) -> str:
+    """
+    Return the URL of an image that belongs to draw.io (img/...), and any other path unchanged.
+
+    Other paths can be local files. They must never be sent to a server, because they can
+    contain names of users and folders.
+    """
+    relative_path = image_path.lstrip("/")
+    if relative_path.startswith("img/") and not image_path.startswith("//"):
+        return f"https://app.diagrams.net/{relative_path}"
+    return image_path
+
+
+def _svg_parser() -> ET.XMLParser:
+    return ET.XMLParser(resolve_entities=False, no_network=True, huge_tree=True)
+
+
 def _drop_file_references(root: ET._Element) -> None:
     """
     Remove references to files from an SVG image, except for images inside the SVG itself.
@@ -69,7 +86,7 @@ def svg_to_png(
         dpi: Resolution. It is raised for small areas, so that their short edge has at least 100 pixels
     """
     try:
-        root = ET.fromstring(svg, ET.XMLParser(resolve_entities=False, no_network=True, huge_tree=True))
+        root = ET.fromstring(svg, _svg_parser())
         _drop_file_references(root)
         size = _get_svg_size(root) or (100.0, 100.0)
         # resvg-py rounds the size before it enlarges the image, which would cut off the edges of small ones
@@ -119,6 +136,20 @@ def extract_data_uri_image(data_uri: str) -> Optional[bytes]:
             return text.encode('utf-8')
         return decoded
     except Exception:
+        return None
+
+
+def get_data_uri_size(data_uri: str) -> Optional[Tuple[float, float]]:
+    """Return the size of an image in a data URI, or None if it is not known."""
+    content = extract_data_uri_image(data_uri)
+    if not content:
+        return None
+    if not is_svg_image(content, data_uri):
+        size = get_image_size(content)
+        return size if size[0] and size[1] else None
+    try:
+        return _get_svg_size(ET.fromstring(content, _svg_parser()))
+    except (ValueError, SyntaxError):
         return None
 
 

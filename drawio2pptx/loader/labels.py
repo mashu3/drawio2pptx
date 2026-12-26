@@ -9,6 +9,7 @@ from ..data.shapes import shape_size, style_number
 from ..formula.size import measure
 from ..model.intermediate import Label, TextParagraph
 from ..stencil.basic import label_insets
+from .label_images import place_images
 
 # Space (px) draw.io leaves around a label if the style has no "spacing", and what it adds at the top and bottom
 _SPACING = 2.0
@@ -82,7 +83,10 @@ def _estimate_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
         width, line_height = paragraph.indent, 0.0 if paragraph.runs else 12.0
         for run in paragraph.runs:
             size = run.font_size or 12.0
-            if run.formula:
+            if run.image:
+                width += run.image.w
+                line_height = max(line_height, size)
+            elif run.formula:
                 formula_width, formula_height = measure(run.formula)
                 width += formula_width * size
                 line_height = max(line_height, formula_height / 1.2 * size)
@@ -91,7 +95,7 @@ def _estimate_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
                 width += sum(size * (1.0 if char > "\u2e7f" else 0.6) for char in run.text)
                 line_height = max(line_height, size)
         widths.append(width)
-        height += line_height * 1.2 * paragraph.line_spacing
+        height += paragraph.line_height or line_height * 1.2 * paragraph.line_spacing
     return max(widths) + 4.0, height
 
 
@@ -141,7 +145,7 @@ def fit_table_cell(label: Label, x: float, y: float, w: float, h: float) -> Opti
     if free < 0 or is_upright and thickness > w:
         return None
     scale = min(free / (top + bottom), 1.0) if top + bottom > 0 else 1.0
-    return replace(label, w=w, h=h, insets=(top * scale, left, bottom * scale, right))
+    return place_images(replace(label, x=0.0, y=0.0, w=w, h=h, insets=(top * scale, left, bottom * scale, right)))
 
 
 def build_label(

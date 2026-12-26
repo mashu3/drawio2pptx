@@ -1,4 +1,4 @@
-<slides xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" width="8096250" height="10477500">
+<slides xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" width="8096250" height="10477500">
   <slide name="Page-1">
     <p:sp>
       <p:nvSpPr>
@@ -66,7 +66,7 @@
         <a:p>
           <a:pPr algn="ctr">
             <a:lnSpc>
-              <a:spcPct val="100000"/>
+              <a:spcPts val="1679"/>
             </a:lnSpc>
             <a:spcBef>
               <a:spcPts val="0"/>
@@ -76,13 +76,13 @@
             </a:spcAft>
           </a:pPr>
           <a:r>
-            <a:rPr sz="900" b="0" i="0" u="none">
+            <a:rPr sz="900" b="0" i="0" u="none" spc="500">
               <a:solidFill>
                 <a:srgbClr val="000000"/>
               </a:solidFill>
-              <a:latin typeface="Helvetica"/>
+              <a:latin typeface="Arial"/>
             </a:rPr>
-            <a:t/>
+            <a:t> </a:t>
           </a:r>
         </a:p>
         <a:p>
@@ -109,9 +109,36 @@
         </a:p>
       </p:txBody>
     </p:sp>
+    <p:pic>
+      <p:nvPicPr>
+        <p:cNvPr id="3" name="drawio2pptx:label-image:image" descr="image.png"/>
+        <p:cNvPicPr>
+          <a:picLocks noChangeAspect="1"/>
+        </p:cNvPicPr>
+        <p:nvPr/>
+      </p:nvPicPr>
+      <p:blipFill>
+        <a:blip r:embed="image"/>
+        <a:stretch>
+          <a:fillRect/>
+        </a:stretch>
+      </p:blipFill>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="952500" y="655320"/>
+          <a:ext cx="95250" cy="190500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+    </p:pic>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="3" name="drawio2pptx:shape:latex"/>
+        <p:cNvPr id="4" name="drawio2pptx:shape:latex"/>
         <p:cNvSpPr/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -277,7 +304,7 @@
     </p:sp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="4" name="drawio2pptx:shape:inline"/>
+        <p:cNvPr id="5" name="drawio2pptx:shape:inline"/>
         <p:cNvSpPr/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -407,7 +434,7 @@
     </p:sp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="5" name="drawio2pptx:shape:ascii"/>
+        <p:cNvPr id="6" name="drawio2pptx:shape:ascii"/>
         <p:cNvSpPr/>
         <p:nvPr/>
       </p:nvSpPr>

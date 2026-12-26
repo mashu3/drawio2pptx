@@ -27,6 +27,7 @@ export class TextRun {
   background: string | null = null;
   letter_spacing = 0; // px
   formula: string | null = null; // In MathML. The text is its source
+  image: InlineImage | null = null; // Drawn on top of the text, which is a space of the same size
 }
 
 export type BulletStyle =
@@ -43,6 +44,7 @@ export class TextParagraph {
   space_before_pt = 0;
   indent = 0; // px
   line_spacing = 1; // Relative to normal lines
+  line_height: number | null = null; // px, instead of the line spacing
   rule = false; // A horizontal line instead of text
 }
 
@@ -112,6 +114,11 @@ export class Picture {
   h = 0;
   stretch = false; // Fill the area, instead of fitting into it with the same aspect ratio
   opacity = 1;
+}
+
+/** An image in a text. The position counts from the top left of the box of its label. */
+export class InlineImage extends Picture {
+  rise = 0; // From the baseline of the text to the top of the image
 }
 
 /** Header of a swimlane. The fill of the shape is the one of the header. */

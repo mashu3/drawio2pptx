@@ -2,9 +2,11 @@
 import { lookup } from "../data/lookup";
 import { attribute } from "../dom";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
+import { normalizeImagePath } from "../media/image_utils";
 import { create, TextParagraph, TextRun, type BulletStyle } from "../model/model";
 import { parseNumber } from "../numbers";
 import { parseColor } from "./color";
+import { readImage, SPACE } from "./label_images";
 import { cssColor } from "./style";
 
 /** Elements that start and end a line, as in a browser. */
@@ -130,6 +132,18 @@ class ParagraphBuilder {
     if (text) this.runs.push(create(TextRun, { ...style, text }));
   }
 
+  private addImage(element: Element, css: Css, style: TextRun, fontSize: number): void {
+    const source = attribute(element, "src").trim();
+    if (!source || css.display === "none") return;
+    const [width, height] = ["width", "height"].map((name) =>
+      parseLength(css[name], fontSize) || parseLength(attribute(element, name), fontSize) || null);
+    if (css.display === "block") this.endLine();
+    const align = (css["vertical-align"] || attribute(element, "align")).toLowerCase();
+    const image = readImage(normalizeImagePath(source), width, height, align, fontSize);
+    this.runs.push(create(TextRun, { ...style, text: SPACE, image }));
+    if (css.display === "block") this.endLine();
+  }
+
   private endLine(keepEmpty = false, spaceAfter: number | null = null): void {
     const last = this.runs[this.runs.length - 1];
     if (last) last.text = last.text.replace(/ +$/, "");
@@ -237,6 +251,11 @@ class ParagraphBuilder {
     style.letter_spacing = css["letter-spacing"] === "normal"
       ? 0
       : parseLength(css["letter-spacing"], fontSize) ?? parent.letter_spacing;
+
+    if (tag === "img") {
+      this.addImage(element, css, style, fontSize);
+      return;
+    }
 
     const outer = [this.block, this.letterCase] as const;
     this.letterCase = css["text-transform"] ?? this.letterCase;

@@ -13,7 +13,7 @@ from pptx.util import Pt
 from ..config import ConversionConfig
 from ..formula.mathml import is_block
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY, replace_font
-from ..geom.units import px_to_emu, scale_font_size_for_pptx
+from ..geom.units import PT_PER_PX, px_to_emu, scale_font_size_for_pptx
 from ..model.intermediate import Label, TextParagraph, TextRun
 from .formulas import write_formula
 from .text_area import Insets
@@ -66,7 +66,7 @@ def write_paragraphs(text_frame, label: Label, config: ConversionConfig) -> None
         paragraph = text_frame.add_paragraph()
         paragraph.space_before = Pt(data.space_before_pt)
         paragraph.space_after = Pt(data.space_after_pt or 0)
-        paragraph.line_spacing = data.line_spacing
+        paragraph.line_spacing = Pt(data.line_height * PT_PER_PX) if data.line_height else data.line_spacing
         paragraph.alignment = _ALIGN[data.align]
         if label.direction == "rtl":
             paragraph._p.get_or_add_pPr().set("rtl", "1")
@@ -149,7 +149,7 @@ def _add_run(
         highlight = ET.Element(a("highlight"))
         add_color(highlight, background)
         font._element.find(a("latin")).addprevious(highlight)
-    if data.link and is_web_link(data.link):
+    if data.link and is_web_link(data.link) and not data.image:
         run.hyperlink.address = data.link
     if data.formula:
         # Space on one side moves what is in the center by half of it

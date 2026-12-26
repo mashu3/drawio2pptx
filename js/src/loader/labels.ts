@@ -2,6 +2,7 @@
 import { shapeSize, styleNumber, type StyleValues } from "../data/shapes";
 import { measure } from "../formula/size";
 import { create, Label, type Insets, type TextParagraph } from "../model/model";
+import { placeImages } from "./label_images";
 import { labelInsets } from "../stencil/basic";
 
 /** Space (px) draw.io leaves around a label if the style has no "spacing", and what it adds at the top and bottom. */
@@ -69,11 +70,14 @@ export function cylinderLid(shapeType: string, style: StyleValues, h: number): n
 /** The size (px) of a text that does not wrap, rather too large than too small. */
 function estimateSize(paragraphs: TextParagraph[]): [width: number, height: number] {
   let [width, height] = [0, 0];
-  for (const { runs, indent, line_spacing: spacing } of paragraphs) {
+  for (const { runs, indent, line_spacing: spacing, line_height: fixedHeight } of paragraphs) {
     let [line, lineHeight] = [indent, runs.length ? 0 : 12];
     for (const run of runs) {
       const size = run.font_size || 12;
-      if (run.formula) {
+      if (run.image) {
+        line += run.image.w;
+        lineHeight = Math.max(lineHeight, size);
+      } else if (run.formula) {
         const [formulaWidth, formulaHeight] = measure(run.formula);
         line += formulaWidth * size;
         lineHeight = Math.max(lineHeight, (formulaHeight / 1.2) * size);
@@ -84,7 +88,7 @@ function estimateSize(paragraphs: TextParagraph[]): [width: number, height: numb
       }
     }
     width = Math.max(width, line);
-    height += lineHeight * 1.2 * spacing;
+    height += fixedHeight || lineHeight * 1.2 * spacing;
   }
   return [width + 4, height];
 }
@@ -137,7 +141,9 @@ export function fitTableCell(label: Label, x: number, y: number, w: number, h: n
   const free = h - (isUpright ? length : thickness);
   if (free < 0 || (isUpright && thickness > w)) return null;
   const scale = top + bottom > 0 ? Math.min(free / (top + bottom), 1) : 1;
-  return create(Label, { ...label, w, h, insets: [top * scale, left, bottom * scale, right] });
+  return placeImages(create(Label, {
+    ...label, x: 0, y: 0, w, h, insets: [top * scale, left, bottom * scale, right],
+  }));
 }
 
 /** Place the text of a shape of the given size. */

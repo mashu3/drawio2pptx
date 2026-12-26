@@ -1,6 +1,7 @@
 """
 Writes the intermediate model to a PowerPoint presentation.
 """
+from dataclasses import replace
 from typing import Dict, List, Optional, Tuple
 
 from lxml import etree as ET
@@ -99,6 +100,12 @@ class PPTXWriter:
                     shapes[element.id] = shape
             elif isinstance(element, TableElement):
                 shapes[element.id] = add_table(slide.shapes, element, self.config)
+                for cell in element.cells:
+                    if cell.label:
+                        x = element.x + sum(element.columns[:cell.column])
+                        y = element.y + sum(element.rows[:cell.row])
+                        area = replace(element, x=x, y=y)
+                        self.shape_writer.add_label_images(slide.shapes, cell.label, area)
             elif isinstance(element, ConnectorElement):
                 line = add_connector(slide.shapes, element)
                 if line._element.tag == p("cxnSp"):
@@ -107,6 +114,7 @@ class PPTXWriter:
                 box = add_text_box(slide.shapes, element.label, element.x, element.y, self.config)
                 if element.id:
                     box.name = f"drawio2pptx:text:{element.id}"
+                self.shape_writer.add_label_images(slide.shapes, element.label, element)
             nodes = tree[count:]
             if element.description and nodes:
                 next(nodes[0].iter(p("cNvPr"))).set("descr", element.description)

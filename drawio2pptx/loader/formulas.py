@@ -137,7 +137,7 @@ def _split_paragraph(paragraph: TextParagraph) -> List[TextParagraph]:
             lines[-1].append(run)
     if len(lines) == 1:
         return [paragraph]
-    lines = [runs for runs in lines if "".join(run.text for run in runs).strip()]
+    lines = [runs for runs in lines if any(run.image or run.text.strip() for run in runs)]
     last = len(lines) - 1
     return [replace(
         paragraph, runs=runs, bullet_style=None if index else paragraph.bullet_style,

@@ -80,6 +80,21 @@
       "required": ["size"],
       "additionalProperties": false
     },
+    "InlineImage": {
+      "type": "object",
+      "description": "An image in a text. The position counts from the top left of the box of its label.",
+      "properties": {
+        "source": {"type": "string", "default": ""},
+        "x": {"type": "number", "default": 0.0},
+        "y": {"type": "number", "default": 0.0},
+        "w": {"type": "number", "default": 0.0},
+        "h": {"type": "number", "default": 0.0},
+        "stretch": {"type": "boolean", "default": false},
+        "opacity": {"type": "number", "default": 1.0},
+        "rise": {"type": "number", "default": 0.0}
+      },
+      "additionalProperties": false
+    },
     "Label": {
       "type": "object",
       "description": "Text and the box it is in. The position counts from the top left of the element.",
@@ -269,6 +284,7 @@
         "space_before_pt": {"type": "number", "default": 0.0},
         "indent": {"type": "number", "default": 0.0},
         "line_spacing": {"type": "number", "default": 1.0},
+        "line_height": {"type": "number"},
         "rule": {"type": "boolean", "default": false}
       },
       "additionalProperties": false
@@ -289,7 +305,8 @@
         "link": {"type": "string"},
         "background": {"type": "string"},
         "letter_spacing": {"type": "number", "default": 0.0},
-        "formula": {"type": "string"}
+        "formula": {"type": "string"},
+        "image": {"$ref": "#/$defs/InlineImage"}
       },
       "required": ["text"],
       "additionalProperties": false

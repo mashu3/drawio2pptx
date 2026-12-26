@@ -4,6 +4,7 @@ import { attribute } from "../dom";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
 import type { Outline } from "../geom/perimeter";
 import { Rect } from "../geom/rect";
+import { normalizeImagePath } from "../media/image_utils";
 import {
   create, Header, Label, Picture, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
 } from "../model/model";
@@ -17,17 +18,6 @@ import { estimateTextSize, formatLabel, readText } from "./text";
 
 /** Where a line may break: at white space, and next to any Chinese, Japanese or Korean character. */
 const LINE_BREAK = /[\s\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\u{20000}-\u{3ffff}]/u;
-
-/**
- * Return the URL of an image that belongs to draw.io (img/...), and any other path unchanged.
- *
- * Other paths can be local files. They must never be sent to a server, because they can
- * contain names of users and folders.
- */
-export function normalizeImagePath(path: string): string {
-  const relative = path.replace(/^\/+/, "");
-  return relative.startsWith("img/") && !path.startsWith("//") ? `https://app.diagrams.net/${relative}` : path;
-}
 
 /** Rotation and mirroring of a shape. Its direction is part of its drawing. */
 function buildTransform(style: StyleValues): Transform {

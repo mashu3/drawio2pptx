@@ -1,6 +1,7 @@
 """
 Adds shapes to slides.
 """
+from dataclasses import replace
 from typing import Optional
 
 from lxml import etree as ET
@@ -10,10 +11,10 @@ from pptx.shapes.autoshape import AutoShapeType
 from ..config import ConversionConfig
 from ..geom.units import px_to_emu
 from ..logger import ConversionLogger
-from ..model.intermediate import GLASS_FILL, Label, ShapeElement, Style, Transform
+from ..model.intermediate import GLASS_FILL, BaseElement, Label, ShapeElement, Style, Transform
 from .connectors import add_line
-from .images import add_image
-from .text import write_label
+from .images import add_image, rotate_with
+from .text import is_web_link, write_label
 from .text_area import Insets, text_area_insets
 from .vector_shape import add_vector_part, set_partly_filled_box
 from .xml import a, add_fill, add_shape_fill, set_line, set_shadow
@@ -82,7 +83,31 @@ class ShapeWriter:
             _set_name(add_text_box(shapes, label, shape.x, shape.y, self.config), "shape-label", shape.id)
         elif label and flipped:
             _set_name(add_text_box(shapes, label, shape.x, shape.y, self.config), "shape-text-overlay", shape.id)
+        if label:
+            is_turned = label.inside and not flipped
+            self.add_label_images(shapes, label, shape, shape.transform.rotation if is_turned else 0.0)
         return result
+
+    def add_label_images(self, shapes, label: Label, element: BaseElement, rotation: float = 0.0) -> None:
+        """
+        Put the images of a label on the spaces for them.
+
+        Args:
+            element: What the label belongs to, with its position
+            rotation: Of the element, if the label turns with it
+        """
+        images = [run for paragraph in label.paragraphs for run in paragraph.runs if run.image]
+        for index, run in enumerate(images):
+            image = run.image
+            x, y = label.x + image.x, label.y + image.y
+            if rotation:
+                x, y = rotate_with(x, y, image.w, image.h, element.w, element.h, rotation)
+            picture = self._add_picture(shapes, ShapeElement(
+                id=element.id, x=element.x + x, y=element.y + y, w=image.w, h=image.h,
+                transform=Transform(rotation - 90 if label.vertical else rotation), picture=replace(image, x=0.0, y=0.0),
+            ), "label-image", f":{index}" if index else "")
+            if picture is not None and run.link and is_web_link(run.link) and not element.link:
+                picture.click_action.hyperlink.address = run.link
 
     @staticmethod
     def _add_line(shapes, shape: ShapeElement):
@@ -179,7 +204,7 @@ class ShapeWriter:
         ))
         _set_name(divider, "swimlane-divider", shape.id)
 
-    def _add_picture(self, shapes, shape: ShapeElement):
+    def _add_picture(self, shapes, shape: ShapeElement, kind: str = "shape-image", suffix: str = ""):
         try:
             picture = add_image(shapes, shape, self.config)
         except Exception as e:  # The many kinds of broken images raise all kinds of errors
@@ -187,7 +212,7 @@ class ShapeWriter:
             if self.logger:
                 self.logger.debug(f"Failed to add image: {e}")
         if picture is not None:
-            _set_name(picture, "shape-image", shape.id)
+            _set_name(picture, kind, shape.id, suffix)
         elif self.logger:
             source = shape.picture.source
             self.logger.warn_image_failed(shape.id, f"{source[:40]}..." if source.startswith("data:") else source)

@@ -17,7 +17,26 @@
           "label": {
             "paragraphs": [
               {"runs": [{"text": "Before", "font_family": "Helvetica"}]},
-              {"runs": [{"text": "", "font_family": "Helvetica"}]},
+              {
+                "runs": [
+                  {
+                    "text": " ",
+                    "font_family": "Arial",
+                    "font_size": 12.0,
+                    "letter_spacing": 6.664,
+                    "image": {
+                      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAOklEQVR4nO3QIRIAIBDDwCP//zPY2oBipvFrsvbcx4OdYhkWZMUyLMiKZViQFcuwICuWYUFWLPt02AEE5gFPND/IPwAAAABJRU5ErkJggg==",
+                      "x": 60.0,
+                      "y": 28.8,
+                      "w": 10.0,
+                      "h": 20.0,
+                      "stretch": true,
+                      "rise": 20.0
+                    }
+                  }
+                ],
+                "line_height": 22.4
+              },
               {"runs": [{"text": "After", "font_family": "Helvetica"}]}
             ],
             "w": 130.0,

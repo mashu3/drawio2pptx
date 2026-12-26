@@ -29,6 +29,7 @@ class TextRun:
     background: Optional[str] = None
     letter_spacing: float = 0.0  # px
     formula: Optional[str] = None  # In MathML. The text is its source
+    image: Optional["InlineImage"] = None  # Drawn on top of the text, which is a space of the same size
 
 
 @dataclass
@@ -45,6 +46,7 @@ class TextParagraph:
     space_before_pt: float = 0.0
     indent: float = 0.0  # px
     line_spacing: float = 1.0  # Relative to normal lines
+    line_height: Optional[float] = None  # px, instead of the line spacing
     rule: bool = False  # A horizontal line instead of text
 
 
@@ -116,6 +118,12 @@ class Picture:
     h: float = 0.0
     stretch: bool = False  # Fill the area, instead of fitting into it with the same aspect ratio
     opacity: float = 1.0
+
+
+@dataclass
+class InlineImage(Picture):
+    """An image in a text. The position counts from the top left of the box of its label."""
+    rise: float = 0.0  # From the baseline of the text to the top of the image
 
 
 @dataclass

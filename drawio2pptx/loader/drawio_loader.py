@@ -11,6 +11,7 @@ from lxml import etree as ET
 from ..config import ConversionConfig, default_config
 from ..geom.perimeter import Outline, outline_of_line
 from ..logger import ConversionLogger
+from ..media.image_utils import normalize_image_path
 from ..model.intermediate import Element, Page, Picture, ShapeElement
 from .bounds import fit_page
 from .connectors import ConnectorReader, sort_connectors
@@ -19,7 +20,7 @@ from .geometry import extract_page_size, get_draw_order
 from .groups import group_elements
 from .pages import read_pages
 from .resolver import ShapeResolver
-from .shapes import ShapeReader, normalize_image_path
+from .shapes import ShapeReader
 from .style import StyleExtractor, inherit_colors
 from .tables import convert_tables
 from .text import TextReader
@@ -48,10 +49,16 @@ class DrawIOLoader:
         """Return the pages of a file. The list is empty if the file has no diagram."""
         return [self.extract_page(page) for page in read_pages(path, self.logger)]
 
+    def _has_vertical_image(self, cell: ET.Element) -> bool:
+        if not _LABEL_IMAGE.search(cell.get("value") or ""):
+            return False
+        style = self.style_extractor.extract_style_values(cell.get("style") or "")
+        return style.get("html") == "1" and style.get("textDirection", "").startswith("vertical")
+
     def _prepare_labels(self, xml: ET.Element, cells: List[ET.Element]) -> None:
-        """Warn about images in labels, and find the formulas."""
-        if self.logger and any(_LABEL_IMAGE.search(cell.get("value") or "") for cell in cells):
-            self.logger.warning("Images inside labels were left out")
+        """Warn about images that cannot be placed, and find the formulas."""
+        if self.logger and any(self._has_vertical_image(cell) for cell in cells):
+            self.logger.warning("Images in vertical text were left out")
         if xml.get("math") != "1":
             return
         for cell in cells:
