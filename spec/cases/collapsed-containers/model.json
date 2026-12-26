@@ -15,7 +15,7 @@
           "h": 30.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "Collapsed", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "Collapsed", "font_family": "Helvetica", "bold": true}]}],
             "w": 160.0,
             "h": 30.0,
             "insets": [2.0, 0.0, 2.0, 0.0],
@@ -36,7 +36,7 @@
               "h": 120.0,
               "style": {"fill": "FFFFFF", "stroke": "000000"},
               "label": {
-                "paragraphs": [{"runs": [{"text": "Open", "font_family": "Helvetica"}]}],
+                "paragraphs": [{"runs": [{"text": "Open", "font_family": "Helvetica", "bold": true}]}],
                 "w": 160.0,
                 "h": 120.0,
                 "insets": [2.0, 0.0, 92.0, 0.0],

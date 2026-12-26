@@ -19,7 +19,7 @@
               "h": 120.0,
               "style": {"fill": "FFFFFF", "stroke": "000000"},
               "label": {
-                "paragraphs": [{"runs": [{"text": "Title", "font_family": "Helvetica"}]}],
+                "paragraphs": [{"runs": [{"text": "Title", "font_family": "Helvetica", "bold": true}]}],
                 "w": 200.0,
                 "h": 120.0,
                 "insets": [2.0, 0.0, 99.0, 0.0],
@@ -54,7 +54,7 @@
           "h": 120.0,
           "style": {"fill": "DAE8FC", "stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "Colors", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "Colors", "font_family": "Helvetica", "bold": true}]}],
             "w": 200.0,
             "h": 120.0,
             "insets": [2.0, 0.0, 82.0, 0.0],
@@ -71,7 +71,7 @@
           "h": 120.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "White header", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "White header", "font_family": "Helvetica", "bold": true}]}],
             "w": 200.0,
             "h": 120.0,
             "insets": [2.0, 0.0, 99.0, 0.0],
@@ -88,7 +88,7 @@
           "h": 120.0,
           "style": {"fill": "DAE8FC", "stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "Vertical", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "Vertical", "font_family": "Helvetica", "bold": true}]}],
             "w": 200.0,
             "h": 120.0,
             "insets": [2.0, 0.0, 2.0, 170.0],
@@ -106,7 +106,7 @@
           "h": 120.0,
           "style": {"fill": "D5E8D4", "stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "No line", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "No line", "font_family": "Helvetica", "bold": true}]}],
             "w": 200.0,
             "h": 120.0,
             "insets": [2.0, 0.0, 99.0, 0.0],
@@ -123,7 +123,7 @@
           "h": 120.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "No header", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "No header", "font_family": "Helvetica", "bold": true}]}],
             "w": 200.0,
             "h": 120.0,
             "insets": [2.0, 0.0, 2.0, 0.0],
@@ -139,7 +139,7 @@
           "h": 120.0,
           "style": {"fill": "D5E8D4", "dash": "dashed"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "No stroke", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "No stroke", "font_family": "Helvetica", "bold": true}]}],
             "w": 200.0,
             "h": 120.0,
             "insets": [2.0, 0.0, 99.0, 0.0],
@@ -156,7 +156,7 @@
           "h": 120.0,
           "style": {"stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "No header fill", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "No header fill", "font_family": "Helvetica", "bold": true}]}],
             "w": 200.0,
             "h": 120.0,
             "insets": [2.0, 0.0, 99.0, 0.0],

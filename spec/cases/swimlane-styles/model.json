@@ -24,7 +24,7 @@
           "h": 100.0,
           "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "a", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "a", "font_family": "Helvetica", "bold": true}]}],
             "w": 130.0,
             "h": 100.0,
             "insets": [2.0, 0.0, 79.0, 0.0],
@@ -41,7 +41,7 @@
           "h": 100.0,
           "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "b", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "b", "font_family": "Helvetica", "bold": true}]}],
             "w": 130.0,
             "h": 100.0,
             "insets": [2.0, 0.0, 79.0, 0.0],
@@ -58,7 +58,7 @@
           "h": 100.0,
           "style": {"stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "c", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "c", "font_family": "Helvetica", "bold": true}]}],
             "w": 130.0,
             "h": 100.0,
             "insets": [2.0, 0.0, 79.0, 0.0],
@@ -75,7 +75,7 @@
           "h": 100.0,
           "style": {"stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "d", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "d", "font_family": "Helvetica", "bold": true}]}],
             "w": 130.0,
             "h": 100.0,
             "insets": [2.0, 0.0, 79.0, 0.0],
@@ -104,7 +104,7 @@
           ],
           "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "e", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "e", "font_family": "Helvetica", "bold": true}]}],
             "w": 130.0,
             "h": 100.0,
             "insets": [2.0, 0.0, 79.0, 0.0],
@@ -132,7 +132,7 @@
           ],
           "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "f", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "f", "font_family": "Helvetica", "bold": true}]}],
             "w": 130.0,
             "h": 100.0,
             "insets": [2.0, 0.0, 79.0, 0.0],
@@ -161,7 +161,7 @@
           ],
           "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "g", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "g", "font_family": "Helvetica", "bold": true}]}],
             "w": 130.0,
             "h": 100.0,
             "insets": [2.0, 0.0, 79.0, 0.0],
@@ -187,7 +187,7 @@
           ],
           "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "h", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "h", "font_family": "Helvetica", "bold": true}]}],
             "w": 130.0,
             "h": 100.0,
             "insets": [2.0, 0.0, 2.0, 100.0],
@@ -258,7 +258,7 @@
           ],
           "style": {"fill": "1BA1E2", "stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "j", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "j", "font_family": "Helvetica", "bold": true}]}],
             "w": 130.0,
             "h": 100.0,
             "insets": [2.0, 0.0, 79.0, 0.0],
@@ -284,7 +284,7 @@
           ],
           "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "k", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "k", "font_family": "Helvetica", "bold": true}]}],
             "w": 130.0,
             "h": 100.0,
             "insets": [2.0, 0.0, 79.0, 0.0],
@@ -302,7 +302,7 @@
           "adjustments": [0.15],
           "style": {"stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "l", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "l", "font_family": "Helvetica", "bold": true}]}],
             "w": 130.0,
             "h": 100.0,
             "insets": [2.0, 0.0, 79.0, 0.0],

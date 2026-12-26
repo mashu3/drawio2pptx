@@ -109,6 +109,7 @@ NAMED_STYLES: Dict[str, Dict[str, str]] = {
         "imageWidth": "42", "imageHeight": "42", "rounded": "1",
     },
     "edgeLabel": {"fontSize": "11"},
+    "swimlane": {"fontStyle": "1"},
 }
 # What the style of a connector has if it does not say something else
 EDGE_DEFAULTS: Dict[str, str] = {"fontSize": "11"}

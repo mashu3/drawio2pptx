@@ -95,6 +95,7 @@ export const NAMED_STYLES: Record<string, Record<string, string>> = {
   image: {"shape": "image", "verticalAlign": "top", "verticalLabelPosition": "bottom"},
   label: {"align": "left", "verticalAlign": "middle", "spacingLeft": "52", "fontStyle": "1", "imageWidth": "42", "imageHeight": "42", "rounded": "1"},
   edgeLabel: {"fontSize": "11"},
+  swimlane: { fontStyle: "1" },
 };
 
 /** What the style of a connector has if it does not say something else. */
