@@ -2,20 +2,19 @@
 Turns the edges of draw.io into connectors of the intermediate model, and their labels into texts.
 """
 import math
-from dataclasses import replace
 from typing import Dict, List, Mapping, Optional, Tuple, Union
 
 from lxml import etree as ET
 
 from ..geom.perimeter import Outline, Rect, anchor_point, perimeter_point
-from ..geom.polyline import label_normal, point_along
+from ..geom.polyline import label_point
 from ..geom.routing import (
     End, elbow_bends, isometric_bends, loop_bends, message_bends, orthogonal_bends, relation_bends, segment_bends, tidy,
     waypoint_bends,
 )
 from ..model.intermediate import Arrow, ConnectorElement, GroupElement, Label, TextElement
 from .geometry import get_parent_position
-from .labels import get_margins
+from .labels import get_label_side, get_margins, shrink_to_text
 from .style import StyleExtractor
 from .text import TextReader, estimate_text_size
 
@@ -27,9 +26,6 @@ _ORTHOGONAL_STYLES = ("elbow", "orthogonal", "segment", "entityrelation", "sidet
 
 # How far (px) a loose end may be from a shape and still be attached to it
 _ATTACH_DISTANCE = 30.0
-
-# Space (px) between a shape and a label that would overlap it
-_LABEL_GAP = 5.0
 
 
 def read_connector_points(cell: ET.Element, page: ET.Element) -> Tuple[List[Point], Optional[Point], Optional[Point]]:
@@ -89,18 +85,6 @@ def _get_jetty_size(values: Mapping[str, str], end: str, marker: str) -> float:
         return 10.0
 
 
-def _move_label_off_shape(x: float, y: float, w: float, h: float, shape: Rect, push_to_right: bool) -> Point:
-    """Move a label that overlaps a shape beside or below it."""
-    right, bottom = x + w, y + h
-    if (shape.x <= x <= shape.right and shape.y <= y <= shape.bottom) or (
-        shape.x <= right <= shape.right and shape.y <= bottom <= shape.bottom
-    ):
-        return (shape.right + _LABEL_GAP if push_to_right else shape.x - w - _LABEL_GAP, y)
-    if x <= shape.x <= right and y <= shape.y <= bottom:
-        return (x, shape.bottom + _LABEL_GAP)
-    return (x, y)
-
-
 def _number(element: Optional[ET.Element], name: str) -> float:
     try:
         return float(element.get(name) or 0) if element is not None else 0.0
@@ -108,32 +92,33 @@ def _number(element: Optional[ET.Element], name: str) -> float:
         return 0.0
 
 
-def _get_label_end(cell: ET.Element, align: Optional[str]) -> Optional[str]:
-    """Whether a label belongs to the "start" or the "end" of its connector, or None for the middle."""
+def is_label(cell: ET.Element) -> bool:
+    """Whether a cell in a connector is a label. Other cells with a size are shapes."""
     geometry = cell.find(".//mxGeometry")
-    if geometry is None or geometry.get("relative") != "1":
-        return None
-    position = _number(geometry, "x")
-    if align == "left" and position <= -0.5:
-        return "start"
-    return "end" if align == "right" and position >= 0.5 else None
+    has_size = _number(geometry, "width") > 0 and _number(geometry, "height") > 0
+    return not has_size or "edgeLabel" in cell.get("style", "") or cell.get("connectable") == "0"
 
 
-def _get_label_anchor(cell: ET.Element, points: List[Point], orthogonal: bool, end: Optional[str]) -> Point:
-    """The point of a connector that a label is placed at, including the offset of the label."""
+def _get_label_area(cell: ET.Element, points: List[Point], origin: Point) -> Rect:
+    """
+    Where the label of a connector goes, which is just a point unless it is a cell with a size of its own.
+
+    Args:
+        origin: Position of the parent of the connector
+    """
     geometry = cell.find(".//mxGeometry")
-    x, y = _number(geometry, "x"), _number(geometry, "y")
     offset = geometry.find('./mxPoint[@as="offset"]') if geometry is not None else None
-    relative = geometry is not None and geometry.get("relative") == "1"
-    fraction = {"start": 0.0, "end": 1.0}.get(end, 0.5)
-    if relative and end is None:
-        # -1 is the source, 0 the middle and 1 the target
-        fraction += x / 2 if -1 <= x <= 1 else x
-    (base_x, base_y), vector = point_along(points, fraction)
-    normal_x, normal_y = label_normal(vector, orthogonal)
-    base_x += normal_x * y + _number(offset, "x")
-    base_y += normal_y * y + _number(offset, "y")
-    return (base_x, base_y) if relative else (base_x + x, base_y + y)
+    x, y = _number(geometry, "x"), _number(geometry, "y")
+    is_label_cell = cell.get("vertex") == "1"
+    if geometry is None or geometry.get("relative") == "1":
+        x, y = label_point(points, x, y)
+    elif is_label_cell:
+        x, y = x + origin[0], y + origin[1]
+    else:
+        # draw.io ignores the position then
+        x, y = ((min(values) + max(values)) / 2 for values in zip(*points))
+    w, h = (_number(geometry, "width"), _number(geometry, "height")) if is_label_cell else (0.0, 0.0)
+    return Rect(x + _number(offset, "x"), y + _number(offset, "y"), max(w, 0.0), max(h, 0.0))
 
 
 def sort_connectors(cells: List[ET.Element]) -> List[ET.Element]:
@@ -208,7 +193,7 @@ class ConnectorReader:
             end_arrow=self._read_arrow(values, "end", style.stroke, "classic"),
             style=style,
         )
-        return connector, self._read_labels(cell, page, connector, orthogonal, outlines)
+        return connector, self._read_labels(cell, page, connector)
 
     def _read_arrow(
         self, values: Mapping[str, str], end: str, line_color: Optional[str], default: Optional[str] = None
@@ -310,74 +295,41 @@ class ConnectorReader:
                 path[index] = perimeter_point(shape, towards, orthogonal, spacing)
         return tidy(path)
 
-    def _read_labels(
-        self, cell: ET.Element, page: ET.Element, connector: ConnectorElement, orthogonal: bool,
-        outlines: Mapping[str, Outline],
-    ) -> List[LabelElement]:
+    def _read_labels(self, cell: ET.Element, page: ET.Element, connector: ConnectorElement) -> List[LabelElement]:
         """The label of the edge itself, and those that are cells of their own."""
         color = self.style_extractor.extract_font_color(cell)
-        background = self.style_extractor.extract_label_background_color(cell)
-        style_str = cell.get("style", "")
-        align = self.style_extractor.extract_style_value(style_str, "align")
-        anchor = _get_label_anchor(cell, connector.points, orthogonal, _get_label_end(cell, align))
-        labels = [self._build_label(cell, color, background, *anchor)]
+        origin = get_parent_position(cell.get("parent"), page)
+        cells = [cell]
         if connector.id:
-            for child in page.iter("mxCell"):
-                if child.get("parent") != connector.id or child.get("vertex") != "1":
-                    continue
-                if "edgeLabel" in child.get("style", "") or child.get("connectable") == "0":
-                    labels.append(self._read_label_cell(child, connector, orthogonal, color, outlines))
+            cells += [
+                child for child in page.iter("mxCell")
+                if child.get("parent") == connector.id and child.get("vertex") == "1" and is_label(child)
+            ]
+        labels = [self._build_label(item, color, _get_label_area(item, connector.points, origin)) for item in cells]
         return [label for label in labels if label is not None]
 
-    def _read_label_cell(
-        self, cell: ET.Element, connector: ConnectorElement, orthogonal: bool,
-        color: Optional[str], outlines: Mapping[str, Outline],
-    ) -> Optional[LabelElement]:
-        """A label that is a cell of its own."""
-        values = self.style_extractor.extract_style_values(cell.get("style", ""))
-        end = _get_label_end(cell, values.get("align"))
-        x, y = _get_label_anchor(cell, connector.points, orthogonal, end)
-        text = self._build_label(
-            cell, self.style_extractor.extract_font_color(cell) or color,
-            self.style_extractor.extract_label_background_color(cell), x, y,
-        )
-        if text is None or isinstance(text, GroupElement):
-            return text
-        w, h = text.label.w, text.label.h
-        text.x = {"start": x, "end": x - w}.get(end, text.x)
-        if values.get("verticalAlign") in ("top", "bottom"):
-            text.y = y - h  # above the line
-        shape = outlines.get({"start": connector.source_id, "end": connector.target_id}.get(end))
-        if shape and not shape.line:
-            text.x, text.y = _move_label_off_shape(text.x, text.y, w, h, shape.area, push_to_right=end == "start")
-        return text
-
-    def _build_label(
-        self, cell: ET.Element, color: Optional[str], background: Optional[str], x: float, y: float
-    ) -> Optional[LabelElement]:
-        """The text of a cell, centered on a point."""
+    def _build_label(self, cell: ET.Element, default_color: Optional[str], area: Rect) -> Optional[LabelElement]:
+        """The text of a cell. Without a size, the area is a point that the text is next to or around."""
+        extractor = self.style_extractor
         value, style_str = cell.get("value", ""), cell.get("style", "")
+        color = extractor.extract_font_color(cell) or default_color
         paragraphs = self.text_reader.extract_text(value, color, style_str) if value.strip() else []
         if not paragraphs:
             return None
-        w, h = estimate_text_size(paragraphs)
-        values = self.style_extractor.extract_style_values(style_str)
-        vertical_align = values.get("verticalAlign", "").lower()
+        values = extractor.extract_style_values(style_str)
+        align, vertical_align = values.get("align", "").lower(), values.get("verticalAlign", "").lower()
+        side_x, side_y = get_label_side(values, False)
         label = Label(
-            paragraphs, w=w, h=h, word_wrap=False, background=background, inside=False,
-            insets=tuple(
-                self.style_extractor.extract_style_float(style_str, f"spacing{side}", 0.0)
-                for side in ("Top", "Left", "Bottom", "Right")
-            ),
+            paragraphs, side_x * area.w, side_y * area.h, area.w, area.h, inside=False,
+            word_wrap=area.w > 0 and extractor.extract_word_wrap(style_str),
+            background=extractor.extract_label_background_color(cell), vertical=values.get("horizontal") == "0",
             vertical_align=vertical_align if vertical_align in ("top", "bottom") else "middle",
         )
+        label.insets = get_margins(values, align, label.vertical_align)
         self.text_reader.format_label(label, cell)
-        align = values.get("align", "").lower()
-        texts = self.text_reader.place_html(replace(
-            label, w=0.0, h=0.0, insets=get_margins(values, align, label.vertical_align),
-            vertical=values.get("horizontal") == "0",
-        ), cell, color)
-        if texts:
-            elements = [TextElement(x=x, y=y, label=text) for text in texts]
-            return elements[0] if len(elements) == 1 else GroupElement(elements=elements)
-        return TextElement(x=x - w / 2, y=y - h / 2, label=label)
+        texts = self.text_reader.place_html(label, cell, color)
+        if not texts:
+            label.vertical = False
+            texts = [shrink_to_text(label, align, estimate_text_size(paragraphs))]
+        elements = [TextElement(x=area.x, y=area.y, label=text) for text in texts]
+        return elements[0] if len(elements) == 1 else GroupElement(elements=elements)

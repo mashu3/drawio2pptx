@@ -94,7 +94,7 @@ export const NAMED_STYLES: Record<string, Record<string, string>> = {
   text: {"align": "left", "verticalAlign": "top"},
   image: {"shape": "image", "verticalAlign": "top", "verticalLabelPosition": "bottom", "labelBackgroundColor": "default"},
   label: {"align": "left", "verticalAlign": "middle", "spacingLeft": "52", "fontStyle": "1", "imageWidth": "42", "imageHeight": "42", "rounded": "1"},
-  edgeLabel: {"fontSize": "11", "labelBackgroundColor": "default"},
+  edgeLabel: {"align": "left", "verticalAlign": "top", "fontSize": "11", "labelBackgroundColor": "default"},
   swimlane: { fontStyle: "1" },
 };
 

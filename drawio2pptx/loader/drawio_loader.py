@@ -14,7 +14,7 @@ from ..logger import ConversionLogger
 from ..media.image_utils import normalize_image_path
 from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, Picture, ShapeElement
 from .bounds import fit_page
-from .connectors import ConnectorReader, sort_connectors
+from .connectors import ConnectorReader, is_label, sort_connectors
 from .formulas import mark_formulas
 from .geometry import extract_page_size, get_draw_order
 from .groups import group_elements
@@ -96,11 +96,12 @@ class DrawIOLoader:
         # Shapes come first, because connectors depend on them
         items: List[Tuple[ET.Element, List[Element]]] = []
         outlines: Dict[str, Outline] = {}
+        edges = {cell.get("id") for cell in cells if cell.get("edge") == "1"}
         for cell in cells:
             result = self.shape_reader.read(cell, xml) if cell.get("vertex") == "1" else None
             if result:
                 shape, outline = result
-                if shape:
+                if shape and not (cell.get("parent") in edges and is_label(cell)):
                     caption = self.shape_reader.read_caption(shape, outline)
                     items.append((cell, [shape, caption] if caption else [shape]))
                 if cell.get("id"):

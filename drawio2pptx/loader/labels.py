@@ -184,6 +184,18 @@ def build_label(
     return label
 
 
+def shrink_to_text(label: Label, align: str, size: Tuple[float, float]) -> Label:
+    """Return a label whose box is as large as its text and at the same place, even if there was no space for it."""
+    top, left, bottom, right = label.insets
+    w, h = label.w - left - right if label.word_wrap else size[0], size[1]
+    x_share = {"left": 0.0, "right": 1.0}.get(align, 0.5)
+    y_share = {"top": 0.0, "bottom": 1.0}.get(label.vertical_align, 0.5)
+    return place_images(replace(
+        label, x=label.x + left + (label.w - left - right - w) * x_share,
+        y=label.y + top + (label.h - top - bottom - h) * y_share, w=w, h=h, insets=(0.0, 0.0, 0.0, 0.0),
+    ))
+
+
 def fit_label(label: Label, style: Mapping[str, str]) -> Label:
     """Adjust a label whose format is complete to how PowerPoint aligns text."""
     if label.vertical or style.get("overflow") in ("fill", "width"):

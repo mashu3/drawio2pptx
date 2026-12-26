@@ -2,19 +2,19 @@
 import type { StyleValues } from "../data/shapes";
 import { attribute, findAll, findChildren, findFirst } from "../dom";
 import { anchorPoint, perimeterPoint, type Outline } from "../geom/perimeter";
-import { distance, labelNormal, pointAlong, type Point } from "../geom/polyline";
-import type { Rect } from "../geom/rect";
+import { distance, labelPoint, type Point } from "../geom/polyline";
+import { Rect } from "../geom/rect";
 import {
   elbowBends, End, isometricBends, loopBends, messageBends, orthogonalBends, relationBends, segmentBends, tidy,
   waypointBends,
 } from "../geom/routing";
 import {
-  Arrow, ConnectorElement, create, GroupElement, Label, TextElement, type Element as ModelElement, type Insets,
+  Arrow, ConnectorElement, create, GroupElement, Label, TextElement, type Element as ModelElement,
 } from "../model/model";
 import { parseNumber } from "../numbers";
 import { parseColor } from "./color";
 import { getParentPosition, readPosition } from "./geometry";
-import { getMargins } from "./labels";
+import { getLabelSide, getMargins, shrinkToText } from "./labels";
 import { CellStyle } from "./style";
 import { estimateTextSize, formatLabel, placeHtml, readText } from "./text";
 import { widen } from "./wide_connectors";
@@ -22,13 +22,9 @@ import { widen } from "./wide_connectors";
 /** How far (px) a loose end may be from a shape and still be attached to it. */
 const ATTACH_DISTANCE = 30;
 
-/** Space (px) between a shape and a label that would overlap it. */
-const LABEL_GAP = 5;
-
 type Outlines = Map<string | null, Outline>;
 /** Cells of tables are a group. */
 type LabelElement = TextElement | GroupElement;
-type LabelEnd = "start" | "end" | null;
 
 /** Return the waypoints of an edge and the points where its loose ends are, in page coordinates. */
 function readPoints(cell: Element, page: Element): { waypoints: Point[]; source: Point | null; target: Point | null } {
@@ -78,40 +74,36 @@ function getJettySize(style: StyleValues, end: "source" | "target", marker: "sta
   return arrowSize === null ? 10 : Math.max(2, Math.ceil((arrowSize + 10) / 10)) * 10;
 }
 
-/** Move a label that overlaps a shape beside or below it. */
-function moveLabelOffShape(x: number, y: number, w: number, h: number, shape: Rect, pushToRight: boolean): Point {
-  const [right, bottom] = [x + w, y + h];
-  if (shape.contains(x, y) || shape.contains(right, bottom)) {
-    return [pushToRight ? shape.right + LABEL_GAP : shape.x - w - LABEL_GAP, y];
-  }
-  const coversCorner = x <= shape.x && shape.x <= right && y <= shape.y && shape.y <= bottom;
-  return coversCorner ? [x, shape.bottom + LABEL_GAP] : [x, y];
+/** Whether a cell in a connector is a label. Other cells with a size are shapes. */
+export function isLabel(cell: Element): boolean {
+  const geometry = findFirst(cell, "mxGeometry");
+  const hasSize = readPosition(geometry, "width") > 0 && readPosition(geometry, "height") > 0;
+  return !hasSize || attribute(cell, "style").includes("edgeLabel") || attribute(cell, "connectable") === "0";
 }
 
-/** Whether a label belongs to the start or the end of its connector, or null for the middle. */
-function getLabelEnd(cell: Element, align: string | undefined): LabelEnd {
+/**
+ * Where the label of a connector goes, which is just a point unless it is a cell with a size of its own.
+ *
+ * The origin is the position of the parent of the connector.
+ */
+function getLabelArea(cell: Element, points: Point[], origin: Point): Rect {
   const geometry = findFirst(cell, "mxGeometry");
-  if (!geometry || attribute(geometry, "relative") !== "1") return null;
-  const position = readPosition(geometry, "x");
-  if (align === "left" && position <= -0.5) return "start";
-  return align === "right" && position >= 0.5 ? "end" : null;
-}
-
-/** The point of a connector that a label is placed at, including the offset of the label. */
-function getLabelAnchor(cell: Element, points: Point[], orthogonal: boolean, end: LabelEnd): Point {
-  const geometry = findFirst(cell, "mxGeometry");
-  const [x, y] = [readPosition(geometry, "x"), readPosition(geometry, "y")];
   const offset = geometry && findChildren(geometry, "mxPoint", "offset")[0];
-  const isRelative = geometry !== null && attribute(geometry, "relative") === "1";
-  let fraction = end === "start" ? 0 : end === "end" ? 1 : 0.5;
-  // -1 is the source, 0 the middle and 1 the target
-  if (isRelative && end === null) fraction += x >= -1 && x <= 1 ? x / 2 : x;
-  const [base, vector] = pointAlong(points, fraction);
-  const normal = labelNormal(vector, orthogonal);
-  const anchor: Point = [
-    base[0] + normal[0] * y + readPosition(offset, "x"), base[1] + normal[1] * y + readPosition(offset, "y"),
-  ];
-  return isRelative ? anchor : [anchor[0] + x, anchor[1] + y];
+  let [x, y] = [readPosition(geometry, "x"), readPosition(geometry, "y")];
+  const isLabelCell = attribute(cell, "vertex") === "1";
+  if (!geometry || attribute(geometry, "relative") === "1") {
+    [x, y] = labelPoint(points, x, y);
+  } else if (isLabelCell) {
+    [x, y] = [x + origin[0], y + origin[1]];
+  } else {
+    // draw.io ignores the position then
+    [x, y] = [0, 1].map((axis) => {
+      const values = points.map((point) => point[axis]);
+      return (Math.min(...values) + Math.max(...values)) / 2;
+    });
+  }
+  const [w, h] = isLabelCell ? [readPosition(geometry, "width"), readPosition(geometry, "height")] : [0, 0];
+  return new Rect(x + readPosition(offset, "x"), y + readPosition(offset, "y"), Math.max(w, 0), Math.max(h, 0));
 }
 
 /** Put connectors that end at another connector after it, because they depend on its path. */
@@ -254,62 +246,43 @@ export function readConnector(
     end_arrow: readArrow(values, "end", style.stroke, "classic"),
     style: style.build(page, style.fill),
   });
-  const labels = readLabels(cell, style, page, connector, orthogonal, outlines);
+  const labels = readLabels(cell, style, page, connector);
   return { points, elements: [...widen(connector, values.shape ?? "", values), ...labels] };
 }
 
 /** The label of the connector itself, and the ones that are cells of their own. */
-function readLabels(
-  cell: Element, style: CellStyle, page: Element, connector: ConnectorElement, orthogonal: boolean, outlines: Outlines,
-): LabelElement[] {
-  const { fontColor } = style;
-  const place = (item: Element, itemStyle: CellStyle, end: LabelEnd) => buildLabelText(
-    item, itemStyle, itemStyle.fontColor ?? fontColor, itemStyle.labelBackground,
-    getLabelAnchor(item, connector.points, orthogonal, end),
-  );
-  const labels = [place(cell, style, getLabelEnd(cell, style.values.align))];
-  for (const child of connector.id ? findAll(page, "mxCell") : []) {
-    if (child.getAttribute("parent") !== connector.id || attribute(child, "vertex") !== "1") continue;
-    if (!attribute(child, "style").includes("edgeLabel") && attribute(child, "connectable") !== "0") continue;
-    const childStyle = new CellStyle(child);
-    const { values } = childStyle;
-    const end = getLabelEnd(child, values.align);
-    const text = place(child, childStyle, end);
-    if (!text) continue;
-    if (text.type === "group") {
-      labels.push(text);
-      continue;
-    }
-    const { w, h } = text.label;
-    if (end === "start") text.x += w / 2;
-    if (end === "end") text.x -= w / 2;
-    if (values.verticalAlign === "top" || values.verticalAlign === "bottom") text.y -= h / 2; // above the line
-    const shape = end && outlines.get(end === "start" ? connector.source_id : connector.target_id);
-    if (shape && !shape.line.length) {
-      [text.x, text.y] = moveLabelOffShape(text.x, text.y, w, h, shape.area, end === "start");
-    }
-    labels.push(text);
-  }
-  return labels.filter((label) => label !== null);
+function readLabels(cell: Element, style: CellStyle, page: Element, connector: ConnectorElement): LabelElement[] {
+  const origin = getParentPosition(cell.getAttribute("parent"), page);
+  const cells = connector.id === null || connector.id === "" ? [] : findAll(page, "mxCell").filter((child) =>
+    child.getAttribute("parent") === connector.id && attribute(child, "vertex") === "1" && isLabel(child));
+  return [cell, ...cells]
+    .map((item) => buildLabelText(item, style.fontColor, getLabelArea(item, connector.points, origin)))
+    .filter((label) => label !== null);
 }
 
-/** The text of a cell, centered on a point. */
-function buildLabelText(
-  cell: Element, style: CellStyle, color: string | null, background: string | null, [x, y]: Point,
-): LabelElement | null {
+/** The text of a cell. Without a size, the area is a point that the text is next to or around. */
+function buildLabelText(cell: Element, defaultColor: string | null, area: Rect): LabelElement | null {
+  const style = new CellStyle(cell);
+  const { values } = style;
   const value = attribute(cell, "value");
+  const color = style.fontColor ?? defaultColor;
   const paragraphs = value.trim() ? readText(value, color, style.text) : [];
   if (!paragraphs.length) return null;
-  const [w, h] = estimateTextSize(paragraphs);
-  const verticalAlign = (style.values.verticalAlign ?? "").toLowerCase();
-  const label = formatLabel(create(Label, {
-    paragraphs, w, h, word_wrap: false, background, inside: false,
-    insets: ["Top", "Left", "Bottom", "Right"].map((side) => style.number(`spacing${side}`, 0)) as Insets,
+  const [align, verticalAlign] = [values.align, values.verticalAlign].map((name) => (name ?? "").toLowerCase());
+  const [sideX, sideY] = getLabelSide(values, false);
+  const { x, y, w, h } = area;
+  const label = create(Label, {
+    paragraphs, x: sideX * w, y: sideY * h, w, h, inside: false, word_wrap: w > 0 && style.wordWrap,
+    background: style.labelBackground, vertical: values.horizontal === "0",
     vertical_align: verticalAlign === "top" || verticalAlign === "bottom" ? verticalAlign : "middle",
-  }), value, style);
-  const insets = getMargins(style.values, (style.values.align ?? "").toLowerCase(), label.vertical_align);
-  const area = create(Label, { ...label, w: 0, h: 0, insets, vertical: style.values.horizontal === "0" });
-  const elements = placeHtml(area, value, style, color).map((text) => create(TextElement, { x, y, label: text }));
-  if (elements.length) return elements.length === 1 ? elements[0] : create(GroupElement, { elements });
-  return create(TextElement, { x: x - w / 2, y: y - h / 2, label });
+  });
+  label.insets = getMargins(values, align, label.vertical_align);
+  const formatted = formatLabel(label, value, style);
+  let texts = placeHtml(formatted, value, style, color);
+  if (!texts.length) {
+    formatted.vertical = false;
+    texts = [shrinkToText(formatted, align, estimateTextSize(paragraphs))];
+  }
+  const elements = texts.map((text) => create(TextElement, { x, y, label: text }));
+  return elements.length === 1 ? elements[0] : create(GroupElement, { elements });
 }

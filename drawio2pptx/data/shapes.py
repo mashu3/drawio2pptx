@@ -110,7 +110,7 @@ NAMED_STYLES: Dict[str, Dict[str, str]] = {
         "align": "left", "verticalAlign": "middle", "spacingLeft": "52", "fontStyle": "1",
         "imageWidth": "42", "imageHeight": "42", "rounded": "1",
     },
-    "edgeLabel": {"fontSize": "11", "labelBackgroundColor": "default"},
+    "edgeLabel": {"align": "left", "verticalAlign": "top", "fontSize": "11", "labelBackgroundColor": "default"},
     "swimlane": {"fontStyle": "1"},
 }
 # What the style of a connector has if it does not say something else

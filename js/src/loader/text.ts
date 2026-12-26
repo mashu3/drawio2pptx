@@ -99,9 +99,9 @@ export function placeHtml(
   const { values } = style;
   const [base, text, align] = readSource(source, fontColor, values);
   const isVertical = label.direction.startsWith("vertical");
-  // PowerPoint has no lines around text, and those of the text box would be around the whole shape
-  const hasFrame = label.border !== null && values.html === "1" && (label.vertical || isVertical);
-  if (!NEEDS_LAYOUT.test(text) && !hasFrame) return [];
+  // Other text gets a box of its size only if its lines run from left to right
+  const needsBox = (label.border !== null || !label.w) && (label.vertical || isVertical);
+  if (!NEEDS_LAYOUT.test(text) && !needsBox) return [];
   const [top, left, bottom, right] = label.insets;
   const [w, h] = [label.w - left - right, label.h - top - bottom];
   const { background, border, border_width, opacity, shadow } = label;

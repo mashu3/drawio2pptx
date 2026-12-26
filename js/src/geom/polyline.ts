@@ -41,13 +41,21 @@ export function pointAlong(points: Point[], fraction: number): [point: Point, ve
   return [end, [end[0] - start[0], end[1] - start[1]]];
 }
 
-/** The direction in which draw.io moves a label away from a segment. */
-export function labelNormal([dx, dy]: Point, orthogonal: boolean): Point {
-  const length = Math.hypot(dx, dy);
-  if (length <= 1e-6) return [0, 1];
-  if (!orthogonal) return [-dy / length, dx / length];
-  if (Math.abs(dx) >= Math.abs(dy)) return dx >= 0 ? [0, -1] : [0, 1];
-  return dy >= 0 ? [1, 0] : [-1, 0];
+/**
+ * Where the label of a connector is, as draw.io calculates it.
+ *
+ * The position is the one along the path: -1 is its start, 0 the middle and 1 its end. The offset is the distance
+ * from the path. It is above lines that run to the right.
+ */
+export function labelPoint(points: Point[], position: number, offset: number): Point {
+  const lengths = segmentLengths(points);
+  const along = Math.floor((position / 2 + 0.5) * sum(lengths) + 0.5);
+  let [index, before] = [0, 0];
+  while (index < lengths.length - 1 && along >= Math.floor(before + lengths[index] + 0.5)) before += lengths[index++];
+  const [start, end, length] = [points[index], points[index + 1], lengths[index]];
+  if (!length) return start;
+  const [dx, dy] = [(end[0] - start[0]) / length, (end[1] - start[1]) / length];
+  return [start[0] + dx * (along - before) + dy * offset, start[1] + dy * (along - before) - dx * offset];
 }
 
 /** The point halfway along a path. draw.io rounds its distance from the start to whole pixels. */

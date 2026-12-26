@@ -10,7 +10,7 @@ import { create, GroupElement, Page, Picture, ShapeElement, type Element as Mode
 import { StencilLibrary } from "../stencil/library";
 import { fitPage } from "./bounds";
 import { parseColor } from "./color";
-import { readConnector, sortConnectors } from "./connectors";
+import { isLabel, readConnector, sortConnectors } from "./connectors";
 import { markFormulas } from "./formulas";
 import { extractPageSize, getDrawOrder } from "./geometry";
 import { groupElements } from "./groups";
@@ -67,11 +67,12 @@ async function readElements(xml: Element, reader: ShapeReader, logger: Conversio
 
   // Shapes come first, because connectors depend on them
   const outlines = new Map<string | null, Outline>();
+  const edges = new Set(cells.filter((item) => attribute(item, "edge") === "1").map((item) => item.getAttribute("id")));
   for (const cell of cells) {
     const id = cell.getAttribute("id");
     const result = attribute(cell, "vertex") === "1" ? await reader.read(cell, xml) : null;
     if (!result) continue;
-    add(cell, result.elements);
+    if (!edges.has(cell.getAttribute("parent")) || !isLabel(cell)) add(cell, result.elements);
     if (id) outlines.set(id, result.outline);
   }
   const lines = new Map<Element, [values: StyleValues, path: Point[]]>();

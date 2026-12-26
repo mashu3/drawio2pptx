@@ -22,17 +22,25 @@ def point_along(points: Sequence[Point], fraction: float) -> Tuple[Point, Point]
     return end, (end[0] - start[0], end[1] - start[1])
 
 
-def label_normal(vector: Point, orthogonal: bool) -> Point:
-    """The direction in which draw.io moves a label away from a segment."""
-    dx, dy = vector
-    length = math.hypot(dx, dy)
-    if length <= 1e-6:
-        return (0.0, 1.0)
-    if not orthogonal:
-        return (-dy / length, dx / length)
-    if abs(dx) >= abs(dy):
-        return (0.0, -1.0) if dx >= 0 else (0.0, 1.0)
-    return (1.0, 0.0) if dy >= 0 else (-1.0, 0.0)
+def label_point(points: Sequence[Point], position: float, distance: float) -> Point:
+    """
+    Where the label of a connector is, as draw.io calculates it.
+
+    Args:
+        position: Along the path: -1 is its start, 0 the middle and 1 its end
+        distance: From the path. It is above lines that run to the right
+    """
+    segments = [(start, end, math.dist(start, end)) for start, end in zip(points, points[1:])]
+    along = math.floor((position / 2 + 0.5) * sum(length for *_, length in segments) + 0.5)
+    before = 0.0
+    for index, (start, end, length) in enumerate(segments):
+        if along < math.floor(before + length + 0.5) or index == len(segments) - 1:
+            break
+        before += length
+    if not length:
+        return start
+    dx, dy = (end[0] - start[0]) / length, (end[1] - start[1]) / length
+    return start[0] + dx * (along - before) + dy * distance, start[1] + dy * (along - before) - dx * distance
 
 
 def middle_of(points: Sequence[Point]) -> Point:

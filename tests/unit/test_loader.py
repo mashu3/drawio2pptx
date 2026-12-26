@@ -13,10 +13,10 @@ import pytest
 from lxml import etree as ET
 
 from drawio2pptx.geom.perimeter import Outline, Rect
-from drawio2pptx.geom.polyline import label_normal, point_along
+from drawio2pptx.geom.polyline import label_point, point_along
 from drawio2pptx.loader import DrawIOLoader
 from drawio2pptx.loader.color import ColorParser
-from drawio2pptx.loader.connectors import _get_label_end, _move_label_off_shape, read_connector_points
+from drawio2pptx.loader.connectors import read_connector_points
 from drawio2pptx.loader.geometry import extract_page_size, get_draw_order, parse_geometry
 from drawio2pptx.loader.pages import read_pages
 from drawio2pptx.loader.shapes import build_transform
@@ -496,18 +496,6 @@ def test_extract_connector_keeps_floating_source_target_points() -> None:
 
 
 # ---- DrawIOLoader edge labels ----
-def test_get_label_end() -> None:
-    """A label can belong to one end of its connector."""
-    cell = ET.Element("mxCell")
-    geo = ET.SubElement(cell, "mxGeometry")
-    geo.set("relative", "1")
-    geo.set("x", "-0.8")
-    assert _get_label_end(cell, "left") == "start"
-    geo.set("x", "0.8")
-    assert _get_label_end(cell, "right") == "end"
-    assert _get_label_end(cell, "") is None
-
-
 # ---- StyleExtractor helpers ----
 def test_style_extractor_get_attr_or_style_value() -> None:
     """_get_attr_or_style_value returns attribute or value from style string."""
@@ -548,16 +536,22 @@ def test_point_along() -> None:
     assert point_along(points, 1.0)[0] == (10.0, 10.0)
 
 
-def test_label_normal() -> None:
-    assert label_normal((1.0, 0.0), orthogonal=True) == (0.0, -1.0)
-    assert label_normal((0.0, 1.0), orthogonal=True) == (1.0, 0.0)
-    assert label_normal((3.0, 4.0), orthogonal=False) == pytest.approx((-0.8, 0.6))
+@pytest.mark.parametrize("position, distance, expected", [
+    (0, 0, (100, 0)), (-1, 0, (0, 0)), (1, 0, (100, 100)),
+    (-0.5, 10, (50, -10)),  # above a line that runs to the right
+    (0.5, 10, (110, 50)),  # on the right of one that runs down
+    (-1.2, 0, (-20, 0)), (1.2, 0, (100, 120)),  # beyond the ends
+])
+def test_label_point(position, distance, expected) -> None:
+    assert label_point([(0.0, 0.0), (100.0, 0.0), (100.0, 100.0)], position, distance) == expected
 
 
-def test_label_moves_off_a_shape() -> None:
-    shape = Rect(100.0, 100.0, 50.0, 30.0)
-    assert _move_label_off_shape(110.0, 105.0, 20.0, 10.0, shape, push_to_right=True)[0] == 155.0
-    assert _move_label_off_shape(80.0, 105.0, 40.0, 10.0, shape, push_to_right=False)[0] == 55.0
+def test_label_point_of_a_sloping_line() -> None:
+    assert label_point([(0.0, 0.0), (30.0, 40.0)], 0, 10) == pytest.approx((15 + 8, 20 - 6))
+
+
+def test_label_point_of_a_connector_without_length() -> None:
+    assert label_point([(5.0, 5.0), (5.0, 5.0)], 0, 10) == (5, 5)
 
 
 # ---- new lines in labels ----

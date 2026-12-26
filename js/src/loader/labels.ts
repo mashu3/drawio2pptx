@@ -24,7 +24,7 @@ function readVerticalAlign(style: StyleValues): VerticalAlign {
  *
  * A label next to the shape gets an area as large as the shape itself, on that side.
  */
-function getLabelSide(style: StyleValues, isImage: boolean): [number, number] {
+export function getLabelSide(style: StyleValues, isImage: boolean): [number, number] {
   const sideways = (style.labelPosition ?? "").toLowerCase();
   const upright = (style.verticalLabelPosition ?? "").toLowerCase();
   const x = sideways === "left" ? -1 : sideways === "right" ? 1 : 0;
@@ -175,6 +175,18 @@ export function buildLabel(
     placeInside(label, shapeType, style, align);
   }
   return label;
+}
+
+/** Return a label whose box is as large as its text and at the same place, even if there was no space for it. */
+export function shrinkToText(label: Label, align: string, [textW, h]: [w: number, h: number]): Label {
+  const [top, left, bottom, right] = label.insets;
+  const w = label.word_wrap ? label.w - left - right : textW;
+  const xShare = align === "left" ? 0 : align === "right" ? 1 : 0.5;
+  const yShare = label.vertical_align === "top" ? 0 : label.vertical_align === "bottom" ? 1 : 0.5;
+  return placeImages(create(Label, {
+    ...label, w, h, insets: [0, 0, 0, 0], x: label.x + left + (label.w - left - right - w) * xShare,
+    y: label.y + top + (label.h - top - bottom - h) * yShare,
+  }));
 }
 
 /** Adjust a label whose format is complete to how PowerPoint aligns text. */

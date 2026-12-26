@@ -155,9 +155,9 @@ class TextReader:
         base, text, align = self._read_label(cell.get("value", ""), font_color, style_str)
         values = self.style_extractor.extract_style_values(style_str)
         is_vertical = label.direction.startswith("vertical")
-        # PowerPoint has no lines around text, and those of the text box would be around the whole shape
-        has_frame = label.border and values.get("html") == "1" and (label.vertical or is_vertical)
-        if not _NEEDS_LAYOUT.search(text) and not has_frame:
+        # Other text gets a box of its size only if its lines run from left to right
+        needs_box = (label.border or not label.w) and (label.vertical or is_vertical)
+        if not _NEEDS_LAYOUT.search(text) and not needs_box:
             return []
         overflow = values.get("overflow")
         top, left, bottom, right = label.insets

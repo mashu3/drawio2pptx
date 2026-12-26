@@ -145,6 +145,54 @@
         <mxCell id="k5l" value="child" style="html=1;" vertex="1" connectable="0" parent="k5">
           <mxGeometry relative="1" as="geometry"></mxGeometry>
         </mxCell>
+        <mxCell id="p0" value="above" style="html=1;align=left;verticalAlign=bottom;spacingLeft=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="780" as="sourcePoint"/>
+            <mxPoint x="240" y="780" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1" value="off the line" style="html=1;" edge="1" parent="1">
+          <mxGeometry x="0.2" y="20" relative="1" as="geometry">
+            <mxPoint x="300" y="740" as="sourcePoint"/>
+            <mxPoint x="460" y="820" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2" value="not relative" style="html=1;" edge="1" parent="1">
+          <mxGeometry x="300" y="40" width="50" height="50" as="geometry">
+            <mxPoint x="520" y="740" as="sourcePoint"/>
+            <mxPoint x="680" y="820" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3" value="turned" style="html=1;horizontal=0;align=left;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="740" as="sourcePoint"/>
+            <mxPoint x="740" y="840" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4" value="" style="html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="880" as="sourcePoint"/>
+            <mxPoint x="340" y="880" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4a" value="start" style="edgeLabel;html=1;align=left;verticalAlign=middle;" vertex="1" connectable="0" parent="p4">
+          <mxGeometry x="-0.9" y="-12" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4b" value="end" style="edgeLabel;html=1;align=right;verticalAlign=top;" vertex="1" connectable="0" parent="p4">
+          <mxGeometry x="0.9" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4c" value="text" style="text;html=1;align=center;verticalAlign=middle;" vertex="1" parent="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p5" value="" style="html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="880" as="sourcePoint"/>
+            <mxPoint x="720" y="880" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p5a" value="has a size and wraps" style="edgeLabel;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" connectable="0" parent="p5">
+          <mxGeometry x="-0.5" width="70" height="40" relative="1" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

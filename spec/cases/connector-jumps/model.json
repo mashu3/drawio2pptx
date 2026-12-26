@@ -518,10 +518,12 @@
         },
         {
           "type": "text",
-          "x": 627.7,
-          "y": 307.3,
+          "x": 648.0,
+          "y": 315.0,
           "label": {
             "paragraphs": [{"runs": [{"text": "Label", "font_family": "Helvetica", "font_size": 11.0}]}],
+            "x": -19.8,
+            "y": -7.7,
             "w": 39.6,
             "h": 15.4,
             "inside": false,
