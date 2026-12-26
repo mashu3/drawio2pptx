@@ -117,8 +117,11 @@ class PPTXWriter:
                 if element.id:
                     box.name = f"drawio2pptx:text:{element.id}"
                 self.shape_writer.add_label_images(slide.shapes, element.label, element)
-            if isinstance(element, (ShapeElement, TextElement)) and has_images(element.label) and len(tree) > count + 1:
-                self._add_group(slide, "label-group", element.id, tree[count:])  # Images move with their text
+            # Images move with their text, and the texts of a drawing with the shape
+            has_parts = isinstance(element, ShapeElement) and bool(element.texts)
+            has_parts |= isinstance(element, (ShapeElement, TextElement)) and has_images(element.label)
+            if has_parts and len(tree) > count + 1:
+                self._add_group(slide, "label-group", element.id, tree[count:])
             nodes = tree[count:]
             if element.description and nodes:
                 next(nodes[0].iter(p("cNvPr"))).set("descr", element.description)

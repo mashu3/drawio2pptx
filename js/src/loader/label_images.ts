@@ -154,6 +154,30 @@ function wrap(paragraph: TextParagraph, space: number): Line[] {
   return lines;
 }
 
+/** The width that a text needs at least (px). */
+export function longestWord(paragraphs: TextParagraph[]): number {
+  return Math.max(0, ...paragraphs.flatMap((paragraph) => {
+    const indent = paragraph.indent + LIST_INDENT * paragraph.list_level;
+    return splitWords(paragraph).filter(({ isSpace }) => !isSpace).map(({ parts }) =>
+      parts.reduce((width, part) => width + part.width, indent));
+  }));
+}
+
+/** The size (px) of a text that wraps at the given width. */
+export function measureText(paragraphs: TextParagraph[], width = Infinity): [width: number, height: number] {
+  let [longest, height] = [0, 0];
+  for (const [index, paragraph] of paragraphs.entries()) {
+    const indent = paragraph.indent + LIST_INDENT * paragraph.list_level;
+    for (const line of wrap(paragraph, Math.max(width - indent, 1))) {
+      longest = Math.max(longest, indent + line.width);
+      height += line.height;
+    }
+    if (index) height += paragraph.space_before_pt / 0.75;
+    if (index < paragraphs.length - 1) height += (paragraph.space_after_pt ?? 0) / 0.75;
+  }
+  return [longest, height];
+}
+
 /** Put the images of a label on the spaces for them. Call it whenever the box of the label has changed. */
 export function placeImages(label: Label): Label {
   if (!label.paragraphs.some(({ runs }) => runs.some(({ image }) => image))) return label;

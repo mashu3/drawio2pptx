@@ -7,14 +7,16 @@ import { Rect } from "../geom/rect";
 import { normalizeImagePath } from "../media/image_utils";
 import {
   create, Header, Label, Picture, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
+  type Insets,
 } from "../model/model";
 import { findCell, getAbsolutePosition, parseGeometry } from "./geometry";
 import { parseColor } from "./color";
 import { glossyParts, needsParts, swimlaneParts } from "./frames";
+import { placeImages } from "./label_images";
 import { buildLabel } from "./labels";
 import type { ShapeResolver } from "./resolver";
 import { CellStyle, parseStyle } from "./style";
-import { estimateTextSize, formatLabel, readText } from "./text";
+import { estimateTextSize, formatLabel, placeHtml, readText } from "./text";
 
 /** Where a line may break: at white space, and next to any Chinese, Japanese or Korean character. */
 const LINE_BREAK = /[\s\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\u{20000}-\u{3ffff}]/u;
@@ -108,7 +110,7 @@ export class ShapeReader {
     ) {
       shape.parts = glossyParts(shape.preset, values, w, h, strokeWidth);
     }
-    shape.label = readLabel(cell, style, shape, shapeType, isImage);
+    addLabel(cell, style, shape, shapeType, isImage);
     if (isImage) {
       // Behind the image
       shape.style.fill = parseColor(values.imageBackground);
@@ -128,16 +130,35 @@ export class ShapeReader {
   }
 }
 
-function readLabel(
+function addLabel(
   cell: Element, style: CellStyle, shape: ShapeElement, shapeType: string, isImage: boolean,
-): Label | null {
-  const paragraphs = readText(attribute(cell, "value"), style.fontColor, style.text);
-  if (!paragraphs.length) return null;
+): void {
+  const source = attribute(cell, "value");
+  const paragraphs = readText(source, style.fontColor, style.text);
+  if (!paragraphs.length) return;
   // A label of single words stays on one line, because PowerPoint would break within a long word
   const wordWrap = style.wordWrap && paragraphs.some(({ runs }) => LINE_BREAK.test(runs.map((run) => run.text).join("")));
-  return formatLabel(buildLabel(
-    paragraphs, shapeType, style.values, shape.w, shape.h, isImage, wordWrap, style.labelBackground,
-  ), style);
+  const { w, h } = shape;
+  shape.label = formatLabel(
+    buildLabel(paragraphs, shapeType, style.values, w, h, isImage, wordWrap, style.labelBackground), style,
+  );
+  const texts = placeHtml(shape.label, source, style);
+  const [text] = texts;
+  if (shape.label.inside && texts.length === 1 && !text.fill && !text.border) {
+    // A single text stays in the shape
+    const space = [text.y, text.x, h - text.y - text.h, w - text.x - text.w];
+    const insets = text.insets.map((inset, index) => inset + space[index]) as Insets;
+    shape.label = placeImages(create(Label, { ...text, x: 0, y: 0, w, h, insets, inside: true }));
+  } else if (texts.length) {
+    // Texts of a drawing are mirrored with it, but labels are not
+    const { flip_h, flip_v } = shape.transform;
+    for (const item of texts) {
+      if (flip_h) item.x = w - item.x - item.w;
+      if (flip_v) item.y = h - item.y - item.h;
+    }
+    shape.texts = [...shape.texts, ...texts];
+    shape.label = null;
+  }
 }
 
 /** The name that is part of a Kubernetes icon. */

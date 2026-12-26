@@ -114,10 +114,10 @@ async function addElements(
       addTextBox(slide, name, element.label, element.x, element.y, config);
       await shapeWriter.addLabelImages(slide, element.label, element);
     }
+    // Images move with their text, and the texts of a drawing with the shape
     const isText = element.type === "shape" || element.type === "text";
-    if (isText && hasImages(element.label) && slide.nodes.length > count + 1) {
-      addGroup(slide, "label-group", element.id, count); // Images move with their text
-    }
+    const hasParts = (element.type === "shape" && element.texts.length > 0) || (isText && hasImages(element.label));
+    if (hasParts && slide.nodes.length > count + 1) addGroup(slide, "label-group", element.id, count);
     const nodes = slide.nodes.slice(count);
     if (element.description && nodes.length) {
       descendants(nodes[0]).find(({ name }) => name === "p:cNvPr")!.attributes.descr = element.description;

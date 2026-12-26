@@ -132,6 +132,7 @@
         "shrink": {"type": "boolean", "default": false},
         "vertical": {"type": "boolean", "default": false},
         "background": {"type": "string"},
+        "fill": {"type": "string"},
         "border": {"type": "string"},
         "border_width": {"type": "number", "default": 1.0},
         "opacity": {"type": "number", "default": 1.0},

@@ -16,10 +16,13 @@ from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..logger import ConversionLogger
 from ..model.intermediate import Label, TextParagraph, TextRun
 from .formulas import read_formulas
+from .html_tables import lay_out_html
 from .html_text import html_to_paragraphs
 from .label_images import place_images, reserve_space
 from .style import StyleExtractor
 
+# Tables, and margins on the right
+_NEEDS_LAYOUT = re.compile(r"<table|margin-right\s*:\s*[1-9.]|margin\s*:\s*[^\s;\"']+\s+[1-9.]", re.IGNORECASE)
 # A letter of a script that is written from left to right or, for Hebrew and Arabic, from right to left
 _LETTER = re.compile("[A-Za-z\u0590-\u08ff]")
 
@@ -70,6 +73,19 @@ def get_direction(name: str, paragraphs: List[TextParagraph]) -> str:
     return name if name in ("rtl", "vertical-rl", "vertical-lr") else "ltr"
 
 
+def _apply_defaults(paragraphs: List[TextParagraph], base: TextRun) -> List[TextParagraph]:
+    """Use the format of a cell for what its HTML does not set."""
+    for run in (run for paragraph in paragraphs for run in paragraph.runs):
+        run.font_family = run.font_family or base.font_family
+        run.font_size = base.font_size if run.font_size is None else run.font_size
+        run.font_color = run.font_color or base.font_color
+        run.bold = run.bold or base.bold
+        run.italic = run.italic or base.italic
+        run.underline = run.underline or base.underline
+        run.strike = run.strike or base.strike
+    return paragraphs
+
+
 class TextReader:
     """Turns labels into paragraphs."""
 
@@ -79,9 +95,29 @@ class TextReader:
 
     def extract_text(self, text_raw: str, font_color: Optional[str], style_str: str) -> List[TextParagraph]:
         """Convert the label of a cell to paragraphs."""
+        base, text, align = self._read_label(text_raw, font_color, style_str)
+        paragraphs: List[TextParagraph] = []
+        if "<" in text and ">" in text:
+            try:
+                paragraphs = self._extract_text_from_html(self._parse_html(text, style_str), base, align)
+                if not paragraphs:
+                    text = lxml_html.fromstring(f"<div>{text}</div>").text_content()
+            except Exception as e:
+                if self.logger:
+                    self.logger.debug(f"Failed to parse HTML text: {e}")
+        if not paragraphs and text:
+            # One paragraph per line: PowerPoint ignores new line characters inside a run
+            paragraphs = [TextParagraph(runs=[replace(base, text=line)], align=align) for line in text.split("\n")]
+        return self._finish(paragraphs)
+
+    def _finish(self, paragraphs: List[TextParagraph]) -> List[TextParagraph]:
+        paragraphs = read_formulas(paragraphs, self.style_extractor.color_parser.parse)
+        reserve_space(paragraphs)
+        return paragraphs
+
+    def _read_label(self, text_raw: str, font_color: Optional[str], style_str: str) -> Tuple[TextRun, str, str]:
+        """The format of a label, its text or HTML, and its alignment."""
         extractor = self.style_extractor
-        if extractor.extract_style_value(style_str, "noLabel") == "1":
-            return []
         flags = extractor._parse_font_style(extractor.extract_style_value(style_str, "fontStyle"))
         base = TextRun(
             text="",
@@ -91,6 +127,8 @@ class TextReader:
             **flags,
         )
 
+        if extractor.extract_style_value(style_str, "noLabel") == "1":
+            text_raw = ""
         # Decode HTML entities. Labels without html=1 are plain text, where "&nbsp;" stays as typed.
         is_html = extractor.extract_style_value(style_str, "html") == "1"
         if is_html or "&lt;" in text_raw or "&gt;" in text_raw or "&amp;" in text_raw:
@@ -98,25 +136,43 @@ class TextReader:
         text = text_raw.replace("\r\n", "\n")
 
         align = (extractor.extract_style_value(style_str, "align") or "").lower()
-        align = align if align in ("left", "right") else "center"
-        paragraphs: List[TextParagraph] = []
-        if "<" in text and ">" in text:
-            try:
-                # draw.io shows new lines in HTML labels as line breaks unless nl2Br=0
-                breaks = extractor.extract_style_value(style_str, "nl2Br") != "0"
-                root = lxml_html.fromstring(f"<div>{text.replace(chr(10), '<br>') if breaks else text}</div>")
-                paragraphs = self._extract_text_from_html(root, base, align)
-                if not paragraphs:
-                    text = lxml_html.fromstring(f"<div>{text}</div>").text_content()
-            except Exception as e:
-                if self.logger:
-                    self.logger.debug(f"Failed to parse HTML text: {e}")
-        if not paragraphs and text:
-            # One paragraph per line: PowerPoint ignores new line characters inside a run
-            paragraphs = [TextParagraph(runs=[replace(base, text=line)], align=align) for line in text.split("\n")]
-        paragraphs = read_formulas(paragraphs, extractor.color_parser.parse)
-        reserve_space(paragraphs)
-        return paragraphs
+        return base, text, align if align in ("left", "right") else "center"
+
+    def _parse_html(self, text: str, style_str: str) -> ET.Element:
+        # draw.io shows new lines in HTML labels as line breaks unless nl2Br=0
+        if self.style_extractor.extract_style_value(style_str, "nl2Br") != "0":
+            text = text.replace("\n", "<br>")
+        return lxml_html.fromstring(f"<div>{text}</div>")
+
+    def place_html(self, label: Label, cell: ET.Element, font_color: Optional[str]) -> List[Label]:
+        """
+        Return the texts of a label in HTML that is more than lines of text, or nothing if there are only lines.
+
+        Args:
+            label: The label as a single text, which is where the texts go
+        """
+        style_str = cell.get("style", "")
+        base, text, align = self._read_label(cell.get("value", ""), font_color, style_str)
+        if not _NEEDS_LAYOUT.search(text) or label.vertical or label.direction != "ltr" or label.border:
+            return []
+        overflow = self.style_extractor.extract_style_value(style_str, "overflow")
+        top, left, bottom, right = label.insets
+        try:
+            texts = lay_out_html(
+                self._parse_html(text, style_str),
+                replace(base, bold=False, italic=False, underline=False, strike=False), align, label.vertical_align,
+                max(label.w - left - right, 1.0), max(label.h - top - bottom, 1.0),
+                self.style_extractor.extract_word_wrap(style_str), overflow in ("fill", "width"), overflow == "fill",
+                lambda paragraphs: self._finish(_apply_defaults(paragraphs, base)),
+            )
+        except Exception as e:
+            if self.logger:
+                self.logger.debug(f"Failed to place the content of a label: {e}")
+            return []
+        for item in texts:
+            item.x, item.y = item.x + label.x + left, item.y + label.y + top
+            item.background, item.opacity, item.shadow = label.background, label.opacity, label.shadow
+        return [place_images(item) for item in texts]
 
     def format_label(self, label: Label, cell: ET.Element) -> None:
         """Set what applies to the whole text of a cell."""
@@ -143,12 +199,4 @@ class TextReader:
         if html_text.startswith("<div>") and html_text.endswith("</div>"):
             html_text = html_text[5:-6]
         paragraphs = html_to_paragraphs(html_text, base.font_color, base.font_family, base.font_size, align)
-        for run in (run for paragraph in paragraphs for run in paragraph.runs):
-            run.font_family = run.font_family or base.font_family
-            run.font_size = base.font_size if run.font_size is None else run.font_size
-            run.font_color = run.font_color or base.font_color
-            run.bold = run.bold or base.bold
-            run.italic = run.italic or base.italic
-            run.underline = run.underline or base.underline
-            run.strike = run.strike or base.strike
-        return paragraphs
+        return _apply_defaults(paragraphs, base)

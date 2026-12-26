@@ -10,7 +10,7 @@ import { readImage, SPACE } from "./label_images";
 import { cssColor } from "./style";
 
 /** Elements that start and end a line, as in a browser. */
-const BLOCK_TAGS = new Set([
+export const BLOCK_TAGS = new Set([
   "p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "dl", "dt", "dd",
   "table", "tr", "blockquote", "pre", "hr", "center",
 ]);
@@ -29,7 +29,7 @@ const DEFAULT_FONT_SIZE = 12;
 const LINE_HEIGHT = 1.2;
 const QUOTE_INDENT = 40;
 
-const ALIGNMENTS: Record<string, TextParagraph["align"]> = {
+export const ALIGNMENTS: Record<string, TextParagraph["align"]> = {
   left: "left", start: "left", center: "center", right: "right", end: "right", justify: "justify",
 };
 
@@ -50,9 +50,9 @@ interface List {
   number: number;
 }
 
-type Css = Record<string, string | undefined>;
+export type Css = Record<string, string | undefined>;
 
-function parseCss(text: string): Css {
+export function parseCss(text: string): Css {
   const entries = text.split(";").filter((part) => part.includes(":")).map((part) => {
     const colon = part.indexOf(":");
     return [part.slice(0, colon).trim().toLowerCase(), part.slice(colon + 1).replaceAll("!important", "").trim()];
@@ -61,14 +61,14 @@ function parseCss(text: string): Css {
 }
 
 /** A CSS length in px, or null if there is none. */
-function parseLength(text: string | undefined, fontSize: number): number | null {
+export function parseLength(text: string | undefined, fontSize: number): number | null {
   const match = LENGTH.exec((text ?? "").trim().toLowerCase());
   if (!match || match[2] === "%") return null;
   return Number(match[1]) * (lookup({ pt: 4 / 3, em: fontSize, rem: 16 }, match[2] ?? "") ?? 1);
 }
 
 /** The margin at a side, or null if it is not set. */
-function getMargin(css: Css, side: "top" | "right" | "bottom" | "left", fontSize: number): number | null {
+export function getMargin(css: Css, side: "top" | "right" | "bottom" | "left", fontSize: number): number | null {
   const values = (css.margin ?? "").split(/\s+/).filter(Boolean);
   const index = ["top", "right", "bottom", "left"].indexOf(side);
   // Browsers use the opposite side, or the first one, for what is left out
@@ -77,7 +77,7 @@ function getMargin(css: Css, side: "top" | "right" | "bottom" | "left", fontSize
 }
 
 /** The CSS line height, relative to the one that draw.io uses. */
-function getLineSpacing(text: string | undefined, fontSize: number): number | null {
+export function getLineSpacing(text: string | undefined, fontSize: number): number | null {
   const match = LENGTH.exec((text ?? "").trim().toLowerCase());
   if (!match || Number(match[1]) <= 0) return null;
   let value = Number(match[1]);
@@ -107,7 +107,7 @@ function parseFontSize(text: string, parentSize: number | null): number | null {
 }
 
 /** Collects the text of an HTML fragment line by line, in document order. */
-class ParagraphBuilder {
+export class ParagraphBuilder {
   readonly paragraphs: TextParagraph[] = [];
   private runs: TextRun[] = [];
   private readonly lists: List[] = []; // Open <ul> and <ol> elements, outermost first
@@ -117,8 +117,8 @@ class ParagraphBuilder {
   private letterCase: string | undefined; // text-transform
   private spaceBefore = 0;
 
-  constructor(private readonly base: TextRun, align: TextParagraph["align"]) {
-    this.block = create(TextParagraph, { align });
+  constructor(private readonly base: TextRun, block = create(TextParagraph, {})) {
+    this.block = block;
   }
 
   private addText(text: string, style: TextRun): void {
@@ -199,8 +199,8 @@ class ParagraphBuilder {
     this.lists.push({ style: style === undefined ? fallback : style, number: start === null ? 0 : start - 1 });
   }
 
-  /** The format of an element, which inherits the one of its parent. */
-  private readStyle(element: Element, parent: TextRun): TextRun {
+  /** The format of an element, which inherits the one of its parent, with its CSS and font size (px). */
+  readStyle(element: Element, parent: TextRun): [style: TextRun, css: Css, fontSize: number] {
     const tag = element.localName;
     const css = attribute(element, "style");
     const style = create(TextRun, parent);
@@ -232,25 +232,24 @@ class ParagraphBuilder {
     style.baseline = lookup(BASELINES, tag) ?? parent.baseline;
     const properties = parseCss(css);
     style.background = parseColor(properties["background-color"] || properties.background) ?? parent.background;
-    return style;
+    const scale = lookup(HEADING_SCALE, tag);
+    if (scale !== undefined) {
+      style.bold = true;
+      if (!("font-size" in properties)) style.font_size = (this.base.font_size || DEFAULT_FONT_SIZE) * scale;
+    }
+    const fontSize = style.font_size || this.base.font_size || DEFAULT_FONT_SIZE;
+    const spacing = properties["letter-spacing"];
+    style.letter_spacing = spacing === "normal" ? 0 : parseLength(spacing, fontSize) ?? parent.letter_spacing;
+    return [style, properties, fontSize];
   }
 
   /** Add the content of an element, which inherits the style of its parent. */
   walk(element: Element, parent: TextRun): void {
     const tag = element.localName;
-    const style = this.readStyle(element, parent);
-    const css = parseCss(attribute(element, "style"));
-    let spaceAfter: number | null = null;
-    const scale = lookup(HEADING_SCALE, tag);
-    if (scale !== undefined) {
-      style.bold = true;
-      if (!("font-size" in css)) style.font_size = (this.base.font_size || DEFAULT_FONT_SIZE) * scale;
-      spaceAfter = Math.max(3, (style.font_size || DEFAULT_FONT_SIZE) * 0.6); // Browsers leave a margin below headings
-    }
-    const fontSize = style.font_size || this.base.font_size || DEFAULT_FONT_SIZE;
-    style.letter_spacing = css["letter-spacing"] === "normal"
-      ? 0
-      : parseLength(css["letter-spacing"], fontSize) ?? parent.letter_spacing;
+    const [style, css, fontSize] = this.readStyle(element, parent);
+    // Browsers leave a margin below headings
+    const isHeading = lookup(HEADING_SCALE, tag) !== undefined;
+    const spaceAfter = isHeading ? Math.max(3, (style.font_size || DEFAULT_FONT_SIZE) * 0.6) : null;
 
     if (tag === "img") {
       this.addImage(element, css, style, fontSize);
@@ -306,9 +305,19 @@ class ParagraphBuilder {
  * (before wrapping). What the HTML does not set comes from the given run.
  */
 export function htmlToParagraphs(root: Element, base: TextRun, align: TextParagraph["align"]): TextParagraph[] {
-  const builder = new ParagraphBuilder(base, align);
-  builder.walk(root, create(TextRun, { ...base, bold: false, italic: false, underline: false, strike: false }));
-  for (const run of builder.paragraphs.flatMap((paragraph) => paragraph.runs)) {
+  const builder = new ParagraphBuilder(base, create(TextParagraph, { align }));
+  builder.walk(root, withoutFlags(base));
+  return applyDefaults(builder.paragraphs, base);
+}
+
+/** What HTML starts with. Its elements could not switch off the flags of a cell, which are added at the end. */
+export function withoutFlags(base: TextRun): TextRun {
+  return create(TextRun, { ...base, bold: false, italic: false, underline: false, strike: false });
+}
+
+/** Use the format of a cell for what its HTML does not set. */
+export function applyDefaults(paragraphs: TextParagraph[], base: TextRun): TextParagraph[] {
+  for (const run of paragraphs.flatMap((paragraph) => paragraph.runs)) {
     run.font_family ||= base.font_family;
     run.font_size ??= base.font_size;
     run.font_color ||= base.font_color;
@@ -317,5 +326,5 @@ export function htmlToParagraphs(root: Element, base: TextRun, align: TextParagr
     run.underline ||= base.underline;
     run.strike ||= base.strike;
   }
-  return builder.paragraphs;
+  return paragraphs;
 }

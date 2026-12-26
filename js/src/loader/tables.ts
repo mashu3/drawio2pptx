@@ -207,11 +207,11 @@ function addOwnLines(table: Table, { xs, ys, across, down }: Grid): void {
 }
 
 /** Whether a shape is a box that a cell of a table can look like. */
-function isPlain({ preset, transform, picture, link, style, label }: ShapeElement): boolean {
+function isPlain({ preset, transform, picture, link, style, label, texts }: ShapeElement): boolean {
   return (
     preset === "rect" && !transform.rotation && !transform.flip_h && !transform.flip_v && !picture && link === null &&
     style.gradient_color === null && style.fill_pattern === null && style.shadow === null &&
-    (!label || (label.inside && label.border === null))
+    !texts.length && (!label || (label.inside && label.border === null))
   );
 }
 

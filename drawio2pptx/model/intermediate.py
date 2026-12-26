@@ -65,6 +65,7 @@ class Label:
     shrink: bool = False  # Make the text smaller if it does not fit
     vertical: bool = False  # Turned counterclockwise by 90 degrees
     background: Optional[str] = None
+    fill: Optional[str] = None  # Of the box, if it is not the one of the shape
     border: Optional[str] = None  # Color of a line around the box
     border_width: float = 1.0
     opacity: float = 1.0

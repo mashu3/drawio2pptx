@@ -93,8 +93,8 @@ def test_unsupported_shape_is_reported(convert, style, message):
 
 
 def test_text_of_a_stencil_is_kept(convert):
-    shapes = convert("shape=mxgraph.test.icons.labelled")
-    assert [shape.text_frame.text for shape in shapes if shape.has_text_frame and shape.text_frame.text]
+    (group,) = convert("shape=mxgraph.test.icons.labelled")
+    assert [shape.text_frame.text for shape in group.shapes if shape.has_text_frame and shape.text_frame.text]
     assert not convert.logger.get_warnings()
 
 

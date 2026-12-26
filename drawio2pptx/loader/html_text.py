@@ -5,7 +5,7 @@ HTML fragments → paragraph splitting, inline formatting → run splitting, bul
 """
 import re
 from dataclasses import replace
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 from lxml import html as lxml_html
 from ..media.image_utils import normalize_image_path
 from ..model.intermediate import TextParagraph, TextRun
@@ -16,7 +16,7 @@ from .label_images import SPACE, read_image
 
 
 # Elements that start and end a line, as in a browser.
-_BLOCK_TAGS = {
+BLOCK_TAGS = {
     "p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "dl", "dt", "dd",
     "table", "tr", "blockquote", "pre", "hr", "center",
 }
@@ -36,7 +36,7 @@ _QUOTE_INDENT = 40.0
 _COLLAPSIBLE_SPACE = re.compile(r"[ \t\r\n\f]+")
 
 
-_ALIGNMENTS = {"left": "left", "start": "left", "center": "center", "right": "right", "end": "right", "justify": "justify"}
+ALIGNMENTS = {"left": "left", "start": "left", "center": "center", "right": "right", "end": "right", "justify": "justify"}
 
 _LIST_STYLES = {
     "disc": "bullet", "circle": "circle", "square": "square", "none": None, "decimal": "number", "1": "number",
@@ -51,12 +51,12 @@ _RULE_COLOR = "808080"
 _LENGTH = re.compile(r"(-?\d*\.?\d+)(px|pt|em|rem|%)?")
 
 
-def _parse_css(text: str) -> Dict[str, str]:
+def parse_css(text: str) -> Dict[str, str]:
     entries = (part.split(":", 1) for part in text.split(";") if ":" in part)
     return {name.strip().lower(): value.replace("!important", "").strip() for name, value in entries}
 
 
-def _parse_length(text: Optional[str], font_size: float) -> Optional[float]:
+def parse_length(text: Optional[str], font_size: float) -> Optional[float]:
     """A CSS length in px, or None if there is none."""
     match = _LENGTH.fullmatch((text or "").strip().lower())
     if not match or match.group(2) == "%":
@@ -64,18 +64,18 @@ def _parse_length(text: Optional[str], font_size: float) -> Optional[float]:
     return float(match.group(1)) * {"pt": 4 / 3, "em": font_size, "rem": 16.0}.get(match.group(2), 1.0)
 
 
-def _get_margin(css: Dict[str, str], side: str, font_size: float) -> Optional[float]:
+def get_margin(css: Dict[str, str], side: str, font_size: float) -> Optional[float]:
     """The margin at a side (top, right, bottom or left), or None if it is not set."""
     values = css.get("margin", "").split()
     if values:
         index = ("top", "right", "bottom", "left").index(side)
         # Browsers use the opposite side, or the first one, for what is left out
         values = values[index] if index < len(values) else values[index - 2 if index - 2 in range(len(values)) else 0]
-    own = _parse_length(css.get(f"margin-{side}"), font_size)
-    return own if own is not None else _parse_length(values or None, font_size)
+    own = parse_length(css.get(f"margin-{side}"), font_size)
+    return own if own is not None else parse_length(values or None, font_size)
 
 
-def _get_line_spacing(text: Optional[str], font_size: float) -> Optional[float]:
+def get_line_spacing(text: Optional[str], font_size: float) -> Optional[float]:
     """The CSS line height, relative to the one that draw.io uses."""
     match = _LENGTH.fullmatch((text or "").strip().lower())
     if not match or float(match.group(1)) <= 0:
@@ -84,16 +84,16 @@ def _get_line_spacing(text: Optional[str], font_size: float) -> Optional[float]:
     if unit == "%":
         value /= 100
     elif unit in ("px", "pt", "rem"):
-        value = _parse_length(text, font_size) / font_size
+        value = parse_length(text, font_size) / font_size
     return value / _LINE_HEIGHT
 
 
-class _ParagraphBuilder:
+class ParagraphBuilder:
     """Collects the text of an HTML fragment line by line, in document order."""
 
-    def __init__(self, base: TextRun, align: str = "center"):
+    def __init__(self, base: TextRun, block: Optional[TextParagraph] = None):
         self.base = base
-        self._block = TextParagraph(align=align)  # The format of new paragraphs
+        self._block = block or TextParagraph()  # The format of new paragraphs
         self._case: Optional[str] = None  # text-transform
         self._space_before = 0.0
         self.paragraphs: List[TextParagraph] = []
@@ -120,7 +120,7 @@ class _ParagraphBuilder:
         if not source or display == "none":
             return
         width, height = (
-            _parse_length(css.get(name), font_size) or _parse_length(elem.get(name), font_size) or None
+            parse_length(css.get(name), font_size) or parse_length(elem.get(name), font_size) or None
             for name in ("width", "height")
         )
         if display == "block":
@@ -160,13 +160,13 @@ class _ParagraphBuilder:
         """The format of the paragraphs in a block, which inherits the one around it."""
         block, tag = replace(self._block), elem.tag
         align = (css.get("text-align") or elem.get("align") or ("center" if tag == "center" else "")).lower()
-        block.align = _ALIGNMENTS.get(align, block.align)
-        block.line_spacing = _get_line_spacing(css.get("line-height"), font_size) or block.line_spacing
+        block.align = ALIGNMENTS.get(align, block.align)
+        block.line_spacing = get_line_spacing(css.get("line-height"), font_size) or block.line_spacing
         if tag not in ("ul", "ol", "li"):
-            margin = _get_margin(css, "left", font_size)
+            margin = get_margin(css, "left", font_size)
             if margin is None:
                 margin = _QUOTE_INDENT if tag == "blockquote" else 0.0
-            block.indent = max(block.indent + margin + (_parse_length(css.get("padding-left"), font_size) or 0.0), 0.0)
+            block.indent = max(block.indent + margin + (parse_length(css.get("padding-left"), font_size) or 0.0), 0.0)
         return block
 
     def _start_item(self, elem, css: Dict[str, str]) -> None:
@@ -187,8 +187,8 @@ class _ParagraphBuilder:
             "style": _LIST_STYLES.get(style, default), "number": int(start) - 1 if start.isdigit() else 0,
         })
 
-    def walk(self, elem, parent: TextRun) -> None:
-        """Add the content of an element, which inherits the style of its parent."""
+    def read_style(self, elem, parent: TextRun) -> Tuple[TextRun, Dict[str, str], float]:
+        """The format of an element, which inherits the one of its parent, with its CSS and font size (px)."""
         tag = elem.tag
         style = _create_run_from_element(
             elem, "", parent.font_color, parent.font_family, parent.font_size, parent.font_color,
@@ -198,33 +198,37 @@ class _ParagraphBuilder:
         style.strike = parent.strike or tag in ("s", "strike", "del") or "line-through" in decoration
         style.link = elem.get("href") if tag == "a" else parent.link
         style.baseline = _BASELINES.get(tag, parent.baseline)
-        css = _parse_css(elem.get("style", ""))
-        space_after = None
+        css = parse_css(elem.get("style", ""))
         if tag in _HEADING_SCALE:
             style.bold = True
             if "font-size" not in css:
                 style.font_size = float(self.base.font_size or _DEFAULT_FONT_SIZE) * _HEADING_SCALE[tag]
-            # Browsers leave a margin below headings
-            space_after = max(3.0, (style.font_size or _DEFAULT_FONT_SIZE) * 0.60)
         font_size = style.font_size or self.base.font_size or _DEFAULT_FONT_SIZE
-        spacing = _parse_length(css.get("letter-spacing"), font_size)
+        spacing = parse_length(css.get("letter-spacing"), font_size)
         style.letter_spacing = 0.0 if css.get("letter-spacing") == "normal" else (
             parent.letter_spacing if spacing is None else spacing
         )
         style.background = (
             ColorParser.parse(css.get("background-color") or css.get("background")) or parent.background
         )
+        return style, css, font_size
 
+    def walk(self, elem, parent: TextRun) -> None:
+        """Add the content of an element, which inherits the style of its parent."""
+        tag = elem.tag
+        style, css, font_size = self.read_style(elem, parent)
+        # Browsers leave a margin below headings
+        space_after = max(3.0, (style.font_size or _DEFAULT_FONT_SIZE) * 0.60) if tag in _HEADING_SCALE else None
         if tag == "img":
             self.add_image(elem, css, style, font_size)
             return
 
         outer = self._block, self._case
         self._case = css.get("text-transform", self._case)
-        if tag in _BLOCK_TAGS:
+        if tag in BLOCK_TAGS:
             self.end_line()
             self._block = self._read_block(elem, css, font_size)
-            self._space_before = max(self._space_before, (_get_margin(css, "top", font_size) or 0.0) * 0.75)
+            self._space_before = max(self._space_before, (get_margin(css, "top", font_size) or 0.0) * 0.75)
         if tag == "hr":
             run = replace(self.base, text="", font_color=_RULE_COLOR)
             self._append(replace(self._block, runs=[run], align="left", rule=True))
@@ -243,9 +247,9 @@ class _ParagraphBuilder:
                 if child.tag in ("td", "th"):
                     self.add_text(" ", style)
             self.add_text(child.tail, style)
-        if tag in _BLOCK_TAGS:
+        if tag in BLOCK_TAGS:
             self.end_line(space_after_pt=space_after)
-            margin = _get_margin(css, "bottom", font_size)
+            margin = get_margin(css, "bottom", font_size)
             if margin and self.paragraphs:
                 self.paragraphs[-1].space_after_pt = max(self.paragraphs[-1].space_after_pt or 0.0, margin * 0.75)
         if tag in ("ul", "ol"):
@@ -277,7 +281,7 @@ def html_to_paragraphs(html_text: str, default_font_color: str = None,
     base = TextRun(text=html_text, font_color=default_font_color,
                    font_family=default_font_family, font_size=default_font_size)
     try:
-        builder = _ParagraphBuilder(base, align)
+        builder = ParagraphBuilder(base, TextParagraph(align=align))
         builder.walk(lxml_html.fromstring(f"<div>{html_text}</div>"), base)
         return builder.paragraphs
     except Exception as e:

@@ -65,6 +65,7 @@ export class Label {
   shrink = false; // Make the text smaller if it does not fit
   vertical = false; // Turned counterclockwise by 90 degrees
   background: string | null = null;
+  fill: string | null = null; // Of the box, if it is not the one of the shape
   border: string | null = null; // Color of a line around the box
   border_width = 1;
   opacity = 1;

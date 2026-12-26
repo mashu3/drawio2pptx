@@ -5,7 +5,7 @@ import { EMU_PER_PX, pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
 import { ImageLoader } from "../media/image_utils";
 import {
-  create, GLASS_FILL, Picture, ShapeElement, Style, Transform, type Insets, type Label,
+  create, GLASS_FILL, Picture, ShapeElement, Style, Label, Transform, type Insets,
 } from "../model/model";
 import { round } from "../numbers";
 import { addLine } from "./connectors";
@@ -30,11 +30,13 @@ export function addTextBox(
   slide.addTextBox(name, frameOf(x + label.x, y + label.y, label.w, label.h), ...textBoxLook(slide, label, config));
 }
 
-function textBoxLook(slide: Slide, label: Label, config: ConversionConfig): [line: XmlNode, text: XmlNode] {
+function textBoxLook(
+  slide: Slide, label: Label, config: ConversionConfig,
+): [fill: XmlNode, line: XmlNode, text: XmlNode] {
   const line = label.border
     ? lineNode(create(Style, { stroke: label.border, stroke_width: label.border_width }))
     : el("a:ln", {}, el("a:noFill"));
-  return [line, writeLabel(label, slide, config, null)];
+  return [fillNode(label.fill, label.opacity), line, writeLabel(label, slide, config, null)];
 }
 
 /** The new position of a box that turns around the center of an area (degrees, clockwise). */
@@ -85,7 +87,7 @@ export class ShapeWriter {
       rotation: transform.rotation, flipH: transform.flip_h, flipV: transform.flip_v,
     };
     let result = shape.parts.length ? addParts(slide, shape, frame, text) : addPreset(slide, shape, frame, text);
-    for (const [index, part] of shape.texts.entries()) this.addPartText(slide, shape, part, index);
+    for (const [index, part] of shape.texts.entries()) await this.addPartText(slide, shape, part, index);
     if (shape.header?.line && shape.style.stroke) addDivider(slide, shape);
 
     if (picture) {
@@ -102,7 +104,7 @@ export class ShapeWriter {
   }
 
   /** Add a text that is part of the drawing of a shape. It turns with the shape, but is never mirrored. */
-  private addPartText(slide: Slide, shape: ShapeElement, text: Label, index: number): void {
+  private async addPartText(slide: Slide, shape: ShapeElement, text: Label, index: number): Promise<void> {
     const { rotation, flip_h: flipH, flip_v: flipV } = shape.transform;
     const position: Point = [
       flipH ? shape.w - text.x - text.w : text.x, flipV ? shape.h - text.y - text.h : text.y,
@@ -111,6 +113,8 @@ export class ShapeWriter {
     const frame = { ...frameOf(shape.x + x, shape.y + y, text.w, text.h), rotation };
     const name = nameOf("shape-text", shape.id, index ? `:${index}` : "");
     slide.addTextBox(name, frame, ...textBoxLook(slide, text, this.config));
+    const moved = create(Label, { ...text, x: position[0], y: position[1] });
+    await this.addLabelImages(slide, moved, shape, rotation, [shape.w, shape.h]);
   }
 
   /**

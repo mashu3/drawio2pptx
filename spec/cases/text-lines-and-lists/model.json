@@ -220,29 +220,49 @@
           "y": 320.0,
           "w": 120.0,
           "h": 100.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
-          "label": {
-            "paragraphs": [
-              {
-                "runs": [
-                  {"text": "1", "font_family": "Helvetica"},
-                  {"text": " ", "font_family": "Helvetica"},
-                  {"text": "2", "font_family": "Helvetica"}
-                ]
-              },
-              {
-                "runs": [
-                  {"text": "3", "font_family": "Helvetica"},
-                  {"text": " ", "font_family": "Helvetica"},
-                  {"text": "4", "font_family": "Helvetica"}
-                ]
-              }
-            ],
-            "w": 120.0,
-            "h": 100.0,
-            "insets": [2.0, 0.0, 2.0, 0.0],
-            "word_wrap": false
-          }
+          "texts": [
+            {
+              "paragraphs": [{"runs": [{"text": "1", "font_family": "Helvetica"}]}],
+              "x": 50.328,
+              "y": 32.6,
+              "w": 8.672,
+              "h": 16.4,
+              "inside": false,
+              "insets": [1.0, 1.0, 1.0, 1.0],
+              "word_wrap": false
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "2", "font_family": "Helvetica"}]}],
+              "x": 61.0,
+              "y": 32.6,
+              "w": 8.672,
+              "h": 16.4,
+              "inside": false,
+              "insets": [1.0, 1.0, 1.0, 1.0],
+              "word_wrap": false
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "3", "font_family": "Helvetica"}]}],
+              "x": 50.328,
+              "y": 51.0,
+              "w": 8.672,
+              "h": 16.4,
+              "inside": false,
+              "insets": [1.0, 1.0, 1.0, 1.0],
+              "word_wrap": false
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "4", "font_family": "Helvetica"}]}],
+              "x": 61.0,
+              "y": 51.0,
+              "w": 8.672,
+              "h": 16.4,
+              "inside": false,
+              "insets": [1.0, 1.0, 1.0, 1.0],
+              "word_wrap": false
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
         },
         {
           "type": "shape",

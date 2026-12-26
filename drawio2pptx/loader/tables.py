@@ -193,7 +193,7 @@ def _is_plain(shape: ShapeElement) -> bool:
     return (
         shape.preset == "rect" and shape.transform == Transform() and shape.picture is None and shape.link is None
         and style.gradient_color is None and style.fill_pattern is None and style.shadow is None
-        and (label is None or label.inside and label.border is None)
+        and not shape.texts and (label is None or label.inside and label.border is None)
     )
 
 

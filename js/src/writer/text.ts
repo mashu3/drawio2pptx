@@ -81,7 +81,7 @@ export function writeParagraphs(label: Label, slide: Slide, config: ConversionCo
     });
     paragraphs.push(el("a:p", {}, writeFormat(data, isMoved ? 0 : margin, start, label), ...runs));
   }
-  return paragraphs;
+  return paragraphs.length ? paragraphs : [el("a:p")]; // PowerPoint needs one
 }
 
 /** A horizontal line is a struck out tab that is as wide as the text area. */

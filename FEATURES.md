@@ -80,7 +80,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | AWS 3D | ✅ | ✅ |  | [shapes-from-scripts](spec/cases/shapes-from-scripts), [stencils](spec/cases/stencils) |
 | Google Cloud, IBM, Network, Networks 2025, Cisco 19, SAP, Cloudflare, Atlassian, Salesforce, Web Icons, Cabinets, Flowchart | ✅ | ✅ | Including icons in a box | [stencils](spec/cases/stencils), [shapes-icons-in-boxes](spec/cases/shapes-icons-in-boxes), [shapes-flowchart](spec/cases/shapes-flowchart) |
 | Rack, Cisco Safe, Electrical, Floorplan, Material Design, iOS 6, iOS 7 | ✅ | ✅ |  | [shapes-from-scripts](spec/cases/shapes-from-scripts), [stencils](spec/cases/stencils) |
-| P&ID | 🔶 | 🔶 | All shapes. Labels of instruments that are tables in HTML become lines of text | [shapes-from-scripts](spec/cases/shapes-from-scripts), [stencils](spec/cases/stencils) |
+| P&ID | ✅ | ✅ | Including the labels of instruments, which are tables in HTML | [shapes-from-scripts](spec/cases/shapes-from-scripts), [stencils](spec/cases/stencils), [text-tables-in-html](spec/cases/text-tables-in-html) |
 | Basic | ✅ | ✅ |  | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic), [shapes-basic-library](spec/cases/shapes-basic-library), [shapes-basic-rectangle](spec/cases/shapes-basic-rectangle), [shapes-free-forms](spec/cases/shapes-free-forms) |
 | Arrows | ✅ | ✅ |  | [shapes-arrows](spec/cases/shapes-arrows), [shapes-arrows-library](spec/cases/shapes-arrows-library) |
 | Infographic | ✅ | ✅ |  | [shapes-infographic](spec/cases/shapes-infographic), [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
@@ -105,7 +105,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Line breaks, paragraphs and HTML entities | ✅ | ✅ |  | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
 | Bulleted and numbered lists | ✅ | ✅ |  | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
 | Headings | ✅ | ✅ |  | [text-paragraphs](spec/cases/text-paragraphs), [text-lines-and-lists](spec/cases/text-lines-and-lists) |
-| Tables and rules in HTML | 🔶 | 🔶 | Rows of tables become lines of text. Rules are struck out tabs | [text-paragraphs](spec/cases/text-paragraphs), [text-lines-and-lists](spec/cases/text-lines-and-lists) |
+| Tables and rules in HTML | 🔶 | 🔶 | Cells become text boxes at the same place, grouped with the shape. In vertical text and labels of connectors, rows become lines of text. Rules are struck out tabs | [text-tables-in-html](spec/cases/text-tables-in-html), [text-paragraphs](spec/cases/text-paragraphs), [text-lines-and-lists](spec/cases/text-lines-and-lists) |
 | Alignment, indentation, margins and line height of single paragraphs in HTML | ✅ | ✅ | Margins only if they are set | [text-paragraphs](spec/cases/text-paragraphs) |
 | First number and style of HTML lists | ✅ | ✅ |  | [text-paragraphs](spec/cases/text-paragraphs) |
 | Images in labels | 🔶 | 🔶 | **Limit of PowerPoint**: text cannot contain images, so they are placed on top of a space in the text. They are in a group with the shape, except in tables. If you edit the text, move them yourself. In lines with text, the position is estimated and can be off by a few pixels. Images from the web without a size are shown at 100 px. Images in vertical text (`textDirection`) are left out, with a warning | [images-in-labels](spec/cases/images-in-labels), [text-images-and-formulas](spec/cases/text-images-and-formulas) |

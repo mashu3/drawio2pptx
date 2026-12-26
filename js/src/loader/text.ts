@@ -2,13 +2,15 @@
 import { parseHtml, unescapeHtml } from "../dom";
 import { measure } from "../formula/size";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
-import { create, TextParagraph, TextRun, type Label } from "../model/model";
+import { create, Label, TextParagraph, TextRun } from "../model/model";
 import { parseNumber } from "../numbers";
 import { readFormulas } from "./formulas";
-import { htmlToParagraphs } from "./html_text";
+import { layOutHtml } from "./html_tables";
+import { applyDefaults, htmlToParagraphs, withoutFlags } from "./html_text";
 import { parseColor } from "./color";
 import { placeImages, reserveSpace } from "./label_images";
 import { parseStyle, type CellStyle } from "./style";
+import type { StyleValues } from "../data/shapes";
 
 /** Estimate the size of a text (px) from its content and font size. */
 export function estimateTextSize(paragraphs: TextParagraph[]): [width: number, height: number] {
@@ -41,26 +43,41 @@ export function estimateTextSize(paragraphs: TextParagraph[]): [width: number, h
   ];
 }
 
-/** Convert the label of a cell to paragraphs. */
-export function readText(text: string, fontColor: string | null, styleText: string): TextParagraph[] {
-  const style = parseStyle(styleText);
-  if (style.noLabel === "1") return [];
+/** Tables, and margins on the right. */
+const NEEDS_LAYOUT = /<table|margin-right\s*:\s*[1-9.]|margin\s*:\s*[^\s;"']+\s+[1-9.]/i;
+
+/** The format of a label, its text or HTML, and its alignment. */
+function readSource(
+  text: string, fontColor: string | null, style: StyleValues,
+): [base: TextRun, text: string, align: "left" | "center" | "right"] {
   const flags = /^\d+$/.test(style.fontStyle ?? "") ? Number(style.fontStyle) : 0;
   const base = create(TextRun, {
     font_family: style.fontFamily || DEFAULT_FONT_FAMILY, font_size: parseNumber(style.fontSize), font_color: fontColor,
     bold: (flags & 1) !== 0, italic: (flags & 2) !== 0, underline: (flags & 4) !== 0, strike: (flags & 8) !== 0,
   });
 
+  if (style.noLabel === "1") text = "";
   // Decode HTML entities. Labels without html=1 are plain text, where "&nbsp;" stays as typed.
   if (style.html === "1" || /&(lt|gt|amp);/.test(text)) text = unescapeHtml(text);
   text = text.replaceAll("\r\n", "\n");
 
   const given = (style.align ?? "").toLowerCase();
-  const align = given === "left" || given === "right" ? given : "center";
+  return [base, text, given === "left" || given === "right" ? given : "center"];
+}
+
+/** draw.io shows new lines in HTML labels as line breaks unless nl2Br=0. */
+function parseLabel(text: string, style: StyleValues): Element {
+  return parseHtml(style.nl2Br === "0" ? text : text.replaceAll("\n", "<br>"));
+}
+
+/** Convert the label of a cell to paragraphs. */
+export function readText(source: string, fontColor: string | null, styleText: string): TextParagraph[] {
+  const style = parseStyle(styleText);
+  const [base, content, align] = readSource(source, fontColor, style);
+  let text = content;
   let paragraphs: TextParagraph[] = [];
   if (text.includes("<") && text.includes(">")) {
-    // draw.io shows new lines in HTML labels as line breaks unless nl2Br=0
-    paragraphs = htmlToParagraphs(parseHtml(style.nl2Br === "0" ? text : text.replaceAll("\n", "<br>")), base, align);
+    paragraphs = htmlToParagraphs(parseLabel(text, style), base, align);
     if (!paragraphs.length) text = parseHtml(text).textContent ?? "";
   }
   if (!paragraphs.length && text) {
@@ -70,6 +87,26 @@ export function readText(text: string, fontColor: string | null, styleText: stri
     );
   }
   return reserveSpace(readFormulas(paragraphs));
+}
+
+/**
+ * Return the texts of a label in HTML that is more than lines of text, or nothing if there are only lines.
+ * They go where the label is, which has the same content as a single text.
+ */
+export function placeHtml(label: Label, source: string, style: CellStyle): Label[] {
+  const { values } = style;
+  const [base, text, align] = readSource(source, style.fontColor, values);
+  if (!NEEDS_LAYOUT.test(text) || label.vertical || label.direction !== "ltr" || label.border) return [];
+  const [top, left, bottom, right] = label.insets;
+  const texts = layOutHtml(parseLabel(text, values), withoutFlags(base), {
+    w: Math.max(label.w - left - right, 1), h: Math.max(label.h - top - bottom, 1), align,
+    verticalAlign: label.vertical_align, wraps: style.wordWrap,
+    fillsWidth: values.overflow === "fill" || values.overflow === "width", fillsHeight: values.overflow === "fill",
+  }, (paragraphs) => reserveSpace(readFormulas(applyDefaults(paragraphs, base))));
+  const { background, opacity, shadow } = label;
+  return texts.map((item) => placeImages(create(Label, {
+    ...item, x: item.x + label.x + left, y: item.y + label.y + top, background, opacity, shadow,
+  })));
 }
 
 /** The direction of a text for the value of textDirection. "auto" goes by the first letter. */

@@ -95,6 +95,8 @@ def write_paragraphs(text_frame, label: Label, config: ConversionConfig) -> None
             margin = int(paragraph._p.get_or_add_pPr().attrib.pop("marL", 0)) / px_to_emu(1)
         for run_data in data.runs:
             _add_run(paragraph, run_data, data.align, label, config, margin)
+    if not label.paragraphs:
+        text_frame.add_paragraph()  # PowerPoint needs one
 
 
 def _add_rule(paragraph, data: TextParagraph, label: Label) -> None:

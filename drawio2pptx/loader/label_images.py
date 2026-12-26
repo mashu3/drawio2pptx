@@ -147,6 +147,27 @@ def _wrap(paragraph: TextParagraph, space: float) -> List[_Line]:
     return lines
 
 
+def longest_word(paragraphs: List[TextParagraph]) -> float:
+    """The width that a text needs at least (px)."""
+    return max((
+        paragraph.indent + _LIST_INDENT * paragraph.list_level + sum(part.width for part in parts)
+        for paragraph in paragraphs for is_space, parts in _split_words(paragraph) if not is_space
+    ), default=0.0)
+
+
+def measure_text(paragraphs: List[TextParagraph], width: float = float("inf")) -> Tuple[float, float]:
+    """The size (px) of a text that wraps at the given width."""
+    longest, height = 0.0, 0.0
+    for index, paragraph in enumerate(paragraphs):
+        indent = paragraph.indent + _LIST_INDENT * paragraph.list_level
+        lines = _wrap(paragraph, max(width - indent, 1.0))
+        longest = max(longest, indent + max(line.width for line in lines))
+        height += sum(line.height for line in lines)
+        height += paragraph.space_before_pt / 0.75 if index else 0.0
+        height += (paragraph.space_after_pt or 0.0) / 0.75 if index < len(paragraphs) - 1 else 0.0
+    return longest, height
+
+
 def place_images(label: Label) -> Label:
     """Put the images of a label on the spaces for them. Call it whenever the box of the label has changed."""
     if not any(run.image for paragraph in label.paragraphs for run in paragraph.runs):
