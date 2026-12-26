@@ -1,0 +1,22 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100" math="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="image" value='Before&lt;br&gt;&lt;img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAOklEQVR4nO3QIRIAIBDDwCP//zPY2oBipvFrsvbcx4OdYhkWZMUyLMiKZViQFcuwICuWYUFWLPt02AEE5gFPND/IPwAAAABJRU5ErkJggg==" width="10" height="20"&gt;&lt;br&gt;After' style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="130" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="latex" value="$$x^2 + y^2$$" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="190" y="40" width="130" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="inline" value="Area \(\pi r^2\)" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="40" width="130" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="ascii" value="`sqrt(x)`" style="" vertex="1" parent="1">
+          <mxGeometry x="490" y="40" width="130" height="80" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

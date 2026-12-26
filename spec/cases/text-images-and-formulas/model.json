@@ -1,0 +1,80 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "image",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 130.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {"runs": [{"text": "Before", "font_family": "Helvetica"}]},
+              {"runs": [{"text": "", "font_family": "Helvetica"}]},
+              {"runs": [{"text": "After", "font_family": "Helvetica"}]}
+            ],
+            "w": 130.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "latex",
+          "x": 190.0,
+          "y": 40.0,
+          "w": 130.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "$$x^2 + y^2$$", "font_family": "Helvetica"}]}],
+            "w": 130.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "inline",
+          "x": 340.0,
+          "y": 40.0,
+          "w": 130.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Area \\(\\pi r^2\\)", "font_family": "Helvetica"}]}],
+            "w": 130.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "ascii",
+          "x": 490.0,
+          "y": 40.0,
+          "w": 130.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "`sqrt(x)`", "font_family": "Helvetica"}]}],
+            "w": 130.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    }
+  ]
+}

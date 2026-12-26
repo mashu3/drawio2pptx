@@ -23,9 +23,20 @@ export async function loadPages(content: string, config: ConversionConfig, logge
   return pages;
 }
 
+/** Warn about what labels lose. */
+function warnAboutLabels(xml: Element, cells: Element[], logger: ConversionLogger): void {
+  const labels = cells.map((cell) => attribute(cell, "value"));
+  if (labels.some((label) => /<img\b/i.test(label))) logger.warn("Images inside labels were left out");
+  const formula = /\$\$.+?\$\$|\\\(.+?\\\)|\\\[.+?\\\]|`.+?`/s; // LaTeX or AsciiMath
+  if (attribute(xml, "math") === "1" && labels.some((label) => formula.test(label))) {
+    logger.warn("Formulas are shown as their source");
+  }
+}
+
 /** Convert the <mxGraphModel> element of a page. */
 async function extractPage(xml: Element, reader: ShapeReader, logger: ConversionLogger): Promise<Page> {
   const [cells, drawOrder] = getDrawOrder(xml);
+  warnAboutLabels(xml, cells, logger);
   for (const cell of cells) {
     const isEdge = attribute(cell, "edge") === "1";
     if (isEdge || attribute(cell, "style")) {
