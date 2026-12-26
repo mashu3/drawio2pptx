@@ -13,7 +13,7 @@ import { findCell, getAbsolutePosition, parseGeometry } from "./geometry";
 import { parseColor } from "./color";
 import { glossyParts, needsParts, swimlaneParts } from "./frames";
 import { placeImages } from "./label_images";
-import { buildLabel } from "./labels";
+import { buildLabel, fitLabel } from "./labels";
 import type { ShapeResolver } from "./resolver";
 import { CellStyle, parseStyle } from "./style";
 import { estimateTextSize, formatLabel, placeHtml, readText } from "./text";
@@ -143,13 +143,17 @@ function addLabel(
     buildLabel(paragraphs, shapeType, style.values, w, h, isImage, wordWrap, style.labelBackground), style,
   );
   const texts = placeHtml(shape.label, source, style);
+  if (!texts.length) {
+    shape.label = fitLabel(shape.label, style.values);
+    return;
+  }
   const [text] = texts;
   if (shape.label.inside && texts.length === 1 && !text.fill && !text.border) {
     // A single text stays in the shape
     const space = [text.y, text.x, h - text.y - text.h, w - text.x - text.w];
     const insets = text.insets.map((inset, index) => inset + space[index]) as Insets;
     shape.label = placeImages(create(Label, { ...text, x: 0, y: 0, w, h, insets, inside: true }));
-  } else if (texts.length) {
+  } else {
     // Texts of a drawing are mirrored with it, but labels are not
     const { flip_h, flip_v } = shape.transform;
     for (const item of texts) {

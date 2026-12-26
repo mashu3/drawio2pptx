@@ -168,6 +168,9 @@ def build_label(
         label.insets = _get_margins(style, align, vertical_align)
     else:
         margins = _get_margins(style, align, vertical_align)
+        if style.get("horizontal") == "0":
+            top, left, bottom, right = margins
+            margins = (right, top, left, bottom)  # They turn with the text
         free = _get_title_insets(shape_type, style, w, h)
         label.insets = tuple(margin + space for margin, space in zip(margins, free))
         label.vertical = style.get("horizontal") == "0"
@@ -175,9 +178,24 @@ def build_label(
         if label.shrink:
             label.insets = tuple(max(value, 0.0) for value in label.insets)
     label.vertical_align = vertical_align if vertical_align in ("top", "bottom") else "middle"
-    if not label.vertical and style.get("overflow") not in ("fill", "width"):
-        if style.get("labelBorderColor", "none") != "none":
-            _detach(label, align)
-        elif any(paragraph.align != align for paragraph in paragraphs):
-            _narrow(label, align)
     return label
+
+
+def fit_label(label: Label, style: Mapping[str, str]) -> Label:
+    """Adjust a label whose format is complete to how PowerPoint aligns text."""
+    if label.vertical or style.get("overflow") in ("fill", "width"):
+        return label
+    align = style.get("align", "").lower()
+    align = align if align in ("left", "right") else "center"
+    if label.direction.startswith("vertical"):
+        # Lines run downwards, so what is on the left or right depends on the side they start from
+        starts = "right" if label.direction == "vertical-rl" else "left"
+        along = {"top": "left", "bottom": "right"}.get(label.vertical_align, "center")
+        for paragraph in label.paragraphs:
+            paragraph.align = along if paragraph.align == align else paragraph.align
+        label.vertical_align = "middle" if align == "center" else "top" if align == starts else "bottom"
+    elif label.border:
+        _detach(label, align)
+    elif any(paragraph.align != align for paragraph in label.paragraphs):
+        _narrow(label, align)
+    return place_images(label)

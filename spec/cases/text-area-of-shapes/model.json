@@ -571,7 +571,7 @@
             "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
             "w": 100.0,
             "h": 80.0,
-            "insets": [2.0, 0.0, 2.0, 0.0],
+            "insets": [0.0, 2.0, 0.0, 2.0],
             "vertical": true
           }
         },

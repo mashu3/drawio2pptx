@@ -91,6 +91,33 @@
         <mxCell id="f2" value="&lt;b&gt;top&lt;/b&gt;" style="html=1;overflow=fill;verticalAlign=bottom;" vertex="1" parent="1">
           <mxGeometry x="520" y="540" width="120" height="60" as="geometry"/>
         </mxCell>
+        <mxCell id="t0" value="one two&lt;br&gt;three" style="html=1;horizontal=0;spacingLeft=20;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="t1" value="one two&lt;br&gt;three" style="html=1;horizontal=0;spacingLeft=20;align=right;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="140" y="640" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="t2" value="one two&lt;br&gt;three" style="html=1;horizontal=0;spacingLeft=20;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="240" y="640" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="t3" value="one two&lt;br&gt;three" style="html=1;textDirection=vertical-rl;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="360" y="640" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="t4" value="one two&lt;br&gt;three" style="html=1;textDirection=vertical-rl;align=right;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="460" y="640" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="t5" value="one two&lt;br&gt;three" style="html=1;textDirection=vertical-rl;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="560" y="640" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="t6" value="one two&lt;br&gt;three" style="html=1;textDirection=vertical-lr;spacingTop=10;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="680" y="640" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="t7" value="one two&lt;br&gt;three" style="html=1;textDirection=vertical-lr;spacingTop=10;align=right;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="780" y="640" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="t8" value="one two&lt;br&gt;three" style="html=1;textDirection=vertical-lr;spacingTop=10;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="880" y="640" width="80" height="80" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

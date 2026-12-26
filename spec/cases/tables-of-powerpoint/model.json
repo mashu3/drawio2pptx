@@ -2382,7 +2382,7 @@
                 "paragraphs": [{"runs": [{"text": "Cell 00", "font_family": "Helvetica"}]}],
                 "w": 40.0,
                 "h": 60.0,
-                "insets": [2.0, 0.0, 2.0, 0.0],
+                "insets": [0.0, 2.0, 0.0, 2.0],
                 "shrink": true,
                 "vertical": true
               },
@@ -2415,7 +2415,7 @@
                 ],
                 "w": 40.0,
                 "h": 60.0,
-                "insets": [2.0, 0.0, 2.0, 0.0],
+                "insets": [0.0, 2.0, 0.0, 2.0],
                 "shrink": true,
                 "vertical": true
               },

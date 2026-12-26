@@ -287,8 +287,9 @@ def test_image_fits_inside_shape(convert, size, style, box):
 def test_title_is_in_the_header(convert, style, title):
     """The margins keep the label out of the rest of the shape."""
     left, top, right, bottom = margins(find_label(convert(vertex(style, "Text"))))
-    assert (left, top) == (0, 2)
-    assert (120 - right, 60 - (bottom - 2)) == title
+    x, y = (2, 0) if "horizontal=0" in style else (0, 2)  # The space turns with the text
+    assert (left, top) == (x, y)
+    assert (120 - (right - x), 60 - (bottom - y)) == title
 
 
 def test_swimlane_without_start_size_has_a_header_line(convert):

@@ -17,7 +17,7 @@ from ..model.intermediate import (
 from .geometry import find_cell, get_absolute_position, parse_geometry
 from .frames import glossy_parts, needs_parts, swimlane_parts
 from .label_images import place_images
-from .labels import build_label
+from .labels import build_label, fit_label
 from .resolver import ShapeResolver
 from .style import StyleExtractor
 from .text import TextReader, estimate_text_size
@@ -155,13 +155,16 @@ class ShapeReader:
         )
         self.text_reader.format_label(shape.label, cell)
         texts = self.text_reader.place_html(shape.label, cell, font_color)
+        if not texts:
+            shape.label = fit_label(shape.label, values)
+            return
         if shape.label.inside and len(texts) == 1 and not texts[0].fill and not texts[0].border:
             # A single text stays in the shape
             text = texts[0]
             space = (text.y, text.x, shape.h - text.y - text.h, shape.w - text.x - text.w)
             text.insets = tuple(map(sum, zip(text.insets, space)))
             shape.label = place_images(replace(text, x=0.0, y=0.0, w=shape.w, h=shape.h, inside=True))
-        elif texts:
+        else:
             # Texts of a drawing are mirrored with it, but labels are not
             for text in texts:
                 if shape.transform.flip_h:

@@ -168,16 +168,35 @@ export function buildLabel(
   } else {
     placeInside(label, shapeType, style, align);
   }
-  if (!label.vertical && style.overflow !== "fill" && style.overflow !== "width") {
-    if ((style.labelBorderColor ?? "none") !== "none") detach(label, align);
-    else if (paragraphs.some((paragraph) => paragraph.align !== align)) narrow(label, align);
-  }
   return label;
+}
+
+/** Adjust a label whose format is complete to how PowerPoint aligns text. */
+export function fitLabel(label: Label, style: StyleValues): Label {
+  if (label.vertical || style.overflow === "fill" || style.overflow === "width") return label;
+  const given = (style.align ?? "").toLowerCase();
+  const align = given === "left" || given === "right" ? given : "center";
+  if (label.direction.startsWith("vertical")) {
+    // Lines run downwards, so what is on the left or right depends on the side they start from
+    const starts = label.direction === "vertical-rl" ? "right" : "left";
+    const along = label.vertical_align === "top" ? "left" : label.vertical_align === "bottom" ? "right" : "center";
+    for (const paragraph of label.paragraphs) if (paragraph.align === align) paragraph.align = along;
+    label.vertical_align = align === "center" ? "middle" : align === starts ? "top" : "bottom";
+  } else if (label.border) {
+    detach(label, align);
+  } else if (label.paragraphs.some((paragraph) => paragraph.align !== align)) {
+    narrow(label, align);
+  }
+  return placeImages(label);
 }
 
 function placeInside(label: Label, shapeType: string, style: StyleValues, align: string): void {
   const { w, h } = label;
-  const margins = getMargins(style, align, label.vertical_align);
+  let margins = getMargins(style, align, label.vertical_align);
+  if (style.horizontal === "0") {
+    const [top, left, bottom, right] = margins;
+    margins = [right, top, left, bottom]; // They turn with the text
+  }
   const free = getTitleInsets(shapeType, style, w, h);
   label.insets = margins.map((margin, index) => margin + free[index]) as Insets;
   label.vertical = style.horizontal === "0";
