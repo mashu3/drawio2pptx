@@ -27,7 +27,10 @@ export async function loadPages(content: string, config: ConversionConfig, logge
 async function extractPage(xml: Element, reader: ShapeReader, logger: ConversionLogger): Promise<Page> {
   const [cells, drawOrder] = getDrawOrder(xml);
   for (const cell of cells) {
-    if (attribute(cell, "style")) cell.setAttribute("style", expandNamedStyle(attribute(cell, "style")));
+    const isEdge = attribute(cell, "edge") === "1";
+    if (isEdge || attribute(cell, "style")) {
+      cell.setAttribute("style", expandNamedStyle(attribute(cell, "style"), isEdge));
+    }
   }
 
   const items: [cell: Element, elements: ModelElement[]][] = [];

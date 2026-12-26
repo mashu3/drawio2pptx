@@ -1,7 +1,7 @@
 /** Reads the style of draw.io cells, such as "ellipse;fillColor=#FF0000;". */
 import { FILL_PATTERNS } from "../data/lines";
 import { lookup } from "../data/lookup";
-import { NAMED_STYLES, SHAPE_NAMES, UNPREFIXED_SHAPES, type StyleValues } from "../data/shapes";
+import { EDGE_DEFAULTS, NAMED_STYLES, SHAPE_NAMES, UNPREFIXED_SHAPES, type StyleValues } from "../data/shapes";
 import { attribute, findAll, parseHtml } from "../dom";
 import { create, Shadow, Style } from "../model/model";
 import { parseNumber } from "../numbers";
@@ -24,10 +24,10 @@ export function cssColor(css: string): string | null {
   return parseColor(CSS_COLOR.exec(css)?.[1]);
 }
 
-/** Add what the named styles in a style (text, image, label) stand for. */
-export function expandNamedStyle(style: string): string {
+/** Add what the named styles in a style (text, image, label) stand for, and the defaults of connectors. */
+export function expandNamedStyle(style: string, isEdge = false): string {
   const given = parseStyle(style);
-  const defaults: Record<string, string> = {};
+  const defaults: Record<string, string> = isEdge ? { ...EDGE_DEFAULTS } : {};
   for (const name of style.split(";")) Object.assign(defaults, lookup(NAMED_STYLES, name.trim()));
   const extra = Object.entries(defaults).filter(([key]) => !(key in given)).map(([key, value]) => `${key}=${value}`);
   return extra.length ? [style.replace(/;+$/, ""), ...extra].join(";") : style;

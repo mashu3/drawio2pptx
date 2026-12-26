@@ -108,7 +108,10 @@ NAMED_STYLES: Dict[str, Dict[str, str]] = {
         "align": "left", "verticalAlign": "middle", "spacingLeft": "52", "fontStyle": "1",
         "imageWidth": "42", "imageHeight": "42", "rounded": "1",
     },
+    "edgeLabel": {"fontSize": "11"},
 }
+# What the style of a connector has if it does not say something else
+EDGE_DEFAULTS: Dict[str, str] = {"fontSize": "11"}
 
 # Sizes (px, or a fraction of the height for documents) that draw.io uses if the style has none
 _SIZES: Dict[str, Dict[str, float]] = {

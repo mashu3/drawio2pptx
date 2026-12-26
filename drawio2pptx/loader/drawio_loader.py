@@ -47,8 +47,9 @@ class DrawIOLoader:
         """Convert the <mxGraphModel> element of a page."""
         cells, draw_order = get_draw_order(xml)
         for cell in cells:
-            if cell.get("style"):
-                cell.set("style", self.style_extractor.expand_named_style(cell.get("style")))
+            is_edge = cell.get("edge") == "1"
+            if cell.get("style") or is_edge:
+                cell.set("style", self.style_extractor.expand_named_style(cell.get("style") or "", is_edge))
 
         # Shapes come first, because connectors depend on them
         items: List[Tuple[ET.Element, List[Element]]] = []

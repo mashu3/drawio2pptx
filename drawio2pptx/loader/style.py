@@ -9,7 +9,7 @@ from lxml import etree as ET
 from lxml import html as lxml_html
 
 from ..data.lines import FILL_PATTERNS
-from ..data.shapes import NAMED_STYLES, SHAPE_NAMES, UNPREFIXED_SHAPES
+from ..data.shapes import EDGE_DEFAULTS, NAMED_STYLES, SHAPE_NAMES, UNPREFIXED_SHAPES
 from ..logger import ConversionLogger
 from ..model.intermediate import Shadow, Style
 from .color import ColorParser
@@ -49,10 +49,10 @@ class StyleExtractor:
         """Return all key=value entries of a style string. The last one counts if a key is repeated."""
         return dict(_parse_style(style_str or ""))
 
-    def expand_named_style(self, style_str: str) -> str:
-        """Add what the named styles in a style string (text, image, label) stand for."""
+    def expand_named_style(self, style_str: str, is_edge: bool = False) -> str:
+        """Add what the named styles in a style string (text, image, label) stand for, and the defaults of connectors."""
         given = self.extract_style_values(style_str)
-        defaults: Dict[str, str] = {}
+        defaults: Dict[str, str] = dict(EDGE_DEFAULTS) if is_edge else {}
         for name in style_str.split(";"):
             defaults.update(NAMED_STYLES.get(name.strip(), {}))
         extra = [f"{key}={value}" for key, value in defaults.items() if key not in given]

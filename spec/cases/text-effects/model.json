@@ -250,12 +250,12 @@
         },
         {
           "type": "text",
-          "x": 258.4,
-          "y": 361.6,
+          "x": 260.2,
+          "y": 362.3,
           "label": {
-            "paragraphs": [{"runs": [{"text": "label", "font_family": "Helvetica"}]}],
-            "w": 43.2,
-            "h": 16.8,
+            "paragraphs": [{"runs": [{"text": "label", "font_family": "Helvetica", "font_size": 11.0}]}],
+            "w": 39.6,
+            "h": 15.4,
             "inside": false,
             "word_wrap": false,
             "border": "00AA00",
