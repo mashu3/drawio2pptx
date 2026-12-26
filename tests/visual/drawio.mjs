@@ -49,7 +49,7 @@ async function draw({ xml, page, margin }) {
   return { x, y, width, height, cells };
 }
 
-async function work() {
+async function openTab() {
   const tab = await browser.newPage({ deviceScaleFactor: 2 });
   await tab.route("https://viewer.diagrams.net/stencils/**", (route) => {
     const body = stencils[new URL(route.request().url()).pathname.replace("/stencils/", "")];
@@ -57,6 +57,11 @@ async function work() {
   });
   await tab.setContent('<!DOCTYPE html><body style="margin:0"></body>');
   for (const content of [viewer, ...scripts]) await tab.addScriptTag({ content });
+  return tab;
+}
+
+async function work() {
+  let tab = await openTab();
   while (queue.length) {
     const { source, target } = queue.shift();
     const xml = readFileSync(source, "utf8");
@@ -68,6 +73,8 @@ async function work() {
         await tab.setViewportSize({ width: result.width, height: result.height });
         await tab.waitForTimeout(300); // Chrome repeats parts of large pictures without this
         await tab.screenshot({ path: `${target}-${page + 1}.png` });
+      } else {
+        tab = await openTab(); // The old one may still be busy
       }
       pages.push(result); // null if draw.io cannot draw it
     }

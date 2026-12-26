@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import html
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -34,6 +35,8 @@ SCORES = HERE / "scores.json"
 RESULTS = HERE / "results"
 # PowerPoint shows a message about slides as large as the ones of this case, and waits
 LEFT_OUT = {"broken-values"}
+# Shapes of the tests that would keep draw.io busy for ever, or make it leave the page
+_HANGS = re.compile(r"^mxCellRenderer.*test\.(endless|forbidden)'.*$", re.M)
 # PowerPoint may only read and write in its own folder without asking
 SHARED = Path.home() / "Library/Containers/com.microsoft.Powerpoint/Data/tmp/drawio2pptx-visual"
 
@@ -55,7 +58,7 @@ def _read_test_stencils() -> Dict[str, str]:
 def draw_with_drawio(sources: Dict[str, Path], offline: bool) -> Dict[str, Path]:
     """Draw diagrams with draw.io, unless there are pictures of the same diagram. Returns the start of their paths."""
     stencils = _read_test_stencils() if offline else {}
-    scripts = [path.read_text() for path in sorted(SPEC.glob("shapes/*.js"))] if offline else []
+    scripts = [_HANGS.sub("", path.read_text()) for path in sorted(SPEC.glob("shapes/*.js"))] if offline else []
     shared = json.dumps([library.DRAWIO_VERSION, stencils, scripts]).encode() + (HERE / "drawio.mjs").read_bytes()
     targets = {name: RESULTS / "drawio" / _key(shared, path.read_bytes()) for name, path in sources.items()}
     diagrams = [
@@ -111,7 +114,8 @@ def compare(name: str, reference: Path, slides: Path) -> Dict[str, Any]:
     pictures = sorted(slides.parent.glob(f"{slides.name}-*.png"), key=lambda path: int(path.stem.rpartition("-")[2]))
     result = {"name": name, "pages": [], "slides": len(pictures)}
     for number, (page, path) in enumerate(zip(pages, pictures), 1):
-        if not page:  # draw.io cannot draw it
+        if not page:
+            print(f"draw.io cannot draw page {number} of {name}")
             result["pages"].append({"score": 0, "files": [], "cells": []})
             continue
         first, second = read_picture(f"{reference}-{number}.png"), read_picture(path)
