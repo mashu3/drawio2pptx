@@ -16,8 +16,6 @@ import { readInlineStencil, type StencilLibrary } from "../stencil/library";
 import { ScriptError } from "../stencil/script";
 import { cylinderLid } from "./labels";
 
-/** PowerPoint shapes with a fixed form, which only fits the default size of draw.io. */
-const DEFAULT_SIZES: Record<string, number> = { document: 0.3, tape: 0.4 };
 /** How often a script may ask for stencils that depend on others. */
 const MAX_ROUNDS = 10;
 
@@ -51,8 +49,6 @@ function fitsPreset(shapeType: string, style: StyleValues): boolean {
   if (!isDrawn(shapeType)) return true;
   if (["north", "south", "west"].includes(style.direction ?? "") && shapeType !== "rhombus") return false;
   if (style.rounded === "1" && hasRoundCorners(shapeType)) return false;
-  const usual = lookup(DEFAULT_SIZES, shapeType);
-  if (usual !== undefined) return styleNumber(style, "size", usual) === usual;
   return style.lid !== "0" && (shapeType !== "right_arrow" || styleNumber(style, "notch", 0) === 0);
 }
 

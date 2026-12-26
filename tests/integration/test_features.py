@@ -342,8 +342,8 @@ def test_image_style_may_be_named_anywhere(convert):
     ("shape=cylinder3;size=10;", 2 - 20, 2 - 10),  # PowerPoint itself leaves 20 and 10 px free
     ("shape=cylinder3;size=10;boundedLbl=1;", 2, 2 + 3 - 10),
     ("shape=cylinder3;size=10;boundedLbl=1;lid=0;", 2 + 10, 2 + 1.5),
-    ("shape=document;", 2, 2 - 60 * 0.198056),
-    ("shape=document;boundedLbl=1;", 2, 2 + 18 - 60 * 0.198056),
+    ("shape=document;", 2, 2),
+    ("shape=document;boundedLbl=1;", 2, 2 + 18),
 ])
 def test_label_of_cylinders_and_documents(convert, style, top, bottom):
     label = find_label(convert(vertex(style, "Text")))

@@ -133,6 +133,8 @@
     "draw": "M 0 0 L w 0 L w h-d/2 Q w*3/4 h-1.4*d w/2 h-d/2 Q w/4 h+.4*d 0 h-d/2 Z FS",
     "bounded": "0 0 h*size 0"
   },
+  "flowchart_document": "document",
+  "flowchart_tape": "tape",
   "mxgraph.flowchart.document2": {
     "style": {"size": 0.5},
     "let": {"d": "h*clamp(size, 1)"},

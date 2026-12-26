@@ -12,10 +12,10 @@ import pytest
 from drawio2pptx import convert
 
 
-def test_cylinder_and_document_are_emitted_as_preset_shapes(
+def test_cylinder_is_a_preset_shape_and_document_is_drawn(
     sample_dir: Path, tmp_path: Path
 ) -> None:
-    """cylinder3 and document in sample.drawio are emitted as PPTX preset geometries."""
+    """A cylinder is one of the shapes of PowerPoint, but its document has a flatter wave than the one of draw.io."""
     sample_path = sample_dir / "sample.drawio"
     out_path = tmp_path / "sample_cylinder_document.pptx"
 
@@ -34,17 +34,13 @@ def test_cylinder_and_document_are_emitted_as_preset_shapes(
     )
 
     document_name = 'name="drawio2pptx:shape:fYnb-Lad83hC8_SQXFiI-2"'
-    assert document_name in slide_xml
-    assert re.search(
-        document_name + r"[\s\S]*?prst=\"flowChartDocument\"",
-        slide_xml,
-    )
+    assert re.search(document_name + r'(?:(?!<p:sp>)[\s\S])*?<a:custGeom>', slide_xml)
 
 
-def test_tape_is_a_preset_shape(
+def test_tape_is_drawn(
     sample_dir: Path, tmp_path: Path
 ) -> None:
-    """The tape in sample.drawio is one of the shapes of PowerPoint."""
+    """The tape in sample.drawio has the waves of draw.io, and not the ones of PowerPoint."""
     sample_path = sample_dir / "sample.drawio"
     out_path = tmp_path / "sample_tape_datastorage.pptx"
 
@@ -54,11 +50,7 @@ def test_tape_is_a_preset_shape(
         slide_xml = z.read("ppt/slides/slide1.xml").decode("utf-8", errors="ignore")
 
     tape_name = 'name="drawio2pptx:shape:fYnb-Lad83hC8_SQXFiI-5"'
-    assert tape_name in slide_xml
-    assert re.search(
-        tape_name + r"[\s\S]*?prst=\"flowChartPunchedTape\"",
-        slide_xml,
-    )
+    assert re.search(tape_name + r'(?:(?!<p:sp>)[\s\S])*?<a:custGeom>', slide_xml)
 
 
 def test_offpage_connector_is_drawn_and_flipV_is_applied(

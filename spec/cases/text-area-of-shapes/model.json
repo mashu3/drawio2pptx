@@ -312,7 +312,20 @@
           "y": 370.0,
           "w": 100.0,
           "h": 80.0,
-          "preset": "flowChartDocument",
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 0.0],
+                ["L", 100.0, 0.0],
+                ["L", 100.0, 68.0],
+                ["C", 83.333333, 53.6, 66.666667, 53.6, 50.0, 68.0],
+                ["C", 33.333333, 82.4, 16.666667, 82.4, 0.0, 68.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
@@ -328,7 +341,21 @@
           "y": 370.0,
           "w": 100.0,
           "h": 80.0,
-          "preset": "flowChartPunchedTape",
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 16.0],
+                ["C", 16.666667, 35.2, 33.333333, 35.2, 50.0, 16.0],
+                ["C", 66.666667, -3.2, 83.333333, -3.2, 100.0, 16.0],
+                ["L", 100.0, 64.0],
+                ["C", 83.333333, 44.8, 66.666667, 44.8, 50.0, 64.0],
+                ["C", 33.333333, 83.2, 16.666667, 83.2, 0.0, 64.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
@@ -582,7 +609,20 @@
           "y": 590.0,
           "w": 100.0,
           "h": 80.0,
-          "preset": "flowChartDocument",
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 0.0],
+                ["L", 100.0, 0.0],
+                ["L", 100.0, 68.0],
+                ["C", 83.333333, 53.6, 66.666667, 53.6, 50.0, 68.0],
+                ["C", 33.333333, 82.4, 16.666667, 82.4, 0.0, 68.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
           "transform": {"flip_h": true},
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {

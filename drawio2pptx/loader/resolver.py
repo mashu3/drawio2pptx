@@ -21,10 +21,6 @@ from ..stencil.script import ScriptError
 from .labels import cylinder_lid
 
 
-# PowerPoint shapes with a fixed form, which only fits the default size of draw.io
-_DEFAULT_SIZES = {"document": 0.3, "tape": 0.4}
-
-
 @dataclass
 class ResolvedShape:
     """How to draw a shape: as its parts or, if there are none, as a PowerPoint shape."""
@@ -59,8 +55,6 @@ def _fits_preset(shape_type: str, style: Mapping[str, str]) -> bool:
         return False
     if style.get("rounded") == "1" and has_round_corners(shape_type):
         return False
-    if shape_type in _DEFAULT_SIZES:
-        return style_number(style, "size", _DEFAULT_SIZES[shape_type]) == _DEFAULT_SIZES[shape_type]
     return style.get("lid") != "0" and (shape_type != "right_arrow" or style_number(style, "notch", 0.0) == 0)
 
 

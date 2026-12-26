@@ -28,10 +28,10 @@ SHAPE_NAMES: Dict[str, str] = {
     # mxgraph.flowchart shapes
     "mxgraph.flowchart.decision": "decision",
     "mxgraph.flowchart.data": "data",
-    "mxgraph.flowchart.document": "document",
+    "mxgraph.flowchart.document": "flowchart_document",
     "mxgraph.flowchart.process": "process",
     "mxgraph.flowchart.predefined_process": "predefined_process",
-    "mxgraph.flowchart.paper_tape": "tape",
+    "mxgraph.flowchart.paper_tape": "flowchart_tape",
     "mxgraph.flowchart.manual_input": "manual_input",
     "mxgraph.flowchart.extract": "extract",
     "mxgraph.flowchart.merge_or_storage": "merge",
@@ -66,8 +66,8 @@ _PRESETS: Dict[str, str] = {
     "cylinder": "can",
     "shaded_cube": "cube",
     # Flowchart shapes
-    "document": "flowChartDocument",
-    "tape": "flowChartPunchedTape",
+    "flowchart_document": "flowChartDocument",
+    "flowchart_tape": "flowChartPunchedTape",
     "data": "flowChartInputOutput",
     "data_storage": "flowChartOnlineStorage",
     "data-storage": "flowChartOnlineStorage",
