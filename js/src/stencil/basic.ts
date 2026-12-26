@@ -28,7 +28,7 @@ const DEFINITIONS = { ...shapes, ...libraries } as unknown as Record<string, Def
 const VALUES: Record<string, number> = {
   M: 2, L: 2, Q: 4, C: 6, A: 6, Z: 0, ARC: 6, ARCBACK: 6, R: 4, RR: 5, E: 4,
   P: 0, PL: 0, F: 0, S: 0, FS: 0, USE: 5, ICON: 5, ICON1: 5, SHADE: 1, if: 1, else: 0, end: 0,
-  save: 0, restore: 0, dash: 1, width: 1, alpha: 1, fillcolor: 1, strokecolor: 1,
+  save: 0, restore: 0, dash: 1, width: 1, alpha: 1, fillcolor: 1, strokecolor: 1, gradient: 3,
 };
 const PAINT: Record<string, string> = { F: "<fill/>", S: "<stroke/>", FS: "<fillstroke/>" };
 
@@ -171,9 +171,11 @@ class Shape {
           drawing += `<${command}/>`;
           break;
         case "fillcolor":
-        case "strokecolor": {
+        case "strokecolor":
+        case "gradient": {
           const [color, fallback] = texts[0].split(":");
-          drawing += `<${command} color="${color}"${fallback ? ` default="${fallback}"` : ""}/>`;
+          const details = command === "gradient" ? ` direction="${texts[1]}" alpha="${this.value(texts[2])}"` : "";
+          drawing += `<${command} color="${color}"${fallback ? ` default="${fallback}"` : ""}${details}/>`;
           break;
         }
         case "dash":

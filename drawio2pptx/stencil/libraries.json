@@ -224,14 +224,14 @@
   "mxgraph.eip.messagechannel": {
     "let": {"y": "h/2"},
     "draw": [
-      "save fillcolor channelColor2:#B3B3B3 M 8 y+10 A 12 12 0 1 8 y-10 L w-8 y-10 A 12 12 0 1 w-8 y+10 Z FS",
+      "save fillcolor channelColor1:#E6E6E6 gradient channelColor2:#808080 south 1 M 8 y+10 A 12 12 0 1 8 y-10 L w-8 y-10 A 12 12 0 1 w-8 y+10 Z FS",
       "fillcolor channelColor1:#E6E6E6 M w-8 y-10 A 12 12 0 1 w-8 y+10 A 12 12 0 1 w-8 y-10 Z FS restore"
     ]
   },
   "mxgraph.eip.datachannel": {
     "let": {"y": "h/2"},
     "draw": [
-      "save fillcolor channelColor2:#B3B3B3 M 8 y+10 A 12 12 0 1 8 y-10 L w-8 y-10 A 12 12 0 1 w-8 y+10 Z FS",
+      "save fillcolor channelColor1:#E6E6E6 gradient channelColor2:#808080 south 1 M 8 y+10 A 12 12 0 1 8 y-10 L w-8 y-10 A 12 12 0 1 w-8 y+10 Z FS",
       "fillcolor channelColor1:#E6E6E6 M w-8 y-10 A 12 12 0 1 w-8 y+10 A 12 12 0 1 w-8 y-10 Z FS restore",
       "save width 1 fillcolor markerColor:#FFFBC0",
       "if 44<w R 20 y-5 10 10 FS end",
@@ -260,7 +260,7 @@
   "mxgraph.eip.deadletterchannel": {
     "let": {"y": "h/2"},
     "draw": [
-      "save fillcolor channelColor2:#B3B3B3 M 8 y+10 A 12 12 0 1 8 y-10 L w-8 y-10 A 12 12 0 1 w-8 y+10 Z FS",
+      "save fillcolor channelColor1:#E6E6E6 gradient channelColor2:#808080 south 1 M 8 y+10 A 12 12 0 1 8 y-10 L w-8 y-10 A 12 12 0 1 w-8 y+10 Z FS",
       "fillcolor channelColor1:#E6E6E6 M w-8 y-10 A 12 12 0 1 w-8 y+10 A 12 12 0 1 w-8 y-10 Z FS restore",
       "fillcolor markerColor:#FF0000 width 1 M w/2-6 y-3 L w/2-3 y-6 L w/2+3 y-6 L w/2+6 y-3 L w/2+6 y+3 L w/2+3",
       "y+6 L w/2-3 y+6 L w/2-6 y+3 Z FS width 2 strokecolor markerIconColor:#FFFFFF M w/2-4 y L w/2+4 y S"
@@ -269,7 +269,7 @@
   "mxgraph.eip.invalidmessagechannel": {
     "let": {"y": "h/2"},
     "draw": [
-      "save fillcolor channelColor2:#B3B3B3 M 8 y+10 A 12 12 0 1 8 y-10 L w-8 y-10 A 12 12 0 1 w-8 y+10 Z FS",
+      "save fillcolor channelColor1:#E6E6E6 gradient channelColor2:#808080 south 1 M 8 y+10 A 12 12 0 1 8 y-10 L w-8 y-10 A 12 12 0 1 w-8 y+10 Z FS",
       "fillcolor channelColor1:#E6E6E6 M w-8 y-10 A 12 12 0 1 w-8 y+10 A 12 12 0 1 w-8 y-10 Z FS restore",
       "fillcolor markerColor:#FFE040 width 1 M w/2-6 y+5 L w/2 y-5 L w/2+6 y+5 Z FS M w/2 y-2 L w/2 y+2 M w/2",
       "y+3 L w/2 y+4 S"
@@ -891,7 +891,7 @@
   "mxgraph.infographic.cylinder": {
     "draw": [
       "M 0 10 A w/2 10 0 1 w 10 L w h-10 A w/2 10 0 1 0 h-10 Z FS",
-      "SHADE .15 M 0 10 A w/2 10 0 0 w 10 L w h-10 A w/2 10 0 1 0 h-10 Z F end"
+      "save fillcolor #000000 gradient #FFFFFF east .4 M 0 10 A w/2 10 0 0 w 10 L w h-10 A w/2 10 0 1 0 h-10 Z F restore"
     ]
   },
   "mxgraph.infographic.flag": {

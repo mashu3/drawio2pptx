@@ -9,7 +9,7 @@ import { lookup } from "../data/lookup";
 import { styleNumber, type StyleValues } from "../data/shapes";
 import { attribute, findChildren } from "../dom";
 import type { Point } from "../geom/polyline";
-import { create, SHAPE_FILL, SHAPE_STROKE, VectorPart, type Label } from "../model/model";
+import { create, Gradient, SHAPE_FILL, SHAPE_STROKE, VectorPart, type Label } from "../model/model";
 import { modulo, parseNumber } from "../numbers";
 import { Canvas, merge, rectCommands, type Bounds, type Color } from "./canvas";
 
@@ -119,7 +119,16 @@ class StencilPainter extends Canvas {
       case "fillstroke": this.paint(true, true); break;
       case "save": this.save(); break;
       case "restore": this.restore(); break;
-      case "fillcolor": state.fill = resolveColor(element, this.style); break;
+      case "fillcolor":
+        state.fill = resolveColor(element, this.style);
+        state.gradient = null;
+        break;
+      case "gradient": { // Only the shapes of this package have this
+        const [color, alpha] = [resolveColor(element, this.style), numberOf(element, "alpha", 1)];
+        const direction = element.getAttribute("direction") || "south";
+        if (color) state.gradient = create(Gradient, { color, direction, start_opacity: alpha, end_opacity: alpha });
+        break;
+      }
       case "strokecolor": state.stroke = resolveColor(element, this.style); break;
       case "strokewidth":
         state.strokeWidth = numberOf(element, "width", 1) * (element.getAttribute("fixed") === "1" ? 1 : this.scale);

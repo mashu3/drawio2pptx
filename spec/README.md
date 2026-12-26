@@ -69,6 +69,7 @@ Expressions know `+ - * / ( ) < > <= >= ==`, `min`, `max`, `abs`, `sin`, `cos`, 
 | `R x y w h`, `RR x y w h radius`, `E x y w h` | Rectangle, rounded rectangle, ellipse |
 | `F`, `S`, `FS` | Fill, draw the line, or both |
 | `fillcolor c`, `strokecolor c` | `fill`, `stroke`, a color or the name of a style, which may have a default after a colon |
+| `gradient c direction n` | Let the fill color change into this one towards `north`, `south`, `east` or `west`, with this opacity |
 | `width n`, `dash n`, `save`, `restore` | Line width, dashes on (1) or off (0), and the state of all of these |
 | `if n … else … end` | Draw only if the value is not 0 |
 | `SHADE n … end` | Fill with black (n > 0) or white (n < 0) of this opacity, if n is not 0 |

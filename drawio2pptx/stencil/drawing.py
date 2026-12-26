@@ -10,7 +10,7 @@ from typing import Callable, Dict, List, Mapping, Optional, Tuple
 from lxml import etree as ET
 
 from ..data.shapes import style_number
-from ..model.intermediate import SHAPE_FILL, SHAPE_STROKE, Label, VectorPart
+from ..model.intermediate import SHAPE_FILL, SHAPE_STROKE, Gradient, Label, VectorPart
 from .canvas import Canvas, hex_color, merge, rect_commands
 
 FindStencil = Callable[[Optional[str]], Optional[ET._Element]]
@@ -164,6 +164,15 @@ class _StencilPainter(Canvas):
 
     def _do_fillcolor(self, element: ET._Element) -> None:
         self.state.fill = _resolve_color(element, self.style)
+        self.state.gradient = None
+
+    def _do_gradient(self, element: ET._Element) -> None:
+        """Change the fill color towards another one. Only the shapes of this package have this."""
+        color, alpha = _resolve_color(element, self.style), _number(element, "alpha", 1)
+        if color:
+            self.state.gradient = Gradient(
+                color, element.get("direction") or "south", start_opacity=alpha, end_opacity=alpha
+            )
 
     def _do_strokecolor(self, element: ET._Element) -> None:
         self.state.stroke = _resolve_color(element, self.style)

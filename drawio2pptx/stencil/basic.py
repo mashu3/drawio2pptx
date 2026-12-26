@@ -23,6 +23,7 @@ _VALUES = {
     "M": 2, "L": 2, "Q": 4, "C": 6, "A": 6, "Z": 0, "ARC": 6, "ARCBACK": 6, "R": 4, "RR": 5, "E": 4,
     "P": 0, "PL": 0, "F": 0, "S": 0, "FS": 0, "USE": 5, "ICON": 5, "ICON1": 5, "SHADE": 1, "if": 1, "else": 0, "end": 0,
     "save": 0, "restore": 0, "dash": 1, "width": 1, "alpha": 1, "fillcolor": 1, "strokecolor": 1,
+    "gradient": 3,
 }
 _POINT_TAGS = {
     "M": '<move x="{}" y="{}"/>', "L": '<line x="{}" y="{}"/>', "Q": '<quad x1="{}" y1="{}" x2="{}" y2="{}"/>',
@@ -139,9 +140,11 @@ class _Shape:
                 add(_PAINT[command])
             elif command in ("save", "restore"):
                 add(f"<{command}/>")
-            elif command in ("fillcolor", "strokecolor"):
+            elif command in ("fillcolor", "strokecolor", "gradient"):
                 color, _, default = values[0].partition(":")
-                add(f'<{command} color="{color}"' + (f' default="{default}"/>' if default else "/>"))
+                default = f' default="{default}"' if default else ""
+                details = f' direction="{values[1]}" alpha="{self.value(values[2])}"' if command == "gradient" else ""
+                add(f'<{command} color="{color}"{default}{details}/>')
             elif command == "dash":
                 add(f'<dashed dashed="{int(self.value(values[0]) != 0)}"/>')
             elif command == "width":

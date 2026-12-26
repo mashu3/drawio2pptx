@@ -1153,9 +1153,17 @@
               </a:path>
             </a:pathLst>
           </a:custGeom>
-          <a:solidFill>
-            <a:srgbClr val="B3B3B3"/>
-          </a:solidFill>
+          <a:gradFill rotWithShape="1">
+            <a:gsLst>
+              <a:gs pos="37500">
+                <a:srgbClr val="E6E6E6"/>
+              </a:gs>
+              <a:gs pos="62500">
+                <a:srgbClr val="808080"/>
+              </a:gs>
+            </a:gsLst>
+            <a:lin ang="5400000" scaled="0"/>
+          </a:gradFill>
           <a:ln w="9525">
             <a:solidFill>
               <a:srgbClr val="6C8EBF"/>
@@ -1353,9 +1361,17 @@
               </a:path>
             </a:pathLst>
           </a:custGeom>
-          <a:solidFill>
-            <a:srgbClr val="B3B3B3"/>
-          </a:solidFill>
+          <a:gradFill rotWithShape="1">
+            <a:gsLst>
+              <a:gs pos="37500">
+                <a:srgbClr val="E6E6E6"/>
+              </a:gs>
+              <a:gs pos="62500">
+                <a:srgbClr val="808080"/>
+              </a:gs>
+            </a:gsLst>
+            <a:lin ang="5400000" scaled="0"/>
+          </a:gradFill>
           <a:ln w="9525">
             <a:solidFill>
               <a:srgbClr val="6C8EBF"/>
@@ -1646,9 +1662,17 @@
               </a:path>
             </a:pathLst>
           </a:custGeom>
-          <a:solidFill>
-            <a:srgbClr val="B3B3B3"/>
-          </a:solidFill>
+          <a:gradFill rotWithShape="1">
+            <a:gsLst>
+              <a:gs pos="37500">
+                <a:srgbClr val="E6E6E6"/>
+              </a:gs>
+              <a:gs pos="62500">
+                <a:srgbClr val="808080"/>
+              </a:gs>
+            </a:gsLst>
+            <a:lin ang="5400000" scaled="0"/>
+          </a:gradFill>
           <a:ln w="9525">
             <a:solidFill>
               <a:srgbClr val="6C8EBF"/>
@@ -2009,9 +2033,17 @@
               </a:path>
             </a:pathLst>
           </a:custGeom>
-          <a:solidFill>
-            <a:srgbClr val="B3B3B3"/>
-          </a:solidFill>
+          <a:gradFill rotWithShape="1">
+            <a:gsLst>
+              <a:gs pos="37500">
+                <a:srgbClr val="E6E6E6"/>
+              </a:gs>
+              <a:gs pos="62500">
+                <a:srgbClr val="808080"/>
+              </a:gs>
+            </a:gsLst>
+            <a:lin ang="5400000" scaled="0"/>
+          </a:gradFill>
           <a:ln w="9525">
             <a:solidFill>
               <a:srgbClr val="6C8EBF"/>

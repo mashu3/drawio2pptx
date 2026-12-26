@@ -517,7 +517,7 @@
                 ["Z"]
               ],
               "fill": "000000",
-              "fill_alpha": 0.15
+              "gradient": {"color": "FFFFFF", "direction": "east", "start_opacity": 0.4, "end_opacity": 0.4}
             }
           ],
           "style": {"fill": "1A8CD8", "stroke": "0B3A5C"}

@@ -2706,11 +2706,31 @@
               </a:path>
             </a:pathLst>
           </a:custGeom>
-          <a:solidFill>
-            <a:srgbClr val="000000">
-              <a:alpha val="15000"/>
-            </a:srgbClr>
-          </a:solidFill>
+          <a:gradFill rotWithShape="1">
+            <a:gsLst>
+              <a:gs pos="0">
+                <a:srgbClr val="000000">
+                  <a:alpha val="40000"/>
+                </a:srgbClr>
+              </a:gs>
+              <a:gs pos="25000">
+                <a:srgbClr val="404040">
+                  <a:alpha val="40000"/>
+                </a:srgbClr>
+              </a:gs>
+              <a:gs pos="50000">
+                <a:srgbClr val="808080">
+                  <a:alpha val="40000"/>
+                </a:srgbClr>
+              </a:gs>
+              <a:gs pos="100000">
+                <a:srgbClr val="FFFFFF">
+                  <a:alpha val="40000"/>
+                </a:srgbClr>
+              </a:gs>
+            </a:gsLst>
+            <a:lin ang="0" scaled="0"/>
+          </a:gradFill>
           <a:ln w="9525">
             <a:noFill/>
           </a:ln>
