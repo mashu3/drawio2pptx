@@ -3,6 +3,7 @@
  *
  * draw.io draws a table as a box with rows and cells inside. Where a table of PowerPoint cannot do the same,
  * such as with connectors to single rows, it stays a group of shapes, and only gets the lines between its cells.
+ * Cells that cannot be cells of PowerPoint, such as icons, stay shapes in front of an empty cell.
  */
 import { lookup } from "../data/lookup";
 import { shapeSize, type StyleValues } from "../data/shapes";
@@ -17,6 +18,7 @@ import { fitTableCell } from "./labels";
 type Item = [cell: Element, elements: ModelElement[]];
 type Slot = number | null;
 type Line = Style | null;
+type Ids = Set<string | null>;
 
 /** Edges that are closer (px) are the same. */
 const TOLERANCE = 0.5;
@@ -183,8 +185,8 @@ function addTableLines(table: Table, { slots, across, down }: Grid): void {
   }
 }
 
-/** Add the lines that rows and cells have themselves. They are in front of the ones of the table. */
-function addOwnLines(table: Table, { xs, ys, across, down }: Grid): void {
+/** Add the lines that rows and boxes in cells have themselves. They are in front of the ones of the table. */
+function addOwnLines(table: Table, { xs, ys, across, down }: Grid, boxes: Ids): void {
   const surround = (x: number, y: number, shape: ShapeElement, style: StyleValues) => {
     const line = lineOf(shape.style);
     if (!line) return;
@@ -201,63 +203,89 @@ function addOwnLines(table: Table, { xs, ys, across, down }: Grid): void {
   table.rows.forEach(({ shape, style }, index) => {
     surround(shape.x - table.shape.x, shape.y - table.shape.y, shape, style);
     for (const area of table.areas) {
-      if (area.kind === "cell" && area.row === index) surround(area.x, area.y, area.shape, area.style);
+      if (area.kind === "cell" && area.row === index && boxes.has(area.shape.id)) {
+        surround(area.x, area.y, area.shape, area.style);
+      }
     }
   });
 }
 
-/** Whether a shape is a box that a cell of a table can look like. */
-function isPlain({ preset, transform, picture, link, style, label, texts }: ShapeElement): boolean {
+/** Whether a shape without its text is a box that a cell of a table can look like. */
+function isBox({ preset, transform, picture, parts }: ShapeElement, outline: Outline, types: string[]): boolean {
+  const { shapeType, style } = outline;
   return (
-    preset === "rect" && !transform.rotation && !transform.flip_h && !transform.flip_v && !picture && link === null &&
-    style.gradient_color === null && style.fill_pattern === null && style.shadow === null &&
-    !texts.length && (!label || (label.inside && label.border === null))
+    types.includes(shapeType) && style.glass !== "1" && preset === "rect" &&
+    !transform.rotation && !transform.flip_h && !transform.flip_v && !picture &&
+    (!parts.length || shapeType === "tablerow" || shapeType === "partialrectangle") // Those are only its lines
   );
 }
 
-/** Color and opacity of what is behind the text of an area. */
-function findFill(table: Table, area: Area): [fill: string | null, opacity: number] {
+function hasPlainFill({ style }: ShapeElement): boolean {
+  return style.gradient_color === null && style.fill_pattern === null;
+}
+
+/** Whether a cell of a table can have the text of a shape. */
+function hasPlainText({ link, texts, label }: ShapeElement): boolean {
+  return link === null && !texts.length && (!label || (label.inside && label.border === null));
+}
+
+/** The fill of a style without its line. */
+function fillOf({ fill, gradient_color, gradient_direction, fill_pattern, fill_opacity }: Style): Style {
+  return create(Style, { fill, gradient_color, gradient_direction, fill_pattern, fill_opacity });
+}
+
+/** What is behind the text of an area. */
+function findFill(table: Table, area: Area, boxes: Ids): Style {
   const { style, header } = table.shape;
-  if (area.kind === "title") return [style.fill, style.fill_opacity];
-  for (const owner of [area.shape, table.rows[area.row].shape]) {
-    if (owner.style.fill) return [owner.style.fill, owner.style.fill_opacity];
+  if (area.kind === "title") return fillOf(style);
+  for (const owner of [...(boxes.has(area.shape.id) ? [area.shape] : []), table.rows[area.row].shape]) {
+    if (owner.style.fill) return fillOf(owner.style);
   }
+  const { fill_opacity } = style;
   if (area.kind === "cell") {
     const siblings = table.areas.filter(({ kind, row }) => kind === "cell" && row === area.row);
     for (const [name, index] of [["Row", area.row], ["Column", siblings.indexOf(area)]] as const) {
-      const color = parseColor(lookup(table.style, `${index % 2 ? "even" : "odd"}${name}Color`));
-      if (color) return [color, style.fill_opacity];
+      const fill = parseColor(lookup(table.style, `${index % 2 ? "even" : "odd"}${name}Color`));
+      if (fill) return create(Style, { fill, fill_opacity });
     }
   }
-  return [header ? header.body_fill : style.fill, style.fill_opacity];
+  return create(Style, { fill: header ? header.body_fill : style.fill, fill_opacity });
 }
 
-/** Return the table for PowerPoint, or null if it cannot show the content. */
-function buildTable(table: Table, grid: Grid): TableElement | null {
-  addOwnLines(table, grid);
+/**
+ * Return the table for PowerPoint with the ids of the cells whose text is in it, or null if this is not possible.
+ *
+ * Cells that are no boxes stay shapes. The text of plain boxes can be in the table.
+ */
+function buildTable(table: Table, grid: Grid, boxes: Ids, plain: Ids): [element: TableElement, done: Ids] | null {
+  addOwnLines(table, grid, boxes);
   const { shape } = table;
   const { slots, across, down } = grid;
   const sizes = (edges: number[]) => edges.slice(1).map((edge, index) => edge - edges[index]);
   const cells: TableCell[] = [];
+  const done: Ids = new Set();
   for (const [index, area] of table.areas.entries()) {
     const own = slots.flatMap((columns, row) => columns.flatMap((slot, column) => (slot === index ? [[row, column]] : [])));
     if (!own.length) return null;
     const [[top, left], [bottom, right]] = [own[0], own[own.length - 1]];
-    let { label } = area.shape;
+    const { id, x, y, label: text } = area.shape;
+    const isCell = area.kind === "cell";
+    let label = !isCell || plain.has(id) ? text : null;
     if (label) {
-      label = fitTableCell(label, shape.x + area.x - area.shape.x, shape.y + area.y - area.shape.y, area.w, area.h);
-      if (!label) return null;
+      label = fitTableCell(label, shape.x + area.x - x, shape.y + area.y - y, area.w, area.h);
+      if (!label && !isCell) return null;
     }
-    const [fill, opacity] = findFill(table, area);
+    if (isCell && plain.has(id) && (label || !text)) done.add(id);
     cells.push(create(TableCell, {
       row: top, column: left, row_span: bottom - top + 1, column_span: right - left + 1,
-      fill, fill_opacity: opacity, label,
+      style: findFill(table, area, boxes), label,
       top: across[top][left], left: down[top][left], bottom: across[bottom + 1][left], right: down[top][right + 1],
     }));
   }
-  return create(TableElement, {
+  return [create(TableElement, {
     id: shape.id, x: shape.x, y: shape.y, columns: sizes(grid.xs), rows: sizes(grid.ys), cells,
-  });
+    shadow: shape.style.shadow,
+  }), done];
 }
 
 /** The lines between cells, for tables that stay shapes. All others belong to one of the shapes. */
@@ -297,20 +325,16 @@ function joinLines({ xs, ys, slots, across, down }: Grid, table: Table): Connect
 /**
  * Replace the shapes of tables by tables of PowerPoint. Other tables get the lines between their cells.
  *
- * The items are the cells that are drawn, and what is drawn for them.
+ * The items are the cells that are drawn, from back to front, and what is drawn for them.
  */
 export function convertTables(items: Item[], cells: Element[], outlines: Map<string | null, Outline>): Item[] {
   const idOf = (cell: Element) => cell.getAttribute("id");
   const parents = new Map(cells.map((cell) => [idOf(cell), cell.getAttribute("parent")]));
   const shapes = new Map(items.filter(([, [first]]) => first.type === "shape").map(([cell, drawn]) => [idOf(cell), drawn]));
   const shapeOf = (id: string | null) => shapes.get(id)![0] as ShapeElement;
-  const typeOf = (id: string | null) => outlines.get(id)!.shapeType;
   const edges = cells.filter((cell) => attribute(cell, "edge") === "1");
-  /** What needs a shape of its own: the ends of connectors, and cells with a description. */
-  const single = new Set([
-    ...edges.flatMap((cell) => [cell.getAttribute("source"), cell.getAttribute("target")]),
-    ...cells.filter((cell) => attribute(cell, "tooltip")).map(idOf),
-  ]);
+  const linked = new Set(edges.flatMap((cell) => [cell.getAttribute("source"), cell.getAttribute("target")]));
+  const hasTooltip = new Set(cells.filter((cell) => attribute(cell, "tooltip")).map(idOf));
   const contents = new Map<string | null, (string | null)[]>();
   for (const [cell] of items) {
     const parent = cell.getAttribute("parent");
@@ -319,6 +343,28 @@ export function convertTables(items: Item[], cells: Element[], outlines: Map<str
   }
   const contentsOf = (id: string | null) => contents.get(id) ?? [];
   const shapesIn = (id: string | null) => contentsOf(id).filter((child) => shapes.has(child));
+  const positions = new Map(items.map(([cell], index) => [idOf(cell), index]));
+  /** The shapes that a cell is in, from the inside. */
+  const containersOf = (id: string | null) => {
+    const result: string[] = [];
+    for (let name = parents.get(id) ?? null; name !== null; name = parents.get(name) ?? null) {
+      if (shapes.has(name)) result.push(name);
+    }
+    return result;
+  };
+  /** Whether something else in the same container is in front of a table, which will be in front of them all. */
+  const isCovered = (id: string | null) => {
+    const containers = containersOf(id);
+    if (!containers.length) return false;
+    const table = shapeOf(id);
+    return [...shapes.keys()].some((name) => {
+      if (positions.get(name)! <= positions.get(id)!) return false;
+      const others = [name, ...containersOf(name)];
+      if (!others.includes(containers[containers.length - 1]) || others.includes(id)) return false;
+      const { x, y, w, h } = shapeOf(name);
+      return x < table.x + table.w && table.x < x + w && y < table.y + table.h && table.y < y + h;
+    });
+  };
 
   const replaced = new Map<string | null, TableElement>();
   const removed = new Set<string | null>();
@@ -333,22 +379,29 @@ export function convertTables(items: Item[], cells: Element[], outlines: Map<str
     const grid = makeGrid(table);
     if (!grid) continue;
     const lines = joinLines(grid, table);
-    let ancestor = parents.get(id) ?? null;
-    while (ancestor !== null && !shapes.has(ancestor)) ancestor = parents.get(ancestor) ?? null;
-    const members = [...rows, ...inner];
+    const isBoxOf = (name: string | null, types: string[]) =>
+      shapes.get(name)!.length === 1 && isBox(shapeOf(name), outlines.get(name)!, types);
+    const boxes = new Set(inner.filter((name) =>
+      isBoxOf(name, ["partialrectangle", "rectangle", ""]) && !shapeOf(name).style.shadow));
+    const plain = new Set([...boxes].filter((name) => hasPlainText(shapeOf(name)) && !hasTooltip.has(name)));
+    const isTable = (count: number) => 2 * count >= inner.length;
     const isSimple =
-      ancestor === null && // PowerPoint has no tables inside groups
-      !members.some((name) => single.has(name)) &&
-      [id, ...rows].every((name) => contentsOf(name).every((child) => shapes.has(child))) &&
-      !inner.some((name) => contentsOf(name).length) &&
-      [id, ...members].every((name) => shapes.get(name)!.length === 1 && isPlain(shapeOf(name))) &&
-      !shapeOf(id).parts.length && !members.some((name) => outlines.get(name)!.style.glass === "1") &&
-      rows.every((name) => ["tablerow", "partialrectangle"].includes(typeOf(name))) &&
-      inner.every((name) => ["partialrectangle", "rectangle", ""].includes(typeOf(name)));
-    const element = isSimple ? buildTable(table, grid) : null;
-    if (element) {
+      // Rows of PowerPoint are no objects of their own
+      ![...rows, ...inner].some((name) => linked.has(name)) && !rows.some((name) => hasTooltip.has(name)) &&
+      isBoxOf(id, ["table"]) && rows.every((name) => isBoxOf(name, ["tablerow", "partialrectangle"])) &&
+      [id, ...rows].map(shapeOf).every((shape) => hasPlainText(shape) && hasPlainFill(shape)) &&
+      !rows.some((name) => shapeOf(name).style.shadow) &&
+      // Mostly a table, and not lanes for other shapes
+      isTable([...plain].filter((name) => !contentsOf(name).length).length) && !isCovered(id);
+    const built = isSimple ? buildTable(table, grid, boxes, plain) : null;
+    if (built && isTable(built[1].size)) {
+      const [element, done] = built;
       replaced.set(id, element);
-      for (const name of members) removed.add(name);
+      for (const name of [...rows, ...done]) removed.add(name);
+      for (const name of boxes) {
+        // The table draws the box, and the shape has the text
+        if (!done.has(name)) Object.assign(shapeOf(name), { style: new Style(), parts: [] });
+      }
     } else {
       drawn.push(...lines);
     }

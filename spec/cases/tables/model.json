@@ -16,7 +16,7 @@
           "cells": [
             {
               "column_span": 2,
-              "fill": "FFFFFF",
+              "style": {"fill": "FFFFFF"},
               "label": {
                 "paragraphs": [{"runs": [{"text": "Table", "font_family": "Helvetica", "bold": true}]}],
                 "w": 240.0,

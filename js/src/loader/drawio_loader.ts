@@ -85,10 +85,10 @@ async function readElements(xml: Element, reader: ShapeReader, logger: Conversio
     if (id) outlines.set(id, outlineOfLine(connector.points));
   }
 
-  items = convertTables(items, cells, outlines);
-  for (const [cell, elements] of items) elements[0].description = attribute(cell, "tooltip") || null;
   const orderOf = ([cell]: [Element, unknown]) => drawOrder.get(cell.getAttribute("id") ?? "") ?? 0;
   items.sort((a, b) => orderOf(a) - orderOf(b));
+  items = convertTables(items, cells, outlines);
+  for (const [cell, elements] of items) elements[0].description = attribute(cell, "tooltip") || null;
   addLineJumps(items, lines, cells);
   return groupElements(items, cells);
 }

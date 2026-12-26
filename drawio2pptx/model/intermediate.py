@@ -211,8 +211,7 @@ class TableCell:
     column: int = 0
     row_span: int = 1
     column_span: int = 1
-    fill: Optional[str] = None
-    fill_opacity: float = 1.0
+    style: Style = field(default_factory=Style)  # Only the fill
     label: Optional[Label] = None
     top: Optional[Style] = None
     left: Optional[Style] = None
@@ -228,6 +227,7 @@ class TableElement(BaseElement):
     columns: List[float] = field(default_factory=list)  # Widths
     rows: List[float] = field(default_factory=list)  # Heights
     cells: List[TableCell] = field(default_factory=list)
+    shadow: Optional[Shadow] = None
 
 
 @dataclass

@@ -193,8 +193,7 @@ export class TableCell {
   column = 0;
   row_span = 1;
   column_span = 1;
-  fill: string | null = null;
-  fill_opacity = 1;
+  style = new Style(); // Only the fill
   label: Label | null = null;
   top: Style | null = null;
   left: Style | null = null;
@@ -213,6 +212,7 @@ export class TableElement {
   columns: number[] = []; // Widths
   rows: number[] = []; // Heights
   cells: TableCell[] = [];
+  shadow: Shadow | null = null;
 }
 
 /** Where a connector jumps over others. */

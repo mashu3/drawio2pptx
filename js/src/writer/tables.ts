@@ -5,7 +5,7 @@ import { pxToEmu } from "../geom/units";
 import { create, Style, type TableCell, type TableElement } from "../model/model";
 import type { Drawn, Slide } from "./slide";
 import { ANCHOR, VERTICAL, writeParagraphs } from "./text";
-import { el, fillNode, lineNode, type XmlNode } from "./xml";
+import { el, lineNode, shadowNode, shapeFillNode, type XmlNode } from "./xml";
 
 /** The text of a slot. Empty text is small, because it also makes rows higher. */
 function writeText(data: TableCell | null, slide: Slide, config: ConversionConfig): XmlNode {
@@ -15,7 +15,7 @@ function writeText(data: TableCell | null, slide: Slide, config: ConversionConfi
 }
 
 /** The space around the text, the lines and the fill of a cell. */
-function writeFormat({ label, left, right, top, bottom, fill, fill_opacity: opacity }: TableCell): XmlNode {
+function writeFormat({ label, left, right, top, bottom, style: fill }: TableCell): XmlNode {
   const [marT, marL, marB, marR] = (label?.insets ?? [0, 0, 0, 0]).map(pxToEmu);
   // Without a line of its own, a side gets a black one
   const line = (name: string, style: Style | null): XmlNode => ({ ...lineNode(style ?? create(Style, {})), name });
@@ -25,7 +25,7 @@ function writeFormat({ label, left, right, top, bottom, fill, fill_opacity: opac
       marL, marR, marT, marB, anchor: label && ANCHOR[label.vertical_align],
       vert: label?.vertical ? "vert270" : lookup(VERTICAL, label?.direction ?? "") ?? null,
     },
-    line("a:lnL", left), line("a:lnR", right), line("a:lnT", top), line("a:lnB", bottom), fillNode(fill, opacity),
+    line("a:lnL", left), line("a:lnR", right), line("a:lnT", top), line("a:lnB", bottom), shapeFillNode(fill),
   );
 }
 
@@ -54,7 +54,8 @@ export function addTable(slide: Slide, table: TableElement, config: ConversionCo
   };
   // Without a style, only the lines and fills of the cells are drawn
   return slide.addTable(table.id ? `drawio2pptx:table:${table.id}` : null, frame, el(
-    "a:tbl", {}, el("a:tblPr"), el("a:tblGrid", {}, ...table.columns.map((width) => el("a:gridCol", { w: pxToEmu(width) }))),
+    "a:tbl", {}, el("a:tblPr", {}, table.shadow && shadowNode(table.shadow)),
+    el("a:tblGrid", {}, ...table.columns.map((width) => el("a:gridCol", { w: pxToEmu(width) }))),
     ...slots.map((row, index) => el(
       "a:tr", { h: pxToEmu(table.rows[index]) },
       ...row.map((slot) => slot ?? el("a:tc", {}, writeText(null, slide, config), el("a:tcPr"))),

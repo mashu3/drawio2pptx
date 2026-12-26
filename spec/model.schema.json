@@ -258,8 +258,7 @@
         "column": {"type": "integer", "default": 0},
         "row_span": {"type": "integer", "default": 1},
         "column_span": {"type": "integer", "default": 1},
-        "fill": {"type": "string"},
-        "fill_opacity": {"type": "number", "default": 1.0},
+        "style": {"$ref": "#/$defs/Style"},
         "label": {"$ref": "#/$defs/Label"},
         "top": {"$ref": "#/$defs/Style"},
         "left": {"$ref": "#/$defs/Style"},
@@ -280,7 +279,8 @@
         "y": {"type": "number", "default": 0.0},
         "columns": {"type": "array", "items": {"type": "number"}},
         "rows": {"type": "array", "items": {"type": "number"}},
-        "cells": {"type": "array", "items": {"$ref": "#/$defs/TableCell"}}
+        "cells": {"type": "array", "items": {"$ref": "#/$defs/TableCell"}},
+        "shadow": {"$ref": "#/$defs/Shadow"}
       },
       "required": ["type"],
       "additionalProperties": false

@@ -117,10 +117,10 @@ class DrawIOLoader:
                 if connector.id:
                     outlines[connector.id] = outline_of_line(connector.points)
 
+        items.sort(key=lambda item: draw_order.get(item[0].get("id"), 0))
         items = convert_tables(items, cells, outlines)
         for cell, (element, *_) in items:
             element.description = cell.get("tooltip")
-        items.sort(key=lambda item: draw_order.get(item[0].get("id"), 0))
         add_line_jumps(items, lines, cells)
         return group_elements(items, cells)
 

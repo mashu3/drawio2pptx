@@ -3,6 +3,7 @@ Turns the tables of draw.io into tables of PowerPoint.
 
 draw.io draws a table as a box with rows and cells inside. Where a table of PowerPoint cannot do the same,
 such as with connectors to single rows, it stays a group of shapes, and only gets the lines between its cells.
+Cells that cannot be cells of PowerPoint, such as icons, stay shapes in front of an empty cell.
 """
 from dataclasses import dataclass, field, replace
 from typing import Dict, List, Mapping, Optional, Set, Tuple
@@ -164,8 +165,8 @@ def _add_table_lines(table: _Table, grid: _Grid) -> None:
             )
 
 
-def _add_own_lines(table: _Table, grid: _Grid) -> None:
-    """Add the lines that rows and cells have themselves. They are in front of the ones of the table."""
+def _add_own_lines(table: _Table, grid: _Grid, boxes: Set[Optional[str]]) -> None:
+    """Add the lines that rows and boxes in cells have themselves. They are in front of the ones of the table."""
     def surround(x: float, y: float, shape: ShapeElement, style: Mapping[str, str]) -> None:
         line = _line(shape.style)
         if line is None:
@@ -183,29 +184,48 @@ def _add_own_lines(table: _Table, grid: _Grid) -> None:
     for index, row in enumerate(table.rows):
         surround(row.shape.x - table.shape.x, row.shape.y - table.shape.y, row.shape, row.style)
         for area in table.areas:
-            if area.kind == "cell" and area.row == index:
+            if area.kind == "cell" and area.row == index and area.shape.id in boxes:
                 surround(area.x, area.y, area.shape, area.style)
 
 
-def _is_plain(shape: ShapeElement) -> bool:
-    """Whether a shape is a box that a cell of a table can look like."""
-    style, label = shape.style, shape.label
+def _is_box(shape: ShapeElement, outline: Outline, shape_types: Tuple[str, ...]) -> bool:
+    """Whether a shape without its text is a box that a cell of a table can look like."""
     return (
-        shape.preset == "rect" and shape.transform == Transform() and shape.picture is None and shape.link is None
-        and style.gradient_color is None and style.fill_pattern is None and style.shadow is None
-        and not shape.texts and (label is None or label.inside and label.border is None)
+        outline.shape_type in shape_types and outline.style.get("glass") != "1" and shape.preset == "rect"
+        and shape.transform == Transform() and shape.picture is None
+        and (not shape.parts or outline.shape_type in ("tablerow", "partialrectangle"))  # Those are only its lines
     )
 
 
-def _find_fill(table: _Table, area: _Area) -> Tuple[Optional[str], float]:
-    """Color and opacity of what is behind the text of an area."""
+def _has_plain_fill(shape: ShapeElement) -> bool:
+    return shape.style.gradient_color is None and shape.style.fill_pattern is None
+
+
+def _has_plain_text(shape: ShapeElement) -> bool:
+    """Whether a cell of a table can have the text of a shape."""
+    label = shape.label
+    return shape.link is None and not shape.texts and (label is None or label.inside and label.border is None)
+
+
+def _fill(style: Style) -> Style:
+    """The fill of a style without its line."""
+    return Style(
+        fill=style.fill, gradient_color=style.gradient_color, gradient_direction=style.gradient_direction,
+        fill_pattern=style.fill_pattern, fill_opacity=style.fill_opacity,
+    )
+
+
+def _find_fill(table: _Table, area: _Area, boxes: Set[Optional[str]]) -> Style:
+    """What is behind the text of an area."""
     shape = table.shape
     if area.kind == "title":
-        return shape.style.fill, shape.style.fill_opacity
-    row = table.rows[area.row].shape
-    for owner in (area.shape, row):
+        return _fill(shape.style)
+    owners = [table.rows[area.row].shape]
+    if area.shape.id in boxes:
+        owners.insert(0, area.shape)
+    for owner in owners:
         if owner.style.fill:
-            return owner.style.fill, owner.style.fill_opacity
+            return _fill(owner.style)
     if area.kind == "cell":
         stripes = [("Row", area.row)]
         siblings = [other for other in table.areas if other.kind == "cell" and other.row == area.row]
@@ -213,38 +233,50 @@ def _find_fill(table: _Table, area: _Area) -> Tuple[Optional[str], float]:
         for name, index in stripes:
             color = ColorParser().parse(table.style.get(f"{'even' if index % 2 else 'odd'}{name}Color"))
             if color:
-                return color, shape.style.fill_opacity
-    return (shape.header.body_fill if shape.header else shape.style.fill), shape.style.fill_opacity
+                return Style(fill=color, fill_opacity=shape.style.fill_opacity)
+    fill = shape.header.body_fill if shape.header else shape.style.fill
+    return Style(fill=fill, fill_opacity=shape.style.fill_opacity)
 
 
-def _build(table: _Table, grid: _Grid) -> Optional[TableElement]:
-    """Return the table for PowerPoint, or None if it cannot show the content."""
-    _add_own_lines(table, grid)
+def _build(
+    table: _Table, grid: _Grid, boxes: Set[Optional[str]], plain: Set[Optional[str]],
+) -> Optional[Tuple[TableElement, Set[Optional[str]]]]:
+    """
+    Return the table for PowerPoint with the ids of the cells whose text is in it, or None if this is not possible.
+
+    Args:
+        boxes: Ids of the cells that are boxes. The others stay shapes.
+        plain: Ids of the boxes whose text can be in the table
+    """
+    _add_own_lines(table, grid, boxes)
+    done: Set[Optional[str]] = set()
     result = TableElement(
         id=table.shape.id, x=table.shape.x, y=table.shape.y,
         columns=[end - start for start, end in zip(grid.xs, grid.xs[1:])],
-        rows=[end - start for start, end in zip(grid.ys, grid.ys[1:])],
+        rows=[end - start for start, end in zip(grid.ys, grid.ys[1:])], shadow=table.shape.style.shadow,
     )
     for index, area in enumerate(table.areas):
         slots = [(r, c) for r, row in enumerate(grid.slots) for c, slot in enumerate(row) if slot == index]
         if not slots:
             return None
         (top, left), (bottom, right) = slots[0], slots[-1]
-        label = area.shape.label
+        is_cell = area.kind == "cell"
+        label = area.shape.label if not is_cell or area.shape.id in plain else None
         if label:
             label = fit_table_cell(
                 label, table.shape.x + area.x - area.shape.x, table.shape.y + area.y - area.shape.y, area.w, area.h
             )
-            if label is None:
+            if label is None and not is_cell:
                 return None
-        fill, opacity = _find_fill(table, area)
+        if is_cell and area.shape.id in plain and (label or not area.shape.label):
+            done.add(area.shape.id)
         result.cells.append(TableCell(
             row=top, column=left, row_span=bottom - top + 1, column_span=right - left + 1,
-            fill=fill, fill_opacity=opacity, label=label,
+            style=_find_fill(table, area, boxes), label=label,
             top=grid.across[top][left], left=grid.down[top][left],
             bottom=grid.across[bottom + 1][left], right=grid.down[top][right + 1],
         ))
-    return result
+    return result, done
 
 
 def _join_lines(grid: _Grid, table: _Table) -> List[ConnectorElement]:
@@ -283,7 +315,7 @@ def convert_tables(items: List[Item], cells: List[ET._Element], outlines: Dict[s
     Replace the shapes of tables by tables of PowerPoint. Other tables get the lines between their cells.
 
     Args:
-        items: The cells that are drawn, and what is drawn for them
+        items: The cells that are drawn, from back to front, and what is drawn for them
         cells: All cells of the page
         outlines: The outlines of the shapes, by the id of their cell
     """
@@ -294,6 +326,32 @@ def convert_tables(items: List[Item], cells: List[ET._Element], outlines: Dict[s
     contents: Dict[str, List[str]] = {}
     for cell, _ in items:
         contents.setdefault(cell.get("parent"), []).append(cell.get("id"))
+    positions = {cell.get("id"): index for index, (cell, _) in enumerate(items)}
+
+    def get_containers(name: Optional[str]) -> List[Optional[str]]:
+        """The shapes that a cell is in, from the inside."""
+        result = []
+        name = parents.get(name)
+        while name is not None:
+            if name in shapes:
+                result.append(name)
+            name = parents.get(name)
+        return result
+
+    def is_covered(table_id: Optional[str]) -> bool:
+        """Whether something else in the same container is in front of a table, which will be in front of them all."""
+        containers = get_containers(table_id)
+        if not containers:
+            return False
+        table = shapes[table_id][0]
+        for name, (shape, *_) in shapes.items():
+            others = [name, *get_containers(name)] if positions[name] > positions[table_id] else []
+            if containers[-1] in others and table_id not in others and (
+                shape.x < table.x + table.w and table.x < shape.x + shape.w
+                and shape.y < table.y + table.h and table.y < shape.y + shape.h
+            ):
+                return True
+        return False
 
     replaced: Dict[str, TableElement] = {}
     removed: Set[str] = set()
@@ -313,24 +371,30 @@ def convert_tables(items: List[Item], cells: List[ET._Element], outlines: Dict[s
         if grid is None:
             continue
         lines = _join_lines(grid, table)
-        ancestor = parents.get(table_id)
-        while ancestor is not None and ancestor not in shapes:
-            ancestor = parents.get(ancestor)
         members = {*rows, *inner}
+        boxes = {
+            name for name in inner if _is_box(shapes[name][0], outlines[name], ("partialrectangle", "rectangle", ""))
+            and len(shapes[name]) == 1 and shapes[name][0].style.shadow is None
+        }
+        plain = {name for name in boxes if _has_plain_text(shapes[name][0]) and name not in has_tooltip}
+        frames = [(table_id, ("table",)), *((name, ("tablerow", "partialrectangle")) for name in rows)]
         is_simple = (
-            ancestor is None  # PowerPoint has no tables inside groups
-            and not members & (linked | has_tooltip)  # Only whole tables can have connectors and descriptions
-            and all(content in shapes for row in (table_id, *rows) for content in contents.get(row, []))
-            and not any(contents.get(cell) for cell in inner)
-            and all(len(shapes[name]) == 1 and _is_plain(shapes[name][0]) for name in (table_id, *members))
-            and not shape.parts and not any(outlines[name].style.get("glass") == "1" for name in members)
-            and all(outlines[name].shape_type in ("tablerow", "partialrectangle") for name in rows)
-            and all(outlines[name].shape_type in ("partialrectangle", "rectangle", "") for name in inner)
+            not members & linked and not has_tooltip & set(rows)  # Rows of PowerPoint are no objects of their own
+            and all(len(shapes[name]) == 1 for name, _ in frames)
+            and all(_is_box(shapes[name][0], outlines[name], types) for name, types in frames)
+            and all(_has_plain_text(shapes[name][0]) and _has_plain_fill(shapes[name][0]) for name, _ in frames)
+            and all(shapes[name][0].style.shadow is None for name in rows)
+            # Mostly a table, and not lanes for other shapes
+            and 2 * sum(not contents.get(name) for name in plain) >= len(inner)
+            and not is_covered(table_id)
         )
-        element = _build(table, grid) if is_simple else None
-        if element:
-            replaced[table_id] = element
-            removed |= members
+        built = _build(table, grid, boxes, plain) if is_simple else None
+        if built and 2 * len(built[1]) >= len(inner):
+            replaced[table_id], done = built
+            removed |= {*rows, *done}
+            for name in boxes - done:
+                # The table draws the box, and the shape has the text
+                shapes[name][0].style, shapes[name][0].parts = Style(), []
         else:
             shapes[table_id] += lines
     return [

@@ -1,0 +1,275 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="700">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="icons" value="" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="icons-r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="icons">
+          <mxGeometry x="0" y="0" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="icons-00" value="00" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="icons-r0">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="icons-01" value="" style="ellipse;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="icons-r0">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="icons-02" value="02" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="icons-r0">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="icons-r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="icons">
+          <mxGeometry x="0" y="40" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="icons-10" value="10" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="icons-r1">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="icons-11" value="11" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="icons-r1">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="icons-12" value="ok" style="shape=hexagon;perimeter=hexagonPerimeter2;html=1;whiteSpace=wrap;fillColor=#ffe6cc;rotation=10;" vertex="1" parent="icons-r1">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="contents" value="" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="contents-r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="contents">
+          <mxGeometry x="0" y="0" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="contents-00" value="00" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="contents-r0">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="contents-01" value="01" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="contents-r0">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="contents-02" value="02" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="contents-r0">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="contents-r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="contents">
+          <mxGeometry x="0" y="40" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="contents-10" value="10" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="contents-r1">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="contents-11" value="11" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="contents-r1">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="contents-12" value="12" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="contents-r1">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="dot" value="" style="ellipse;html=1;fillColor=#f8cecc;" vertex="1" parent="contents-01">
+          <mxGeometry x="22" y="12" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="dots" value="2" style="rounded=1;html=1;fillColor=#dae8fc;" vertex="1" parent="contents-12">
+          <mxGeometry x="5" y="5" width="20" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="box" value="box" style="rounded=0;html=1;verticalAlign=top;fillColor=#f5f5f5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="250" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="box-a" value="a" style="ellipse;html=1;" vertex="1" parent="box">
+          <mxGeometry x="105" y="20" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="inside" value="" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;fillColor=#ffffff;" vertex="1" parent="box">
+          <mxGeometry x="25" y="60" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="inside-r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="inside">
+          <mxGeometry x="0" y="0" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="inside-00" value="00" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="inside-r0">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="inside-01" value="01" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="inside-r0">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="inside-02" value="02" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="inside-r0">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="inside-r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="inside">
+          <mxGeometry x="0" y="40" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="inside-10" value="10" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="inside-r1">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="inside-11" value="11" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="inside-r1">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="inside-12" value="12" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="inside-r1">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="behind" value="covered" style="rounded=0;html=1;verticalAlign=top;fillColor=#f5f5f5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="250" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="covered" value="" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;" vertex="1" parent="behind">
+          <mxGeometry x="25" y="30" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="covered-r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="covered">
+          <mxGeometry x="0" y="0" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="covered-00" value="00" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="covered-r0">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="covered-01" value="01" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="covered-r0">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="covered-02" value="02" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="covered-r0">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="covered-r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="covered">
+          <mxGeometry x="0" y="40" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="covered-10" value="10" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="covered-r1">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="covered-11" value="11" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="covered-r1">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="covered-12" value="12" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="covered-r1">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="note" style="shape=note;size=8;html=1;fillColor=#fff2cc;" vertex="1" parent="behind">
+          <mxGeometry x="150" y="80" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradients" value="" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;shadow=1;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="330" y="220" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradients-r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="gradients">
+          <mxGeometry x="0" y="0" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradients-00" value="g" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=#dae8fc;gradientColor=#7ea6e0;gradientDirection=east;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="gradients-r0">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradients-01" value="01" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="gradients-r0">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradients-02" value="02" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="gradients-r0">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradients-r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="gradients">
+          <mxGeometry x="0" y="40" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradients-10" value="10" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="gradients-r1">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradients-11" value="h" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=#b85450;fillStyle=hatch;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="gradients-r1">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradients-12" value="12" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="gradients-r1">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="long" value="" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;" vertex="1" parent="1">
+          <mxGeometry x="560" y="220" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="long-r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="long">
+          <mxGeometry x="0" y="0" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="long-00" value="a text that is too long for its cell" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=#e1d5e7;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="long-r0">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="long-01" value="01" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="long-r0">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="long-02" value="02" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="long-r0">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="long-r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="long">
+          <mxGeometry x="0" y="40" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="long-10" value="10" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="long-r1">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="long-11" value="border" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;labelBorderColor=#FF0000;" vertex="1" parent="long-r1">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="long-12" value="12" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="long-r1">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="titled" value="Title" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fillColor=#dae8fc;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="200" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="titled-r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="titled">
+          <mxGeometry x="0" y="30" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="titled-00" value="00" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="titled-r0">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="titled-01" value="&lt;table border=&quot;1&quot;&gt;&lt;tr&gt;&lt;td&gt;a&lt;/td&gt;&lt;td&gt;b&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="titled-r0">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="titled-02" value="02" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="titled-r0">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="titled-r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="titled">
+          <mxGeometry x="0" y="70" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="titled-10" value="10" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="titled-r1">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="titled-11" value="11" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="titled-r1">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="titled-12" value="12" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="titled-r1">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="lanes" value="" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;" vertex="1" parent="1">
+          <mxGeometry x="300" y="420" width="240" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="lanes-r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="lanes">
+          <mxGeometry x="0" y="0" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="lanes-00" value="00" style="swimlane;html=1;startSize=20;" vertex="1" parent="lanes-r0">
+          <mxGeometry x="0" y="0" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="lanes-01" value="01" style="swimlane;html=1;startSize=20;" vertex="1" parent="lanes-r0">
+          <mxGeometry x="120" y="0" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="lanes-r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="lanes">
+          <mxGeometry x="0" y="60" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="lanes-10" value="10" style="swimlane;html=1;startSize=20;" vertex="1" parent="lanes-r1">
+          <mxGeometry x="0" y="0" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="lanes-11" value="11" style="swimlane;html=1;startSize=20;" vertex="1" parent="lanes-r1">
+          <mxGeometry x="120" y="0" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="step" value="step" style="rounded=1;html=1;" vertex="1" parent="lanes-00">
+          <mxGeometry x="10" y="25" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="line" value="" style="html=1;" edge="1" parent="box" source="box-a" target="inside">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="links" value="" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;" vertex="1" parent="1">
+          <mxGeometry x="560" y="500" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="links-r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="links">
+          <mxGeometry x="0" y="0" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="links-00" value="00" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="links-r0">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="links-01" value="01" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="links-r0">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <UserObject label="link" link="https://example.com" id="links-02">
+          <mxCell style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="links-r0">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+          </mxCell>
+        </UserObject>
+        <mxCell id="links-r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="links">
+          <mxGeometry x="0" y="40" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <UserObject label="tip" tooltip="more about it" id="links-10">
+          <mxCell style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="links-r1">
+          <mxGeometry x="0" y="0" width="60" height="40" as="geometry"/>
+          </mxCell>
+        </UserObject>
+        <mxCell id="links-11" value="11" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="links-r1">
+          <mxGeometry x="60" y="0" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="links-12" value="12" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="links-r1">
+          <mxGeometry x="120" y="0" width="80" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

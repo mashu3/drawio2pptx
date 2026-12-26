@@ -7,7 +7,7 @@ from ..config import ConversionConfig
 from ..geom.units import px_to_emu
 from ..model.intermediate import Style, TableCell, TableElement
 from .text import ANCHOR, VERTICAL, write_paragraphs
-from .xml import a, add_fill, write_line
+from .xml import a, add_shadow, add_shape_fill, write_line
 
 
 def _format_cell(cell, data: TableCell) -> None:
@@ -25,7 +25,7 @@ def _format_cell(cell, data: TableCell) -> None:
     # Without a line of its own, a side gets a black one
     for tag, line in (("lnL", data.left), ("lnR", data.right), ("lnT", data.top), ("lnB", data.bottom)):
         write_line(ET.SubElement(properties, a(tag)), line or Style())
-    add_fill(properties, data.fill, data.fill_opacity)
+    add_shape_fill(properties, data.style)
 
 
 def add_table(shapes, table: TableElement, config: ConversionConfig):
@@ -42,6 +42,8 @@ def add_table(shapes, table: TableElement, config: ConversionConfig):
     properties.attrib.clear()
     for child in list(properties):
         properties.remove(child)
+    if table.shadow:
+        add_shadow(ET.SubElement(properties, a("effectLst")), table.shadow)
     for column, width in zip(grid.columns, table.columns):
         column.width = px_to_emu(width)
     for row, height in zip(grid.rows, table.rows):

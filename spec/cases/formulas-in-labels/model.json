@@ -1039,7 +1039,7 @@
           "rows": [100.0],
           "cells": [
             {
-              "fill": "FFFFFF",
+              "style": {"fill": "FFFFFF"},
               "label": {
                 "paragraphs": [
                   {
@@ -1065,7 +1065,7 @@
             },
             {
               "column": 1,
-              "fill": "FFFFFF",
+              "style": {"fill": "FFFFFF"},
               "label": {
                 "paragraphs": [
                   {
