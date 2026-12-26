@@ -127,6 +127,24 @@
     "label": "2.5*d 0 0 0"
   },
   "switch": {"draw": "M 0 0 Q w/2 h/2 w 0 Q w/2 h/2 w h Q w/2 h/2 0 h Q w/2 h/2 0 0 Z FS"},
+  "mxgraph.infographic.shadedcube": {
+    "style": {"isoAngle": 15},
+    "let": {"y": "min(w*tan(min(max(isoAngle, .01), 94)*pi/200), h/2)"},
+    "draw": [
+      "M w/2 0 L w y L w h-y L w/2 h L 0 h-y L 0 y Z FS",
+      "SHADE .2 M w/2 2*y L w y L w h-y L w/2 h Z F end SHADE -.2 M w/2 2*y L 0 y L 0 h-y L w/2 h Z F end"
+    ]
+  },
+  "6_point_star": {"draw": "M w*0.2396 h*0.342 L w*0.2396 h*0 L w*0.5 h*0.1704 L w*0.7604 h*0 L w*0.7604 h*0.342 L w*1 h*0.4994 L w*0.7604 h*0.658 L w*0.7604 h*1 L w*0.5 h*0.8284 L w*0.2396 h*1 L w*0.2396 h*0.658 L w*0 h*0.4994 Z FS"},
+  "8_point_star": {"draw": "M w*0.2917 h*0.2917 L w*0.2917 h*0 L w*0.5 h*0.2083 L w*0.7083 h*0 L w*0.7083 h*0.2917 L w*1 h*0.2917 L w*0.7917 h*0.5 L w*1 h*0.7083 L w*0.7083 h*0.7083 L w*0.7083 h*1 L w*0.5 h*0.7917 L w*0.2917 h*1 L w*0.2917 h*0.7083 L w*0 h*0.7083 L w*0.2083 h*0.5 L w*0 h*0.2917 Z FS"},
+  "smiley": {
+    "let": {"m": "min(w, h)/98"},
+    "draw": [
+      "E 0 0 w h FS save width 2*m M w*0.1122 h*0.551 A w*0.3878 h*0.2755 1 0 w*0.8878 h*0.551 S restore",
+      "M w*0.1633 h*0.5204 L w*0.06122 h*0.5816 S M w*0.8367 h*0.5204 L w*0.9388 h*0.5816 S",
+      "width 6*m E w*0.2449 h*0.2755 w*0.06122 h*0.1633 FS E w*0.6939 h*0.2755 w*0.06122 h*0.1633 FS"
+    ]
+  },
   "document": {
     "style": {"size": 0.3},
     "let": {"d": "h*clamp(size, 1)"},
@@ -438,9 +456,12 @@
 
   "right_arrow": "mxgraph.arrows2.arrow",
   "mxgraph.arrows2.arrow": {
-    "style": {"dx": 20, "dy": 0.6, "notch": 0},
+    "style": {"dx": 20, "dy": 0.6, "notch": 0, "headCrossline": 0, "tailCrossline": 0},
     "let": {"t": "h/2*clamp(dy, 1)", "x": "w-clamp(dx, w)", "n": "clamp(notch, w)"},
-    "draw": "M 0 t L x t L x 0 L w h/2 L x h L x h-t L 0 h-t L n h/2 Z FS"
+    "draw": [
+      "M 0 t L x t L x 0 L w h/2 L x h L x h-t L 0 h-t L n h/2 Z FS",
+      "if headCrossline M x t L x h-t S end if tailCrossline M n t L n h-t S end"
+    ]
   },
   "mxgraph.arrows2.stylisedarrow": {
     "style": {"dx": 40, "dy": 0.6, "notch": 15, "feather": 0.4},

@@ -32,7 +32,6 @@ export const SHAPE_NAMES: Record<string, string> = {
   "mxgraph.flowchart.extract": "extract",
   "mxgraph.flowchart.merge_or_storage": "merge",
   "mxgraph.arrows2.arrow": "right_arrow",
-  "mxgraph.infographic.shadedcube": "shaded_cube",
 };
 
 /** Shapes that draw.io can also name without "shape=". */
@@ -50,12 +49,10 @@ const PRESETS: Record<string, string> = {
   line: "line", "mxgraph.bpmn.swimlane": "swimlane",
   rhombus: "diamond",
   parallelogram: "parallelogram",
-  cloud: "cloud",
   trapezoid: "trapezoid",
   step: "chevron",
   cylinder3: "can",
   cylinder: "can",
-  shaded_cube: "cube",
   flowchart_document: "flowChartDocument",
   flowchart_tape: "flowChartPunchedTape",
   data: "flowChartInputOutput",
@@ -78,9 +75,6 @@ const PRESETS: Record<string, string> = {
   right_triangle: "rtTriangle",
   "4_point_star": "star4",
   "5_point_star": "star5",
-  "6_point_star": "star6",
-  "8_point_star": "star8",
-  smiley: "smileyFace",
   right_arrow: "rightArrow",
 };
 

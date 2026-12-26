@@ -21,6 +21,10 @@ from ..stencil.script import ScriptError
 from .labels import cylinder_lid
 
 
+# What the arrow of PowerPoint does not have
+_ARROW_DETAILS = ("notch", "headCrossline", "tailCrossline")
+
+
 @dataclass
 class ResolvedShape:
     """How to draw a shape: as its parts or, if there are none, as a PowerPoint shape."""
@@ -37,13 +41,15 @@ def _get_adjustments(preset: str, shape_type: str, style: Mapping[str, str], w: 
     slant = slant_size(shape_type, style, w)
     if slant is not None:
         return [slant / side]
-    if preset == "cube":
-        return [0.51666]  # The top face is closer to a square
     if preset == "can":
         return [2 * cylinder_lid(shape_type, style, h) / side]
     if preset == "rightArrow":
         head = max(0.0, min(w, style_number(style, "dx", 20.0)))
         return [1 - max(0.0, min(1.0, style_number(style, "dy", 0.6))), head / side]
+    if preset == "octagon":
+        return [min(w / 2, h / 2, 2 * max(0.0, style_number(style, "dx", 15.0))) / side]
+    if preset == "triangle":
+        return [max(0.0, min(1.0, style_number(style, "dx", 0.5)))]
     return []
 
 
@@ -55,7 +61,9 @@ def _fits_preset(shape_type: str, style: Mapping[str, str]) -> bool:
         return False
     if style.get("rounded") == "1" and has_round_corners(shape_type):
         return False
-    return style.get("lid") != "0" and (shape_type != "right_arrow" or style_number(style, "notch", 0.0) == 0)
+    if shape_type == "right_arrow" and any(style_number(style, key, 0.0) for key in _ARROW_DETAILS):
+        return False
+    return style.get("lid") != "0"
 
 
 class ShapeResolver:

@@ -4,7 +4,6 @@ Adds shapes to slides.
 from dataclasses import replace
 from typing import Optional
 
-from lxml import etree as ET
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.shapes.autoshape import AutoShapeType
 
@@ -163,11 +162,6 @@ class ShapeWriter:
             add_shape_fill(properties, style)
         set_line(result, style)
         set_shadow(result, style.shadow)
-        if shape.preset == "cube":
-            # Seen from the same side as in draw.io
-            scene = ET.SubElement(properties, a("scene3d"))
-            ET.SubElement(scene, a("camera"), prst="isometricLeftDown")
-            ET.SubElement(scene, a("lightRig"), rig="threePt", dir="t")
         return result
 
     def _add_parts(self, shapes, shape: ShapeElement):

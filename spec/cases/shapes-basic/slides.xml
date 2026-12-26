@@ -703,9 +703,64 @@
           <a:off x="3429000" y="2286000"/>
           <a:ext cx="1143000" cy="571500"/>
         </a:xfrm>
-        <a:prstGeom prst="cloud">
+        <a:custGeom>
           <a:avLst/>
-        </a:prstGeom>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst>
+            <a:cxn ang="3cd4">
+              <a:pos x="hc" y="t"/>
+            </a:cxn>
+            <a:cxn ang="cd2">
+              <a:pos x="l" y="vc"/>
+            </a:cxn>
+            <a:cxn ang="cd4">
+              <a:pos x="hc" y="b"/>
+            </a:cxn>
+            <a:cxn ang="0">
+              <a:pos x="r" y="vc"/>
+            </a:cxn>
+          </a:cxnLst>
+          <a:rect l="0" t="0" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1143000" h="571500">
+              <a:moveTo>
+                <a:pt x="285750" y="142875"/>
+              </a:moveTo>
+              <a:cubicBezTo>
+                <a:pt x="57150" y="142875"/>
+                <a:pt x="0" y="285750"/>
+                <a:pt x="182880" y="314325"/>
+              </a:cubicBezTo>
+              <a:cubicBezTo>
+                <a:pt x="0" y="377190"/>
+                <a:pt x="205740" y="514350"/>
+                <a:pt x="354330" y="457200"/>
+              </a:cubicBezTo>
+              <a:cubicBezTo>
+                <a:pt x="457200" y="571500"/>
+                <a:pt x="800100" y="571500"/>
+                <a:pt x="914400" y="457200"/>
+              </a:cubicBezTo>
+              <a:cubicBezTo>
+                <a:pt x="1143000" y="457200"/>
+                <a:pt x="1143000" y="342900"/>
+                <a:pt x="1000125" y="285750"/>
+              </a:cubicBezTo>
+              <a:cubicBezTo>
+                <a:pt x="1143000" y="171450"/>
+                <a:pt x="914400" y="57150"/>
+                <a:pt x="714375" y="114300"/>
+              </a:cubicBezTo>
+              <a:cubicBezTo>
+                <a:pt x="571500" y="28575"/>
+                <a:pt x="342900" y="28575"/>
+                <a:pt x="285750" y="142875"/>
+              </a:cubicBezTo>
+              <a:close/>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
         <a:solidFill>
           <a:srgbClr val="FFFFFF"/>
         </a:solidFill>
@@ -731,7 +786,7 @@
         </a:fontRef>
       </p:style>
       <p:txBody>
-        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="-24103" lIns="-78766" bIns="-93741" rIns="-238812"/>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
         <a:lstStyle/>
         <a:p>
           <a:pPr algn="ctr">

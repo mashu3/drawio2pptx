@@ -12,19 +12,14 @@ _CORNER = 0.29289  # Between the corner of a box and a circle in it, as a part o
 # What shapes with a fixed form keep free, as fractions of the height, width, height and width
 _FIXED: Dict[str, Insets] = {
     "ellipse": (_CORNER / 2, _CORNER / 2, _CORNER / 2, _CORNER / 2),
-    "smileyFace": (_CORNER / 2, _CORNER / 2, _CORNER / 2, _CORNER / 2),
     "diamond": (0.25, 0.25, 0.25, 0.25),
     "flowChartDecision": (0.25, 0.25, 0.25, 0.25),
-    "triangle": (0.5, 0.25, 0.0, 0.25),
     "flowChartExtract": (0.5, 0.25, 0.0, 0.25),
     "flowChartMerge": (0.0, 0.25, 0.5, 0.25),
     "rtTriangle": (7 / 12, 1 / 12, 1 / 12, 5 / 12),
     "pentagon": (0.23607, 0.19098, 0.0, 0.19098),
-    "cloud": (3262 / 43200, 2977 / 43200, 4263 / 21600, 4513 / 21600),
     "star4": (0.41161, 0.41161, 0.41161, 0.41161),
     "star5": (0.38197, 0.30902, 0.23606, 0.30902),
-    "star6": (0.25, 0.16667, 0.25, 0.16667),
-    "star8": (0.15355, 0.15355, 0.15355, 0.15355),
     "flowChartDocument": (0.0, 0.0, 4278 / 21600, 0.0),
     "flowChartPunchedTape": (0.2, 0.0, 0.2, 0.0),
     "flowChartInputOutput": (0.0, 0.2, 0.0, 0.2),
@@ -52,6 +47,8 @@ def text_area_insets(preset: str, adjustments: Sequence[float], w: float, h: flo
         return corner, corner, corner, corner
     if preset == "can":
         return size, 0.0, size / 2, 0.0
+    if preset == "triangle":
+        return h / 2, w * adjustments[0] / 2, 0.0, w * (1 - adjustments[0]) / 2
     slant = min(size / w, 1.0)
     if preset == "parallelogram":
         part = (1 + 5 * slant) / 12

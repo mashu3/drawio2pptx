@@ -37,8 +37,6 @@ SHAPE_NAMES: Dict[str, str] = {
     "mxgraph.flowchart.merge_or_storage": "merge",
     # Arrows (as vertex shapes)
     "mxgraph.arrows2.arrow": "right_arrow",
-    # mxgraph.infographic: 3D shaded cube -> PowerPoint 3D box (cuboid)
-    "mxgraph.infographic.shadedcube": "shaded_cube",
 }
 
 # Shapes that draw.io can also name without "shape="
@@ -58,13 +56,11 @@ _PRESETS: Dict[str, str] = {
     "mxgraph.bpmn.swimlane": "swimlane",
     "rhombus": "diamond",
     "parallelogram": "parallelogram",
-    "cloud": "cloud",
     "trapezoid": "trapezoid",
     "step": "chevron",
     # 3D shapes
     "cylinder3": "can",
     "cylinder": "can",
-    "shaded_cube": "cube",
     # Flowchart shapes
     "flowchart_document": "flowChartDocument",
     "flowchart_tape": "flowChartPunchedTape",
@@ -91,10 +87,6 @@ _PRESETS: Dict[str, str] = {
     # Star shapes
     "4_point_star": "star4",
     "5_point_star": "star5",
-    "6_point_star": "star6",
-    "8_point_star": "star8",
-    # Smiley face
-    "smiley": "smileyFace",
     # Arrows (vertex shapes)
     "right_arrow": "rightArrow",
 }

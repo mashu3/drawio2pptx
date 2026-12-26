@@ -7,10 +7,10 @@
         <mxCell id="v1" value="pentagon" style="shape=mxgraph.basic.pentagon;" vertex="1" parent="1">
           <mxGeometry x="40" y="40" width="120" height="60" as="geometry"/>
         </mxCell>
-        <mxCell id="v2" value="octagon2" style="shape=mxgraph.basic.octagon2;" vertex="1" parent="1">
+        <mxCell id="v2" value="octagon2" style="shape=mxgraph.basic.octagon2;dx=5;" vertex="1" parent="1">
           <mxGeometry x="200" y="40" width="120" height="60" as="geometry"/>
         </mxCell>
-        <mxCell id="v3" value="acute_triangle" style="shape=mxgraph.basic.acute_triangle;" vertex="1" parent="1">
+        <mxCell id="v3" value="acute_triangle" style="shape=mxgraph.basic.acute_triangle;dx=0.2;" vertex="1" parent="1">
           <mxGeometry x="360" y="40" width="120" height="60" as="geometry"/>
         </mxCell>
         <mxCell id="v4" value="orthogonal_triangle" style="shape=mxgraph.basic.orthogonal_triangle;" vertex="1" parent="1">

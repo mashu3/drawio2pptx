@@ -16,6 +16,8 @@ import { readInlineStencil, type StencilLibrary } from "../stencil/library";
 import { ScriptError } from "../stencil/script";
 import { cylinderLid } from "./labels";
 
+/** What the arrow of PowerPoint does not have. */
+const ARROW_DETAILS = ["notch", "headCrossline", "tailCrossline"];
 /** How often a script may ask for stencils that depend on others. */
 const MAX_ROUNDS = 10;
 
@@ -35,12 +37,13 @@ function getAdjustments(preset: string, shapeType: string, style: StyleValues, w
   const side = Math.min(w, h);
   const slant = slantSize(shapeType, style, w);
   if (slant !== null) return [slant / side];
-  if (preset === "cube") return [0.51666]; // The top face is closer to a square
   if (preset === "can") return [(2 * cylinderLid(shapeType, style, h)) / side];
   if (preset === "rightArrow") {
     const head = Math.max(0, Math.min(w, styleNumber(style, "dx", 20)));
     return [1 - Math.max(0, Math.min(1, styleNumber(style, "dy", 0.6))), head / side];
   }
+  if (preset === "octagon") return [Math.min(w / 2, h / 2, 2 * Math.max(0, styleNumber(style, "dx", 15))) / side];
+  if (preset === "triangle") return [Math.max(0, Math.min(1, styleNumber(style, "dx", 0.5)))];
   return [];
 }
 
@@ -49,7 +52,8 @@ function fitsPreset(shapeType: string, style: StyleValues): boolean {
   if (!isDrawn(shapeType)) return true;
   if (["north", "south", "west"].includes(style.direction ?? "") && shapeType !== "rhombus") return false;
   if (style.rounded === "1" && hasRoundCorners(shapeType)) return false;
-  return style.lid !== "0" && (shapeType !== "right_arrow" || styleNumber(style, "notch", 0) === 0);
+  if (shapeType === "right_arrow" && ARROW_DETAILS.some((key) => styleNumber(style, key, 0))) return false;
+  return style.lid !== "0";
 }
 
 /** Finds the look of shapes. */

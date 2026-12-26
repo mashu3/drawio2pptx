@@ -192,14 +192,10 @@ function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNod
     }
     look = partlyFilledBox(shape, frame, !bodyFill);
   }
-  // Seen from the same side as in draw.io
-  const scene = preset === "cube"
-    ? el("a:scene3d", {}, el("a:camera", { prst: "isometricLeftDown" }), el("a:lightRig", { rig: "threePt", dir: "t" }))
-    : null;
   return slide.addShape(nameOf("shape", shape.id), frame, preset, [
     ...look,
     lineNode(style),
-    shadowNode(style.shadow), scene,
+    shadowNode(style.shadow),
   ], text);
 }
 
