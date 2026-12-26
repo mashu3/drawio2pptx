@@ -2,5 +2,5 @@
 from .config import ConversionConfig
 from .converter import NoDiagramError, convert
 
-__version__ = '0.1.1'
+__version__ = '0.1.2'
 __all__ = ["ConversionConfig", "NoDiagramError", "convert"]
