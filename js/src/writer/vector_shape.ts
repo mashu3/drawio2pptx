@@ -1,9 +1,8 @@
 /** Writes vector parts as native PowerPoint freeform shapes (DrawingML custGeom). */
-import { EMU_PER_PX, pxToEmu } from "../geom/units";
+import { pxToEmu } from "../geom/units";
 import {
-  create, GLASS_FILL, Gradient, SHAPE_FILL, SHAPE_STROKE, type Command, type ShapeElement, type Style, type VectorPart,
+  GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, type Command, type ShapeElement, type Style, type VectorPart,
 } from "../model/model";
-import { flatten } from "../stencil/winding";
 import type { Frame } from "./slide";
 import { el, fillNode, glassFillNode, lineDetails, partGradientNode, shapeFillNode, type XmlNode } from "./xml";
 
@@ -54,27 +53,6 @@ function boxCommands(x0: number, y0: number, x1: number, y1: number, radii: numb
   return [...commands, ["Z"]];
 }
 
-/** The fill of a shape for an outline inside of it. As in draw.io, a gradient covers only the outline. */
-function outlineFillNode(commands: Command[], style: Style, w: number, h: number, opacity = 1): XmlNode {
-  const direction = (style.gradient_direction ?? "").toLowerCase();
-  const isAcross = direction === "east" || direction === "west";
-  const size = isAcross ? w : h;
-  let [low, high] = [Infinity, -Infinity];
-  for (const outline of flatten(commands, 2)) {
-    for (const point of outline) {
-      const value = point[isAcross ? 0 : 1];
-      [low, high] = [Math.min(low, value), Math.max(high, value)];
-    }
-  }
-  if (!style.fill || !style.gradient_color || !size || low > high || direction === "radial") {
-    return shapeFillNode(style, opacity);
-  }
-  return partGradientNode(style.fill, create(Gradient, {
-    color: style.gradient_color, direction: isAcross || direction === "north" ? direction : "south",
-    start: low / size, end: high / size,
-  }), opacity * style.fill_opacity);
-}
-
 /**
  * The geometry and fill of a swimlane of which only the header or only the body is filled.
  *
@@ -98,19 +76,16 @@ export function partlyFilledBox(
       : []),
   ], true);
   return [
-    geometry, isHeader ? outlineFillNode(filled, style, w, h) : fillNode(header!.body_fill, style.fill_opacity),
+    geometry, isHeader ? shapeFillNode(style) : fillNode(header!.body_fill, style.fill_opacity),
   ];
 }
 
-function partFillNode(part: VectorPart, style: Style, w: number, h: number): XmlNode {
+function partFillNode(part: VectorPart, style: Style): XmlNode {
   const color = resolveColor(part.fill, style);
   const opacity = part.fill_alpha * style.fill_opacity;
   if (part.gradient && color) return partGradientNode(color, part.gradient, opacity);
-  if (part.fill === SHAPE_FILL) {
-    return outlineFillNode(part.commands, style, w / EMU_PER_PX, h / EMU_PER_PX, part.fill_alpha);
-  }
-  // The path starts at 40 % of the height of the glass, and the color ends at 60 %
-  if (part.fill === GLASS_FILL) return glassFillNode((1.5 * pxToEmu(part.commands[0][2]!)) / h, style.fill_opacity);
+  if (part.fill === SHAPE_FILL) return shapeFillNode(style, part.fill_alpha);
+  if (part.fill === GLASS_FILL) return glassFillNode(style.fill_opacity);
   return fillNode(color, opacity);
 }
 
@@ -119,7 +94,7 @@ export function writeVectorPart(part: VectorPart, style: Style, w: number, h: nu
   const { cap, nodes } = lineDetails(style, part.dashed ? "dash" : null);
   return [
     geometryNode(part.commands.map(commandNode), w, h, true),
-    partFillNode(part, style, w, h),
+    partFillNode(part, style),
     el(
       "a:ln", { w: pxToEmu(part.stroke_width), cap },
       fillNode(resolveColor(part.stroke, style), part.stroke_alpha * style.stroke_opacity),

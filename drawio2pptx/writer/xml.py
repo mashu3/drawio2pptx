@@ -94,23 +94,20 @@ def _add_stops(gradient: ET._Element, first: Tuple[float, str, float], last: Tup
         add_color(ET.SubElement(stops, a("gs"), pos=str(round(position * 100000))), color, opacity)
 
 
-def add_glass_fill(parent: ET._Element, end: float, opacity: float) -> None:
-    """Add a white that fades out downwards. "end" is where it ends, as a part of the height."""
+def add_glass_fill(parent: ET._Element, opacity: float) -> None:
+    """Add a white that fades out downwards."""
     gradient = ET.SubElement(parent, a("gradFill"), rotWithShape="1")
-    stops = ET.SubElement(gradient, a("gsLst"))
-    for position, alpha in ((0, 0.9), (round(min(end, 1.0) * 100000), 0.1), (100000, 0.1)):
-        add_color(ET.SubElement(stops, a("gs"), pos=str(position)), "FFFFFF", alpha * opacity)
+    _add_stops(gradient, (0.0, "FFFFFF", 0.9 * opacity), (1.0, "FFFFFF", 0.1 * opacity))
     ET.SubElement(gradient, a("lin"), ang="5400000", scaled="0")
 
 
 def add_part_gradient(parent: ET._Element, color: str, gradient: Gradient, opacity: float) -> None:
-    """Add the gradient of a part, which covers only some of the height or width of the shape."""
+    """Add the gradient of a part. PowerPoint fits gradients to the outline that is filled, not to the whole shape."""
     element = ET.SubElement(parent, a("gradFill"), rotWithShape="1")
     ends = [(color, gradient.start_opacity * opacity), (gradient.color, gradient.end_opacity * opacity)]
     if gradient.direction in ("north", "west"):
         ends.reverse()
-    start, end = (max(0.0, min(1.0, position)) for position in (gradient.start, gradient.end))
-    _add_stops(element, (start, *ends[0]), (end, *ends[1]))
+    _add_stops(element, (0.0, *ends[0]), (1.0, *ends[1]))
     angle = "0" if gradient.direction in ("east", "west") else "5400000"
     ET.SubElement(element, a("lin"), ang=angle, scaled="0")
 

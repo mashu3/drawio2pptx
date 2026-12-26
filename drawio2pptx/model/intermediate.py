@@ -138,11 +138,9 @@ class Header:
 
 @dataclass
 class Gradient:
-    """How the fill of a part changes into another color."""
+    """How the fill of a part changes into another color, from one side of its outline to the other."""
     color: str  # At its end. It starts with the fill
     direction: str = "south"  # Towards its end: north, south, east or west
-    start: float = 0.0  # Its upper or left side, as a part of the height or width of the shape
-    end: float = 1.0
     start_opacity: float = 1.0
     end_opacity: float = 1.0
 

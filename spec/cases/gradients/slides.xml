@@ -331,22 +331,22 @@
         <a:gradFill rotWithShape="1">
           <a:gsLst>
             <a:gs pos="0">
-              <a:srgbClr val="0000FF"/>
+              <a:srgbClr val="FF0000"/>
             </a:gs>
             <a:gs pos="25000">
-              <a:srgbClr val="4000BF"/>
+              <a:srgbClr val="BF0040"/>
             </a:gs>
             <a:gs pos="50000">
               <a:srgbClr val="800080"/>
             </a:gs>
             <a:gs pos="75000">
-              <a:srgbClr val="BF0040"/>
+              <a:srgbClr val="4000BF"/>
             </a:gs>
             <a:gs pos="100000">
-              <a:srgbClr val="FF0000"/>
+              <a:srgbClr val="0000FF"/>
             </a:gs>
           </a:gsLst>
-          <a:lin ang="5400000" scaled="0"/>
+          <a:lin ang="16200000" scaled="0"/>
         </a:gradFill>
         <a:ln w="9525">
           <a:solidFill>
@@ -531,22 +531,22 @@
         <a:gradFill rotWithShape="1">
           <a:gsLst>
             <a:gs pos="0">
-              <a:srgbClr val="0000FF"/>
+              <a:srgbClr val="FF0000"/>
             </a:gs>
             <a:gs pos="25000">
-              <a:srgbClr val="4000BF"/>
+              <a:srgbClr val="BF0040"/>
             </a:gs>
             <a:gs pos="50000">
               <a:srgbClr val="800080"/>
             </a:gs>
             <a:gs pos="75000">
-              <a:srgbClr val="BF0040"/>
+              <a:srgbClr val="4000BF"/>
             </a:gs>
             <a:gs pos="100000">
-              <a:srgbClr val="FF0000"/>
+              <a:srgbClr val="0000FF"/>
             </a:gs>
           </a:gsLst>
-          <a:lin ang="0" scaled="0"/>
+          <a:lin ang="10800000" scaled="0"/>
         </a:gradFill>
         <a:ln w="9525">
           <a:solidFill>
@@ -917,16 +917,16 @@
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
             </a:gs>
-            <a:gs pos="9583">
+            <a:gs pos="25000">
               <a:srgbClr val="BF0040"/>
             </a:gs>
-            <a:gs pos="19167">
+            <a:gs pos="50000">
               <a:srgbClr val="800080"/>
             </a:gs>
-            <a:gs pos="28750">
+            <a:gs pos="75000">
               <a:srgbClr val="4000BF"/>
             </a:gs>
-            <a:gs pos="38333">
+            <a:gs pos="100000">
               <a:srgbClr val="0000FF"/>
             </a:gs>
           </a:gsLst>
@@ -1159,16 +1159,16 @@
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
             </a:gs>
-            <a:gs pos="7500">
+            <a:gs pos="25000">
               <a:srgbClr val="BF0040"/>
             </a:gs>
-            <a:gs pos="15000">
+            <a:gs pos="50000">
               <a:srgbClr val="800080"/>
             </a:gs>
-            <a:gs pos="22500">
+            <a:gs pos="75000">
               <a:srgbClr val="4000BF"/>
             </a:gs>
-            <a:gs pos="30000">
+            <a:gs pos="100000">
               <a:srgbClr val="0000FF"/>
             </a:gs>
           </a:gsLst>

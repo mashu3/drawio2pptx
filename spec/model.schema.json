@@ -47,12 +47,10 @@
     },
     "Gradient": {
       "type": "object",
-      "description": "How the fill of a part changes into another color.",
+      "description": "How the fill of a part changes into another color, from one side of its outline to the other.",
       "properties": {
         "color": {"type": "string"},
         "direction": {"type": "string", "default": "south"},
-        "start": {"type": "number", "default": 0.0},
-        "end": {"type": "number", "default": 1.0},
         "start_opacity": {"type": "number", "default": 1.0},
         "end_opacity": {"type": "number", "default": 1.0}
       },

@@ -101,27 +101,24 @@ function stopsNode(...ends: [number, string, number][]): XmlNode {
   }));
 }
 
-/** A white that fades out downwards. "end" is where it ends, as a part of the height. */
-export function glassFillNode(end: number, opacity: number): XmlNode {
-  const stop = (pos: number, alpha: number) => el("a:gs", { pos }, colorNode("FFFFFF", alpha * opacity));
+/** A white that fades out downwards. */
+export function glassFillNode(opacity: number): XmlNode {
   return el(
-    "a:gradFill", { rotWithShape: 1 },
-    el("a:gsLst", {}, stop(0, 0.9), stop(round(Math.min(end, 1) * 100000), 0.1), stop(100000, 0.1)),
+    "a:gradFill", { rotWithShape: 1 }, stopsNode([0, "FFFFFF", 0.9 * opacity], [1, "FFFFFF", 0.1 * opacity]),
     el("a:lin", { ang: 5400000, scaled: 0 }),
   );
 }
 
-/** The gradient of a part, which covers only some of the height or width of the shape. */
+/** The gradient of a part. PowerPoint fits gradients to the outline that is filled, not to the whole shape. */
 export function partGradientNode(color: string, gradient: Gradient, opacity: number): XmlNode {
   const { direction } = gradient;
   const ends: [string, number][] = [
     [color, gradient.start_opacity * opacity], [gradient.color, gradient.end_opacity * opacity],
   ];
   if (direction === "north" || direction === "west") ends.reverse();
-  const [start, end] = [gradient.start, gradient.end].map((position) => Math.max(0, Math.min(1, position)));
   const ang = direction === "east" || direction === "west" ? 0 : 5400000;
   return el(
-    "a:gradFill", { rotWithShape: 1 }, stopsNode([start, ...ends[0]], [end, ...ends[1]]),
+    "a:gradFill", { rotWithShape: 1 }, stopsNode([0, ...ends[0]], [1, ...ends[1]]),
     el("a:lin", { ang, scaled: 0 }),
   );
 }

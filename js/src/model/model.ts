@@ -136,8 +136,6 @@ export type Command = ["M" | "L", number, number] | ["C", number, number, number
 export class Gradient {
   color = ""; // At its end. It starts with the fill
   direction = "south"; // Towards its end: north, south, east or west
-  start = 0; // Its upper or left side, as a part of the height or width of the shape
-  end = 1;
   start_opacity = 1;
   end_opacity = 1;
 }

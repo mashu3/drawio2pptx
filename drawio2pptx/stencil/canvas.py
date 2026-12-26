@@ -255,21 +255,13 @@ class Canvas:
         if self.saved:
             self.state = self.saved.pop()
 
-    def _place_gradient(self, commands: List[tuple]) -> Optional[Gradient]:
-        """The gradient over the bounds of an outline that is already turned."""
+    def _turn_gradient(self) -> Optional[Gradient]:
+        """The gradient for an outline that is already turned."""
         gradient = self.state.gradient
         if gradient is None:
             return None
         turned = _DIRECTIONS[(_DIRECTIONS.index(gradient.direction) + self.angle // 90) % 4]
-        axis = 0 if turned in ("east", "west") else 1
-        values = [point[axis] for outline in flatten(commands) for point in outline]
-        size = (self.w, self.h)[axis if self.angle % 180 == 0 else 1 - axis]
-        start = self.center[axis] - size / 2
-        if not values or not size or max(values) - min(values) < 1e-6:
-            return None
-        return replace(
-            gradient, direction=turned, start=(min(values) - start) / size, end=(max(values) - start) / size,
-        )
+        return replace(gradient, direction=turned)
 
     def paint(self, use_fill: bool, use_stroke: bool) -> None:
         state = self.state
@@ -285,7 +277,7 @@ class Canvas:
                 dashed=state.dashed,
                 fill_alpha=state.alpha * state.fill_alpha,
                 stroke_alpha=state.alpha * state.stroke_alpha,
-                gradient=self._place_gradient(commands) if fill else None,
+                gradient=self._turn_gradient() if fill else None,
             )
             areas = split_for_even_odd(outline.commands) if fill else []
             if len(areas) > 1:

@@ -250,19 +250,12 @@ export class Canvas {
     this.state = this.saved.pop() ?? this.state;
   }
 
-  /** The gradient over the bounds of an outline that is already turned. */
-  private placeGradient(commands: Command[]): Gradient | null {
+  /** The gradient for an outline that is already turned. */
+  private turnGradient(): Gradient | null {
     const { gradient } = this.state;
     if (!gradient) return null;
     const direction = DIRECTIONS[(DIRECTIONS.indexOf(gradient.direction) + this.angle / 90) % 4];
-    const axis = direction === "east" || direction === "west" ? 0 : 1;
-    const values = flatten(commands).flat().map((point) => point[axis]);
-    const size = this.bounds[2 + (this.angle % 180 === 0 ? axis : 1 - axis)];
-    const start = this.center[axis] - size / 2;
-    let [low, high] = [Infinity, -Infinity];
-    for (const value of values) [low, high] = [Math.min(low, value), Math.max(high, value)];
-    if (!size || !(high - low >= 1e-6)) return null;
-    return create(Gradient, { ...gradient, direction, start: (low - start) / size, end: (high - start) / size });
+    return create(Gradient, { ...gradient, direction });
   }
 
   paint(useFill: boolean, useStroke: boolean): void {
@@ -274,7 +267,7 @@ export class Canvas {
       const outline = create(VectorPart, {
         commands, fill, stroke, stroke_width: state.strokeWidth, dashed: state.dashed,
         fill_alpha: state.alpha * state.fillAlpha, stroke_alpha: state.alpha * state.strokeAlpha,
-        gradient: fill ? this.placeGradient(commands) : null,
+        gradient: fill ? this.turnGradient() : null,
       });
       const areas = fill ? splitForEvenOdd(commands) : [];
       if (areas.length > 1) {

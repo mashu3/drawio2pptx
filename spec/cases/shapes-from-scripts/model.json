@@ -457,14 +457,7 @@
                 ["Z"]
               ],
               "fill": "FF0000",
-              "gradient": {
-                "color": "FFFF00",
-                "direction": "east",
-                "start": 0.083333,
-                "end": 0.483333,
-                "start_opacity": 0.9,
-                "end_opacity": 0.1
-              }
+              "gradient": {"color": "FFFF00", "direction": "east", "start_opacity": 0.9, "end_opacity": 0.1}
             },
             {
               "commands": [
@@ -476,7 +469,7 @@
                 ["Z"]
               ],
               "fill": "FF0000",
-              "gradient": {"color": "FFFF00", "direction": "north", "start": 0.5, "end": 0.9}
+              "gradient": {"color": "FFFF00", "direction": "north"}
             },
             {
               "commands": [["M", 2.0, 74.0], ["L", 39.79, 74.0], ["L", 39.79, 78.0], ["L", 2.0, 78.0], ["Z"]],
@@ -539,14 +532,7 @@
                 ["Z"]
               ],
               "fill": "FF0000",
-              "gradient": {
-                "color": "FFFF00",
-                "direction": "north",
-                "start": 0.475,
-                "end": 0.875,
-                "start_opacity": 0.9,
-                "end_opacity": 0.1
-              }
+              "gradient": {"color": "FFFF00", "direction": "north", "start_opacity": 0.9, "end_opacity": 0.1}
             },
             {
               "commands": [
@@ -558,7 +544,7 @@
                 ["Z"]
               ],
               "fill": "FF0000",
-              "gradient": {"color": "FFFF00", "direction": "west", "start": 0.5, "end": 0.9}
+              "gradient": {"color": "FFFF00", "direction": "west"}
             },
             {
               "commands": [["M", 114.0, 78.0], ["L", 114.0, 40.21], ["L", 118.0, 40.21], ["L", 118.0, 78.0], ["Z"]],
@@ -621,14 +607,7 @@
                 ["Z"]
               ],
               "fill": "FF0000",
-              "gradient": {
-                "color": "FFFF00",
-                "direction": "east",
-                "start": 0.083333,
-                "end": 0.483333,
-                "start_opacity": 0.9,
-                "end_opacity": 0.1
-              }
+              "gradient": {"color": "FFFF00", "direction": "east", "start_opacity": 0.9, "end_opacity": 0.1}
             },
             {
               "commands": [
@@ -640,7 +619,7 @@
                 ["Z"]
               ],
               "fill": "FF0000",
-              "gradient": {"color": "FFFF00", "direction": "north", "start": 0.5, "end": 0.9}
+              "gradient": {"color": "FFFF00", "direction": "north"}
             },
             {
               "commands": [["M", 2.0, 74.0], ["L", 39.79, 74.0], ["L", 39.79, 78.0], ["L", 2.0, 78.0], ["Z"]],
