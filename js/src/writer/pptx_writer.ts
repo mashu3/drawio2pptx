@@ -2,13 +2,13 @@
 import { DEFAULT_SLIDE_SIZE_PX, MAX_SLIDE_SIZE_PX, type ConversionConfig } from "../config";
 import { pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
-import type { ConnectorElement, Element, GroupElement, Page } from "../model/model";
+import type { ConnectorElement, Element, Page } from "../model/model";
 import { attachConnector } from "./connector_shape";
 import { addConnector } from "./connectors";
 import { addTextBox, ShapeWriter } from "./shapes";
 import { Slide, type Drawn } from "./slide";
 import { addTable } from "./tables";
-import { isWebLink } from "./text";
+import { hasImages, isWebLink } from "./text";
 import { descendants, el, type XmlNode } from "./xml";
 
 /** How draw.io links to a page: this and the id of the page. */
@@ -93,7 +93,7 @@ async function addElements(
     const count = slide.nodes.length;
     if (element.type === "group") {
       await addElements(slide, element.elements, context, shapes, connectors);
-      addGroup(slide, element, count);
+      addGroup(slide, "group", element.id, count);
     } else if (element.type === "shape") {
       const shape = await shapeWriter.add(slide, element);
       if (shape) shapes.set(element.id, shape);
@@ -113,6 +113,10 @@ async function addElements(
       addTextBox(slide, name, element.label, element.x, element.y, config);
       await shapeWriter.addLabelImages(slide, element.label, element);
     }
+    const isText = element.type === "shape" || element.type === "text";
+    if (isText && hasImages(element.label) && slide.nodes.length > count + 1) {
+      addGroup(slide, "label-group", element.id, count); // Images move with their text
+    }
     const nodes = slide.nodes.slice(count);
     if (element.description && nodes.length) {
       descendants(nodes[0]).find(({ name }) => name === "p:cNvPr")!.attributes.descr = element.description;
@@ -121,9 +125,9 @@ async function addElements(
   }
 }
 
-/** Put what was drawn for the elements of a group into a group of PowerPoint. */
-function addGroup(slide: Slide, { id }: GroupElement, start: number): void {
-  if (slide.nodes.length > start) slide.groupFrom(start, id ? `drawio2pptx:group:${id}` : null);
+/** Put what was drawn for a group, or for an element with several parts, into a group of PowerPoint. */
+function addGroup(slide: Slide, kind: string, id: string | null, start: number): void {
+  if (slide.nodes.length > start) slide.groupFrom(start, id ? `drawio2pptx:${kind}:${id}` : null);
 }
 
 /** Link everything that was drawn for an element to its URL. Links to pages follow when all slides exist. */

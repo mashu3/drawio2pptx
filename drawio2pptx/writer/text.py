@@ -39,6 +39,10 @@ def is_web_link(link: str) -> bool:
     return link.lower().startswith(("http://", "https://", "mailto:"))
 
 
+def has_images(label: Optional[Label]) -> bool:
+    return label is not None and any(run.image for paragraph in label.paragraphs for run in paragraph.runs)
+
+
 def write_label(text_frame, label: Label, config: ConversionConfig, own_insets: Insets = (0.0, 0.0, 0.0, 0.0)) -> None:
     """Replace the content of a text frame. own_insets is what its shape keeps free besides the insets of the label."""
     text_frame.word_wrap = label.word_wrap

@@ -29,6 +29,10 @@ export function isWebLink(link: string): boolean {
   return /^(https?:\/\/|mailto:)/i.test(link);
 }
 
+export function hasImages(label: Label | null): boolean {
+  return label !== null && label.paragraphs.some(({ runs }) => runs.some(({ image }) => image));
+}
+
 /** The text of a shape without a label. */
 export function emptyText(): XmlNode {
   return el(

@@ -12,12 +12,12 @@ from pptx.opc.constants import RELATIONSHIP_TYPE
 from ..config import MAX_SLIDE_SIZE_PX, ConversionConfig, default_config
 from ..geom.units import px_to_emu
 from ..logger import ConversionLogger
-from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement, TableElement
+from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement, TableElement, TextElement
 from .connector_shape import attach_connector
 from .connectors import add_connector
 from .shapes import ShapeWriter, add_text_box
 from .tables import add_table
-from .text import is_web_link
+from .text import has_images, is_web_link
 from .xml import RELATION_ID, a, p
 
 _BLANK_LAYOUT = 6
@@ -93,7 +93,7 @@ class PPTXWriter:
             count = len(tree)
             if isinstance(element, GroupElement):
                 self._add_elements(slide, element.elements, shapes, connectors)
-                self._add_group(slide, element, tree[count:])
+                self._add_group(slide, "group", element.id, tree[count:])
             elif isinstance(element, ShapeElement):
                 shape = self.shape_writer.add(slide.shapes, element)
                 if shape is not None and shape._element.tag != p("cxnSp"):
@@ -115,6 +115,8 @@ class PPTXWriter:
                 if element.id:
                     box.name = f"drawio2pptx:text:{element.id}"
                 self.shape_writer.add_label_images(slide.shapes, element.label, element)
+            if isinstance(element, (ShapeElement, TextElement)) and has_images(element.label) and len(tree) > count + 1:
+                self._add_group(slide, "label-group", element.id, tree[count:])  # Images move with their text
             nodes = tree[count:]
             if element.description and nodes:
                 next(nodes[0].iter(p("cNvPr"))).set("descr", element.description)
@@ -122,13 +124,13 @@ class PPTXWriter:
                 self._add_link(slide, element, nodes)
 
     @staticmethod
-    def _add_group(slide, element: GroupElement, nodes: List[ET._Element]) -> None:
-        """Put what was drawn for the elements of a group into a group of PowerPoint."""
+    def _add_group(slide, kind: str, element_id: Optional[str], nodes: List[ET._Element]) -> None:
+        """Put what was drawn for a group, or for an element with several parts, into a group of PowerPoint."""
         if not nodes:
             return
         group = slide.shapes.add_group_shape()
-        if element.id:
-            group.name = f"drawio2pptx:group:{element.id}"
+        if element_id:
+            group.name = f"drawio2pptx:{kind}:{element_id}"
         group._element.extend(nodes)
         group._element.recalculate_extents()
 
