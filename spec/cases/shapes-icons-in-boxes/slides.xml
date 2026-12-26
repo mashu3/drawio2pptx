@@ -1931,6 +1931,7 @@
             <a:solidFill>
               <a:srgbClr val="FFFFFF"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -2667,6 +2668,7 @@
             <a:solidFill>
               <a:srgbClr val="6C8EBF"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -2747,6 +2749,7 @@
             <a:solidFill>
               <a:srgbClr val="6C8EBF"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -5393,6 +5396,7 @@
             <a:solidFill>
               <a:srgbClr val="DDDEE1"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>

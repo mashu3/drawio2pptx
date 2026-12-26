@@ -7128,6 +7128,7 @@
             <a:solidFill>
               <a:srgbClr val="6C8EBF"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>

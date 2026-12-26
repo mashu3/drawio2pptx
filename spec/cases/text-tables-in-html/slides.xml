@@ -1796,6 +1796,7 @@
             <a:solidFill>
               <a:srgbClr val="D6B656"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
         </p:spPr>
         <p:txBody>

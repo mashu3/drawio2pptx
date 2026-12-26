@@ -8139,6 +8139,7 @@
           </a:solidFill>
           <a:ln w="28575">
             <a:noFill/>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -8213,6 +8214,7 @@
             <a:solidFill>
               <a:srgbClr val="FFFFFF"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -8529,6 +8531,7 @@
             <a:solidFill>
               <a:srgbClr val="666666"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>

@@ -101,6 +101,8 @@ class ShapeReader:
         if shape.preset == "rect" and not shape.parts and values.get("rounded") == "1":
             shape.preset = "roundRect"
             shape.adjustments = [corner_radius(values, w, h) / min(w, h)]
+        if shape.preset in ("rect", "roundRect", "ellipse") and not shape.parts:
+            shape.style.line_cap = shape.style.line_join = None  # draw.io only uses them for other shapes
 
         if (
             values.get("glass") == "1" and shape_type not in ("swimlane", "table") and shape.preset in ("rect", "roundRect", "ellipse")

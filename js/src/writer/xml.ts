@@ -147,16 +147,27 @@ export function shapeFillNode(style: Style, opacity = 1): XmlNode {
 /** The line of a shape or connector. */
 export function lineNode(style: Style, ends: XmlNode[] = []): XmlNode {
   const { stroke, stroke_width: width } = style;
-  const { cap, nodes } = lineDetails(style, mapDashPattern(style.dash));
+  const { cap, nodes } = lineDetails(style, width, mapDashPattern(style.dash));
   return el(
     "a:ln", { w: stroke !== null && width > 0 ? lineWidthToEmu(width) : null, cap: stroke === null ? null : cap },
     fillNode(stroke, style.stroke_opacity), ...(stroke === null ? [] : nodes), ...ends,
   );
 }
 
+/** The dashes of draw.io, in line widths. */
+const DASHES = [3, 3];
+
 /** The ends, dashes and corners of a line. Without a pattern of its own, it gets the given dashes. */
-export function lineDetails(style: Style, dash: string | null): { cap: string | null; nodes: XmlNode[] } {
-  const { line_cap: cap, line_join: join, dash_pattern: pattern } = style;
+export function lineDetails(
+  style: Style, width: number, dash: string | null,
+): { cap: string | null; nodes: XmlNode[] } {
+  const { line_cap: cap } = style;
+  const join = style.line_join ?? (width > 1 ? "miter" : null); // On thin lines, corners look the same
+  let pattern = style.dash_pattern;
+  if (cap) {
+    // The ends make dashes longer, but PowerPoint counts them as a part of the dashes
+    pattern = (pattern.length ? pattern : DASHES).map((size, index) => Math.max(size + (index % 2 ? -1 : 1), 0));
+  }
   const nodes: XmlNode[] = [];
   if (dash && dash !== "solid" && pattern.length) {
     const lengths = pattern.map((length) => Math.trunc(length * 100000));

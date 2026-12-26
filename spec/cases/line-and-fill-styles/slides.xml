@@ -74,6 +74,7 @@
             <a:ds d="800000" sp="400000"/>
             <a:ds d="100000" sp="400000"/>
           </a:custDash>
+          <a:miter lim="800000"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -123,6 +124,7 @@
           <a:custDash>
             <a:ds d="400000" sp="200000"/>
           </a:custDash>
+          <a:miter lim="800000"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -303,13 +305,14 @@
         <a:solidFill>
           <a:srgbClr val="DAE8FC"/>
         </a:solidFill>
-        <a:ln w="38100" cap="rnd">
+        <a:ln w="38100">
           <a:solidFill>
             <a:srgbClr val="6C8EBF"/>
           </a:solidFill>
           <a:custDash>
             <a:ds d="0" sp="300000"/>
           </a:custDash>
+          <a:miter lim="800000"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -352,11 +355,11 @@
         <a:solidFill>
           <a:srgbClr val="DAE8FC"/>
         </a:solidFill>
-        <a:ln w="57150" cap="sq">
+        <a:ln w="57150">
           <a:solidFill>
             <a:srgbClr val="6C8EBF"/>
           </a:solidFill>
-          <a:bevel/>
+          <a:miter lim="800000"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -403,7 +406,7 @@
           <a:solidFill>
             <a:srgbClr val="6C8EBF"/>
           </a:solidFill>
-          <a:round/>
+          <a:miter lim="800000"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -1085,6 +1088,7 @@
               <a:alpha val="25098"/>
             </a:srgbClr>
           </a:solidFill>
+          <a:miter lim="800000"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -1148,8 +1152,9 @@
             <a:srgbClr val="000000"/>
           </a:solidFill>
           <a:custDash>
-            <a:ds d="100000" sp="100000"/>
+            <a:ds d="200000" sp="0"/>
           </a:custDash>
+          <a:miter lim="800000"/>
           <a:tailEnd type="stealth" w="lg" len="lg"/>
         </a:ln>
         <a:effectLst/>

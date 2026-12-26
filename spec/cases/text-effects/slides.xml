@@ -508,6 +508,7 @@
           <a:solidFill>
             <a:srgbClr val="0000FF"/>
           </a:solidFill>
+          <a:miter lim="800000"/>
         </a:ln>
       </p:spPr>
       <p:txBody>

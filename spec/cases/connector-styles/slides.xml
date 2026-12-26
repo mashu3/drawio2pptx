@@ -113,6 +113,7 @@
           <a:solidFill>
             <a:srgbClr val="FF0000"/>
           </a:solidFill>
+          <a:miter lim="800000"/>
           <a:tailEnd type="stealth" w="lg" len="lg"/>
         </a:ln>
         <a:effectLst/>

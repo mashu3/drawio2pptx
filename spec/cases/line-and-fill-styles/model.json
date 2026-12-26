@@ -84,8 +84,7 @@
             "stroke": "6C8EBF",
             "stroke_width": 4.0,
             "dash": "dashed",
-            "dash_pattern": [0.0, 3.0],
-            "line_cap": "round"
+            "dash_pattern": [0.0, 3.0]
           }
         },
         {
@@ -95,13 +94,7 @@
           "y": 130.0,
           "w": 100.0,
           "h": 60.0,
-          "style": {
-            "fill": "DAE8FC",
-            "stroke": "6C8EBF",
-            "stroke_width": 6.0,
-            "line_cap": "square",
-            "line_join": "bevel"
-          }
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF", "stroke_width": 6.0}
         },
         {
           "type": "shape",
@@ -110,7 +103,7 @@
           "y": 130.0,
           "w": 100.0,
           "h": 60.0,
-          "style": {"fill": "DAE8FC", "stroke": "6C8EBF", "stroke_width": 6.0, "line_join": "round"},
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF", "stroke_width": 6.0},
           "label": {
             "paragraphs": [{"runs": [{"text": "join-round", "font_family": "Helvetica"}]}],
             "w": 100.0,

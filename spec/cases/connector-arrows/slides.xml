@@ -3846,6 +3846,7 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
+          <a:miter lim="800000"/>
           <a:tailEnd type="stealth" w="lg" len="lg"/>
         </a:ln>
         <a:effectLst/>
@@ -3883,6 +3884,7 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
+          <a:miter lim="800000"/>
           <a:tailEnd type="stealth" w="med" len="med"/>
         </a:ln>
         <a:effectLst/>
@@ -3966,6 +3968,7 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
+          <a:miter lim="800000"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>

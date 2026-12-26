@@ -1117,6 +1117,7 @@
             <a:solidFill>
               <a:srgbClr val="000000"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -1359,6 +1360,7 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
+          <a:miter lim="800000"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -1496,6 +1498,7 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
+          <a:miter lim="800000"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -1634,6 +1637,7 @@
             <a:srgbClr val="000000"/>
           </a:solidFill>
           <a:prstDash val="dash"/>
+          <a:miter lim="800000"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -1785,6 +1789,7 @@
             <a:solidFill>
               <a:srgbClr val="000000"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -1874,6 +1879,7 @@
             <a:solidFill>
               <a:srgbClr val="000000"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -2026,6 +2032,7 @@
             <a:solidFill>
               <a:srgbClr val="000000"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -2115,6 +2122,7 @@
             <a:solidFill>
               <a:srgbClr val="000000"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -2268,6 +2276,7 @@
               <a:srgbClr val="000000"/>
             </a:solidFill>
             <a:prstDash val="dash"/>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -2358,6 +2367,7 @@
               <a:srgbClr val="000000"/>
             </a:solidFill>
             <a:prstDash val="dash"/>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -2510,6 +2520,7 @@
             <a:solidFill>
               <a:srgbClr val="000000"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -2599,6 +2610,7 @@
             <a:solidFill>
               <a:srgbClr val="000000"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -2737,6 +2749,7 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
+          <a:miter lim="800000"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -5830,6 +5843,7 @@
             <a:solidFill>
               <a:srgbClr val="000000"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -6136,6 +6150,7 @@
             <a:solidFill>
               <a:srgbClr val="000000"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>
@@ -6372,6 +6387,7 @@
             <a:solidFill>
               <a:srgbClr val="000000"/>
             </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
           <a:effectLst/>
         </p:spPr>

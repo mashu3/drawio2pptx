@@ -101,6 +101,9 @@ export class ShapeReader {
       shape.preset = "roundRect";
       shape.adjustments = [cornerRadius(values, w, h) / Math.min(w, h)];
     }
+    if (["rect", "roundRect", "ellipse"].includes(shape.preset ?? "") && !shape.parts.length) {
+      shape.style.line_cap = shape.style.line_join = null; // draw.io only uses them for other shapes
+    }
 
     const hasTitle = shapeType === "swimlane" || shapeType === "table";
     const { style: { fill, stroke_width: strokeWidth } } = shape;

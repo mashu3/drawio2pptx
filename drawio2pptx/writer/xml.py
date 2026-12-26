@@ -132,6 +132,7 @@ def set_line(shape, style: Style) -> ET._Element:
     return line
 
 
+_DASHES = (3.0, 3.0)  # The dashes of draw.io, in line widths
 _MAX_LINE_WIDTH = 20116800  # PowerPoint cannot open files with wider lines
 
 
@@ -141,22 +142,27 @@ def write_line(line: ET._Element, style: Style) -> None:
         line.set("w", str(min(int(px_to_pt(style.stroke_width)), _MAX_LINE_WIDTH)))
     add_fill(line, style.stroke, style.stroke_opacity)
     if style.stroke is not None:
-        add_line_details(line, style, map_dash_pattern(style.dash))
+        add_line_details(line, style, style.stroke_width, map_dash_pattern(style.dash))
 
 
-def add_line_details(line: ET._Element, style: Style, dash: Optional[str]) -> None:
+def add_line_details(line: ET._Element, style: Style, width: float, dash: Optional[str]) -> None:
     """Add the dashes, ends and corners of a line. Without a pattern of its own, it gets the given dashes."""
     if style.line_cap:
         line.set("cap", {"round": "rnd", "square": "sq"}[style.line_cap])
     if dash and dash != "solid":
-        if style.dash_pattern:
+        pattern = style.dash_pattern
+        if style.line_cap:
+            # The ends make dashes longer, but PowerPoint counts them as a part of the dashes
+            pattern = [max(size + (-1 if i % 2 else 1), 0.0) for i, size in enumerate(pattern or _DASHES)]
+        if pattern:
             dashes = ET.SubElement(line, a("custDash"))
-            for length, gap in zip(style.dash_pattern[::2], style.dash_pattern[1::2]):
+            for length, gap in zip(pattern[::2], pattern[1::2]):
                 ET.SubElement(dashes, a("ds"), d=str(int(length * 100000)), sp=str(int(gap * 100000)))
         else:
             ET.SubElement(line, a("prstDash"), val=dash)
-    if style.line_join:
-        ET.SubElement(line, a(style.line_join), **({"lim": "800000"} if style.line_join == "miter" else {}))
+    join = style.line_join or ("miter" if width > 1 else None)  # On thin lines, corners look the same
+    if join:
+        ET.SubElement(line, a(join), **({"lim": "800000"} if join == "miter" else {}))
 
 
 def add_shadow(effects: ET._Element, shadow: Shadow) -> None:

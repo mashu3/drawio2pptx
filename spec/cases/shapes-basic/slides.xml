@@ -1711,6 +1711,7 @@
             <a:srgbClr val="000000"/>
           </a:solidFill>
           <a:prstDash val="dash"/>
+          <a:miter lim="800000"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>

@@ -91,7 +91,7 @@ function partFillNode(part: VectorPart, style: Style): XmlNode {
 
 /** The geometry, fill and line of a part of a shape with the given size (EMU). */
 export function writeVectorPart(part: VectorPart, style: Style, w: number, h: number): XmlNode[] {
-  const { cap, nodes } = lineDetails(style, part.dashed ? "dash" : null);
+  const { cap, nodes } = lineDetails(style, part.stroke_width, part.dashed ? "dash" : null);
   return [
     geometryNode(part.commands.map(commandNode), w, h, true),
     partFillNode(part, style),
