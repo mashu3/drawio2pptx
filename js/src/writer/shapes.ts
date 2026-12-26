@@ -32,6 +32,18 @@ export function addTextBox(
   slide.addTextBox(name, frame, line, writeLabel(label, slide, config, null));
 }
 
+/** The new position of a box that turns around the center of an area (degrees, clockwise). */
+function rotateWith(
+  [x, y]: Point, [w, h]: [number, number], [areaW, areaH]: [number, number], angle: number,
+): Point {
+  const turn = (angle * Math.PI) / 180;
+  const [dx, dy] = [x + w / 2 - areaW / 2, y + h / 2 - areaH / 2];
+  return [
+    areaW / 2 + dx * Math.cos(turn) - dy * Math.sin(turn) - w / 2,
+    areaH / 2 + dx * Math.sin(turn) + dy * Math.cos(turn) - h / 2,
+  ];
+}
+
 /** Whether the header of a swimlane has another fill than its body, so that it is a freeform. */
 function hasTwoFills({ header, style }: ShapeElement): boolean {
   return header !== null && style.fill !== header.body_fill;
@@ -84,8 +96,9 @@ export class ShapeWriter {
   private async addPicture(slide: Slide, shape: ShapeElement): Promise<Drawn | null> {
     const { source, w, h, stretch, opacity } = shape.picture!;
     const { rotation, flip_h: flipH, flip_v: flipV } = shape.transform;
-    const x = flipH ? shape.w - shape.picture!.x - w : shape.picture!.x;
-    const y = flipV ? shape.h - shape.picture!.y - h : shape.picture!.y;
+    let x = flipH ? shape.w - shape.picture!.x - w : shape.picture!.x;
+    let y = flipV ? shape.h - shape.picture!.y - h : shape.picture!.y;
+    if (rotation) [x, y] = rotateWith([x, y], [w, h], [shape.w, shape.h], rotation);
     const frame = { ...frameOf(shape.x + x, shape.y + y, w, h), rotation, flipH, flipV };
     const image = await this.images.load(source, [Math.trunc(frame.w / EMU_PER_PX), Math.trunc(frame.h / EMU_PER_PX)]);
     if (!image) {

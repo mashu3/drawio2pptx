@@ -1,0 +1,136 @@
+{
+  "pages": [
+    {
+      "id": "p",
+      "name": "P",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "b0",
+          "x": 40.0,
+          "y": 80.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Icon", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAzMCI+PGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTQiIGZpbGw9IiM0NDg4Y2MiLz48L3N2Zz4=",
+            "x": 7.0,
+            "y": 18.0,
+            "w": 24.0,
+            "h": 24.0,
+            "stretch": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b1",
+          "x": 200.0,
+          "y": 80.0,
+          "w": 120.0,
+          "h": 60.0,
+          "transform": {"rotation": 30.0},
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Icon", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAzMCI+PGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTQiIGZpbGw9IiM0NDg4Y2MiLz48L3N2Zz4=",
+            "x": 7.0,
+            "y": 18.0,
+            "w": 24.0,
+            "h": 24.0,
+            "stretch": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b2",
+          "x": 360.0,
+          "y": 80.0,
+          "w": 120.0,
+          "h": 60.0,
+          "transform": {"rotation": 90.0},
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Icon", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAzMCI+PGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTQiIGZpbGw9IiM0NDg4Y2MiLz48L3N2Zz4=",
+            "x": 7.0,
+            "y": 18.0,
+            "w": 24.0,
+            "h": 24.0,
+            "stretch": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b3",
+          "x": 520.0,
+          "y": 80.0,
+          "w": 120.0,
+          "h": 60.0,
+          "transform": {"rotation": -45.0},
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Icon", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAzMCI+PGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTQiIGZpbGw9IiM0NDg4Y2MiLz48L3N2Zz4=",
+            "x": 89.0,
+            "y": 7.0,
+            "w": 24.0,
+            "h": 24.0,
+            "stretch": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b4",
+          "x": 680.0,
+          "y": 80.0,
+          "w": 120.0,
+          "h": 60.0,
+          "transform": {"rotation": 180.0, "flip_h": true},
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Icon", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAzMCI+PGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTQiIGZpbGw9IiM0NDg4Y2MiLz48L3N2Zz4=",
+            "x": 7.0,
+            "y": 18.0,
+            "w": 24.0,
+            "h": 24.0,
+            "stretch": true
+          }
+        }
+      ]
+    }
+  ]
+}
