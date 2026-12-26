@@ -24,10 +24,10 @@ There are two versions, which pass the [same tests](https://github.com/mashu3/dr
 
 ## ✨ Features
 
-- **Shapes**: basic shapes, flowcharts, swimlanes, tables, UML and BPMN (older events and gateways)
+- **Shapes**: basic shapes, flowcharts, swimlanes, UML and BPMN, and tables as tables of PowerPoint
 - **Icons**: AWS, Azure, Google Cloud, Kubernetes, Cisco and the other stencil libraries of draw.io, as vector shapes
 - **Connectors**: they take the same way as in draw.io, and most stay attached when you move a shape in PowerPoint
-- **Text**: fonts, colors, lists and other formats of plain and HTML labels
+- **Text**: fonts, colors, lists, tables and other formats of plain and HTML labels, and formulas (LaTeX, AsciiMath) as equations of PowerPoint
 - **Styles**: fills, gradients, lines, arrowheads, opacity, shadows, rotation and flipping
 - **Images and links**: PNG, JPEG, GIF and SVG images, and links to web pages
 - **Files**: `.drawio` and `.xml` files, compressed or not, with any number of pages and layers. PNG, SVG, HTML and PDF files work too if they were exported with a copy of the diagram

@@ -27,7 +27,7 @@ If the command is not found after the installation, use `python -m drawio2pptx.m
 - The result consists of shapes, connectors and text that can be edited in PowerPoint, for example with python-pptx. The name of a shape contains its draw.io id: `drawio2pptx:shape:<id>`.
 - Icons such as those of AWS or Azure, and shapes such as mockups and floor plans, are downloaded from GitHub at the first conversion, and then kept in `~/.cache/drawio2pptx`. Without a network they are drawn as rectangles.
 - Local image files that a diagram refers to are left out. Embed them in draw.io, or name the folder they are in with `--image-dir <folder>`. Only do so for diagrams the user trusts: any image in that folder can get into the presentation.
-- Diagrams inside PNG, SVG, HTML or PDF files have to be exported as `.drawio` first.
+- PNG, SVG, HTML and PDF files only work if draw.io exported them with a copy of the diagram. Otherwise, ask for the `.drawio` file.
 
 ## In Python
 
