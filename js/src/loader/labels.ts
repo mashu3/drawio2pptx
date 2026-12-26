@@ -1,14 +1,17 @@
 /** Where the label of a shape goes, and how much space is around it. */
 import { shapeSize, styleNumber, type StyleValues } from "../data/shapes";
-import { measure } from "../formula/size";
+import { DEFAULT_FONT_FAMILY } from "../fonts";
 import { create, Label, type Insets, type TextParagraph } from "../model/model";
-import { placeImages } from "./label_images";
+import { measureText, placeImages } from "./label_images";
 import { labelInsets } from "../stencil/basic";
 
 /** Space (px) draw.io leaves around a label if the style has no "spacing", and what it adds at the top and bottom. */
 const SPACING = 2;
 const EXTRA_TOP = 5;
 const EXTRA_BOTTOM = 1;
+
+/** Fonts whose width is known. */
+const MEASURED_FONTS = new Set(["helvetica", "arial", "courier new", "courier"]);
 
 type VerticalAlign = Label["vertical_align"];
 
@@ -76,29 +79,11 @@ export function cylinderLid(shapeType: string, style: StyleValues, h: number): n
 }
 
 /** The size (px) of a text that does not wrap, rather too large than too small. */
-function estimateSize(paragraphs: TextParagraph[]): [width: number, height: number] {
-  let [width, height] = [0, 0];
-  for (const { runs, indent, line_spacing: spacing, line_height: fixedHeight } of paragraphs) {
-    let [line, lineHeight] = [indent, runs.length ? 0 : 12];
-    for (const run of runs) {
-      const size = run.font_size || 12;
-      if (run.image) {
-        line += run.image.w;
-        lineHeight = Math.max(lineHeight, size);
-      } else if (run.formula) {
-        const [formulaWidth, formulaHeight] = measure(run.formula);
-        line += formulaWidth * size;
-        lineHeight = Math.max(lineHeight, (formulaHeight / 1.2) * size);
-      } else {
-        // Chinese and Japanese characters are as wide as they are high
-        for (const char of run.text) line += size * (char > "\u2e7f" ? 1 : 0.6);
-        lineHeight = Math.max(lineHeight, size);
-      }
-    }
-    width = Math.max(width, line);
-    height += fixedHeight || lineHeight * 1.2 * spacing;
-  }
-  return [width + 4, height];
+export function estimateSize(paragraphs: TextParagraph[]): [width: number, height: number] {
+  const [width, height] = measureText(paragraphs);
+  const isMeasured = paragraphs.every(({ runs }) =>
+    runs.every((run) => MEASURED_FONTS.has((run.font_family || DEFAULT_FONT_FAMILY).toLowerCase())));
+  return [width * (isMeasured ? 1.01 : 1.2) + 1, height];
 }
 
 /**
@@ -124,6 +109,7 @@ function detach(label: Label, align: string): void {
   label.h = height;
   label.insets = [0, 0, 0, 0];
   label.inside = false;
+  [label.fill, label.background] = [label.background, null];
 }
 
 /**

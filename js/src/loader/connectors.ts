@@ -14,9 +14,9 @@ import {
 import { parseNumber } from "../numbers";
 import { parseColor } from "./color";
 import { getParentPosition, readPosition } from "./geometry";
-import { getLabelSide, getMargins, shrinkToText } from "./labels";
+import { estimateSize, getLabelSide, getMargins, shrinkToText } from "./labels";
 import { CellStyle } from "./style";
-import { estimateTextSize, formatLabel, placeHtml, readText } from "./text";
+import { formatLabel, placeHtml, readText } from "./text";
 import { widen } from "./wide_connectors";
 
 /** How far (px) a loose end may be from a shape and still be attached to it. */
@@ -281,7 +281,7 @@ function buildLabelText(cell: Element, defaultColor: string | null, area: Rect):
   let texts = placeHtml(formatted, value, style, color);
   if (!texts.length) {
     formatted.vertical = false;
-    texts = [shrinkToText(formatted, align, estimateTextSize(paragraphs))];
+    texts = [shrinkToText(formatted, align, estimateSize(formatted.paragraphs))];
   }
   // Labels turn around the center of their area. Only those that are cells of their own can be turned.
   const rotation = attribute(cell, "vertex") === "1" ? styleNumber(values, "rotation", 0) : 0;

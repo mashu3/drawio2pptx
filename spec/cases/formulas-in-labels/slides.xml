@@ -4511,13 +4511,15 @@
       </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
-          <a:off x="6938962" y="4958715"/>
-          <a:ext cx="123825" cy="274320"/>
+          <a:off x="6952821" y="4958715"/>
+          <a:ext cx="96107" cy="274320"/>
         </a:xfrm>
         <a:prstGeom prst="rect">
           <a:avLst/>
         </a:prstGeom>
-        <a:noFill/>
+        <a:solidFill>
+          <a:srgbClr val="FFFF00"/>
+        </a:solidFill>
         <a:ln w="9525">
           <a:solidFill>
             <a:srgbClr val="FF0000"/>
@@ -4550,9 +4552,6 @@
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
-                          <a:highlight>
-                            <a:srgbClr val="FFFF00"/>
-                          </a:highlight>
                           <a:latin typeface="Cambria Math"/>
                         </a:rPr>
                       </m:ctrlPr>
@@ -4563,9 +4562,6 @@
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
-                          <a:highlight>
-                            <a:srgbClr val="FFFF00"/>
-                          </a:highlight>
                           <a:latin typeface="Cambria Math"/>
                         </a:rPr>
                         <m:t>a</m:t>
@@ -4577,9 +4573,6 @@
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
-                          <a:highlight>
-                            <a:srgbClr val="FFFF00"/>
-                          </a:highlight>
                           <a:latin typeface="Cambria Math"/>
                         </a:rPr>
                         <m:t>b</m:t>
@@ -4595,9 +4588,6 @@
                   <a:solidFill>
                     <a:srgbClr val="000000"/>
                   </a:solidFill>
-                  <a:highlight>
-                    <a:srgbClr val="FFFF00"/>
-                  </a:highlight>
                   <a:latin typeface="Helvetica"/>
                 </a:rPr>
                 <a:t>\(\frac{a}{b}\)</a:t>
@@ -5381,8 +5371,8 @@
       </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
-          <a:off x="4477702" y="6541770"/>
-          <a:ext cx="188595" cy="251460"/>
+          <a:off x="4527553" y="6541770"/>
+          <a:ext cx="88892" cy="251460"/>
         </a:xfrm>
         <a:prstGeom prst="rect">
           <a:avLst/>
@@ -5528,8 +5518,8 @@
       </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
-          <a:off x="6477952" y="6582632"/>
-          <a:ext cx="188595" cy="169735"/>
+          <a:off x="6518015" y="6582632"/>
+          <a:ext cx="108469" cy="169735"/>
         </a:xfrm>
         <a:prstGeom prst="rect">
           <a:avLst/>

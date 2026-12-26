@@ -403,8 +403,8 @@
       </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
-          <a:off x="775335" y="1598295"/>
-          <a:ext cx="449580" cy="137160"/>
+          <a:off x="828547" y="1598295"/>
+          <a:ext cx="343155" cy="137160"/>
         </a:xfrm>
         <a:prstGeom prst="rect">
           <a:avLst/>
@@ -498,12 +498,14 @@
       <p:spPr>
         <a:xfrm>
           <a:off x="1924050" y="1400175"/>
-          <a:ext cx="381000" cy="274320"/>
+          <a:ext cx="246875" cy="274320"/>
         </a:xfrm>
         <a:prstGeom prst="rect">
           <a:avLst/>
         </a:prstGeom>
-        <a:noFill/>
+        <a:solidFill>
+          <a:srgbClr val="EEEEFF"/>
+        </a:solidFill>
         <a:ln w="19050">
           <a:solidFill>
             <a:srgbClr val="0000FF"/>
@@ -531,9 +533,6 @@
               <a:solidFill>
                 <a:srgbClr val="000000"/>
               </a:solidFill>
-              <a:highlight>
-                <a:srgbClr val="EEEEFF"/>
-              </a:highlight>
               <a:latin typeface="Helvetica"/>
             </a:rPr>
             <a:t>two</a:t>
@@ -556,9 +555,6 @@
               <a:solidFill>
                 <a:srgbClr val="000000"/>
               </a:solidFill>
-              <a:highlight>
-                <a:srgbClr val="EEEEFF"/>
-              </a:highlight>
               <a:latin typeface="Helvetica"/>
             </a:rPr>
             <a:t>lines</a:t>
@@ -1006,8 +1002,8 @@
       </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
-          <a:off x="2474480" y="3449435"/>
-          <a:ext cx="377190" cy="146685"/>
+          <a:off x="2546564" y="3459913"/>
+          <a:ext cx="233022" cy="125730"/>
         </a:xfrm>
         <a:prstGeom prst="rect">
           <a:avLst/>

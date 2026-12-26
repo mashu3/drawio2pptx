@@ -6,15 +6,18 @@ from dataclasses import replace
 from typing import List, Mapping, Optional, Tuple
 
 from ..data.shapes import shape_size, style_number
-from ..formula.size import measure
+from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..model.intermediate import Label, TextParagraph
 from ..stencil.basic import label_insets
-from .label_images import place_images
+from .label_images import measure_text, place_images
 
 # Space (px) draw.io leaves around a label if the style has no "spacing", and what it adds at the top and bottom
 _SPACING = 2.0
 _EXTRA_TOP = 5.0
 _EXTRA_BOTTOM = 1.0
+
+# Fonts whose width is known
+_MEASURED_FONTS = {"helvetica", "arial", "courier new", "courier"}
 
 Insets = Tuple[float, float, float, float]  # top, left, bottom, right
 
@@ -82,27 +85,11 @@ def cylinder_lid(shape_type: str, style: Mapping[str, str], h: float) -> float:
     return max(0.0, min(size, h / 2))
 
 
-def _estimate_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
+def estimate_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
     """The size (px) of a text that does not wrap, rather too large than too small."""
-    widths, height = [0.0], 0.0
-    for paragraph in paragraphs:
-        width, line_height = paragraph.indent, 0.0 if paragraph.runs else 12.0
-        for run in paragraph.runs:
-            size = run.font_size or 12.0
-            if run.image:
-                width += run.image.w
-                line_height = max(line_height, size)
-            elif run.formula:
-                formula_width, formula_height = measure(run.formula)
-                width += formula_width * size
-                line_height = max(line_height, formula_height / 1.2 * size)
-            else:
-                # Chinese and Japanese characters are as wide as they are high
-                width += sum(size * (1.0 if char > "\u2e7f" else 0.6) for char in run.text)
-                line_height = max(line_height, size)
-        widths.append(width)
-        height += paragraph.line_height or line_height * 1.2 * paragraph.line_spacing
-    return max(widths) + 4.0, height
+    width, height = measure_text(paragraphs)
+    fonts = {(run.font_family or DRAWIO_DEFAULT_FONT_FAMILY).lower() for item in paragraphs for run in item.runs}
+    return width * (1.01 if fonts <= _MEASURED_FONTS else 1.2) + 1.0, height
 
 
 def _narrow(label: Label, align: str) -> None:
@@ -111,7 +98,7 @@ def _narrow(label: Label, align: str) -> None:
     than the whole text, which stays at its place.
     """
     top, left, bottom, right = label.insets
-    free = max(label.w - left - right - _estimate_size(label.paragraphs)[0], 0.0)
+    free = max(label.w - left - right - estimate_size(label.paragraphs)[0], 0.0)
     share = {"left": 0.0, "right": 1.0}.get(align, 0.5)
     label.insets = (top, left + free * share, bottom, right + free * (1 - share))
 
@@ -120,11 +107,12 @@ def _detach(label: Label, align: str) -> None:
     """Give a label a box of its own that is as large as its text, so that a line can be drawn around it."""
     _narrow(label, align)
     top, left, bottom, right = label.insets
-    height = min(_estimate_size(label.paragraphs)[1], max(label.h - top - bottom, 1.0))
+    height = min(estimate_size(label.paragraphs)[1], max(label.h - top - bottom, 1.0))
     share = {"top": 0.0, "bottom": 1.0}.get(label.vertical_align, 0.5)
     label.x, label.y = label.x + left, label.y + top + (label.h - top - bottom - height) * share
     label.w, label.h = max(label.w - left - right, 1.0), height
     label.insets, label.inside = (0.0, 0.0, 0.0, 0.0), False
+    label.fill, label.background = label.background, None
 
 
 def fit_table_cell(label: Label, x: float, y: float, w: float, h: float) -> Optional[Label]:
@@ -142,7 +130,7 @@ def fit_table_cell(label: Label, x: float, y: float, w: float, h: float) -> Opti
     space = h if is_upright else w - left - right
     length, thickness = 0.0, 0.0
     for paragraph in label.paragraphs:
-        width, height = _estimate_size([paragraph])
+        width, height = estimate_size([paragraph])
         lines = math.ceil(max(width - 4.0, 1.0) / space) if space > 0 else 2
         if lines > 1 and (is_upright or not label.word_wrap):
             return None

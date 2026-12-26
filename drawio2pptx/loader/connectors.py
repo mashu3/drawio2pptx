@@ -16,9 +16,9 @@ from ..geom.routing import (
 from ..model.intermediate import Arrow, ConnectorElement, GroupElement, Label, TextElement
 from ..numbers import parse_number
 from .geometry import get_parent_position
-from .labels import get_label_side, get_margins, shrink_to_text
+from .labels import estimate_size, get_label_side, get_margins, shrink_to_text
 from .style import StyleExtractor
-from .text import TextReader, estimate_text_size
+from .text import TextReader
 
 Point = Tuple[float, float]
 LabelElement = Union[TextElement, GroupElement]  # Cells of tables are a group
@@ -322,7 +322,7 @@ class ConnectorReader:
         texts = self.text_reader.place_html(label, cell, color)
         if not texts:
             label.vertical = False
-            texts = [shrink_to_text(label, align, estimate_text_size(paragraphs))]
+            texts = [shrink_to_text(label, align, estimate_size(label.paragraphs))]
         # Labels turn around the center of their area. Only those that are cells of their own can be turned.
         rotation = style_number(values, "rotation", 0.0) if cell.get("vertex") == "1" else 0.0
         if rotation:
