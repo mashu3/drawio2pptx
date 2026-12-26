@@ -1,7 +1,7 @@
 /** Writes the text of labels. */
 import type { ConversionConfig } from "../config";
 import { lookup } from "../data/lookup";
-import { DEFAULT_FONT_FAMILY, eastAsianFont } from "../fonts";
+import { charWidth, DEFAULT_FONT_FAMILY, eastAsianFont } from "../fonts";
 import { isBlock } from "../formula/mathml";
 import { PT_PER_PX, ptToHundredths, pxToEmu } from "../geom/units";
 import { create, TextRun, type Insets, type Label, type TextParagraph } from "../model/model";
@@ -16,16 +16,47 @@ const DEFAULT_FONT_SIZE = 12;
 const ALIGN = { left: "l", center: "ctr", right: "r", justify: "just" };
 export const ANCHOR = { top: "t", middle: "ctr", bottom: "b" };
 
-/** Indent (px) of each level of a list, and of its bullets from the text. */
+/** Indent (px) of each level of a list. */
 const LIST_INDENT = 40;
-const BULLET_INDENT = 18;
 
-const BULLETS: Record<string, string> = { bullet: "•", circle: "○", square: "▪" };
+/** With their font, and half of their width relative to the font size. PowerPoint does not show "▪" of Arial. */
+const BULLETS: Record<string, [char: string, font: string, middle: number]> = {
+  bullet: ["•", "Arial", 0.175], circle: ["○", "Arial", 0.3], square: ["§", "Wingdings", 0.23],
+};
 const NUMBERS: Record<string, string> = {
   number: "arabicPeriod", "lower-alpha": "alphaLcPeriod", "upper-alpha": "alphaUcPeriod",
   "lower-roman": "romanLcPeriod", "upper-roman": "romanUcPeriod",
 };
+const ROMAN: [number, string][] = [
+  [1000, "m"], [900, "cm"], [500, "d"], [400, "cd"], [100, "c"], [90, "xc"], [50, "l"], [40, "xl"], [10, "x"],
+  [9, "ix"], [5, "v"], [4, "iv"], [1, "i"],
+];
 export const VERTICAL: Record<string, string> = { "vertical-rl": "eaVert", "vertical-lr": "mongolianVert" };
+
+/** The number of a list item as text. */
+function formatNumber(number: number, style: string): string {
+  let text = String(number);
+  if (style.endsWith("alpha") && number > 0) {
+    text = String.fromCharCode(97 + ((number - 1) % 26)).repeat(Math.floor((number - 1) / 26) + 1);
+  } else if (style.endsWith("roman")) {
+    text = "";
+    for (const [value, letters] of ROMAN) {
+      text += letters.repeat(Math.floor(number / value));
+      number %= value;
+    }
+  }
+  return style.startsWith("upper") ? text.toUpperCase() : text;
+}
+
+/** How far (px) a bullet or number is from the text. Browsers put numbers right next to it. */
+function getBulletIndent({ runs: [run], bullet_style: style, bullet_number: number }: TextParagraph): number {
+  const size = run.font_size || DEFAULT_FONT_SIZE;
+  const bullet = lookup(BULLETS, style ?? "");
+  if (bullet) return size * (0.46 + bullet[2]) + 6.75;
+  let width = 0;
+  for (const char of `${formatNumber(number, style ?? "")}. `) width += charWidth(char, run.font_family, run.bold);
+  return size * width;
+}
 
 /** Links to pages or actions of draw.io (data:…) have no counterpart in PowerPoint. */
 export function isWebLink(link: string): boolean {
@@ -102,16 +133,17 @@ function writeFormat(data: TextParagraph, margin: number, start: number, label: 
   const bullet = data.list_level ? data.bullet_style : null;
   const spacing = (name: string, value: number) => el(name, {}, el("a:spcPts", { val: value }));
   const number = bullet && lookup(NUMBERS, bullet);
+  const [char, font] = lookup(BULLETS, bullet ?? "") ?? BULLETS.bullet;
   const bullets = number
     ? [el("a:buFont", { typeface: "+mj-lt" }), el("a:buAutoNum", { type: number, startAt: start === 1 ? null : start })]
-    : [el("a:buFont", { typeface: "Arial" }), el("a:buChar", { char: BULLETS[bullet ?? "bullet"] })];
+    : [el("a:buFont", { typeface: font }), el("a:buChar", { char })];
   const [top, left, bottom, right] = label.insets;
   const isUpright = label.vertical || lookup(VERTICAL, label.direction) !== undefined;
   const width = Math.max(isUpright ? label.h - top - bottom : label.w - left - right, 1);
   return el(
     "a:pPr",
     {
-      algn: ALIGN[data.align], marL: pxToEmu(margin) || null, indent: bullet && -pxToEmu(BULLET_INDENT),
+      algn: ALIGN[data.align], marL: pxToEmu(margin) || null, indent: bullet && -pxToEmu(getBulletIndent(data)),
       rtl: label.direction === "rtl" ? 1 : null,
     },
     data.line_height

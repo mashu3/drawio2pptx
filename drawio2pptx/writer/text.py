@@ -12,7 +12,7 @@ from pptx.util import Pt
 
 from ..config import ConversionConfig
 from ..formula.mathml import is_block
-from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY, east_asian_font, replace_font
+from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY, char_width, east_asian_font, replace_font
 from ..geom.units import PT_PER_PX, px_to_emu, scale_font_size_for_pptx
 from ..model.intermediate import Label, TextParagraph, TextRun
 from .formulas import write_formula
@@ -24,16 +24,41 @@ _DEFAULT_FONT_SIZE = 12.0
 _ALIGN = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "justify": PP_ALIGN.JUSTIFY}
 ANCHOR = {"top": "t", "middle": "ctr", "bottom": "b"}
 
-# Indent (px) of each level of a list, and of its bullets from the text
-_LIST_INDENT = 40
-_BULLET_INDENT = 18
-
-_BULLETS = {"bullet": "•", "circle": "○", "square": "▪"}
+_LIST_INDENT = 40  # Indent (px) of each level of a list
+# With their font, and half of their width relative to the font size. PowerPoint does not show "▪" of Arial
+_BULLETS = {"bullet": ("•", "Arial", 0.175), "circle": ("○", "Arial", 0.3), "square": ("§", "Wingdings", 0.23)}
 _NUMBERS = {
     "number": "arabicPeriod", "lower-alpha": "alphaLcPeriod", "upper-alpha": "alphaUcPeriod",
     "lower-roman": "romanLcPeriod", "upper-roman": "romanUcPeriod",
 }
+_ROMAN = (
+    (1000, "m"), (900, "cm"), (500, "d"), (400, "cd"), (100, "c"), (90, "xc"), (50, "l"), (40, "xl"), (10, "x"),
+    (9, "ix"), (5, "v"), (4, "iv"), (1, "i"),
+)
 VERTICAL = {"vertical-rl": "eaVert", "vertical-lr": "mongolianVert"}
+
+
+def _format_number(number: int, style: str) -> str:
+    """The number of a list item as text."""
+    text = str(number)
+    if style.endswith("alpha") and number > 0:
+        text = chr(97 + (number - 1) % 26) * ((number - 1) // 26 + 1)
+    elif style.endswith("roman"):
+        text = ""
+        for value, letters in _ROMAN:
+            text += letters * (number // value)
+            number %= value
+    return text.upper() if style.startswith("upper") else text
+
+
+def _get_bullet_indent(data: TextParagraph) -> float:
+    """How far (px) a bullet or number is from the text. Browsers put numbers right next to it."""
+    run = data.runs[0]
+    size = run.font_size or _DEFAULT_FONT_SIZE
+    if data.bullet_style in _BULLETS:
+        return size * (0.46 + _BULLETS[data.bullet_style][2]) + 6.75
+    text = f"{_format_number(data.bullet_number, data.bullet_style)}. "
+    return size * sum(char_width(char, run.font_family, run.bold) for char in text)
 
 
 def is_web_link(link: str) -> bool:
@@ -116,15 +141,16 @@ def _set_bullet(paragraph, data: TextParagraph, start: int) -> None:
     properties = paragraph._p.get_or_add_pPr()
     properties.set("marL", str(int(px_to_emu(_LIST_INDENT * data.list_level + data.indent))))
     if data.bullet_style:
-        properties.set("indent", str(-int(px_to_emu(_BULLET_INDENT))))
+        properties.set("indent", str(-int(px_to_emu(_get_bullet_indent(data)))))
     if data.bullet_style in _NUMBERS:
         ET.SubElement(properties, a("buFont"), typeface="+mj-lt")
         number = ET.SubElement(properties, a("buAutoNum"), type=_NUMBERS[data.bullet_style])
         if start != 1:
             number.set("startAt", str(start))
     elif data.bullet_style:
-        ET.SubElement(properties, a("buFont"), typeface="Arial")
-        ET.SubElement(properties, a("buChar"), char=_BULLETS[data.bullet_style])
+        char, font, _ = _BULLETS[data.bullet_style]
+        ET.SubElement(properties, a("buFont"), typeface=font)
+        ET.SubElement(properties, a("buChar"), char=char)
 
 
 def _add_run(
