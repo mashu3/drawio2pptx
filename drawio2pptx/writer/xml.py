@@ -83,12 +83,17 @@ def set_line(shape, style: Style) -> ET._Element:
     line = shape._element.spPr.get_or_add_ln()
     for child in list(line):
         line.remove(child)
+    write_line(line, style)
+    return line
+
+
+def write_line(line: ET._Element, style: Style) -> None:
+    """Fill in the empty element of a line."""
     if style.stroke is not None and style.stroke_width > 0:
         line.set("w", str(int(px_to_pt(style.stroke_width))))
     add_fill(line, style.stroke, style.stroke_opacity)
     if style.stroke is not None:
         add_line_details(line, style, map_dash_pattern(style.dash))
-    return line
 
 
 def add_line_details(line: ET._Element, style: Style, dash: Optional[str]) -> None:

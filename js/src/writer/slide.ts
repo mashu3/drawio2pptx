@@ -144,6 +144,22 @@ export class Slide {
     return { id, frame, preset: "rect" };
   }
 
+  addTable(name: string | null, frame: Frame, table: XmlNode): Drawn {
+    const [id, description] = this.describe("Table", name);
+    this.target.push(el(
+      "p:graphicFrame", {},
+      el(
+        "p:nvGraphicFramePr", {}, description,
+        el("p:cNvGraphicFramePr", {}, el("a:graphicFrameLocks", { noGrp: 1 })), el("p:nvPr"),
+      ),
+      { ...frameNode(frame), name: "p:xfrm" },
+      el("a:graphic", {}, el(
+        "a:graphicData", { uri: "http://schemas.openxmlformats.org/drawingml/2006/table" }, table,
+      )),
+    ));
+    return { id, frame, preset: null };
+  }
+
   /** Put everything that is added by a function into one group, whose content fills the given frame. */
   addGroup<T>(name: string | null, frame: Frame, add: () => T): T {
     const [, description] = this.describe("Group", name);

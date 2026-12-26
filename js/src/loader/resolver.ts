@@ -58,6 +58,9 @@ export class ShapeResolver {
   constructor(private readonly library: StencilLibrary, private readonly logger: ConversionLogger) {}
 
   async resolve(shapeType: string, style: StyleValues, w: number, h: number): Promise<ResolvedShape> {
+    if (shapeType === "tablerow" && ["top", "left", "bottom", "right"].some((side) => style[side] === "0")) {
+      shapeType = "partialrectangle";
+    }
     const preset = findPreset(shapeType);
     if (preset && fitsPreset(shapeType, style)) {
       return { preset, adjustments: getAdjustments(preset, shapeType, style, w, h), parts: [], empty: false };

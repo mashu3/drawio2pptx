@@ -38,6 +38,10 @@ function getBounds(element: Element): Bounds {
   if (element.type === "shape") return getShapeBounds(element);
   if (element.type === "connector") return join(element.points.map(([x, y]) => [x, y, x, y]));
   if (element.type === "group") return join(element.elements.map(getBounds));
+  if (element.type === "table") {
+    const total = (sizes: number[]) => sizes.reduce((sum, size) => sum + size, 0);
+    return [element.x, element.y, element.x + total(element.columns), element.y + total(element.rows)];
+  }
   return [element.x, element.y, element.x + element.label.w, element.y + element.label.h];
 }
 

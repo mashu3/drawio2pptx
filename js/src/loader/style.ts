@@ -33,6 +33,29 @@ export function expandNamedStyle(style: string, isEdge = false): string {
   return extra.length ? [style.replace(/;+$/, ""), ...extra].join(";") : style;
 }
 
+/** Replace colors that are "inherit" by the one of the parent. Without one, the default applies. */
+export function inheritColors(cells: Element[]): void {
+  const byId = new Map(cells.map((cell) => [cell.getAttribute("id"), cell]));
+  const find = (cell: Element | undefined, key: string): string | undefined => {
+    while (cell) {
+      const value = parseStyle(attribute(cell, "style"))[key];
+      if (value !== "inherit") return value;
+      cell = byId.get(cell.getAttribute("parent"));
+    }
+    return undefined;
+  };
+  for (const cell of [...cells].reverse()) { // Those inside of others come last
+    const parts = attribute(cell, "style").split(";");
+    if (!parts.some((part) => part.endsWith("=inherit"))) continue;
+    cell.setAttribute("style", parts.flatMap((part) => {
+      if (!part.endsWith("=inherit") || part.indexOf("=") !== part.length - 8) return [part];
+      const key = part.slice(0, -8);
+      const color = find(cell, key.trim());
+      return color === undefined ? [] : [`${key}=${color}`];
+    }).join(";"));
+  }
+}
+
 /** Return true if the style is the one of a text. */
 function isTextStyle(style: string): boolean {
   const first = style.split(";").map((part) => part.trim().toLowerCase()).find(Boolean);

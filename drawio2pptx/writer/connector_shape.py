@@ -103,6 +103,8 @@ def set_elbow_geometry(connector, points: List[Point], curved: bool) -> bool:
 
 def _connection_sites(shape) -> List[Point]:
     """Positions (EMU) of the connection sites of a python-pptx shape, by index."""
+    if shape.has_table:
+        return [(shape.left + x * shape.width, shape.top + y * shape.height) for x, y in _FOUR_SIDES]
     properties = shape._element.spPr
     preset = properties.find(a("prstGeom"))
     sites = _SITES.get(preset.get("prst"), _FOUR_SIDES) if preset is not None else _FOUR_SIDES

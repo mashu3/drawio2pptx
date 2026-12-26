@@ -19,7 +19,8 @@ from .groups import group_elements
 from .pages import read_pages
 from .resolver import ShapeResolver
 from .shapes import ShapeReader, normalize_image_path
-from .style import StyleExtractor
+from .style import StyleExtractor, inherit_colors
+from .tables import convert_tables
 from .text import TextReader
 from .wide_connectors import widen
 
@@ -64,6 +65,8 @@ class DrawIOLoader:
             if cell.get("style") or is_edge:
                 cell.set("style", self.style_extractor.expand_named_style(cell.get("style") or "", is_edge))
 
+        inherit_colors(cells)
+
         # Shapes come first, because connectors depend on them
         items: List[Tuple[ET.Element, List[Element]]] = []
         outlines: Dict[str, Outline] = {}
@@ -85,6 +88,7 @@ class DrawIOLoader:
                 if connector.id:
                     outlines[connector.id] = outline_of_line(connector.points)
 
+        items = convert_tables(items, cells, outlines)
         for cell, (element, *_) in items:
             element.description = cell.get("tooltip")
         items.sort(key=lambda item: draw_order.get(item[0].get("id"), 0))

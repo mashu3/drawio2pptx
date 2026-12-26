@@ -166,6 +166,34 @@ export class ShapeElement {
   header: Header | null = null;
 }
 
+/** A cell of a table, or several that are merged into one. The lines around it have no fill. */
+export class TableCell {
+  row = 0;
+  column = 0;
+  row_span = 1;
+  column_span = 1;
+  fill: string | null = null;
+  fill_opacity = 1;
+  label: Label | null = null;
+  top: Style | null = null;
+  left: Style | null = null;
+  bottom: Style | null = null;
+  right: Style | null = null;
+}
+
+/** A table of PowerPoint. */
+export class TableElement {
+  readonly type = "table";
+  id: string | null = null;
+  link: string | null = null;
+  description: string | null = null;
+  x = 0;
+  y = 0;
+  columns: number[] = []; // Widths
+  rows: number[] = []; // Heights
+  cells: TableCell[] = [];
+}
+
 /** A line between two shapes or points. */
 export class ConnectorElement {
   readonly type = "connector";
@@ -203,7 +231,7 @@ export class GroupElement {
   elements: Element[] = [];
 }
 
-export type Element = ShapeElement | ConnectorElement | TextElement | GroupElement;
+export type Element = ShapeElement | ConnectorElement | TextElement | GroupElement | TableElement;
 
 /** One page. Later elements are in front of earlier ones. */
 export class Page {

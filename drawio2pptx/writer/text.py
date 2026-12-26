@@ -17,7 +17,7 @@ from .xml import a, add_color, add_shadow
 
 _DEFAULT_FONT_SIZE = 12.0
 _ALIGN = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "justify": PP_ALIGN.JUSTIFY}
-_ANCHOR = {"top": "t", "middle": "ctr", "bottom": "b"}
+ANCHOR = {"top": "t", "middle": "ctr", "bottom": "b"}
 
 # Indent (px) of each level of a list is twice this, which is close to the 40px of browsers
 _LIST_INDENT = 18
@@ -27,7 +27,7 @@ _NUMBERS = {
     "number": "arabicPeriod", "lower-alpha": "alphaLcPeriod", "upper-alpha": "alphaUcPeriod",
     "lower-roman": "romanLcPeriod", "upper-roman": "romanUcPeriod",
 }
-_VERTICAL = {"vertical-rl": "eaVert", "vertical-lr": "mongolianVert"}
+VERTICAL = {"vertical-rl": "eaVert", "vertical-lr": "mongolianVert"}
 
 
 def is_web_link(link: str) -> bool:
@@ -42,20 +42,21 @@ def write_label(text_frame, label: Label, config: ConversionConfig, own_insets: 
     body = text_frame._txBody.bodyPr
     for side, inset, own_inset in zip("tlbr", label.insets, own_insets):
         body.set(f"{side}Ins", str(int(px_to_emu(inset - own_inset))))
-    body.set("anchor", _ANCHOR[label.vertical_align])
+    body.set("anchor", ANCHOR[label.vertical_align])
     if label.vertical:
         body.set("vert", "vert270")
-    elif label.direction in _VERTICAL:
-        body.set("vert", _VERTICAL[label.direction])
+    elif label.direction in VERTICAL:
+        body.set("vert", VERTICAL[label.direction])
     if label.shrink:
         # PowerPoint cannot clip text, so make it small enough
         ET.SubElement(body, a("normAutofit"))
+    write_paragraphs(text_frame, label, config)
+
+
+def write_paragraphs(text_frame, label: Label, config: ConversionConfig) -> None:
+    """Replace the paragraphs of a text frame."""
     for paragraph in list(text_frame._txBody.p_lst):
         text_frame._txBody.remove(paragraph)
-    _add_paragraphs(text_frame, label, config)
-
-
-def _add_paragraphs(text_frame, label: Label, config: ConversionConfig) -> None:
     previous, list_start = None, 1
     for data in label.paragraphs:
         paragraph = text_frame.add_paragraph()

@@ -4,7 +4,7 @@ Fits the elements of a page on its slide.
 from typing import List, Optional, Tuple
 
 from ..config import DEFAULT_SLIDE_SIZE_PX, SLIDE_MARGIN_PX
-from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement
+from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement, TableElement
 from .text import estimate_text_size
 
 Bounds = Tuple[float, float, float, float]  # left, top, right, bottom
@@ -44,6 +44,8 @@ def _get_bounds(elements: List[Element]) -> Optional[Bounds]:
         elif isinstance(element, ConnectorElement):
             xs, ys = zip(*element.points)
             boxes.append((min(xs), min(ys), max(xs), max(ys)))
+        elif isinstance(element, TableElement):
+            boxes.append((element.x, element.y, element.x + sum(element.columns), element.y + sum(element.rows)))
         else:
             boxes.append((element.x, element.y, element.x + element.label.w, element.y + element.label.h))
     if not boxes:

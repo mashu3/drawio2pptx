@@ -11,6 +11,8 @@ from .intermediate import (
     Picture,
     ShapeElement,
     Style,
+    TableCell,
+    TableElement,
     TextElement,
     TextParagraph,
     TextRun,
@@ -21,5 +23,5 @@ from .serialize import pages_from_json, pages_to_json
 
 __all__ = [
     "Arrow", "BaseElement", "ConnectorElement", "Element", "GroupElement", "Header", "Label", "Page", "Picture",
-    "ShapeElement", "Style", "TextElement", "TextParagraph", "TextRun", "Transform", "VectorPart", "pages_from_json", "pages_to_json",
+    "ShapeElement", "Style", "TableCell", "TableElement", "TextElement", "TextParagraph", "TextRun", "Transform", "VectorPart", "pages_from_json", "pages_to_json",
 ]

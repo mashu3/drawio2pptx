@@ -21,7 +21,7 @@ from drawio2pptx.config import ConversionConfig
 from drawio2pptx.loader import DrawIOLoader
 from drawio2pptx.logger import ConversionLogger
 from drawio2pptx.model import Element, Page, pages_from_json, pages_to_json
-from drawio2pptx.model.intermediate import ConnectorElement, GroupElement, ShapeElement, TextElement
+from drawio2pptx.model.intermediate import ConnectorElement, GroupElement, ShapeElement, TableElement, TextElement
 from drawio2pptx.stencil import library
 from drawio2pptx.writer import PPTXWriter
 
@@ -129,7 +129,10 @@ def find_xml_differences(expected: ET._Element, actual: ET._Element) -> List[str
 # ---- JSON schema ----
 def make_schema() -> Dict[str, Any]:
     """Describe the JSON form of the model, from its classes."""
-    names = {ShapeElement: "shape", ConnectorElement: "connector", TextElement: "text", GroupElement: "group"}
+    names = {
+        ShapeElement: "shape", ConnectorElement: "connector", TextElement: "text", GroupElement: "group",
+        TableElement: "table",
+    }
     definitions: Dict[str, Any] = {}
 
     def describe(hint: Any) -> Dict[str, Any]:

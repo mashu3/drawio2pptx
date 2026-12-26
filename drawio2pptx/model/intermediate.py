@@ -185,6 +185,32 @@ class ShapeElement(BaseElement):
 
 
 @dataclass
+class TableCell:
+    """A cell of a table, or several that are merged into one. The lines around it have no fill."""
+    row: int = 0
+    column: int = 0
+    row_span: int = 1
+    column_span: int = 1
+    fill: Optional[str] = None
+    fill_opacity: float = 1.0
+    label: Optional[Label] = None
+    top: Optional[Style] = None
+    left: Optional[Style] = None
+    bottom: Optional[Style] = None
+    right: Optional[Style] = None
+
+
+@dataclass
+class TableElement(BaseElement):
+    """A table of PowerPoint."""
+    x: float = 0.0
+    y: float = 0.0
+    columns: List[float] = field(default_factory=list)  # Widths
+    rows: List[float] = field(default_factory=list)  # Heights
+    cells: List[TableCell] = field(default_factory=list)
+
+
+@dataclass
 class ConnectorElement(BaseElement):
     """A line between two shapes or points."""
     points: List[Tuple[float, float]] = field(default_factory=list)
@@ -212,7 +238,7 @@ class GroupElement(BaseElement):
     elements: List["Element"] = field(default_factory=list)
 
 
-Element = Union[ShapeElement, ConnectorElement, TextElement, GroupElement]
+Element = Union[ShapeElement, ConnectorElement, TextElement, GroupElement, TableElement]
 
 
 @dataclass

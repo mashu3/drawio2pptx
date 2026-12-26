@@ -64,7 +64,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Flowchart: process, predefined process, decision, data, document, tape, stored data, internal storage, manual input, extract, merge, off-page connector | ✅ | ✅ |  | [shapes-flowchart](spec/cases/shapes-flowchart) |
 | UML: actor, boundary, entity, control, lifeline, frame, package, start and end state | ✅ | ✅ |  | [shapes-uml](spec/cases/shapes-uml) |
 | Swimlanes, UML classes and lists | ✅ | ✅ | Including `swimlaneHead`, `swimlaneBody` and `separatorColor` | [swimlanes](spec/cases/swimlanes), [swimlane-styles](spec/cases/swimlane-styles) |
-| Tables | 🔶 | 🔶 | Drawn as rectangles with their borders, not as a PowerPoint table | [tables](spec/cases/tables) |
+| Tables | 🔶 | 🔶 | Tables of PowerPoint, with merged cells, lines and fills. Tables with connectors to single rows, contents in cells, round corners or too much text stay shapes, as do those in containers | [tables-of-powerpoint](spec/cases/tables-of-powerpoint), [tables](spec/cases/tables) |
 | Callout, card, cross, corner, tee, arrows, double ellipse, or, xor, delay, display, collate, sort, curly bracket, component, module, message, dimension, UML state, provided and required interface, … | ✅ | ✅ |  | [shapes-general](spec/cases/shapes-general), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions), [unsupported-shapes](spec/cases/unsupported-shapes) |
 | Freehand drawings, polygons and shapes with edited geometry (`shape=stencil(…)`) | ✅ | ✅ |  | [shapes-free-forms](spec/cases/shapes-free-forms), [glass-and-patterns](spec/cases/glass-and-patterns) |
 

@@ -1,6 +1,8 @@
 """
 Where the label of a shape goes, and how much space is around it.
 """
+import math
+from dataclasses import replace
 from typing import List, Mapping, Optional, Tuple
 
 from ..data.shapes import shape_size, style_number
@@ -105,6 +107,33 @@ def _detach(label: Label, align: str) -> None:
     label.x, label.y = label.x + left, label.y + top + (label.h - top - bottom - height) * share
     label.w, label.h = max(label.w - left - right, 1.0), height
     label.insets, label.inside = (0.0, 0.0, 0.0, 0.0), False
+
+
+def fit_table_cell(label: Label, x: float, y: float, w: float, h: float) -> Optional[Label]:
+    """
+    Return the label for a cell of a table, or None if it does not fit. PowerPoint always breaks lines in
+    tables, and makes rows higher if they are too low for their text.
+
+    Args:
+        x, y, w, h: Position in the shape that the label belongs to, and size of the cell
+    """
+    top, left, bottom, right = label.insets
+    top, left = max(top - y, 0.0), max(left - x, 0.0)
+    bottom, right = max(bottom - (label.h - y - h), 0.0), max(right - (label.w - x - w), 0.0)
+    is_upright = label.vertical or label.direction.startswith("vertical")
+    space = h if is_upright else w - left - right
+    length, thickness = 0.0, 0.0
+    for paragraph in label.paragraphs:
+        width, height = _estimate_size([paragraph])
+        lines = math.ceil(max(width - 4.0, 1.0) / space) if space > 0 else 2
+        if lines > 1 and (is_upright or not label.word_wrap):
+            return None
+        length, thickness = max(length, width - 4.0), thickness + height * lines
+    free = h - (length if is_upright else thickness)
+    if free < 0 or is_upright and thickness > w:
+        return None
+    scale = min(free / (top + bottom), 1.0) if top + bottom > 0 else 1.0
+    return replace(label, w=w, h=h, insets=(top * scale, left, bottom * scale, right))
 
 
 def build_label(

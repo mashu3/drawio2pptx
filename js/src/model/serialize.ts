@@ -4,8 +4,8 @@
  * Values that are equal to the default are left out, so that the files stay short.
  */
 import {
-  Arrow, ConnectorElement, GroupElement, Header, Label, Page, Picture, Shadow, ShapeElement, Style, TextElement, TextParagraph, TextRun,
-  Transform, VectorPart, type Element,
+  Arrow, ConnectorElement, GroupElement, Header, Label, Page, Picture, Shadow, ShapeElement, Style, TableCell, TableElement,
+  TextElement, TextParagraph, TextRun, Transform, VectorPart, type Element,
 } from "./model";
 
 type Data = Record<string, unknown>;
@@ -13,12 +13,14 @@ type Type = new () => object;
 
 const ELEMENTS: Record<Element["type"], Type> = {
   shape: ShapeElement, connector: ConnectorElement, text: TextElement, group: GroupElement,
+  table: TableElement,
 };
 
 /** The types of values that are not plain numbers, texts or lists of them, by their name. */
 const TYPES: Record<string, Type> = {
   paragraphs: TextParagraph, runs: TextRun, parts: VectorPart, label: Label, picture: Picture, header: Header,
   transform: Transform, style: Style, shadow: Shadow, start_arrow: Arrow, end_arrow: Arrow,
+  cells: TableCell, top: Style, left: Style, bottom: Style, right: Style,
 };
 
 /** Fields without a default. They are always written. */

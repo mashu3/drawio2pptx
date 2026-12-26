@@ -59,7 +59,8 @@
               {"$ref": "#/$defs/ShapeElement"},
               {"$ref": "#/$defs/ConnectorElement"},
               {"$ref": "#/$defs/TextElement"},
-              {"$ref": "#/$defs/GroupElement"}
+              {"$ref": "#/$defs/GroupElement"},
+              {"$ref": "#/$defs/TableElement"}
             ]
           }
         }
@@ -125,7 +126,8 @@
               {"$ref": "#/$defs/ShapeElement"},
               {"$ref": "#/$defs/ConnectorElement"},
               {"$ref": "#/$defs/TextElement"},
-              {"$ref": "#/$defs/GroupElement"}
+              {"$ref": "#/$defs/GroupElement"},
+              {"$ref": "#/$defs/TableElement"}
             ]
           }
         }
@@ -200,6 +202,41 @@
         "stroke_opacity": {"type": "number", "default": 1.0},
         "shadow": {"$ref": "#/$defs/Shadow"}
       },
+      "additionalProperties": false
+    },
+    "TableCell": {
+      "type": "object",
+      "description": "A cell of a table, or several that are merged into one. The lines around it have no fill.",
+      "properties": {
+        "row": {"type": "integer", "default": 0},
+        "column": {"type": "integer", "default": 0},
+        "row_span": {"type": "integer", "default": 1},
+        "column_span": {"type": "integer", "default": 1},
+        "fill": {"type": "string"},
+        "fill_opacity": {"type": "number", "default": 1.0},
+        "label": {"$ref": "#/$defs/Label"},
+        "top": {"$ref": "#/$defs/Style"},
+        "left": {"$ref": "#/$defs/Style"},
+        "bottom": {"$ref": "#/$defs/Style"},
+        "right": {"$ref": "#/$defs/Style"}
+      },
+      "additionalProperties": false
+    },
+    "TableElement": {
+      "type": "object",
+      "description": "A table of PowerPoint.",
+      "properties": {
+        "type": {"const": "table"},
+        "id": {"type": "string"},
+        "link": {"type": "string"},
+        "description": {"type": "string"},
+        "x": {"type": "number", "default": 0.0},
+        "y": {"type": "number", "default": 0.0},
+        "columns": {"type": "array", "items": {"type": "number"}},
+        "rows": {"type": "array", "items": {"type": "number"}},
+        "cells": {"type": "array", "items": {"$ref": "#/$defs/TableCell"}}
+      },
+      "required": ["type"],
       "additionalProperties": false
     },
     "TextElement": {

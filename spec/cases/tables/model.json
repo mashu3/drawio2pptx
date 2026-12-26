@@ -7,138 +7,81 @@
       "height": 1100.0,
       "elements": [
         {
-          "type": "group",
+          "type": "table",
           "id": "t",
-          "elements": [
+          "x": 40.0,
+          "y": 40.0,
+          "columns": [120.0, 120.0],
+          "rows": [30.0, 40.0, 40.0],
+          "cells": [
             {
-              "type": "shape",
-              "id": "t",
-              "x": 40.0,
-              "y": 40.0,
-              "w": 240.0,
-              "h": 110.0,
-              "style": {"fill": "FFFFFF", "stroke": "000000"},
+              "column_span": 2,
+              "fill": "FFFFFF",
               "label": {
                 "paragraphs": [{"runs": [{"text": "Table", "font_family": "Helvetica", "bold": true}]}],
                 "w": 240.0,
-                "h": 110.0,
-                "insets": [2.0, 0.0, 82.0, 0.0],
+                "h": 30.0,
+                "insets": [2.0, 0.0, 2.0, 0.0],
                 "word_wrap": false
-              }
+              },
+              "top": {"stroke": "000000"},
+              "left": {"stroke": "000000"},
+              "bottom": {"stroke": "000000"},
+              "right": {"stroke": "000000"}
             },
             {
-              "type": "group",
-              "id": "r0",
-              "elements": [
-                {
-                  "type": "shape",
-                  "id": "r0",
-                  "x": 40.0,
-                  "y": 70.0,
-                  "w": 240.0,
-                  "h": 40.0,
-                  "style": {"stroke": "000000"}
-                },
-                {
-                  "type": "shape",
-                  "id": "c00",
-                  "x": 40.0,
-                  "y": 70.0,
-                  "w": 120.0,
-                  "h": 40.0,
-                  "parts": [
-                    {
-                      "commands": [["M", 0.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 40.0], ["L", 0.0, 40.0], ["Z"]],
-                      "fill": "shape-fill"
-                    }
-                  ],
-                  "style": {"stroke": "000000"},
-                  "label": {
-                    "paragraphs": [{"runs": [{"text": "cell 00", "font_family": "Helvetica"}]}],
-                    "w": 120.0,
-                    "h": 40.0,
-                    "insets": [2.0, 0.0, 2.0, 0.0]
-                  }
-                },
-                {
-                  "type": "shape",
-                  "id": "c01",
-                  "x": 160.0,
-                  "y": 70.0,
-                  "w": 120.0,
-                  "h": 40.0,
-                  "parts": [
-                    {
-                      "commands": [["M", 0.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 40.0], ["L", 0.0, 40.0], ["Z"]],
-                      "fill": "shape-fill"
-                    }
-                  ],
-                  "style": {"stroke": "000000"},
-                  "label": {
-                    "paragraphs": [{"runs": [{"text": "cell 01", "font_family": "Helvetica"}]}],
-                    "w": 120.0,
-                    "h": 40.0,
-                    "insets": [2.0, 0.0, 2.0, 0.0]
-                  }
-                }
-              ]
+              "row": 1,
+              "label": {
+                "paragraphs": [{"runs": [{"text": "cell 00", "font_family": "Helvetica"}]}],
+                "w": 120.0,
+                "h": 40.0,
+                "insets": [2.0, 0.0, 2.0, 0.0]
+              },
+              "top": {"stroke": "000000"},
+              "left": {"stroke": "000000"},
+              "bottom": {"stroke": "000000"},
+              "right": {"stroke": "000000"}
             },
             {
-              "type": "group",
-              "id": "r1",
-              "elements": [
-                {
-                  "type": "shape",
-                  "id": "r1",
-                  "x": 40.0,
-                  "y": 110.0,
-                  "w": 240.0,
-                  "h": 40.0,
-                  "style": {"stroke": "000000"}
-                },
-                {
-                  "type": "shape",
-                  "id": "c10",
-                  "x": 40.0,
-                  "y": 110.0,
-                  "w": 120.0,
-                  "h": 40.0,
-                  "parts": [
-                    {
-                      "commands": [["M", 0.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 40.0], ["L", 0.0, 40.0], ["Z"]],
-                      "fill": "shape-fill"
-                    }
-                  ],
-                  "style": {"stroke": "000000"},
-                  "label": {
-                    "paragraphs": [{"runs": [{"text": "cell 10", "font_family": "Helvetica"}]}],
-                    "w": 120.0,
-                    "h": 40.0,
-                    "insets": [2.0, 0.0, 2.0, 0.0]
-                  }
-                },
-                {
-                  "type": "shape",
-                  "id": "c11",
-                  "x": 160.0,
-                  "y": 110.0,
-                  "w": 120.0,
-                  "h": 40.0,
-                  "parts": [
-                    {
-                      "commands": [["M", 0.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 40.0], ["L", 0.0, 40.0], ["Z"]],
-                      "fill": "shape-fill"
-                    }
-                  ],
-                  "style": {"stroke": "000000"},
-                  "label": {
-                    "paragraphs": [{"runs": [{"text": "cell 11", "font_family": "Helvetica"}]}],
-                    "w": 120.0,
-                    "h": 40.0,
-                    "insets": [2.0, 0.0, 2.0, 0.0]
-                  }
-                }
-              ]
+              "row": 1,
+              "column": 1,
+              "label": {
+                "paragraphs": [{"runs": [{"text": "cell 01", "font_family": "Helvetica"}]}],
+                "w": 120.0,
+                "h": 40.0,
+                "insets": [2.0, 0.0, 2.0, 0.0]
+              },
+              "top": {"stroke": "000000"},
+              "left": {"stroke": "000000"},
+              "bottom": {"stroke": "000000"},
+              "right": {"stroke": "000000"}
+            },
+            {
+              "row": 2,
+              "label": {
+                "paragraphs": [{"runs": [{"text": "cell 10", "font_family": "Helvetica"}]}],
+                "w": 120.0,
+                "h": 40.0,
+                "insets": [2.0, 0.0, 2.0, 0.0]
+              },
+              "top": {"stroke": "000000"},
+              "left": {"stroke": "000000"},
+              "bottom": {"stroke": "000000"},
+              "right": {"stroke": "000000"}
+            },
+            {
+              "row": 2,
+              "column": 1,
+              "label": {
+                "paragraphs": [{"runs": [{"text": "cell 11", "font_family": "Helvetica"}]}],
+                "w": 120.0,
+                "h": 40.0,
+                "insets": [2.0, 0.0, 2.0, 0.0]
+              },
+              "top": {"stroke": "000000"},
+              "left": {"stroke": "000000"},
+              "bottom": {"stroke": "000000"},
+              "right": {"stroke": "000000"}
             }
           ]
         }

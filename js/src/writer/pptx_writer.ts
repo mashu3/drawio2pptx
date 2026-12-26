@@ -7,6 +7,7 @@ import { attachConnector } from "./connector_shape";
 import { addConnector } from "./connectors";
 import { addTextBox, ShapeWriter } from "./shapes";
 import { Slide, type Drawn } from "./slide";
+import { addTable } from "./tables";
 import { isWebLink } from "./text";
 import { descendants, el, type XmlNode } from "./xml";
 
@@ -96,6 +97,8 @@ async function addElements(
     } else if (element.type === "shape") {
       const shape = await shapeWriter.add(slide, element);
       if (shape) shapes.set(element.id, shape);
+    } else if (element.type === "table") {
+      shapes.set(element.id, addTable(slide, element, config));
     } else if (element.type === "connector") {
       const ends = addConnector(slide, element);
       if (ends) connectors.push([ends, element]);

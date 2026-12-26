@@ -10,7 +10,7 @@ import { colorNode, el, fillNode, shadowNode, type XmlNode } from "./xml";
 
 const DEFAULT_FONT_SIZE = 12;
 const ALIGN = { left: "l", center: "ctr", right: "r", justify: "just" };
-const ANCHOR = { top: "t", middle: "ctr", bottom: "b" };
+export const ANCHOR = { top: "t", middle: "ctr", bottom: "b" };
 
 /** Indent (px) of each level of a list is twice this, which is close to the 40px of browsers. */
 const LIST_INDENT = 18;
@@ -20,7 +20,7 @@ const NUMBERS: Record<string, string> = {
   number: "arabicPeriod", "lower-alpha": "alphaLcPeriod", "upper-alpha": "alphaUcPeriod",
   "lower-roman": "romanLcPeriod", "upper-roman": "romanUcPeriod",
 };
-const VERTICAL: Record<string, string> = { "vertical-rl": "eaVert", "vertical-lr": "mongolianVert" };
+export const VERTICAL: Record<string, string> = { "vertical-rl": "eaVert", "vertical-lr": "mongolianVert" };
 
 /** Links to pages or actions of draw.io (data:…) have no counterpart in PowerPoint. */
 export function isWebLink(link: string): boolean {
@@ -46,6 +46,11 @@ export function writeLabel(label: Label, slide: Slide, config: ConversionConfig,
     },
     label.shrink ? el("a:normAutofit") : null, // PowerPoint cannot clip text, so make it small enough
   );
+  return el("p:txBody", {}, body, el("a:lstStyle"), ...writeParagraphs(label, slide, config));
+}
+
+/** The lines of a text. */
+export function writeParagraphs(label: Label, slide: Slide, config: ConversionConfig): XmlNode[] {
   const paragraphs: XmlNode[] = [];
   let previous: TextParagraph | null = null;
   let start = 1;
@@ -59,7 +64,7 @@ export function writeLabel(label: Label, slide: Slide, config: ConversionConfig,
     const runs = data.runs.map((run) => writeRun(data.rule ? strikeTab(run) : run, label, slide, config));
     paragraphs.push(el("a:p", {}, writeFormat(data, start, label), ...runs));
   }
-  return el("p:txBody", {}, body, el("a:lstStyle"), ...paragraphs);
+  return paragraphs;
 }
 
 /** A horizontal line is a struck out tab that is as wide as the text area. */

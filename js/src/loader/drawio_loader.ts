@@ -13,7 +13,8 @@ import { groupElements } from "./groups";
 import { readPages } from "./pages";
 import { ShapeResolver } from "./resolver";
 import { normalizeImagePath, ShapeReader } from "./shapes";
-import { expandNamedStyle } from "./style";
+import { expandNamedStyle, inheritColors } from "./style";
+import { convertTables } from "./tables";
 
 /** Return the pages of a draw.io file. The list is empty if the file has no diagram. */
 export async function loadPages(content: string, config: ConversionConfig, logger: ConversionLogger): Promise<Page[]> {
@@ -44,11 +45,11 @@ async function extractPage(xml: Element, reader: ShapeReader, logger: Conversion
     }
   }
 
-  const items: [cell: Element, elements: ModelElement[]][] = [];
+  inheritColors(cells);
+
+  let items: [cell: Element, elements: ModelElement[]][] = [];
   const add = (cell: Element, elements: ModelElement[]) => {
-    if (!elements.length) return;
-    elements[0].description = attribute(cell, "tooltip") || null;
-    items.push([cell, elements]);
+    if (elements.length) items.push([cell, elements]);
   };
 
   // Shapes come first, because connectors depend on them
@@ -68,6 +69,8 @@ async function extractPage(xml: Element, reader: ShapeReader, logger: Conversion
     if (id) outlines.set(id, outlineOfLine(connector.points));
   }
 
+  items = convertTables(items, cells, outlines);
+  for (const [cell, elements] of items) elements[0].description = attribute(cell, "tooltip") || null;
   const orderOf = ([cell]: [Element, unknown]) => drawOrder.get(cell.getAttribute("id") ?? "") ?? 0;
   items.sort((a, b) => orderOf(a) - orderOf(b));
   const size = extractPageSize(xml);

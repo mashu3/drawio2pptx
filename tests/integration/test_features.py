@@ -383,3 +383,22 @@ def test_contents_of_collapsed_containers(convert):
     names = [name.split(":")[-1] for name in find(slide, "//p:cNvPr/@name")[1:]]
     assert names == ["outer", "b", "e"]
     assert find(slide, "//a:stCxn/@id") == find(slide, "//p:cNvPr[contains(@name, 'outer')]/@id")
+
+
+def test_connectors_are_attached_to_tables(convert):
+    """In PowerPoint, a connector follows a table, but not one of its rows."""
+    row = "shape=tableRow;horizontal=0;startSize=0;top=0;left=0;bottom=0;right=0;fillColor=none;"
+    cells = (
+        '<mxCell id="t" style="shape=table;startSize=0;childLayout=tableLayout;" vertex="1" parent="1">'
+        '<mxGeometry x="40" y="40" width="100" height="60" as="geometry"/></mxCell>'
+        f'<mxCell id="r" style="{row}" vertex="1" parent="t"><mxGeometry width="100" height="60" as="geometry"/></mxCell>'
+        '<mxCell id="c" value="Cell" style="shape=partialRectangle;fillColor=none;" vertex="1" parent="r">'
+        '<mxGeometry width="100" height="60" as="geometry"/></mxCell>'
+        '<mxCell id="e" edge="1" parent="1" source="{}"><mxGeometry relative="1" as="geometry">'
+        '<mxPoint x="300" y="70" as="targetPoint"/></mxGeometry></mxCell>'
+    )
+    slide = convert(cells.format("t"))
+    frame, = slide._element.xpath("//p:graphicFrame/p:nvGraphicFramePr/p:cNvPr")
+    assert find(slide, "//a:stCxn/@id") == [frame.get("id")]
+    assert find(slide, "//a:stCxn/@idx") == ["3"]
+    assert not convert(cells.format("r"))._element.xpath("//p:graphicFrame")

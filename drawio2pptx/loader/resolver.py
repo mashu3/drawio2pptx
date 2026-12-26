@@ -78,6 +78,8 @@ class ShapeResolver:
     def resolve(
         self, shape_id: Optional[str], shape_type: str, style: Mapping[str, str], w: float, h: float
     ) -> ResolvedShape:
+        if shape_type == "tablerow" and any(style.get(side) == "0" for side in ("top", "left", "bottom", "right")):
+            shape_type = "partialrectangle"
         preset = find_preset(shape_type)
         if preset is not None and _fits_preset(shape_type, style):
             return ResolvedShape(preset, _get_adjustments(preset, shape_type, style, w, h))

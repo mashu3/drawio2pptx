@@ -108,7 +108,7 @@ class ShapeReader:
             shape.adjustments = [corner_radius(values, w, h) / min(w, h)]
 
         if (
-            values.get("glass") == "1" and shape_type != "swimlane" and shape.preset in ("rect", "roundRect", "ellipse")
+            values.get("glass") == "1" and shape_type not in ("swimlane", "table") and shape.preset in ("rect", "roundRect", "ellipse")
             and shape.style.fill and not shape.parts
         ):
             shape.parts = glossy_parts(shape.preset, values, w, h, shape.style.stroke_width)
@@ -117,7 +117,7 @@ class ShapeReader:
             # Behind the image
             shape.style.fill = self.style_extractor.color_parser.parse(values.get("imageBackground"))
             shape.style.stroke = self.style_extractor.color_parser.parse(values.get("imageBorder"))
-        if shape_type == "swimlane":
+        if shape_type in ("swimlane", "table"):
             size = shape_size(shape_type, values, "startSize")
             has_fill = shape.style.fill is not None
             if size > 0 and needs_parts(values, has_fill):

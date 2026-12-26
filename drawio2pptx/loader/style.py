@@ -21,6 +21,33 @@ def _parse_style(style_str: str) -> Dict[str, str]:
     return {key.strip(): value.strip() for key, value in entries}
 
 
+def inherit_colors(cells: List[ET._Element]) -> None:
+    """Replace colors that are "inherit" by the one of the parent. Without one, the default applies."""
+    by_id = {cell.get("id"): cell for cell in cells}
+
+    def find(cell: Optional[ET._Element], key: str) -> Optional[str]:
+        while cell is not None:
+            value = _parse_style(cell.get("style") or "").get(key)
+            if value != "inherit":
+                return value
+            cell = by_id.get(cell.get("parent"))
+        return None
+
+    for cell in reversed(cells):  # Those inside of others come last
+        parts = (cell.get("style") or "").split(";")
+        if not any(part.endswith("=inherit") for part in parts):
+            continue
+        result = []
+        for part in parts:
+            key, _, value = part.partition("=")
+            color = find(cell, key.strip()) if value == "inherit" else None
+            if value != "inherit":
+                result.append(part)
+            elif color is not None:
+                result.append(f"{key}={color}")
+        cell.set("style", ";".join(result))
+
+
 class StyleExtractor:
     """Extract style properties from mxCell elements"""
     

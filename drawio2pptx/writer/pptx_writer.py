@@ -11,10 +11,11 @@ from pptx.opc.constants import RELATIONSHIP_TYPE
 from ..config import MAX_SLIDE_SIZE_PX, ConversionConfig, default_config
 from ..geom.units import px_to_emu
 from ..logger import ConversionLogger
-from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement
+from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement, TableElement
 from .connector_shape import attach_connector
 from .connectors import add_connector
 from .shapes import ShapeWriter, add_text_box
+from .tables import add_table
 from .text import is_web_link
 from .xml import RELATION_ID, a, p
 
@@ -94,6 +95,8 @@ class PPTXWriter:
                 shape = self.shape_writer.add(slide.shapes, element)
                 if shape is not None and shape._element.tag != p("cxnSp"):
                     shapes[element.id] = shape
+            elif isinstance(element, TableElement):
+                shapes[element.id] = add_table(slide.shapes, element, self.config)
             elif isinstance(element, ConnectorElement):
                 line = add_connector(slide.shapes, element)
                 if line._element.tag == p("cxnSp"):

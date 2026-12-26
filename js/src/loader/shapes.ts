@@ -107,9 +107,10 @@ export class ShapeReader {
       shape.adjustments = [cornerRadius(values, w, h) / Math.min(w, h)];
     }
 
+    const hasTitle = shapeType === "swimlane" || shapeType === "table";
     const { style: { fill, stroke_width: strokeWidth } } = shape;
     if (
-      values.glass === "1" && shapeType !== "swimlane" && ["rect", "roundRect", "ellipse"].includes(shape.preset ?? "") &&
+      values.glass === "1" && !hasTitle && ["rect", "roundRect", "ellipse"].includes(shape.preset ?? "") &&
       fill && !shape.parts.length
     ) {
       shape.parts = glossyParts(shape.preset, values, w, h, strokeWidth);
@@ -120,7 +121,7 @@ export class ShapeReader {
       shape.style.fill = parseColor(values.imageBackground);
       shape.style.stroke = parseColor(values.imageBorder);
     }
-    const headerSize = shapeType === "swimlane" ? shapeSize(shapeType, values, "startSize") : 0;
+    const headerSize = hasTitle ? shapeSize(shapeType, values, "startSize") : 0;
     if (headerSize > 0 && needsParts(values, fill !== null)) {
       const separator = parseColor(values.separatorColor);
       shape.parts = swimlaneParts(values, w, h, headerSize, style.swimlaneFill, separator, strokeWidth, fill !== null);

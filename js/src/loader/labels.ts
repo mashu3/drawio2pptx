@@ -105,6 +105,32 @@ function detach(label: Label, align: string): void {
   label.inside = false;
 }
 
+/**
+ * Return the label for a cell of a table, or null if it does not fit. PowerPoint always breaks lines in
+ * tables, and makes rows higher if they are too low for their text.
+ *
+ * The position is the one in the shape that the label belongs to, and the size the one of the cell.
+ */
+export function fitTableCell(label: Label, x: number, y: number, w: number, h: number): Label | null {
+  const [top, left, bottom, right] = [
+    label.insets[0] - y, label.insets[1] - x, label.insets[2] - (label.h - y - h), label.insets[3] - (label.w - x - w),
+  ].map((inset) => Math.max(inset, 0));
+  const isUpright = label.vertical || label.direction.startsWith("vertical");
+  const space = isUpright ? h : w - left - right;
+  let [length, thickness] = [0, 0];
+  for (const paragraph of label.paragraphs) {
+    const [width, height] = estimateSize([paragraph]);
+    const lines = space > 0 ? Math.ceil(Math.max(width - 4, 1) / space) : 2;
+    if (lines > 1 && (isUpright || !label.word_wrap)) return null;
+    length = Math.max(length, width - 4);
+    thickness += height * lines;
+  }
+  const free = h - (isUpright ? length : thickness);
+  if (free < 0 || (isUpright && thickness > w)) return null;
+  const scale = top + bottom > 0 ? Math.min(free / (top + bottom), 1) : 1;
+  return create(Label, { ...label, w, h, insets: [top * scale, left, bottom * scale, right] });
+}
+
 /** Place the text of a shape of the given size. */
 export function buildLabel(
   paragraphs: TextParagraph[], shapeType: string, style: StyleValues, w: number, h: number,

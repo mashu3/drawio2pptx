@@ -8,9 +8,12 @@ from dataclasses import MISSING, fields, is_dataclass
 from functools import lru_cache
 from typing import Any, Dict, List, Union, get_args, get_origin, get_type_hints
 
-from .intermediate import ConnectorElement, GroupElement, Page, ShapeElement, TextElement
+from .intermediate import ConnectorElement, GroupElement, Page, ShapeElement, TableElement, TextElement
 
-_ELEMENT_TYPES = {"shape": ShapeElement, "connector": ConnectorElement, "text": TextElement, "group": GroupElement}
+_ELEMENT_TYPES = {
+    "shape": ShapeElement, "connector": ConnectorElement, "text": TextElement, "group": GroupElement,
+    "table": TableElement,
+}
 _TYPE_NAMES = {cls: name for name, cls in _ELEMENT_TYPES.items()}
 _get_type_hints = lru_cache(maxsize=None)(get_type_hints)
 
