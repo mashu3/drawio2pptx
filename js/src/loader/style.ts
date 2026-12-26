@@ -130,7 +130,7 @@ export class CellStyle {
   }
 
   get labelBackground(): string | null {
-    return readColor(this.get("labelBackgroundColor"));
+    return readColor(this.get("labelBackgroundColor"), "FFFFFF");
   }
 
   /** The shadow set on the cell or on the whole page, or null. */

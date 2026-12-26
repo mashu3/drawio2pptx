@@ -92,14 +92,14 @@ export const RECTANGULAR_SHAPES = new Set([
 /** What the named styles of draw.io mean, e.g. in "text;html=1", unless the style says otherwise. */
 export const NAMED_STYLES: Record<string, Record<string, string>> = {
   text: {"align": "left", "verticalAlign": "top"},
-  image: {"shape": "image", "verticalAlign": "top", "verticalLabelPosition": "bottom"},
+  image: {"shape": "image", "verticalAlign": "top", "verticalLabelPosition": "bottom", "labelBackgroundColor": "default"},
   label: {"align": "left", "verticalAlign": "middle", "spacingLeft": "52", "fontStyle": "1", "imageWidth": "42", "imageHeight": "42", "rounded": "1"},
-  edgeLabel: {"fontSize": "11"},
+  edgeLabel: {"fontSize": "11", "labelBackgroundColor": "default"},
   swimlane: { fontStyle: "1" },
 };
 
 /** What the style of a connector has if it does not say something else. */
-export const EDGE_DEFAULTS: Record<string, string> = {"fontSize": "11"};
+export const EDGE_DEFAULTS: Record<string, string> = {"fontSize": "11", "labelBackgroundColor": "default"};
 
 /** Sizes (px, or a fraction of the height for documents) that draw.io uses if the style has none. */
 const SIZES: Record<string, Record<string, number>> = {

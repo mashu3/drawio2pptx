@@ -103,16 +103,18 @@ RECTANGULAR_SHAPES = frozenset({"", "label", "text", "swimlane", "group", "image
 # What the named styles of draw.io mean, e.g. in "text;html=1", unless the style says otherwise
 NAMED_STYLES: Dict[str, Dict[str, str]] = {
     "text": {"align": "left", "verticalAlign": "top"},
-    "image": {"shape": "image", "verticalAlign": "top", "verticalLabelPosition": "bottom"},
+    "image": {
+        "shape": "image", "verticalAlign": "top", "verticalLabelPosition": "bottom", "labelBackgroundColor": "default",
+    },
     "label": {
         "align": "left", "verticalAlign": "middle", "spacingLeft": "52", "fontStyle": "1",
         "imageWidth": "42", "imageHeight": "42", "rounded": "1",
     },
-    "edgeLabel": {"fontSize": "11"},
+    "edgeLabel": {"fontSize": "11", "labelBackgroundColor": "default"},
     "swimlane": {"fontStyle": "1"},
 }
 # What the style of a connector has if it does not say something else
-EDGE_DEFAULTS: Dict[str, str] = {"fontSize": "11"}
+EDGE_DEFAULTS: Dict[str, str] = {"fontSize": "11", "labelBackgroundColor": "default"}
 
 # Sizes (px, or a fraction of the height for documents) that draw.io uses if the style has none
 _SIZES: Dict[str, Dict[str, float]] = {

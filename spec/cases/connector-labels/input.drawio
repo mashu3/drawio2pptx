@@ -115,6 +115,36 @@
         <mxCell id="l34" value="curve" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="e7">
           <mxGeometry x="0" y="0" relative="1" as="geometry"></mxGeometry>
         </mxCell>
+        <mxCell id="area" value="" style="fillColor=#FFE599;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="760" height="150" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="k0" value="covers its line" style="html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="60" y="630" as="sourcePoint"></mxPoint><mxPoint x="260" y="630" as="targetPoint"></mxPoint></mxGeometry>
+        </mxCell>
+        <mxCell id="k1" value="default" style="labelBackgroundColor=default;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="320" y="630" as="sourcePoint"></mxPoint><mxPoint x="520" y="630" as="targetPoint"></mxPoint></mxGeometry>
+        </mxCell>
+        <mxCell id="k2" value="none" style="labelBackgroundColor=none;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="580" y="630" as="sourcePoint"></mxPoint><mxPoint x="780" y="630" as="targetPoint"></mxPoint></mxGeometry>
+        </mxCell>
+        <mxCell id="k3" value="" style="labelBackgroundColor=#FF99FF;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="60" y="680" as="sourcePoint"></mxPoint><mxPoint x="260" y="680" as="targetPoint"></mxPoint></mxGeometry>
+        </mxCell>
+        <mxCell id="k3l" value="child" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="k3">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="k4" value="" style="html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="320" y="680" as="sourcePoint"></mxPoint><mxPoint x="520" y="680" as="targetPoint"></mxPoint></mxGeometry>
+        </mxCell>
+        <mxCell id="k4l" value="child" style="edgeLabel;html=1;labelBackgroundColor=none;" vertex="1" connectable="0" parent="k4">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="k5" value="" style="html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="580" y="680" as="sourcePoint"></mxPoint><mxPoint x="780" y="680" as="targetPoint"></mxPoint></mxGeometry>
+        </mxCell>
+        <mxCell id="k5l" value="child" style="html=1;" vertex="1" connectable="0" parent="k5">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

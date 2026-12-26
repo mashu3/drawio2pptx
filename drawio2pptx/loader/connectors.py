@@ -323,12 +323,12 @@ class ConnectorReader:
                 if child.get("parent") != connector.id or child.get("vertex") != "1":
                     continue
                 if "edgeLabel" in child.get("style", "") or child.get("connectable") == "0":
-                    labels.append(self._read_label_cell(child, connector, orthogonal, color, background, outlines))
+                    labels.append(self._read_label_cell(child, connector, orthogonal, color, outlines))
         return [label for label in labels if label is not None]
 
     def _read_label_cell(
         self, cell: ET.Element, connector: ConnectorElement, orthogonal: bool,
-        color: Optional[str], background: Optional[str], outlines: Mapping[str, Outline],
+        color: Optional[str], outlines: Mapping[str, Outline],
     ) -> Optional[TextElement]:
         """A label that is a cell of its own."""
         values = self.style_extractor.extract_style_values(cell.get("style", ""))
@@ -336,7 +336,7 @@ class ConnectorReader:
         x, y = _get_label_anchor(cell, connector.points, orthogonal, end)
         text = self._build_label(
             cell, self.style_extractor.extract_font_color(cell) or color,
-            self.style_extractor.extract_label_background_color(cell) or background, x, y,
+            self.style_extractor.extract_label_background_color(cell), x, y,
         )
         if text is None:
             return None

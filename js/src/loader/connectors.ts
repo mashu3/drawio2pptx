@@ -257,9 +257,9 @@ export function readConnector(
 function readLabels(
   cell: Element, style: CellStyle, page: Element, connector: ConnectorElement, orthogonal: boolean, outlines: Outlines,
 ): TextElement[] {
-  const { fontColor, labelBackground } = style;
+  const { fontColor } = style;
   const place = (item: Element, itemStyle: CellStyle, end: LabelEnd) => buildLabelText(
-    item, itemStyle, itemStyle.fontColor ?? fontColor, itemStyle.labelBackground ?? labelBackground,
+    item, itemStyle, itemStyle.fontColor ?? fontColor, itemStyle.labelBackground,
     getLabelAnchor(item, connector.points, orthogonal, end),
   );
   const labels = [place(cell, style, getLabelEnd(cell, style.values.align))];

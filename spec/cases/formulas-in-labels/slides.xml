@@ -5419,6 +5419,9 @@
                             <a:solidFill>
                               <a:srgbClr val="000000"/>
                             </a:solidFill>
+                            <a:highlight>
+                              <a:srgbClr val="FFFFFF"/>
+                            </a:highlight>
                             <a:latin typeface="Cambria Math"/>
                           </a:rPr>
                         </m:ctrlPr>
@@ -5429,6 +5432,9 @@
                             <a:solidFill>
                               <a:srgbClr val="000000"/>
                             </a:solidFill>
+                            <a:highlight>
+                              <a:srgbClr val="FFFFFF"/>
+                            </a:highlight>
                             <a:latin typeface="Cambria Math"/>
                           </a:rPr>
                           <m:t>x</m:t>
@@ -5443,6 +5449,9 @@
                             <a:solidFill>
                               <a:srgbClr val="000000"/>
                             </a:solidFill>
+                            <a:highlight>
+                              <a:srgbClr val="FFFFFF"/>
+                            </a:highlight>
                             <a:latin typeface="Cambria Math"/>
                           </a:rPr>
                           <m:t>2</m:t>
@@ -5459,6 +5468,9 @@
                   <a:solidFill>
                     <a:srgbClr val="000000"/>
                   </a:solidFill>
+                  <a:highlight>
+                    <a:srgbClr val="FFFFFF"/>
+                  </a:highlight>
                   <a:latin typeface="Helvetica"/>
                 </a:rPr>
                 <a:t>$$\frac{x}{2}$$</a:t>

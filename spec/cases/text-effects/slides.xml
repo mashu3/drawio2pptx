@@ -1040,6 +1040,9 @@
                   <a:alpha val="60000"/>
                 </a:srgbClr>
               </a:solidFill>
+              <a:highlight>
+                <a:srgbClr val="FFFFFF"/>
+              </a:highlight>
               <a:latin typeface="Helvetica"/>
             </a:rPr>
             <a:t>label</a:t>

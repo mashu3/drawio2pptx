@@ -211,7 +211,7 @@ class StyleExtractor:
 
     def extract_label_background_color(self, cell: ET.Element) -> Optional[str]:
         """Extract labelBackgroundColor (draw.io label background color; equivalent to highlight)."""
-        return self._parse_color_value(self._get_attr_or_style_value(cell, "labelBackgroundColor"))
+        return self._parse_color_value(self._get_attr_or_style_value(cell, "labelBackgroundColor"), default="FFFFFF")
 
     def extract_shadow(self, cell: ET.Element, page: ET.Element) -> Optional[Shadow]:
         """Return the shadow set on a cell or on the whole page, or None."""

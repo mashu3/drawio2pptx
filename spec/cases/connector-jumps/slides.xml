@@ -3597,6 +3597,9 @@
               <a:solidFill>
                 <a:srgbClr val="000000"/>
               </a:solidFill>
+              <a:highlight>
+                <a:srgbClr val="FFFFFF"/>
+              </a:highlight>
               <a:latin typeface="Helvetica"/>
             </a:rPr>
             <a:t>Label</a:t>

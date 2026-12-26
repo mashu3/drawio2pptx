@@ -2321,6 +2321,9 @@
                 <a:solidFill>
                   <a:srgbClr val="000000"/>
                 </a:solidFill>
+                <a:highlight>
+                  <a:srgbClr val="FFFFFF"/>
+                </a:highlight>
                 <a:latin typeface="Arial"/>
               </a:rPr>
               <a:t> </a:t>
@@ -2330,6 +2333,9 @@
                 <a:solidFill>
                   <a:srgbClr val="000000"/>
                 </a:solidFill>
+                <a:highlight>
+                  <a:srgbClr val="FFFFFF"/>
+                </a:highlight>
                 <a:latin typeface="Helvetica"/>
               </a:rPr>
               <a:t> yes</a:t>
