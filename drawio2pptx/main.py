@@ -26,6 +26,7 @@ def main():
 Examples:
   drawio2pptx input.drawio output.pptx
   drawio2pptx input.drawio output.pptx --no-cache
+  drawio2pptx input.drawio output.pptx --image-dir ./images
   drawio2pptx input.drawio output.pptx --clear-cache
   drawio2pptx --clear-cache
         """
@@ -53,6 +54,12 @@ Examples:
         help='Directory for local image cache (default: ~/.cache/drawio2pptx/images)',
     )
     parser.add_argument(
+        '--image-dir',
+        type=str,
+        default=None,
+        help='Folder of local images that may be read (default: local images are left out)',
+    )
+    parser.add_argument(
         '--clear-cache',
         dest='clear_image_cache',
         action='store_true',
@@ -72,6 +79,9 @@ Examples:
     if not args.input or not args.output:
         parser.error("the following arguments are required: input, output")
 
+    if args.image_dir and not Path(args.image_dir).expanduser().is_dir():
+        parser.error(f"folder of images not found: {args.image_dir}")
+
     input_path = Path(args.input)
     output_path = Path(args.output)
     
@@ -87,6 +97,7 @@ Examples:
         config.image_cache_enabled = bool(args.image_cache)
         if args.image_cache_dir:
             config.image_cache_dir = args.image_cache_dir
+        config.image_dir = args.image_dir
         if args.clear_image_cache:
             clear_image_cache(config.image_cache_dir)
             print(f"Cleared image cache: {config.image_cache_dir}")

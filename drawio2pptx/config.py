@@ -5,7 +5,7 @@ Settings of a conversion (such as DPI and font replacements), and the size of sl
 """
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
 
 
 # Slide size if the page has none (4:3, the default of python-pptx), and the largest one PowerPoint opens (56 inches)
@@ -27,6 +27,10 @@ class ConversionConfig:
     image_cache_enabled: bool = True
     image_cache_dir: str = str(Path.home() / ".cache" / "drawio2pptx" / "images")
     
+    # Folder of the local images that may be read. Others are left out, because a diagram from someone else
+    # could otherwise pull files of the person who converts it into the presentation.
+    image_dir: Optional[str] = None
+
     # Font replacement map
     font_replacements: Dict[str, str] = None
     

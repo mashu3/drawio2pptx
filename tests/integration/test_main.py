@@ -7,7 +7,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+from PIL import Image
 from pptx import Presentation
+from pptx.enum.shapes import MSO_SHAPE_TYPE
 
 from drawio2pptx import ConversionConfig, NoDiagramError, convert
 from drawio2pptx.main import main
@@ -143,3 +145,25 @@ def test_file_without_mxfile_is_converted(tmp_path: Path) -> None:
     target = tmp_path / "out.pptx"
     assert convert(write(tmp_path / "in.xml", model), target) == []
     assert len(Presentation(target).slides) == 1
+
+
+def test_main_reads_local_images_of_a_folder(tmp_path: Path, capsys) -> None:
+    source, target = tmp_path / "in.drawio", tmp_path / "out.pptx"
+    source.write_text(
+        '<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>'
+        '<mxCell id="v" style="shape=image;image=plan.png;" vertex="1" parent="1">'
+        '<mxGeometry width="50" height="50" as="geometry"/></mxCell></root></mxGraphModel>'
+    )
+    Image.new("RGB", (2, 2), "red").save(tmp_path / "plan.png")
+
+    def count_pictures(*options: str) -> int:
+        with patch("sys.argv", ["drawio2pptx", str(source), str(target), *options]):
+            main()
+        return sum(shape.shape_type == MSO_SHAPE_TYPE.PICTURE for shape in Presentation(target).slides[0].shapes)
+
+    assert count_pictures() == 0
+    assert "Image could not be loaded and was left out: plan.png" in capsys.readouterr().out
+    assert count_pictures("--image-dir", str(tmp_path)) == 1
+    assert "Warnings" not in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        count_pictures("--image-dir", str(tmp_path / "missing"))

@@ -6,7 +6,7 @@ from urllib.parse import quote
 import pytest
 from PIL import Image
 
-from drawio2pptx.media.image_utils import extract_data_uri_image, is_svg_image, svg_to_png
+from drawio2pptx.media.image_utils import extract_data_uri_image, is_svg_image, load_image_bytes, svg_to_png
 
 
 def test_extract_data_uri_image_base64():
@@ -134,3 +134,40 @@ def test_svg_is_recognized_by_type_not_by_chance():
     """Base64 data can contain the letters "svg"."""
     assert not is_svg_image(b"\x89PNG", data_uri="data:image/png,aaSVGaaa")
     assert is_svg_image(b"x", data_uri="data:image/svg+xml,aaaa")
+
+
+@pytest.fixture
+def images(tmp_path):
+    """A folder with images, next to an image that is not in it."""
+    folder = tmp_path / "images"
+    (folder / "sub").mkdir(parents=True)
+    for path in (folder / "a b.png", folder / "sub" / "c.png", tmp_path / "secret.png"):
+        Image.new("RGB", (2, 2), "red").save(path)
+    (folder / "d.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"/>')
+    (folder / "notes.txt").write_text("private")
+    return folder
+
+
+def test_local_images_in_the_folder_are_read(images):
+    paths = ["a b.png", "sub/c.png", "sub/../d.svg", str(images / "a b.png"), (images / "a b.png").as_uri()]
+    for path in paths:
+        assert load_image_bytes(file_path=path, image_dir=str(images)), path
+        assert load_image_bytes(file_path=path) is None, path
+
+
+def test_other_local_files_are_not_read(images):
+    secret = images.parent / "secret.png"
+    paths = [
+        "../secret.png", str(secret), secret.as_uri(), "notes.txt", "missing.png", "sub", "", "a\0b.png",
+        "//server/a.png", "\\\\server\\a.png", "file://server/a.png", "file:////server/a.png", "file://[/a.png",
+    ]
+    for path in paths:
+        assert load_image_bytes(file_path=path, image_dir=str(images)) is None, path
+
+
+def test_links_out_of_the_folder_are_not_followed(images):
+    try:
+        (images / "link.png").symlink_to(images.parent / "secret.png")
+    except OSError:
+        pytest.skip("Links cannot be created here")
+    assert load_image_bytes(file_path="link.png", image_dir=str(images)) is None

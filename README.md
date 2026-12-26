@@ -57,6 +57,14 @@ warnings = convert("sample.drawio", "sample.pptx")
 convert("sample.drawio", "sample.pptx", ConversionConfig(dpi=300))
 ```
 
+Images in local files are left out by default, so that a diagram from someone else cannot pull your files into the presentation. Name a folder to allow the images in it. Relative paths in the diagram start there:
+
+```bash
+drawio2pptx sample.drawio sample.pptx --image-dir ./images
+```
+
+In Python, this is `ConversionConfig(image_dir="./images")`.
+
 `convert` returns a list of messages about what could not be drawn as in draw.io.
 
 ## 🌐 JavaScript

@@ -12,7 +12,8 @@ import hashlib
 import shutil
 import urllib.request
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
+from urllib.request import url2pathname
 
 import resvg_py
 from lxml import etree as ET
@@ -181,17 +182,42 @@ def get_image_cache_stats() -> dict:
     return dict(_IMAGE_CACHE_STATS)
 
 
-def load_image_bytes(data_uri: Optional[str] = None, file_path: Optional[str] = None) -> Optional[bytes]:
-    """
-    Load image bytes from a data URI or an HTTP(S) URL.
+def _read_local_image(source: str, image_dir: str) -> Optional[bytes]:
+    """Read an image from a path or a file URL, if it is in the given folder. Relative paths start there."""
+    try:
+        if source.lower().startswith("file:"):
+            url = urlsplit(source)
+            if url.netloc not in ("", "localhost"):
+                return None
+            source = url2pathname(url.path)
+        if source.replace("\\", "/").startswith("//"):  # Windows sends credentials to other computers it looks at
+            return None
+        folder = Path(image_dir).expanduser().resolve()
+        path = (folder / source).resolve()  # Without links, which could lead out of the folder
+        if not path.is_relative_to(folder) or not path.is_file():
+            return None
+        content = path.read_bytes()
+    except (OSError, RuntimeError, ValueError):
+        return None
+    # Nothing else than images gets into the presentation
+    return content if is_svg_image(content) or get_image_size(content)[0] else None
 
-    Local files are not read: a diagram from someone else could otherwise pull files of the
+
+def load_image_bytes(
+    data_uri: Optional[str] = None, file_path: Optional[str] = None, image_dir: Optional[str] = None,
+) -> Optional[bytes]:
+    """
+    Load image bytes from a data URI, an HTTP(S) URL or a file in the given folder.
+
+    Other local files are not read: a diagram from someone else could otherwise pull files of the
     person who converts it into the presentation.
     """
     if data_uri:
         return extract_data_uri_image(data_uri)
-    if not file_path or not file_path.startswith(("http://", "https://")):
+    if not file_path:
         return None
+    if not file_path.startswith(("http://", "https://")):
+        return _read_local_image(file_path, image_dir) if image_dir else None
     try:
         request = urllib.request.Request(file_path, headers={"User-Agent": "drawio2pptx/1.0"})
         with urllib.request.urlopen(request, timeout=10) as response:
@@ -238,7 +264,7 @@ def prepare_image_for_pptx(
     End-to-end image preparation for PPTX placement.
 
     Steps:
-      1) Load bytes from data URI / URL.
+      1) Load bytes from data URI / URL / local file.
       2) Convert SVG -> PNG with high-resolution settings.
       3) Return final bytes and pixel dimensions.
     """
@@ -265,7 +291,7 @@ def prepare_image_for_pptx(
                 w_cached, h_cached = get_image_size(cached_png)
                 return cached_png, w_cached, h_cached, True
 
-    image_bytes = load_image_bytes(data_uri=data_uri, file_path=file_path)
+    image_bytes = load_image_bytes(data_uri=data_uri, file_path=file_path, image_dir=config.image_dir)
     if not image_bytes:
         return None, None, None, False
 

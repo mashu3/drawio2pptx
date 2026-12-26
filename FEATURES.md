@@ -127,7 +127,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | `imageAspect`, `opacity` and `rotation` of images | ✅ | ✅ |  | [images](spec/cases/images) |
 | `flipH`, `flipV`, `imageBorder` and `imageBackground` of images | ✅ | ✅ |  | [images](spec/cases/images) |
 | Icons in boxes (`imageAlign`, `imageWidth`, …) | ✅ | ✅ |  | [images](spec/cases/images) |
-| Local image files | ❌ | ❌ | Left out with a warning. Their path is never sent to a server | [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
+| Local image files | 🔶 | ❌ | Python only reads those in the folder given with `--image-dir`. All others are left out with a warning. Their path is never sent to a server | [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
 | Links to web pages and mail addresses | ✅ | ✅ | On shapes and connectors, and in labels | [objects-and-links](spec/cases/objects-and-links) |
 | Links to pages | ✅ | ✅ | On shapes and connectors. Links in labels and actions of draw.io are left out | [page-names-and-links](spec/cases/page-names-and-links), [objects-and-links](spec/cases/objects-and-links) |
 | Shapes with custom data (`object`, `UserObject`) | 🔶 | 🔶 | Drawn like other shapes. The tooltip becomes the alternative text, and the data is left out | [objects-and-links](spec/cases/objects-and-links), [page-names-and-links](spec/cases/page-names-and-links) |
