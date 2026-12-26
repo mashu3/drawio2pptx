@@ -20,6 +20,14 @@ const CLOSING = ")]}⟩⌋⌉";
 /** Marks above or below that become as wide as what they belong to. */
 const WIDE_MARKS = "⏞⏟⎴⎵⏜⏝→←↔";
 
+/** Size of characters above something. */
+const SCRIPT = 0.73;
+/** A character with its marks at the end of a text. */
+const LAST_CHARACTER = /.[\u0300-\u036f\u20d0-\u20ff]*$/su;
+
+/** Returns the ID of the relation to a link, or null if the link is not supported. */
+type Relate = (link: string) => string | null;
+
 /** Arrows in both directions. */
 const PAIRS = "⇌⇄";
 
@@ -69,9 +77,20 @@ function align(cells: MathNode[][], sides: string[], hasGaps: boolean): MathNode
   });
 }
 
+/** Whether something only has characters. Others cannot be moved up or down. */
+function isText({ tag, children }: MathNode): boolean {
+  return [...LEAVES, "mrow", "mstyle"].includes(tag) && children.every(isText);
+}
+
 /** Something invisible without a width, which is as high as the given nodes. */
 function makeStrut(nodes: MathNode[]): MathNode {
   return element("mpadded", [element("mphantom", nodes)], { width: "0" });
+}
+
+/** Something with a line above or below. */
+function makeMark(base: MathNode, mark: "‾" | "_"): MathNode {
+  const parts = [base, symbol("mo", mark)];
+  return mark === "‾" ? element("mover", parts, { accent: "true" }) : element("munder", parts, { accentunder: "true" });
 }
 
 type Part = [name: string, nodes: MathNode[]];
@@ -80,7 +99,11 @@ class FormulaWriter {
   private color: string | null = null;
   private background: string | null = null;
 
-  constructor(private runFormat: XmlNode) {}
+  private link: string | null = null;
+  /** How far characters are moved up, relative to the font size. */
+  private shift = 0;
+
+  constructor(private runFormat: XmlNode, private relate: Relate) {}
 
   // ---- text ----
   /** The format of the characters. */
@@ -104,28 +127,48 @@ class FormulaWriter {
     };
   }
 
-  /** Write characters with an alphabet, as a part of the formula or as a text in it. */
-  private writeText(text: string, variant = "normal", isFormula = true): XmlNode {
+  /**
+   * Write characters with an alphabet, as a part of the formula or as a text in it. They can have space after
+   * each of them, relative to the font size, and a line below.
+   */
+  private writeText(text: string, variant = "normal", isFormula = true, spacing = 0, line = ""): XmlNode {
     const style = lookup(STYLES, variant);
     let properties: XmlNode | null = null;
     if (!isFormula) properties = el("m:rPr", {}, el("m:nor"));
     else if (style) properties = el("m:rPr", {}, value("m:sty", style));
     else if (variant !== "italic") properties = el("m:rPr", {}, value("m:scr", variant), value("m:sty", "p"));
-    return el("m:r", {}, properties, this.makeFormat(variant), el("m:t", {}, text));
+    const format = this.makeFormat(variant);
+    const size = Number(format.attributes.sz);
+    if (spacing) format.attributes.spc = Math.floor(spacing * size + 0.5);
+    if (line) format.attributes.u = line;
+    if (this.shift) { // This also makes characters smaller, by a third
+      format.attributes.sz = Math.floor(size * 1.5 + 0.5);
+      format.attributes.baseline = Math.floor(this.shift / 1.5 * 100000 + 0.5);
+    }
+    if (this.link) format.children = [...format.children, el("a:hlinkClick", { "r:id": this.link })];
+    return el("m:r", {}, properties, format, el("m:t", {}, text));
   }
 
   /** Write symbols and spaces, together if they have the same format. */
   private writeLeafGroup(nodes: MathNode[]): XmlNode[] {
-    const groups: { variant: string; isFormula: boolean; text: string }[] = [];
+    const groups: { variant: string; isFormula: boolean; text: string; spacing: number }[] = [];
     for (const node of nodes) {
+      const width = node.tag === "mspace" ? parseFloat(node.attributes.width) : 0;
+      if (width < 0) {
+        const last = groups.pop(); // Only a character can have less space after it
+        if (!last) continue;
+        const start = last.text.search(LAST_CHARACTER);
+        if (start) groups.push({ ...last, text: last.text.slice(0, start), spacing: 0 });
+        groups.push({ ...last, text: last.text.slice(start), spacing: last.spacing + width });
+        continue;
+      }
       const [variant, isFormula] = [getVariant(node), node.tag !== "mtext"];
-      const text = node.tag === "mspace" ? space(parseFloat(node.attributes.width)) : node.text.replaceAll(APPLY, "");
+      const text = node.tag === "mspace" ? space(width) : node.text.replaceAll(APPLY, "");
       const last = groups.at(-1);
-      if (last && last.variant === variant && last.isFormula === isFormula) last.text += text;
-      else groups.push({ variant, isFormula, text });
+      if (last && last.variant === variant && last.isFormula === isFormula && !last.spacing) last.text += text;
+      else if (text) groups.push({ variant, isFormula, text, spacing: 0 });
     }
-    return groups.filter(({ text }) => text)
-      .map(({ variant, isFormula, text }) => this.writeText(text, variant, isFormula));
+    return groups.map(({ text, variant, isFormula, spacing }) => this.writeText(text, variant, isFormula, spacing));
   }
 
   // ---- rows ----
@@ -222,11 +265,12 @@ class FormulaWriter {
       case "mrow":
         return first?.attributes.fence ? [this.writeFence(children)] : this.writeRow(children);
       case "mstyle": {
-        const before = [this.color, this.background];
+        const before = [this.color, this.background, this.link];
         this.color = attributes.mathcolor?.slice(1) ?? this.color;
         this.background = attributes.mathbackground?.slice(1) ?? this.background;
+        if (attributes.href) this.link = this.relate(attributes.href);
         const result = this.writeRow(children);
-        [this.color, this.background] = before;
+        [this.color, this.background, this.link] = before;
         return result;
       }
       case "mfrac": {
@@ -250,7 +294,20 @@ class FormulaWriter {
         return this.writeTable(node);
       case "menclose":
         return [this.writeBox(node)];
+      case "dashes": {
+        // As wide as the given width. Above something, characters are smaller
+        const count = Math.max(Math.floor(parseFloat(attributes.width) / SCRIPT * 4 + 0.5), 1);
+        const spaces = "\u2003".repeat(Math.floor(count / 4)) + "\u2005".repeat(count % 4);
+        return [this.writeText(spaces, "normal", true, 0, "dash")];
+      }
       case "mpadded": {
+        if (attributes.voffset) {
+          const before = this.shift;
+          if (children.every(isText)) this.shift += parseFloat(attributes.voffset);
+          const result = this.writeRow(children);
+          this.shift = before;
+          return result;
+        }
         const isHidden = children.length === 1 && first.tag === "mphantom";
         const sizes = [["width", "zeroWid"], ["height", "zeroAsc"], ["depth", "zeroDesc"]];
         const zeros = sizes.filter(([size]) => attributes[size]).map(([, name]) => value(`m:${name}`, 1));
@@ -367,16 +424,30 @@ class FormulaWriter {
 
   /** Write a table. Its horizontal lines are drawn over it. */
   private writeTable(node: MathNode): XmlNode[] {
-    const content = this.writeColumns(node);
-    const { rowlines, ...others } = node.attributes;
-    const lines = (rowlines ?? "").split(" ");
-    if (!lines.includes("solid")) return [content];
+    const { rowlines, ...attributes } = node.attributes;
+    if (!rowlines) return [this.writeColumns(node)];
+    const lines = ["none", ...rowlines.split(" "), "none"];
     const size = { height: "0", depth: "0" };
-    const width = element("mpadded", [element("mphantom", [{ ...node, attributes: others }])], size);
-    const rows = node.children.map((line, index) => {
-      const strut = makeStrut(line.children.flatMap((cell) => cell.children));
-      if (lines[index - 1] !== "solid") return [strut];
-      const bar = element("mover", [element("mrow", [strut, width]), symbol("mo", "‾")], { accent: "true" });
+    // Rows next to a line are higher, to have some space around it
+    const struts = node.children.map((line, index) => {
+      let height = element("mrow", line.children.flatMap((cell) => cell.children));
+      if (lines[index] !== "none") height = makeMark(height, "‾");
+      if (lines[index + 1] !== "none") height = makeMark(height, "_");
+      return makeStrut([height]);
+    });
+    const plain = element("mtable", node.children.map((line, index) => {
+      const last = line.children[line.children.length - 1];
+      return element("mtr", [...line.children.slice(0, -1), element("mtd", [...last.children, struts[index]])]);
+    }), attributes);
+    const content = this.writeColumns(plain);
+    const width = element("mpadded", [element("mphantom", [plain])], size);
+    const rows = struts.map((strut, index) => {
+      if (lines[index] === "none") return [strut];
+      const base = element("mrow", [strut, width]);
+      // Lines of texts can be dashed, but they are not as wide as something else
+      const bar = lines[index] === "dashed"
+        ? element("mover", [base, element("dashes", [], { width: String(measureNodes([plain])[0]) })])
+        : makeMark(base, "‾");
       return [strut, element("mpadded", [bar], { width: "0", ...size })];
     });
     const overlay = content.name === "m:m" ? this.writeMatrix(rows.map((cell) => [cell]), 1)
@@ -419,16 +490,16 @@ class FormulaWriter {
  * Turn a run into a formula in MathML. Programs that cannot show it keep the run, which has its source.
  *
  * The formula gets the size and color of the run. "align" is for formulas with a line of their own.
- * "margin" is space before the formula, relative to the font size.
+ * "relate" creates relations to links. "margin" is space before the formula, relative to the font size.
  */
-export function writeFormula(run: XmlNode, formula: string, align: string, margin = 0): XmlNode {
+export function writeFormula(run: XmlNode, formula: string, align: string, relate: Relate, margin = 0): XmlNode {
   const [{ attributes: { sz }, children }] = run.children as XmlNode[];
   const formats = ["a:solidFill", "a:effectLst", "a:highlight"];
   const kept = (children as XmlNode[]).filter(({ name }) => formats.includes(name));
   const format = el("a:rPr", { sz }, ...kept, el("a:latin", { typeface: "Cambria Math" }));
   const math = readMath(formula);
   if (margin) math.children.unshift(element("mspace", [], { width: `${margin}em` }));
-  let content = el("m:oMath", {}, ...new FormulaWriter(format).writeRow(math.children));
+  let content = el("m:oMath", {}, ...new FormulaWriter(format, relate).writeRow(math.children));
   if (math.attributes.display === "block") {
     const side = align === "left" || align === "right" ? align : "center";
     content = el("m:oMathPara", {}, el("m:oMathParaPr", {}, value("m:jc", side)), content);

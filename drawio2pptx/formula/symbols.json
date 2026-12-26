@@ -103,6 +103,7 @@
       "xLeftrightarrow": "⇔", "xmapsto": "↦", "xrightleftharpoons": "⇌", "xtofrom": "⇄"
     },
     "spaces": {
+      "!": "-0.167em", "negthinspace": "-0.167em", "negmedspace": "-0.222em", "negthickspace": "-0.278em",
       ",": "0.167em", "thinspace": "0.167em", ":": "0.222em", ">": "0.222em", "medspace": "0.222em", ";": "0.278em",
       "thickspace": "0.278em", " ": "0.25em", "space": "0.25em", "enspace": "0.5em", "enskip": "0.5em", "quad": "1em",
       "qquad": "2em"
@@ -124,11 +125,11 @@
       "Vmatrix": "‖‖"
     },
     "ignored": [
-      "!", "negthinspace", "negmedspace", "negthickspace", "displaystyle", "textstyle", "scriptstyle",
-      "scriptscriptstyle", "limits", "nolimits", "nonumber", "notag", "allowbreak", "nobreak", "mathbin", "mathrel",
-      "mathord", "mathopen", "mathclose", "mathpunct", "mathinner", "oldstyle", "*", "tiny", "scriptsize", "small",
-      "normalsize", "large", "Large", "LARGE", "huge", "Huge", "big", "Big", "bigg", "Bigg", "bigl", "Bigl", "biggl",
-      "Biggl", "bigr", "Bigr", "biggr", "Biggr", "bigm", "Bigm", "biggm", "Biggm"
+      "displaystyle", "textstyle", "scriptstyle", "scriptscriptstyle", "limits", "nolimits", "nonumber", "notag",
+      "allowbreak", "nobreak", "mathbin", "mathrel", "mathord", "mathopen", "mathclose", "mathpunct", "mathinner",
+      "oldstyle", "*", "tiny", "scriptsize", "small", "normalsize", "large", "Large", "LARGE", "huge", "Huge", "big",
+      "Big", "bigg", "Bigg", "bigl", "Bigl", "biggl", "Biggl", "bigr", "Bigr", "biggr", "Biggr", "bigm", "Bigm",
+      "biggm", "Biggm"
     ],
     "macros": {
       "TeX": [0, "\\mathrm{TeX}"],
@@ -142,8 +143,7 @@
       "Braket": [1, "\\left\\langle #1\\right\\rangle"],
       "set": [1, "\\{#1\\}"],
       "Set": [1, "\\left\\{#1\\right\\}"],
-      "cancelto": [2, "{\\cancel{#2}}^{#1}"],
-      "href": [2, "{#2}"],
+      "cancelto": [2, "{\\cancel{#2}}^{\\nearrow #1}"],
       "class": [2, "{#2}"],
       "cssId": [2, "{#2}"],
       "llap": [1, "{#1}"],

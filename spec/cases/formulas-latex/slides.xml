@@ -7109,13 +7109,22 @@
                       <m:t>∉ </m:t>
                     </m:r>
                     <m:r>
+                      <a:rPr sz="900" b="0" i="1" spc="-150">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>x</m:t>
+                    </m:r>
+                    <m:r>
                       <a:rPr sz="900" b="0" i="1">
                         <a:solidFill>
                           <a:srgbClr val="000000"/>
                         </a:solidFill>
                         <a:latin typeface="Cambria Math"/>
                       </a:rPr>
-                      <m:t>xy</m:t>
+                      <m:t>y</m:t>
                     </m:r>
                   </m:oMath>
                 </m:oMathPara>

@@ -35,7 +35,7 @@ _REPEATED_COLUMNS = re.compile(r"\*\{([0-9]{1,2})\}\{([^{}]*)\}")
 _COLUMN_SPACES = re.compile(r"[@!<>]\{[^{}]*\}")
 _COLUMN_WIDTHS = re.compile(r"[pmb]\{[^{}]*\}")
 _BRACKETS = {"choose": "()", "brace": "{}", "brack": "[]"}
-_LINES = ("\\hline", "\\hdashline")
+_LINES = {"\\hline": "solid", "\\hdashline": "dashed"}
 
 _LENGTH = re.compile(r"\s*([+-]?)\s*([0-9]*\.?[0-9]+)\s*(em|ex|pt|pc|px|mu|cm|mm|in)")
 _UNITS = {
@@ -337,10 +337,14 @@ class _LatexParser:
             return _Atom(element("mpadded", content, **size))
         if name in ("hspace", "mspace", "kern", "mkern", "hskip", "mskip"):
             width = self.read_length()
-            return _Atom(element("mspace", width=f"{width:g}em")) if width > 0 else None
-        if name in ("raise", "lower"):  # Formulas of PowerPoint cannot move something up or down
-            self.read_length()
-            return _Atom(self.read_argument(self.is_block))
+            return _Atom(element("mspace", width=f"{width:g}em")) if width else None
+        if name in ("raise", "lower"):
+            height = self.read_length() * (1 if name == "raise" else -1)
+            content = self.read_argument(self.is_block)
+            return _Atom(element("mpadded", content, voffset=f"{height:g}em") if height else content)
+        if name == "href":
+            link = "".join(self.read_text().split())
+            return _Atom(element("mstyle", self.read_argument(self.is_block), mathcolor="#0000FF", href=link))
         if name == "genfrac":
             brackets = [self.read_text().strip() for _ in range(2)]
             line = {"linethickness": "0"} if re.match(r"0*\.?0+(?![.0-9])", self.read_text().strip()) else {}
@@ -512,11 +516,10 @@ class _LatexParser:
         is_block, self.is_block = self.is_block, name in _ALIGNED | _CENTERED
         rows: List[List[Math]] = [[]]
         end = ""
-        lines = set()
+        lines: Dict[int, str] = {}
         while end != "\\end":
             while not rows[-1] and self.peek() in _LINES:
-                self.next()
-                lines.add(len(rows) - 1)
+                lines[len(rows) - 1] = _LINES[self.next()]
             rows[-1].append(row(self.read_until("&", "\\end", *_ROW_ENDS)))
             end = self.next()
             if end in _ROW_ENDS:
@@ -539,8 +542,8 @@ class _LatexParser:
             return rows[0][0]
         elif name in _CASES:
             attributes["columnalign"] = "left"
-        inner = ["solid" if index in lines else "none" for index in range(1, len(rows))]
-        if "solid" in inner:
+        inner = [lines.get(index, "none") for index in range(1, len(rows))]
+        if set(inner) - {"none"}:
             attributes["rowlines"] = " ".join(inner)
         edges += ["top"] * (0 in lines) + ["bottom"] * (len(rows) in lines)
         content = table(rows, **attributes)

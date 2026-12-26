@@ -35,7 +35,7 @@ const COLUMN_WIDTHS = /[pmb]\{[^{}]*\}/g;
 const SIDES: Record<string, string> = { l: "left", c: "center", r: "right" };
 /** What goes between the two parts of a fraction, and its brackets. */
 const DIVISIONS: Record<string, string> = { over: "", above: "", atop: "", choose: "()", brace: "{}", brack: "[]" };
-const LINES = ["\\hline", "\\hdashline"];
+const LINES: Record<string, string> = { "\\hline": "solid", "\\hdashline": "dashed" };
 
 const LENGTH = /\s*([+-]?)\s*([0-9]*\.?[0-9]+)\s*(em|ex|pt|pc|px|mu|cm|mm|in)/uy;
 const UNITS: Record<string, number> = {
@@ -388,12 +388,18 @@ class LatexParser {
       case "hskip":
       case "mskip": {
         const width = this.readLength();
-        return width > 0 ? atom(element("mspace", [], { width: `${width}em` })) : null;
+        return width ? atom(element("mspace", [], { width: `${width}em` })) : null;
       }
       case "raise":
-      case "lower": // Formulas of PowerPoint cannot move something up or down
-        this.readLength();
-        return atom(this.readArgument(this.isBlock));
+      case "lower": {
+        const height = this.readLength() * (name === "raise" ? 1 : -1);
+        const content = this.readArgument(this.isBlock);
+        return atom(height ? element("mpadded", [content], { voffset: `${height}em` }) : content);
+      }
+      case "href": {
+        const href = this.readText().replace(/\s+/gu, "");
+        return atom(element("mstyle", [this.readArgument(this.isBlock)], { mathcolor: "#0000FF", href }));
+      }
       case "genfrac": {
         const brackets = [this.readText().trim(), this.readText().trim()];
         const line: Record<string, string> =
@@ -585,11 +591,10 @@ class LatexParser {
     const before = this.isBlock;
     this.isBlock = isAligned || isCentered;
     const rows: MathNode[][] = [[]];
-    const lines = new Set<number>();
+    const lines = new Map<number, string>();
     for (let end = ""; end !== "\\end";) {
-      while (!rows.at(-1)!.length && LINES.includes(this.peek())) {
-        this.next();
-        lines.add(rows.length - 1);
+      while (!rows.at(-1)!.length && lookup(LINES, this.peek())) {
+        lines.set(rows.length - 1, LINES[this.next()]);
       }
       rows.at(-1)!.push(row(this.readUntil("&", "\\end", ...ROW_ENDS)));
       end = this.next();
@@ -615,8 +620,8 @@ class LatexParser {
     } else if (cases) {
       attributes.columnalign = "left";
     }
-    const inner = rows.slice(1).map((_, index) => (lines.has(index + 1) ? "solid" : "none"));
-    if (inner.includes("solid")) attributes.rowlines = inner.join(" ");
+    const inner = rows.slice(1).map((_, index) => lines.get(index + 1) ?? "none");
+    if (inner.some((line) => line !== "none")) attributes.rowlines = inner.join(" ");
     if (lines.has(0)) edges.push("top");
     if (lines.has(rows.length)) edges.push("bottom");
     let content = table(rows, attributes);

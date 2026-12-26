@@ -121,20 +121,35 @@
         <mxCell id="v38" value="$$\left\lgroup x\right\rgroup \nRightarrow \iddots$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="500" y="720" width="150" height="90" as="geometry"/>
         </mxCell>
-        <mxCell id="v39" value="$$\begin{array}{cc}a&amp;amp;b\\\cline{1-1}c&amp;amp;d\end{array}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="v39" value="$$a\!b \neq\!\!c \int\!x$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="660" y="720" width="150" height="90" as="geometry"/>
         </mxCell>
-        <mxCell id="v40" value="$$\def\x{\x}\x$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="v40" value="$$a\raise5pt{b}\lower.3em{\text{cd}}\raise5pt{\frac{x}{y}}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="20" y="820" width="150" height="90" as="geometry"/>
         </mxCell>
-        <mxCell id="v41" value="$$\newcommand{\x}[1][a]{b}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="v41" value='$$\href{https://example.com/?a="b"&amp;amp;c}{x^2+y} \href{https://example.com/}{z}$$' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="180" y="820" width="150" height="90" as="geometry"/>
         </mxCell>
-        <mxCell id="v42" value="$$\enclose{circle}{x}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="v42" value="$$\begin{array}{c|c}a&amp;amp;\frac{b}{c}\\\hdashline c&amp;amp;d\\\hline e&amp;amp;f\\\hdashline\end{array}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="340" y="820" width="150" height="90" as="geometry"/>
         </mxCell>
-        <mxCell id="v43" value="$$\unicode{xFFFF}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="v43" value="$$\cancelto{\infty}{x+y}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="500" y="820" width="150" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v44" value="$$\begin{array}{cc}a&amp;amp;b\\\cline{1-1}c&amp;amp;d\end{array}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="820" width="150" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v45" value="$$\def\x{\x}\x$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="920" width="150" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v46" value="$$\newcommand{\x}[1][a]{b}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="920" width="150" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v47" value="$$\enclose{circle}{x}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="920" width="150" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="v48" value="$$\unicode{xFFFF}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="920" width="150" height="90" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>

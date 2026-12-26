@@ -102,7 +102,8 @@ function escape(text: string): string {
 }
 
 function toText({ tag, attributes, children, text }: MathNode): string {
-  const start = [tag, ...Object.entries(attributes).map(([name, value]) => `${name}="${escape(value)}"`)].join(" ");
+  const quote = (value: string) => `"${escape(value).replaceAll('"', "&quot;")}"`;
+  const start = [tag, ...Object.entries(attributes).map(([name, value]) => `${name}=${quote(value)}`)].join(" ");
   const content = escape(text) + children.map(toText).join("");
   return content ? `<${start}>${content}</${tag}>` : `<${start}/>`;
 }

@@ -32,9 +32,10 @@ function measureNode(node: MathNode): Size {
     const count = Math.max(0, ...rows.map((cells) => cells.length));
     const widthOf = (index: number) => Math.max(...rows.map((cells) => cells[index]?.[0] ?? 0));
     const widths = Array.from({ length: count }, (_, index) => widthOf(index));
+    const lines = (attributes.rowlines ?? "").split(" ").filter((line) => line && line !== "none").length;
     return [
       total(widths) + (attributes.columnspacing ? 0 : 1) * Math.max(count - 1, 0),
-      total(rows.map((cells) => Math.max(...cells.map(([, height]) => height)))),
+      total(rows.map((cells) => Math.max(...cells.map(([, height]) => height)))) + 0.5 * lines,
     ];
   }
   if (WITH_PARTS.includes(tag)) {

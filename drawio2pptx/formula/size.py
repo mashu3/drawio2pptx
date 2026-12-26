@@ -33,7 +33,10 @@ def _measure(node: Math) -> Size:
         count = max(map(len, rows), default=0)
         widths = [max(line[index][0] for line in rows if index < len(line)) for index in range(count)]
         gap = 0.0 if node.get("columnspacing") else 1.0
-        return sum(widths) + gap * max(count - 1, 0), sum(max(height for _, height in line) for line in rows)
+        lines = sum(line != "none" for line in (node.get("rowlines") or "").split())
+        return sum(widths) + gap * max(count - 1, 0), (
+            sum(max(height for _, height in line) for line in rows) + 0.5 * lines
+        )
     if node.tag in ("mfrac", "msub", "msup", "msubsup", "munder", "mover", "munderover", "mroot"):
         (width, height), *others = map(_measure, node)
         if node.tag == "mfrac":

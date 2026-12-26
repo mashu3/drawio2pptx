@@ -72,7 +72,8 @@ export function writeParagraphs(label: Label, slide: Slide, config: ConversionCo
       const node = writeRun(data.rule ? strikeTab(run) : run, label, slide, config);
       // Space on one side moves what is in the center by half of it
       const space = isMoved && data.align === "center" ? margin / (run.font_size || DEFAULT_FONT_SIZE) : 0;
-      return run.formula ? writeFormula(node, run.formula, data.align, space) : node;
+      const relate = (link: string) => (isWebLink(link) ? slide.relate({ link }) : null);
+      return run.formula ? writeFormula(node, run.formula, data.align, relate, space) : node;
     });
     paragraphs.push(el("a:p", {}, writeFormat(data, isMoved ? 0 : margin, start, label), ...runs));
   }

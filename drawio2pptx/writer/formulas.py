@@ -2,14 +2,15 @@
 Writes formulas as equations of Office.
 """
 import copy
-from itertools import groupby
-from typing import List, Optional
+import math
+import re
+from typing import Callable, List, Optional, Tuple
 
 from lxml import etree as ET
 
 from ..formula.mathml import APPLY
 from ..formula.size import measure_nodes
-from .xml import a
+from .xml import RELATION_ID, a
 
 _NS_M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 _NS_MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -24,14 +25,21 @@ _OPENING, _CLOSING = set("([{⟨⌊⌈"), set(")]}⟩⌋⌉")
 # Marks above or below that become as wide as what they belong to
 _WIDE_MARKS = set("⏞⏟⎴⎵⏜⏝→←↔")
 
-# Alphabets that are a style of the letters. All others have a value of their own.
 _STRIKES = (
     ("horizontalstrike", "strikeH"), ("verticalstrike", "strikeV"),
     ("updiagonalstrike", "strikeBLTR"), ("downdiagonalstrike", "strikeTLBR"),
 )
 
-_PAIRS = "⇌⇄"
+_PAIRS = "⇌⇄"  # Arrows in both directions
 
+# With its marks
+_LAST_CHARACTER = re.compile(".[\u0300-\u036f\u20d0-\u20ff]*\\Z", re.DOTALL)
+
+_SCRIPT = 0.73  # Size of characters above something
+
+Relate = Callable[[str], Optional[str]]
+
+# Alphabets that are a style of the letters. All others have a value of their own.
 _STYLES = {"normal": "p", "bold": "b", "bold-italic": "bi"}
 
 _LEAVES = ("mi", "mn", "mo", "mtext")
@@ -79,6 +87,13 @@ def _make_node(tag: str, children: List[ET._Element], **attributes: str) -> ET._
     return result
 
 
+def _make_mark(base: ET._Element, mark: str) -> ET._Element:
+    """Something with a line above or below."""
+    if mark == "‾":
+        return _make_node("mover", [base, _make_symbol(mark)], accent="true")
+    return _make_node("munder", [base, _make_symbol(mark)], accentunder="true")
+
+
 def _pad(nodes: List[ET._Element], **size: str) -> ET._Element:
     """Something that is drawn as if it had no width or height."""
     return _make_node("mpadded", nodes, **size)
@@ -107,8 +122,11 @@ def _align(cells: List[List[ET._Element]], sides: List[str], has_gaps: bool) -> 
 
 
 class _FormulaWriter:
-    def __init__(self, run_format: ET._Element):
+    def __init__(self, run_format: ET._Element, relate: Relate):
         self.run_format = run_format
+        self.relate = relate
+        self.link: Optional[str] = None
+        self.shift = 0.0  # How far characters are moved up, relative to the font size
         self.color: Optional[str] = None
         self.background: Optional[str] = None
 
@@ -129,8 +147,13 @@ class _FormulaWriter:
             result.find(a("latin")).addprevious(highlight)
         return result
 
-    def write_text(self, text: str, variant: str = "normal", is_formula: bool = True) -> ET._Element:
-        """Write characters with an alphabet, as a part of the formula or as a text in it."""
+    def write_text(
+        self, text: str, variant: str = "normal", is_formula: bool = True, spacing: float = 0.0, line: str = "",
+    ) -> ET._Element:
+        """
+        Write characters with an alphabet, as a part of the formula or as a text in it. They can have space after
+        each of them, relative to the font size, and a line below.
+        """
         if not is_formula:
             properties = [_element("rPr", _element("nor"))]
         elif variant == "italic":
@@ -141,18 +164,39 @@ class _FormulaWriter:
             properties = [_element("rPr", _value("scr", variant), _value("sty", "p"))]
         content = _element("t")
         content.text = text
-        return _element("r", *properties, self.make_format(variant), content)
+        text_format = self.make_format(variant)
+        size = int(text_format.get("sz"))
+        if spacing:
+            text_format.set("spc", str(math.floor(spacing * size + 0.5)))
+        if line:
+            text_format.set("u", line)
+        if self.shift:  # This also makes characters smaller, by a third
+            text_format.set("sz", str(math.floor(size * 1.5 + 0.5)))
+            text_format.set("baseline", str(math.floor(self.shift / 1.5 * 100000 + 0.5)))
+        if self.link:
+            ET.SubElement(text_format, a("hlinkClick"), {RELATION_ID: self.link})
+        return _element("r", *properties, text_format, content)
 
     def write_leaf_group(self, nodes: List[ET._Element]) -> List[ET._Element]:
         """Write symbols and spaces, together if they have the same format."""
-        result = []
-        for (variant, is_formula), group in groupby(nodes, lambda node: (_get_variant(node), node.tag != "mtext")):
-            text = "".join(
-                _space(float(node.get("width")[:-2])) if node.tag == "mspace" else node.text or "" for node in group
-            ).replace(APPLY, "")
-            if text:
-                result.append(self.write_text(text, variant, is_formula))
-        return result
+        groups: List[Tuple[str, str, bool, float]] = []
+        for node in nodes:
+            width = float(node.get("width")[:-2]) if node.tag == "mspace" else 0.0
+            if width < 0:
+                if groups:  # Only a character can have less space after it
+                    text, *kind, spacing = groups.pop()
+                    start = _LAST_CHARACTER.search(text).start()
+                    if start:
+                        groups.append((text[:start], *kind, 0.0))
+                    groups.append((text[start:], *kind, spacing + width))
+                continue
+            text = _space(width) if node.tag == "mspace" else (node.text or "").replace(APPLY, "")
+            group = (_get_variant(node), node.tag != "mtext", 0.0)
+            if groups and groups[-1][1:] == group:
+                groups[-1] = (groups[-1][0] + text, *group)
+            elif text:
+                groups.append((text, *group))
+        return [self.write_text(*group) for group in groups]
 
     # ---- rows ----
     def write_row(self, nodes: List[ET._Element]) -> List[ET._Element]:
@@ -238,11 +282,12 @@ class _FormulaWriter:
         if tag == "mrow":
             return [self.write_fence(children)] if children and children[0].get("fence") else self.write_row(children)
         if tag == "mstyle":
-            before = self.color, self.background
+            before = self.color, self.background, self.link
             self.color = (node.get("mathcolor") or "")[1:] or self.color
             self.background = (node.get("mathbackground") or "")[1:] or self.background
+            self.link = self.relate(node.get("href")) if node.get("href") else self.link
             result = self.write_row(children)
-            self.color, self.background = before
+            self.color, self.background, self.link = before
             return result
         if tag == "mfrac":
             kind = [_value("type", "noBar")] if node.get("linethickness") == "0" else []
@@ -263,6 +308,18 @@ class _FormulaWriter:
             return self.write_table(node)
         if tag == "menclose":
             return [self.write_box(node)]
+        if tag == "mpadded" and node.get("voffset"):
+            # Only characters can be moved up or down
+            before, inside = self.shift, {part.tag for child in children for part in child.iter()}
+            if inside <= {*_LEAVES, "mspace", "mrow", "mstyle"}:
+                self.shift += float(node.get("voffset")[:-2])
+            result = self.write_row(children)
+            self.shift = before
+            return result
+        if tag == "dashes":
+            # As wide as the given width. Above something, characters are smaller
+            count = max(math.floor(float(node.get("width")) / _SCRIPT * 4 + 0.5), 1)
+            return [self.write_text("\u2003" * (count // 4) + "\u2005" * (count % 4), line="dash")]
         if tag == "mpadded":
             is_hidden = len(children) == 1 and children[0].tag == "mphantom"
             sizes = [("width", "zeroWid"), ("height", "zeroAsc"), ("depth", "zeroDesc")]
@@ -371,21 +428,35 @@ class _FormulaWriter:
 
     def write_table(self, node: ET._Element) -> List[ET._Element]:
         """Write a table. Its horizontal lines are drawn over it."""
-        lines = [index for index, line in enumerate((node.get("rowlines") or "").split(), 1) if line == "solid"]
-        content = self.write_columns(node)
-        if not lines:
-            return [content]
+        lines = ["none", *(node.get("rowlines") or "").split()]
+        lines += ["none"] * (len(node) + 1 - len(lines))
+        if set(lines) == {"none"}:
+            return [self.write_columns(node)]
         size = {"height": "0", "depth": "0"}
         plain = _make_node("mtable", list(node), **node.attrib)
         plain.attrib.pop("rowlines")
+        for index, line in enumerate(plain):  # Rows next to a line are higher, to have some space around it
+            height = _make_node("mrow", [part for cell in line for part in cell])
+            if lines[index] != "none":
+                height = _make_mark(height, "‾")
+            if lines[index + 1] != "none":
+                height = _make_mark(height, "_")
+            line[-1].append(_make_strut([height]))
+        content = self.write_columns(plain)
         width = _pad([_make_node("mphantom", [plain])], **size)
         rows = []
-        for index, line in enumerate(node):
-            strut = _make_strut([part for cell in line for part in cell])
+        for index, line in enumerate(plain):
+            strut = line[-1][-1]
             rows.append([strut])
-            if index in lines:
-                bar = _make_node("mover", [_make_node("mrow", [strut, width]), _make_symbol("‾")], accent="true")
-                rows[-1].append(_pad([bar], width="0", **size))
+            if lines[index] == "none":
+                continue
+            bar = _make_node("mrow", [strut, width])
+            if lines[index] == "dashed":  # Lines of texts can be dashed, but they are not as wide as something else
+                dashes = ET.Element("dashes", width=str(measure_nodes([plain])[0]))
+                bar = _make_node("mover", [bar, dashes])
+            else:
+                bar = _make_mark(bar, "‾")
+            rows[-1].append(_pad([bar], width="0", **size))
         if content.tag == _m("m"):
             overlay = self.write_matrix([[cell] for cell in rows], 1)
         else:
@@ -420,7 +491,7 @@ class _FormulaWriter:
         return result
 
 
-def write_formula(run: ET._Element, formula: str, align: str, margin: float = 0.0) -> None:
+def write_formula(run: ET._Element, formula: str, align: str, relate: Relate, margin: float = 0.0) -> None:
     """
     Replace a run by a formula. Programs that cannot show it keep the run, which has its source.
 
@@ -428,6 +499,7 @@ def write_formula(run: ET._Element, formula: str, align: str, margin: float = 0.
         run: The run, with the size and color for the formula
         formula: The formula in MathML
         align: Position of formulas with a line of their own
+        relate: Returns the ID of the relation to a link, or None if the link is not supported
         margin: Space before the formula, relative to the font size
     """
     run_format = copy.deepcopy(run.find(a("rPr")))
@@ -441,7 +513,7 @@ def write_formula(run: ET._Element, formula: str, align: str, margin: float = 0.
     math = ET.fromstring(formula)
     if margin:
         math.insert(0, ET.Element("mspace", width=f"{margin}em"))
-    content = _element("oMath", *_FormulaWriter(run_format).write_row(list(math)))
+    content = _element("oMath", *_FormulaWriter(run_format, relate).write_row(list(math)))
     if math.get("display") == "block":
         side = align if align in ("left", "right") else "center"
         content = _element("oMathPara", _element("oMathParaPr", _value("jc", side)), content)

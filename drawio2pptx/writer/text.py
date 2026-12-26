@@ -2,10 +2,12 @@
 Writes labels into the text frames of PowerPoint.
 """
 from dataclasses import replace
+from typing import Optional
 
 from lxml import etree as ET
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
+from pptx.opc.constants import RELATIONSHIP_TYPE
 from pptx.util import Pt
 
 from ..config import ConversionConfig
@@ -152,4 +154,10 @@ def _add_run(
     if data.formula:
         # Space on one side moves what is in the center by half of it
         space = margin / (data.font_size or _DEFAULT_FONT_SIZE) if align == "center" else 0.0
-        write_formula(run._r, data.formula, align, space)
+
+        def relate(link: str) -> Optional[str]:
+            if not is_web_link(link):
+                return None
+            return run.part.relate_to(link, RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
+
+        write_formula(run._r, data.formula, align, relate, space)
