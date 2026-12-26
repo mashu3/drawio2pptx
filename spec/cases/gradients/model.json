@@ -178,6 +178,16 @@
           "w": 100.0,
           "h": 60.0,
           "style": {"gradient_color": "0000FF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "v15",
+          "x": 40.0,
+          "y": 500.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "gradient_direction": "east", "stroke": "000000"},
+          "header": {"size": 30.0, "horizontal": false, "body_fill": "FFFFCC"}
         }
       ]
     }

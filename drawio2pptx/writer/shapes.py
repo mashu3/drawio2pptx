@@ -45,7 +45,10 @@ def add_text_box(shapes, label: Label, x: float, y: float, config: ConversionCon
 
 def _has_two_fills(shape: ShapeElement) -> bool:
     """Whether the header of a swimlane has another fill than its body, so that it is a freeform."""
-    return shape.header is not None and shape.style.fill != shape.header.body_fill
+    style = shape.style
+    return shape.header is not None and (
+        style.fill != shape.header.body_fill or bool(style.fill and style.gradient_color)
+    )
 
 
 def _get_own_insets(shape: ShapeElement) -> Insets:
@@ -143,7 +146,7 @@ class ShapeWriter:
 
     def _add_preset(self, shapes, shape: ShapeElement):
         """Add one of PowerPoint's own shapes."""
-        if shape.header and shape.style.fill and shape.header.body_fill not in (None, shape.style.fill):
+        if _has_two_fills(shape) and shape.style.fill and shape.header.body_fill:
             self._add_header(shapes, shape)
         result = shapes.add_shape(
             AutoShapeType.id_from_prst(shape.preset), *map(px_to_emu, (shape.x, shape.y, shape.w, shape.h))
@@ -156,7 +159,6 @@ class ShapeWriter:
         style, properties = shape.style, result._element.spPr
         if _has_two_fills(shape):
             set_partly_filled_box(properties, shape, is_header=not shape.header.body_fill)
-            add_fill(properties, shape.header.body_fill or style.fill, style.fill_opacity)
         else:
             add_shape_fill(properties, style)
         set_line(result, style)
@@ -206,7 +208,6 @@ class ShapeWriter:
         _set_name(result, "swimlane-header", shape.id)
         self._transform(result, shape.transform)
         set_partly_filled_box(result._element.spPr, shape, is_header=True, has_outline=False)
-        add_fill(result._element.spPr, shape.style.fill, shape.style.fill_opacity)
         set_line(result, Style())
         set_shadow(result, None)
 

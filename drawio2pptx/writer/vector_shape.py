@@ -7,7 +7,8 @@ from lxml import etree as ET
 from pptx.enum.shapes import MSO_SHAPE
 
 from ..geom.units import px_to_emu
-from ..model.intermediate import GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, ShapeElement, Style, VectorPart
+from ..model.intermediate import GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, Gradient, ShapeElement, Style, VectorPart
+from ..stencil.winding import flatten
 from .xml import a, add_fill, add_glass_fill, add_line_details, add_part_gradient, add_shape_fill
 
 _COMMAND_TAGS = {"M": "moveTo", "L": "lnTo", "C": "cubicBezTo"}
@@ -54,11 +55,29 @@ def _box_commands(x0: float, y0: float, x1: float, y1: float, radii: Sequence[fl
     return [*commands, ("Z",)]
 
 
+def _fill_outline(
+    properties: ET._Element, commands: List[tuple], style: Style, w: float, h: float, opacity: float = 1.0
+) -> None:
+    """Give an outline inside of a shape the fill of the shape. As in draw.io, a gradient covers only the outline."""
+    direction = (style.gradient_direction or "").lower()
+    axis = 0 if direction in ("east", "west") else 1
+    size = (w, h)[axis]
+    values = [point[axis] for outline in flatten(commands, shortest=2) for point in outline]
+    if not (style.fill and style.gradient_color and size and values) or direction == "radial":
+        add_shape_fill(properties, style, opacity)
+        return
+    gradient = Gradient(
+        style.gradient_color, direction if direction in ("north", "east", "west") else "south",
+        start=min(values) / size, end=max(values) / size,
+    )
+    add_part_gradient(properties, style.fill, gradient, opacity * style.fill_opacity)
+
+
 def set_partly_filled_box(
     properties: ET._Element, shape: ShapeElement, is_header: bool, has_outline: bool = True
 ) -> None:
     """
-    Make a swimlane a freeform, of which only the header or only the body gets the fill.
+    Make a swimlane a freeform, of which only the header or only the body is filled.
 
     PowerPoint blurs gradients with two stops at almost the same place, so they cannot be used for this.
     """
@@ -75,6 +94,10 @@ def set_partly_filled_box(
         paths.append((_box_commands(0.0, 0.0, w, h, (r, r, r, r)), {"fill": "none"}))
     properties.remove(properties.find(a("prstGeom")))
     _add_geometry(properties, paths, w, h)
+    if is_header:
+        _fill_outline(properties, filled, shape.style, w, h)
+    else:
+        add_fill(properties, header.body_fill, shape.style.fill_opacity)
 
 
 def add_vector_part(shapes, part: VectorPart, style: Style, x: float, y: float, w: float, h: float):
@@ -95,7 +118,7 @@ def add_vector_part(shapes, part: VectorPart, style: Style, x: float, y: float, 
     if part.gradient and color:
         add_part_gradient(properties, color, part.gradient, part.fill_alpha * style.fill_opacity)
     elif part.fill == SHAPE_FILL:
-        add_shape_fill(properties, style, part.fill_alpha)
+        _fill_outline(properties, part.commands, style, w, h, part.fill_alpha)
     elif part.fill == GLASS_FILL:
         # The path starts at 40 % of the height of the glass, and the color ends at 60 %
         add_glass_fill(properties, 1.5 * px_to_emu(part.commands[0][2]) / px_to_emu(h), style.fill_opacity)

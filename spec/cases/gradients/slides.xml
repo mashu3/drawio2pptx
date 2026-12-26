@@ -331,22 +331,22 @@
         <a:gradFill rotWithShape="1">
           <a:gsLst>
             <a:gs pos="0">
-              <a:srgbClr val="FF0000"/>
+              <a:srgbClr val="0000FF"/>
             </a:gs>
             <a:gs pos="25000">
-              <a:srgbClr val="BF0040"/>
+              <a:srgbClr val="4000BF"/>
             </a:gs>
             <a:gs pos="50000">
               <a:srgbClr val="800080"/>
             </a:gs>
             <a:gs pos="75000">
-              <a:srgbClr val="4000BF"/>
+              <a:srgbClr val="BF0040"/>
             </a:gs>
             <a:gs pos="100000">
-              <a:srgbClr val="0000FF"/>
+              <a:srgbClr val="FF0000"/>
             </a:gs>
           </a:gsLst>
-          <a:lin ang="16200000" scaled="0"/>
+          <a:lin ang="5400000" scaled="0"/>
         </a:gradFill>
         <a:ln w="9525">
           <a:solidFill>
@@ -531,22 +531,22 @@
         <a:gradFill rotWithShape="1">
           <a:gsLst>
             <a:gs pos="0">
-              <a:srgbClr val="FF0000"/>
+              <a:srgbClr val="0000FF"/>
             </a:gs>
             <a:gs pos="25000">
-              <a:srgbClr val="BF0040"/>
+              <a:srgbClr val="4000BF"/>
             </a:gs>
             <a:gs pos="50000">
               <a:srgbClr val="800080"/>
             </a:gs>
             <a:gs pos="75000">
-              <a:srgbClr val="4000BF"/>
+              <a:srgbClr val="BF0040"/>
             </a:gs>
             <a:gs pos="100000">
-              <a:srgbClr val="0000FF"/>
+              <a:srgbClr val="FF0000"/>
             </a:gs>
           </a:gsLst>
-          <a:lin ang="10800000" scaled="0"/>
+          <a:lin ang="0" scaled="0"/>
         </a:gradFill>
         <a:ln w="9525">
           <a:solidFill>
@@ -912,9 +912,26 @@
             </a:path>
           </a:pathLst>
         </a:custGeom>
-        <a:solidFill>
-          <a:srgbClr val="FF0000"/>
-        </a:solidFill>
+        <a:gradFill rotWithShape="1">
+          <a:gsLst>
+            <a:gs pos="0">
+              <a:srgbClr val="FF0000"/>
+            </a:gs>
+            <a:gs pos="9583">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="19167">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="28750">
+              <a:srgbClr val="4000BF"/>
+            </a:gs>
+            <a:gs pos="38333">
+              <a:srgbClr val="0000FF"/>
+            </a:gs>
+          </a:gsLst>
+          <a:lin ang="5400000" scaled="0"/>
+        </a:gradFill>
         <a:ln w="9525">
           <a:solidFill>
             <a:srgbClr val="000000"/>
@@ -1089,5 +1106,231 @@
         </a:p>
       </p:txBody>
     </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="17" name="drawio2pptx:swimlane-header:v15"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="381000" y="4762500"/>
+          <a:ext cx="952500" cy="571500"/>
+        </a:xfrm>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst>
+            <a:cxn ang="3cd4">
+              <a:pos x="hc" y="t"/>
+            </a:cxn>
+            <a:cxn ang="cd2">
+              <a:pos x="l" y="vc"/>
+            </a:cxn>
+            <a:cxn ang="cd4">
+              <a:pos x="hc" y="b"/>
+            </a:cxn>
+            <a:cxn ang="0">
+              <a:pos x="r" y="vc"/>
+            </a:cxn>
+          </a:cxnLst>
+          <a:rect l="0" t="0" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="952500" h="571500" stroke="0">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="285750" y="0"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="285750" y="571500"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="0" y="571500"/>
+              </a:lnTo>
+              <a:close/>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:gradFill rotWithShape="1">
+          <a:gsLst>
+            <a:gs pos="0">
+              <a:srgbClr val="FF0000"/>
+            </a:gs>
+            <a:gs pos="7500">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="15000">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="22500">
+              <a:srgbClr val="4000BF"/>
+            </a:gs>
+            <a:gs pos="30000">
+              <a:srgbClr val="0000FF"/>
+            </a:gs>
+          </a:gsLst>
+          <a:lin ang="0" scaled="0"/>
+        </a:gradFill>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="18" name="drawio2pptx:shape:v15"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="381000" y="4762500"/>
+          <a:ext cx="952500" cy="571500"/>
+        </a:xfrm>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst>
+            <a:cxn ang="3cd4">
+              <a:pos x="hc" y="t"/>
+            </a:cxn>
+            <a:cxn ang="cd2">
+              <a:pos x="l" y="vc"/>
+            </a:cxn>
+            <a:cxn ang="cd4">
+              <a:pos x="hc" y="b"/>
+            </a:cxn>
+            <a:cxn ang="0">
+              <a:pos x="r" y="vc"/>
+            </a:cxn>
+          </a:cxnLst>
+          <a:rect l="0" t="0" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="952500" h="571500" stroke="0">
+              <a:moveTo>
+                <a:pt x="285750" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="952500" y="0"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="952500" y="571500"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="285750" y="571500"/>
+              </a:lnTo>
+              <a:close/>
+            </a:path>
+            <a:path w="952500" h="571500" fill="none">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="952500" y="0"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="952500" y="571500"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="0" y="571500"/>
+              </a:lnTo>
+              <a:close/>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFCC"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:cxnSp>
+      <p:nvCxnSpPr>
+        <p:cNvPr id="19" name="drawio2pptx:swimlane-divider:v15"/>
+        <p:cNvCxnSpPr/>
+        <p:nvPr/>
+      </p:nvCxnSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="666750" y="4762500"/>
+          <a:ext cx="0" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="line">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="0">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="tx1"/>
+        </a:fontRef>
+      </p:style>
+    </p:cxnSp>
   </slide>
 </slides>

@@ -54,7 +54,7 @@ export function rotateWith(
 
 /** Whether the header of a swimlane has another fill than its body, so that it is a freeform. */
 function hasTwoFills({ header, style }: ShapeElement): boolean {
-  return header !== null && style.fill !== header.body_fill;
+  return header !== null && (style.fill !== header.body_fill || Boolean(style.fill && style.gradient_color));
 }
 
 /** What the PowerPoint shape keeps free around its text. Freeforms use their whole bounds. */
@@ -181,18 +181,16 @@ function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNod
     isNumbered ? `adj${index + 1}` : "adj", Math.trunc(value * 100000),
   ]));
   if (preset === "hexagon") guides.vf = 115470; // The height, which python-pptx also writes
-  const hasHeader = header && style.fill !== header.body_fill;
   let look = [presetNode(preset, guides), shapeFillNode(style)];
-  if (hasHeader) {
-    const { body_fill: bodyFill } = header;
+  if (hasTwoFills(shape)) {
+    const bodyFill = header!.body_fill;
     if (style.fill && bodyFill) {
       // The background of the header is a shape of its own, because the body has another color
       slide.addShape(nameOf("swimlane-header", shape.id), frame, null, [
-        partlyFilledBox(shape, frame, true, false), fillNode(style.fill, style.fill_opacity), lineNode(create(Style, {})),
-        shadowNode(null),
+        ...partlyFilledBox(shape, frame, true, false), lineNode(create(Style, {})), shadowNode(null),
       ], emptyText());
     }
-    look = [partlyFilledBox(shape, frame, !bodyFill), fillNode(bodyFill || style.fill, style.fill_opacity)];
+    look = partlyFilledBox(shape, frame, !bodyFill);
   }
   // Seen from the same side as in draw.io
   const scene = preset === "cube"
