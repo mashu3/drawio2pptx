@@ -28,6 +28,7 @@ class TextRun:
     link: Optional[str] = None  # URL
     background: Optional[str] = None
     letter_spacing: float = 0.0  # px
+    formula: Optional[str] = None  # In MathML. The text is its source
 
 
 @dataclass

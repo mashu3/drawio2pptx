@@ -1,0 +1,168 @@
+{
+  "latex": {
+    "letters": {
+      "alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ϵ", "zeta": "ζ", "eta": "η", "theta": "θ",
+      "iota": "ι", "kappa": "κ", "lambda": "λ", "mu": "μ", "nu": "ν", "xi": "ξ", "pi": "π", "rho": "ρ", "sigma": "σ",
+      "tau": "τ", "upsilon": "υ", "phi": "ϕ", "chi": "χ", "psi": "ψ", "omega": "ω", "varepsilon": "ε",
+      "vartheta": "ϑ", "varpi": "ϖ", "varrho": "ϱ", "varsigma": "ς", "varphi": "φ", "omicron": "ο", "digamma": "ϝ",
+      "ell": "ℓ", "partial": "∂", "imath": "ı", "jmath": "ȷ"
+    },
+    "symbols": {
+      "Gamma": "Γ", "Delta": "Δ", "Theta": "Θ", "Lambda": "Λ", "Xi": "Ξ", "Pi": "Π", "Sigma": "Σ", "Upsilon": "Υ",
+      "Phi": "Φ", "Psi": "Ψ", "Omega": "Ω", "infty": "∞", "nabla": "∇", "emptyset": "∅", "varnothing": "∅",
+      "hbar": "ℏ", "hslash": "ℏ", "Re": "ℜ", "Im": "ℑ", "wp": "℘", "aleph": "ℵ", "beth": "ℶ", "gimel": "ℷ",
+      "daleth": "ℸ", "forall": "∀", "exists": "∃", "nexists": "∄", "neg": "¬", "lnot": "¬", "top": "⊤", "bot": "⊥",
+      "angle": "∠", "measuredangle": "∡", "sphericalangle": "∢", "triangle": "△", "square": "□", "Box": "□",
+      "blacksquare": "■", "Diamond": "◊", "lozenge": "◊", "clubsuit": "♣", "diamondsuit": "♢", "heartsuit": "♡",
+      "spadesuit": "♠", "flat": "♭", "natural": "♮", "sharp": "♯", "prime": "′", "backprime": "‵", "surd": "√",
+      "degree": "°", "checkmark": "✓", "bigstar": "★", "eth": "ð", "mho": "℧", "complement": "∁", "dots": "…",
+      "ldots": "…", "dotsc": "…", "dotso": "…", "cdots": "⋯", "dotsb": "⋯", "dotsm": "⋯", "dotsi": "⋯", "vdots": "⋮",
+      "ddots": "⋱", "S": "§", "P": "¶", "pounds": "£", "yen": "¥", "copyright": "©", "dag": "†", "ddag": "‡",
+      "Finv": "Ⅎ", "Bbbk": "𝕜", "%": "%", "$": "$", "#": "#", "&": "&", "_": "_"
+    },
+    "operators": {
+      "pm": "±", "mp": "∓", "times": "×", "div": "÷", "cdot": "⋅", "ast": "∗", "star": "⋆", "circ": "∘",
+      "bullet": "∙", "oplus": "⊕", "ominus": "⊖", "otimes": "⊗", "oslash": "⊘", "odot": "⊙", "cap": "∩", "cup": "∪",
+      "uplus": "⊎", "sqcap": "⊓", "sqcup": "⊔", "vee": "∨", "lor": "∨", "wedge": "∧", "land": "∧", "setminus": "∖",
+      "smallsetminus": "∖", "wr": "≀", "amalg": "⨿", "dagger": "†", "ddagger": "‡", "diamond": "⋄", "bigcirc": "◯",
+      "bigtriangleup": "△", "bigtriangledown": "▽", "triangleleft": "◃", "triangleright": "▹", "ltimes": "⋉",
+      "rtimes": "⋊", "bowtie": "⋈", "boxplus": "⊞", "boxminus": "⊟", "boxtimes": "⊠", "boxdot": "⊡", "dotplus": "∔",
+      "barwedge": "⊼", "veebar": "⊻", "leq": "≤", "le": "≤", "geq": "≥", "ge": "≥", "neq": "≠", "ne": "≠",
+      "equiv": "≡", "sim": "∼", "simeq": "≃", "approx": "≈", "approxeq": "≊", "cong": "≅", "propto": "∝",
+      "varpropto": "∝", "ll": "≪", "gg": "≫", "lll": "⋘", "ggg": "⋙", "leqslant": "⩽", "geqslant": "⩾", "leqq": "≦",
+      "geqq": "≧", "lesssim": "≲", "gtrsim": "≳", "prec": "≺", "succ": "≻", "preceq": "⪯", "succeq": "⪰",
+      "nless": "≮", "ngtr": "≯", "nleq": "≰", "ngeq": "≱", "doteq": "≐", "triangleq": "≜", "asymp": "≍",
+      "coloneqq": "≔", "eqqcolon": "≕", "subset": "⊂", "supset": "⊃", "subseteq": "⊆", "supseteq": "⊇",
+      "subsetneq": "⊊", "supsetneq": "⊋", "nsubseteq": "⊈", "nsupseteq": "⊉", "sqsubseteq": "⊑", "sqsupseteq": "⊒",
+      "in": "∈", "ni": "∋", "owns": "∋", "notin": "∉", "mid": "∣", "nmid": "∤", "parallel": "∥", "nparallel": "∦",
+      "perp": "⊥", "vdash": "⊢", "dashv": "⊣", "models": "⊨", "vDash": "⊨", "Vdash": "⊩", "smile": "⌣", "frown": "⌢",
+      "between": "≬", "therefore": "∴", "because": "∵", "to": "→", "rightarrow": "→", "leftarrow": "←", "gets": "←",
+      "leftrightarrow": "↔", "Rightarrow": "⇒", "Leftarrow": "⇐", "Leftrightarrow": "⇔", "uparrow": "↑",
+      "downarrow": "↓", "updownarrow": "↕", "Uparrow": "⇑", "Downarrow": "⇓", "Updownarrow": "⇕",
+      "longrightarrow": "⟶", "longleftarrow": "⟵", "longleftrightarrow": "⟷", "Longrightarrow": "⟹",
+      "Longleftarrow": "⟸", "Longleftrightarrow": "⟺", "implies": "⟹", "impliedby": "⟸", "iff": "⟺", "mapsto": "↦",
+      "longmapsto": "⟼", "hookrightarrow": "↪", "hookleftarrow": "↩", "rightharpoonup": "⇀", "rightharpoondown": "⇁",
+      "leftharpoonup": "↼", "leftharpoondown": "↽", "rightleftharpoons": "⇌", "leftrightharpoons": "⇋",
+      "rightleftarrows": "⇄", "leftrightarrows": "⇆", "nearrow": "↗", "searrow": "↘", "swarrow": "↙", "nwarrow": "↖",
+      "nrightarrow": "↛", "nleftarrow": "↚", "rightsquigarrow": "⇝", "leadsto": "⇝", "twoheadrightarrow": "↠",
+      "circlearrowleft": "↺", "circlearrowright": "↻", "rightrightarrows": "⇉", "colon": ":", "backslash": "\\",
+      "lbrace": "{", "rbrace": "}", "{": "{", "}": "}", "lbrack": "[", "rbrack": "]", "langle": "⟨", "rangle": "⟩",
+      "lfloor": "⌊", "rfloor": "⌋", "lceil": "⌈", "rceil": "⌉", "vert": "|", "lvert": "|", "rvert": "|", "Vert": "‖",
+      "lVert": "‖", "rVert": "‖", "|": "‖", "lt": "<", "gt": ">", "ulcorner": "⌜", "urcorner": "⌝", "llcorner": "⌞",
+      "lrcorner": "⌟", "slash": "/"
+    },
+    "large": {
+      "sum": "∑", "prod": "∏", "coprod": "∐", "bigcup": "⋃", "bigcap": "⋂", "bigvee": "⋁", "bigwedge": "⋀",
+      "bigoplus": "⨁", "bigotimes": "⨂", "bigodot": "⨀", "biguplus": "⨄", "bigsqcup": "⨆"
+    },
+    "integrals": {"int": "∫", "iint": "∬", "iiint": "∭", "oint": "∮", "oiint": "∯", "oiiint": "∰", "smallint": "∫"},
+    "functions": [
+      "arccos", "arcsin", "arctan", "arg", "cos", "cosh", "cot", "coth", "csc", "deg", "dim", "exp", "hom", "ker",
+      "lg", "ln", "log", "sec", "sin", "sinh", "tan", "tanh"
+    ],
+    "limits": {
+      "det": "det", "gcd": "gcd", "inf": "inf", "lim": "lim", "max": "max", "min": "min", "Pr": "Pr", "sup": "sup",
+      "limsup": "lim sup", "liminf": "lim inf", "injlim": "inj lim", "projlim": "proj lim"
+    },
+    "accents": {
+      "hat": "̂", "widehat": "̂", "tilde": "̃", "widetilde": "̃", "bar": "̄", "vec": "⃗", "dot": "̇", "ddot": "̈",
+      "dddot": "⃛", "ddddot": "⃜", "check": "̌", "widecheck": "̌", "breve": "̆", "acute": "́", "grave": "̀",
+      "mathring": "̊", "overline": "‾", "overbrace": "⏞", "overbracket": "⎴", "overparen": "⏜", "overrightarrow": "→",
+      "overleftarrow": "←", "overleftrightarrow": "↔"
+    },
+    "under": {
+      "underline": "_", "underbar": "_", "underbrace": "⏟", "underbracket": "⎵", "underparen": "⏝",
+      "underrightarrow": "→", "underleftarrow": "←", "underleftrightarrow": "↔"
+    },
+    "arrows": {
+      "xrightarrow": "→", "xleftarrow": "←", "xleftrightarrow": "↔", "xRightarrow": "⇒", "xLeftarrow": "⇐",
+      "xLeftrightarrow": "⇔", "xmapsto": "↦", "xrightleftharpoons": "⇌"
+    },
+    "spaces": {
+      ",": "0.167em", "thinspace": "0.167em", ":": "0.222em", ">": "0.222em", "medspace": "0.222em", ";": "0.278em",
+      "thickspace": "0.278em", " ": "0.25em", "enspace": "0.5em", "enskip": "0.5em", "quad": "1em", "qquad": "2em"
+    },
+    "alphabets": {
+      "mathrm": "normal", "mathup": "normal", "mathit": "italic", "mathnormal": "italic", "mathbf": "bold",
+      "mathbfup": "bold", "boldsymbol": "bold-italic", "bm": "bold-italic", "pmb": "bold-italic",
+      "mathbfit": "bold-italic", "mathbb": "double-struck", "Bbb": "double-struck", "mathcal": "script",
+      "mathscr": "script", "mathfrak": "fraktur", "mathsf": "sans-serif", "mathtt": "monospace", "rm": "normal",
+      "it": "italic", "bf": "bold", "cal": "script", "frak": "fraktur", "sf": "sans-serif", "tt": "monospace"
+    },
+    "texts": {
+      "text": "", "mbox": "", "hbox": "", "textrm": "", "textnormal": "", "textup": "", "textbf": "bold",
+      "textit": "italic", "textsf": "sans-serif", "texttt": "monospace"
+    },
+    "matrices": {
+      "matrix": "", "smallmatrix": "", "pmatrix": "()", "bmatrix": "[]", "Bmatrix": "{}", "vmatrix": "||",
+      "Vmatrix": "‖‖"
+    },
+    "ignored": [
+      "!", "negthinspace", "negmedspace", "negthickspace", "displaystyle", "textstyle", "scriptstyle",
+      "scriptscriptstyle", "limits", "nolimits", "nonumber", "notag", "hline", "allowbreak", "nobreak", "strut",
+      "mathstrut", "mathbin", "mathrel", "mathord", "mathopen", "mathclose", "mathpunct", "mathinner", "tiny",
+      "scriptsize", "small", "normalsize", "large", "Large", "LARGE", "huge", "Huge", "big", "Big", "bigg", "Bigg",
+      "bigl", "Bigl", "biggl", "Biggl", "bigr", "Bigr", "biggr", "Biggr", "bigm", "Bigm", "biggm", "Biggm"
+    ]
+  },
+  "asciimath": {
+    "letters": {
+      "alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsi": "ε", "epsilon": "ε", "varepsilon": "ɛ",
+      "zeta": "ζ", "eta": "η", "theta": "θ", "vartheta": "ϑ", "iota": "ι", "kappa": "κ", "lambda": "λ", "mu": "μ",
+      "nu": "ν", "xi": "ξ", "pi": "π", "rho": "ρ", "sigma": "σ", "tau": "τ", "upsilon": "υ", "phi": "ϕ",
+      "varphi": "φ", "chi": "χ", "psi": "ψ", "omega": "ω", "del": "∂", "partial": "∂"
+    },
+    "symbols": {
+      "Gamma": "Γ", "Delta": "Δ", "Theta": "Θ", "Lambda": "Λ", "Xi": "Ξ", "Pi": "Π", "Sigma": "Σ", "Phi": "Φ",
+      "Psi": "Ψ", "Omega": "Ω", "oo": "∞", "infty": "∞", "grad": "∇", "nabla": "∇", "O/": "∅", "emptyset": "∅",
+      "aleph": "ℵ", "/_": "∠", "angle": "∠", "/_\\": "△", "triangle": "△", "'": "′", "prime": "′", "TT": "⊤",
+      "top": "⊤", "_|_": "⊥", "bot": "⊥", "AA": "∀", "forall": "∀", "EE": "∃", "exists": "∃", "not": "¬", "neg": "¬",
+      "CC": "ℂ", "NN": "ℕ", "QQ": "ℚ", "RR": "ℝ", "ZZ": "ℤ", "...": "…", "ldots": "…", "cdots": "⋯", "vdots": "⋮",
+      "ddots": "⋱", "diamond": "⋄", "square": "□", ":.": "∴", "therefore": "∴", ":'": "∵", "because": "∵"
+    },
+    "operators": {
+      "*": "⋅", "cdot": "⋅", "**": "∗", "ast": "∗", "***": "⋆", "star": "⋆", "//": "/", "\\\\": "\\",
+      "backslash": "\\", "setminus": "\\", "xx": "×", "times": "×", "|><": "⋉", "ltimes": "⋉", "><|": "⋊",
+      "rtimes": "⋊", "|><|": "⋈", "bowtie": "⋈", "-:": "÷", "div": "÷", "divide": "÷", "@": "∘", "circ": "∘",
+      "o+": "⊕", "oplus": "⊕", "ox": "⊗", "otimes": "⊗", "o.": "⊙", "odot": "⊙", "^^": "∧", "wedge": "∧", "vv": "∨",
+      "vee": "∨", "nn": "∩", "cap": "∩", "uu": "∪", "cup": "∪", "!=": "≠", "ne": "≠", ":=": "≔", "<": "<", "lt": "<",
+      "<=": "≤", "le": "≤", "lt=": "≤", "leq": "≤", ">": ">", "gt": ">", ">=": "≥", "ge": "≥", "gt=": "≥", "geq": "≥",
+      "mlt": "≪", "ll": "≪", "mgt": "≫", "gg": "≫", "-<": "≺", "prec": "≺", ">-": "≻", "succ": "≻", "-<=": "⪯",
+      "preceq": "⪯", ">-=": "⪰", "succeq": "⪰", "in": "∈", "!in": "∉", "notin": "∉", "sub": "⊂", "subset": "⊂",
+      "sup": "⊃", "supset": "⊃", "sube": "⊆", "subseteq": "⊆", "supe": "⊇", "supseteq": "⊇", "-=": "≡", "equiv": "≡",
+      "~=": "≅", "cong": "≅", "~~": "≈", "approx": "≈", "~": "∼", "sim": "∼", "prop": "∝", "propto": "∝", "=>": "⇒",
+      "implies": "⇒", "<=>": "⇔", "iff": "⇔", "|--": "⊢", "vdash": "⊢", "|==": "⊨", "models": "⊨", "+-": "±",
+      "pm": "±", "-+": "∓", "mp": "∓", "uarr": "↑", "uparrow": "↑", "darr": "↓", "downarrow": "↓", "rarr": "→",
+      "rightarrow": "→", "->": "→", "to": "→", ">->": "↣", "->>": "↠", ">->>": "⤖", "|->": "↦", "mapsto": "↦",
+      "larr": "←", "leftarrow": "←", "harr": "↔", "leftrightarrow": "↔", "rArr": "⇒", "Rightarrow": "⇒", "lArr": "⇐",
+      "Leftarrow": "⇐", "hArr": "⇔", "Leftrightarrow": "⇔", "-": "−"
+    },
+    "large": {
+      "sum": "∑", "prod": "∏", "^^^": "⋀", "bigwedge": "⋀", "vvv": "⋁", "bigvee": "⋁", "nnn": "⋂", "bigcap": "⋂",
+      "uuu": "⋃", "bigcup": "⋃"
+    },
+    "integrals": {"int": "∫", "oint": "∮"},
+    "words": ["if", "and", "or"],
+    "functions": [
+      "sin", "cos", "tan", "sinh", "cosh", "tanh", "cot", "sec", "csc", "arcsin", "arccos", "arctan", "coth", "sech",
+      "csch", "exp", "log", "ln", "det", "dim", "gcd", "lcm", "Sin", "Cos", "Tan", "Arcsin", "Arccos", "Arctan",
+      "Sinh", "Cosh", "Tanh", "Cot", "Sec", "Csc", "Log", "Ln", "mod"
+    ],
+    "limits": {"lim": "lim", "Lim": "Lim", "min": "min", "max": "max", "lub": "lub", "glb": "glb"},
+    "left": {"(": "(", "[": "[", "{": "{", "(:": "⟨", "<<": "⟨", "langle": "⟨", "{:": ""},
+    "right": {")": ")", "]": "]", "}": "}", ":)": "⟩", ">>": "⟩", "rangle": "⟩", ":}": ""},
+    "around": {"abs": "||", "norm": "‖‖", "floor": "⌊⌋", "ceil": "⌈⌉"},
+    "accents": {
+      "hat": "̂", "bar": "‾", "overline": "‾", "vec": "⃗", "dot": "̇", "ddot": "̈", "tilde": "̃", "overarc": "⏜",
+      "overparen": "⏜", "obrace": "⏞", "overbrace": "⏞"
+    },
+    "under": {"ul": "_", "underline": "_", "ubrace": "⏟", "underbrace": "⏟"},
+    "alphabets": {
+      "bb": "bold", "mathbf": "bold", "sf": "sans-serif", "mathsf": "sans-serif", "bbb": "double-struck",
+      "mathbb": "double-struck", "cc": "script", "mathcal": "script", "tt": "monospace", "mathtt": "monospace",
+      "fr": "fraktur", "mathfrak": "fraktur"
+    },
+    "spaces": {"quad": "1em", "qquad": "2em", "\\ ": "0.25em"},
+    "others": ["sqrt", "cancel", "text", "mbox", "frac", "root", "stackrel", "overset", "underset", "color"]
+  }
+}

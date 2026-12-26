@@ -6,6 +6,7 @@ from dataclasses import replace
 from typing import List, Mapping, Optional, Tuple
 
 from ..data.shapes import shape_size, style_number
+from ..formula.size import measure
 from ..model.intermediate import Label, TextParagraph
 from ..stencil.basic import label_insets
 
@@ -78,12 +79,19 @@ def _estimate_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
     """The size (px) of a text that does not wrap, rather too large than too small."""
     widths, height = [0.0], 0.0
     for paragraph in paragraphs:
-        sizes = [run.font_size or 12.0 for run in paragraph.runs]
-        # Chinese and Japanese characters are as wide as they are high
-        widths.append(paragraph.indent + sum(
-            size * (1.0 if char > "\u2e7f" else 0.6) for run, size in zip(paragraph.runs, sizes) for char in run.text
-        ))
-        height += max(sizes, default=12.0) * 1.2 * paragraph.line_spacing
+        width, line_height = paragraph.indent, 0.0 if paragraph.runs else 12.0
+        for run in paragraph.runs:
+            size = run.font_size or 12.0
+            if run.formula:
+                formula_width, formula_height = measure(run.formula)
+                width += formula_width * size
+                line_height = max(line_height, formula_height / 1.2 * size)
+            else:
+                # Chinese and Japanese characters are as wide as they are high
+                width += sum(size * (1.0 if char > "\u2e7f" else 0.6) for char in run.text)
+                line_height = max(line_height, size)
+        widths.append(width)
+        height += line_height * 1.2 * paragraph.line_spacing
     return max(widths) + 4.0, height
 
 

@@ -26,6 +26,7 @@ export class TextRun {
   link: string | null = null;
   background: string | null = null;
   letter_spacing = 0; // px
+  formula: string | null = null; // In MathML. The text is its source
 }
 
 export type BulletStyle =

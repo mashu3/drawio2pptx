@@ -35,7 +35,17 @@
           "h": 80.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "$$x^2 + y^2$$", "font_family": "Helvetica"}]}],
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$x^2 + y^2$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></math>"
+                  }
+                ]
+              }
+            ],
             "w": 130.0,
             "h": 80.0,
             "insets": [2.0, 0.0, 2.0, 0.0],
@@ -51,7 +61,18 @@
           "h": 80.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "Area \\(\\pi r^2\\)", "font_family": "Helvetica"}]}],
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "Area ", "font_family": "Helvetica"},
+                  {
+                    "text": "\\(\\pi r^2\\)",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math>"
+                  }
+                ]
+              }
+            ],
             "w": 130.0,
             "h": 80.0,
             "insets": [2.0, 0.0, 2.0, 0.0],
@@ -67,7 +88,17 @@
           "h": 80.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "`sqrt(x)`", "font_family": "Helvetica"}]}],
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`sqrt(x)`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><msqrt><mi>x</mi></msqrt></math>"
+                  }
+                ]
+              }
+            ],
             "w": 130.0,
             "h": 80.0,
             "insets": [2.0, 0.0, 2.0, 0.0],

@@ -1,0 +1,818 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "v0",
+          "x": 20.0,
+          "y": 20.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`x_1^2 + alpha/beta`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><mfrac><mi>α</mi><mi>β</mi></mfrac></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v1",
+          "x": 180.0,
+          "y": 20.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`int_0^1 f(x)dx`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mi>f</mi><mrow><mo fence=\"true\">(</mo><mi>x</mi><mo fence=\"true\">)</mo></mrow></mrow><mi>d</mi><mi>x</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v2",
+          "x": 340.0,
+          "y": 20.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`[[a,b],[c,d]]`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mo fence=\"true\">[</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo fence=\"true\">]</mo></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v3",
+          "x": 500.0,
+          "y": 20.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`{(x,if x>0),(-x,otherwise):}`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mo fence=\"true\">{</mo><mtable columnalign=\"left\"><mtr><mtd><mi>x</mi></mtd><mtd><mrow><mtext> if </mtext><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd><mrow><mo>−</mo><mi>x</mi></mrow></mtd><mtd><mrow><mi>o</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>r</mi><mi>w</mi><mi>i</mi><mi>s</mi><mi>e</mi></mrow></mtd></mtr></mtable><mo fence=\"true\"/></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v4",
+          "x": 660.0,
+          "y": 20.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`hat x + vec v + bar(ab) + ul(x)`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mover accent=\"true\"><mi>x</mi><mo>̂</mo></mover><mo>+</mo><mover accent=\"true\"><mi>v</mi><mo>⃗</mo></mover><mo>+</mo><mover accent=\"true\"><mrow><mi>a</mi><mi>b</mi></mrow><mo>‾</mo></mover><mo>+</mo><munder accentunder=\"true\"><mi>x</mi><mo>_</mo></munder></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v5",
+          "x": 20.0,
+          "y": 110.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`root(3)(x) + abs(x) + norm(v)`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mroot><mi>x</mi><mn>3</mn></mroot><mo>+</mo><mrow><mo fence=\"true\">|</mo><mi>x</mi><mo fence=\"true\">|</mo></mrow><mo>+</mo><mrow><mo fence=\"true\">‖</mo><mi>v</mi><mo fence=\"true\">‖</mo></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v6",
+          "x": 180.0,
+          "y": 110.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`\"text here\" x`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mtext>text here</mtext><mi>x</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v7",
+          "x": 340.0,
+          "y": 110.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`sin x + log_2 n + lim_(x->0) f(x)`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mrow><mi>sin</mi><mo>⁡</mo><mi>x</mi></mrow><mo>+</mo><mrow><msub><mi>log</mi><mn>2</mn></msub><mo>⁡</mo><mi>n</mi></mrow><mo>+</mo><mrow><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mo>⁡</mo><mrow><mi>f</mi><mrow><mo fence=\"true\">(</mo><mi>x</mi><mo fence=\"true\">)</mo></mrow></mrow></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v8",
+          "x": 500.0,
+          "y": 110.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`AA x in RR, x>=0 => sqrt x != -1`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mi mathvariant=\"normal\">∀</mi><mi>x</mi><mo>∈</mo><mi mathvariant=\"normal\">ℝ</mi><mo>,</mo><mi>x</mi><mo>≥</mo><mn>0</mn><mo>⇒</mo><msqrt><mi>x</mi></msqrt><mo>≠</mo><mo>−</mo><mn>1</mn></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v9",
+          "x": 660.0,
+          "y": 110.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`(a+b)/(c+d) * e^(i pi)`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>c</mi><mo>+</mo><mi>d</mi></mrow></mfrac><mo>⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v10",
+          "x": 20.0,
+          "y": 200.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`bb(x) + bbb(R) + cc(L) + fr(g)`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mi mathvariant=\"bold\">x</mi><mo>+</mo><mi mathvariant=\"double-struck\">R</mi><mo>+</mo><mi mathvariant=\"script\">L</mi><mo>+</mo><mi mathvariant=\"fraktur\">g</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v11",
+          "x": 180.0,
+          "y": 200.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`x xx y -: z oo`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mi>x</mi><mo>×</mo><mi>y</mi><mo>÷</mo><mi>z</mi><mi mathvariant=\"normal\">∞</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v12",
+          "x": 340.0,
+          "y": 200.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`ab + abc/2`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mi>a</mi><mi>b</mi><mo>+</mo><mi>a</mi><mi>b</mi><mfrac><mi>c</mi><mn>2</mn></mfrac></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v13",
+          "x": 500.0,
+          "y": 200.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`f(x)/g(x)`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mfrac><mrow><mi>f</mi><mrow><mo fence=\"true\">(</mo><mi>x</mi><mo fence=\"true\">)</mo></mrow></mrow><mrow><mi>g</mi><mrow><mo fence=\"true\">(</mo><mi>x</mi><mo fence=\"true\">)</mo></mrow></mrow></mfrac></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v14",
+          "x": 660.0,
+          "y": 200.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`sum_(k=0)^oo 1/k!`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi mathvariant=\"normal\">∞</mi></munderover><mfrac><mn>1</mn><mi>k</mi></mfrac><mo>!</mo></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v15",
+          "x": 20.0,
+          "y": 290.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`(a,b]`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mo fence=\"true\">(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><mo fence=\"true\">]</mo></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v16",
+          "x": 180.0,
+          "y": 290.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`3.14 xy2`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mn>3.14</mn><mi>x</mi><mi>y</mi><mn>2</mn></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v17",
+          "x": 340.0,
+          "y": 290.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`x^-1`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><msup><mi>x</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v18",
+          "x": 500.0,
+          "y": 290.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`color(red)(x)`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mstyle mathcolor=\"#FF0000\"><mi>x</mi></mstyle></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v19",
+          "x": 660.0,
+          "y": 290.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`ubrace(a+b)_(n)`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><munder><munder accentunder=\"true\"><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mo>⏟</mo></munder><mi>n</mi></munder></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v20",
+          "x": 20.0,
+          "y": 380.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`norm([[a],[b]]) + {a} + [x`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mrow><mo fence=\"true\">‖</mo><mrow><mo fence=\"true\">[</mo><mtable><mtr><mtd><mi>a</mi></mtd></mtr><mtr><mtd><mi>b</mi></mtd></mtr></mtable><mo fence=\"true\">]</mo></mrow><mo fence=\"true\">‖</mo></mrow><mo>+</mo><mrow><mo fence=\"true\">{</mo><mi>a</mi><mo fence=\"true\">}</mo></mrow><mo>+</mo><mrow><mo>[</mo><mi>x</mi></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v21",
+          "x": 180.0,
+          "y": 380.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`|a| + a|b + |x`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mrow><mo fence=\"true\">|</mo><mi>a</mi><mo fence=\"true\">|</mo></mrow><mo>+</mo><mi>a</mi><mrow><mo fence=\"true\">|</mo><mrow><mi>b</mi><mo>+</mo></mrow><mo fence=\"true\">|</mo></mrow><mi>x</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v22",
+          "x": 340.0,
+          "y": 380.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`obrace(x+y)^n + ul(ab) + cancel(x)`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mover><mover accent=\"true\"><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mo>⏞</mo></mover><mi>n</mi></mover><mo>+</mo><munder accentunder=\"true\"><mrow><mi>a</mi><mi>b</mi></mrow><mo>_</mo></munder><mo>+</mo><menclose notation=\"updiagonalstrike\"><mi>x</mi></menclose></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v23",
+          "x": 500.0,
+          "y": 380.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`stackrel(!)(=) underset(x)(y) frac(a)(b)`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mover><mo>=</mo><mo>!</mo></mover><munder><mi>y</mi><mi>x</mi></munder><mfrac><mi>a</mi><mi>b</mi></mfrac></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v24",
+          "x": 660.0,
+          "y": 380.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`sin^2 x + tan(x)/2 + max_(i) a_i + ln`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mrow><msup><mi>sin</mi><mn>2</mn></msup><mo>⁡</mo><mi>x</mi></mrow><mo>+</mo><mfrac><mrow><mi>tan</mi><mrow><mo fence=\"true\">(</mo><mi>x</mi><mo fence=\"true\">)</mo></mrow></mrow><mn>2</mn></mfrac><mo>+</mo><mrow><munder><mi>max</mi><mi>i</mi></munder><mo>⁡</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><mo>+</mo><mi>ln</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v25",
+          "x": 20.0,
+          "y": 470.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`a) b] + (:x,y:) + floor(x)`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mi>a</mi><mo>)</mo><mi>b</mi><mo>]</mo><mo>+</mo><mrow><mo fence=\"true\">⟨</mo><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><mo fence=\"true\">⟩</mo></mrow><mo>+</mo><mrow><mo fence=\"true\">⌊</mo><mi>x</mi><mo fence=\"true\">⌋</mo></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v26",
+          "x": 180.0,
+          "y": 470.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`dot x + ddot x + tilde x + bb\"A\"`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mover accent=\"true\"><mi>x</mi><mo>̇</mo></mover><mo>+</mo><mover accent=\"true\"><mi>x</mi><mo>̈</mo></mover><mo>+</mo><mover accent=\"true\"><mi>x</mi><mo>̃</mo></mover><mo>+</mo><mtext mathvariant=\"bold\">A</mtext></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v27",
+          "x": 340.0,
+          "y": 470.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`x_(ij)^2/y^3 + f x`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mfrac><msubsup><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup><msup><mi>y</mi><mn>3</mn></msup></mfrac><mo>+</mo><mi>f</mi><mi>x</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v28",
+          "x": 500.0,
+          "y": 470.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`text(speed) = 3 text(km)/text(h)`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mtext>speed</mtext><mo>=</mo><mn>3</mn><mfrac><mtext>km</mtext><mtext>h</mtext></mfrac></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v29",
+          "x": 660.0,
+          "y": 470.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`prod_i a_i + oint x + uuu_i A_i`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><munder><mo>∏</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><mo>∮</mo><mi>x</mi><mo>+</mo><munder><mo>⋃</mo><mi>i</mi></munder><msub><mi>A</mi><mi>i</mi></msub></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v30",
+          "x": 20.0,
+          "y": 560.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`日本 + é + x\\ y quad z`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mtext>日</mtext><mtext>本</mtext><mo>+</mo><mi>é</mi><mo>+</mo><mi>x</mi><mspace width=\"0.25em\"/><mi>y</mi><mspace width=\"1em\"/><mi>z</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v31",
+          "x": 180.0,
+          "y": 560.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "`(a, b), (c, d) if x and y`",
+                    "font_family": "Helvetica",
+                    "formula": "<math><mrow><mrow><mo fence=\"true\">(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><mo fence=\"true\">)</mo></mrow><mo>,</mo><mrow><mo fence=\"true\">(</mo><mrow><mi>c</mi><mo>,</mo><mi>d</mi></mrow><mo fence=\"true\">)</mo></mrow><mtext> if </mtext><mi>x</mi><mtext> and </mtext><mi>y</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        }
+      ]
+    }
+  ]
+}

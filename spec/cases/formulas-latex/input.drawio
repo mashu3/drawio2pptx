@@ -1,0 +1,142 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100" math="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v0" value="$$\begin{aligned}a&amp;amp;=b+c\\&amp;amp;=d\end{aligned}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v1" value="$$f=\begin{cases}1&amp;amp;x&gt;0\\0&amp;amp;\text{else}\end{cases}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="20" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="$$\left(\frac{a}{b}\right)^2 \left.x\right|_0$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="20" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="$$\hat{x}\vec{v}\overline{ab}\underbrace{x+y}_{n}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="20" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="$$\sqrt[3]{x} \binom{n}{k} \mathbb{R}\mathbf{x}\mathcal{L}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="20" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="$$f'(x) \lim_{x\to 0}\sin x \; \ln x$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="110" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="$$\xrightarrow{abc} \overset{!}{=} \boxed{x}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="110" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="$$a\\b$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="110" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="$$\alpha\Gamma\varepsilon\partial\nabla\infty\leq$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="110" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="$$\int_a^b \oint \iint \prod_{i}^{n}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="110" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="$$\color{red}{x}y \textcolor{blue}{z}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="200" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value="$$\mathrm{d}x \operatorname{rank}A \text{a b}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="200" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value="$$x_i^2 {}_a b \not= c \neq$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="200" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v13" value="$$\tfrac12 \dfrac{1}{2} \cfrac{1}{x}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="200" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v14" value="$$1,000 \% \{a\} \| $$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="200" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v15" value="$$\begin{array}{lr}a&amp;amp;bbb\\ccc&amp;amp;d\end{array}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="290" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v16" value="$$\begin{array}{l|c}a&amp;amp;bbb\\ccc&amp;amp;d\end{array}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="290" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v17" value="$$\begin{align}x&amp;amp;=1&amp;amp;y&amp;amp;=2\\xx&amp;amp;=11&amp;amp;yy&amp;amp;=22\end{align}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="290" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v18" value="$$\begin{eqnarray}x&amp;amp;=&amp;amp;1\\xx&amp;amp;=&amp;amp;11\end{eqnarray}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="290" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v19" value="$$\text{a }\textbf{bold}\textit{it}\textsf{sans} \mathsf{Ab}\mathtt{x1}\mathfrak{g}\boldsymbol{\alpha x}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="290" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v20" value="$$\xleftarrow[below]{} \xrightarrow[b]{above}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="380" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v21" value="$$\overbrace{a+b}^{n}\overrightarrow{AB}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="380" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v22" value="$$\sum_{\substack{i&amp;lt;n\\j&amp;lt;m}} a_{ij}(x+y)+c$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="380" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v23" value="$$P\left(A\middle|B\right)=\frac{P(B|A)}{P(B)}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="380" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v24" value="$$a \equiv b \pmod{n}, a \bmod n$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="380" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v25" value="$$\cancel{xyz}\phantom{xx}y \; {n \over k}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="470" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v26" value="$$\iiint_V \nabla\cdot\mathbf{F}\,dV$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="470" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v27" value="$$E=mc^2$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="470" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v28" value="$$\hat{H}\psi=i\hbar\frac{\partial}{\partial t}\psi$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="470" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v29" value="$$\arg\max_x f, \lim\limits_{x} \min$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="470" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v30" value="$$x \in \{1,\dots,n\}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="560" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v31" value="\(\sum_{i=1}^n i\) \(\lim_{x\to0}\frac{1}{x}\)" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="560" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v32" value="$$\begin{pmatrix}a&amp;amp;b\\c&amp;amp;d\end{pmatrix}\begin{vmatrix}a\\b\end{vmatrix}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="560" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v33" value="$$\begin{gather}a=b\\c\end{gather}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="560" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v34" value="$$\bar{x}\tilde{x}\dot{x}\ddot{x}\check{x}\widehat{xy}\underline{x}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="560" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v35" value="$$f''^2 {\bf ab} {n \choose k} \not\in \quad x\!y$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="650" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v36" value="$$x % comment&#10; + y\label{a}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="650" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v37" value="$$\left\langle a \right\rangle \left\lfloor b \right\rfloor \bigl( c \bigr)$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="650" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v38" value="$$\bigcup_{i} A_i \cup \int\limits_0^1 x\,dx = 1$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="650" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v39" value="$$\text{if $x_1$ is 5\%}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="650" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v40" value="$$\sqrt{\frac{\sum x^2}{n}} ~ x^12 .5$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="740" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v41" value="$$\mathop{A}_{x} \operatorname*{argmax}_{x} f(x)$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="740" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v42" value="$$\begin{cases}a&amp;amp;b\\c\end{cases}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="740" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v43" value="$$\begin{rcases}a\end{rcases} \xcancel{x} \bcancel{y}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="740" width="150" height="80" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

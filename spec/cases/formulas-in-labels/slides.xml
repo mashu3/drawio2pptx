@@ -1,0 +1,5218 @@
+<slides xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" width="8096250" height="10477500">
+  <slide name="Page-1">
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="2" name="drawio2pptx:shape:v0"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="190500" y="190500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>Area </a:t>
+          </a:r>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>π</m:t>
+                  </m:r>
+                  <m:sSup>
+                    <m:sSupPr>
+                      <m:ctrlPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                      </m:ctrlPr>
+                    </m:sSupPr>
+                    <m:e>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>r</m:t>
+                      </m:r>
+                    </m:e>
+                    <m:sup>
+                      <m:r>
+                        <m:rPr>
+                          <m:sty m:val="p"/>
+                        </m:rPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>2</m:t>
+                      </m:r>
+                    </m:sup>
+                  </m:sSup>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(\pi r^2\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t> here</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="3" name="drawio2pptx:shape:v1"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1714500" y="190500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>one $x^2$ two</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="4" name="drawio2pptx:shape:v2"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="3238500" y="190500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:f>
+                      <m:fPr>
+                        <m:ctrlPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:fPr>
+                      <m:num>
+                        <m:r>
+                          <a:rPr sz="900" b="0" i="1">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>a</m:t>
+                        </m:r>
+                      </m:num>
+                      <m:den>
+                        <m:r>
+                          <a:rPr sz="900" b="0" i="1">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>b</m:t>
+                        </m:r>
+                      </m:den>
+                    </m:f>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\[\frac{a}{b}\]</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="5" name="drawio2pptx:shape:v3"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="4762500" y="190500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>Text </a:t>
+          </a:r>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:nary>
+                      <m:naryPr>
+                        <m:chr m:val="∑"/>
+                        <m:limLoc m:val="undOvr"/>
+                        <m:subHide m:val="0"/>
+                        <m:supHide m:val="0"/>
+                        <m:ctrlPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:naryPr>
+                      <m:sub>
+                        <m:r>
+                          <a:rPr sz="900" b="0" i="1">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>i</m:t>
+                        </m:r>
+                        <m:r>
+                          <m:rPr>
+                            <m:sty m:val="p"/>
+                          </m:rPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>=1</m:t>
+                        </m:r>
+                      </m:sub>
+                      <m:sup>
+                        <m:r>
+                          <a:rPr sz="900" b="0" i="1">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>n</m:t>
+                        </m:r>
+                      </m:sup>
+                      <m:e>
+                        <m:r>
+                          <a:rPr sz="900" b="0" i="1">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>i</m:t>
+                        </m:r>
+                      </m:e>
+                    </m:nary>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$\sum_{i=1}^n i$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t> after</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="6" name="drawio2pptx:shape:v4"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="6286500" y="190500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="1" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>Bold</a:t>
+          </a:r>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>x</m:t>
+                    </m:r>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$x$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>end</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="7" name="drawio2pptx:shape:v5"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="190500" y="952500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>a</m:t>
+                    </m:r>
+                    <m:r>
+                      <m:rPr>
+                        <m:sty m:val="p"/>
+                      </m:rPr>
+                      <a:rPr sz="900" b="0" i="0">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>=</m:t>
+                    </m:r>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>b</m:t>
+                    </m:r>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\begin{equation}a=b\end{equation}</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="8" name="drawio2pptx:shape:v6"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1714500" y="952500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:nary>
+                    <m:naryPr>
+                      <m:chr m:val="∑"/>
+                      <m:limLoc m:val="subSup"/>
+                      <m:subHide m:val="0"/>
+                      <m:supHide m:val="0"/>
+                      <m:ctrlPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                      </m:ctrlPr>
+                    </m:naryPr>
+                    <m:sub>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>i</m:t>
+                      </m:r>
+                      <m:r>
+                        <m:rPr>
+                          <m:sty m:val="p"/>
+                        </m:rPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>=1</m:t>
+                      </m:r>
+                    </m:sub>
+                    <m:sup>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>n</m:t>
+                      </m:r>
+                    </m:sup>
+                    <m:e>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>i</m:t>
+                      </m:r>
+                    </m:e>
+                  </m:nary>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(\sum_{i=1}^n i\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="9" name="drawio2pptx:shape:v7"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="3238500" y="952500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:nary>
+                    <m:naryPr>
+                      <m:chr m:val="∑"/>
+                      <m:limLoc m:val="undOvr"/>
+                      <m:subHide m:val="0"/>
+                      <m:supHide m:val="0"/>
+                      <m:ctrlPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                      </m:ctrlPr>
+                    </m:naryPr>
+                    <m:sub>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>i</m:t>
+                      </m:r>
+                      <m:r>
+                        <m:rPr>
+                          <m:sty m:val="p"/>
+                        </m:rPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>=1</m:t>
+                      </m:r>
+                    </m:sub>
+                    <m:sup>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>n</m:t>
+                      </m:r>
+                    </m:sup>
+                    <m:e>
+                      <m:sSup>
+                        <m:sSupPr>
+                          <m:ctrlPr>
+                            <a:rPr sz="900" b="0" i="0">
+                              <a:solidFill>
+                                <a:srgbClr val="000000"/>
+                              </a:solidFill>
+                              <a:latin typeface="Cambria Math"/>
+                            </a:rPr>
+                          </m:ctrlPr>
+                        </m:sSupPr>
+                        <m:e>
+                          <m:r>
+                            <a:rPr sz="900" b="0" i="1">
+                              <a:solidFill>
+                                <a:srgbClr val="000000"/>
+                              </a:solidFill>
+                              <a:latin typeface="Cambria Math"/>
+                            </a:rPr>
+                            <m:t>i</m:t>
+                          </m:r>
+                        </m:e>
+                        <m:sup>
+                          <m:r>
+                            <m:rPr>
+                              <m:sty m:val="p"/>
+                            </m:rPr>
+                            <a:rPr sz="900" b="0" i="0">
+                              <a:solidFill>
+                                <a:srgbClr val="000000"/>
+                              </a:solidFill>
+                              <a:latin typeface="Cambria Math"/>
+                            </a:rPr>
+                            <m:t>3</m:t>
+                          </m:r>
+                        </m:sup>
+                      </m:sSup>
+                    </m:e>
+                  </m:nary>
+                  <m:r>
+                    <m:rPr>
+                      <m:sty m:val="p"/>
+                    </m:rPr>
+                    <a:rPr sz="900" b="0" i="0">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>=</m:t>
+                  </m:r>
+                  <m:sSup>
+                    <m:sSupPr>
+                      <m:ctrlPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                      </m:ctrlPr>
+                    </m:sSupPr>
+                    <m:e>
+                      <m:d>
+                        <m:dPr>
+                          <m:begChr m:val="("/>
+                          <m:endChr m:val=")"/>
+                          <m:ctrlPr>
+                            <a:rPr sz="900" b="0" i="0">
+                              <a:solidFill>
+                                <a:srgbClr val="000000"/>
+                              </a:solidFill>
+                              <a:latin typeface="Cambria Math"/>
+                            </a:rPr>
+                          </m:ctrlPr>
+                        </m:dPr>
+                        <m:e>
+                          <m:f>
+                            <m:fPr>
+                              <m:ctrlPr>
+                                <a:rPr sz="900" b="0" i="0">
+                                  <a:solidFill>
+                                    <a:srgbClr val="000000"/>
+                                  </a:solidFill>
+                                  <a:latin typeface="Cambria Math"/>
+                                </a:rPr>
+                              </m:ctrlPr>
+                            </m:fPr>
+                            <m:num>
+                              <m:r>
+                                <a:rPr sz="900" b="0" i="1">
+                                  <a:solidFill>
+                                    <a:srgbClr val="000000"/>
+                                  </a:solidFill>
+                                  <a:latin typeface="Cambria Math"/>
+                                </a:rPr>
+                                <m:t>n</m:t>
+                              </m:r>
+                              <m:d>
+                                <m:dPr>
+                                  <m:begChr m:val="("/>
+                                  <m:endChr m:val=")"/>
+                                  <m:ctrlPr>
+                                    <a:rPr sz="900" b="0" i="0">
+                                      <a:solidFill>
+                                        <a:srgbClr val="000000"/>
+                                      </a:solidFill>
+                                      <a:latin typeface="Cambria Math"/>
+                                    </a:rPr>
+                                  </m:ctrlPr>
+                                </m:dPr>
+                                <m:e>
+                                  <m:r>
+                                    <a:rPr sz="900" b="0" i="1">
+                                      <a:solidFill>
+                                        <a:srgbClr val="000000"/>
+                                      </a:solidFill>
+                                      <a:latin typeface="Cambria Math"/>
+                                    </a:rPr>
+                                    <m:t>n</m:t>
+                                  </m:r>
+                                  <m:r>
+                                    <m:rPr>
+                                      <m:sty m:val="p"/>
+                                    </m:rPr>
+                                    <a:rPr sz="900" b="0" i="0">
+                                      <a:solidFill>
+                                        <a:srgbClr val="000000"/>
+                                      </a:solidFill>
+                                      <a:latin typeface="Cambria Math"/>
+                                    </a:rPr>
+                                    <m:t>+1</m:t>
+                                  </m:r>
+                                </m:e>
+                              </m:d>
+                            </m:num>
+                            <m:den>
+                              <m:r>
+                                <m:rPr>
+                                  <m:sty m:val="p"/>
+                                </m:rPr>
+                                <a:rPr sz="900" b="0" i="0">
+                                  <a:solidFill>
+                                    <a:srgbClr val="000000"/>
+                                  </a:solidFill>
+                                  <a:latin typeface="Cambria Math"/>
+                                </a:rPr>
+                                <m:t>2</m:t>
+                              </m:r>
+                            </m:den>
+                          </m:f>
+                        </m:e>
+                      </m:d>
+                    </m:e>
+                    <m:sup>
+                      <m:r>
+                        <m:rPr>
+                          <m:sty m:val="p"/>
+                        </m:rPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>2</m:t>
+                      </m:r>
+                    </m:sup>
+                  </m:sSup>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>`sum_(i=1)^n i^3=((n(n+1))/2)^2`</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="10" name="drawio2pptx:shape:v8"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="4762500" y="952500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>$$\unknown{x}$$</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="11" name="drawio2pptx:shape:v9"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="6286500" y="952500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>$$\frac{a}{b$$</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="12" name="drawio2pptx:shape:v10"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="190500" y="1714500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>a</m:t>
+                    </m:r>
+                    <m:r>
+                      <m:rPr>
+                        <m:nor/>
+                      </m:rPr>
+                      <a:rPr sz="900" b="0" i="0">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t> if </m:t>
+                    </m:r>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>b</m:t>
+                    </m:r>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$a \text{ if } b$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="13" name="drawio2pptx:shape:v11"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1714500" y="1714500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="19050" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="l">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>left </a:t>
+          </a:r>
+        </a:p>
+        <a:p>
+          <a:pPr algn="l">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="left"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>x</m:t>
+                    </m:r>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$x$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="14" name="drawio2pptx:shape:v12"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="3238500" y="1714500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:f>
+                    <m:fPr>
+                      <m:ctrlPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                      </m:ctrlPr>
+                    </m:fPr>
+                    <m:num>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>a</m:t>
+                      </m:r>
+                    </m:num>
+                    <m:den>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>b</m:t>
+                      </m:r>
+                    </m:den>
+                  </m:f>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>`a/b`</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t> and </a:t>
+          </a:r>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>x</m:t>
+                  </m:r>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>`x`</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="15" name="drawio2pptx:shape:v13"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="4762500" y="1714500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>A</a:t>
+          </a:r>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>x</m:t>
+                  </m:r>
+                  <m:r>
+                    <m:rPr>
+                      <m:sty m:val="p"/>
+                    </m:rPr>
+                    <a:rPr sz="900" b="0" i="0">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>+</m:t>
+                  </m:r>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>y</m:t>
+                  </m:r>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(x
++y\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="16" name="drawio2pptx:shape:v14"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="6286500" y="1714500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>$$x$$</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="17" name="drawio2pptx:shape:v15"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="190500" y="2476500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>$$</a:t>
+          </a:r>
+          <a:r>
+            <a:rPr sz="900" b="1" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>x</a:t>
+          </a:r>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>+</a:t>
+          </a:r>
+          <a:r>
+            <a:rPr sz="900" b="0" i="1" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>y</a:t>
+          </a:r>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>$$</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="18" name="drawio2pptx:shape:v16"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1714500" y="2476500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>\(a &amp; b\)</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="19" name="drawio2pptx:shape:v17"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="3238500" y="2476500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:d>
+                      <m:dPr>
+                        <m:begChr m:val="("/>
+                        <m:endChr m:val=")"/>
+                        <m:ctrlPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:dPr>
+                      <m:e>
+                        <m:m>
+                          <m:mPr>
+                            <m:plcHide m:val="1"/>
+                            <m:mcs>
+                              <m:mc>
+                                <m:mcPr>
+                                  <m:count m:val="2"/>
+                                  <m:mcJc m:val="center"/>
+                                </m:mcPr>
+                              </m:mc>
+                            </m:mcs>
+                            <m:ctrlPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                            </m:ctrlPr>
+                          </m:mPr>
+                          <m:mr>
+                            <m:e>
+                              <m:r>
+                                <a:rPr sz="900" b="0" i="1">
+                                  <a:solidFill>
+                                    <a:srgbClr val="000000"/>
+                                  </a:solidFill>
+                                  <a:latin typeface="Cambria Math"/>
+                                </a:rPr>
+                                <m:t>a</m:t>
+                              </m:r>
+                            </m:e>
+                            <m:e>
+                              <m:r>
+                                <a:rPr sz="900" b="0" i="1">
+                                  <a:solidFill>
+                                    <a:srgbClr val="000000"/>
+                                  </a:solidFill>
+                                  <a:latin typeface="Cambria Math"/>
+                                </a:rPr>
+                                <m:t>b</m:t>
+                              </m:r>
+                            </m:e>
+                          </m:mr>
+                          <m:mr>
+                            <m:e>
+                              <m:r>
+                                <a:rPr sz="900" b="0" i="1">
+                                  <a:solidFill>
+                                    <a:srgbClr val="000000"/>
+                                  </a:solidFill>
+                                  <a:latin typeface="Cambria Math"/>
+                                </a:rPr>
+                                <m:t>c</m:t>
+                              </m:r>
+                            </m:e>
+                            <m:e>
+                              <m:r>
+                                <a:rPr sz="900" b="0" i="1">
+                                  <a:solidFill>
+                                    <a:srgbClr val="000000"/>
+                                  </a:solidFill>
+                                  <a:latin typeface="Cambria Math"/>
+                                </a:rPr>
+                                <m:t>d</m:t>
+                              </m:r>
+                            </m:e>
+                          </m:mr>
+                        </m:m>
+                      </m:e>
+                    </m:d>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="20" name="drawio2pptx:shape:v18"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="4762500" y="2476500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>x</m:t>
+                    </m:r>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$x$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>y</m:t>
+                    </m:r>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$y$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="21" name="drawio2pptx:shape:v19"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="6286500" y="2476500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>100</a:t>
+          </a:r>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>and</m:t>
+                    </m:r>
+                    <m:r>
+                      <m:rPr>
+                        <m:sty m:val="p"/>
+                      </m:rPr>
+                      <a:rPr sz="900" b="0" i="0">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>200</m:t>
+                    </m:r>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$ and 200$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="22" name="drawio2pptx:shape:v20"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="190500" y="3238500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>`not math</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="23" name="drawio2pptx:shape:v21"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1714500" y="3238500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>$$\ce{H2O}$$</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="24" name="drawio2pptx:shape:v22"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="3238500" y="3238500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="FF0000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>x</m:t>
+                    </m:r>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$\color{red}{x}$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="25" name="drawio2pptx:shape:lines"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="4762500" y="3238500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>1.</a:t>
+          </a:r>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>a</m:t>
+                  </m:r>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(a\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:f>
+                    <m:fPr>
+                      <m:ctrlPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                      </m:ctrlPr>
+                    </m:fPr>
+                    <m:num>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>a</m:t>
+                      </m:r>
+                    </m:num>
+                    <m:den>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>b</m:t>
+                      </m:r>
+                    </m:den>
+                  </m:f>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(\frac{a}{b}\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t> after</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="26" name="drawio2pptx:shape:list"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="6286500" y="3238500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr" marL="342900" indent="-171450">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+            <a:buFont typeface="Arial"/>
+            <a:buChar char="•"/>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>one </a:t>
+          </a:r>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr" marL="342900">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>x</m:t>
+                    </m:r>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$x$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr" marL="342900" indent="-171450">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+            <a:buFont typeface="Arial"/>
+            <a:buChar char="•"/>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>y</m:t>
+                  </m:r>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(y\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t> two</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="27" name="drawio2pptx:shape:japanese"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="190500" y="4000500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>日本語 </a:t>
+          </a:r>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>x</m:t>
+                  </m:r>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(x\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t> 数式 </a:t>
+          </a:r>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <m:rPr>
+                        <m:nor/>
+                      </m:rPr>
+                      <a:rPr sz="900" b="0" i="0">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>速度</m:t>
+                    </m:r>
+                    <m:r>
+                      <m:rPr>
+                        <m:sty m:val="p"/>
+                      </m:rPr>
+                      <a:rPr sz="900" b="0" i="0">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>=</m:t>
+                    </m:r>
+                    <m:f>
+                      <m:fPr>
+                        <m:ctrlPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:fPr>
+                      <m:num>
+                        <m:r>
+                          <m:rPr>
+                            <m:nor/>
+                          </m:rPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>距離</m:t>
+                        </m:r>
+                      </m:num>
+                      <m:den>
+                        <m:r>
+                          <m:rPr>
+                            <m:nor/>
+                          </m:rPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>時間</m:t>
+                        </m:r>
+                      </m:den>
+                    </m:f>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$\text{速度} = \frac{距離}{時間}$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="28" name="drawio2pptx:shape:top"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1714500" y="4000500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="t" wrap="none" tIns="66675" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>E</m:t>
+                    </m:r>
+                    <m:r>
+                      <m:rPr>
+                        <m:sty m:val="p"/>
+                      </m:rPr>
+                      <a:rPr sz="900" b="0" i="0">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>=</m:t>
+                    </m:r>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>m</m:t>
+                    </m:r>
+                    <m:sSup>
+                      <m:sSupPr>
+                        <m:ctrlPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:sSupPr>
+                      <m:e>
+                        <m:r>
+                          <a:rPr sz="900" b="0" i="1">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>c</m:t>
+                        </m:r>
+                      </m:e>
+                      <m:sup>
+                        <m:r>
+                          <m:rPr>
+                            <m:sty m:val="p"/>
+                          </m:rPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>2</m:t>
+                        </m:r>
+                      </m:sup>
+                    </m:sSup>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$E=mc^2$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="29" name="drawio2pptx:shape:entities"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="3238500" y="4000500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="b" wrap="square" tIns="19050" lIns="0" bIns="28575" rIns="19050"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="r">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>E</m:t>
+                  </m:r>
+                  <m:r>
+                    <m:rPr>
+                      <m:sty m:val="p"/>
+                    </m:rPr>
+                    <a:rPr sz="900" b="0" i="0">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>=</m:t>
+                  </m:r>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>m</m:t>
+                  </m:r>
+                  <m:sSup>
+                    <m:sSupPr>
+                      <m:ctrlPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                      </m:ctrlPr>
+                    </m:sSupPr>
+                    <m:e>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>c</m:t>
+                      </m:r>
+                    </m:e>
+                    <m:sup>
+                      <m:r>
+                        <m:rPr>
+                          <m:sty m:val="p"/>
+                        </m:rPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>2</m:t>
+                      </m:r>
+                    </m:sup>
+                  </m:sSup>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(E=mc^2\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t> &amp; </a:t>
+          </a:r>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>a</m:t>
+                  </m:r>
+                  <m:r>
+                    <m:rPr>
+                      <m:sty m:val="p"/>
+                    </m:rPr>
+                    <a:rPr sz="900" b="0" i="0">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>&lt;</m:t>
+                  </m:r>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>b</m:t>
+                  </m:r>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(a&lt;b\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="30" name="drawio2pptx:shape:upright"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="4762500" y="4000500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0" vert="vert270"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:f>
+                      <m:fPr>
+                        <m:ctrlPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:fPr>
+                      <m:num>
+                        <m:r>
+                          <a:rPr sz="900" b="0" i="1">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>x</m:t>
+                        </m:r>
+                      </m:num>
+                      <m:den>
+                        <m:r>
+                          <a:rPr sz="900" b="0" i="1">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>y</m:t>
+                        </m:r>
+                      </m:den>
+                    </m:f>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$\frac{x}{y}$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="31" name="drawio2pptx:shape:format"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="6286500" y="4000500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="1350" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="0000FF">
+                            <a:alpha val="50000"/>
+                          </a:srgbClr>
+                        </a:solidFill>
+                        <a:effectLst>
+                          <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+                            <a:srgbClr val="808080"/>
+                          </a:outerShdw>
+                        </a:effectLst>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>x</m:t>
+                    </m:r>
+                    <m:r>
+                      <m:rPr>
+                        <m:sty m:val="p"/>
+                      </m:rPr>
+                      <a:rPr sz="1350" b="0" i="0">
+                        <a:solidFill>
+                          <a:srgbClr val="0000FF">
+                            <a:alpha val="50000"/>
+                          </a:srgbClr>
+                        </a:solidFill>
+                        <a:effectLst>
+                          <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+                            <a:srgbClr val="808080"/>
+                          </a:outerShdw>
+                        </a:effectLst>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>∈{1,…,</m:t>
+                    </m:r>
+                    <m:r>
+                      <a:rPr sz="1350" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="0000FF">
+                            <a:alpha val="50000"/>
+                          </a:srgbClr>
+                        </a:solidFill>
+                        <a:effectLst>
+                          <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+                            <a:srgbClr val="808080"/>
+                          </a:outerShdw>
+                        </a:effectLst>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>n</m:t>
+                    </m:r>
+                    <m:r>
+                      <m:rPr>
+                        <m:sty m:val="p"/>
+                      </m:rPr>
+                      <a:rPr sz="1350" b="0" i="0">
+                        <a:solidFill>
+                          <a:srgbClr val="0000FF">
+                            <a:alpha val="50000"/>
+                          </a:srgbClr>
+                        </a:solidFill>
+                        <a:effectLst>
+                          <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+                            <a:srgbClr val="808080"/>
+                          </a:outerShdw>
+                        </a:effectLst>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>}</m:t>
+                    </m:r>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="1350" b="1" i="0" u="sng">
+                  <a:solidFill>
+                    <a:srgbClr val="0000FF">
+                      <a:alpha val="50000"/>
+                    </a:srgbClr>
+                  </a:solidFill>
+                  <a:effectLst>
+                    <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+                      <a:srgbClr val="808080"/>
+                    </a:outerShdw>
+                  </a:effectLst>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$x \in \{1,\dots,n\}$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="32" name="drawio2pptx:shape:plain"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="190500" y="4762500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>plain </a:t>
+          </a:r>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>x</m:t>
+                    </m:r>
+                    <m:r>
+                      <m:rPr>
+                        <m:sty m:val="p"/>
+                      </m:rPr>
+                      <a:rPr sz="900" b="0" i="0">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>+</m:t>
+                    </m:r>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>y</m:t>
+                    </m:r>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$x
++y$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t> </a:t>
+          </a:r>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>a</m:t>
+                  </m:r>
+                  <m:r>
+                    <m:rPr>
+                      <m:sty m:val="p"/>
+                    </m:rPr>
+                    <a:rPr sz="900" b="0" i="0">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>&lt;</m:t>
+                  </m:r>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>b</m:t>
+                  </m:r>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>`a&lt;b`</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="33" name="drawio2pptx:shape:border"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1714500" y="4762500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="34" name="drawio2pptx:shape-label:border"/>
+        <p:cNvSpPr txBox="1"/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="2366962" y="4958715"/>
+          <a:ext cx="123825" cy="274320"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="FF0000"/>
+          </a:solidFill>
+        </a:ln>
+      </p:spPr>
+      <p:txBody>
+        <a:bodyPr wrap="none" tIns="0" lIns="0" bIns="0" rIns="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:f>
+                    <m:fPr>
+                      <m:ctrlPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:highlight>
+                            <a:srgbClr val="FFFF00"/>
+                          </a:highlight>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                      </m:ctrlPr>
+                    </m:fPr>
+                    <m:num>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:highlight>
+                            <a:srgbClr val="FFFF00"/>
+                          </a:highlight>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>a</m:t>
+                      </m:r>
+                    </m:num>
+                    <m:den>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:highlight>
+                            <a:srgbClr val="FFFF00"/>
+                          </a:highlight>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>b</m:t>
+                      </m:r>
+                    </m:den>
+                  </m:f>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:highlight>
+                    <a:srgbClr val="FFFF00"/>
+                  </a:highlight>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(\frac{a}{b}\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="35" name="drawio2pptx:shape:other"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="3238500" y="4762500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>A </a:t>
+          </a:r>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>󰀁</a:t>
+          </a:r>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t> icon, 𝒙 and </a:t>
+          </a:r>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>𝒙</m:t>
+                  </m:r>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(𝒙\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="36" name="drawio2pptx:shape:mixed"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="4762500" y="4762500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="1" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>Bold </a:t>
+          </a:r>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>x</m:t>
+                  </m:r>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="1" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(x\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t> </a:t>
+          </a:r>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="FF0000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>y</m:t>
+                    </m:r>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="FF0000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$y$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>next</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="37" name="drawio2pptx:shape:beside"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="6286500" y="4762500"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="38" name="drawio2pptx:shape-label:beside"/>
+        <p:cNvSpPr txBox="1"/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="6286500" y="5429250"/>
+          <a:ext cx="1428750" cy="666750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+      <p:txBody>
+        <a:bodyPr wrap="none" tIns="66675" lIns="0" bIns="19050" rIns="0" anchor="t"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:r>
+                      <a:rPr sz="900" b="0" i="1">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>a</m:t>
+                    </m:r>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$a$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:graphicFrame>
+      <p:nvGraphicFramePr>
+        <p:cNvPr id="39" name="drawio2pptx:table:table"/>
+        <p:cNvGraphicFramePr>
+          <a:graphicFrameLocks noGrp="1"/>
+        </p:cNvGraphicFramePr>
+        <p:nvPr/>
+      </p:nvGraphicFramePr>
+      <p:xfrm>
+        <a:off x="190500" y="5334000"/>
+        <a:ext cx="2286000" cy="952500"/>
+      </p:xfrm>
+      <a:graphic>
+        <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table">
+          <a:tbl>
+            <a:tblPr/>
+            <a:tblGrid>
+              <a:gridCol w="1143000"/>
+              <a:gridCol w="1143000"/>
+            </a:tblGrid>
+            <a:tr h="952500">
+              <a:tc>
+                <a:txBody>
+                  <a:bodyPr/>
+                  <a:lstStyle/>
+                  <a:p>
+                    <a:pPr algn="ctr">
+                      <a:lnSpc>
+                        <a:spcPct val="100000"/>
+                      </a:lnSpc>
+                      <a:spcBef>
+                        <a:spcPts val="0"/>
+                      </a:spcBef>
+                      <a:spcAft>
+                        <a:spcPts val="0"/>
+                      </a:spcAft>
+                    </a:pPr>
+                    <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+                      <mc:Choice Requires="a14">
+                        <a14:m>
+                          <m:oMathPara>
+                            <m:oMathParaPr>
+                              <m:jc m:val="center"/>
+                            </m:oMathParaPr>
+                            <m:oMath>
+                              <m:f>
+                                <m:fPr>
+                                  <m:ctrlPr>
+                                    <a:rPr sz="900" b="0" i="0">
+                                      <a:solidFill>
+                                        <a:srgbClr val="000000"/>
+                                      </a:solidFill>
+                                      <a:latin typeface="Cambria Math"/>
+                                    </a:rPr>
+                                  </m:ctrlPr>
+                                </m:fPr>
+                                <m:num>
+                                  <m:r>
+                                    <a:rPr sz="900" b="0" i="1">
+                                      <a:solidFill>
+                                        <a:srgbClr val="000000"/>
+                                      </a:solidFill>
+                                      <a:latin typeface="Cambria Math"/>
+                                    </a:rPr>
+                                    <m:t>x</m:t>
+                                  </m:r>
+                                </m:num>
+                                <m:den>
+                                  <m:r>
+                                    <m:rPr>
+                                      <m:sty m:val="p"/>
+                                    </m:rPr>
+                                    <a:rPr sz="900" b="0" i="0">
+                                      <a:solidFill>
+                                        <a:srgbClr val="000000"/>
+                                      </a:solidFill>
+                                      <a:latin typeface="Cambria Math"/>
+                                    </a:rPr>
+                                    <m:t>2</m:t>
+                                  </m:r>
+                                </m:den>
+                              </m:f>
+                            </m:oMath>
+                          </m:oMathPara>
+                        </a14:m>
+                      </mc:Choice>
+                      <mc:Fallback>
+                        <a:r>
+                          <a:rPr sz="900" b="0" i="0" u="none">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Helvetica"/>
+                          </a:rPr>
+                          <a:t>$$\frac{x}{2}$$</a:t>
+                        </a:r>
+                      </mc:Fallback>
+                    </mc:AlternateContent>
+                  </a:p>
+                </a:txBody>
+                <a:tcPr marT="19050" marL="0" marB="19050" marR="0" anchor="ctr">
+                  <a:lnL w="9525">
+                    <a:solidFill>
+                      <a:srgbClr val="000000"/>
+                    </a:solidFill>
+                  </a:lnL>
+                  <a:lnR w="9525">
+                    <a:solidFill>
+                      <a:srgbClr val="000000"/>
+                    </a:solidFill>
+                  </a:lnR>
+                  <a:lnT w="9525">
+                    <a:solidFill>
+                      <a:srgbClr val="000000"/>
+                    </a:solidFill>
+                  </a:lnT>
+                  <a:lnB w="9525">
+                    <a:solidFill>
+                      <a:srgbClr val="000000"/>
+                    </a:solidFill>
+                  </a:lnB>
+                  <a:solidFill>
+                    <a:srgbClr val="FFFFFF"/>
+                  </a:solidFill>
+                </a:tcPr>
+              </a:tc>
+              <a:tc>
+                <a:txBody>
+                  <a:bodyPr/>
+                  <a:lstStyle/>
+                  <a:p>
+                    <a:pPr algn="ctr">
+                      <a:lnSpc>
+                        <a:spcPct val="100000"/>
+                      </a:lnSpc>
+                      <a:spcBef>
+                        <a:spcPts val="0"/>
+                      </a:spcBef>
+                      <a:spcAft>
+                        <a:spcPts val="0"/>
+                      </a:spcAft>
+                    </a:pPr>
+                    <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+                      <mc:Choice Requires="a14">
+                        <a14:m>
+                          <m:oMath>
+                            <m:sSup>
+                              <m:sSupPr>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:sSupPr>
+                              <m:e>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>x</m:t>
+                                </m:r>
+                              </m:e>
+                              <m:sup>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>2</m:t>
+                                </m:r>
+                              </m:sup>
+                            </m:sSup>
+                          </m:oMath>
+                        </a14:m>
+                      </mc:Choice>
+                      <mc:Fallback>
+                        <a:r>
+                          <a:rPr sz="900" b="0" i="0" u="none">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Helvetica"/>
+                          </a:rPr>
+                          <a:t>`x^2`</a:t>
+                        </a:r>
+                      </mc:Fallback>
+                    </mc:AlternateContent>
+                  </a:p>
+                </a:txBody>
+                <a:tcPr marT="19050" marL="0" marB="19050" marR="0" anchor="ctr">
+                  <a:lnL w="9525">
+                    <a:solidFill>
+                      <a:srgbClr val="000000"/>
+                    </a:solidFill>
+                  </a:lnL>
+                  <a:lnR w="9525">
+                    <a:solidFill>
+                      <a:srgbClr val="000000"/>
+                    </a:solidFill>
+                  </a:lnR>
+                  <a:lnT w="9525">
+                    <a:solidFill>
+                      <a:srgbClr val="000000"/>
+                    </a:solidFill>
+                  </a:lnT>
+                  <a:lnB w="9525">
+                    <a:solidFill>
+                      <a:srgbClr val="000000"/>
+                    </a:solidFill>
+                  </a:lnB>
+                  <a:solidFill>
+                    <a:srgbClr val="FFFFFF"/>
+                  </a:solidFill>
+                </a:tcPr>
+              </a:tc>
+            </a:tr>
+          </a:tbl>
+        </a:graphicData>
+      </a:graphic>
+    </p:graphicFrame>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="40" name="drawio2pptx:shape:text"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="2857500" y="5334000"/>
+          <a:ext cx="571500" cy="285750"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="t" wrap="none" tIns="66675" lIns="19050" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="l">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="left"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:rad>
+                      <m:radPr>
+                        <m:degHide m:val="1"/>
+                        <m:ctrlPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:radPr>
+                      <m:deg/>
+                      <m:e>
+                        <m:r>
+                          <a:rPr sz="900" b="0" i="1">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>x</m:t>
+                        </m:r>
+                      </m:e>
+                    </m:rad>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$\sqrt{x}$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:cxnSp>
+      <p:nvCxnSpPr>
+        <p:cNvPr id="41" name="drawio2pptx:connector:e1"/>
+        <p:cNvCxnSpPr/>
+        <p:nvPr/>
+      </p:nvCxnSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="3810000" y="5715000"/>
+          <a:ext cx="1524000" cy="0"/>
+        </a:xfrm>
+        <a:prstGeom prst="line">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+          <a:tailEnd type="stealth" w="med" len="med"/>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="0">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="tx1"/>
+        </a:fontRef>
+      </p:style>
+    </p:cxnSp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="42" name="TextBox 41"/>
+        <p:cNvSpPr txBox="1"/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="4477702" y="5589270"/>
+          <a:ext cx="188595" cy="251460"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+      <p:txBody>
+        <a:bodyPr wrap="none" tIns="0" lIns="0" bIns="0" rIns="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:f>
+                      <m:fPr>
+                        <m:ctrlPr>
+                          <a:rPr sz="825" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:fPr>
+                      <m:num>
+                        <m:r>
+                          <a:rPr sz="825" b="0" i="1">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>x</m:t>
+                        </m:r>
+                      </m:num>
+                      <m:den>
+                        <m:r>
+                          <m:rPr>
+                            <m:sty m:val="p"/>
+                          </m:rPr>
+                          <a:rPr sz="825" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>2</m:t>
+                        </m:r>
+                      </m:den>
+                    </m:f>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="825" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$\frac{x}{2}$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:cxnSp>
+      <p:nvCxnSpPr>
+        <p:cNvPr id="43" name="drawio2pptx:connector:e2"/>
+        <p:cNvCxnSpPr/>
+        <p:nvPr/>
+      </p:nvCxnSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="5715000" y="5715000"/>
+          <a:ext cx="1714500" cy="0"/>
+        </a:xfrm>
+        <a:prstGeom prst="line">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+          <a:tailEnd type="stealth" w="med" len="med"/>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="0">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="tx1"/>
+        </a:fontRef>
+      </p:style>
+    </p:cxnSp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="44" name="TextBox 43"/>
+        <p:cNvSpPr txBox="1"/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="6477952" y="5630132"/>
+          <a:ext cx="188595" cy="169735"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+      <p:txBody>
+        <a:bodyPr wrap="none" tIns="0" lIns="0" bIns="0" rIns="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:sSup>
+                    <m:sSupPr>
+                      <m:ctrlPr>
+                        <a:rPr sz="825" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:highlight>
+                            <a:srgbClr val="FFFF00"/>
+                          </a:highlight>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                      </m:ctrlPr>
+                    </m:sSupPr>
+                    <m:e>
+                      <m:r>
+                        <a:rPr sz="825" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:highlight>
+                            <a:srgbClr val="FFFF00"/>
+                          </a:highlight>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>x</m:t>
+                      </m:r>
+                    </m:e>
+                    <m:sup>
+                      <m:r>
+                        <m:rPr>
+                          <m:sty m:val="p"/>
+                        </m:rPr>
+                        <a:rPr sz="825" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:highlight>
+                            <a:srgbClr val="FFFF00"/>
+                          </a:highlight>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>2</m:t>
+                      </m:r>
+                    </m:sup>
+                  </m:sSup>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="825" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:highlight>
+                    <a:srgbClr val="FFFF00"/>
+                  </a:highlight>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(x^2\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+  </slide>
+</slides>

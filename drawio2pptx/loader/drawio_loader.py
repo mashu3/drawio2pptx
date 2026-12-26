@@ -14,6 +14,7 @@ from ..logger import ConversionLogger
 from ..model.intermediate import Element, Page, Picture, ShapeElement
 from .bounds import fit_page
 from .connectors import ConnectorReader, sort_connectors
+from .formulas import mark_formulas
 from .geometry import extract_page_size, get_draw_order
 from .groups import group_elements
 from .pages import read_pages
@@ -25,7 +26,6 @@ from .text import TextReader
 from .wide_connectors import widen
 
 _LABEL_IMAGE = re.compile(r"<img\b", re.IGNORECASE)
-_FORMULA = re.compile(r"\$\$.+?\$\$|\\\(.+?\\\)|\\\[.+?\\\]|`.+?`", re.DOTALL)  # LaTeX or AsciiMath
 
 
 class DrawIOLoader:
@@ -48,18 +48,22 @@ class DrawIOLoader:
         """Return the pages of a file. The list is empty if the file has no diagram."""
         return [self.extract_page(page) for page in read_pages(path, self.logger)]
 
-    def _warn_about_labels(self, xml: ET.Element, cells: List[ET.Element]) -> None:
-        """Warn about what labels lose."""
-        labels = [cell.get("value") or "" for cell in cells]
-        if self.logger and any(_LABEL_IMAGE.search(label) for label in labels):
+    def _prepare_labels(self, xml: ET.Element, cells: List[ET.Element]) -> None:
+        """Warn about images in labels, and find the formulas."""
+        if self.logger and any(_LABEL_IMAGE.search(cell.get("value") or "") for cell in cells):
             self.logger.warning("Images inside labels were left out")
-        if self.logger and xml.get("math") == "1" and any(_FORMULA.search(label) for label in labels):
-            self.logger.warning("Formulas are shown as their source")
+        if xml.get("math") != "1":
+            return
+        for cell in cells:
+            if cell.get("value"):
+                is_html = self.style_extractor.extract_style_value(cell.get("style") or "", "html") == "1"
+                parse_color = self.style_extractor.color_parser.parse
+                cell.set("value", mark_formulas(cell.get("value"), is_html, parse_color, self.logger))
 
     def extract_page(self, xml: ET.Element) -> Page:
         """Convert the <mxGraphModel> element of a page."""
         cells, draw_order = get_draw_order(xml)
-        self._warn_about_labels(xml, cells)
+        self._prepare_labels(xml, cells)
         for cell in cells:
             is_edge = cell.get("edge") == "1"
             if cell.get("style") or is_edge:

@@ -1,0 +1,153 @@
+/**
+ * Finds the formulas in labels.
+ *
+ * draw.io looks for them in the finished label, where <br> does not end a formula, but other tags do. So they
+ * are marked in the source of the labels, before those are taken apart, and turned into MathML after that.
+ */
+import { lookup } from "../data/lookup";
+import { unescapeHtml } from "../dom";
+import { asciimathToMathml } from "../formula/asciimath";
+import { latexToMathml } from "../formula/latex";
+import type { ConversionLogger } from "../logger";
+import { create, TextParagraph, TextRun } from "../model/model";
+import { parseColor } from "./color";
+
+const LINE_END = /[ \t]*(<br\b[^>]*>|\n)/iy;
+const START = /\\\$|\$\$|\\\(|\\\[|\\begin\{([A-Za-z]+\*?)\}|`/g;
+const CLOSING: Record<string, string> = { "$$": "$$", "\\(": "\\)", "\\[": "\\]", "`": "`" };
+const TAG = /<(?!br\b)[/!]?[A-Za-z]/gi;
+
+/** Characters of a marked formula are moved to an area of Unicode that is not used by anything else. */
+const OFFSET = 0xf0000;
+const MARKED = /([\u{f0000}-\u{fffff}]+)/u;
+
+function isBalanced(source: string): boolean {
+  let depth = 0;
+  for (const [part] of source.matchAll(/\\.|[{}]/gsu)) {
+    depth += part === "{" ? 1 : part === "}" ? -1 : 0;
+    if (depth < 0) return false;
+  }
+  return depth === 0;
+}
+
+/** Find the next start of a formula. */
+function findStart(label: string, position: number): RegExpExecArray | null {
+  START.lastIndex = position;
+  return START.exec(label);
+}
+
+/** Return where the formula ends, or null if there is none. In HTML, tags end the search. */
+function findEnd(label: string, start: RegExpExecArray, isHtml = false): number | null {
+  const [opening, name] = start;
+  const closing = lookup(CLOSING, opening) ?? `\\end{${name}}`;
+  const first = start.index + opening.length;
+  TAG.lastIndex = first;
+  const limit = isHtml ? TAG.exec(label)?.index ?? label.length : label.length;
+  for (let end = label.indexOf(closing, first); end > first && end + closing.length <= limit;) {
+    if (opening === "`" || isBalanced(label.slice(first, end))) return end + closing.length;
+    end = label.indexOf(closing, end + 1);
+  }
+  return null;
+}
+
+/** Convert a formula with what is around it, such as $$, to MathML. */
+function convertFormula(source: string): string {
+  if (source.startsWith("`")) return asciimathToMathml(source.slice(1, -1), parseColor);
+  const content = source.startsWith("\\begin") ? source : source.slice(2, -2);
+  return latexToMathml(content, !source.startsWith("\\("), parseColor);
+}
+
+function canConvert(source: string): boolean {
+  try {
+    convertFormula(source);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Mark the formulas in a label. Those that cannot be converted stay text. */
+export function markFormulas(label: string, isHtml: boolean, logger: ConversionLogger): string {
+  let result = "";
+  let position = 0;
+  for (let start = findStart(label, 0); start; start = findStart(label, position)) {
+    result += label.slice(position, start.index);
+    position = start.index + start[0].length;
+    if (start[0] === "\\$") {
+      result += "$";
+      continue;
+    }
+    const end = findEnd(label, start, isHtml);
+    if (end === null) {
+      result += start[0];
+      continue;
+    }
+    position = end;
+    let source = label.slice(start.index, end);
+    if (isHtml) source = unescapeHtml(source.replace(/<br\b[^>]*>/gi, "\n")).replaceAll("\u00a0", " ");
+    if (!canConvert(source)) {
+      logger.warn(`The formula ${source} is shown as its source`);
+      result += label.slice(start.index, end);
+      continue;
+    }
+    result += source.split("").map((char) => String.fromCodePoint(OFFSET + char.charCodeAt(0))).join("");
+    // A line break after a formula with a line of its own makes an empty line
+    LINE_END.lastIndex = position;
+    const lineEnd = source.startsWith("\\(") || source.startsWith("`") ? null : LINE_END.exec(label);
+    if (lineEnd) result += lineEnd[1];
+  }
+  return result + label.slice(position);
+}
+
+/** Return the parts of a run, in which marked formulas have become real ones. */
+function splitRun(run: TextRun): TextRun[] {
+  return run.text.split(MARKED).flatMap((part, index) => {
+    if (index % 2 === 0) return part ? [create(TextRun, { ...run, text: part })] : [];
+    const text = Array.from(part, (char) => String.fromCharCode(char.codePointAt(0)! - OFFSET)).join("");
+    const runs: TextRun[] = [];
+    for (let position = 0; position < text.length;) {
+      const start = findStart(text, position);
+      const end = start?.index === position ? findEnd(text, start) : null;
+      if (end === null) return [create(TextRun, { ...run, text: part })]; // A character of a font with icons
+      const source = text.slice(position, end);
+      runs.push(create(TextRun, { ...run, text: source, formula: convertFormula(source) }));
+      position = end;
+    }
+    return runs;
+  });
+}
+
+/** Whether a run is a formula that has a line of its own. */
+function isBlock(run: TextRun | undefined): boolean {
+  return run?.formula?.startsWith('<math display="block"') ?? false;
+}
+
+/** Give formulas a line of their own where they need it. */
+function splitParagraph(paragraph: TextParagraph): TextParagraph[] {
+  if (!paragraph.runs.some(isBlock)) return [paragraph];
+  let lines: TextRun[][] = [[]];
+  for (const run of paragraph.runs) {
+    if (isBlock(run)) lines.push([run], []);
+    else lines.at(-1)!.push(run);
+  }
+  lines = lines.filter((runs) => runs.some((run) => run.text.trim()));
+  return lines.map((runs, index) => create(TextParagraph, {
+    ...paragraph, runs, bullet_style: index ? null : paragraph.bullet_style,
+    space_before_pt: index ? 0 : paragraph.space_before_pt,
+    space_after_pt: index === lines.length - 1 ? paragraph.space_after_pt : null,
+  }));
+}
+
+/** Turn marked formulas into real ones. */
+export function readFormulas(paragraphs: TextParagraph[]): TextParagraph[] {
+  if (!paragraphs.some(({ runs }) => runs.some((run) => MARKED.test(run.text)))) return paragraphs;
+  const result = paragraphs.flatMap((paragraph) =>
+    splitParagraph(create(TextParagraph, { ...paragraph, runs: paragraph.runs.flatMap(splitRun) })));
+  // Formulas with a line of their own have some space around them. PowerPoint ignores the one before them.
+  const margins = result.map(({ runs: [run] }) => (isBlock(run) ? (run.font_size || 12) * 0.75 : 0));
+  for (const [index, line] of result.slice(0, -1).entries()) {
+    const margin = Math.max(margins[index], margins[index + 1]);
+    if (margin) line.space_after_pt = (line.space_after_pt ?? 0) + margin;
+  }
+  return result;
+}

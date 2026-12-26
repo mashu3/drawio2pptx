@@ -162,15 +162,116 @@
               <a:spcPts val="0"/>
             </a:spcAft>
           </a:pPr>
-          <a:r>
-            <a:rPr sz="900" b="0" i="0" u="none">
-              <a:solidFill>
-                <a:srgbClr val="000000"/>
-              </a:solidFill>
-              <a:latin typeface="Helvetica"/>
-            </a:rPr>
-            <a:t>$$x^2 + y^2$$</a:t>
-          </a:r>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:sSup>
+                      <m:sSupPr>
+                        <m:ctrlPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:sSupPr>
+                      <m:e>
+                        <m:r>
+                          <a:rPr sz="900" b="0" i="1">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>x</m:t>
+                        </m:r>
+                      </m:e>
+                      <m:sup>
+                        <m:r>
+                          <m:rPr>
+                            <m:sty m:val="p"/>
+                          </m:rPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>2</m:t>
+                        </m:r>
+                      </m:sup>
+                    </m:sSup>
+                    <m:r>
+                      <m:rPr>
+                        <m:sty m:val="p"/>
+                      </m:rPr>
+                      <a:rPr sz="900" b="0" i="0">
+                        <a:solidFill>
+                          <a:srgbClr val="000000"/>
+                        </a:solidFill>
+                        <a:latin typeface="Cambria Math"/>
+                      </a:rPr>
+                      <m:t>+</m:t>
+                    </m:r>
+                    <m:sSup>
+                      <m:sSupPr>
+                        <m:ctrlPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:sSupPr>
+                      <m:e>
+                        <m:r>
+                          <a:rPr sz="900" b="0" i="1">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>y</m:t>
+                        </m:r>
+                      </m:e>
+                      <m:sup>
+                        <m:r>
+                          <m:rPr>
+                            <m:sty m:val="p"/>
+                          </m:rPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t>2</m:t>
+                        </m:r>
+                      </m:sup>
+                    </m:sSup>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$x^2 + y^2$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
         </a:p>
       </p:txBody>
     </p:sp>
@@ -234,8 +335,73 @@
               </a:solidFill>
               <a:latin typeface="Helvetica"/>
             </a:rPr>
-            <a:t>Area \(\pi r^2\)</a:t>
+            <a:t>Area </a:t>
           </a:r>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:r>
+                    <a:rPr sz="900" b="0" i="1">
+                      <a:solidFill>
+                        <a:srgbClr val="000000"/>
+                      </a:solidFill>
+                      <a:latin typeface="Cambria Math"/>
+                    </a:rPr>
+                    <m:t>π</m:t>
+                  </m:r>
+                  <m:sSup>
+                    <m:sSupPr>
+                      <m:ctrlPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                      </m:ctrlPr>
+                    </m:sSupPr>
+                    <m:e>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>r</m:t>
+                      </m:r>
+                    </m:e>
+                    <m:sup>
+                      <m:r>
+                        <m:rPr>
+                          <m:sty m:val="p"/>
+                        </m:rPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>2</m:t>
+                      </m:r>
+                    </m:sup>
+                  </m:sSup>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>\(\pi r^2\)</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
         </a:p>
       </p:txBody>
     </p:sp>
@@ -292,15 +458,50 @@
               <a:spcPts val="0"/>
             </a:spcAft>
           </a:pPr>
-          <a:r>
-            <a:rPr sz="900" b="0" i="0" u="none">
-              <a:solidFill>
-                <a:srgbClr val="000000"/>
-              </a:solidFill>
-              <a:latin typeface="Helvetica"/>
-            </a:rPr>
-            <a:t>`sqrt(x)`</a:t>
-          </a:r>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMath>
+                  <m:rad>
+                    <m:radPr>
+                      <m:degHide m:val="1"/>
+                      <m:ctrlPr>
+                        <a:rPr sz="900" b="0" i="0">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                      </m:ctrlPr>
+                    </m:radPr>
+                    <m:deg/>
+                    <m:e>
+                      <m:r>
+                        <a:rPr sz="900" b="0" i="1">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:latin typeface="Cambria Math"/>
+                        </a:rPr>
+                        <m:t>x</m:t>
+                      </m:r>
+                    </m:e>
+                  </m:rad>
+                </m:oMath>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>`sqrt(x)`</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
         </a:p>
       </p:txBody>
     </p:sp>

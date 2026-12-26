@@ -5,6 +5,7 @@ import { DEFAULT_FONT_FAMILY } from "../fonts";
 import { PT_PER_PX, ptToHundredths, pxToEmu } from "../geom/units";
 import { create, TextRun, type Insets, type Label, type TextParagraph } from "../model/model";
 import { round } from "../numbers";
+import { writeFormula } from "./formulas";
 import type { Slide } from "./slide";
 import { colorNode, el, fillNode, shadowNode, type XmlNode } from "./xml";
 
@@ -61,7 +62,10 @@ export function writeParagraphs(label: Label, slide: Slide, config: ConversionCo
       previous.bullet_number + 1 === data.bullet_number;
     if (data.list_level && !follows) start = data.bullet_number;
     previous = data;
-    const runs = data.runs.map((run) => writeRun(data.rule ? strikeTab(run) : run, label, slide, config));
+    const runs = data.runs.map((run) => {
+      const node = writeRun(data.rule ? strikeTab(run) : run, label, slide, config);
+      return run.formula ? writeFormula(node, run.formula, data.align) : node;
+    });
     paragraphs.push(el("a:p", {}, writeFormat(data, start, label), ...runs));
   }
   return paragraphs;

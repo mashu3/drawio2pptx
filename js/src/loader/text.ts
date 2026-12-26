@@ -1,8 +1,10 @@
 /** Reads the labels of draw.io cells, which are plain text or HTML. */
 import { parseHtml, unescapeHtml } from "../dom";
+import { measure } from "../formula/size";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
 import { create, TextParagraph, TextRun, type Label } from "../model/model";
 import { parseNumber } from "../numbers";
+import { readFormulas } from "./formulas";
 import { htmlToParagraphs } from "./html_text";
 import { parseColor } from "./color";
 import { parseStyle, type CellStyle } from "./style";
@@ -10,15 +12,26 @@ import { parseStyle, type CellStyle } from "./style";
 /** Estimate the size of a text (px) from its content and font size. */
 export function estimateTextSize(paragraphs: TextParagraph[]): [width: number, height: number] {
   if (!paragraphs.length) return [10, 10];
+  let extraLines = 0;
   const lines = paragraphs.flatMap(({ runs }) => {
-    const text = runs.map((run) => run.text).join("");
+    let [text, lineHeight] = ["", 1];
+    for (const run of runs) {
+      if (run.formula) {
+        const [width, height] = measure(run.formula);
+        text += "x".repeat(Math.ceil(width / 0.6));
+        lineHeight = Math.max(lineHeight, height / 1.4);
+      } else {
+        text += run.text;
+      }
+    }
+    extraLines += lineHeight - 1;
     return text ? text.split(/\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/) : [];
   });
   const size = paragraphs.flatMap(({ runs }) => runs).find((run) => run.font_size)?.font_size ?? 12;
   const longest = Math.max(0, ...lines.map((line) => Array.from(line).length));
   return [
     Math.max(longest * (size * 0.6) + size * 0.6, size * 1.5),
-    Math.max(Math.max(lines.length, 1) * size * 1.4, size * 1.2),
+    Math.max((Math.max(lines.length, 1) + extraLines) * size * 1.4, size * 1.2),
   ];
 }
 
@@ -50,7 +63,7 @@ export function readText(text: string, fontColor: string | null, styleText: stri
       create(TextParagraph, { align, runs: [create(TextRun, { ...base, text: line })] }),
     );
   }
-  return paragraphs;
+  return readFormulas(paragraphs);
 }
 
 /** The direction of a text for the value of textDirection. "auto" goes by the first letter. */

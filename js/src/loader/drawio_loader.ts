@@ -8,12 +8,13 @@ import { StencilLibrary } from "../stencil/library";
 import { fitPage } from "./bounds";
 import { parseColor } from "./color";
 import { readConnector, sortConnectors } from "./connectors";
+import { markFormulas } from "./formulas";
 import { extractPageSize, getDrawOrder } from "./geometry";
 import { groupElements } from "./groups";
 import { readPages } from "./pages";
 import { ShapeResolver } from "./resolver";
 import { normalizeImagePath, ShapeReader } from "./shapes";
-import { expandNamedStyle, inheritColors } from "./style";
+import { expandNamedStyle, inheritColors, parseStyle } from "./style";
 import { convertTables } from "./tables";
 
 /** Return the pages of a draw.io file. The list is empty if the file has no diagram. */
@@ -24,20 +25,21 @@ export async function loadPages(content: string, config: ConversionConfig, logge
   return pages;
 }
 
-/** Warn about what labels lose. */
-function warnAboutLabels(xml: Element, cells: Element[], logger: ConversionLogger): void {
-  const labels = cells.map((cell) => attribute(cell, "value"));
-  if (labels.some((label) => /<img\b/i.test(label))) logger.warn("Images inside labels were left out");
-  const formula = /\$\$.+?\$\$|\\\(.+?\\\)|\\\[.+?\\\]|`.+?`/s; // LaTeX or AsciiMath
-  if (attribute(xml, "math") === "1" && labels.some((label) => formula.test(label))) {
-    logger.warn("Formulas are shown as their source");
+/** Warn about images in labels, and find the formulas. */
+function prepareLabels(xml: Element, cells: Element[], logger: ConversionLogger): void {
+  if (cells.some((cell) => /<img\b/i.test(attribute(cell, "value")))) logger.warn("Images inside labels were left out");
+  if (attribute(xml, "math") !== "1") return;
+  for (const cell of cells) {
+    const label = attribute(cell, "value");
+    const isHtml = parseStyle(attribute(cell, "style")).html === "1";
+    if (label) cell.setAttribute("value", markFormulas(label, isHtml, logger));
   }
 }
 
 /** Convert the <mxGraphModel> element of a page. */
 async function extractPage(xml: Element, reader: ShapeReader, logger: ConversionLogger): Promise<Page> {
   const [cells, drawOrder] = getDrawOrder(xml);
-  warnAboutLabels(xml, cells, logger);
+  prepareLabels(xml, cells, logger);
   for (const cell of cells) {
     const isEdge = attribute(cell, "edge") === "1";
     if (isEdge || attribute(cell, "style")) {

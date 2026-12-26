@@ -106,7 +106,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Alignment, indentation, margins and line height of single paragraphs in HTML | ✅ | ✅ | Margins only if they are set | [text-paragraphs](spec/cases/text-paragraphs) |
 | First number and style of HTML lists | ✅ | ✅ |  | [text-paragraphs](spec/cases/text-paragraphs) |
 | Images in labels | ❌ | ❌ | Left out with a warning | [text-images-and-formulas](spec/cases/text-images-and-formulas) |
-| Formulas (LaTeX, AsciiMath) | ❌ | ❌ | The source of the formula is shown, with a warning | [text-images-and-formulas](spec/cases/text-images-and-formulas) |
+| Formulas (LaTeX, AsciiMath) | 🔶 | 🔶 | As equations of PowerPoint, without the lines between columns of arrays. Those with other commands, such as `\ce`, are shown as their source, with a warning | [formulas-latex](spec/cases/formulas-latex), [formulas-asciimath](spec/cases/formulas-asciimath), [formulas-in-labels](spec/cases/formulas-in-labels), [text-images-and-formulas](spec/cases/text-images-and-formulas) |
 | Placeholders (`%name%`, `%date%`, `%page%`) | ✅ | ✅ | Data of the shape and its containers, variables of the file, size, date and page number | [placeholders](spec/cases/placeholders), [shapes-c4](spec/cases/shapes-c4) |
 | `labelBorderColor`, `textShadow` | ✅ | ✅ | The box with the border has an estimated size | [text-effects](spec/cases/text-effects) |
 | Hidden labels (`noLabel`) | ✅ | ✅ |  | [text-format](spec/cases/text-format) |

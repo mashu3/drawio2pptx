@@ -2,6 +2,7 @@
 Reads the labels of draw.io cells, which are plain text or HTML.
 """
 import html as html_module
+import math
 import re
 from dataclasses import replace
 from typing import List, Optional, Tuple
@@ -10,9 +11,11 @@ from lxml import etree as ET
 from lxml import html as lxml_html
 
 from ..data.shapes import style_number
+from ..formula.size import measure
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..logger import ConversionLogger
 from ..model.intermediate import Label, TextParagraph, TextRun
+from .formulas import read_formulas
 from .html_text import html_to_paragraphs
 from .style import StyleExtractor
 
@@ -27,8 +30,16 @@ def estimate_text_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
 
     lines: List[str] = []
     font_size = None
+    extra_lines = 0.0
     for para in paragraphs:
-        text = "".join(run.text for run in para.runs if run.text)
+        text, height = "", 1.0
+        for run in para.runs:
+            if run.formula:
+                size = measure(run.formula)
+                text, height = text + "x" * math.ceil(size[0] / 0.6), max(height, size[1] / 1.4)
+            else:
+                text += run.text
+        extra_lines += height - 1
         if text:
             lines.extend(text.splitlines() or [text])
         if font_size is None:
@@ -46,7 +57,7 @@ def estimate_text_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
     avg_char_px = float(font_size) * 0.6
     padding = float(font_size) * 0.6
     width = max(max_len * avg_char_px + padding, float(font_size) * 1.5)
-    height = max(len(lines) * float(font_size) * 1.4, float(font_size) * 1.2)
+    height = max((len(lines) + extra_lines) * float(font_size) * 1.4, float(font_size) * 1.2)
     return (width, height)
 
 
@@ -102,7 +113,7 @@ class TextReader:
         if not paragraphs and text:
             # One paragraph per line: PowerPoint ignores new line characters inside a run
             paragraphs = [TextParagraph(runs=[replace(base, text=line)], align=align) for line in text.split("\n")]
-        return paragraphs
+        return read_formulas(paragraphs, extractor.color_parser.parse)
 
     def format_label(self, label: Label, cell: ET.Element) -> None:
         """Set what applies to the whole text of a cell."""

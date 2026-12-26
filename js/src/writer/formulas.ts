@@ -1,0 +1,333 @@
+/** Writes formulas as equations of Office. */
+import { APPLY, element, readMath, symbol, type MathNode } from "../formula/mathml";
+import { lookup } from "../data/lookup";
+import { el, type XmlNode } from "./xml";
+
+const NAMESPACES = {
+  "xmlns:mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+  "xmlns:a14": "http://schemas.microsoft.com/office/drawing/2010/main",
+  "xmlns:m": "http://schemas.openxmlformats.org/officeDocument/2006/math",
+};
+
+/** Operators that have what they apply to inside of them. */
+const LARGE = "∑∏∐⋃⋂⋁⋀⨁⨂⨀⨄⨆∫∬∭∮∯∰";
+/** What they apply to ends at one of these. */
+const LOOSE = "=≠<>≤≥≈≡∼≃≅∝→⇒⇔⟹⟺∈∉⊂⊆+−±∓,;:";
+const OPENING = "([{⟨⌊⌈";
+const CLOSING = ")]}⟩⌋⌉";
+
+/** Marks above or below that become as wide as what they belong to. */
+const WIDE_MARKS = "⏞⏟⎴⎵⏜⏝→←↔";
+
+/** Alphabets that are a style of the letters. All others have a value of their own. */
+const STYLES: Record<string, string> = { normal: "p", bold: "b", "bold-italic": "bi" };
+
+const LEAVES = ["mi", "mn", "mo", "mtext", "mspace"];
+const NOTHING = "\u200b"; // Keeps PowerPoint from showing a box for something missing
+
+/** Whether a list of characters has this one. */
+function has(characters: string, char: string): boolean {
+  return char.length === 1 && characters.includes(char);
+}
+
+function value(name: string, content: string | number): XmlNode {
+  return el(name, { "m:val": content });
+}
+
+/** The alphabet of a symbol, "normal" if it is upright. */
+function getVariant({ tag, text, attributes }: MathNode): string {
+  return attributes.mathvariant ?? (tag === "mi" && Array.from(text).length === 1 ? "italic" : "normal");
+}
+
+/** A character that is about as wide (em). */
+function space(width: number): string {
+  const found = ([[0.2, "\u2009"], [0.24, "\u205f"], [0.4, "\u2005"], [0.8, "\u2002"], [1.5, "\u2003"]] as const)
+    .find(([limit]) => width < limit);
+  return found ? found[1] : "\u2003".repeat(Math.round(width));
+}
+
+/**
+ * Join the cells of a line of a table. PowerPoint centers all columns of a real table, but it can align lines
+ * at every other character &. Those in between only separate the columns.
+ */
+function align(cells: MathNode[][], sides: string[], hasGaps: boolean): MathNode[] {
+  const mark = (text: string) => symbol("mo", text);
+  return cells.flatMap((cell, index) => {
+    // Without gaps, only pairs of columns have some space between them
+    const gap = hasGaps ? "&\u2003" : sides[index] === "right" ? "&\u2003\u2003" : "&";
+    const line = !hasGaps ? cell : sides[index] === "left" ? [mark("&"), ...cell] : [...cell, mark("&")];
+    return index ? [mark(gap), ...line] : line;
+  });
+}
+
+type Part = [name: string, nodes: MathNode[]];
+
+class FormulaWriter {
+  private color: string | null = null;
+
+  constructor(private runFormat: XmlNode) {}
+
+  // ---- text ----
+  /** The format of the characters. */
+  private makeFormat(variant = "normal"): XmlNode {
+    const { attributes, children } = this.runFormat;
+    const recolor = (node: XmlNode): XmlNode => {
+      const [color] = node.children as XmlNode[];
+      return el(node.name, {}, el(color.name, { val: this.color }, ...color.children));
+    };
+    return {
+      name: "a:rPr",
+      attributes: { ...attributes, b: Number(variant.includes("bold")), i: Number(variant.includes("italic")) },
+      children: children.map((node) =>
+        (this.color && typeof node !== "string" && node.name === "a:solidFill" ? recolor(node) : node)),
+    };
+  }
+
+  /** Write characters with an alphabet, as a part of the formula or as a text in it. */
+  private writeText(text: string, variant = "normal", isFormula = true): XmlNode {
+    const style = lookup(STYLES, variant);
+    let properties: XmlNode | null = null;
+    if (!isFormula) properties = el("m:rPr", {}, el("m:nor"));
+    else if (style) properties = el("m:rPr", {}, value("m:sty", style));
+    else if (variant !== "italic") properties = el("m:rPr", {}, value("m:scr", variant), value("m:sty", "p"));
+    return el("m:r", {}, properties, this.makeFormat(variant), el("m:t", {}, text));
+  }
+
+  /** Write symbols and spaces, together if they have the same format. */
+  private writeLeafGroup(nodes: MathNode[]): XmlNode[] {
+    const groups: { variant: string; isFormula: boolean; text: string }[] = [];
+    for (const node of nodes) {
+      const [variant, isFormula] = [getVariant(node), node.tag !== "mtext"];
+      const text = node.tag === "mspace" ? space(parseFloat(node.attributes.width)) : node.text.replaceAll(APPLY, "");
+      const last = groups.at(-1);
+      if (last && last.variant === variant && last.isFormula === isFormula) last.text += text;
+      else groups.push({ variant, isFormula, text });
+    }
+    return groups.filter(({ text }) => text)
+      .map(({ variant, isFormula, text }) => this.writeText(text, variant, isFormula));
+  }
+
+  // ---- rows ----
+  writeRow(nodes: MathNode[]): XmlNode[] {
+    const result: XmlNode[] = [];
+    let leaves: MathNode[] = [];
+    for (let position = 0; position < nodes.length;) {
+      const node = nodes[position];
+      position += 1;
+      const isFunction = nodes[position]?.text === APPLY && position + 1 < nodes.length;
+      if (LEAVES.includes(node.tag) && !isFunction && !has(LARGE, node.text)) {
+        leaves.push(node);
+        continue;
+      }
+      result.push(...this.writeLeafGroup(leaves));
+      leaves = [];
+      if (isFunction) {
+        // The next one may be a function itself
+        let end = position + 2;
+        while (end + 1 < nodes.length && nodes[end].text === APPLY) end += 2;
+        result.push(this.structure("func", [], ["fName", [node]], ["e", nodes.slice(position + 1, end)]));
+        position = end;
+      } else if (this.isLarge(node)) {
+        const end = this.findOperand(nodes, position);
+        result.push(this.writeLarge(node, nodes.slice(position, end)));
+        position = end;
+      } else {
+        result.push(...this.writeNode(node));
+      }
+    }
+    return [...result, ...this.writeLeafGroup(leaves)];
+  }
+
+  private isLarge(node: MathNode): boolean {
+    const isBase = ["msub", "msup", "msubsup", "munder", "mover", "munderover"].includes(node.tag);
+    const base = isBase ? node.children[0] : node;
+    return base.tag === "mo" && has(LARGE, base.text);
+  }
+
+  /** Return where the part ends that a large operator applies to. */
+  private findOperand(nodes: MathNode[], start: number): number {
+    let depth = 0;
+    for (let index = start; index < nodes.length; index++) {
+      const text = nodes[index].tag === "mo" ? nodes[index].text : "";
+      if (has(OPENING, text)) depth += 1;
+      else if (has(CLOSING, text)) depth -= 1;
+      if (depth < 0 || (depth === 0 && has(LOOSE, text) && index > start)) return index;
+    }
+    return nodes.length;
+  }
+
+  // ---- structures ----
+  private writePart(nodes: MathNode[]): XmlNode[] {
+    const content = this.writeRow(nodes);
+    return content.length ? content : [this.writeText(NOTHING)];
+  }
+
+  /** The properties of an element, which also set the color of its lines. */
+  private writeProperties(tag: string, properties: XmlNode[]): XmlNode {
+    return el(`m:${tag}Pr`, {}, ...properties, el("m:ctrlPr", {}, this.makeFormat()));
+  }
+
+  /** Create an element with properties and named parts. */
+  private structure(tag: string, properties: XmlNode[], ...parts: Part[]): XmlNode {
+    return el(
+      `m:${tag}`, {}, this.writeProperties(tag, properties),
+      ...parts.map(([name, nodes]) => el(`m:${name}`, {}, ...this.writePart(nodes))),
+    );
+  }
+
+  private writeLarge({ tag, text, children }: MathNode, operand: MathNode[]): XmlNode {
+    const hasScripts = tag !== "mo";
+    const lower = hasScripts && tag !== "msup" && tag !== "mover" ? [children[1]] : [];
+    const upper = hasScripts && tag !== "msub" && tag !== "munder" ? [children[children.length - 1]] : [];
+    const hasLimits = tag.startsWith("mu") || tag === "mover";
+    return el(
+      "m:nary", {},
+      this.writeProperties("nary", [
+        value("m:chr", hasScripts ? children[0].text : text), value("m:limLoc", hasLimits ? "undOvr" : "subSup"),
+        value("m:subHide", lower.length ? 0 : 1), value("m:supHide", upper.length ? 0 : 1),
+      ]),
+      el("m:sub", {}, ...(lower.length ? this.writePart(lower) : [])),
+      el("m:sup", {}, ...(upper.length ? this.writePart(upper) : [])),
+      el("m:e", {}, ...this.writePart(operand)),
+    );
+  }
+
+  /** Write one element of MathML. */
+  private writeNode(node: MathNode): XmlNode[] {
+    const { tag, attributes, children } = node;
+    const [first, second, third] = children;
+    if (LEAVES.includes(tag)) return this.writeLeafGroup([node]);
+    switch (tag) {
+      case "mrow":
+        return first?.attributes.fence ? [this.writeFence(children)] : this.writeRow(children);
+      case "mstyle": {
+        const before = this.color;
+        this.color = attributes.mathcolor.slice(1);
+        const result = this.writeRow(children);
+        this.color = before;
+        return result;
+      }
+      case "mfrac": {
+        const kind = attributes.linethickness === "0" ? [value("m:type", "noBar")] : [];
+        return [this.structure("f", kind, ["num", [first]], ["den", [second]])];
+      }
+      case "msqrt":
+        return [el(
+          "m:rad", {}, this.writeProperties("rad", [value("m:degHide", 1)]), el("m:deg"),
+          el("m:e", {}, ...this.writePart([first])),
+        )];
+      case "mroot":
+        return [this.structure("rad", [], ["deg", [second]], ["e", [first]])];
+      case "msub":
+        return [this.structure("sSub", [], ["e", [first]], ["sub", [second]])];
+      case "msup":
+        return [this.structure("sSup", [], ["e", [first]], ["sup", [second]])];
+      case "msubsup":
+        return [this.structure("sSubSup", [], ["e", [first]], ["sub", [second]], ["sup", [third]])];
+      case "mtable":
+        return [this.writeTable(node)];
+      case "menclose":
+        return [this.writeBox(node)];
+      case "mphantom":
+        return [this.structure("phant", [value("m:show", 0)], ["e", children])];
+    }
+    return [this.writeLimits(node)];
+  }
+
+  private writeFence(children: MathNode[]): XmlNode {
+    const separator = children.find(({ attributes }) => attributes.separator);
+    const parts = children.slice(1, -1).filter(({ attributes }) => !attributes.separator);
+    return this.structure("d", [
+      value("m:begChr", children[0].text), ...(separator ? [value("m:sepChr", separator.text)] : []),
+      value("m:endChr", children[children.length - 1].text),
+    ], ...parts.map((part): Part => ["e", [part]]));
+  }
+
+  /** Write something with marks or other things above or below. */
+  private writeLimits({ tag, attributes, children: [base, ...marks] }: MathNode): XmlNode {
+    if (attributes.accent || attributes.accentunder) return this.writeMark(base, marks[0].text, tag === "mover");
+    const lower = tag === "mover" ? null : marks[0];
+    const upper = tag === "munder" ? null : marks[marks.length - 1];
+    let result: XmlNode | null = null;
+    if (base.attributes.stretchy) {
+      // An arrow that is as long as the text above it
+      const gap = element("mspace", [], { width: "0.5em" });
+      result = this.writeGroup([gap, upper ?? element("mrow"), gap], base.text, "bot", "bot");
+    } else if (upper) {
+      result = this.structure("limUpp", [], ["e", [base]], ["lim", [upper]]);
+    }
+    if (!lower) return result!;
+    return el(
+      "m:limLow", {}, this.writeProperties("limLow", []),
+      el("m:e", {}, ...(result ? [result] : this.writePart([base]))),
+      el("m:lim", {}, ...this.writePart([lower])),
+    );
+  }
+
+  /** Write something with a wide character above ("top") or below ("bot"). One of them is on the line. */
+  private writeGroup(nodes: MathNode[], char: string, position: string, line: string): XmlNode {
+    return this.structure(
+      "groupChr", [value("m:chr", char), value("m:pos", position), value("m:vertJc", line)], ["e", nodes],
+    );
+  }
+
+  private writeMark(base: MathNode, mark: string, isAbove: boolean): XmlNode {
+    const position = isAbove ? "top" : "bot";
+    if (mark === "‾" || mark === "_") return this.structure("bar", [value("m:pos", position)], ["e", [base]]);
+    if (has(WIDE_MARKS, mark)) return this.writeGroup([base], mark, position, isAbove ? "bot" : "top");
+    return this.structure("acc", [value("m:chr", mark)], ["e", [base]]);
+  }
+
+  private writeBox({ attributes: { notation }, children }: MathNode): XmlNode {
+    const names = notation.split(" ");
+    const hidden = notation === "box" ? [] : ["Top", "Bot", "Left", "Right"];
+    const properties = hidden.map((side) => value(`m:hide${side}`, 1));
+    if (names.includes("updiagonalstrike")) properties.push(value("m:strikeBLTR", 1));
+    if (names.includes("downdiagonalstrike")) properties.push(value("m:strikeTLBR", 1));
+    return this.structure("borderBox", properties, ["e", children]);
+  }
+
+  private writeTable({ attributes, children }: MathNode): XmlNode {
+    const rows = children.map((line) => line.children.map((cell) => cell.children));
+    const count = Math.max(...rows.map((cells) => cells.length));
+    const given = (attributes.columnalign || "center").split(" ");
+    const sides = [...given, ...Array<string>(Math.max(count - given.length, 0)).fill(given[given.length - 1])];
+    if (count === 1 && sides[0] === "center") {
+      return this.structure("eqArr", [], ...rows.map(([cell]): Part => ["e", cell]));
+    }
+    if (!sides.includes("center") || attributes.columnspacing) {
+      return this.structure(
+        "eqArr", [], ...rows.map((cells): Part => ["e", align(cells, sides, !attributes.columnspacing)]),
+      );
+    }
+    const columns = el("m:mc", {}, el("m:mcPr", {}, value("m:count", count), value("m:mcJc", "center")));
+    return el(
+      "m:m", {}, this.writeProperties("m", [value("m:plcHide", 1), el("m:mcs", {}, columns)]),
+      ...rows.map((cells) => el("m:mr", {}, ...Array.from(
+        { length: count }, (_, index) => el("m:e", {}, ...this.writePart(cells[index] ?? [])),
+      ))),
+    );
+  }
+}
+
+/**
+ * Turn a run into a formula in MathML. Programs that cannot show it keep the run, which has its source.
+ *
+ * The formula gets the size and color of the run. "align" is for formulas with a line of their own.
+ */
+export function writeFormula(run: XmlNode, formula: string, align: string): XmlNode {
+  const [{ attributes: { sz }, children }] = run.children as XmlNode[];
+  const formats = ["a:solidFill", "a:effectLst", "a:highlight"];
+  const kept = (children as XmlNode[]).filter(({ name }) => formats.includes(name));
+  const format = el("a:rPr", { sz }, ...kept, el("a:latin", { typeface: "Cambria Math" }));
+  const math = readMath(formula);
+  let content = el("m:oMath", {}, ...new FormulaWriter(format).writeRow(math.children));
+  if (math.attributes.display === "block") {
+    const side = align === "left" || align === "right" ? align : "center";
+    content = el("m:oMathPara", {}, el("m:oMathParaPr", {}, value("m:jc", side)), content);
+  }
+  return el(
+    "mc:AlternateContent", NAMESPACES, el("mc:Choice", { Requires: "a14" }, el("a14:m", {}, content)),
+    el("mc:Fallback", {}, run),
+  );
+}

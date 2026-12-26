@@ -1,0 +1,358 @@
+"""
+Reads formulas in LaTeX.
+"""
+import re
+import unicodedata
+from dataclasses import dataclass
+from typing import Callable, List, Optional
+
+from .mathml import (
+    APPLY, SYMBOLS, FormulaError, Math, character, element, fence, row, scripts, set_alphabet, symbol,
+    table, upright, words, write_math,
+)
+
+ColorParser = Callable[[str], Optional[str]]
+
+_DATA = SYMBOLS["latex"]
+_SPACE = re.compile(r"(?:\s|%[^\n]*(?:\n|$))+")
+_TOKEN = re.compile(r"\\(?:[A-Za-z]+|.)|\d+(?:\.\d+)?|\.\d+|.", re.DOTALL)
+_LINE_SPACE = re.compile(r"\s*\[[^\]]*\]")
+
+# These end a part of a formula, so they are wrong anywhere else
+_ENDS = {"", "}", "&", "\\\\", "\\cr", "\\end", "\\right", "\\middle"}
+_ROW_ENDS = ("\\\\", "\\cr")
+
+_ALIGNED = {"align", "aligned", "alignat", "alignedat", "split", "eqnarray", "flalign"}
+_CENTERED = {"gather", "gathered", "multline", "equation", "displaymath", "math"}
+_CASES = {"cases": ("{", ""), "dcases": ("{", ""), "rcases": ("", "}")}
+_FRACTIONS = {"frac", "dfrac", "tfrac", "cfrac"}
+_BINOMIALS = {"binom", "dbinom", "tbinom"}
+_BOXES = {
+    "boxed": "box", "fbox": "box", "cancel": "updiagonalstrike", "bcancel": "downdiagonalstrike",
+    "xcancel": "updiagonalstrike downdiagonalstrike",
+}
+
+
+@dataclass
+class _Atom:
+    """A part of a formula, before its scripts are added."""
+    node: Math
+    has_limits: bool = False  # Scripts go below and above
+    is_function: bool = False
+
+
+class _LatexParser:
+    def __init__(self, source: str, is_block: bool, parse_color: ColorParser):
+        self.source = source
+        self.position = 0
+        self.is_block = is_block
+        self.parse_color = parse_color
+
+    def read(self) -> Math:
+        lines = [row(self.read_until("", *_ROW_ENDS))]
+        while self.next() in _ROW_ENDS:
+            lines.append(row(self.read_until("", *_ROW_ENDS)))
+        if len(lines) > 1 and not len(lines[-1]) and not lines[-1].text:
+            lines.pop()
+        return lines[0] if len(lines) == 1 else table([[line] for line in lines])
+
+    # ---- tokens and arguments ----
+    def peek(self) -> str:
+        """The next command or character, or an empty text at the end."""
+        space = _SPACE.match(self.source, self.position)
+        if space:
+            self.position = space.end()
+        match = _TOKEN.match(self.source, self.position)
+        return match.group() if match else ""
+
+    def next(self) -> str:
+        token = self.peek()
+        self.position += len(token)
+        return token
+
+    def read_argument(self, is_block: bool = False) -> Math:
+        """Read a group in braces, or a single character or command."""
+        before, self.is_block = self.is_block, is_block
+        token = self.next()
+        if token == "{":
+            result = row(self.read_until("}"))
+            self.next()
+        elif token in _ENDS:
+            raise FormulaError("An argument is missing")
+        else:
+            if token[0].isdigit():
+                self.position -= len(token) - 1
+                token = token[0]
+            atom = self.read_atom(token)
+            result = atom.node if atom else element("mrow")
+        self.is_block = before
+        return result
+
+    def read_text(self) -> str:
+        """Read an argument without looking at what it means."""
+        token = self.next()
+        if token != "{":
+            return token
+        start, depth = self.position, 1
+        while depth:
+            match = _TOKEN.match(self.source, self.position)
+            if not match:
+                raise FormulaError("A brace is missing")
+            self.position = match.end()
+            depth += {"{": 1, "}": -1}.get(match.group(), 0)
+        return self.source[start:self.position - 1]
+
+    def read_option(self) -> Optional[Math]:
+        """Read an argument in square brackets, if there is one."""
+        if self.peek() != "[":
+            return None
+        self.next()
+        result = row(self.read_until("]"))
+        self.next()
+        return result
+
+    # ---- rows ----
+    def read_until(self, *ends: str) -> List[Math]:
+        """Read everything up to one of the given tokens, which stays the next one."""
+        nodes: List[Math] = []
+        follows_function = False
+        while self.peek() not in ends:
+            token = self.next()
+            name = token[1:]
+            if token in _ENDS:
+                raise FormulaError(f"Misplaced {token or 'end'}")
+            if token in ("\\over", "\\atop", "\\choose"):
+                line = {} if name == "over" else {"linethickness": "0"}
+                fraction = element("mfrac", row(nodes), row(self.read_until(*ends)), **line)
+                return [fence("(", [fraction], ")") if name == "choose" else fraction]
+            if len(name) <= 4 and name in _DATA["alphabets"]:  # Applies to all that follows, such as \bf
+                return [*nodes, set_alphabet(element("mrow", *self.read_until(*ends)), _DATA["alphabets"][name])]
+            atom = self.read_with_scripts(token)
+            if atom:
+                if follows_function and atom.node.tag not in ("mo", "mspace"):
+                    nodes.append(symbol("mo", APPLY))
+                nodes.append(atom.node)
+                follows_function = atom.is_function
+        return nodes
+
+    def read_with_scripts(self, token: str) -> Optional[_Atom]:
+        if token in ("^", "_", "'"):
+            self.position -= 1
+            atom: Optional[_Atom] = _Atom(element("mrow"))
+        else:
+            atom = self.read_atom(token)
+        if not atom:
+            return None
+        lower: Optional[Math] = None
+        upper: List[Math] = []
+        has_upper = False
+        while self.peek() in ("^", "_", "'", "\\limits", "\\nolimits"):
+            token = self.next()
+            if token == "'":
+                upper.append(symbol("mo", "′"))
+            elif token == "^" and not has_upper:
+                upper.append(self.read_argument())
+                has_upper = True
+            elif token == "_" and lower is None:
+                lower = self.read_argument()
+            elif token in ("^", "_"):
+                raise FormulaError("Double script")
+            else:
+                atom.has_limits = token == "\\limits"
+        atom.node = scripts(atom.node, lower, row(upper) if upper else None, atom.has_limits)
+        return atom
+
+    # ---- single parts ----
+    def read_atom(self, token: str) -> Optional[_Atom]:
+        """Return what a token stands for, with its arguments. Some only change the layout."""
+        if token == "{":
+            node = element("mrow", *self.read_until("}"))
+            self.next()
+            return _Atom(node)
+        if token == "~":
+            return _Atom(element("mspace", width="0.25em"))
+        if token[0] != "\\":
+            return _Atom(symbol("mn", token) if len(token) > 1 else character(token))
+        name = token[1:]
+        for kind, tag in (("letters", "mi"), ("operators", "mo")):
+            if name in _DATA[kind]:
+                return _Atom(symbol(tag, _DATA[kind][name]))
+        if name in _DATA["symbols"]:
+            return _Atom(upright(_DATA["symbols"][name]))
+        if name in _DATA["large"]:
+            return _Atom(symbol("mo", _DATA["large"][name]), has_limits=self.is_block)
+        if name in _DATA["integrals"]:
+            return _Atom(symbol("mo", _DATA["integrals"][name]))
+        if name in _DATA["functions"]:
+            return _Atom(symbol("mi", name), is_function=True)
+        if name in _DATA["limits"]:
+            return _Atom(symbol("mi", _DATA["limits"][name]), has_limits=self.is_block, is_function=True)
+        if name in _DATA["spaces"]:
+            return _Atom(element("mspace", width=_DATA["spaces"][name]))
+        if name in _DATA["ignored"]:
+            if name in ("displaystyle", "textstyle"):
+                self.is_block = name == "displaystyle"
+            return None
+        return self.read_command(name)
+
+    def read_command(self, name: str) -> Optional[_Atom]:
+        """Read a command with arguments."""
+        if name in _FRACTIONS:
+            is_block = name in ("dfrac", "cfrac")
+            return _Atom(element("mfrac", self.read_argument(is_block), self.read_argument(is_block)))
+        if name in _BINOMIALS:
+            fraction = element("mfrac", self.read_argument(), self.read_argument(), linethickness="0")
+            return _Atom(fence("(", [fraction], ")"))
+        if name == "sqrt":
+            degree = self.read_option()
+            content = self.read_argument(self.is_block)
+            return _Atom(element("msqrt", content) if degree is None else element("mroot", content, degree))
+        if name in _DATA["accents"] or name in _DATA["under"]:
+            is_above = name in _DATA["accents"]
+            mark = symbol("mo", _DATA["accents" if is_above else "under"][name])
+            tag, attribute = ("mover", "accent") if is_above else ("munder", "accentunder")
+            node = element(tag, self.read_argument(self.is_block), mark, **{attribute: "true"})
+            return _Atom(node, has_limits=name.endswith(("brace", "bracket", "paren")))
+        if name in _DATA["arrows"]:
+            below, above = self.read_option(), self.read_argument()
+            return _Atom(scripts(symbol("mo", _DATA["arrows"][name], stretchy="true"), below, above, True))
+        if name in _DATA["alphabets"]:
+            return _Atom(set_alphabet(self.read_argument(self.is_block), _DATA["alphabets"][name]))
+        if name in _DATA["texts"]:
+            return _Atom(self.read_words(_DATA["texts"][name]))
+        if name == "operatorname":
+            has_limits = self.peek() == "*"
+            if has_limits:
+                self.next()
+            node = set_alphabet(element("mrow", self.read_argument()), "normal")
+            return _Atom(row(node), has_limits=has_limits and self.is_block, is_function=True)
+        if name in ("overset", "stackrel", "underset"):
+            mark, base = self.read_argument(), self.read_argument(self.is_block)
+            return _Atom(element("munder" if name == "underset" else "mover", base, mark))
+        if name in _BOXES:
+            return _Atom(element("menclose", self.read_argument(self.is_block), notation=_BOXES[name]))
+        if name == "phantom":
+            return _Atom(element("mphantom", self.read_argument(self.is_block)))
+        if name in ("color", "textcolor"):
+            color = self.parse_color(self.read_text())
+            content = self.read_argument(self.is_block)
+            return _Atom(element("mstyle", content, mathcolor=f"#{color}") if color else content)
+        if name == "left":
+            return _Atom(self.read_fence())
+        if name == "begin":
+            return _Atom(self.read_environment())
+        if name == "substack":
+            return _Atom(_LatexParser(self.read_text(), False, self.parse_color).read())
+        if name == "not":
+            node = self.read_argument()
+            if node.tag not in ("mo", "mi"):
+                raise FormulaError("\\not needs a symbol")
+            node.text = unicodedata.normalize("NFC", node.text + "\u0338")
+            return _Atom(node)
+        if name == "mathop":
+            return _Atom(self.read_argument(), has_limits=self.is_block)
+        if name == "bmod":
+            space = {"width": "0.222em"}
+            return _Atom(element("mrow", element("mspace", **space), symbol("mi", "mod"), element("mspace", **space)))
+        if name in ("pmod", "mod", "pod"):
+            nodes = [] if name == "pod" else [symbol("mi", "mod"), element("mspace", width="0.333em")]
+            nodes.append(self.read_argument())
+            if name != "mod":
+                nodes = [symbol("mo", "("), *nodes, symbol("mo", ")")]
+            return _Atom(element("mrow", element("mspace", width="1em"), *nodes))
+        if name == "label":
+            self.read_text()
+            return None
+        raise FormulaError(f"\\{name} is not supported")
+
+    def read_words(self, alphabet: str) -> Math:
+        """Read text, in which parts between $ are formulas again."""
+        nodes = []
+        for index, part in enumerate(self.read_text().split("$")):
+            if index % 2:
+                nodes.append(_LatexParser(part, False, self.parse_color).read())
+            elif part:
+                part = re.sub(r"\\([%$#&_{} ])", r"\1", re.sub(r"\s+", " ", part))
+                if "\\" in part:
+                    raise FormulaError("Commands in texts are not supported")
+                nodes.append(words(part.replace("{", "").replace("}", "")))
+                if alphabet:
+                    nodes[-1].set("mathvariant", alphabet)
+        return row(nodes)
+
+    def read_delimiter(self) -> str:
+        """Read a bracket after \\left, \\middle or \\right."""
+        token = self.next()
+        if token in (".", "<", ">"):
+            return {".": "", "<": "⟨", ">": "⟩"}[token]
+        if len(token) == 1 and token in "()[]|/":
+            return token
+        if token[1:] in _DATA["operators"]:
+            return _DATA["operators"][token[1:]]
+        raise FormulaError("Unknown bracket")
+
+    def read_fence(self) -> Math:
+        opening = self.read_delimiter()
+        parts, separators = [row(self.read_until("\\middle", "\\right"))], []
+        while self.next() == "\\middle":
+            separators.append(self.read_delimiter())
+            parts.append(row(self.read_until("\\middle", "\\right")))
+        return fence(opening, parts, self.read_delimiter(), separators)
+
+    def read_environment(self) -> Math:
+        name = self.read_text().rstrip("*")
+        matrix = _DATA["matrices"].get(name)
+        attributes = {}
+        if name in ("array", "subarray"):
+            sides = {"l": "left", "c": "center", "r": "right"}
+            attributes["columnalign"] = " ".join(sides[char] for char in self.read_text() if char in sides)
+        elif name in ("alignat", "alignedat"):
+            self.read_text()
+        elif matrix is None and name not in _ALIGNED | _CENTERED | set(_CASES):
+            raise FormulaError(f"{name} is not supported")
+        is_block, self.is_block = self.is_block, name in _ALIGNED | _CENTERED
+        rows: List[List[Math]] = [[]]
+        end = ""
+        while end != "\\end":
+            rows[-1].append(row(self.read_until("&", "\\end", *_ROW_ENDS)))
+            end = self.next()
+            if end in _ROW_ENDS:
+                rows.append([])
+                space = _LINE_SPACE.match(self.source, self.position)
+                self.position = space.end() if space else self.position
+        if self.read_text().rstrip("*") != name:
+            raise FormulaError("Environments overlap")
+        self.is_block = is_block
+        if len(rows) > 1 and len(rows[-1]) == 1 and rows[-1][0].tag == "mrow" and not len(rows[-1][0]):
+            rows.pop()
+
+        if name in _ALIGNED:
+            sides = ("right", "left") if name != "eqnarray" else ("right", "center", "left")
+            count = max(map(len, rows))
+            attributes = {
+                "columnalign": " ".join(sides[index % len(sides)] for index in range(count)), "columnspacing": "0em",
+            }
+        elif name in _CENTERED and len(rows) == len(rows[0]) == 1:
+            return rows[0][0]
+        elif name in _CASES:
+            attributes["columnalign"] = "left"
+        content = table(rows, **attributes)
+        if name in _CASES:
+            opening, closing = _CASES[name]
+            return fence(opening, [content], closing)
+        return fence(matrix[0], [content], matrix[1]) if matrix else content
+
+
+def latex_to_mathml(source: str, is_block: bool, parse_color: ColorParser) -> str:
+    """
+    Convert a formula.
+
+    Args:
+        source: The formula without what is around it, such as $$
+        is_block: The formula has a line of its own
+        parse_color: Returns RRGGBB, or None if a color is unknown
+
+    Raises:
+        FormulaError: The formula cannot be converted
+    """
+    return write_math(_LatexParser(source, is_block, parse_color).read(), is_block)

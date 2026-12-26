@@ -288,7 +288,8 @@
         "baseline": {"type": "integer", "default": 0},
         "link": {"type": "string"},
         "background": {"type": "string"},
-        "letter_spacing": {"type": "number", "default": 0.0}
+        "letter_spacing": {"type": "number", "default": 0.0},
+        "formula": {"type": "string"}
       },
       "required": ["text"],
       "additionalProperties": false

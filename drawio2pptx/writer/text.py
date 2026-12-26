@@ -12,6 +12,7 @@ from ..config import ConversionConfig
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY, replace_font
 from ..geom.units import px_to_emu, scale_font_size_for_pptx
 from ..model.intermediate import Label, TextParagraph, TextRun
+from .formulas import write_formula
 from .text_area import Insets
 from .xml import a, add_color, add_shadow
 
@@ -81,7 +82,7 @@ def write_paragraphs(text_frame, label: Label, config: ConversionConfig) -> None
             _set_bullet(paragraph, data, list_start)
         previous = data
         for run_data in data.runs:
-            _add_run(paragraph, run_data, label, config)
+            _add_run(paragraph, run_data, data.align, label, config)
 
 
 def _add_rule(paragraph, data: TextParagraph, label: Label) -> None:
@@ -109,7 +110,7 @@ def _set_bullet(paragraph, data: TextParagraph, start: int) -> None:
         ET.SubElement(properties, a("buChar"), char=_BULLETS[data.bullet_style])
 
 
-def _add_run(paragraph, data: TextRun, label: Label, config: ConversionConfig) -> None:
+def _add_run(paragraph, data: TextRun, align: str, label: Label, config: ConversionConfig) -> None:
     run = paragraph.add_run()
     run.text = data.text
     font, family = run.font, data.font_family or DRAWIO_DEFAULT_FONT_FAMILY
@@ -140,3 +141,5 @@ def _add_run(paragraph, data: TextRun, label: Label, config: ConversionConfig) -
         font._element.find(a("latin")).addprevious(highlight)
     if data.link and is_web_link(data.link):
         run.hyperlink.address = data.link
+    if data.formula:
+        write_formula(run._r, data.formula, align)

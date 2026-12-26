@@ -1,0 +1,142 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100" math="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v0" value="Area \(\pi r^2\) here" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v1" value="one $x^2$ two" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="20" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="\[\frac{a}{b}\]" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="20" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="Text $$\sum_{i=1}^n i$$ after" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="20" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="&lt;b&gt;Bold&lt;/b&gt;&lt;br&gt;$$x$$&lt;br&gt;end" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="20" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="\begin{equation}a=b\end{equation}" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="100" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="\(\sum_{i=1}^n i\)" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="100" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="`sum_(i=1)^n i^3=((n(n+1))/2)^2`" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="100" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="$$\unknown{x}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="100" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="$$\frac{a}{b$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="100" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="$$a \text{ if } b$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="180" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value="left $$x$$" style="html=1;whiteSpace=wrap;align=left;" vertex="1" parent="1">
+          <mxGeometry x="180" y="180" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value="`a/b` and `x`" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="180" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v13" value="A&lt;br&gt;\(x&lt;br&gt;+y\)" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="180" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v14" value="\$$x$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="180" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v15" value="$$&lt;b&gt;x&lt;/b&gt;+&lt;i&gt;y&lt;/i&gt;$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v16" value="\(a &amp; b\)" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="260" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v17" value="$$\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="260" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v18" value="$$x$$ $$y$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="260" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v19" value="100$$ and 200$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="260" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v20" value="`not math" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="340" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v21" value="$$\ce{H2O}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="340" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v22" value="$$\color{red}{x}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="340" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="lines" value="1.&lt;br&gt;\(a\)&lt;br&gt;\(\frac{a}{b}\) after" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="340" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="list" value="&lt;ul&gt;&lt;li&gt;one $$x$$&lt;/li&gt;&lt;li&gt;\(y\) two&lt;/li&gt;&lt;/ul&gt;" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="340" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="japanese" value="日本語 \(x\) 数式 $$\text{速度} = \frac{距離}{時間}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="420" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="top" value="$$E=mc^2$$" style="html=1;whiteSpace=wrap;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="180" y="420" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="entities" value="\(E=mc^2\) &amp;amp; \(a&amp;lt;b\)" style="html=1;whiteSpace=wrap;verticalAlign=bottom;align=right;" vertex="1" parent="1">
+          <mxGeometry x="340" y="420" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="upright" value="$$\frac{x}{y}$$" style="html=1;whiteSpace=wrap;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="500" y="420" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="format" value="$$x \in \{1,\dots,n\}$$" style="html=1;whiteSpace=wrap;fontSize=18;fontColor=#0000FF;fontStyle=5;textShadow=1;textOpacity=50;" vertex="1" parent="1">
+          <mxGeometry x="660" y="420" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="plain" value="plain $$x&#10;+y$$ `a&lt;b`" style="whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="500" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="border" value="\(\frac{a}{b}\)" style="html=1;whiteSpace=wrap;labelBorderColor=#FF0000;labelBackgroundColor=#FFFF00;" vertex="1" parent="1">
+          <mxGeometry x="180" y="500" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="other" value="A 󰀁 icon, 𝒙 and \(𝒙\)" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="500" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="mixed" value='&lt;b&gt;Bold \(x\)&lt;/b&gt; &lt;font color="#FF0000"&gt;$$y$$&lt;/font&gt;&lt;p&gt;next&lt;/p&gt;' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="500" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="beside" value="$$a$$" style="html=1;whiteSpace=wrap;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="660" y="500" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="table" value="" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;" vertex="1" parent="1">
+          <mxGeometry x="20" y="560" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="row" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;fillColor=none;" vertex="1" parent="table">
+          <mxGeometry x="0" y="0" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="cell0" value="$$\frac{x}{2}$$" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="row">
+          <mxGeometry x="0" y="0" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="cell1" value="`x^2`" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="row">
+          <mxGeometry x="120" y="0" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="text" value="$$\sqrt{x}$$" style="text;html=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="560" width="60" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="$$\frac{x}{2}$$" style="html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="600" as="sourcePoint"/>
+            <mxPoint x="560" y="600" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="\(x^2\)" style="html=1;labelBackgroundColor=#FFFF00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="600" as="sourcePoint"/>
+            <mxPoint x="780" y="600" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

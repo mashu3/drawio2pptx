@@ -1,5 +1,6 @@
 /** Where the label of a shape goes, and how much space is around it. */
 import { shapeSize, styleNumber, type StyleValues } from "../data/shapes";
+import { measure } from "../formula/size";
 import { create, Label, type Insets, type TextParagraph } from "../model/model";
 import { labelInsets } from "../stencil/basic";
 
@@ -69,13 +70,21 @@ export function cylinderLid(shapeType: string, style: StyleValues, h: number): n
 function estimateSize(paragraphs: TextParagraph[]): [width: number, height: number] {
   let [width, height] = [0, 0];
   for (const { runs, indent, line_spacing: spacing } of paragraphs) {
-    let line = indent;
+    let [line, lineHeight] = [indent, runs.length ? 0 : 12];
     for (const run of runs) {
-      // Chinese and Japanese characters are as wide as they are high
-      for (const char of run.text) line += (run.font_size || 12) * (char > "\u2e7f" ? 1 : 0.6);
+      const size = run.font_size || 12;
+      if (run.formula) {
+        const [formulaWidth, formulaHeight] = measure(run.formula);
+        line += formulaWidth * size;
+        lineHeight = Math.max(lineHeight, (formulaHeight / 1.2) * size);
+      } else {
+        // Chinese and Japanese characters are as wide as they are high
+        for (const char of run.text) line += size * (char > "\u2e7f" ? 1 : 0.6);
+        lineHeight = Math.max(lineHeight, size);
+      }
     }
     width = Math.max(width, line);
-    height += Math.max(...runs.map((run) => run.font_size || 12)) * 1.2 * spacing;
+    height += lineHeight * 1.2 * spacing;
   }
   return [width + 4, height];
 }
