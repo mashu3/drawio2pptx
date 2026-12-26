@@ -8,12 +8,12 @@ import { normalizeImagePath } from "../media/image_utils";
 import {
   create, Header, Label, Picture, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
 } from "../model/model";
-import { getAbsolutePosition, parseGeometry } from "./geometry";
+import { findCell, getAbsolutePosition, parseGeometry } from "./geometry";
 import { parseColor } from "./color";
 import { glossyParts, needsParts, swimlaneParts } from "./frames";
 import { buildLabel } from "./labels";
 import type { ShapeResolver } from "./resolver";
-import { CellStyle } from "./style";
+import { CellStyle, parseStyle } from "./style";
 import { estimateTextSize, formatLabel, readText } from "./text";
 
 /** Where a line may break: at white space, and next to any Chinese, Japanese or Korean character. */
@@ -87,7 +87,10 @@ export class ShapeReader {
     }
     let isEmpty = isImage;
     if (!isImage) {
-      const { empty, ...look } = await this.resolver.resolve(shapeType, values, w, h);
+      const parent = findCell(cell.getAttribute("parent"), page);
+      const { empty, ...look } = await this.resolver.resolve(
+        shapeType, values, w, h, attribute(cell, "value"), parent && parseStyle(attribute(parent, "style")),
+      );
       Object.assign(shape, look);
       isEmpty = empty;
     }

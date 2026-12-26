@@ -8,7 +8,7 @@ from pptx.enum.shapes import MSO_SHAPE
 
 from ..geom.units import px_to_emu
 from ..model.intermediate import GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, ShapeElement, Style, VectorPart
-from .xml import a, add_fill, add_glass_fill, add_line_details, add_shape_fill
+from .xml import a, add_fill, add_glass_fill, add_line_details, add_part_gradient, add_shape_fill
 
 _COMMAND_TAGS = {"M": "moveTo", "L": "lnTo", "C": "cubicBezTo"}
 
@@ -91,13 +91,16 @@ def add_vector_part(shapes, part: VectorPart, style: Style, x: float, y: float, 
             properties.remove(child)
     _add_geometry(properties, ((part.commands, {}),), w, h)
 
-    if part.fill == SHAPE_FILL:
+    color = _resolve_color(part.fill, style)
+    if part.gradient and color:
+        add_part_gradient(properties, color, part.gradient, part.fill_alpha * style.fill_opacity)
+    elif part.fill == SHAPE_FILL:
         add_shape_fill(properties, style, part.fill_alpha)
     elif part.fill == GLASS_FILL:
         # The path starts at 40 % of the height of the glass, and the color ends at 60 %
         add_glass_fill(properties, 1.5 * px_to_emu(part.commands[0][2]) / px_to_emu(h), style.fill_opacity)
     else:
-        add_fill(properties, _resolve_color(part.fill, style), part.fill_alpha * style.fill_opacity)
+        add_fill(properties, color, part.fill_alpha * style.fill_opacity)
 
     line = ET.SubElement(properties, a("ln"), w=str(int(px_to_emu(part.stroke_width))))
     add_fill(line, _resolve_color(part.stroke, style), part.stroke_alpha * style.stroke_opacity)

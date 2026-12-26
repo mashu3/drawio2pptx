@@ -25,7 +25,7 @@ export function parseGeometry(cell: Element): Geometry | null {
 
 const cellsOfPages = new WeakMap<Element, Map<string, Element>>();
 
-function findCell(id: string | null, page: Element): Element | null {
+export function findCell(id: string | null, page: Element): Element | null {
   let cells = cellsOfPages.get(page);
   if (!cells) {
     // The first one counts if an id is repeated

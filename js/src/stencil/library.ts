@@ -3,7 +3,8 @@
  *
  * draw.io describes most library icons (AWS, Azure, Cisco, ...) as vector stencils and ships all of
  * them in one file, stencils.min.js. This module downloads that file and looks up single stencils by
- * their draw.io shape name. No stencil data is distributed with drawio2pptx.
+ * their draw.io shape name. The scripts of the shapes that draw.io draws in code are downloaded in the same
+ * way, one file for each library. No stencil data and no script is distributed with drawio2pptx.
  *
  * A fixed, tested release is used first. Only shapes missing from it are looked up in the
  * current draw.io version, so a format change there cannot break shapes that already work.
@@ -11,10 +12,13 @@
 import type { ConversionConfig } from "../config";
 import { attribute, findAll, parseXml } from "../dom";
 import type { ConversionLogger } from "../logger";
+import { findScript, ShapeScripts } from "./shape_scripts";
 
 export const DRAWIO_VERSION = "v32.8.2";
 const bundleUrl = (ref: string) =>
   `https://raw.githubusercontent.com/jgraph/drawio/${ref}/src/main/webapp/js/stencils.min.js`;
+const scriptUrl = (name: string) =>
+  `https://raw.githubusercontent.com/jgraph/drawio/${DRAWIO_VERSION}/src/main/webapp/shapes/${name}.js`;
 const URLS = [bundleUrl(DRAWIO_VERSION), bundleUrl("dev")];
 
 const DRAW_TAGS = new Set([
@@ -159,8 +163,18 @@ export class StencilBundle {
   }
 }
 
-/** Bundles are shared between conversions with the same way to download them. */
-const bundles = new WeakMap<ConversionConfig["download"], Map<string, Promise<StencilBundle>>>();
+function readScripts(text: string): ShapeScripts {
+  if (!text.trim()) throw new Error("the file is empty");
+  const scripts = new ShapeScripts();
+  scripts.load(text);
+  return scripts;
+}
+
+type Download = ConversionConfig["download"];
+
+/** Files are shared between conversions with the same way to download them. */
+const bundles = new WeakMap<Download, Map<string, Promise<StencilBundle>>>();
+const scripts = new WeakMap<Download, Map<string, Promise<ShapeScripts>>>();
 
 /** Finds stencils by draw.io shape name (e.g. mxgraph.aws4.s3). */
 export class StencilLibrary {
@@ -171,26 +185,35 @@ export class StencilLibrary {
   async find(shapeName: string | null | undefined): Promise<Element | null> {
     if (!shapeName?.toLowerCase().startsWith("mxgraph.")) return null;
     for (const url of URLS) {
-      const stencil = (await this.open(url))?.find(shapeName);
+      const stencil = (await this.open(bundles, url, StencilBundle.read, "stencils from "))?.find(shapeName);
       if (stencil) return stencil;
     }
     return null;
   }
 
-  private async open(url: string): Promise<StencilBundle | null> {
+  /** The scripts that draw this shape, or null if draw.io has none for it. */
+  async findScripts(shapeType: string): Promise<ShapeScripts | null> {
+    const file = findScript(shapeType);
+    const found = file ? await this.open(scripts, scriptUrl(file), readScripts, "shapes from ") : null;
+    return found?.shapes.has(shapeType) ? found : null;
+  }
+
+  /** Download a file and read it, unless that has been done before. */
+  private async open<T>(
+    files: WeakMap<Download, Map<string, Promise<T>>>, url: string, read: (text: string) => T | Promise<T>,
+    kind: string,
+  ): Promise<T | null> {
     if (this.unavailable.has(url)) return null;
     const { download } = this.config;
-    if (!bundles.has(download)) bundles.set(download, new Map());
-    const loaded = bundles.get(download)!;
-    if (!loaded.has(url)) {
-      loaded.set(url, download(url).then((data) => StencilBundle.read(new TextDecoder().decode(data))));
-    }
+    if (!files.has(download)) files.set(download, new Map());
+    const loaded = files.get(download)!;
+    if (!loaded.has(url)) loaded.set(url, download(url).then((data) => read(new TextDecoder().decode(data))));
     try {
       return await loaded.get(url)!;
     } catch (error) {
       loaded.delete(url); // the next conversion tries again
       this.unavailable.add(url);
-      this.logger.warn(`Could not load the draw.io stencils from ${url}: ${error}`);
+      this.logger.warn(`Could not load the draw.io ${kind}${url}: ${error}`);
       return null;
     }
   }

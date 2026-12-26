@@ -36,12 +36,16 @@ _NUMBER = re.compile(r"-?\d+(\.\d+)?")
 # ---- the two steps of a conversion ----
 @contextmanager
 def _offline():
-    """Take stencils from spec/stencils.min.js, and nothing from the network."""
+    """Take stencils from spec/stencils.min.js, scripts from spec/shapes, and nothing from the network."""
     def refuse(*args, **options):
         raise OSError("no network in tests")
 
-    content = (SPEC / "stencils.min.js").read_bytes()
-    with patch.object(library, "_bundles", {}), patch.object(library, "_download", lambda url: content), \
+    def read(url: str) -> bytes:
+        folder, _, name = url.partition("/webapp/")[2].partition("/")
+        return (SPEC / name if folder == "js" else SPEC / folder / name).read_bytes()
+
+    with patch.object(library, "_bundles", {}), patch.object(library, "_scripts", {}), \
+            patch.object(library, "_download", read), \
             patch("urllib.request.urlopen", refuse):
         yield
 

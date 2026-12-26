@@ -4,7 +4,7 @@ Intermediate model: what to draw on each slide.
 The loader fills it in from draw.io, and the writer needs nothing else. All lengths are in px, colors are
 RRGGBB, and None means "no color". The model can be stored as JSON (see serialize.py).
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import List, Literal, Optional, Tuple, Union
 
 # Colors of a VectorPart that stand for the fill and stroke of its shape
@@ -136,6 +136,17 @@ class Header:
 
 
 @dataclass
+class Gradient:
+    """How the fill of a part changes into another color."""
+    color: str  # At its end. It starts with the fill
+    direction: str = "south"  # Towards its end: north, south, east or west
+    start: float = 0.0  # Its upper or left side, as a part of the height or width of the shape
+    end: float = 1.0
+    start_opacity: float = 1.0
+    end_opacity: float = 1.0
+
+
+@dataclass
 class VectorPart:
     """
     A path painted with one fill and stroke, relative to the top left of the shape.
@@ -150,12 +161,10 @@ class VectorPart:
     dashed: bool = False
     fill_alpha: float = 1.0
     stroke_alpha: float = 1.0
+    gradient: Optional[Gradient] = None
 
     def same_paint(self, other: "VectorPart") -> bool:
-        return (
-            (self.fill, self.stroke, self.stroke_width, self.dashed, self.fill_alpha, self.stroke_alpha)
-            == (other.fill, other.stroke, other.stroke_width, other.dashed, other.fill_alpha, other.stroke_alpha)
-        )
+        return replace(self, commands=[]) == replace(other, commands=[])
 
 
 @dataclass
@@ -186,6 +195,7 @@ class ShapeElement(BaseElement):
     preset: str = "rect"  # Name of a PowerPoint shape (DrawingML), or "line"
     adjustments: List[float] = field(default_factory=list)  # Adjustments of the preset, as fractions
     parts: List[VectorPart] = field(default_factory=list)
+    texts: List[Label] = field(default_factory=list)  # Texts that the parts contain, besides the label
     transform: Transform = field(default_factory=Transform)
     style: Style = field(default_factory=Style)
     label: Optional[Label] = None

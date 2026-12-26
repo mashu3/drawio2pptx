@@ -8,6 +8,7 @@ import re
 from dataclasses import dataclass, field, replace
 from typing import Dict, List, Optional, Tuple
 
+from ..fonts import char_width
 from ..formula.size import measure
 from ..media.image_utils import get_data_uri_size
 from ..model.intermediate import InlineImage, Label, TextParagraph, TextRun
@@ -28,17 +29,6 @@ _DEFAULT_FONT_SIZE = 12.0
 _UNKNOWN_SIZE = 100.0
 # Indent (px) of each level of a list
 _LIST_INDENT = 36.0
-
-# Widths of the characters from " " to "~" in Helvetica and Arial, in thousandths of the font size
-_WIDTHS = (
-    278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556,
-    556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833,
-    722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556,
-    556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334,
-    260, 334, 584,
-)
-_BOLD = 1.06  # How much wider bold text is
-_MONOSPACED = 0.6
 
 
 def read_image(
@@ -105,15 +95,6 @@ class _Line:
         self.height = max(self.height, other.height)
 
 
-def _char_width(char: str, run: TextRun) -> float:
-    if char > "\u2e7f":
-        return 1.0
-    if "courier" in (run.font_family or "").lower():
-        return _MONOSPACED
-    width = _WIDTHS[ord(char) - 32] if " " <= char <= "~" else 278 if char == SPACE else 556
-    return width / 1000 * (_BOLD if run.bold else 1.0)
-
-
 def _split_words(paragraph: TextParagraph) -> List[Tuple[bool, List[_Line]]]:
     """Whether each word is a space, and its characters as lines of their own."""
     words: List[Tuple[bool, List[_Line]]] = [(False, [])]
@@ -134,7 +115,7 @@ def _split_words(paragraph: TextParagraph) -> List[Tuple[bool, List[_Line]]]:
             words[-1][1].append(_Line(width * size, max(formula_height * size, height)))
         else:
             for char in run.text:
-                part = _Line(_char_width(char, run) * size + run.letter_spacing, height)
+                part = _Line(char_width(char, run.font_family, run.bold) * size + run.letter_spacing, height)
                 if char == " " or char > "\u2e7f":
                     words += [(char == " ", [part]), (False, [])]
                 else:

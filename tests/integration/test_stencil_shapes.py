@@ -7,16 +7,26 @@ from drawio2pptx.loader import DrawIOLoader
 from drawio2pptx.writer import PPTXWriter
 from drawio2pptx.logger import ConversionLogger
 from drawio2pptx.stencil import library as library_module
+from tests.spec_tools import SPEC
 from tests.stencil_data import bundle
 
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+
+
+def download(url):
+    if "/shapes/" not in url:
+        return bundle()
+    if url.endswith("/mxElectrical.js"):
+        return (SPEC / "shapes" / "mxElectrical.js").read_bytes()
+    raise OSError("offline")
 
 
 @pytest.fixture
 def convert(tmp_path, monkeypatch):
     """Convert one vertex and return the slide's shapes."""
     monkeypatch.setattr(library_module, "_bundles", {})
-    monkeypatch.setattr(library_module, "_download", lambda url: bundle())
+    monkeypatch.setattr(library_module, "_scripts", {})
+    monkeypatch.setattr(library_module, "_download", download)
     config = ConversionConfig()
     config.image_cache_dir = str(tmp_path / "cache")
 
@@ -74,11 +84,26 @@ def test_known_shape_stays_a_native_shape(convert):
 @pytest.mark.parametrize("style, message", [
     ("shape=mxgraph.test.icons.unknown", "Unsupported shape 'mxgraph.test.icons.unknown' was drawn as a rectangle"),
     ("shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.test.none", "Unknown icon 'mxgraph.test.none' was left out"),
-    ("shape=mxgraph.test.icons.labelled", "Text inside the shape 'mxgraph.test.icons.labelled' was left out"),
+    ("shape=mxgraph.electrical.test.endless",
+     "The shape 'mxgraph.electrical.test.endless' could not be drawn: too many steps"),
 ])
 def test_unsupported_shape_is_reported(convert, style, message):
     convert(style)
     assert [(w.element_id, w.message) for w in convert.logger.get_warnings()] == [("v", message)]
+
+
+def test_text_of_a_stencil_is_kept(convert):
+    shapes = convert("shape=mxgraph.test.icons.labelled")
+    assert [shape.text_frame.text for shape in shapes if shape.has_text_frame and shape.text_frame.text]
+    assert not convert.logger.get_warnings()
+
+
+def test_missing_script_is_reported_once(convert):
+    convert("shape=mxgraph.floorplan.wall")
+    assert [w.message for w in convert.logger.get_warnings()] == [
+        "Could not load the draw.io shapes 'mxFloorplan': offline",
+        "Unsupported shape 'mxgraph.floorplan.wall' was drawn as a rectangle",
+    ]
 
 
 @pytest.mark.parametrize("style", [

@@ -67,6 +67,8 @@ class ShapeWriter:
             result, text_shape = self._add_parts(shapes, shape)
         else:
             result = text_shape = self._add_preset(shapes, shape)
+        for index, text in enumerate(shape.texts):
+            self._add_part_text(shapes, shape, text, index)
         label = shape.label
         # Mirroring a shape in PowerPoint mirrors its text too, so the label needs its own box
         flipped = shape.transform.flip_h or shape.transform.flip_v
@@ -87,6 +89,16 @@ class ShapeWriter:
             is_turned = label.inside and not flipped
             self.add_label_images(shapes, label, shape, shape.transform.rotation if is_turned else 0.0)
         return result
+
+    def _add_part_text(self, shapes, shape: ShapeElement, text: Label, index: int) -> None:
+        """Add a text that is part of the drawing of a shape. It turns with the shape, but is never mirrored."""
+        transform = shape.transform
+        x = shape.w - text.x - text.w if transform.flip_h else text.x
+        y = shape.h - text.y - text.h if transform.flip_v else text.y
+        x, y = rotate_with(x, y, text.w, text.h, shape.w, shape.h, transform.rotation)
+        box = add_text_box(shapes, replace(text, x=x, y=y), shape.x, shape.y, self.config)
+        box.rotation = transform.rotation
+        _set_name(box, "shape-text", shape.id, f":{index}" if index else "")
 
     def add_label_images(self, shapes, label: Label, element: BaseElement, rotation: float = 0.0) -> None:
         """

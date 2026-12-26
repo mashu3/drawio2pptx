@@ -153,3 +153,30 @@ test("diagrams are found inside of images, pages and documents", async () => {
   );
   assert.equal(error, "NoDiagramError");
 });
+
+test("scripts of shapes cannot run forever or reach the page", async () => {
+  const bodies = {
+    "while (true) {}": "too many steps",
+    "var s = 'aaaaaaaaaa'; while (true) s += s;": "text too long",
+    "var a = [1]; while (true) a = a.concat(a);": "array too long",
+    "var a = ['']; for (var i = 0; i < 60; i++) a = [a, a]; a.join('');": "text too long",
+    "var f = function() { f(); }; f();": "",
+    "document.title = 'changed';": "unknown name 'document'",
+    "globalThis.x = 1;": "unknown name 'globalThis'",
+    "c.moveTo.constructor('return 1')();": "",
+    "[].constructor.constructor('return 1')();": "",
+    "eval('1');": "unknown name 'eval'",
+  };
+  for (const [body, message] of Object.entries(bodies)) {
+    const warnings = await page.evaluate(async ([content, script]) => {
+      const download = async () => new TextEncoder().encode(script);
+      return (await drawio2pptx.convert(content, { download })).warnings.map((warning) => warning.message ?? warning);
+    }, [file(diagram(box("", "shape=mxgraph.floorplan.test"))), `
+      function Test() {}
+      mxUtils.extend(Test, mxShape);
+      Test.prototype.paintVertexShape = function(c, x, y, w, h) { ${body} };
+      mxCellRenderer.registerShape('mxgraph.floorplan.test', Test);`]);
+    const start = `The shape 'mxgraph.floorplan.test' could not be drawn: ${message}`;
+    assert.ok(warnings.some((warning) => warning.startsWith(start)), `${body}: ${warnings}`);
+  }
+});

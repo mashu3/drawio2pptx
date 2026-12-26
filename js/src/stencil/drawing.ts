@@ -9,15 +9,11 @@ import { lookup } from "../data/lookup";
 import { styleNumber, type StyleValues } from "../data/shapes";
 import { attribute, findChildren } from "../dom";
 import type { Point } from "../geom/polyline";
-import { create, SHAPE_FILL, SHAPE_STROKE, VectorPart, type Command } from "../model/model";
-import { parseNumber } from "../numbers";
-import { edgesOf, flatten, splitForEvenOdd } from "./winding";
+import { create, SHAPE_FILL, SHAPE_STROKE, VectorPart, type Label } from "../model/model";
+import { modulo, parseNumber } from "../numbers";
+import { Canvas, merge, rectCommands, type Bounds, type Color } from "./canvas";
 
 type FindStencil = (name: string | null | undefined) => Promise<Element | null>;
-type Color = string | null;
-
-const KAPPA = 0.5522847498;
-const MASK_SIZE = 256;
 
 function numberOf(element: Element, name: string, fallback = 0): number {
   return parseNumber(element.getAttribute(name)) ?? fallback;
@@ -42,111 +38,20 @@ function resolveColor(element: Element, style: StyleValues): Color {
   return lookup(SHAPE_COLORS, styled) ?? parseColor(styled) ?? fallback;
 }
 
-/** Convert an SVG arc to Bezier curves (SVG 1.1, appendix F.6). */
-function arcToCurves(
-  [x0, y0]: Point, rx: number, ry: number, rotation: number, largeArc: boolean, sweep: boolean, [x, y]: Point,
-): Command[] {
-  [rx, ry] = [Math.abs(rx), Math.abs(ry)];
-  if (x0 === x && y0 === y) return [];
-  if (rx === 0 || ry === 0) return [["L", x, y]];
-  const phi = (rotation * Math.PI) / 180;
-  const [cosPhi, sinPhi] = [Math.cos(phi), Math.sin(phi)];
-  const [dx, dy] = [(x0 - x) / 2, (y0 - y) / 2];
-  const x1 = cosPhi * dx + sinPhi * dy;
-  const y1 = -sinPhi * dx + cosPhi * dy;
-  const scale = (x1 / rx) ** 2 + (y1 / ry) ** 2;
-  if (scale > 1) {
-    rx *= Math.sqrt(scale);
-    ry *= Math.sqrt(scale);
-  }
-  const denominator = (rx * y1) ** 2 + (ry * x1) ** 2;
-  let factor = Math.sqrt(Math.max(0, ((rx * ry) ** 2 - denominator) / denominator));
-  if (largeArc === sweep) factor = -factor;
-  const [cxp, cyp] = [(factor * rx * y1) / ry, (-factor * ry * x1) / rx];
-  const cx = cosPhi * cxp - sinPhi * cyp + (x0 + x) / 2;
-  const cy = sinPhi * cxp + cosPhi * cyp + (y0 + y) / 2;
-  const start = Math.atan2((y1 - cyp) / ry, (x1 - cxp) / rx);
-  let delta = Math.atan2((-y1 - cyp) / ry, (-x1 - cxp) / rx) - start;
-  if (sweep && delta < 0) delta += 2 * Math.PI;
-  else if (!sweep && delta > 0) delta -= 2 * Math.PI;
-  const count = Math.max(1, Math.ceil(Math.abs(delta) / (Math.PI / 2) - 1e-9));
-  const step = delta / count;
-  const handle = (4 / 3) * Math.tan(step / 4);
-  const point = (ux: number, uy: number): Point => [
-    cx + rx * ux * cosPhi - ry * uy * sinPhi, cy + rx * ux * sinPhi + ry * uy * cosPhi,
-  ];
-  return Array.from({ length: count }, (_, i): Command => {
-    const [a, b] = [start + i * step, start + (i + 1) * step];
-    const c1 = point(Math.cos(a) - handle * Math.sin(a), Math.sin(a) + handle * Math.cos(a));
-    const c2 = point(Math.cos(b) + handle * Math.sin(b), Math.sin(b) - handle * Math.cos(b));
-    const end = i === count - 1 ? [x, y] as Point : point(Math.cos(b), Math.sin(b));
-    return ["C", ...c1, ...c2, ...end];
-  });
-}
-
-type Bounds = [x: number, y: number, w: number, h: number];
-
-function rectCommands(x: number, y: number, w: number, h: number): Command[] {
-  return [["M", x, y], ["L", x + w, y], ["L", x + w, y + h], ["L", x, y + h], ["Z"]];
-}
-
-function roundRectCommands(x: number, y: number, w: number, h: number, r: number): Command[] {
-  const k = r * (1 - KAPPA);
-  const [right, bottom] = [x + w, y + h];
-  return [
-    ["M", x + r, y], ["L", right - r, y], ["C", right - k, y, right, y + k, right, y + r],
-    ["L", right, bottom - r], ["C", right, bottom - k, right - k, bottom, right - r, bottom],
-    ["L", x + r, bottom], ["C", x + k, bottom, x, bottom - k, x, bottom - r],
-    ["L", x, y + r], ["C", x, y + k, x + k, y, x + r, y], ["Z"],
-  ];
-}
-
-function ellipseCommands(x: number, y: number, w: number, h: number): Command[] {
-  const [rx, ry] = [w / 2, h / 2];
-  const [cx, cy] = [x + rx, y + ry];
-  const [kx, ky] = [rx * KAPPA, ry * KAPPA];
-  return [
-    ["M", x, cy], ["C", x, cy - ky, cx - kx, y, cx, y],
-    ["C", cx + kx, y, x + w, cy - ky, x + w, cy],
-    ["C", x + w, cy + ky, cx + kx, y + h, cx, y + h],
-    ["C", cx - kx, y + h, x, cy + ky, x, cy], ["Z"],
-  ];
-}
-
-interface PaintState {
-  fill: Color;
-  stroke: Color;
-  strokeWidth: number;
-  dashed: boolean;
-  alpha: number;
-  fillAlpha: number;
-  strokeAlpha: number;
-}
-
 /** Stencils that are part of another one. */
 export type Icons = ReadonlyMap<string, Element>;
 
 /** Runs the drawing instructions of one stencil. */
-class StencilPainter {
-  readonly parts: VectorPart[] = [];
-  private commands: Command[] = [];
-  private position: Point = [0, 0];
-  private readonly angle: number;
-  private readonly center: Point;
+class StencilPainter extends Canvas {
   private readonly origin: Point;
   private readonly sx: number;
   private readonly sy: number;
-  private state: PaintState;
-  private readonly saved: PaintState[] = [];
 
   constructor(
-    stencil: Element, private readonly style: StyleValues, [x, y, w, h]: Bounds, fill: Color, stroke: Color,
-    private readonly icons: Icons,
+    stencil: Element, style: StyleValues, bounds: Bounds, fill: Color, stroke: Color, private readonly icons: Icons,
   ) {
-    this.angle = lookup({ south: 90, west: 180, north: 270 }, style.direction ?? "") ?? 0;
-    this.center = [x + w / 2, y + h / 2];
-    // A stencil turned by 90 degrees is laid out in swapped bounds and then rotated.
-    if (this.angle % 180 === 90) [x, y, w, h] = [x + (w - h) / 2, y + (h - w) / 2, h, w];
+    super(style, bounds);
+    let [x, y, w, h] = this.bounds;
     const [w0, h0] = [numberOf(stencil, "w", 100) || 100, numberOf(stencil, "h", 100) || 100];
     [this.sx, this.sy] = [w / w0, h / h0];
     if (stencil.getAttribute("aspect") === "fixed") {
@@ -155,38 +60,65 @@ class StencilPainter {
       y += (h - h0 * this.sy) / 2;
     }
     this.origin = [x, y];
-    const strokeWidth = stencil.getAttribute("strokewidth") === "inherit"
-      ? styleNumber(style, "strokeWidth", 1)
-      : numberOf(stencil, "strokewidth", 1) * this.scale;
-    this.state = { fill, stroke, strokeWidth, dashed: style.dashed === "1", alpha: 1, fillAlpha: 1, strokeAlpha: 1 };
+    Object.assign(this.state, { fill, stroke });
+    if (!inheritsStrokeWidth(stencil)) this.state.strokeWidth = numberOf(stencil, "strokewidth", 1) * this.scale;
   }
 
   private get scale(): number {
     return Math.min(this.sx, this.sy);
   }
 
-  paint(section: Element | undefined): void {
-    for (const element of section?.children ?? []) this.run(element);
+  /** Draw the background and the foreground of a stencil. */
+  draw(stencil: Element): void {
+    for (const name of ["background", "foreground"]) this.runAll(findChildren(stencil, name)[0]);
+  }
+
+  private runAll(parent: Element | undefined): void {
+    for (const element of parent?.children ?? []) this.run(element);
   }
 
   private run(element: Element): void {
     const { state } = this;
     switch (element.tagName) {
-      case "path": this.commands = this.readPath(element); break;
-      case "rect": this.commands = rectCommands(...this.boundsOf(element)); break;
+      case "path":
+        this.begin();
+        this.runAll(element);
+        break;
+      case "move": this.move(...this.pointOf(element)); break;
+      case "line": this.line(...this.pointOf(element)); break;
+      case "curve":
+        this.curve(...this.pointOf(element, "1"), ...this.pointOf(element, "2"), ...this.pointOf(element, "3"));
+        break;
+      case "quad": this.quad(...this.pointOf(element, "1"), ...this.pointOf(element, "2")); break;
+      case "arc":
+        this.arc(
+          numberOf(element, "rx") * this.sx, numberOf(element, "ry") * this.sy, numberOf(element, "x-axis-rotation"),
+          numberOf(element, "large-arc-flag") !== 0, numberOf(element, "sweep-flag") !== 0, ...this.pointOf(element),
+        );
+        break;
+      case "close": this.close(); break;
+      case "rect": this.rect(...this.boundsOf(element)); break;
       case "roundrect": {
         const [x, y, w, h] = this.boundsOf(element);
-        const radius = (Math.min(w, h) * (numberOf(element, "arcsize") || 15)) / 100;
-        this.commands = roundRectCommands(x, y, w, h, Math.min(radius, w / 2, h / 2));
+        const radius = Math.min((Math.min(w, h) * (numberOf(element, "arcsize") || 15)) / 100, w / 2, h / 2);
+        this.roundRect(x, y, w, h, radius, radius);
         break;
       }
-      case "ellipse": this.commands = ellipseCommands(...this.boundsOf(element)); break;
-      case "include-shape": this.include(element); break;
-      case "fill": this.finish(true, false); break;
-      case "stroke": this.finish(false, true); break;
-      case "fillstroke": this.finish(true, true); break;
-      case "save": this.saved.push({ ...state }); break;
-      case "restore": this.state = this.saved.pop() ?? state; break;
+      case "ellipse": this.ellipse(...this.boundsOf(element)); break;
+      case "text": {
+        const rotation = numberOf(element, "rotation") - (element.getAttribute("vertical") === "1" ? 90 : 0);
+        this.text(
+          attribute(element, "str"), ...this.pointOf(element), element.getAttribute("align") || "left",
+          element.getAttribute("valign") || "top", modulo(rotation, 360) === 270,
+        );
+        break;
+      }
+      case "include-shape": this.includeShape(element); break;
+      case "fill": this.paint(true, false); break;
+      case "stroke": this.paint(false, true); break;
+      case "fillstroke": this.paint(true, true); break;
+      case "save": this.save(); break;
+      case "restore": this.restore(); break;
       case "fillcolor": state.fill = resolveColor(element, this.style); break;
       case "strokecolor": state.stroke = resolveColor(element, this.style); break;
       case "strokewidth":
@@ -196,24 +128,18 @@ class StencilPainter {
       case "alpha": state.alpha = numberOf(element, "alpha", 1); break;
       case "fillalpha": state.fillAlpha = numberOf(element, "alpha", 1); break;
       case "strokealpha": state.strokeAlpha = numberOf(element, "alpha", 1); break;
+      case "fontsize": state.fontSize = numberOf(element, "size", 11) * this.scale; break;
+      case "fontstyle": state.fontStyle = Math.trunc(numberOf(element, "style")); break;
+      case "fontfamily": state.fontFamily = element.getAttribute("family"); break;
+      case "fontcolor": state.fontColor = resolveColor(element, this.style); break;
     }
   }
 
   /** Draw another stencil with the current colors. */
-  private include(element: Element): void {
+  private includeShape(element: Element): void {
     const stencil = this.icons.get(attribute(element, "name"));
-    if (!stencil) return;
-    const { direction: _, ...style } = this.style;
-    const painter = new StencilPainter(stencil, style, this.boundsOf(element), null, null, this.icons);
-    const isInherited = stencil.getAttribute("strokewidth") === "inherit";
-    painter.state = { ...this.state, strokeWidth: isInherited ? this.state.strokeWidth : painter.state.strokeWidth };
-    painter.paint(findChildren(stencil, "background")[0]);
-    painter.paint(findChildren(stencil, "foreground")[0]);
-    for (const part of painter.parts) {
-      part.commands = this.rotate(part.commands);
-      if (element.hasAttribute("strokewidth")) part.stroke_width = numberOf(element, "strokewidth", 1);
-      this.parts.push(part);
-    }
+    const strokeWidth = element.getAttribute("strokewidth") ? numberOf(element, "strokewidth", 1) : null;
+    if (stencil) includeStencil(this, stencil, this.boundsOf(element), this.icons, strokeWidth);
   }
 
   private pointOf(element: Element, suffix = ""): Point {
@@ -226,156 +152,37 @@ class StencilPainter {
   private boundsOf(element: Element): Bounds {
     return [...this.pointOf(element), numberOf(element, "w") * this.sx, numberOf(element, "h") * this.sy];
   }
+}
 
-  /**
-   * draw.io may go on drawing after "close" without a new "move". PowerPoint hides the
-   * whole shape in that case, so every outline has to begin with its own "M".
-   */
-  private readPath(path: Element): Command[] {
-    const result: Command[] = [];
-    let start = this.position;
-    let isOpen = false;
-    for (const element of path.children) {
-      if (element.tagName === "close") {
-        if (isOpen) {
-          result.push(["Z"]);
-          this.position = start;
-          isOpen = false;
-        }
-        continue;
-      }
-      if (element.tagName === "move") {
-        start = this.position = this.pointOf(element);
-        isOpen = false;
-        continue;
-      }
-      const commands = this.readSegment(element);
-      if (!commands.length) continue;
-      if (!isOpen) {
-        start = this.position;
-        result.push(["M", ...start]);
-        isOpen = true;
-      }
-      result.push(...commands);
-      this.position = commands[commands.length - 1].slice(-2) as Point;
-    }
-    return result;
-  }
+function inheritsStrokeWidth(stencil: Element): boolean {
+  return stencil.getAttribute("strokewidth") === "inherit";
+}
 
-  private readSegment(element: Element): Command[] {
-    switch (element.tagName) {
-      case "line": return [["L", ...this.pointOf(element)]];
-      case "curve": return [["C", ...this.pointOf(element, "1"), ...this.pointOf(element, "2"), ...this.pointOf(element, "3")]];
-      case "quad": {
-        const [[px, py], [qx, qy], [ex, ey]] = [this.position, this.pointOf(element, "1"), this.pointOf(element, "2")];
-        return [[
-          "C", px + ((qx - px) * 2) / 3, py + ((qy - py) * 2) / 3, ex + ((qx - ex) * 2) / 3, ey + ((qy - ey) * 2) / 3, ex, ey,
-        ]];
-      }
-      case "arc":
-        return arcToCurves(
-          this.position, numberOf(element, "rx") * this.sx, numberOf(element, "ry") * this.sy,
-          numberOf(element, "x-axis-rotation"), numberOf(element, "large-arc-flag") !== 0,
-          numberOf(element, "sweep-flag") !== 0, this.pointOf(element),
-        );
-      default: return [];
-    }
-  }
+/** Draw a stencil as a part of something else, with the current colors. */
+export function includeStencil(
+  canvas: Canvas, stencil: Element, bounds: Bounds, icons: Icons, strokeWidth: number | null = null, direction = "",
+): void {
+  const painter = new StencilPainter(stencil, { ...canvas.style, direction }, bounds, null, null, icons);
+  const { strokeWidth: ownWidth } = painter.state;
+  painter.state = { ...canvas.state, gradient: null };
+  if (!inheritsStrokeWidth(stencil)) painter.state.strokeWidth = ownWidth;
+  painter.draw(stencil);
+  canvas.include(painter, strokeWidth);
+}
 
-  private finish(useFill: boolean, useStroke: boolean): void {
-    const { state } = this;
-    const fill = useFill ? state.fill : null;
-    const stroke = useStroke ? state.stroke : null;
-    if (this.commands.length && (fill || stroke)) {
-      const outline = create(VectorPart, {
-        commands: this.rotate(this.commands), fill, stroke, stroke_width: state.strokeWidth, dashed: state.dashed,
-        fill_alpha: state.alpha * state.fillAlpha, stroke_alpha: state.alpha * state.strokeAlpha,
-      });
-      const areas = fill ? splitForEvenOdd(outline.commands) : [];
-      if (areas.length > 1) {
-        this.parts.push(...areas.map((commands) => create(VectorPart, { ...outline, commands, stroke: null })));
-        outline.fill = null;
-      }
-      if (outline.fill || outline.stroke) this.parts.push(outline);
-    }
-    this.commands = [];
-  }
-
-  private rotate(commands: Command[]): Command[] {
-    if (!this.angle) return commands;
-    const [cos, sin] = this.angle === 90 ? [0, 1] : this.angle === 180 ? [-1, 0] : [0, -1];
-    const [cx, cy] = this.center;
-    return commands.map(([op, ...values]) => {
-      const points: number[] = [];
-      for (let index = 0; index < values.length; index += 2) {
-        const [dx, dy] = [values[index]! - cx, values[index + 1]! - cy];
-        points.push(cx + dx * cos - dy * sin, cy + dx * sin + dy * cos);
-      }
-      return [op, ...points] as Command;
-    });
-  }
+export interface Drawing {
+  parts: VectorPart[];
+  texts: Label[];
 }
 
 /** Draw a stencil into the given bounds. */
 export function drawStencil(
   stencil: Element, style: StyleValues, bounds: Bounds, fill: Color = SHAPE_FILL, stroke: Color = SHAPE_STROKE,
   icons: Icons = new Map(),
-): VectorPart[] {
+): Drawing {
   const painter = new StencilPainter(stencil, style, bounds, fill, stroke, icons);
-  painter.paint(findChildren(stencil, "background")[0]);
-  painter.paint(findChildren(stencil, "foreground")[0]);
-  return merge(painter.parts, bounds);
-}
-
-/** The area filled by a path, with holes, on a grid: a number for each row, with a bit for each column. */
-function fillMask(commands: Command[], x: number, y: number, scale: number): bigint[] {
-  const mask = new Array<bigint>(MASK_SIZE).fill(0n);
-  for (const outline of flatten(commands)) {
-    const points = outline.map(([px, py]): Point => [(px - x) * scale - 0.5, (py - y) * scale - 0.5]);
-    for (const [[x1, y1], [x2, y2]] of edgesOf(points)) {
-      const end = Math.min(Math.ceil(Math.max(y1, y2)), MASK_SIZE);
-      for (let row = Math.max(Math.ceil(Math.min(y1, y2)), 0); row < end; row++) {
-        // Flip everything left of each crossing. What is flipped an odd number of times is inside
-        const crossing = Math.ceil(x1 + ((row - y1) * (x2 - x1)) / (y2 - y1));
-        mask[row] ^= (1n << BigInt(Math.min(Math.max(crossing, 0), MASK_SIZE))) - 1n;
-      }
-    }
-  }
-  return mask;
-}
-
-function hasSamePaint(a: VectorPart, b: VectorPart): boolean {
-  return (["fill", "stroke", "stroke_width", "dashed", "fill_alpha", "stroke_alpha"] as const).every(
-    (key) => a[key] === b[key],
-  );
-}
-
-/**
- * Join neighboring parts that are painted alike, so an icon needs fewer shapes.
- *
- * Overlapping areas would cancel out within one path, so overlapping parts stay separate.
- */
-function merge(parts: VectorPart[], [x, y, w, h]: Bounds): VectorPart[] {
-  const merged: VectorPart[] = [];
-  let covered: bigint[] = [];
-  const scale = MASK_SIZE / (Math.max(w, h) || 1);
-  for (const [index, part] of parts.entries()) {
-    const last = merged[merged.length - 1];
-    const alike = last !== undefined && hasSamePaint(last, part);
-    if (!alike && !(index + 1 < parts.length && hasSamePaint(part, parts[index + 1]))) {
-      merged.push(part);
-      continue;
-    }
-    const mask = part.fill ? fillMask(part.commands, x, y, scale) : [];
-    if (alike && !mask.some((bits, row) => bits & (covered[row] ?? 0n))) {
-      last.commands = [...last.commands, ...part.commands];
-      covered = mask.map((bits, row) => bits | (covered[row] ?? 0n));
-    } else {
-      merged.push(part);
-      covered = mask;
-    }
-  }
-  return merged;
+  painter.draw(stencil);
+  return { parts: merge(painter.parts, bounds), texts: painter.texts };
 }
 
 type Compose = (find: FindStencil, style: StyleValues, w: number, h: number) => Promise<VectorPart[]>;
@@ -384,7 +191,7 @@ async function drawGlyph(
   find: FindStencil, name: string | null | undefined, style: StyleValues, bounds: Bounds, color: string = SHAPE_STROKE,
 ): Promise<VectorPart[]> {
   const stencil = await find(name);
-  return stencil ? drawStencil(stencil, style, bounds, color, null) : [];
+  return stencil ? drawStencil(stencil, style, bounds, color, null).parts : [];
 }
 
 function tile(bounds: Bounds, fill: Color, stroke: Color = null): VectorPart {

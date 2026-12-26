@@ -93,11 +93,12 @@ Download `drawio2pptx.min.js` from the [latest release](https://github.com/mashu
 
 ## 🎯 AWS, Azure and Other Icon Libraries
 
-Icons that draw.io stores as stencils (`shape=mxgraph.…`, such as AWS, Azure, Cisco, Google Cloud and Kubernetes) are drawn as **native PowerPoint vector shapes**, so they stay sharp and can be recolored and edited.
+Icons that draw.io stores as stencils (`shape=mxgraph.…`, such as AWS, Azure, Cisco, Google Cloud and Kubernetes) are drawn as **native PowerPoint vector shapes**, so they stay sharp and can be recolored and edited. So are the shapes that draw.io draws in code, such as AWS 3D, Mockups, Floorplan and Electrical.
 
-**Important**: drawio2pptx does **not** redistribute any icons or stencils. The stencil definitions are downloaded from **[jgraph/drawio](https://github.com/jgraph/drawio/tree/v32.8.2)** at conversion time and cached on your computer or by your browser:
+**Important**: drawio2pptx does **not** redistribute any icons, stencils or code of draw.io. The stencil definitions and the scripts that draw shapes are downloaded from **[jgraph/drawio](https://github.com/jgraph/drawio/tree/v32.8.2)** at conversion time and cached on your computer or by your browser:
 
 - A fixed, tested version (v32.8.2) is used first. Only shapes missing from it are looked up in the current draw.io version.
+- The scripts are not run as JavaScript. drawio2pptx reads them with a small interpreter that can only draw, so they have no access to files, the network or the web page.
 - The first conversion that uses such icons needs an internet connection. On the command line, `--clear-cache` removes the cached files, and `--no-cache` converts without storing them.
 
 **Note**: Icons are subject to the licenses and terms of their respective owners. drawio2pptx is not affiliated with AWS, Microsoft, draw.io or any other icon provider.

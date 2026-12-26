@@ -3,8 +3,9 @@ draw.io stencil library access.
 
 draw.io describes most library icons (AWS, Azure, Cisco, ...) as vector stencils and
 ships all of them in one file, ``stencils.min.js``. This module downloads that file,
-caches it locally and looks up single stencils by their draw.io shape name. No stencil
-data is distributed with drawio2pptx.
+caches it locally and looks up single stencils by their draw.io shape name. The scripts
+of the shapes that draw.io draws in code are downloaded in the same way, one file for each
+library. No stencil data and no script is distributed with drawio2pptx.
 
 A fixed, tested release is used first. Only shapes missing from it are looked up in the
 current draw.io version, so a format change there cannot break shapes that already work.
@@ -19,16 +20,19 @@ import time
 import urllib.request
 import zlib
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Callable, Dict, List, Optional
 from urllib.parse import unquote
 
 from lxml import etree as ET
 
 from ..config import ConversionConfig, default_config
 from ..logger import ConversionLogger
+from .script import ScriptError
+from .shape_scripts import ShapeScripts, find_script
 
 DRAWIO_VERSION = "v32.8.2"
 _BUNDLE_URL = "https://raw.githubusercontent.com/jgraph/drawio/{ref}/src/main/webapp/js/stencils.min.js"
+_SCRIPT_URL = f"https://raw.githubusercontent.com/jgraph/drawio/{DRAWIO_VERSION}/src/main/webapp/shapes/{{name}}.js"
 PINNED_URL = _BUNDLE_URL.format(ref=DRAWIO_VERSION)
 LATEST_URL = _BUNDLE_URL.format(ref="dev")
 _LATEST_MAX_AGE_SECONDS = 24 * 60 * 60
@@ -175,12 +179,22 @@ class StencilBundle:
 
 # Parsed bundles are shared between conversions in the same process.
 _bundles: Dict[str, StencilBundle] = {}
+_scripts: Dict[str, ShapeScripts] = {}
 
 
 def _download(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": "drawio2pptx/1.0"})
     with urllib.request.urlopen(request, timeout=_DOWNLOAD_TIMEOUT_SECONDS) as response:
         return response.read()
+
+
+def _check_bundle(data: bytes) -> None:
+    StencilBundle(data.decode("utf-8"))
+
+
+def _check_script(data: bytes) -> None:
+    if not data.strip():
+        raise ScriptError("the file is empty")
 
 
 class StencilLibrary:
@@ -201,13 +215,30 @@ class StencilLibrary:
                 return stencil
         return None
 
+    def find_scripts(self, shape_type: str) -> Optional[ShapeScripts]:
+        """The scripts that draw this shape, or None if draw.io has none for it."""
+        file = find_script(shape_type)
+        if file is None or file in self._unavailable:
+            return None
+        if file not in _scripts:
+            scripts = ShapeScripts()
+            try:
+                scripts.load(self._load(_SCRIPT_URL.format(name=file), None, _check_script).decode("utf-8"))
+            except (OSError, ValueError, ScriptError) as e:
+                self._unavailable.add(file)
+                if self._logger:
+                    self._logger.warning(f"Could not load the draw.io shapes '{file}': {e}")
+                return None
+            _scripts[file] = scripts
+        return _scripts[file] if shape_type in _scripts[file].shapes else None
+
     def _bundle(self, url: str, max_age: Optional[float]) -> Optional[StencilBundle]:
         if url in _bundles:
             return _bundles[url]
         if url in self._unavailable:
             return None
         try:
-            _bundles[url] = StencilBundle(self._load(url, max_age).decode("utf-8"))
+            _bundles[url] = StencilBundle(self._load(url, max_age, _check_bundle).decode("utf-8"))
             return _bundles[url]
         except (OSError, ValueError, IndexError, struct.error, zlib.error, binascii.Error) as e:
             self._unavailable.add(url)
@@ -215,7 +246,7 @@ class StencilLibrary:
                 self._logger.warning(f"Could not load the draw.io stencils from {url}: {e}")
             return None
 
-    def _load(self, url: str, max_age: Optional[float]) -> bytes:
+    def _load(self, url: str, max_age: Optional[float], check: Callable[[bytes], None]) -> bytes:
         if not self._config.image_cache_enabled:
             return _download(url)
         name = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
@@ -225,8 +256,8 @@ class StencilLibrary:
             return path.read_bytes()
         try:
             data = _download(url)
-            StencilBundle(data.decode("utf-8"))  # Do not cache a file that cannot be read.
-        except (OSError, ValueError, IndexError, struct.error, zlib.error, binascii.Error):
+            check(data)  # Do not cache a file that cannot be read.
+        except (OSError, ValueError, ScriptError, IndexError, struct.error, zlib.error, binascii.Error):
             if cached:
                 return path.read_bytes()
             raise

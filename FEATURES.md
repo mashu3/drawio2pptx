@@ -74,24 +74,25 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| Shapes stored as stencils | 🔶 | 🔶 | Drawn as freeforms that keep their colors. The stencils are downloaded from draw.io once. Text inside a stencil is left out | [stencils](spec/cases/stencils) |
+| Shapes stored as stencils | ✅ | ✅ | Drawn as freeforms that keep their colors, with their texts. The stencils are downloaded from draw.io once | [stencils](spec/cases/stencils) |
 | AWS, Azure, Office, Cisco (old), Citrix, Dynamics 365, Active Directory, Alibaba Cloud, Allied Telesis, Cumulus, IBM Cloud, OpenStack, Veeam, VMware, Cloud & Enterprise, Signs, Sitemap, Fluid Power | ✅ | ✅ | Including AWS icons in a box and AWS groups | [stencils](spec/cases/stencils) |
-| AWS 3D | 🔶 | 🔶 | Only a few icons | [stencils](spec/cases/stencils) |
+| Shapes that draw.io draws in code | ✅ | ✅ | Drawn as freeforms with their gradients and texts. The code is downloaded from draw.io once, like the stencils | [shapes-from-scripts](spec/cases/shapes-from-scripts) |
+| AWS 3D | ✅ | ✅ |  | [shapes-from-scripts](spec/cases/shapes-from-scripts), [stencils](spec/cases/stencils) |
 | Google Cloud, IBM, Network, Networks 2025, Cisco 19, SAP, Cloudflare, Atlassian, Salesforce, Web Icons, Cabinets, Flowchart | ✅ | ✅ | Including icons in a box | [stencils](spec/cases/stencils), [shapes-icons-in-boxes](spec/cases/shapes-icons-in-boxes), [shapes-flowchart](spec/cases/shapes-flowchart) |
-| Rack, Cisco Safe, Electrical, Floorplan, P&ID, Material Design, iOS 7 | 🔶 | 🔶 | The shapes that are stencils. Others are rectangles, such as rack frames, switches, walls and valves | [stencils](spec/cases/stencils) |
+| Rack, Cisco Safe, Electrical, Floorplan, Material Design, iOS 6, iOS 7 | ✅ | ✅ |  | [shapes-from-scripts](spec/cases/shapes-from-scripts), [stencils](spec/cases/stencils) |
+| P&ID | 🔶 | 🔶 | All shapes. Labels of instruments that are tables in HTML become lines of text | [shapes-from-scripts](spec/cases/shapes-from-scripts), [stencils](spec/cases/stencils) |
 | Basic | ✅ | ✅ |  | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic), [shapes-basic-library](spec/cases/shapes-basic-library), [shapes-basic-rectangle](spec/cases/shapes-basic-rectangle), [shapes-free-forms](spec/cases/shapes-free-forms) |
 | Arrows | ✅ | ✅ |  | [shapes-arrows](spec/cases/shapes-arrows), [shapes-arrows-library](spec/cases/shapes-arrows-library) |
 | Infographic | ✅ | ✅ |  | [shapes-infographic](spec/cases/shapes-infographic), [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
-| Entity Relation | 🔶 | 🔶 | All shapes of the palette. Older shapes that draw.io no longer offers are rectangles | [tables](spec/cases/tables), [swimlanes](spec/cases/swimlanes), [shapes-general](spec/cases/shapes-general), [shapes-other-libraries](spec/cases/shapes-other-libraries) |
+| Entity Relation | ✅ | ✅ | Including older shapes that draw.io no longer offers | [shapes-from-scripts](spec/cases/shapes-from-scripts), [tables](spec/cases/tables), [swimlanes](spec/cases/swimlanes), [shapes-general](spec/cases/shapes-general), [shapes-other-libraries](spec/cases/shapes-other-libraries) |
 | UML, UML 2.5 | ✅ | ✅ |  | [shapes-uml](spec/cases/shapes-uml), [shapes-general](spec/cases/shapes-general), [shapes-other-libraries](spec/cases/shapes-other-libraries) |
-| SysML | 🔶 | 🔶 | All except composite blocks with ports | [shapes-sysml](spec/cases/shapes-sysml) |
+| SysML | ✅ | ✅ |  | [shapes-from-scripts](spec/cases/shapes-from-scripts), [shapes-sysml](spec/cases/shapes-sysml) |
 | BPMN | ✅ | ✅ | Tasks, events, gateways, conversations, data objects and choreographies | [shapes-bpmn](spec/cases/shapes-bpmn), [shapes-bpmn-library](spec/cases/shapes-bpmn-library), [swimlane-styles](spec/cases/swimlane-styles) |
 | Data Flow, Threat Modeling, Enterprise Integration | ✅ | ✅ |  | [shapes-other-libraries](spec/cases/shapes-other-libraries), [shapes-icons-in-boxes](spec/cases/shapes-icons-in-boxes) |
-| Lean Mapping, Bootstrap, Android, Mockups | 🔶 | 🔶 | Only some of the shapes. Others are rectangles, with a warning | [unsupported-shapes](spec/cases/unsupported-shapes) |
+| Lean Mapping, Bootstrap, Android, Mockups | ✅ | ✅ |  | [shapes-from-scripts](spec/cases/shapes-from-scripts) |
 | Kubernetes | ✅ | ✅ |  | [stencils-kubernetes](spec/cases/stencils-kubernetes) |
 | C4 | ✅ | ✅ |  | [shapes-c4](spec/cases/shapes-c4) |
 | ArchiMate | ✅ | ✅ |  | [shapes-archimate](spec/cases/shapes-archimate) |
-| iOS 6 | ❌ | ❌ | Drawn as rectangles |  |
 
 ## Text
 

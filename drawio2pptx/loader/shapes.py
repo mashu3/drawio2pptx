@@ -13,7 +13,7 @@ from ..media.image_utils import normalize_image_path
 from ..model.intermediate import (
     Header, Label, Picture, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
 )
-from .geometry import get_absolute_position, parse_geometry
+from .geometry import find_cell, get_absolute_position, parse_geometry
 from .frames import glossy_parts, needs_parts, swimlane_parts
 from .labels import build_label
 from .resolver import ShapeResolver
@@ -87,7 +87,12 @@ class ShapeReader:
         if is_image:
             shape.style.fill = shape.style.stroke = None
         else:
-            resolved = self.resolver.resolve(shape.id, shape_type, values, w, h)
+            parent = find_cell(cell.get("parent"), page)
+            resolved = self.resolver.resolve(
+                shape.id, shape_type, values, w, h, cell.get("value", ""),
+                self.style_extractor.extract_style_values(parent.get("style", "")) if parent is not None else None,
+            )
+            shape.texts = resolved.texts
             shape.preset, shape.adjustments, shape.parts = resolved.preset, resolved.adjustments, resolved.parts
             if resolved.empty:
                 shape.style.fill = shape.style.stroke = None

@@ -131,6 +131,16 @@ export class Header {
 
 export type Command = ["M" | "L", number, number] | ["C", number, number, number, number, number, number] | ["Z"];
 
+/** How the fill of a part changes into another color. */
+export class Gradient {
+  color = ""; // At its end. It starts with the fill
+  direction = "south"; // Towards its end: north, south, east or west
+  start = 0; // Its upper or left side, as a part of the height or width of the shape
+  end = 1;
+  start_opacity = 1;
+  end_opacity = 1;
+}
+
 /**
  * A path painted with one fill and stroke, relative to the top left of the shape.
  * Colors are RRGGBB, SHAPE_FILL, SHAPE_STROKE, GLASS_FILL, or null for no paint.
@@ -143,6 +153,7 @@ export class VectorPart {
   dashed = false;
   fill_alpha = 1;
   stroke_alpha = 1;
+  gradient: Gradient | null = null;
 }
 
 /** Arrowhead at the end of a connector. */
@@ -167,6 +178,7 @@ export class ShapeElement {
   preset = "rect"; // Name of a PowerPoint shape (DrawingML), or "line"
   adjustments: number[] = []; // Adjustments of the preset, as fractions
   parts: VectorPart[] = [];
+  texts: Label[] = []; // Texts that the parts contain, besides the label
   transform = new Transform();
   style = new Style();
   label: Label | null = null;

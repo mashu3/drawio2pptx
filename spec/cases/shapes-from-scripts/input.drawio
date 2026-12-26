@@ -1,0 +1,58 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v1" value="paths" style="shape=mxgraph.electrical.test.paths;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="" style="shape=mxgraph.electrical.test.paths;size=40;fillColor=#CCE5FF;strokeColor=#0066CC;fillColor2=#99CC00;strokeWidth=3;opacity=50;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="" style="shape=mxgraph.electrical.test.paths;direction=south;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="360" y="20" width="80" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="" style="shape=mxgraph.electrical.test.paths;gradientColor=#FF99CC;fillColor=#FFFFFF;flipH=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v5" value="" style="shape=mxgraph.electrical.test.language;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="" style="shape=mxgraph.electrical.test.language;kind=a;rotation=30;" vertex="1" parent="1">
+          <mxGeometry x="200" y="180" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="" style="shape=mxgraph.electrical.test.gradients;" vertex="1" parent="1">
+          <mxGeometry x="360" y="180" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="" style="shape=mxgraph.electrical.test.gradients;direction=north;fontSize=12;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="520" y="180" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v9" value="" style="shape=mxgraph.electrical.test.gradients;flipH=1;rotation=20;fontSize=10;fontColor=#FF0000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v10" value="symbols" style="shape=mxgraph.electrical.test.symbols;resIcon=mxgraph.test.icons.two_tone;symbol0=triangle;symbol1=triangle;symbol1Direction=north;symbol2=mxgraph.electrical.test.actor;symbol3=none;" vertex="1" parent="1">
+          <mxGeometry x="200" y="320" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="box" value="" style="containerName=box;fillColor=#F5F5F5;" vertex="1" parent="1">
+          <mxGeometry x="360" y="300" width="280" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="v11" value="inside" style="shape=mxgraph.electrical.test.symbols;resIcon=mxgraph.test.icons.missing;symbol0=note;" vertex="1" parent="box">
+          <mxGeometry x="20" y="20" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v12" value="" style="shape=mxgraph.electrical.test.actor;fillColor=#FFE6CC;" vertex="1" parent="box">
+          <mxGeometry x="160" y="20" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v13" value="endless" style="shape=mxgraph.electrical.test.endless;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v14" value="forbidden" style="shape=mxgraph.electrical.test.forbidden;" vertex="1" parent="1">
+          <mxGeometry x="200" y="460" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v15" value="unknown" style="shape=mxgraph.electrical.test.unknown;" vertex="1" parent="1">
+          <mxGeometry x="360" y="460" width="120" height="80" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

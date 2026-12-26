@@ -8,7 +8,7 @@ from lxml import etree as ET
 
 from ..data.lines import FILL_PATTERNS, map_dash_pattern
 from ..geom.units import px_to_emu, px_to_pt
-from ..model.intermediate import Shadow, Style
+from ..model.intermediate import Gradient, Shadow, Style
 
 _NS_A = "http://schemas.openxmlformats.org/drawingml/2006/main"
 _NS_P = "http://schemas.openxmlformats.org/presentationml/2006/main"
@@ -63,6 +63,20 @@ def add_glass_fill(parent: ET._Element, end: float, opacity: float) -> None:
     for position, alpha in ((0, 0.9), (round(min(end, 1.0) * 100000), 0.1), (100000, 0.1)):
         add_color(ET.SubElement(stops, a("gs"), pos=str(position)), "FFFFFF", alpha * opacity)
     ET.SubElement(gradient, a("lin"), ang="5400000", scaled="0")
+
+
+def add_part_gradient(parent: ET._Element, color: str, gradient: Gradient, opacity: float) -> None:
+    """Add the gradient of a part, which covers only some of the height or width of the shape."""
+    element = ET.SubElement(parent, a("gradFill"), rotWithShape="1")
+    stops = ET.SubElement(element, a("gsLst"))
+    ends = [(color, gradient.start_opacity), (gradient.color, gradient.end_opacity)]
+    if gradient.direction in ("north", "west"):
+        ends.reverse()
+    for position, (stop_color, stop_opacity) in zip((gradient.start, gradient.end), ends):
+        position = round(max(0.0, min(1.0, position)) * 100000)
+        add_color(ET.SubElement(stops, a("gs"), pos=str(position)), stop_color, stop_opacity * opacity)
+    angle = "0" if gradient.direction in ("east", "west") else "5400000"
+    ET.SubElement(element, a("lin"), ang=angle, scaled="0")
 
 
 def _add_gradient(parent: ET._Element, style: Style, opacity: float) -> None:

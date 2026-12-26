@@ -134,6 +134,17 @@
               "fill": "shape-fill"
             }
           ],
+          "texts": [
+            {
+              "paragraphs": [{"runs": [{"text": "Hi", "font_family": "Helvetica", "font_size": 11.0}], "align": "left"}],
+              "x": 50.0,
+              "y": 50.0,
+              "w": 10.384,
+              "h": 13.2,
+              "inside": false,
+              "word_wrap": false
+            }
+          ],
           "style": {"fill": "FFFFFF", "stroke": "000000"}
         },
         {

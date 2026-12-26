@@ -45,6 +45,20 @@
       "required": ["type"],
       "additionalProperties": false
     },
+    "Gradient": {
+      "type": "object",
+      "description": "How the fill of a part changes into another color.",
+      "properties": {
+        "color": {"type": "string"},
+        "direction": {"type": "string", "default": "south"},
+        "start": {"type": "number", "default": 0.0},
+        "end": {"type": "number", "default": 1.0},
+        "start_opacity": {"type": "number", "default": 1.0},
+        "end_opacity": {"type": "number", "default": 1.0}
+      },
+      "required": ["color"],
+      "additionalProperties": false
+    },
     "GroupElement": {
       "type": "object",
       "description": "Elements that move together, such as a container and its contents.",
@@ -205,6 +219,7 @@
         "preset": {"type": "string", "default": "rect"},
         "adjustments": {"type": "array", "items": {"type": "number"}},
         "parts": {"type": "array", "items": {"$ref": "#/$defs/VectorPart"}},
+        "texts": {"type": "array", "items": {"$ref": "#/$defs/Label"}},
         "transform": {"$ref": "#/$defs/Transform"},
         "style": {"$ref": "#/$defs/Style"},
         "label": {"$ref": "#/$defs/Label"},
@@ -349,7 +364,8 @@
         "stroke_width": {"type": "number", "default": 1.0},
         "dashed": {"type": "boolean", "default": false},
         "fill_alpha": {"type": "number", "default": 1.0},
-        "stroke_alpha": {"type": "number", "default": 1.0}
+        "stroke_alpha": {"type": "number", "default": 1.0},
+        "gradient": {"$ref": "#/$defs/Gradient"}
       },
       "additionalProperties": false
     }

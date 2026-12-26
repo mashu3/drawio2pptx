@@ -4,6 +4,7 @@
  * The text of PowerPoint cannot have images in it. The text gets an empty space of the same size, and the
  * image goes on top of it. Its position is estimated from the size of the text around it.
  */
+import { charWidth } from "../fonts";
 import { measure } from "../formula/size";
 import { getDataUriSize } from "../media/image_utils";
 import { create, InlineImage, TextParagraph, TextRun, type Label } from "../model/model";
@@ -24,17 +25,6 @@ const DEFAULT_FONT_SIZE = 12;
 const UNKNOWN_SIZE = 100;
 /** Indent (px) of each level of a list. */
 const LIST_INDENT = 36;
-
-/** Widths of the characters from " " to "~" in Helvetica and Arial, in thousandths of the font size. */
-const WIDTHS = [
-  278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556,
-  556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833,
-  722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556,
-  556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334,
-  260, 334, 584,
-];
-const BOLD = 1.06; // How much wider bold text is
-const MONOSPACED = 0.6;
 
 /** Create an image of the given size. What is null comes from the image itself. */
 export function readImage(
@@ -102,13 +92,6 @@ class Line {
   }
 }
 
-function charWidth(char: string, run: TextRun): number {
-  if (char > "\u2e7f") return 1;
-  if ((run.font_family ?? "").toLowerCase().includes("courier")) return MONOSPACED;
-  const width = WIDTHS[char.charCodeAt(0) - 32] ?? (char === SPACE ? 278 : 556);
-  return (width / 1000) * (run.bold ? BOLD : 1);
-}
-
 interface Word {
   isSpace: boolean;
   parts: Line[]; // Its characters
@@ -134,7 +117,7 @@ function splitWords(paragraph: TextParagraph): Word[] {
       addPart(new Line(width * size, Math.max(formulaHeight * size, height)));
     } else {
       for (const char of run.text) {
-        const part = new Line(charWidth(char, run) * size + run.letter_spacing, height);
+        const part = new Line(charWidth(char, run.font_family, run.bold) * size + run.letter_spacing, height);
         if (char === " " || char > "\u2e7f") addWord(part, char === " ");
         else addPart(part);
       }

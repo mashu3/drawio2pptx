@@ -2,7 +2,7 @@
 import { FILL_PATTERNS, mapDashPattern } from "../data/lines";
 import { lookup } from "../data/lookup";
 import { lineWidthToEmu, pxToEmu } from "../geom/units";
-import type { Shadow, Style } from "../model/model";
+import type { Gradient, Shadow, Style } from "../model/model";
 import { modulo, round } from "../numbers";
 
 const NAMESPACES = {
@@ -70,6 +70,20 @@ export function glassFillNode(end: number, opacity: number): XmlNode {
     el("a:gsLst", {}, stop(0, 0.9), stop(round(Math.min(end, 1) * 100000), 0.1), stop(100000, 0.1)),
     el("a:lin", { ang: 5400000, scaled: 0 }),
   );
+}
+
+/** The gradient of a part, which covers only some of the height or width of the shape. */
+export function partGradientNode(color: string, gradient: Gradient, opacity: number): XmlNode {
+  const { direction, start, end } = gradient;
+  const ends: [string, number][] = [[color, gradient.start_opacity], [gradient.color, gradient.end_opacity]];
+  if (direction === "north" || direction === "west") ends.reverse();
+  const stops = [start, end].map((position, index) => {
+    const [stopColor, stopOpacity] = ends[index];
+    const pos = round(Math.max(0, Math.min(1, position)) * 100000);
+    return el("a:gs", { pos }, colorNode(stopColor, stopOpacity * opacity));
+  });
+  const ang = direction === "east" || direction === "west" ? 0 : 5400000;
+  return el("a:gradFill", { rotWithShape: 1 }, el("a:gsLst", {}, ...stops), el("a:lin", { ang, scaled: 0 }));
 }
 
 function gradientNode(style: Style, opacity: number): XmlNode {

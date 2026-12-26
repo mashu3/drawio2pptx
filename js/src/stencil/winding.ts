@@ -11,8 +11,8 @@ import type { Command } from "../model/model";
 const CURVE_STEPS = 8;
 const SCAN_LINES = 64;
 
-/** Convert path commands to polygons, one for each outline. */
-export function flatten(commands: Command[]): Point[][] {
+/** Convert path commands to polygons, one for each outline with at least the given number of points. */
+export function flatten(commands: Command[], shortest = 3): Point[][] {
   const outlines: Point[][] = [];
   for (const [op, ...values] of commands) {
     const outline = outlines[outlines.length - 1];
@@ -30,7 +30,7 @@ export function flatten(commands: Command[]): Point[][] {
       }
     }
   }
-  return outlines.filter((outline) => outline.length > 2);
+  return outlines.filter((outline) => outline.length >= shortest);
 }
 
 export function edgesOf(outline: Point[]): [Point, Point][] {
@@ -157,7 +157,7 @@ export function splitForEvenOdd(commands: Command[]): Command[][] {
   const groups: Point[][][] = [];
   for (const loop of loops) {
     const point = innerPoint(loop);
-    const candidates = groups.toReversed().filter(
+    const candidates = [...groups].reverse().filter(
       (group) =>
         areaOf(group[0]) * areaOf(loop) < 0 && group.filter((member) => isInside(member, point)).length === 1,
     );

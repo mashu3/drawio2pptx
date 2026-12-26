@@ -5,18 +5,19 @@ Order: a matching PowerPoint shape, the draw.io stencil, and finally a rectangle
 Loader and writer contain no icon-library specific decisions.
 """
 from dataclasses import dataclass, field
-from typing import Dict, List, Mapping, Optional
+from typing import Dict, List, Mapping, Optional, Tuple
 
 from lxml import etree as ET
 
 from ..config import ConversionConfig, default_config
 from ..data.shapes import RECTANGULAR_SHAPES, find_preset, slant_size, style_number
 from ..logger import ConversionLogger
-from ..model.intermediate import VectorPart
+from ..model.intermediate import Label, VectorPart
 from ..stencil.basic import basic_shape, has_round_corners, is_drawn
 from ..stencil.bpmn import BPMN_SHAPES, has_bpmn_symbol
-from ..stencil.drawing import COMPOSITES, draw_stencil, icon_name
+from ..stencil.drawing import COMPOSITES, draw_with_texts, icon_name
 from ..stencil.library import StencilLibrary, read_inline_stencil
+from ..stencil.script import ScriptError
 from .labels import cylinder_lid
 
 
@@ -30,6 +31,7 @@ class ResolvedShape:
     preset: str = "rect"
     adjustments: List[float] = field(default_factory=list)
     parts: List[VectorPart] = field(default_factory=list)
+    texts: List[Label] = field(default_factory=list)  # Texts that are part of the drawing
     empty: bool = False  # Nothing is drawn, such as for a table cell without borders
 
 
@@ -76,20 +78,24 @@ class ShapeResolver:
         self._warned = set()
 
     def resolve(
-        self, shape_id: Optional[str], shape_type: str, style: Mapping[str, str], w: float, h: float
+        self, shape_id: Optional[str], shape_type: str, style: Mapping[str, str], w: float, h: float,
+        label: str = "", parent_style: Optional[Mapping[str, str]] = None,
     ) -> ResolvedShape:
         if shape_type == "tablerow" and any(style.get(side) == "0" for side in ("top", "left", "bottom", "right")):
             shape_type = "partialrectangle"
         preset = find_preset(shape_type)
         if preset is not None and _fits_preset(shape_type, style):
             return ResolvedShape(preset, _get_adjustments(preset, shape_type, style, w, h))
-        parts = self._draw(shape_id, shape_type, style, w, h)
+        drawing = self._run_script(shape_id, shape_type, style, w, h, label, parent_style)
+        if drawing is not None:
+            return drawing
+        parts, texts = self._draw(shape_id, shape_type, style, w, h)
         if not parts and shape_type.startswith("stencil("):
             shape_type = "stencil(…)"
         known = is_drawn(shape_type) or shape_type in RECTANGULAR_SHAPES
         if not parts and not known:
             self._warn(shape_id, shape_type, f"Unsupported shape '{shape_type}' was drawn as a rectangle")
-        return ResolvedShape(parts=parts, empty=not parts and is_drawn(shape_type))
+        return ResolvedShape(parts=parts, texts=texts, empty=not parts and is_drawn(shape_type))
 
     def _warn(self, shape_id: Optional[str], name: str, message: str) -> None:
         """Warn about a shape once per name, because diagrams often repeat the same icon."""
@@ -97,15 +103,30 @@ class ShapeResolver:
             self._warned.add(name)
             self.logger.warn_unsupported_shape(shape_id, name, message)
 
+    def _run_script(
+        self, shape_id: Optional[str], name: str, style: Mapping[str, str], w: float, h: float, label: str,
+        parent_style: Optional[Mapping[str, str]],
+    ) -> Optional[ResolvedShape]:
+        """Draw a shape with a script of draw.io. Returns None if there is none for it."""
+        scripts = None if is_drawn(name) else self.library.find_scripts(name)
+        if scripts is None:
+            return None
+        try:
+            parts, texts = scripts.draw(name, style, w, h, self.library.find, label, parent_style)
+        except ScriptError as e:
+            self._warn(shape_id, name, f"The shape '{name}' could not be drawn: {e}")
+            return None
+        return ResolvedShape(parts=parts, texts=texts, empty=not parts)
+
     def _draw(
         self, shape_id: Optional[str], name: str, style: Mapping[str, str], w: float, h: float
-    ) -> List[VectorPart]:
+    ) -> Tuple[List[VectorPart], List[Label]]:
         compose = COMPOSITES.get(name)
         if compose:
             icon = icon_name(name, style)
             if icon and self.library.find(icon) is None:
                 self._warn(shape_id, icon, f"Unknown icon '{icon}' was left out")
-            return compose(self.library.find, style, w, h)
+            return compose(self.library.find, style, w, h), []
         participant = style.get("participant")
         if name == "umllifeline" and participant and not is_drawn(participant.lower()):
             self._warn(shape_id, participant, f"The '{participant}' of a lifeline was drawn as a box")
@@ -118,10 +139,8 @@ class ShapeResolver:
         elif stencil is None:
             stencil = self.library.find(name)
         if stencil is None:
-            return []
-        if stencil.find(".//text") is not None:
-            self._warn(shape_id, name, f"Text inside the shape '{name}' was left out")
-        return draw_stencil(stencil, style, 0, 0, w, h, icons=self._find_icons(shape_id, stencil))
+            return [], []
+        return draw_with_texts(stencil, style, 0, 0, w, h, icons=self._find_icons(shape_id, stencil))
 
     def _find_icons(self, shape_id: Optional[str], stencil: ET._Element) -> Dict[str, ET._Element]:
         """The stencils that are part of this one."""

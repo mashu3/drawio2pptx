@@ -2,7 +2,7 @@
 import { pxToEmu } from "../geom/units";
 import { GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, type Command, type ShapeElement, type Style, type VectorPart } from "../model/model";
 import type { Frame } from "./slide";
-import { el, fillNode, glassFillNode, lineDetails, shapeFillNode, type XmlNode } from "./xml";
+import { el, fillNode, glassFillNode, lineDetails, partGradientNode, shapeFillNode, type XmlNode } from "./xml";
 
 const COMMAND_TAGS = { M: "a:moveTo", L: "a:lnTo", C: "a:cubicBezTo" };
 
@@ -74,17 +74,22 @@ export function partlyFilledBox(
   ], true);
 }
 
+function partFillNode(part: VectorPart, style: Style, h: number): XmlNode {
+  const color = resolveColor(part.fill, style);
+  const opacity = part.fill_alpha * style.fill_opacity;
+  if (part.gradient && color) return partGradientNode(color, part.gradient, opacity);
+  if (part.fill === SHAPE_FILL) return shapeFillNode(style, part.fill_alpha);
+  // The path starts at 40 % of the height of the glass, and the color ends at 60 %
+  if (part.fill === GLASS_FILL) return glassFillNode((1.5 * pxToEmu(part.commands[0][2]!)) / h, style.fill_opacity);
+  return fillNode(color, opacity);
+}
+
 /** The geometry, fill and line of a part of a shape with the given size (EMU). */
 export function writeVectorPart(part: VectorPart, style: Style, w: number, h: number): XmlNode[] {
   const { cap, nodes } = lineDetails(style, part.dashed ? "dash" : null);
   return [
     geometryNode(part.commands.map(commandNode), w, h, true),
-    part.fill === SHAPE_FILL
-      ? shapeFillNode(style, part.fill_alpha)
-      : part.fill === GLASS_FILL
-      // The path starts at 40 % of the height of the glass, and the color ends at 60 %
-      ? glassFillNode((1.5 * pxToEmu(part.commands[0][2]!)) / h, style.fill_opacity)
-      : fillNode(resolveColor(part.fill, style), part.fill_alpha * style.fill_opacity),
+    partFillNode(part, style, h),
     el(
       "a:ln", { w: pxToEmu(part.stroke_width), cap },
       fillNode(resolveColor(part.stroke, style), part.stroke_alpha * style.stroke_opacity),

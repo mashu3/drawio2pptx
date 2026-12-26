@@ -12,8 +12,8 @@ _CURVE_STEPS = 8
 _SCAN_LINES = 64
 
 
-def flatten(commands: List[tuple], steps: int = _CURVE_STEPS) -> List[List[Point]]:
-    """Convert path commands to polygons, one for each outline."""
+def flatten(commands: List[tuple], steps: int = _CURVE_STEPS, shortest: int = 3) -> List[List[Point]]:
+    """Convert path commands to polygons, one for each outline with at least the given number of points."""
     outlines: List[List[Point]] = []
     for op, *values in commands:
         points = list(zip(values[::2], values[1::2]))
@@ -29,7 +29,7 @@ def flatten(commands: List[tuple], steps: int = _CURVE_STEPS) -> List[List[Point
                 outlines[-1].append(tuple(
                     sum(weight * p[axis] for weight, p in zip(weights, (p0, *points))) for axis in (0, 1)
                 ))
-    return [outline for outline in outlines if len(outline) > 2]
+    return [outline for outline in outlines if len(outline) >= shortest]
 
 
 def _edges(outline: List[Point]):

@@ -27,11 +27,14 @@ function frameOf(x: number, y: number, w: number, h: number): Frame {
 export function addTextBox(
   slide: Slide, name: string | null, label: Label, x: number, y: number, config: ConversionConfig,
 ): void {
+  slide.addTextBox(name, frameOf(x + label.x, y + label.y, label.w, label.h), ...textBoxLook(slide, label, config));
+}
+
+function textBoxLook(slide: Slide, label: Label, config: ConversionConfig): [line: XmlNode, text: XmlNode] {
   const line = label.border
     ? lineNode(create(Style, { stroke: label.border, stroke_width: label.border_width }))
     : el("a:ln", {}, el("a:noFill"));
-  const frame = frameOf(x + label.x, y + label.y, label.w, label.h);
-  slide.addTextBox(name, frame, line, writeLabel(label, slide, config, null));
+  return [line, writeLabel(label, slide, config, null)];
 }
 
 /** The new position of a box that turns around the center of an area (degrees, clockwise). */
@@ -82,6 +85,7 @@ export class ShapeWriter {
       rotation: transform.rotation, flipH: transform.flip_h, flipV: transform.flip_v,
     };
     let result = shape.parts.length ? addParts(slide, shape, frame, text) : addPreset(slide, shape, frame, text);
+    for (const [index, part] of shape.texts.entries()) this.addPartText(slide, shape, part, index);
     if (shape.header?.line && shape.style.stroke) addDivider(slide, shape);
 
     if (picture) {
@@ -95,6 +99,18 @@ export class ShapeWriter {
     const isTurned = label?.inside && !isFlipped;
     if (label) await this.addLabelImages(slide, label, shape, isTurned ? transform.rotation : 0, [shape.w, shape.h]);
     return result;
+  }
+
+  /** Add a text that is part of the drawing of a shape. It turns with the shape, but is never mirrored. */
+  private addPartText(slide: Slide, shape: ShapeElement, text: Label, index: number): void {
+    const { rotation, flip_h: flipH, flip_v: flipV } = shape.transform;
+    const position: Point = [
+      flipH ? shape.w - text.x - text.w : text.x, flipV ? shape.h - text.y - text.h : text.y,
+    ];
+    const [x, y] = rotateWith(position, [text.w, text.h], [shape.w, shape.h], rotation);
+    const frame = { ...frameOf(shape.x + x, shape.y + y, text.w, text.h), rotation };
+    const name = nameOf("shape-text", shape.id, index ? `:${index}` : "");
+    slide.addTextBox(name, frame, ...textBoxLook(slide, text, this.config));
   }
 
   /**

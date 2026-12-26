@@ -6,23 +6,28 @@
  */
 import { lookup } from "../data/lookup";
 import { findPreset, RECTANGULAR_SHAPES, slantSize, styleNumber, type StyleValues } from "../data/shapes";
-import { attribute, findAll, findFirst } from "../dom";
+import { attribute, findAll } from "../dom";
 import type { ConversionLogger } from "../logger";
-import type { VectorPart } from "../model/model";
+import type { Label, VectorPart } from "../model/model";
 import { basicShape, hasRoundCorners, isDrawn } from "../stencil/basic";
 import { BPMN_SHAPES, hasBpmnSymbol } from "../stencil/bpmn";
-import { COMPOSITES, drawStencil, iconName, type Icons } from "../stencil/drawing";
+import { COMPOSITES, drawStencil, iconName, type Drawing, type Icons } from "../stencil/drawing";
 import { readInlineStencil, type StencilLibrary } from "../stencil/library";
+import { ScriptError } from "../stencil/script";
 import { cylinderLid } from "./labels";
 
 /** PowerPoint shapes with a fixed form, which only fits the default size of draw.io. */
 const DEFAULT_SIZES: Record<string, number> = { document: 0.3, tape: 0.4 };
+/** How often a script may ask for stencils that depend on others. */
+const MAX_ROUNDS = 10;
 
 /** How to draw a shape: as its parts or, if there are none, as a PowerPoint shape. */
 export interface ResolvedShape {
   preset: string;
   adjustments: number[];
   parts: VectorPart[];
+  /** Texts that are part of the drawing. */
+  texts: Label[];
   /** Nothing is drawn, such as for a table cell without borders. */
   empty: boolean;
 }
@@ -57,20 +62,24 @@ export class ShapeResolver {
 
   constructor(private readonly library: StencilLibrary, private readonly logger: ConversionLogger) {}
 
-  async resolve(shapeType: string, style: StyleValues, w: number, h: number): Promise<ResolvedShape> {
+  async resolve(
+    shapeType: string, style: StyleValues, w: number, h: number, label = "", parentStyle: StyleValues | null = null,
+  ): Promise<ResolvedShape> {
     if (shapeType === "tablerow" && ["top", "left", "bottom", "right"].some((side) => style[side] === "0")) {
       shapeType = "partialrectangle";
     }
     const preset = findPreset(shapeType);
     if (preset && fitsPreset(shapeType, style)) {
-      return { preset, adjustments: getAdjustments(preset, shapeType, style, w, h), parts: [], empty: false };
+      return { preset, adjustments: getAdjustments(preset, shapeType, style, w, h), parts: [], texts: [], empty: false };
     }
-    const parts = await this.draw(shapeType, style, w, h);
+    const drawing = await this.runScript(shapeType, style, w, h, label, parentStyle);
+    if (drawing) return { preset: "rect", adjustments: [], ...drawing, empty: !drawing.parts.length };
+    const { parts, texts } = await this.draw(shapeType, style, w, h);
     if (shapeType.startsWith("stencil(")) shapeType = "stencil(…)";
     if (!parts.length && !isDrawn(shapeType) && !RECTANGULAR_SHAPES.has(shapeType)) {
       this.warn(shapeType, `Unsupported shape '${shapeType}' was drawn as a rectangle`);
     }
-    return { preset: "rect", adjustments: [], parts, empty: !parts.length && isDrawn(shapeType) };
+    return { preset: "rect", adjustments: [], parts, texts, empty: !parts.length && isDrawn(shapeType) };
   }
 
   /** Warn about a shape once per name, because diagrams often repeat the same icon. */
@@ -80,12 +89,44 @@ export class ShapeResolver {
     this.logger.warn(message);
   }
 
-  private async draw(name: string, style: StyleValues, w: number, h: number): Promise<VectorPart[]> {
+  /** Draw a shape with a script of draw.io. Returns null if there is none for it. */
+  private async runScript(
+    name: string, style: StyleValues, w: number, h: number, label: string, parentStyle: StyleValues | null,
+  ): Promise<Drawing | null> {
+    const scripts = isDrawn(name) ? null : await this.library.findScripts(name);
+    if (!scripts) return null;
+    // Scripts cannot wait for stencils. They run again once those that they have asked for are there
+    const icons = new Map<string, Element | null>();
+    for (let round = 0; ; round++) {
+      const missing = new Set<string>();
+      const find = (icon: string): Element | null => {
+        if (!icons.has(icon)) missing.add(icon);
+        return icons.get(icon) ?? null;
+      };
+      let error: ScriptError | null = null;
+      let drawing: Drawing = { parts: [], texts: [] };
+      try {
+        drawing = scripts.draw(name, style, w, h, find, label, parentStyle);
+      } catch (reason) {
+        if (!(reason instanceof ScriptError)) throw reason;
+        error = reason;
+      }
+      if (missing.size && round < MAX_ROUNDS) {
+        for (const icon of missing) icons.set(icon, await this.library.find(icon));
+        continue;
+      }
+      if (!error) return drawing;
+      this.warn(name, `The shape '${name}' could not be drawn: ${error.message}`);
+      return null;
+    }
+  }
+
+  private async draw(name: string, style: StyleValues, w: number, h: number): Promise<Drawing> {
     const compose = lookup(COMPOSITES, name);
     if (compose) {
       const icon = iconName(name, style);
       if (icon && !(await this.library.find(icon))) this.warn(icon, `Unknown icon '${icon}' was left out`);
-      return compose((item) => this.library.find(item), style, w, h);
+      return { parts: await compose((item) => this.library.find(item), style, w, h), texts: [] };
     }
     const { participant, symbol = "general" } = style;
     if (name === "umllifeline" && participant && !isDrawn(participant.toLowerCase())) {
@@ -97,8 +138,7 @@ export class ShapeResolver {
     const stencil = name.startsWith("stencil(")
       ? await readInlineStencil(style.shape ?? "")
       : basicShape(name, style, w, h) ?? (await this.library.find(name));
-    if (!stencil) return [];
-    if (findFirst(stencil, "text")) this.warn(name, `Text inside the shape '${name}' was left out`);
+    if (!stencil) return { parts: [], texts: [] };
     return drawStencil(stencil, style, [0, 0, w, h], undefined, undefined, await this.findIcons(stencil));
   }
 
