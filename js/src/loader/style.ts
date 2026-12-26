@@ -111,7 +111,11 @@ export class CellStyle {
 
   /** The shadow set on the cell or on the whole page, or null. */
   private getShadow(page: Element): Shadow | null {
-    if ((this.get("shadow") ?? "").trim() !== "1" && page.getAttribute("shadow") !== "1") return null;
+    return (this.get("shadow") ?? "").trim() === "1" || page.getAttribute("shadow") === "1" ? this.shadow : null;
+  }
+
+  /** The look of the shadow that a shape or its text has if it is switched on. */
+  get shadow(): Shadow {
     const { color, dx, dy, blur } = new Shadow();
     return create(Shadow, {
       color: parseColor(this.values.shadowColor) ?? color,

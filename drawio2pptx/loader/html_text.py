@@ -5,7 +5,7 @@ HTML fragments → paragraph splitting, inline formatting → run splitting, bul
 """
 import re
 from dataclasses import replace
-from typing import List, Optional
+from typing import Dict, List, Optional
 from lxml import html as lxml_html
 from ..model.intermediate import TextParagraph, TextRun
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
@@ -16,7 +16,7 @@ from .color import ColorParser
 # Elements that start and end a line, as in a browser.
 _BLOCK_TAGS = {
     "p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "dl", "dt", "dd",
-    "table", "tr", "blockquote", "pre", "hr",
+    "table", "tr", "blockquote", "pre", "hr", "center",
 }
 
 # Heading sizes relative to the label font size (HTML defaults).
@@ -25,15 +25,75 @@ _HEADING_SCALE = {"h1": 2.00, "h2": 1.50, "h3": 1.17, "h4": 1.00, "h5": 0.83, "h
 # Position of superscript and subscript in percent of the font size (PowerPoint defaults).
 _BASELINES = {"sup": 30, "sub": -25}
 
+# Font size of labels without one, line height of draw.io relative to the font size, and indent of quotes (px)
+_DEFAULT_FONT_SIZE = 12.0
+_LINE_HEIGHT = 1.2
+_QUOTE_INDENT = 40.0
+
 # Whitespace that HTML collapses. A non-breaking space is not part of it.
 _COLLAPSIBLE_SPACE = re.compile(r"[ \t\r\n\f]+")
+
+
+_ALIGNMENTS = {"left": "left", "start": "left", "center": "center", "right": "right", "end": "right", "justify": "justify"}
+
+_LIST_STYLES = {
+    "disc": "bullet", "circle": "circle", "square": "square", "none": None, "decimal": "number", "1": "number",
+    "a": "lower-alpha", "A": "upper-alpha", "i": "lower-roman", "I": "upper-roman",
+    "lower-alpha": "lower-alpha", "lower-latin": "lower-alpha", "upper-alpha": "upper-alpha",
+    "upper-latin": "upper-alpha", "lower-roman": "lower-roman", "upper-roman": "upper-roman",
+}
+
+# Color of a rule in browsers
+_RULE_COLOR = "808080"
+
+_LENGTH = re.compile(r"(-?\d*\.?\d+)(px|pt|em|rem|%)?")
+
+
+def _parse_css(text: str) -> Dict[str, str]:
+    entries = (part.split(":", 1) for part in text.split(";") if ":" in part)
+    return {name.strip().lower(): value.replace("!important", "").strip() for name, value in entries}
+
+
+def _parse_length(text: Optional[str], font_size: float) -> Optional[float]:
+    """A CSS length in px, or None if there is none."""
+    match = _LENGTH.fullmatch((text or "").strip().lower())
+    if not match or match.group(2) == "%":
+        return None
+    return float(match.group(1)) * {"pt": 4 / 3, "em": font_size, "rem": 16.0}.get(match.group(2), 1.0)
+
+
+def _get_margin(css: Dict[str, str], side: str, font_size: float) -> Optional[float]:
+    """The margin at a side (top, right, bottom or left), or None if it is not set."""
+    values = css.get("margin", "").split()
+    if values:
+        index = ("top", "right", "bottom", "left").index(side)
+        # Browsers use the opposite side, or the first one, for what is left out
+        values = values[index] if index < len(values) else values[index - 2 if index - 2 in range(len(values)) else 0]
+    own = _parse_length(css.get(f"margin-{side}"), font_size)
+    return own if own is not None else _parse_length(values or None, font_size)
+
+
+def _get_line_spacing(text: Optional[str], font_size: float) -> Optional[float]:
+    """The CSS line height, relative to the one that draw.io uses."""
+    match = _LENGTH.fullmatch((text or "").strip().lower())
+    if not match or float(match.group(1)) <= 0:
+        return None
+    value, unit = float(match.group(1)), match.group(2)
+    if unit == "%":
+        value /= 100
+    elif unit in ("px", "pt", "rem"):
+        value = _parse_length(text, font_size) / font_size
+    return value / _LINE_HEIGHT
 
 
 class _ParagraphBuilder:
     """Collects the text of an HTML fragment line by line, in document order."""
 
-    def __init__(self, base: TextRun):
+    def __init__(self, base: TextRun, align: str = "center"):
         self.base = base
+        self._block = TextParagraph(align=align)  # The format of new paragraphs
+        self._case: Optional[str] = None  # text-transform
+        self._space_before = 0.0
         self.paragraphs: List[TextParagraph] = []
         self._runs: List[TextRun] = []
         self._lists: List[dict] = []  # Open <ul> and <ol> elements, outermost first
@@ -43,6 +103,12 @@ class _ParagraphBuilder:
         text = _COLLAPSIBLE_SPACE.sub(" ", text or "")
         if not self._runs or self._runs[-1].text.endswith(" "):
             text = text.lstrip(" ")
+        if self._case == "uppercase":
+            text = text.upper()
+        elif self._case == "lowercase":
+            text = text.lower()
+        elif self._case == "capitalize":
+            text = re.sub(r"(^|\s)(\S)", lambda match: match.group(1) + match.group(2).upper(), text)
         if text:
             self._runs.append(replace(style, text=text))
 
@@ -52,7 +118,8 @@ class _ParagraphBuilder:
         runs = [run for run in self._runs if run.text]
         self._runs = []
         if runs or keep_empty:
-            paragraph = TextParagraph(
+            paragraph = replace(
+                self._block,
                 runs=runs or [replace(self.base, text="")],
                 space_after_pt=space_after_pt,
                 list_level=len(self._lists),
@@ -61,7 +128,45 @@ class _ParagraphBuilder:
                 paragraph.bullet_style = self._bullet["style"]
                 paragraph.bullet_number = self._bullet["number"]
                 self._bullet = None
-            self.paragraphs.append(paragraph)
+            self._append(paragraph)
+
+    def _append(self, paragraph: TextParagraph) -> None:
+        # Browsers use only the larger one of two margins that meet
+        margin = (self.paragraphs[-1].space_after_pt or 0.0) if self.paragraphs else 0.0
+        paragraph.space_before_pt = max(self._space_before - margin, 0.0)
+        self._space_before = 0.0
+        self.paragraphs.append(paragraph)
+
+    def _read_block(self, elem, css: Dict[str, str], font_size: float) -> TextParagraph:
+        """The format of the paragraphs in a block, which inherits the one around it."""
+        block, tag = replace(self._block), elem.tag
+        align = (css.get("text-align") or elem.get("align") or ("center" if tag == "center" else "")).lower()
+        block.align = _ALIGNMENTS.get(align, block.align)
+        block.line_spacing = _get_line_spacing(css.get("line-height"), font_size) or block.line_spacing
+        if tag not in ("ul", "ol", "li"):
+            margin = _get_margin(css, "left", font_size)
+            if margin is None:
+                margin = _QUOTE_INDENT if tag == "blockquote" else 0.0
+            block.indent = max(block.indent + margin + (_parse_length(css.get("padding-left"), font_size) or 0.0), 0.0)
+        return block
+
+    def _start_item(self, elem, css: Dict[str, str]) -> None:
+        current = self._lists[-1]
+        value = elem.get("value") or ""
+        current["number"] = int(value) if value.isdigit() else current["number"] + 1
+        style = css.get("list-style-type") or css.get("list-style")
+        self._bullet = {**current, "style": _LIST_STYLES.get(style, current["style"])}
+
+    def _start_list(self, elem, css: Dict[str, str]) -> None:
+        if elem.tag == "ol":
+            default = "number"
+        else:
+            default = ("bullet", "circle", "square")[min(len(self._lists), 2)]
+        style = css.get("list-style-type") or css.get("list-style") or elem.get("type")
+        start = elem.get("start") or ""
+        self._lists.append({
+            "style": _LIST_STYLES.get(style, default), "number": int(start) - 1 if start.isdigit() else 0,
+        })
 
     def walk(self, elem, parent: TextRun) -> None:
         """Add the content of an element, which inherits the style of its parent."""
@@ -74,21 +179,36 @@ class _ParagraphBuilder:
         style.strike = parent.strike or tag in ("s", "strike", "del") or "line-through" in decoration
         style.link = elem.get("href") if tag == "a" else parent.link
         style.baseline = _BASELINES.get(tag, parent.baseline)
+        css = _parse_css(elem.get("style", ""))
         space_after = None
         if tag in _HEADING_SCALE:
             style.bold = True
-            if self.base.font_size is not None:
-                style.font_size = float(self.base.font_size) * _HEADING_SCALE[tag]
-                # Browsers leave a margin below headings
-                space_after = max(3.0, style.font_size * 0.60)
+            if "font-size" not in css:
+                style.font_size = float(self.base.font_size or _DEFAULT_FONT_SIZE) * _HEADING_SCALE[tag]
+            # Browsers leave a margin below headings
+            space_after = max(3.0, (style.font_size or _DEFAULT_FONT_SIZE) * 0.60)
+        font_size = style.font_size or self.base.font_size or _DEFAULT_FONT_SIZE
+        spacing = _parse_length(css.get("letter-spacing"), font_size)
+        style.letter_spacing = 0.0 if css.get("letter-spacing") == "normal" else (
+            parent.letter_spacing if spacing is None else spacing
+        )
+        style.background = (
+            ColorParser.parse(css.get("background-color") or css.get("background")) or parent.background
+        )
 
+        outer = self._block, self._case
+        self._case = css.get("text-transform", self._case)
         if tag in _BLOCK_TAGS:
             self.end_line()
-        if tag in ("ul", "ol"):
-            self._lists.append({"style": "number" if tag == "ol" else "bullet", "number": 0})
+            self._block = self._read_block(elem, css, font_size)
+            self._space_before = max(self._space_before, (_get_margin(css, "top", font_size) or 0.0) * 0.75)
+        if tag == "hr":
+            run = replace(self.base, text="", font_color=_RULE_COLOR)
+            self._append(replace(self._block, runs=[run], align="left", rule=True))
+        elif tag in ("ul", "ol"):
+            self._start_list(elem, css)
         elif tag == "li" and self._lists:
-            self._lists[-1]["number"] += 1
-            self._bullet = dict(self._lists[-1])
+            self._start_item(elem, css)
         self.add_text(elem.text, style)
         for child in elem:
             if child.tag == "br":
@@ -102,14 +222,19 @@ class _ParagraphBuilder:
             self.add_text(child.tail, style)
         if tag in _BLOCK_TAGS:
             self.end_line(space_after_pt=space_after)
+            margin = _get_margin(css, "bottom", font_size)
+            if margin and self.paragraphs:
+                self.paragraphs[-1].space_after_pt = max(self.paragraphs[-1].space_after_pt or 0.0, margin * 0.75)
         if tag in ("ul", "ol"):
             self._lists.pop()
             self._bullet = None
+        self._block, self._case = outer
 
 
 def html_to_paragraphs(html_text: str, default_font_color: str = None,
                        default_font_family: Optional[str] = None,
-                       default_font_size: Optional[float] = None) -> List[TextParagraph]:
+                       default_font_size: Optional[float] = None,
+                       align: str = "center") -> List[TextParagraph]:
     """
     Convert HTML fragment to paragraph list
     
@@ -118,6 +243,7 @@ def html_to_paragraphs(html_text: str, default_font_color: str = None,
         default_font_color: Default font color
         default_font_family: Default font family
         default_font_size: Default font size
+        align: Alignment of what HTML does not align
     
     Returns:
         List of paragraphs, one for each line that a browser would show (before wrapping)
@@ -128,13 +254,13 @@ def html_to_paragraphs(html_text: str, default_font_color: str = None,
     base = TextRun(text=html_text, font_color=default_font_color,
                    font_family=default_font_family, font_size=default_font_size)
     try:
-        builder = _ParagraphBuilder(base)
+        builder = _ParagraphBuilder(base, align)
         builder.walk(lxml_html.fromstring(f"<div>{html_text}</div>"), base)
         return builder.paragraphs
     except Exception as e:
         # Process as plain text if parsing fails
         get_logger().debug(f"Failed to parse HTML text, falling back to plain text: {e}")
-        return [TextParagraph(runs=[base])]
+        return [TextParagraph(runs=[base], align=align)]
 
 
 def _create_run_from_element(elem, text: str, default_font_color: str = None,

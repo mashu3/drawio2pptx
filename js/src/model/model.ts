@@ -22,16 +22,25 @@ export class TextRun {
   strike = false;
   baseline = 0; // Superscript (positive) or subscript (negative), in percent of the font size
   link: string | null = null;
+  background: string | null = null;
+  letter_spacing = 0; // px
 }
+
+export type BulletStyle =
+  "bullet" | "circle" | "square" | "number" | "lower-alpha" | "upper-alpha" | "lower-roman" | "upper-roman";
 
 /** A line of a label, before wrapping. */
 export class TextParagraph {
   runs: TextRun[] = [];
-  align: "left" | "center" | "right" = "center";
-  bullet_style: "bullet" | "number" | null = null; // Only for the first line of a list item
+  align: "left" | "center" | "right" | "justify" = "center";
+  bullet_style: BulletStyle | null = null; // Only for the first line of a list item
   bullet_number = 1;
   list_level = 0; // Nesting depth, 0 outside lists
   space_after_pt: number | null = null;
+  space_before_pt = 0;
+  indent = 0; // px
+  line_spacing = 1; // Relative to normal lines
+  rule = false; // A horizontal line instead of text
 }
 
 /** top, left, bottom, right */
@@ -51,6 +60,11 @@ export class Label {
   shrink = false; // Make the text smaller if it does not fit
   vertical = false; // Turned counterclockwise by 90 degrees
   background: string | null = null;
+  border: string | null = null; // Color of a line around the box
+  border_width = 1;
+  opacity = 1;
+  shadow: Shadow | null = null;
+  direction: "ltr" | "rtl" | "vertical-rl" | "vertical-lr" = "ltr";
 }
 
 /** Rotation (degrees, clockwise) and mirroring around the center. */

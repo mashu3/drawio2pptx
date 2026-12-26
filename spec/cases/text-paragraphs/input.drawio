@@ -1,0 +1,37 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="uml" value='&lt;p style="margin:0px;margin-top:4px;text-align:center;"&gt;&lt;b&gt;Class&lt;/b&gt;&lt;/p&gt;&lt;hr size="1"&gt;&lt;p style="margin:0px;margin-left:4px;"&gt;+ field: Type&lt;/p&gt;&lt;hr size="1"&gt;&lt;p style="margin:0px;margin-left:4px;"&gt;+ method(): Type&lt;/p&gt;' style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="190" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="aligned" value='&lt;div style="text-align:left"&gt;left&lt;/div&gt;&lt;div style="text-align:right"&gt;right&lt;/div&gt;&lt;div&gt;a longer center line&lt;/div&gt;' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="260" y="40" width="190" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="attribute" value='&lt;p align="right" style="margin:0"&gt;right&lt;/p&gt;&lt;center&gt;center&lt;/center&gt;&lt;div style="text-align:justify"&gt;justified text that is long enough to wrap to more lines&lt;/div&gt;' style="html=1;whiteSpace=wrap;align=left;" vertex="1" parent="1">
+          <mxGeometry x="480" y="40" width="190" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="line-height" value='&lt;div style="line-height:2"&gt;double&lt;/div&gt;&lt;div style="line-height:150%"&gt;one and&lt;br&gt;a half&lt;/div&gt;&lt;div style="line-height:30px"&gt;30px&lt;/div&gt;&lt;div&gt;normal&lt;/div&gt;' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="190" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="margins" value='first&lt;p style="margin:12px 0 6px 20px"&gt;margins&lt;/p&gt;&lt;div style="padding-left:2em"&gt;padding&lt;/div&gt;&lt;blockquote style="margin:0 0 0 40px"&gt;quote&lt;/blockquote&gt;' style="html=1;whiteSpace=wrap;align=left;" vertex="1" parent="1">
+          <mxGeometry x="260" y="200" width="190" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="headings" value='&lt;h1&gt;One&lt;/h1&gt;&lt;h2&gt;Two&lt;/h2&gt;&lt;h3 style="font-size:20px"&gt;Three&lt;/h3&gt;text' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="480" y="200" width="190" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="starts" value='&lt;ol start="3"&gt;&lt;li&gt;three&lt;/li&gt;&lt;li&gt;four&lt;/li&gt;&lt;li value="9"&gt;nine&lt;/li&gt;&lt;/ol&gt;' style="html=1;whiteSpace=wrap;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="190" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="letters" value='&lt;ol type="a"&gt;&lt;li&gt;a&lt;/li&gt;&lt;li&gt;b&lt;ol type="i"&gt;&lt;li&gt;i&lt;/li&gt;&lt;li&gt;ii&lt;/li&gt;&lt;/ol&gt;&lt;/li&gt;&lt;/ol&gt;&lt;ol style="list-style-type:upper-roman"&gt;&lt;li&gt;I&lt;/li&gt;&lt;/ol&gt;' style="html=1;whiteSpace=wrap;align=left;" vertex="1" parent="1">
+          <mxGeometry x="260" y="360" width="190" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="nested" value='&lt;ul&gt;&lt;li&gt;disc&lt;ul&gt;&lt;li&gt;circle&lt;ul&gt;&lt;li&gt;square&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li style="list-style-type:none"&gt;none&lt;/li&gt;&lt;/ul&gt;' style="html=1;whiteSpace=wrap;align=left;" vertex="1" parent="1">
+          <mxGeometry x="480" y="360" width="190" height="130" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

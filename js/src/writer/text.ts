@@ -3,16 +3,24 @@ import type { ConversionConfig } from "../config";
 import { lookup } from "../data/lookup";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
 import { PT_PER_PX, ptToHundredths, pxToEmu } from "../geom/units";
-import type { Label, TextParagraph, TextRun } from "../model/model";
+import { create, TextRun, type Label, type TextParagraph } from "../model/model";
+import { round } from "../numbers";
 import type { Slide } from "./slide";
-import { colorNode, el, fillNode, type XmlNode } from "./xml";
+import { colorNode, el, fillNode, shadowNode, type XmlNode } from "./xml";
 
 const DEFAULT_FONT_SIZE = 12;
-const ALIGN = { left: "l", center: "ctr", right: "r" };
+const ALIGN = { left: "l", center: "ctr", right: "r", justify: "just" };
 const ANCHOR = { top: "t", middle: "ctr", bottom: "b" };
 
 /** Indent (px) of each level of a list is twice this, which is close to the 40px of browsers. */
 const LIST_INDENT = 18;
+
+const BULLETS: Record<string, string> = { bullet: "•", circle: "○", square: "▪" };
+const NUMBERS: Record<string, string> = {
+  number: "arabicPeriod", "lower-alpha": "alphaLcPeriod", "upper-alpha": "alphaUcPeriod",
+  "lower-roman": "romanLcPeriod", "upper-roman": "romanUcPeriod",
+};
+const VERTICAL: Record<string, string> = { "vertical-rl": "eaVert", "vertical-lr": "mongolianVert" };
 
 /** Links to pages or actions of draw.io (data:…) have no counterpart in PowerPoint. */
 export function isWebLink(link: string): boolean {
@@ -34,7 +42,7 @@ export function writeLabel(label: Label, slide: Slide, config: ConversionConfig,
     "a:bodyPr",
     {
       rtlCol: isBox ? null : 0, wrap: label.word_wrap ? "square" : "none", tIns, lIns, bIns, rIns,
-      anchor: ANCHOR[label.vertical_align], vert: label.vertical ? "vert270" : null,
+      anchor: ANCHOR[label.vertical_align], vert: label.vertical ? "vert270" : lookup(VERTICAL, label.direction) ?? null,
     },
     label.shrink ? el("a:normAutofit") : null, // PowerPoint cannot clip text, so make it small enough
   );
@@ -48,42 +56,54 @@ export function writeLabel(label: Label, slide: Slide, config: ConversionConfig,
       previous.bullet_number + 1 === data.bullet_number;
     if (data.list_level && !follows) start = data.bullet_number;
     previous = data;
-    const runs = data.runs.map((run) => writeRun(run, label.background, slide, config));
-    paragraphs.push(el("a:p", {}, writeFormat(data, start), ...runs));
+    const runs = data.runs.map((run) => writeRun(data.rule ? strikeTab(run) : run, label, slide, config));
+    paragraphs.push(el("a:p", {}, writeFormat(data, start, label), ...runs));
   }
   return el("p:txBody", {}, body, el("a:lstStyle"), ...paragraphs);
 }
 
+/** A horizontal line is a struck out tab that is as wide as the text area. */
+function strikeTab(run: TextRun): TextRun {
+  return create(TextRun, { ...run, text: "\t", strike: true, underline: false });
+}
+
 /** The format of a paragraph. Lines of lists are indented and have a bullet or number. */
-function writeFormat(data: TextParagraph, start: number): XmlNode {
+function writeFormat(data: TextParagraph, start: number, label: Label): XmlNode {
   const indent = pxToEmu(LIST_INDENT);
   const bullet = data.list_level ? data.bullet_style : null;
   const spacing = (name: string, value: number) => el(name, {}, el("a:spcPts", { val: value }));
-  const bullets = {
-    number: [
-      el("a:buFont", { typeface: "+mj-lt" }),
-      el("a:buAutoNum", { type: "arabicPeriod", startAt: start === 1 ? null : start }),
-    ],
-    bullet: [el("a:buFont", { typeface: "Arial" }), el("a:buChar", { char: "•" })],
-  };
+  const number = bullet && lookup(NUMBERS, bullet);
+  const bullets = number
+    ? [el("a:buFont", { typeface: "+mj-lt" }), el("a:buAutoNum", { type: number, startAt: start === 1 ? null : start })]
+    : [el("a:buFont", { typeface: "Arial" }), el("a:buChar", { char: BULLETS[bullet ?? "bullet"] })];
+  const margin = pxToEmu(data.indent) + (data.list_level ? 2 * indent * data.list_level : 0);
+  const width = Math.max(label.w - label.insets[1] - label.insets[3], 1);
   return el(
     "a:pPr",
-    { algn: ALIGN[data.align], marL: data.list_level ? 2 * indent * data.list_level : null, indent: bullet && -indent },
-    el("a:lnSpc", {}, el("a:spcPct", { val: 100000 })), spacing("a:spcBef", 0),
-    spacing("a:spcAft", ptToHundredths(data.space_after_pt ?? 0)), ...(bullet ? bullets[bullet] : []),
+    {
+      algn: ALIGN[data.align], marL: margin || null, indent: bullet && -indent,
+      rtl: label.direction === "rtl" ? 1 : null,
+    },
+    el("a:lnSpc", {}, el("a:spcPct", { val: Math.trunc(data.line_spacing * 100000) })),
+    spacing("a:spcBef", ptToHundredths(data.space_before_pt)),
+    spacing("a:spcAft", ptToHundredths(data.space_after_pt ?? 0)), ...(bullet ? bullets : []),
+    data.rule ? el("a:tabLst", {}, el("a:tab", { pos: pxToEmu(width), algn: "l" })) : null,
   );
 }
 
-function writeRun(data: TextRun, background: string | null, slide: Slide, config: ConversionConfig): XmlNode {
+function writeRun(data: TextRun, label: Label, slide: Slide, config: ConversionConfig): XmlNode {
   const family = data.font_family || DEFAULT_FONT_FAMILY;
+  const background = data.background || label.background;
   const format = el(
     "a:rPr",
     {
       sz: ptToHundredths((data.font_size || DEFAULT_FONT_SIZE) * PT_PER_PX), b: Number(data.bold), i: Number(data.italic),
       u: data.underline ? "sng" : "none", strike: data.strike ? "sngStrike" : null,
       baseline: data.baseline ? data.baseline * 1000 : null,
+      spc: data.letter_spacing ? round(data.letter_spacing * 75) : null,
     },
-    fillNode(data.font_color || "000000"),
+    fillNode(data.font_color || "000000", label.opacity),
+    label.shadow ? shadowNode(label.shadow) : null,
     background ? el("a:highlight", {}, colorNode(background)) : null,
     el("a:latin", { typeface: lookup(config.fontReplacements, family) || family }),
     data.link && isWebLink(data.link) ? el("a:hlinkClick", { "r:id": slide.relate({ link: data.link }) }) : null,

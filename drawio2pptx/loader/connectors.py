@@ -368,4 +368,5 @@ class ConnectorReader:
             ),
             vertical_align=vertical_align if vertical_align in ("top", "bottom") else "middle",
         )
+        self.text_reader.format_label(label, cell)
         return TextElement(x=x - w / 2, y=y - h / 2, label=label)

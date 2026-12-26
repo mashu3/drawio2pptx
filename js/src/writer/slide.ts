@@ -110,11 +110,11 @@ export class Slide {
     return { id, frame, preset };
   }
 
-  addTextBox(name: string | null, frame: Frame, text: XmlNode): void {
+  addTextBox(name: string | null, frame: Frame, line: XmlNode, text: XmlNode): void {
     const [, description] = this.describe("TextBox", name);
     this.target.push(el(
       "p:sp", {}, el("p:nvSpPr", {}, description, el("p:cNvSpPr", { txBox: 1 }), el("p:nvPr")),
-      el("p:spPr", {}, frameNode(frame), presetNode("rect"), el("a:noFill"), el("a:ln", {}, el("a:noFill"))), text,
+      el("p:spPr", {}, frameNode(frame), presetNode("rect"), el("a:noFill"), line), text,
     ));
   }
 

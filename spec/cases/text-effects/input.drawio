@@ -1,0 +1,52 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="opacity" value="half" style="fontSize=20;textOpacity=50;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="spacing" value='&lt;span style="letter-spacing:3px"&gt;spaced&lt;/span&gt; &lt;span style="letter-spacing:0.2em"&gt;em&lt;/span&gt;' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="case" value='&lt;span style="text-transform:uppercase"&gt;upper&lt;/span&gt; &lt;span style="text-transform:lowercase"&gt;LOWER&lt;/span&gt; &lt;span style="text-transform:capitalize"&gt;each word&lt;/span&gt;' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="background" value='&lt;span style="background-color:#FFFF00"&gt;yellow&lt;/span&gt; &lt;font style="background-color:rgb(0,200,0)"&gt;green&lt;/font&gt; plain' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="border" value="border" style="labelBorderColor=#FF0000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="border-corner" value="two&lt;br&gt;lines" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;labelBorderColor=#0000FF;labelBorderWidth=2;labelBackgroundColor=#EEEEFF;" vertex="1" parent="1">
+          <mxGeometry x="200" y="140" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="shadow" value="shadow" style="fontSize=20;textShadow=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="140" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="rtl" value="שלום (a)" style="textDirection=rtl;align=right;" vertex="1" parent="1">
+          <mxGeometry x="520" y="140" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="auto" value="שלום" style="textDirection=auto;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="vertical-rl" value="縦書き Text" style="html=1;textDirection=vertical-rl;" vertex="1" parent="1">
+          <mxGeometry x="200" y="240" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="vertical-lr" value="縦書き Text" style="html=1;textDirection=vertical-lr;" vertex="1" parent="1">
+          <mxGeometry x="360" y="240" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="vertical-plain" value="縦書き Text" style="textDirection=vertical-rl;" vertex="1" parent="1">
+          <mxGeometry x="520" y="240" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="line" value="label" style="labelBorderColor=#00AA00;textOpacity=60;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="340" as="sourcePoint"/>
+            <mxPoint x="360" y="400" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

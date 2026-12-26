@@ -11,7 +11,7 @@ import { getAbsolutePosition, parseGeometry } from "./geometry";
 import { buildLabel } from "./labels";
 import type { ShapeResolver } from "./resolver";
 import { CellStyle } from "./style";
-import { estimateTextSize, readText } from "./text";
+import { estimateTextSize, formatLabel, readText } from "./text";
 
 /** Where a line may break: at white space, and next to any Chinese, Japanese or Korean character. */
 const LINE_BREAK = /[\s\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\u{20000}-\u{3ffff}]/u;
@@ -123,10 +123,10 @@ function readLabel(
   if (!paragraphs.length) return null;
   // A label of single words stays on one line, because PowerPoint would break within a long word
   const wordWrap = style.wordWrap && paragraphs.some(({ runs }) => LINE_BREAK.test(runs.map((run) => run.text).join("")));
-  return buildLabel(
+  return formatLabel(buildLabel(
     paragraphs, shapeType, style.values, shape.w, shape.h, isImage, wordWrap, style.labelBackground,
     shape.parts.length ? null : shape.preset,
-  );
+  ), style);
 }
 
 /** The name that is part of a Kubernetes icon. */

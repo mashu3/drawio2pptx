@@ -309,12 +309,12 @@ def test_parse_font_size_invalid_returns_none() -> None:
 
 # ---- More edge cases for coverage ----
 def test_html_to_paragraphs_h1_without_default_font_size() -> None:
-    """h1 with default_font_size=None: _scaled_heading_size and _heading_space_after_pt return None."""
+    """Headings are twice the default size of draw.io (12) if the label has none."""
     html = "<h1>Title</h1>"
     result = html_to_paragraphs(html, default_font_size=None)
     assert len(result) == 1
     assert result[0].runs[0].text == "Title"
-    assert result[0].space_after_pt is None
+    assert result[0].runs[0].font_size == 24.0
 
 
 def test_html_to_paragraphs_fallback_findall_p_no_direct_block() -> None:

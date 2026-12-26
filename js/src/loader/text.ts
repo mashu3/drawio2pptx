@@ -1,10 +1,11 @@
 /** Reads the labels of draw.io cells, which are plain text or HTML. */
 import { parseHtml, unescapeHtml } from "../dom";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
-import { create, TextParagraph, TextRun } from "../model/model";
+import { create, TextParagraph, TextRun, type Label } from "../model/model";
 import { parseNumber } from "../numbers";
 import { htmlToParagraphs } from "./html_text";
-import { parseStyle } from "./style";
+import { parseColor } from "./color";
+import { parseStyle, type CellStyle } from "./style";
 
 /** Estimate the size of a text (px) from its content and font size. */
 export function estimateTextSize(paragraphs: TextParagraph[]): [width: number, height: number] {
@@ -35,19 +36,40 @@ export function readText(text: string, fontColor: string | null, styleText: stri
   if (style.html === "1" || /&(lt|gt|amp);/.test(text)) text = unescapeHtml(text);
   text = text.replaceAll("\r\n", "\n");
 
+  const given = (style.align ?? "").toLowerCase();
+  const align = given === "left" || given === "right" ? given : "center";
   let paragraphs: TextParagraph[] = [];
   if (text.includes("<") && text.includes(">")) {
     // draw.io shows new lines in HTML labels as line breaks unless nl2Br=0
-    paragraphs = htmlToParagraphs(parseHtml(style.nl2Br === "0" ? text : text.replaceAll("\n", "<br>")), base);
+    paragraphs = htmlToParagraphs(parseHtml(style.nl2Br === "0" ? text : text.replaceAll("\n", "<br>")), base, align);
     if (!paragraphs.length) text = parseHtml(text).textContent ?? "";
   }
   if (!paragraphs.length && text) {
     // One paragraph per line: PowerPoint ignores new line characters inside a run
     paragraphs = text.split("\n").map((line) =>
-      create(TextParagraph, { runs: [create(TextRun, { ...base, text: line })] }),
+      create(TextParagraph, { align, runs: [create(TextRun, { ...base, text: line })] }),
     );
   }
-  const align = (style.align ?? "").toLowerCase();
-  for (const paragraph of paragraphs) paragraph.align = align === "left" || align === "right" ? align : "center";
   return paragraphs;
+}
+
+/** The direction of a text for the value of textDirection. "auto" goes by the first letter. */
+function getDirection(name: string | undefined, paragraphs: TextParagraph[]): Label["direction"] {
+  if (name === "auto") {
+    const text = paragraphs.flatMap(({ runs }) => runs.map((run) => run.text)).join("");
+    return (/[A-Za-z\u0590-\u08ff]/.exec(text)?.[0] ?? "") > "z" ? "rtl" : "ltr";
+  }
+  return name === "rtl" || name === "vertical-rl" || name === "vertical-lr" ? name : "ltr";
+}
+
+/** Set what applies to the whole text of a cell. */
+export function formatLabel(label: Label, style: CellStyle): Label {
+  const { values } = style;
+  label.border = parseColor(values.labelBorderColor);
+  if (label.border) label.border_width = Math.max(style.number("labelBorderWidth", 1), 0);
+  label.opacity = Math.min(Math.max(style.number("textOpacity", 100) / 100, 0), 1);
+  if (values.textShadow === "1") label.shadow = style.shadow;
+  label.direction = getDirection(values.textDirection, label.paragraphs);
+  if (label.direction.startsWith("vertical") && values.html !== "1") label.direction = "ltr"; // as in draw.io
+  return label;
 }

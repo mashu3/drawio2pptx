@@ -286,7 +286,11 @@
           "h": 60.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "css", "font_family": "Helvetica"}]}],
+            "paragraphs": [
+              {
+                "runs": [{"text": "CSS", "font_family": "Helvetica", "background": "FFFF00", "letter_spacing": 3.0}]
+              }
+            ],
             "w": 120.0,
             "h": 60.0,
             "insets": [2.0, 0.0, 2.0, 0.0],
@@ -306,7 +310,8 @@
             "w": 120.0,
             "h": 60.0,
             "insets": [2.0, 0.0, 2.0, 0.0],
-            "word_wrap": false
+            "word_wrap": false,
+            "opacity": 0.5
           }
         },
         {

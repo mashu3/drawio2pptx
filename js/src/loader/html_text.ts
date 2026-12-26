@@ -2,7 +2,7 @@
 import { lookup } from "../data/lookup";
 import { attribute } from "../dom";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
-import { create, TextParagraph, TextRun } from "../model/model";
+import { create, TextParagraph, TextRun, type BulletStyle } from "../model/model";
 import { parseNumber } from "../numbers";
 import { parseColor } from "./color";
 import { cssColor } from "./style";
@@ -10,7 +10,7 @@ import { cssColor } from "./style";
 /** Elements that start and end a line, as in a browser. */
 const BLOCK_TAGS = new Set([
   "p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "dl", "dt", "dd",
-  "table", "tr", "blockquote", "pre", "hr",
+  "table", "tr", "blockquote", "pre", "hr", "center",
 ]);
 
 /** Heading sizes relative to the label font size (HTML defaults). */
@@ -22,9 +22,70 @@ const BASELINES: Record<string, number> = { sup: 30, sub: -25 };
 /** Sizes of <font size="1"> to <font size="7">. */
 const FONT_SIZES = [8, 10, 12, 14, 18, 24, 36];
 
+/** Font size of labels without one, line height of draw.io relative to the font size, and indent of quotes (px). */
+const DEFAULT_FONT_SIZE = 12;
+const LINE_HEIGHT = 1.2;
+const QUOTE_INDENT = 40;
+
+const ALIGNMENTS: Record<string, TextParagraph["align"]> = {
+  left: "left", start: "left", center: "center", right: "right", end: "right", justify: "justify",
+};
+
+const LIST_STYLES: Record<string, BulletStyle | null> = {
+  disc: "bullet", circle: "circle", square: "square", none: null, decimal: "number", 1: "number",
+  a: "lower-alpha", A: "upper-alpha", i: "lower-roman", I: "upper-roman",
+  "lower-alpha": "lower-alpha", "lower-latin": "lower-alpha", "upper-alpha": "upper-alpha",
+  "upper-latin": "upper-alpha", "lower-roman": "lower-roman", "upper-roman": "upper-roman",
+};
+
+/** Color of a rule in browsers. */
+const RULE_COLOR = "808080";
+
+const LENGTH = /^(-?\d*\.?\d+)(px|pt|em|rem|%)?$/;
+
 interface List {
-  style: "bullet" | "number";
+  style: BulletStyle | null;
   number: number;
+}
+
+type Css = Record<string, string | undefined>;
+
+function parseCss(text: string): Css {
+  const entries = text.split(";").filter((part) => part.includes(":")).map((part) => {
+    const colon = part.indexOf(":");
+    return [part.slice(0, colon).trim().toLowerCase(), part.slice(colon + 1).replaceAll("!important", "").trim()];
+  });
+  return Object.fromEntries(entries) as Css;
+}
+
+/** A CSS length in px, or null if there is none. */
+function parseLength(text: string | undefined, fontSize: number): number | null {
+  const match = LENGTH.exec((text ?? "").trim().toLowerCase());
+  if (!match || match[2] === "%") return null;
+  return Number(match[1]) * (lookup({ pt: 4 / 3, em: fontSize, rem: 16 }, match[2] ?? "") ?? 1);
+}
+
+/** The margin at a side, or null if it is not set. */
+function getMargin(css: Css, side: "top" | "right" | "bottom" | "left", fontSize: number): number | null {
+  const values = (css.margin ?? "").split(/\s+/).filter(Boolean);
+  const index = ["top", "right", "bottom", "left"].indexOf(side);
+  // Browsers use the opposite side, or the first one, for what is left out
+  const value = values[index] ?? values[index - 2] ?? values[0];
+  return parseLength(css[`margin-${side}`], fontSize) ?? parseLength(value, fontSize);
+}
+
+/** The CSS line height, relative to the one that draw.io uses. */
+function getLineSpacing(text: string | undefined, fontSize: number): number | null {
+  const match = LENGTH.exec((text ?? "").trim().toLowerCase());
+  if (!match || Number(match[1]) <= 0) return null;
+  let value = Number(match[1]);
+  if (match[2] === "%") value /= 100;
+  else if (["px", "pt", "rem"].includes(match[2])) value = parseLength(text, fontSize)! / fontSize;
+  return value / LINE_HEIGHT;
+}
+
+function parseCount(text: string): number | null {
+  return /^\d+$/.test(text) ? Number(text) : null;
 }
 
 function cssValue(css: string, name: string): string | null {
@@ -50,11 +111,22 @@ class ParagraphBuilder {
   private readonly lists: List[] = []; // Open <ul> and <ol> elements, outermost first
   private bullet: List | null = null; // Bullet of a list item without text yet
 
-  constructor(private readonly base: TextRun) {}
+  private block: TextParagraph; // The format of new paragraphs
+  private letterCase: string | undefined; // text-transform
+  private spaceBefore = 0;
+
+  constructor(private readonly base: TextRun, align: TextParagraph["align"]) {
+    this.block = create(TextParagraph, { align });
+  }
 
   private addText(text: string, style: TextRun): void {
     text = text.replace(/[ \t\r\n\f]+/g, " "); // a non-breaking space stays
     if (!this.runs.length || this.runs[this.runs.length - 1].text.endsWith(" ")) text = text.replace(/^ +/, "");
+    if (this.letterCase === "uppercase") text = text.toUpperCase();
+    else if (this.letterCase === "lowercase") text = text.toLowerCase();
+    else if (this.letterCase === "capitalize") {
+      text = text.replace(/(^|\s)(\S)/g, (_, space: string, letter: string) => space + letter.toUpperCase());
+    }
     if (text) this.runs.push(create(TextRun, { ...style, text }));
   }
 
@@ -65,6 +137,7 @@ class ParagraphBuilder {
     this.runs = [];
     if (!runs.length && !keepEmpty) return;
     const paragraph = create(TextParagraph, {
+      ...this.block,
       runs: runs.length ? runs : [create(TextRun, { ...this.base, text: "" })],
       space_after_pt: spaceAfter, list_level: this.lists.length,
     });
@@ -73,7 +146,43 @@ class ParagraphBuilder {
       paragraph.bullet_number = this.bullet.number;
       this.bullet = null;
     }
+    this.append(paragraph);
+  }
+
+  private append(paragraph: TextParagraph): void {
+    // Browsers use only the larger one of two margins that meet
+    const margin = this.paragraphs[this.paragraphs.length - 1]?.space_after_pt ?? 0;
+    paragraph.space_before_pt = Math.max(this.spaceBefore - margin, 0);
+    this.spaceBefore = 0;
     this.paragraphs.push(paragraph);
+  }
+
+  /** The format of the paragraphs in a block, which inherits the one around it. */
+  private readBlock(element: Element, css: Css, fontSize: number): TextParagraph {
+    const tag = element.localName;
+    const block = create(TextParagraph, this.block);
+    const align = css["text-align"] || attribute(element, "align") || (tag === "center" ? "center" : "");
+    block.align = lookup(ALIGNMENTS, align.toLowerCase()) ?? block.align;
+    block.line_spacing = getLineSpacing(css["line-height"], fontSize) ?? block.line_spacing;
+    if (!["ul", "ol", "li"].includes(tag)) {
+      const margin = getMargin(css, "left", fontSize) ?? (tag === "blockquote" ? QUOTE_INDENT : 0);
+      block.indent = Math.max(block.indent + margin + (parseLength(css["padding-left"], fontSize) ?? 0), 0);
+    }
+    return block;
+  }
+
+  private startItem(element: Element, css: Css, list: List): void {
+    list.number = parseCount(attribute(element, "value")) ?? list.number + 1;
+    const style = lookup(LIST_STYLES, css["list-style-type"] || css["list-style"] || "");
+    this.bullet = { ...list, style: style === undefined ? list.style : style };
+  }
+
+  private startList(element: Element, css: Css): void {
+    const isNumbered = element.localName === "ol";
+    const fallback = isNumbered ? "number" : (["bullet", "circle", "square"] as const)[Math.min(this.lists.length, 2)];
+    const style = lookup(LIST_STYLES, css["list-style-type"] || css["list-style"] || attribute(element, "type"));
+    const start = parseCount(attribute(element, "start"));
+    this.lists.push({ style: style === undefined ? fallback : style, number: start === null ? 0 : start - 1 });
   }
 
   /** The format of an element, which inherits the one of its parent. */
@@ -107,6 +216,8 @@ class ParagraphBuilder {
     style.strike ||= ["s", "strike", "del"].includes(tag) || css.toLowerCase().replaceAll(" ", "").includes("line-through");
     if (tag === "a") style.link = element.getAttribute("href");
     style.baseline = lookup(BASELINES, tag) ?? parent.baseline;
+    const properties = parseCss(css);
+    style.background = parseColor(properties["background-color"] || properties.background) ?? parent.background;
     return style;
   }
 
@@ -114,25 +225,34 @@ class ParagraphBuilder {
   walk(element: Element, parent: TextRun): void {
     const tag = element.localName;
     const style = this.readStyle(element, parent);
+    const css = parseCss(attribute(element, "style"));
     let spaceAfter: number | null = null;
     const scale = lookup(HEADING_SCALE, tag);
     if (scale !== undefined) {
       style.bold = true;
-      if (this.base.font_size !== null) {
-        style.font_size = this.base.font_size * scale;
-        spaceAfter = Math.max(3, style.font_size * 0.6); // Browsers leave a margin below headings
-      }
+      if (!("font-size" in css)) style.font_size = (this.base.font_size || DEFAULT_FONT_SIZE) * scale;
+      spaceAfter = Math.max(3, (style.font_size || DEFAULT_FONT_SIZE) * 0.6); // Browsers leave a margin below headings
     }
+    const fontSize = style.font_size || this.base.font_size || DEFAULT_FONT_SIZE;
+    style.letter_spacing = css["letter-spacing"] === "normal"
+      ? 0
+      : parseLength(css["letter-spacing"], fontSize) ?? parent.letter_spacing;
+
+    const outer = [this.block, this.letterCase] as const;
+    this.letterCase = css["text-transform"] ?? this.letterCase;
 
     const isList = tag === "ul" || tag === "ol";
     const list = this.lists[this.lists.length - 1];
-    if (BLOCK_TAGS.has(tag)) this.endLine();
-    if (isList) {
-      this.lists.push({ style: tag === "ol" ? "number" : "bullet", number: 0 });
-    } else if (tag === "li" && list) {
-      list.number += 1;
-      this.bullet = { ...list };
+    if (BLOCK_TAGS.has(tag)) {
+      this.endLine();
+      this.block = this.readBlock(element, css, fontSize);
+      this.spaceBefore = Math.max(this.spaceBefore, (getMargin(css, "top", fontSize) ?? 0) * 0.75);
     }
+    if (tag === "hr") {
+      const run = create(TextRun, { ...this.base, text: "", font_color: RULE_COLOR });
+      this.append(create(TextParagraph, { ...this.block, runs: [run], align: "left", rule: true }));
+    } else if (isList) this.startList(element, css);
+    else if (tag === "li" && list) this.startItem(element, css, list);
     const isCell = tag === "td" || tag === "th";
     const nodes = Array.from(element.childNodes);
     for (const [index, node] of nodes.entries()) {
@@ -148,11 +268,17 @@ class ParagraphBuilder {
         if (node.localName === "td" || node.localName === "th") this.addText(" ", style);
       }
     }
-    if (BLOCK_TAGS.has(tag)) this.endLine(false, spaceAfter);
+    if (BLOCK_TAGS.has(tag)) {
+      this.endLine(false, spaceAfter);
+      const margin = getMargin(css, "bottom", fontSize);
+      const last = this.paragraphs[this.paragraphs.length - 1];
+      if (margin && last) last.space_after_pt = Math.max(last.space_after_pt ?? 0, margin * 0.75);
+    }
     if (isList) {
       this.lists.pop();
       this.bullet = null;
     }
+    [this.block, this.letterCase] = outer;
   }
 }
 
@@ -160,8 +286,8 @@ class ParagraphBuilder {
  * Convert the content of an HTML element to paragraphs, one for each line that a browser would show
  * (before wrapping). What the HTML does not set comes from the given run.
  */
-export function htmlToParagraphs(root: Element, base: TextRun): TextParagraph[] {
-  const builder = new ParagraphBuilder(base);
+export function htmlToParagraphs(root: Element, base: TextRun, align: TextParagraph["align"]): TextParagraph[] {
+  const builder = new ParagraphBuilder(base, align);
   builder.walk(root, create(TextRun, { ...base, bold: false, italic: false, underline: false, strike: false }));
   for (const run of builder.paragraphs.flatMap((paragraph) => paragraph.runs)) {
     run.font_family ||= base.font_family;

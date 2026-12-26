@@ -305,11 +305,16 @@
           "label": {
             "paragraphs": [
               {"runs": [{"text": "x", "font_family": "Helvetica"}]},
+              {
+                "runs": [{"text": "", "font_family": "Helvetica", "font_color": "808080"}],
+                "align": "left",
+                "rule": true
+              },
               {"runs": [{"text": "y", "font_family": "Helvetica"}]}
             ],
             "w": 120.0,
             "h": 100.0,
-            "insets": [2.0, 0.0, 2.0, 0.0],
+            "insets": [2.0, 54.4, 2.0, 54.4],
             "word_wrap": false
           }
         }

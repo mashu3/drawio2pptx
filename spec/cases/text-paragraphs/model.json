@@ -1,0 +1,288 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "uml",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 190.0,
+          "h": 130.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {"runs": [{"text": "Class", "font_family": "Helvetica", "bold": true}], "space_before_pt": 3.0},
+              {
+                "runs": [{"text": "", "font_family": "Helvetica", "font_color": "808080"}],
+                "align": "left",
+                "rule": true
+              },
+              {"runs": [{"text": "+ field: Type", "font_family": "Helvetica"}], "align": "left", "indent": 4.0},
+              {
+                "runs": [{"text": "", "font_family": "Helvetica", "font_color": "808080"}],
+                "align": "left",
+                "rule": true
+              },
+              {"runs": [{"text": "+ method(): Type", "font_family": "Helvetica"}], "align": "left", "indent": 4.0}
+            ],
+            "w": 190.0,
+            "h": 130.0,
+            "vertical_align": "top"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "aligned",
+          "x": 260.0,
+          "y": 40.0,
+          "w": 190.0,
+          "h": 130.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {"runs": [{"text": "left", "font_family": "Helvetica"}], "align": "left"},
+              {"runs": [{"text": "right", "font_family": "Helvetica"}], "align": "right"},
+              {"runs": [{"text": "a longer center line", "font_family": "Helvetica"}]}
+            ],
+            "w": 190.0,
+            "h": 130.0,
+            "insets": [2.0, 21.0, 2.0, 21.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "attribute",
+          "x": 480.0,
+          "y": 40.0,
+          "w": 190.0,
+          "h": 130.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {"runs": [{"text": "right", "font_family": "Helvetica"}], "align": "right"},
+              {"runs": [{"text": "center", "font_family": "Helvetica"}]},
+              {
+                "runs": [{"text": "justified text that is long enough to wrap to more lines", "font_family": "Helvetica"}],
+                "align": "justify"
+              }
+            ],
+            "w": 190.0,
+            "h": 130.0,
+            "insets": [2.0, 2.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "line-height",
+          "x": 40.0,
+          "y": 200.0,
+          "w": 190.0,
+          "h": 130.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {"runs": [{"text": "double", "font_family": "Helvetica"}], "line_spacing": 1.666667},
+              {"runs": [{"text": "one and", "font_family": "Helvetica"}], "line_spacing": 1.25},
+              {"runs": [{"text": "a half", "font_family": "Helvetica"}], "line_spacing": 1.25},
+              {"runs": [{"text": "30px", "font_family": "Helvetica"}], "line_spacing": 2.083333},
+              {"runs": [{"text": "normal", "font_family": "Helvetica"}]}
+            ],
+            "w": 190.0,
+            "h": 130.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "margins",
+          "x": 260.0,
+          "y": 200.0,
+          "w": 190.0,
+          "h": 130.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {"runs": [{"text": "first", "font_family": "Helvetica"}], "align": "left"},
+              {
+                "runs": [{"text": "margins", "font_family": "Helvetica"}],
+                "align": "left",
+                "space_after_pt": 4.5,
+                "space_before_pt": 9.0,
+                "indent": 20.0
+              },
+              {"runs": [{"text": "padding", "font_family": "Helvetica"}], "align": "left", "indent": 24.0},
+              {"runs": [{"text": "quote", "font_family": "Helvetica"}], "align": "left", "indent": 40.0}
+            ],
+            "w": 190.0,
+            "h": 130.0,
+            "insets": [2.0, 2.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "headings",
+          "x": 480.0,
+          "y": 200.0,
+          "w": 190.0,
+          "h": 130.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "One", "font_family": "Helvetica", "font_size": 24.0, "bold": true}],
+                "space_after_pt": 14.4
+              },
+              {
+                "runs": [{"text": "Two", "font_family": "Helvetica", "font_size": 18.0, "bold": true}],
+                "space_after_pt": 10.8
+              },
+              {
+                "runs": [{"text": "Three", "font_family": "Helvetica", "font_size": 20.0, "bold": true}],
+                "space_after_pt": 12.0
+              },
+              {"runs": [{"text": "text", "font_family": "Helvetica"}]}
+            ],
+            "w": 190.0,
+            "h": 130.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "starts",
+          "x": 40.0,
+          "y": 360.0,
+          "w": 190.0,
+          "h": 130.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "three", "font_family": "Helvetica"}],
+                "align": "left",
+                "bullet_style": "number",
+                "bullet_number": 3,
+                "list_level": 1
+              },
+              {
+                "runs": [{"text": "four", "font_family": "Helvetica"}],
+                "align": "left",
+                "bullet_style": "number",
+                "bullet_number": 4,
+                "list_level": 1
+              },
+              {
+                "runs": [{"text": "nine", "font_family": "Helvetica"}],
+                "align": "left",
+                "bullet_style": "number",
+                "bullet_number": 9,
+                "list_level": 1
+              }
+            ],
+            "w": 190.0,
+            "h": 130.0,
+            "insets": [2.0, 2.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "letters",
+          "x": 260.0,
+          "y": 360.0,
+          "w": 190.0,
+          "h": 130.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "a", "font_family": "Helvetica"}],
+                "align": "left",
+                "bullet_style": "lower-alpha",
+                "list_level": 1
+              },
+              {
+                "runs": [{"text": "b", "font_family": "Helvetica"}],
+                "align": "left",
+                "bullet_style": "lower-alpha",
+                "bullet_number": 2,
+                "list_level": 1
+              },
+              {
+                "runs": [{"text": "i", "font_family": "Helvetica"}],
+                "align": "left",
+                "bullet_style": "lower-roman",
+                "list_level": 2
+              },
+              {
+                "runs": [{"text": "ii", "font_family": "Helvetica"}],
+                "align": "left",
+                "bullet_style": "lower-roman",
+                "bullet_number": 2,
+                "list_level": 2
+              },
+              {
+                "runs": [{"text": "I", "font_family": "Helvetica"}],
+                "align": "left",
+                "bullet_style": "upper-roman",
+                "list_level": 1
+              }
+            ],
+            "w": 190.0,
+            "h": 130.0,
+            "insets": [2.0, 2.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "nested",
+          "x": 480.0,
+          "y": 360.0,
+          "w": 190.0,
+          "h": 130.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "disc", "font_family": "Helvetica"}],
+                "align": "left",
+                "bullet_style": "bullet",
+                "list_level": 1
+              },
+              {
+                "runs": [{"text": "circle", "font_family": "Helvetica"}],
+                "align": "left",
+                "bullet_style": "circle",
+                "list_level": 2
+              },
+              {
+                "runs": [{"text": "square", "font_family": "Helvetica"}],
+                "align": "left",
+                "bullet_style": "square",
+                "list_level": 3
+              },
+              {
+                "runs": [{"text": "none", "font_family": "Helvetica"}],
+                "align": "left",
+                "bullet_number": 2,
+                "list_level": 1
+              }
+            ],
+            "w": 190.0,
+            "h": 130.0,
+            "insets": [2.0, 2.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    }
+  ]
+}

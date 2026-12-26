@@ -26,7 +26,10 @@ def add_text_box(shapes, label: Label, x: float, y: float, config: ConversionCon
     """Add a label in a text box of its own. The position is the one of the element that the label belongs to."""
     box = shapes.add_textbox(*map(px_to_emu, (x + label.x, y + label.y, label.w, label.h)))
     box.fill.background()
-    box.line.fill.background()
+    if label.border:
+        set_line(box, Style(stroke=label.border, stroke_width=label.border_width))
+    else:
+        box.line.fill.background()
     write_label(box.text_frame, label, config)
     return box
 

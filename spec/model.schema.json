@@ -100,7 +100,12 @@
         "word_wrap": {"type": "boolean", "default": true},
         "shrink": {"type": "boolean", "default": false},
         "vertical": {"type": "boolean", "default": false},
-        "background": {"type": "string"}
+        "background": {"type": "string"},
+        "border": {"type": "string"},
+        "border_width": {"type": "number", "default": 1.0},
+        "opacity": {"type": "number", "default": 1.0},
+        "shadow": {"$ref": "#/$defs/Shadow"},
+        "direction": {"enum": ["ltr", "rtl", "vertical-rl", "vertical-lr"], "default": "ltr"}
       },
       "additionalProperties": false
     },
@@ -217,11 +222,17 @@
       "description": "A line of a label, before wrapping.",
       "properties": {
         "runs": {"type": "array", "items": {"$ref": "#/$defs/TextRun"}},
-        "align": {"enum": ["left", "center", "right"], "default": "center"},
-        "bullet_style": {"enum": ["bullet", "number"]},
+        "align": {"enum": ["left", "center", "right", "justify"], "default": "center"},
+        "bullet_style": {
+          "enum": ["bullet", "circle", "square", "number", "lower-alpha", "upper-alpha", "lower-roman", "upper-roman"]
+        },
         "bullet_number": {"type": "integer", "default": 1},
         "list_level": {"type": "integer", "default": 0},
-        "space_after_pt": {"type": "number"}
+        "space_after_pt": {"type": "number"},
+        "space_before_pt": {"type": "number", "default": 0.0},
+        "indent": {"type": "number", "default": 0.0},
+        "line_spacing": {"type": "number", "default": 1.0},
+        "rule": {"type": "boolean", "default": false}
       },
       "additionalProperties": false
     },
@@ -238,7 +249,9 @@
         "underline": {"type": "boolean", "default": false},
         "strike": {"type": "boolean", "default": false},
         "baseline": {"type": "integer", "default": 0},
-        "link": {"type": "string"}
+        "link": {"type": "string"},
+        "background": {"type": "string"},
+        "letter_spacing": {"type": "number", "default": 0.0}
       },
       "required": ["text"],
       "additionalProperties": false

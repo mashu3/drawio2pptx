@@ -189,7 +189,11 @@ class StyleExtractor:
         """Return the shadow set on a cell or on the whole page, or None."""
         if (self._get_attr_or_style_value(cell, "shadow") or "").strip() != "1" and page.get("shadow") != "1":
             return None
-        style_str, default = cell.get("style", ""), Shadow()
+        return self.read_shadow(cell.get("style", ""))
+
+    def read_shadow(self, style_str: str) -> Shadow:
+        """The look of the shadow that a shape or its text has if it is switched on."""
+        default = Shadow()
         return Shadow(
             color=self.color_parser.parse(self.extract_style_value(style_str, "shadowColor")) or default.color,
             dx=self.extract_style_float(style_str, "shadowOffsetX", default.dx),

@@ -24,7 +24,11 @@ function frameOf(x: number, y: number, w: number, h: number): Frame {
 export function addTextBox(
   slide: Slide, name: string | null, label: Label, x: number, y: number, config: ConversionConfig,
 ): void {
-  slide.addTextBox(name, frameOf(x + label.x, y + label.y, label.w, label.h), writeLabel(label, slide, config, true));
+  const line = label.border
+    ? lineNode(create(Style, { stroke: label.border, stroke_width: label.border_width }))
+    : el("a:ln", {}, el("a:noFill"));
+  const frame = frameOf(x + label.x, y + label.y, label.w, label.h);
+  slide.addTextBox(name, frame, line, writeLabel(label, slide, config, true));
 }
 
 /** Writes shapes with their label, image and additional lines. */

@@ -82,13 +82,49 @@ def _get_preset_insets(preset: Optional[str], shape_type: str, style: Mapping[st
     return 0.0, 0.0
 
 
+def _estimate_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
+    """The size (px) of a text that does not wrap, rather too large than too small."""
+    widths, height = [0.0], 0.0
+    for paragraph in paragraphs:
+        sizes = [run.font_size or 12.0 for run in paragraph.runs]
+        # Chinese and Japanese characters are as wide as they are high
+        widths.append(paragraph.indent + sum(
+            size * (1.0 if char > "\u2e7f" else 0.6) for run, size in zip(paragraph.runs, sizes) for char in run.text
+        ))
+        height += max(sizes, default=12.0) * 1.2 * paragraph.line_spacing
+    return max(widths) + 4.0, height
+
+
+def _narrow(label: Label, align: str) -> None:
+    """
+    Make the box as wide as its text. Within it, single paragraphs can be aligned in another way
+    than the whole text, which stays at its place.
+    """
+    top, left, bottom, right = label.insets
+    free = max(label.w - left - right - _estimate_size(label.paragraphs)[0], 0.0)
+    share = {"left": 0.0, "right": 1.0}.get(align, 0.5)
+    label.insets = (top, left + free * share, bottom, right + free * (1 - share))
+
+
+def _detach(label: Label, align: str) -> None:
+    """Give a label a box of its own that is as large as its text, so that a line can be drawn around it."""
+    _narrow(label, align)
+    top, left, bottom, right = label.insets
+    height = min(_estimate_size(label.paragraphs)[1], max(label.h - top - bottom, 1.0))
+    share = {"top": 0.0, "bottom": 1.0}.get(label.vertical_align, 0.5)
+    label.x, label.y = label.x + left, label.y + top + (label.h - top - bottom - height) * share
+    label.w, label.h = max(label.w - left - right, 1.0), height
+    label.insets, label.inside = (0.0, 0.0, 0.0, 0.0), False
+
+
 def build_label(
     paragraphs: List[TextParagraph], shape_type: str, style: Mapping[str, str], w: float, h: float,
     is_image: bool, word_wrap: bool, background: Optional[str], preset: Optional[str] = None,
 ) -> Label:
     """Place the text of a shape of the given size. preset is the PowerPoint shape, if it is one."""
     vertical_align = style.get("verticalAlign", "").lower() or None
-    align = paragraphs[0].align
+    align = style.get("align", "").lower()
+    align = align if align in ("left", "right") else "center"
     side_x, side_y = get_label_side(style, is_image)
     label = Label(paragraphs, side_x * w, side_y * h, w, h, word_wrap=word_wrap, background=background)
     if (side_x, side_y) != (0, 0):
@@ -109,4 +145,9 @@ def build_label(
         if label.shrink:
             label.insets = tuple(max(value, 0.0) for value in label.insets)
     label.vertical_align = vertical_align if vertical_align in ("top", "bottom") else "middle"
+    if not label.vertical and style.get("overflow") not in ("fill", "width"):
+        if style.get("labelBorderColor", "none") != "none":
+            _detach(label, align)
+        elif any(paragraph.align != align for paragraph in paragraphs):
+            _narrow(label, align)
     return label

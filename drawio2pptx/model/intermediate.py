@@ -25,17 +25,25 @@ class TextRun:
     strike: bool = False
     baseline: int = 0  # Superscript (positive) or subscript (negative), in percent of the font size
     link: Optional[str] = None  # URL
+    background: Optional[str] = None
+    letter_spacing: float = 0.0  # px
 
 
 @dataclass
 class TextParagraph:
     """A line of a label, before wrapping."""
     runs: List[TextRun] = field(default_factory=list)
-    align: Literal["left", "center", "right"] = "center"
-    bullet_style: Optional[Literal["bullet", "number"]] = None  # Only for the first line of a list item
-    bullet_number: int = 1  # Number of the item, for 'number'
+    align: Literal["left", "center", "right", "justify"] = "center"
+    bullet_style: Optional[Literal[
+        "bullet", "circle", "square", "number", "lower-alpha", "upper-alpha", "lower-roman", "upper-roman"
+    ]] = None  # Only for the first line of a list item
+    bullet_number: int = 1  # Number of the item, if it has one
     list_level: int = 0  # Nesting depth, 0 outside lists
     space_after_pt: Optional[float] = None
+    space_before_pt: float = 0.0
+    indent: float = 0.0  # px
+    line_spacing: float = 1.0  # Relative to normal lines
+    rule: bool = False  # A horizontal line instead of text
 
 
 @dataclass
@@ -53,6 +61,11 @@ class Label:
     shrink: bool = False  # Make the text smaller if it does not fit
     vertical: bool = False  # Turned counterclockwise by 90 degrees
     background: Optional[str] = None
+    border: Optional[str] = None  # Color of a line around the box
+    border_width: float = 1.0
+    opacity: float = 1.0
+    shadow: Optional["Shadow"] = None
+    direction: Literal["ltr", "rtl", "vertical-rl", "vertical-lr"] = "ltr"
 
 
 @dataclass

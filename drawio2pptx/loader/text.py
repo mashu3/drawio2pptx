@@ -2,17 +2,22 @@
 Reads the labels of draw.io cells, which are plain text or HTML.
 """
 import html as html_module
+import re
 from dataclasses import replace
 from typing import List, Optional, Tuple
 
 from lxml import etree as ET
 from lxml import html as lxml_html
 
+from ..data.shapes import style_number
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..logger import ConversionLogger
-from ..model.intermediate import TextParagraph, TextRun
+from ..model.intermediate import Label, TextParagraph, TextRun
 from .html_text import html_to_paragraphs
 from .style import StyleExtractor
+
+# A letter of a script that is written from left to right or, for Hebrew and Arabic, from right to left
+_LETTER = re.compile("[A-Za-z\u0590-\u08ff]")
 
 
 def estimate_text_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
@@ -45,6 +50,14 @@ def estimate_text_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
     return (width, height)
 
 
+def get_direction(name: str, paragraphs: List[TextParagraph]) -> str:
+    """The direction of a text for the value of textDirection. "auto" goes by the first letter."""
+    if name == "auto":
+        letter = _LETTER.search("".join(run.text for paragraph in paragraphs for run in paragraph.runs))
+        return "rtl" if letter and letter.group() > "z" else "ltr"
+    return name if name in ("rtl", "vertical-rl", "vertical-lr") else "ltr"
+
+
 class TextReader:
     """Turns labels into paragraphs."""
 
@@ -72,13 +85,15 @@ class TextReader:
             text_raw = html_module.unescape(text_raw)
         text = text_raw.replace("\r\n", "\n")
 
+        align = (extractor.extract_style_value(style_str, "align") or "").lower()
+        align = align if align in ("left", "right") else "center"
         paragraphs: List[TextParagraph] = []
         if "<" in text and ">" in text:
             try:
                 # draw.io shows new lines in HTML labels as line breaks unless nl2Br=0
                 breaks = extractor.extract_style_value(style_str, "nl2Br") != "0"
                 root = lxml_html.fromstring(f"<div>{text.replace(chr(10), '<br>') if breaks else text}</div>")
-                paragraphs = self._extract_text_from_html(root, base)
+                paragraphs = self._extract_text_from_html(root, base, align)
                 if not paragraphs:
                     text = lxml_html.fromstring(f"<div>{text}</div>").text_content()
             except Exception as e:
@@ -86,20 +101,30 @@ class TextReader:
                     self.logger.debug(f"Failed to parse HTML text: {e}")
         if not paragraphs and text:
             # One paragraph per line: PowerPoint ignores new line characters inside a run
-            paragraphs = [TextParagraph(runs=[replace(base, text=line)]) for line in text.split("\n")]
-
-        align = (extractor.extract_style_value(style_str, "align") or "").lower()
-        for paragraph in paragraphs:
-            paragraph.align = align if align in ("left", "right") else "center"
+            paragraphs = [TextParagraph(runs=[replace(base, text=line)], align=align) for line in text.split("\n")]
         return paragraphs
 
+    def format_label(self, label: Label, cell: ET.Element) -> None:
+        """Set what applies to the whole text of a cell."""
+        style_str = cell.get("style", "")
+        values = self.style_extractor.extract_style_values(style_str)
+        label.border = self.style_extractor.color_parser.parse(values.get("labelBorderColor"))
+        if label.border:
+            label.border_width = max(style_number(values, "labelBorderWidth", 1.0), 0.0)
+        label.opacity = min(max(style_number(values, "textOpacity", 100.0) / 100, 0.0), 1.0)
+        if values.get("textShadow") == "1":
+            label.shadow = self.style_extractor.read_shadow(style_str)
+        label.direction = get_direction(values.get("textDirection", ""), label.paragraphs)
+        if label.direction.startswith("vertical") and values.get("html") != "1":
+            label.direction = "ltr"  # as in draw.io
+
     @staticmethod
-    def _extract_text_from_html(root: ET.Element, base: TextRun) -> List[TextParagraph]:
+    def _extract_text_from_html(root: ET.Element, base: TextRun, align: str) -> List[TextParagraph]:
         """Convert the content of an element. What HTML does not set comes from the style of the cell."""
         html_text = lxml_html.tostring(root, encoding="unicode", method="html")
         if html_text.startswith("<div>") and html_text.endswith("</div>"):
             html_text = html_text[5:-6]
-        paragraphs = html_to_paragraphs(html_text, base.font_color, base.font_family, base.font_size)
+        paragraphs = html_to_paragraphs(html_text, base.font_color, base.font_family, base.font_size, align)
         for run in (run for paragraph in paragraphs for run in paragraph.runs):
             run.font_family = run.font_family or base.font_family
             run.font_size = base.font_size if run.font_size is None else run.font_size

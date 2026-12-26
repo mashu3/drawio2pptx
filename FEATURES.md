@@ -38,7 +38,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | `strokeWidth` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
 | `dashed`, `dashPattern`, `fixDash` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [line-and-fill-styles](spec/cases/line-and-fill-styles), [connector-styles](spec/cases/connector-styles) |
 | `opacity`, `fillOpacity`, `strokeOpacity` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles) |
-| `textOpacity` | ❌ | ❌ |  | [text-format](spec/cases/text-format) |
+| `textOpacity` | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-format](spec/cases/text-format) |
 | `gradientColor`, `gradientDirection` | ✅ | ✅ | Including radial gradients. Headers of swimlanes get the plain fill color | [gradients](spec/cases/gradients) |
 | `shadow` | ✅ | ✅ | On cells and on the page. If a shape has several parts, only the first one has a shadow | [shadow](spec/cases/shadow), [connector-styles](spec/cases/connector-styles) |
 | Color, offset, blur and opacity of shadows (`shadowColor`, …) | ✅ | ✅ |  | [shadow](spec/cases/shadow) |
@@ -97,24 +97,24 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | --- | :-: | :-: | --- | --- |
 | `fontFamily`, `fontSize`, `fontColor`, `fontStyle` | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
 | Bold, italic, underline, strikethrough, superscript, subscript, fonts and colors in HTML | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
-| Letter spacing, case and background color in HTML | ❌ | ❌ |  | [text-format](spec/cases/text-format) |
+| Letter spacing, case and background color in HTML | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-format](spec/cases/text-format) |
 | `labelBackgroundColor` | ✅ | ✅ | As highlighted text | [text-format](spec/cases/text-format), [connector-labels](spec/cases/connector-labels) |
 | Line breaks, paragraphs and HTML entities | ✅ | ✅ |  | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
 | Bulleted and numbered lists | ✅ | ✅ |  | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
-| Headings | 🔶 | 🔶 | Bold, and larger only if the style has a `fontSize` | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
-| Tables and rules in HTML | 🔶 | 🔶 | Rows become lines of text, and rules are left out | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
-| Alignment, indentation and line height of single paragraphs in HTML | ❌ | ❌ | All paragraphs are aligned like the label |  |
-| First number and style of HTML lists | ❌ | ❌ | Lists start at 1 and have the default bullets |  |
+| Headings | ✅ | ✅ |  | [text-paragraphs](spec/cases/text-paragraphs), [text-lines-and-lists](spec/cases/text-lines-and-lists) |
+| Tables and rules in HTML | 🔶 | 🔶 | Rows of tables become lines of text. Rules are struck out tabs | [text-paragraphs](spec/cases/text-paragraphs), [text-lines-and-lists](spec/cases/text-lines-and-lists) |
+| Alignment, indentation, margins and line height of single paragraphs in HTML | ✅ | ✅ | Margins only if they are set | [text-paragraphs](spec/cases/text-paragraphs) |
+| First number and style of HTML lists | ✅ | ✅ |  | [text-paragraphs](spec/cases/text-paragraphs) |
 | Images in labels | ❌ | ❌ |  |  |
 | Formulas (LaTeX, AsciiMath) | ❌ | ❌ | The source of the formula is shown |  |
 | Placeholders (`%name%`, `%date%`, `%page%`) | ✅ | ✅ | Data of the shape and its containers, variables of the file, size, date and page number | [placeholders](spec/cases/placeholders), [shapes-c4](spec/cases/shapes-c4) |
-| `labelBorderColor`, `textShadow` | ❌ | ❌ |  |  |
+| `labelBorderColor`, `textShadow` | ✅ | ✅ | The box with the border has an estimated size | [text-effects](spec/cases/text-effects) |
 | Hidden labels (`noLabel`) | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
 | `align`, `verticalAlign`, `spacing…` | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
 | `whiteSpace=wrap` | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
 | `overflow` | 🔶 | 🔶 | `hidden` makes the text smaller instead of cutting it off | [text-position](spec/cases/text-position) |
 | Vertical text (`horizontal=0`) | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
-| `textDirection` | ❌ | ❌ |  | [text-position](spec/cases/text-position) |
+| `textDirection` | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-position](spec/cases/text-position) |
 | Labels beside a shape (`labelPosition`, `verticalLabelPosition`) | ✅ | ✅ |  | [text-beside-shape](spec/cases/text-beside-shape) |
 | Labels of flipped shapes | ✅ | ✅ | In a text box of their own, so that they stay readable | [text-position](spec/cases/text-position), [text-beside-shape](spec/cases/text-beside-shape) |
 

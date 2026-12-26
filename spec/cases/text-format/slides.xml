@@ -1035,13 +1035,16 @@
             </a:spcAft>
           </a:pPr>
           <a:r>
-            <a:rPr sz="900" b="0" i="0" u="none">
+            <a:rPr sz="900" b="0" i="0" u="none" spc="225">
               <a:solidFill>
                 <a:srgbClr val="000000"/>
               </a:solidFill>
+              <a:highlight>
+                <a:srgbClr val="FFFF00"/>
+              </a:highlight>
               <a:latin typeface="Helvetica"/>
             </a:rPr>
-            <a:t>css</a:t>
+            <a:t>CSS</a:t>
           </a:r>
         </a:p>
       </p:txBody>
@@ -1102,7 +1105,9 @@
           <a:r>
             <a:rPr sz="900" b="0" i="0" u="none">
               <a:solidFill>
-                <a:srgbClr val="000000"/>
+                <a:srgbClr val="000000">
+                  <a:alpha val="50000"/>
+                </a:srgbClr>
               </a:solidFill>
               <a:latin typeface="Helvetica"/>
             </a:rPr>

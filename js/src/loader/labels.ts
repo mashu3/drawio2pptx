@@ -73,12 +73,53 @@ function getPresetInsets(
   return preset === "flowChartDocument" ? [0, h * (1 - 17322 / 21600)] : [0, 0];
 }
 
+/** The size (px) of a text that does not wrap, rather too large than too small. */
+function estimateSize(paragraphs: TextParagraph[]): [width: number, height: number] {
+  let [width, height] = [0, 0];
+  for (const { runs, indent, line_spacing: spacing } of paragraphs) {
+    let line = indent;
+    for (const run of runs) {
+      // Chinese and Japanese characters are as wide as they are high
+      for (const char of run.text) line += (run.font_size || 12) * (char > "\u2e7f" ? 1 : 0.6);
+    }
+    width = Math.max(width, line);
+    height += Math.max(...runs.map((run) => run.font_size || 12)) * 1.2 * spacing;
+  }
+  return [width + 4, height];
+}
+
+/**
+ * Make the box as wide as its text. Within it, single paragraphs can be aligned in another way
+ * than the whole text, which stays at its place.
+ */
+function narrow(label: Label, align: string): void {
+  const [top, left, bottom, right] = label.insets;
+  const free = Math.max(label.w - left - right - estimateSize(label.paragraphs)[0], 0);
+  const share = align === "left" ? 0 : align === "right" ? 1 : 0.5;
+  label.insets = [top, left + free * share, bottom, right + free * (1 - share)];
+}
+
+/** Give a label a box of its own that is as large as its text, so that a line can be drawn around it. */
+function detach(label: Label, align: string): void {
+  narrow(label, align);
+  const [top, left, bottom, right] = label.insets;
+  const height = Math.min(estimateSize(label.paragraphs)[1], Math.max(label.h - top - bottom, 1));
+  const share = label.vertical_align === "top" ? 0 : label.vertical_align === "bottom" ? 1 : 0.5;
+  label.x += left;
+  label.y += top + (label.h - top - bottom - height) * share;
+  label.w = Math.max(label.w - left - right, 1);
+  label.h = height;
+  label.insets = [0, 0, 0, 0];
+  label.inside = false;
+}
+
 /** Place the text of a shape of the given size. preset is the PowerPoint shape, if it is one. */
 export function buildLabel(
   paragraphs: TextParagraph[], shapeType: string, style: StyleValues, w: number, h: number,
   isImage: boolean, wordWrap: boolean, background: string | null, preset: string | null,
 ): Label {
-  const { align } = paragraphs[0];
+  const given = (style.align ?? "").toLowerCase();
+  const align = given === "left" || given === "right" ? given : "center";
   const [sideX, sideY] = getLabelSide(style, isImage);
   const label = create(Label, {
     paragraphs, x: sideX * w, y: sideY * h, w, h, word_wrap: wordWrap, background,
@@ -89,8 +130,18 @@ export function buildLabel(
     if (sideY > 0 && (style.verticalLabelPosition ?? "").toLowerCase() !== "bottom") label.vertical_align = "top";
     label.inside = false;
     label.insets = getMargins(style, align, label.vertical_align);
-    return label;
+  } else {
+    placeInside(label, shapeType, style, align, preset);
   }
+  if (!label.vertical && style.overflow !== "fill" && style.overflow !== "width") {
+    if ((style.labelBorderColor ?? "none") !== "none") detach(label, align);
+    else if (paragraphs.some((paragraph) => paragraph.align !== align)) narrow(label, align);
+  }
+  return label;
+}
+
+function placeInside(label: Label, shapeType: string, style: StyleValues, align: string, preset: string | null): void {
+  const { w, h } = label;
   const margins = getMargins(style, align, label.vertical_align);
   const free = getTitleInsets(shapeType, style, w, h);
   const [ownTop, ownBottom] = getPresetInsets(preset, shapeType, style, h);
@@ -100,5 +151,4 @@ export function buildLabel(
   label.vertical = style.horizontal === "0";
   label.shrink = (style.overflow ?? "").toLowerCase() === "hidden";
   if (label.shrink) label.insets = label.insets.map((value) => Math.max(value, 0)) as Insets;
-  return label;
 }

@@ -1261,7 +1261,7 @@
         </a:fontRef>
       </p:style>
       <p:txBody>
-        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="518160" bIns="19050" rIns="518160"/>
         <a:lstStyle/>
         <a:p>
           <a:pPr algn="ctr">
@@ -1283,6 +1283,31 @@
               <a:latin typeface="Helvetica"/>
             </a:rPr>
             <a:t>x</a:t>
+          </a:r>
+        </a:p>
+        <a:p>
+          <a:pPr algn="l">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+            <a:tabLst>
+              <a:tab pos="106679" algn="l"/>
+            </a:tabLst>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none" strike="sngStrike">
+              <a:solidFill>
+                <a:srgbClr val="808080"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>	</a:t>
           </a:r>
         </a:p>
         <a:p>

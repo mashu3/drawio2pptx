@@ -13,7 +13,7 @@ import { parseNumber } from "../numbers";
 import { parseColor } from "./color";
 import { getParentPosition, readPosition } from "./geometry";
 import { CellStyle } from "./style";
-import { estimateTextSize, readText } from "./text";
+import { estimateTextSize, formatLabel, readText } from "./text";
 import { widen } from "./wide_connectors";
 
 /** How far (px) a loose end may be from a shape and still be attached to it. */
@@ -295,10 +295,10 @@ function buildLabelText(
   const align = (style.values.verticalAlign ?? "").toLowerCase();
   return create(TextElement, {
     x: x - w / 2, y: y - h / 2,
-    label: create(Label, {
+    label: formatLabel(create(Label, {
       paragraphs, w, h, word_wrap: false, background, inside: false,
       insets: ["Top", "Left", "Bottom", "Right"].map((side) => style.number(`spacing${side}`, 0)) as Insets,
       vertical_align: align === "top" || align === "bottom" ? align : "middle",
-    }),
+    }), style),
   });
 }

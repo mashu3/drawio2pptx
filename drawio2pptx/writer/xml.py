@@ -97,15 +97,19 @@ def add_line_details(line: ET._Element, style: Style, dash: Optional[str]) -> No
         ET.SubElement(line, a(style.line_join), **({"lim": "800000"} if style.line_join == "miter" else {}))
 
 
-def set_shadow(shape, shadow: Optional[Shadow]) -> None:
-    """Set the shadow of a python-pptx shape or connector. Without one, it does not get the one of the theme."""
-    shape.shadow.inherit = False
-    if shadow is None:
-        return
+def add_shadow(effects: ET._Element, shadow: Shadow) -> None:
+    """Add a shadow to a list of effects."""
     effect = ET.SubElement(
-        shape._element.spPr.find(a("effectLst")), a("outerShdw"),
+        effects, a("outerShdw"),
         blurRad=str(int(px_to_emu(shadow.blur))), dist=str(int(px_to_emu(math.hypot(shadow.dx, shadow.dy)))),
         dir=str(round(math.degrees(math.atan2(shadow.dy, shadow.dx)) * 60000) % (360 * 60000)),
         algn="ctr", rotWithShape="0",
     )
     add_color(effect, shadow.color, shadow.opacity)
+
+
+def set_shadow(shape, shadow: Optional[Shadow]) -> None:
+    """Set the shadow of a python-pptx shape or connector. Without one, it does not get the one of the theme."""
+    shape.shadow.inherit = False
+    if shadow is not None:
+        add_shadow(shape._element.spPr.find(a("effectLst")), shadow)

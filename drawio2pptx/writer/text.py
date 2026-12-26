@@ -1,7 +1,7 @@
 """
 Writes labels into the text frames of PowerPoint.
 """
-from typing import Optional
+from dataclasses import replace
 
 from lxml import etree as ET
 from pptx.dml.color import RGBColor
@@ -12,14 +12,21 @@ from ..config import ConversionConfig
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY, replace_font
 from ..geom.units import px_to_emu, scale_font_size_for_pptx
 from ..model.intermediate import Label, TextParagraph, TextRun
-from .xml import a, add_color
+from .xml import a, add_color, add_shadow
 
 _DEFAULT_FONT_SIZE = 12.0
-_ALIGN = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT}
+_ALIGN = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "justify": PP_ALIGN.JUSTIFY}
 _ANCHOR = {"top": "t", "middle": "ctr", "bottom": "b"}
 
 # Indent (px) of each level of a list is twice this, which is close to the 40px of browsers
 _LIST_INDENT = 18
+
+_BULLETS = {"bullet": "•", "circle": "○", "square": "▪"}
+_NUMBERS = {
+    "number": "arabicPeriod", "lower-alpha": "alphaLcPeriod", "upper-alpha": "alphaUcPeriod",
+    "lower-roman": "romanLcPeriod", "upper-roman": "romanUcPeriod",
+}
+_VERTICAL = {"vertical-rl": "eaVert", "vertical-lr": "mongolianVert"}
 
 
 def is_web_link(link: str) -> bool:
@@ -37,6 +44,8 @@ def write_label(text_frame, label: Label, config: ConversionConfig) -> None:
     body.set("anchor", _ANCHOR[label.vertical_align])
     if label.vertical:
         body.set("vert", "vert270")
+    elif label.direction in _VERTICAL:
+        body.set("vert", _VERTICAL[label.direction])
     if label.shrink:
         # PowerPoint cannot clip text, so make it small enough
         ET.SubElement(body, a("normAutofit"))
@@ -49,10 +58,16 @@ def _add_paragraphs(text_frame, label: Label, config: ConversionConfig) -> None:
     previous, list_start = None, 1
     for data in label.paragraphs:
         paragraph = text_frame.add_paragraph()
-        paragraph.space_before = Pt(0)
+        paragraph.space_before = Pt(data.space_before_pt)
         paragraph.space_after = Pt(data.space_after_pt or 0)
-        paragraph.line_spacing = 1.0
+        paragraph.line_spacing = data.line_spacing
         paragraph.alignment = _ALIGN[data.align]
+        if label.direction == "rtl":
+            paragraph._p.get_or_add_pPr().set("rtl", "1")
+        if data.indent and not data.list_level:
+            paragraph._p.get_or_add_pPr().set("marL", str(int(px_to_emu(data.indent))))
+        if data.rule:
+            _add_rule(paragraph, data, label)
         if data.list_level:
             # PowerPoint counts on while neighbouring items have the same start number
             follows = previous is not None and (
@@ -64,40 +79,60 @@ def _add_paragraphs(text_frame, label: Label, config: ConversionConfig) -> None:
             _set_bullet(paragraph, data, list_start)
         previous = data
         for run_data in data.runs:
-            _add_run(paragraph, run_data, label.background, config)
+            _add_run(paragraph, run_data, label, config)
+
+
+def _add_rule(paragraph, data: TextParagraph, label: Label) -> None:
+    """Draw a horizontal line as a struck out tab that is as wide as the text area."""
+    width = max(label.w - label.insets[1] - label.insets[3], 1.0)
+    tabs = ET.SubElement(paragraph._p.get_or_add_pPr(), a("tabLst"))
+    ET.SubElement(tabs, a("tab"), pos=str(int(px_to_emu(width))), algn="l")
+    data.runs[0] = replace(data.runs[0], text="\t", strike=True, underline=False)
 
 
 def _set_bullet(paragraph, data: TextParagraph, start: int) -> None:
     """Indent a line of a list and add its bullet or number. Call it after setting the spacing."""
     properties = paragraph._p.get_or_add_pPr()
     indent = int(px_to_emu(_LIST_INDENT))
-    properties.set("marL", str(2 * indent * data.list_level))
+    properties.set("marL", str(2 * indent * data.list_level + int(px_to_emu(data.indent))))
     if data.bullet_style:
         properties.set("indent", str(-indent))
-    if data.bullet_style == "number":
+    if data.bullet_style in _NUMBERS:
         ET.SubElement(properties, a("buFont"), typeface="+mj-lt")
-        number = ET.SubElement(properties, a("buAutoNum"), type="arabicPeriod")
+        number = ET.SubElement(properties, a("buAutoNum"), type=_NUMBERS[data.bullet_style])
         if start != 1:
             number.set("startAt", str(start))
     elif data.bullet_style:
         ET.SubElement(properties, a("buFont"), typeface="Arial")
-        ET.SubElement(properties, a("buChar"), char="•")
+        ET.SubElement(properties, a("buChar"), char=_BULLETS[data.bullet_style])
 
 
-def _add_run(paragraph, data: TextRun, background: Optional[str], config: ConversionConfig) -> None:
+def _add_run(paragraph, data: TextRun, label: Label, config: ConversionConfig) -> None:
     run = paragraph.add_run()
     run.text = data.text
     font, family = run.font, data.font_family or DRAWIO_DEFAULT_FONT_FAMILY
     font.name = replace_font(family, config=config) or family
     font.size = Pt(scale_font_size_for_pptx(data.font_size or _DEFAULT_FONT_SIZE))
     font.bold, font.italic, font.underline = data.bold, data.italic, data.underline
+    font.fill.solid()
     font.color.rgb = RGBColor.from_string(data.font_color or "000000")
+    if label.opacity < 1:
+        font.color._xFill.find(a("srgbClr")).append(
+            ET.Element(a("alpha"), val=str(round(label.opacity * 100000)))
+        )
+    if data.letter_spacing:
+        font._element.set("spc", str(round(data.letter_spacing * 75)))
     if data.strike:
         font._element.set("strike", "sngStrike")
     if data.baseline:
         font._element.set("baseline", str(data.baseline * 1000))
+    # The order of these elements matters to PowerPoint
+    if label.shadow:
+        effects = ET.Element(a("effectLst"))
+        add_shadow(effects, label.shadow)
+        font._element.find(a("latin")).addprevious(effects)
+    background = data.background or label.background
     if background:
-        # The order of these elements matters to PowerPoint
         highlight = ET.Element(a("highlight"))
         add_color(highlight, background)
         font._element.find(a("latin")).addprevious(highlight)
