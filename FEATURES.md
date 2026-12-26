@@ -20,7 +20,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Diagrams outside the page | ✅ | ✅ | Moved onto the slide | [page-off-the-page](spec/cases/page-off-the-page) |
 | Diagrams larger than the page | ✅ | ✅ | The slide grows | [page-larger-than-the-page](spec/cases/page-larger-than-the-page) |
 | Stacking order | ✅ | ✅ |  | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
-| Layers | 🔶 | 🔶 | Hidden layers are left out. The others are drawn in order, but PowerPoint has no layers | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
+| Layers | 🔶 | 🔶 | The stacking order is kept and hidden layers are left out, but slides have no named layers to show, hide or lock together | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
 | Groups and containers | ✅ | ✅ | Groups of PowerPoint, so that the contents move together with their container | [order-groups-and-layers](spec/cases/order-groups-and-layers), [swimlanes](spec/cases/swimlanes), [tables](spec/cases/tables) |
 | Hidden shapes | ✅ | ✅ | Left out, together with their connectors | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
 | Collapsed containers | ✅ | ✅ | Connectors to their contents end at the container | [collapsed-containers](spec/cases/collapsed-containers) |
