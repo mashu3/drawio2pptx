@@ -6,6 +6,8 @@ What the converter keeps of a draw.io diagram.
 - 🔶 partly supported, or with a difference that the notes describe
 - ❌ not supported, and not necessarily planned
 
+**Limit of PowerPoint** and **Limit of browsers** mark differences that they cause, and that drawio2pptx cannot avoid.
+
 The tests link to diagrams that both versions have to convert in the same way. You can open their `input.drawio` in draw.io. [spec/README.md](spec/README.md) describes them.
 
 The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Settings that only matter for editing, such as `movable`, `resizable` or `portConstraint`, have no effect on a slide and are not listed.
@@ -20,7 +22,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Diagrams outside the page | ✅ | ✅ | Moved onto the slide | [page-off-the-page](spec/cases/page-off-the-page) |
 | Diagrams larger than the page | ✅ | ✅ | The slide grows | [page-larger-than-the-page](spec/cases/page-larger-than-the-page) |
 | Stacking order | ✅ | ✅ |  | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
-| Layers | 🔶 | 🔶 | The stacking order is kept and hidden layers are left out, but slides have no named layers to show, hide or lock together | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
+| Layers | 🔶 | 🔶 | The stacking order is kept and hidden layers are left out. **Limit of PowerPoint**: slides have no named layers to show, hide or lock together | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
 | Groups and containers | ✅ | ✅ | Groups of PowerPoint, so that the contents move together with their container | [order-groups-and-layers](spec/cases/order-groups-and-layers), [swimlanes](spec/cases/swimlanes), [tables](spec/cases/tables) |
 | Hidden shapes | ✅ | ✅ | Left out, together with their connectors | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
 | Collapsed containers | ✅ | ✅ | Connectors to their contents end at the container | [collapsed-containers](spec/cases/collapsed-containers) |
@@ -105,14 +107,14 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Tables and rules in HTML | 🔶 | 🔶 | Rows of tables become lines of text. Rules are struck out tabs | [text-paragraphs](spec/cases/text-paragraphs), [text-lines-and-lists](spec/cases/text-lines-and-lists) |
 | Alignment, indentation, margins and line height of single paragraphs in HTML | ✅ | ✅ | Margins only if they are set | [text-paragraphs](spec/cases/text-paragraphs) |
 | First number and style of HTML lists | ✅ | ✅ |  | [text-paragraphs](spec/cases/text-paragraphs) |
-| Images in labels | 🔶 | 🔶 | Text in PowerPoint cannot contain images, so they are placed on top of a space in the text. They are in a group with the shape, except in tables. If you edit the text, move them yourself. In lines with text, the position is estimated and can be off by a few pixels. Images from the web without a size are shown at 100 px. Images in vertical text (`textDirection`) are left out, with a warning | [images-in-labels](spec/cases/images-in-labels), [text-images-and-formulas](spec/cases/text-images-and-formulas) |
+| Images in labels | 🔶 | 🔶 | **Limit of PowerPoint**: text cannot contain images, so they are placed on top of a space in the text. They are in a group with the shape, except in tables. If you edit the text, move them yourself. In lines with text, the position is estimated and can be off by a few pixels. Images from the web without a size are shown at 100 px. Images in vertical text (`textDirection`) are left out, with a warning | [images-in-labels](spec/cases/images-in-labels), [text-images-and-formulas](spec/cases/text-images-and-formulas) |
 | Formulas (LaTeX, AsciiMath) | 🔶 | 🔶 | As equations of PowerPoint. Those with other commands, such as `\cline`, are shown as their source, with a warning. `\raise` and `\lower` only move characters, not fractions or roots, and negative spaces have no effect right after fractions, integrals and the like | [formulas-latex](spec/cases/formulas-latex), [formulas-chemistry](spec/cases/formulas-chemistry), [formulas-more-commands](spec/cases/formulas-more-commands), [formulas-asciimath](spec/cases/formulas-asciimath), [formulas-in-labels](spec/cases/formulas-in-labels), [text-images-and-formulas](spec/cases/text-images-and-formulas) |
 | Placeholders (`%name%`, `%date%`, `%page%`) | ✅ | ✅ | Data of the shape and its containers, variables of the file, size, date and page number | [placeholders](spec/cases/placeholders), [shapes-c4](spec/cases/shapes-c4) |
 | `labelBorderColor`, `textShadow` | ✅ | ✅ | The box with the border has an estimated size | [text-effects](spec/cases/text-effects) |
 | Hidden labels (`noLabel`) | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
 | `align`, `verticalAlign`, `spacing…` | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
 | `whiteSpace=wrap` | ✅ | ✅ | Lines are as long as in draw.io in all shapes | [text-position](spec/cases/text-position), [text-area-of-shapes](spec/cases/text-area-of-shapes) |
-| `overflow` | 🔶 | 🔶 | `hidden` makes the text smaller instead of cutting it off | [text-position](spec/cases/text-position) |
+| `overflow` | 🔶 | 🔶 | `hidden` makes the text smaller. **Limit of PowerPoint**: text cannot be cut off at the edge of its shape | [text-position](spec/cases/text-position) |
 | Vertical text (`horizontal=0`) | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
 | `textDirection` | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-position](spec/cases/text-position) |
 | Labels beside a shape (`labelPosition`, `verticalLabelPosition`) | ✅ | ✅ |  | [text-beside-shape](spec/cases/text-beside-shape) |
@@ -122,7 +124,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| PNG, JPEG and GIF images, embedded or from the web | ✅ | 🔶 | Browsers only load images from sites that allow it (CORS), such as the ones of draw.io | [images](spec/cases/images), [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
+| PNG, JPEG and GIF images, embedded or from the web | ✅ | 🔶 | **Limit of browsers**: they only load images from sites that allow it (CORS), such as the ones of draw.io | [images](spec/cases/images), [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
 | SVG images | ✅ | ✅ | Converted to PNG | [images](spec/cases/images) |
 | `imageAspect`, `opacity` and `rotation` of images | ✅ | ✅ |  | [images](spec/cases/images) |
 | `flipH`, `flipV`, `imageBorder` and `imageBackground` of images | ✅ | ✅ |  | [images](spec/cases/images) |
@@ -139,7 +141,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Straight, orthogonal, elbow and entity relation connectors | ✅ | ✅ | Native PowerPoint connectors if there is one with the same path, otherwise freeforms | [connector-routes](spec/cases/connector-routes) |
 | Segment, isometric, `sideToSide…`, `topToBottom…`, `loop…` and `sequenceEdgeStyle` connectors | ✅ | ✅ |  | [connector-more-routes](spec/cases/connector-more-routes), [connector-routes](spec/cases/connector-routes) |
 | Rounded corners (`rounded`, `arcSize`) | 🔶 | 🔶 | Native elbow connectors of PowerPoint have sharp corners. Freeforms are rounded | [connector-shapes](spec/cases/connector-shapes), [connector-routes](spec/cases/connector-routes) |
-| Line jumps (`jumpStyle`, `jumpSize`, `noJump`, `jumpLayers`) | 🔶 | 🔶 | Lines with jumps are freeforms, which do not follow a shape that is moved in PowerPoint. Curves have no jumps, also with `curveGeometry` | [connector-jumps](spec/cases/connector-jumps) |
+| Line jumps (`jumpStyle`, `jumpSize`, `noJump`, `jumpLayers`) | 🔶 | 🔶 | **Limit of PowerPoint**: connectors cannot have a path of their own, so lines with jumps are freeforms, which do not follow a shape that is moved. Curves have no jumps, also with `curveGeometry` | [connector-jumps](spec/cases/connector-jumps) |
 | Curved connectors, also with `bezier` | ✅ | ✅ |  | [connector-curves](spec/cases/connector-curves), [connector-shapes](spec/cases/connector-shapes) |
 | Connectors from a shape to itself | ✅ | ✅ |  | [connector-loops](spec/cases/connector-loops) |
 | Connectors that end at another connector | ✅ | ✅ | They end at its middle, but do not follow it in PowerPoint | [connector-to-connector](spec/cases/connector-to-connector) |
