@@ -11,6 +11,8 @@ description: Converts draw.io (diagrams.net) diagrams to PowerPoint presentation
    pip install drawio2pptx
    ```
 
+   Install it from PyPI, not with `npm` or `npx`: the npm package `drawio2pptx` is a different project by someone else. If `pip show drawio2pptx` finds nothing although the command exists, the command is that other project. Then install the converter and use `python -m drawio2pptx.main` in place of the command.
+
 2. Convert the file. An existing output file is overwritten, so ask before you replace one that the user may have edited.
 
    ```bash
