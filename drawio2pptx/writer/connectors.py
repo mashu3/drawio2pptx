@@ -8,6 +8,7 @@ from lxml import etree as ET
 from pptx.enum.shapes import MSO_CONNECTOR
 
 from ..data.lines import is_native_arrow, map_arrow_type_with_size
+from ..geom.polyline import cut_start, path_segments
 from ..geom.units import px_to_emu
 from ..model.intermediate import Arrow, ConnectorElement, Style
 from .connector_shape import set_elbow_geometry
@@ -33,17 +34,18 @@ def add_line(shapes, start: Point, end: Point, style: Style):
 
 def add_connector(shapes, connector: ConnectorElement):
     """Add a native connector, or a freeform if PowerPoint has none with this path."""
-    points, style = _simplify(connector.points), connector.style
+    points = connector.points if connector.bezier else _simplify(connector.points)
+    style = connector.style
     start, end = connector.start_arrow, connector.end_arrow
     start_marker = None if start is None or is_native_arrow(start) else find_marker(start, style.stroke_width, True)
     end_marker = None if end is None or is_native_arrow(end) else find_marker(end, style.stroke_width, False)
-    path = _trim(points, start_marker.cut if start_marker else 0.0)
-    path = _trim(path[::-1], end_marker.cut if end_marker else 0.0)[::-1]
+    path = cut_start(points, start_marker.cut if start_marker else 0.0)
+    path = cut_start(path[::-1], end_marker.cut if end_marker else 0.0)[::-1]
 
     line = shapes.add_connector(MSO_CONNECTOR.STRAIGHT, *map(px_to_emu, (*path[0], *path[-1])))
-    if len(points) > 2 and not set_elbow_geometry(line, path, connector.curved):
+    if len(points) > 2 and (connector.bezier or not set_elbow_geometry(line, path, connector.curved)):
         shapes._spTree.remove(line._element)
-        line = _add_freeform(shapes, path, connector.curved)
+        line = _add_freeform(shapes, path, connector)
     if connector.id:
         line.name = f"drawio2pptx:connector:{connector.id}"
     _paint(line, style, start, end)
@@ -72,27 +74,22 @@ def _paint(line, style: Style, start: Optional[Arrow] = None, end: Optional[Arro
     set_shadow(line, style.shadow)
 
 
-def _add_freeform(shapes, points: List[Point], curved: bool):
-    """Add an open path through the points. A curve passes the middle of each segment, as in draw.io."""
+def _add_freeform(shapes, points: List[Point], connector: ConnectorElement):
+    """Add an open path through the points."""
     corners = [(int(px_to_emu(x)), int(px_to_emu(y))) for x, y in points]
     builder = shapes.build_freeform(*corners[0])
     builder.add_line_segments(corners[1:], close=False)
     line = builder.convert_to_shape()
     add_fill(line._element.spPr, None)
-    if not curved or len(points) < 3:
-        return line
-
     path = line._element.spPr.find(f".//{a('path')}")
-    corners = [(int(point.get("x")), int(point.get("y"))) for point in path.iter(a("pt"))]
+    first = path.find(f".//{a('pt')}")
+    left, top = corners[0][0] - int(first.get("x")), corners[0][1] - int(first.get("y"))
     for line_to in path.findall(a("lnTo")):
         path.remove(line_to)
-    for index in range(1, len(corners) - 1):
-        control, end = corners[index], corners[index + 1]
-        if index < len(corners) - 2:
-            end = ((control[0] + end[0]) // 2, (control[1] + end[1]) // 2)
-        curve = ET.SubElement(path, a("quadBezTo"))
-        for x, y in (control, end):
-            ET.SubElement(curve, a("pt"), x=str(x), y=str(y))
+    for segment in path_segments(corners, connector.curved, connector.bezier, px_to_emu(connector.corner_radius)):
+        command = ET.SubElement(path, a(("lnTo", "quadBezTo", "cubicBezTo")[len(segment) - 1]))
+        for x, y in segment:
+            ET.SubElement(command, a("pt"), x=str(math.floor(x - left)), y=str(math.floor(y - top)))
     return line
 
 
@@ -116,20 +113,3 @@ def _simplify(points: List[Point]) -> List[Point]:
     result.append(points[-1])
     bends = (_distance_to_segment(point, result[0], result[-1], clamp=False) for point in result[1:-1])
     return result if any(bend > _STRAIGHT_TOLERANCE for bend in bends) else [result[0], result[-1]]
-
-
-def _trim(points: List[Point], distance: float) -> List[Point]:
-    """Shorten a path at its start."""
-    points = list(points)
-    while distance > 1e-6:
-        length = math.dist(points[0], points[1])
-        if len(points) > 2 and length <= distance:
-            distance -= length
-            points.pop(0)
-            continue
-        if length > 1e-6:
-            t = min(distance / length, 0.9)
-            (x1, y1), (x2, y2) = points[:2]
-            points[0] = (x1 + (x2 - x1) * t, y1 + (y2 - y1) * t)
-        break
-    return points

@@ -13,6 +13,9 @@ from .perimeter import Point, Rect
 _VECTORS = {"west": (-1, 0), "north": (0, -1), "east": (1, 0), "south": (0, 1)}
 _OPPOSITE = {"west": "east", "east": "west", "north": "south", "south": "north"}
 
+# Size (px) of a message from a lifeline to itself
+_SELF_CALL = 30.0
+
 
 class End(NamedTuple):
     """One end of a connector: a shape, a fixed point, or a fixed point of a shape."""
@@ -35,12 +38,15 @@ def _inside(rect: Rect, x: float, y: float) -> bool:
     return rect.x <= x <= rect.right and rect.y <= y <= rect.bottom
 
 
-def elbow_bends(source: End, target: End, waypoint: Optional[Point], vertical: bool) -> List[Point]:
+def elbow_bends(
+    source: End, target: End, waypoint: Optional[Point], vertical: bool, forced: bool = False
+) -> List[Point]:
     """
     Bends of an elbow connector. Its middle segment goes through the waypoint, or lies halfway
     between the shapes. "vertical" asks for a line that runs up or down first (elbow=vertical).
+    It is ignored where the other direction fits better, unless it is forced.
     """
-    if source.bounds is not None and target.bounds is not None:
+    if not forced and source.bounds is not None and target.bounds is not None:
         s, t = source.bounds, target.bounds
         if waypoint is not None:
             x, y = waypoint
@@ -71,6 +77,55 @@ def elbow_bends(source: End, target: End, waypoint: Optional[Point], vertical: b
     if len(bends) < 2 and (waypoint is None or (not bends and free(y))):
         bends.append((x, y))
     return [(level, position) for position, level in bends] if vertical else bends
+
+
+def segment_bends(source: End, target: End) -> List[Point]:
+    """Bends of a segment connector without waypoints: straight, or with one corner at the height of its start."""
+    (x1, y1), box = source.area.center, target.area
+    corner = (box.center[0], y1)
+    if box.y <= y1 <= box.bottom or (source.point is None and _inside(source.bounds, *corner)):
+        return []
+    return [corner] if abs(corner[0] - x1) > 1e-6 else []
+
+
+def isometric_bends(source: End, target: End, waypoint: Optional[Point], vertical: bool) -> List[Point]:
+    """Bends of a line that follows the axes of an isometric drawing, which rise by 30 degrees to both sides."""
+    (x1, y1), (x2, y2) = source.area.center, target.area.center
+    middle = waypoint or ((x1 + x2) / 2, (y1 + y2) / 2)
+    cos, sin = math.cos(math.radians(30)), 0.5
+
+    def steps(start: Point, end: Point) -> Tuple[Point, Point]:
+        """The two steps along the axes that lead from one point to another."""
+        dx, dy = end[0] - start[0], end[1] - start[1]
+        rightwards, leftwards = (dx / cos - dy / sin) / 2, (-dx / cos - dy / sin) / 2
+        first, second = (rightwards * cos, -rightwards * sin), (-leftwards * cos, -leftwards * sin)
+        return (second, first) if vertical else (first, second)
+
+    result = [(x1, y1)]
+    for dx, dy in steps((x1, y1), middle):
+        result.append((result[-1][0] + dx, result[-1][1] + dy))
+    dx, dy = steps(middle, (x2, y2))[1]
+    return [*result[1:], (result[-1][0] + dx, result[-1][1] + dy)]
+
+
+def message_bends(source: End, target: End, waypoints: List[Point], right: Optional[float]) -> List[Point]:
+    """
+    The bends of a message in a sequence diagram: a horizontal line, or a way out and back if both
+    ends are at the same lifeline. "right" is where the line leaves this one.
+    """
+    if right is not None and len(waypoints) < 3:
+        y1 = source.point[1] if source.point else waypoints[0][1] if waypoints else source.bounds.center[1]
+        y2 = target.point[1] if target.point else waypoints[1][1] if len(waypoints) > 1 else y1 + _SELF_CALL
+        x = waypoints[0][0] if waypoints else right + _SELF_CALL
+        return [(x, y1), (x, y2)]
+    if len(waypoints) > 1 or (source.point and target.point):
+        return list(waypoints)
+    a, b = source.area, target.area
+    top, bottom = max(a.y, b.y), min(a.bottom, b.bottom)
+    if top > bottom:
+        return []
+    level = waypoints[0][1] if waypoints else (a.center[1] + b.center[1]) / 2
+    return [((max(a.x, b.x) + min(a.right, b.right)) / 2, min(bottom, max(top, level)))]
 
 
 def waypoint_bends(source: End, target: End, waypoints: List[Point]) -> List[Point]:

@@ -137,10 +137,10 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
 | Straight, orthogonal, elbow and entity relation connectors | ✅ | ✅ | Native PowerPoint connectors if there is one with the same path, otherwise freeforms | [connector-routes](spec/cases/connector-routes) |
-| Segment and isometric connectors | 🔶 | 🔶 | Segment connectors take the way of orthogonal ones, and isometric connectors are straight | [connector-routes](spec/cases/connector-routes) |
-| Rounded corners and line jumps | ❌ | ❌ | Corners are sharp | [connector-routes](spec/cases/connector-routes) |
-| `sideToSide…`, `topToBottom…`, `loop…` and `sequenceEdgeStyle` | ❌ | ❌ | Drawn as straight lines |  |
-| Curved connectors | 🔶 | 🔶 | `bezier` is ignored | [connector-curves](spec/cases/connector-curves) |
+| Segment, isometric, `sideToSide…`, `topToBottom…`, `loop…` and `sequenceEdgeStyle` connectors | ✅ | ✅ |  | [connector-more-routes](spec/cases/connector-more-routes), [connector-routes](spec/cases/connector-routes) |
+| Rounded corners (`rounded`, `arcSize`) | 🔶 | 🔶 | Native elbow connectors of PowerPoint have sharp corners. Freeforms are rounded | [connector-shapes](spec/cases/connector-shapes), [connector-routes](spec/cases/connector-routes) |
+| Line jumps (`jumpStyle`) | ❌ | ❌ | Lines cross without a jump | [connector-routes](spec/cases/connector-routes) |
+| Curved connectors, also with `bezier` | ✅ | ✅ |  | [connector-curves](spec/cases/connector-curves), [connector-shapes](spec/cases/connector-shapes) |
 | Connectors from a shape to itself | ✅ | ✅ |  | [connector-loops](spec/cases/connector-loops) |
 | Connectors that end at another connector | ✅ | ✅ | They end at its middle, but do not follow it in PowerPoint | [connector-to-connector](spec/cases/connector-to-connector) |
 | Attached to shapes | ✅ | ✅ | Connectors follow when a shape is moved in PowerPoint | [connector-routes](spec/cases/connector-routes), [connector-ends](spec/cases/connector-ends) |
@@ -148,8 +148,8 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Ends on the outline of a shape (`perimeter…`) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends) |
 | Loose ends | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends) |
 | Color, width and dashes | ✅ | ✅ |  | [connector-styles](spec/cases/connector-styles), [line-and-fill-styles](spec/cases/line-and-fill-styles) |
-| Double lines, block arrows, wires, pipes and tapered lines (`shape=link`, `flexArrow`, `arrow`, `wire`, `pipe`, `filledEdge`) | ❌ | ❌ | Drawn as simple lines | [connector-styles](spec/cases/connector-styles) |
-| `flowAnimation` | ❌ | ❌ |  |  |
+| Double lines, block arrows, wires, pipes and tapered lines (`shape=link`, `flexArrow`, `arrow`, `wire`, `pipe`, `filledEdge`, `taperedArrow`) | ✅ | ✅ | Double lines, block arrows and tapered lines are freeforms that do not follow a shape when it is moved | [connector-shapes](spec/cases/connector-shapes), [connector-styles](spec/cases/connector-styles) |
+| `flowAnimation` | ❌ | ❌ | Lines do not move |  |
 | Arrowheads: classic, block, open, oval, diamond | ✅ | ✅ | Hollow ones are drawn as shapes | [connector-arrows](spec/cases/connector-arrows), [connector-markers](spec/cases/connector-markers) |
 | Arrowheads: entity relation (`ERone`, `ERmany`, …), cross, dash, async, circle, box, half circle, double block, Mermaid and SysML | ✅ | ✅ | Drawn as shapes, because PowerPoint has none. They stay where they are when you move the line | [connector-markers](spec/cases/connector-markers) |
 | Colors of arrowheads (`startFillColor`, `endStrokeColor`, …) | ✅ | ✅ | Arrowheads with a color of their own are drawn as shapes | [connector-marker-colors](spec/cases/connector-marker-colors) |

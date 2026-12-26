@@ -1325,6 +1325,7 @@
           "type": "connector",
           "id": "e0",
           "points": [[368.0, 70.0], [370.0, 110.0]],
+          "corner_radius": 10.0,
           "source_id": "v3",
           "target_id": "v3",
           "style": {"stroke": "000000"}
@@ -1333,6 +1334,7 @@
           "type": "connector",
           "id": "e1",
           "points": [[570.0, 70.0], [590.0, 110.0]],
+          "corner_radius": 10.0,
           "source_id": "v5",
           "target_id": "v5",
           "style": {"stroke": "000000"}
@@ -1341,6 +1343,7 @@
           "type": "connector",
           "id": "e2",
           "points": [[680.0, 70.0], [700.0, 110.0]],
+          "corner_radius": 10.0,
           "source_id": "v6",
           "target_id": "v6",
           "style": {"stroke": "000000"}
@@ -1349,6 +1352,7 @@
           "type": "connector",
           "id": "e3",
           "points": [[790.0, 70.0], [810.0, 110.0]],
+          "corner_radius": 10.0,
           "source_id": "v7",
           "target_id": "v7",
           "style": {"stroke": "000000"}
@@ -1357,6 +1361,7 @@
           "type": "connector",
           "id": "e4",
           "points": [[240.0, 150.0], [260.0, 190.0]],
+          "corner_radius": 10.0,
           "source_id": "v10",
           "target_id": "v10",
           "style": {"stroke": "000000"}
@@ -1365,6 +1370,7 @@
           "type": "connector",
           "id": "e5",
           "points": [[570.0, 150.0], [590.0, 190.0]],
+          "corner_radius": 10.0,
           "source_id": "v13",
           "target_id": "v13",
           "style": {"stroke": "000000"}
@@ -1373,6 +1379,7 @@
           "type": "connector",
           "id": "e6",
           "points": [[175.0, 200.0], [150.0, 270.0]],
+          "corner_radius": 10.0,
           "source_id": "v17",
           "target_id": "v17",
           "style": {"stroke": "000000"}
@@ -1381,6 +1388,7 @@
           "type": "connector",
           "id": "e7",
           "points": [[330.0, 230.0], [260.0, 270.0]],
+          "corner_radius": 10.0,
           "source_id": "v18",
           "target_id": "v18",
           "style": {"stroke": "000000"}
@@ -1389,6 +1397,7 @@
           "type": "connector",
           "id": "e8",
           "points": [[835.0, 260.0], [810.0, 270.0]],
+          "corner_radius": 10.0,
           "source_id": "v23",
           "target_id": "v23",
           "style": {"stroke": "000000"}
@@ -1397,6 +1406,7 @@
           "type": "connector",
           "id": "e9",
           "points": [[65.0, 280.0], [40.0, 350.0]],
+          "corner_radius": 10.0,
           "source_id": "v24",
           "target_id": "v24",
           "style": {"stroke": "000000"}

@@ -29,6 +29,7 @@
           "id": "e0",
           "points": [[112.0, 80.0], [208.0, 140.0]],
           "curved": true,
+          "corner_radius": 10.0,
           "source_id": "a0",
           "target_id": "b0",
           "style": {"stroke": "000000"}
@@ -56,6 +57,7 @@
           "id": "e1",
           "points": [[400.0, 54.285714], [500.0, 40.0], [420.0, 150.0], [480.0, 156.0]],
           "curved": true,
+          "corner_radius": 10.0,
           "source_id": "a1",
           "target_id": "b1",
           "style": {"stroke": "000000"}
@@ -83,6 +85,7 @@
           "id": "e2",
           "points": [[680.0, 60.0], [800.0, 60.0], [800.0, 140.0]],
           "curved": true,
+          "corner_radius": 10.0,
           "source_id": "a2",
           "target_id": "b2",
           "style": {"stroke": "000000"}
@@ -110,6 +113,7 @@
           "id": "e3",
           "points": [[120.0, 250.0], [240.0, 250.0], [240.0, 330.0]],
           "curved": true,
+          "corner_radius": 10.0,
           "source_id": "a3",
           "target_id": "b3",
           "style": {"stroke": "000000"}

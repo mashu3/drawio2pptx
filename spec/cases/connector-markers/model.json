@@ -10,6 +10,7 @@
           "type": "connector",
           "id": "classic",
           "points": [[40.0, 40.0], [200.0, 40.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "classic", "size": 12.0},
           "end_arrow": {"type": "classic", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -18,6 +19,7 @@
           "type": "connector",
           "id": "classic-hollow",
           "points": [[240.0, 40.0], [400.0, 40.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "classic", "filled": false, "size": 12.0},
           "end_arrow": {"type": "classic", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -26,6 +28,7 @@
           "type": "connector",
           "id": "classicThin",
           "points": [[40.0, 70.0], [200.0, 70.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "classicThin", "size": 12.0},
           "end_arrow": {"type": "classicThin", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -34,6 +37,7 @@
           "type": "connector",
           "id": "classicThin-hollow",
           "points": [[240.0, 70.0], [400.0, 70.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "classicThin", "filled": false, "size": 12.0},
           "end_arrow": {"type": "classicThin", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -42,6 +46,7 @@
           "type": "connector",
           "id": "block",
           "points": [[40.0, 100.0], [200.0, 100.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "block", "size": 12.0},
           "end_arrow": {"type": "block", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -50,6 +55,7 @@
           "type": "connector",
           "id": "block-hollow",
           "points": [[240.0, 100.0], [400.0, 100.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "block", "filled": false, "size": 12.0},
           "end_arrow": {"type": "block", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -58,6 +64,7 @@
           "type": "connector",
           "id": "blockThin",
           "points": [[40.0, 130.0], [200.0, 130.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "blockThin", "size": 12.0},
           "end_arrow": {"type": "blockThin", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -66,6 +73,7 @@
           "type": "connector",
           "id": "blockThin-hollow",
           "points": [[240.0, 130.0], [400.0, 130.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "blockThin", "filled": false, "size": 12.0},
           "end_arrow": {"type": "blockThin", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -74,6 +82,7 @@
           "type": "connector",
           "id": "diamond",
           "points": [[40.0, 160.0], [200.0, 160.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "diamond", "size": 12.0},
           "end_arrow": {"type": "diamond", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -82,6 +91,7 @@
           "type": "connector",
           "id": "diamond-hollow",
           "points": [[240.0, 160.0], [400.0, 160.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "diamond", "filled": false, "size": 12.0},
           "end_arrow": {"type": "diamond", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -90,6 +100,7 @@
           "type": "connector",
           "id": "diamondThin",
           "points": [[40.0, 190.0], [200.0, 190.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "diamondThin", "size": 12.0},
           "end_arrow": {"type": "diamondThin", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -98,6 +109,7 @@
           "type": "connector",
           "id": "diamondThin-hollow",
           "points": [[240.0, 190.0], [400.0, 190.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "diamondThin", "filled": false, "size": 12.0},
           "end_arrow": {"type": "diamondThin", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -106,6 +118,7 @@
           "type": "connector",
           "id": "oval",
           "points": [[40.0, 220.0], [200.0, 220.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "oval", "size": 12.0},
           "end_arrow": {"type": "oval", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -114,6 +127,7 @@
           "type": "connector",
           "id": "oval-hollow",
           "points": [[240.0, 220.0], [400.0, 220.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "oval", "filled": false, "size": 12.0},
           "end_arrow": {"type": "oval", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -122,6 +136,7 @@
           "type": "connector",
           "id": "doubleBlock",
           "points": [[40.0, 250.0], [200.0, 250.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "doubleBlock", "size": 12.0},
           "end_arrow": {"type": "doubleBlock", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -130,6 +145,7 @@
           "type": "connector",
           "id": "doubleBlock-hollow",
           "points": [[240.0, 250.0], [400.0, 250.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "doubleBlock", "filled": false, "size": 12.0},
           "end_arrow": {"type": "doubleBlock", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -138,6 +154,7 @@
           "type": "connector",
           "id": "async",
           "points": [[40.0, 280.0], [200.0, 280.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "async", "size": 12.0},
           "end_arrow": {"type": "async", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -146,6 +163,7 @@
           "type": "connector",
           "id": "async-hollow",
           "points": [[240.0, 280.0], [400.0, 280.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "async", "filled": false, "size": 12.0},
           "end_arrow": {"type": "async", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -154,6 +172,7 @@
           "type": "connector",
           "id": "openAsync",
           "points": [[40.0, 310.0], [200.0, 310.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "openAsync", "size": 12.0},
           "end_arrow": {"type": "openAsync", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -162,6 +181,7 @@
           "type": "connector",
           "id": "openAsync-hollow",
           "points": [[240.0, 310.0], [400.0, 310.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "openAsync", "filled": false, "size": 12.0},
           "end_arrow": {"type": "openAsync", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -170,6 +190,7 @@
           "type": "connector",
           "id": "box",
           "points": [[40.0, 340.0], [200.0, 340.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "box", "size": 12.0},
           "end_arrow": {"type": "box", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -178,6 +199,7 @@
           "type": "connector",
           "id": "box-hollow",
           "points": [[240.0, 340.0], [400.0, 340.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "box", "filled": false, "size": 12.0},
           "end_arrow": {"type": "box", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -186,6 +208,7 @@
           "type": "connector",
           "id": "circle",
           "points": [[40.0, 370.0], [200.0, 370.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "circle", "size": 12.0},
           "end_arrow": {"type": "circle", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -194,6 +217,7 @@
           "type": "connector",
           "id": "circle-hollow",
           "points": [[240.0, 370.0], [400.0, 370.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "circle", "filled": false, "size": 12.0},
           "end_arrow": {"type": "circle", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -202,6 +226,7 @@
           "type": "connector",
           "id": "circlePlus",
           "points": [[40.0, 400.0], [200.0, 400.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "circlePlus", "size": 12.0},
           "end_arrow": {"type": "circlePlus", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -210,6 +235,7 @@
           "type": "connector",
           "id": "circlePlus-hollow",
           "points": [[240.0, 400.0], [400.0, 400.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "circlePlus", "filled": false, "size": 12.0},
           "end_arrow": {"type": "circlePlus", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -218,6 +244,7 @@
           "type": "connector",
           "id": "halfCircle",
           "points": [[40.0, 430.0], [200.0, 430.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "halfCircle", "size": 12.0},
           "end_arrow": {"type": "halfCircle", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -226,6 +253,7 @@
           "type": "connector",
           "id": "halfCircle-hollow",
           "points": [[240.0, 430.0], [400.0, 430.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "halfCircle", "filled": false, "size": 12.0},
           "end_arrow": {"type": "halfCircle", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -234,6 +262,7 @@
           "type": "connector",
           "id": "dash",
           "points": [[40.0, 460.0], [200.0, 460.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "dash", "size": 12.0},
           "end_arrow": {"type": "dash", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -242,6 +271,7 @@
           "type": "connector",
           "id": "dash-hollow",
           "points": [[240.0, 460.0], [400.0, 460.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "dash", "filled": false, "size": 12.0},
           "end_arrow": {"type": "dash", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -250,6 +280,7 @@
           "type": "connector",
           "id": "cross",
           "points": [[40.0, 490.0], [200.0, 490.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "cross", "size": 12.0},
           "end_arrow": {"type": "cross", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -258,6 +289,7 @@
           "type": "connector",
           "id": "cross-hollow",
           "points": [[240.0, 490.0], [400.0, 490.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "cross", "filled": false, "size": 12.0},
           "end_arrow": {"type": "cross", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -266,6 +298,7 @@
           "type": "connector",
           "id": "baseDash",
           "points": [[40.0, 520.0], [200.0, 520.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "baseDash", "size": 12.0},
           "end_arrow": {"type": "baseDash", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -274,6 +307,7 @@
           "type": "connector",
           "id": "baseDash-hollow",
           "points": [[240.0, 520.0], [400.0, 520.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "baseDash", "filled": false, "size": 12.0},
           "end_arrow": {"type": "baseDash", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -282,6 +316,7 @@
           "type": "connector",
           "id": "ERone",
           "points": [[40.0, 550.0], [200.0, 550.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERone", "size": 12.0},
           "end_arrow": {"type": "ERone", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -290,6 +325,7 @@
           "type": "connector",
           "id": "ERone-hollow",
           "points": [[240.0, 550.0], [400.0, 550.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERone", "filled": false, "size": 12.0},
           "end_arrow": {"type": "ERone", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -298,6 +334,7 @@
           "type": "connector",
           "id": "ERmandOne",
           "points": [[40.0, 580.0], [200.0, 580.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERmandOne", "size": 12.0},
           "end_arrow": {"type": "ERmandOne", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -306,6 +343,7 @@
           "type": "connector",
           "id": "ERmandOne-hollow",
           "points": [[240.0, 580.0], [400.0, 580.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERmandOne", "filled": false, "size": 12.0},
           "end_arrow": {"type": "ERmandOne", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -314,6 +352,7 @@
           "type": "connector",
           "id": "ERmany",
           "points": [[40.0, 610.0], [200.0, 610.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERmany", "size": 12.0},
           "end_arrow": {"type": "ERmany", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -322,6 +361,7 @@
           "type": "connector",
           "id": "ERmany-hollow",
           "points": [[240.0, 610.0], [400.0, 610.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERmany", "filled": false, "size": 12.0},
           "end_arrow": {"type": "ERmany", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -330,6 +370,7 @@
           "type": "connector",
           "id": "ERoneToMany",
           "points": [[40.0, 640.0], [200.0, 640.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERoneToMany", "size": 12.0},
           "end_arrow": {"type": "ERoneToMany", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -338,6 +379,7 @@
           "type": "connector",
           "id": "ERoneToMany-hollow",
           "points": [[240.0, 640.0], [400.0, 640.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERoneToMany", "filled": false, "size": 12.0},
           "end_arrow": {"type": "ERoneToMany", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -346,6 +388,7 @@
           "type": "connector",
           "id": "ERzeroToOne",
           "points": [[40.0, 670.0], [200.0, 670.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERzeroToOne", "size": 12.0},
           "end_arrow": {"type": "ERzeroToOne", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -354,6 +397,7 @@
           "type": "connector",
           "id": "ERzeroToOne-hollow",
           "points": [[240.0, 670.0], [400.0, 670.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERzeroToOne", "filled": false, "size": 12.0},
           "end_arrow": {"type": "ERzeroToOne", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -362,6 +406,7 @@
           "type": "connector",
           "id": "ERzeroToMany",
           "points": [[40.0, 700.0], [200.0, 700.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERzeroToMany", "size": 12.0},
           "end_arrow": {"type": "ERzeroToMany", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -370,6 +415,7 @@
           "type": "connector",
           "id": "ERzeroToMany-hollow",
           "points": [[240.0, 700.0], [400.0, 700.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERzeroToMany", "filled": false, "size": 12.0},
           "end_arrow": {"type": "ERzeroToMany", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -378,6 +424,7 @@
           "type": "connector",
           "id": "manyOptional",
           "points": [[40.0, 730.0], [200.0, 730.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "manyOptional", "size": 12.0},
           "end_arrow": {"type": "manyOptional", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -386,6 +433,7 @@
           "type": "connector",
           "id": "manyOptional-hollow",
           "points": [[240.0, 730.0], [400.0, 730.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "manyOptional", "filled": false, "size": 12.0},
           "end_arrow": {"type": "manyOptional", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -394,6 +442,7 @@
           "type": "connector",
           "id": "mermaidExtension",
           "points": [[40.0, 760.0], [200.0, 760.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "mermaidExtension", "size": 12.0},
           "end_arrow": {"type": "mermaidExtension", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -402,6 +451,7 @@
           "type": "connector",
           "id": "mermaidExtension-hollow",
           "points": [[240.0, 760.0], [400.0, 760.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "mermaidExtension", "filled": false, "size": 12.0},
           "end_arrow": {"type": "mermaidExtension", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -410,6 +460,7 @@
           "type": "connector",
           "id": "mermaidDiamond",
           "points": [[40.0, 790.0], [200.0, 790.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "mermaidDiamond", "size": 12.0},
           "end_arrow": {"type": "mermaidDiamond", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -418,6 +469,7 @@
           "type": "connector",
           "id": "mermaidDiamond-hollow",
           "points": [[240.0, 790.0], [400.0, 790.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "mermaidDiamond", "filled": false, "size": 12.0},
           "end_arrow": {"type": "mermaidDiamond", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -426,6 +478,7 @@
           "type": "connector",
           "id": "sysMLx",
           "points": [[40.0, 820.0], [200.0, 820.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "sysMLx", "size": 12.0},
           "end_arrow": {"type": "sysMLx", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -434,6 +487,7 @@
           "type": "connector",
           "id": "sysMLx-hollow",
           "points": [[240.0, 820.0], [400.0, 820.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "sysMLx", "filled": false, "size": 12.0},
           "end_arrow": {"type": "sysMLx", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -442,6 +496,7 @@
           "type": "connector",
           "id": "sysMLPackCont",
           "points": [[40.0, 850.0], [200.0, 850.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "sysMLPackCont", "size": 12.0},
           "end_arrow": {"type": "sysMLPackCont", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -450,6 +505,7 @@
           "type": "connector",
           "id": "sysMLPackCont-hollow",
           "points": [[240.0, 850.0], [400.0, 850.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "sysMLPackCont", "filled": false, "size": 12.0},
           "end_arrow": {"type": "sysMLPackCont", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -458,6 +514,7 @@
           "type": "connector",
           "id": "sysMLReqInt",
           "points": [[40.0, 880.0], [200.0, 880.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "sysMLReqInt", "size": 12.0},
           "end_arrow": {"type": "sysMLReqInt", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -466,6 +523,7 @@
           "type": "connector",
           "id": "sysMLReqInt-hollow",
           "points": [[240.0, 880.0], [400.0, 880.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "sysMLReqInt", "filled": false, "size": 12.0},
           "end_arrow": {"type": "sysMLReqInt", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -474,6 +532,7 @@
           "type": "connector",
           "id": "sysMLProvInt",
           "points": [[40.0, 910.0], [200.0, 910.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "sysMLProvInt", "size": 12.0},
           "end_arrow": {"type": "sysMLProvInt", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -482,6 +541,7 @@
           "type": "connector",
           "id": "sysMLProvInt-hollow",
           "points": [[240.0, 910.0], [400.0, 910.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "sysMLProvInt", "filled": false, "size": 12.0},
           "end_arrow": {"type": "sysMLProvInt", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -490,6 +550,7 @@
           "type": "connector",
           "id": "sysMLLost",
           "points": [[40.0, 940.0], [200.0, 940.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "sysMLLost", "size": 12.0},
           "end_arrow": {"type": "sysMLLost", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -498,6 +559,7 @@
           "type": "connector",
           "id": "sysMLLost-hollow",
           "points": [[240.0, 940.0], [400.0, 940.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "sysMLLost", "filled": false, "size": 12.0},
           "end_arrow": {"type": "sysMLLost", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -506,6 +568,7 @@
           "type": "connector",
           "id": "sysMLFound",
           "points": [[40.0, 970.0], [200.0, 970.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "sysMLFound", "size": 12.0},
           "end_arrow": {"type": "sysMLFound", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -514,6 +577,7 @@
           "type": "connector",
           "id": "sysMLFound-hollow",
           "points": [[240.0, 970.0], [400.0, 970.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "sysMLFound", "filled": false, "size": 12.0},
           "end_arrow": {"type": "sysMLFound", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -522,6 +586,7 @@
           "type": "connector",
           "id": "unknown",
           "points": [[40.0, 1000.0], [200.0, 1000.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "unknown", "size": 12.0},
           "end_arrow": {"type": "unknown", "size": 12.0},
           "style": {"stroke": "000000"}
@@ -530,6 +595,7 @@
           "type": "connector",
           "id": "unknown-hollow",
           "points": [[240.0, 1000.0], [400.0, 1000.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "unknown", "filled": false, "size": 12.0},
           "end_arrow": {"type": "unknown", "filled": false, "size": 12.0},
           "style": {"stroke": "000000"}
@@ -538,6 +604,7 @@
           "type": "connector",
           "id": "default-size",
           "points": [[440.0, 40.0], [600.0, 40.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERone"},
           "end_arrow": {"type": "ERzeroToMany", "filled": false},
           "style": {"stroke": "000000"}
@@ -546,6 +613,7 @@
           "type": "connector",
           "id": "thick",
           "points": [[440.0, 80.0], [600.0, 80.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERmany"},
           "end_arrow": {"type": "block", "filled": false},
           "style": {"stroke": "000000", "stroke_width": 4.0}
@@ -554,6 +622,7 @@
           "type": "connector",
           "id": "color",
           "points": [[440.0, 120.0], [600.0, 120.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "diamondThin", "filled": false, "size": 14.0},
           "end_arrow": {"type": "ERzeroToOne"},
           "style": {"stroke": "0000FF", "fill_opacity": 0.5, "stroke_opacity": 0.5}
@@ -562,6 +631,7 @@
           "type": "connector",
           "id": "dashed",
           "points": [[440.0, 160.0], [600.0, 160.0]],
+          "corner_radius": 10.0,
           "end_arrow": {"type": "block", "filled": false, "size": 12.0},
           "style": {"stroke": "000000", "dash": "dashed"}
         },
@@ -569,6 +639,7 @@
           "type": "connector",
           "id": "up",
           "points": [[460.0, 320.0], [460.0, 200.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERmany"},
           "end_arrow": {"type": "block", "filled": false, "size": 16.0},
           "style": {"stroke": "000000"}
@@ -577,6 +648,7 @@
           "type": "connector",
           "id": "diagonal",
           "points": [[500.0, 200.0], [600.0, 320.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "async", "size": 14.0},
           "end_arrow": {"type": "async", "size": 14.0},
           "style": {"stroke": "000000"}
@@ -594,6 +666,7 @@
           "id": "curved",
           "points": [[440.0, 500.0], [520.0, 500.0], [520.0, 600.0], [600.0, 600.0]],
           "curved": true,
+          "corner_radius": 10.0,
           "start_arrow": {"type": "circle", "filled": false},
           "end_arrow": {"type": "diamond", "filled": false, "size": 14.0},
           "style": {"stroke": "000000"}
@@ -602,6 +675,7 @@
           "type": "connector",
           "id": "short",
           "points": [[440.0, 660.0], [470.0, 660.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "circlePlus", "filled": false, "size": 20.0},
           "end_arrow": {"type": "box", "filled": false, "size": 20.0},
           "style": {"stroke": "000000"}

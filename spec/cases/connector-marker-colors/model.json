@@ -10,6 +10,7 @@
           "type": "connector",
           "id": "fill",
           "points": [[40.0, 40.0], [200.0, 40.0]],
+          "corner_radius": 10.0,
           "end_arrow": {"type": "block", "fill": "FF0000"},
           "style": {"stroke": "000000"}
         },
@@ -17,6 +18,7 @@
           "type": "connector",
           "id": "stroke",
           "points": [[40.0, 70.0], [200.0, 70.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "diamond", "stroke": "00AA00"},
           "end_arrow": {"type": "classic", "stroke": "0000FF"},
           "style": {"stroke": "000000"}
@@ -25,6 +27,7 @@
           "type": "connector",
           "id": "both",
           "points": [[40.0, 100.0], [200.0, 100.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "oval", "fill": "FFFFFF"},
           "end_arrow": {"type": "block", "size": 14.0, "fill": "FFCC00", "stroke": "CC0000"},
           "style": {"stroke": "336699", "stroke_width": 2.0}
@@ -33,6 +36,7 @@
           "type": "connector",
           "id": "open",
           "points": [[40.0, 130.0], [200.0, 130.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "openThin", "stroke": "FF0000"},
           "end_arrow": {"type": "open", "stroke": "FF0000"},
           "style": {"stroke": "000000"}
@@ -41,6 +45,7 @@
           "type": "connector",
           "id": "same",
           "points": [[40.0, 160.0], [200.0, 160.0]],
+          "corner_radius": 10.0,
           "end_arrow": {"type": "classic"},
           "style": {"stroke": "FF0000"}
         },
@@ -48,6 +53,7 @@
           "type": "connector",
           "id": "er",
           "points": [[40.0, 190.0], [200.0, 190.0]],
+          "corner_radius": 10.0,
           "start_arrow": {"type": "ERmany", "stroke": "FF0000"},
           "end_arrow": {"type": "ERzeroToMany", "filled": false, "stroke": "FF0000"},
           "style": {"stroke": "000000"}

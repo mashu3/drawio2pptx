@@ -1,0 +1,190 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="link" value="" style="html=1;shape=link;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="40" as="sourcePoint"/>
+            <mxPoint x="240" y="110" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="140" y="40"/>
+              <mxPoint x="140" y="110"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-wide" value="" style="html=1;shape=link;width=12;strokeWidth=2;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="40" as="sourcePoint"/>
+            <mxPoint x="500" y="110" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="400" y="40"/>
+              <mxPoint x="400" y="110"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flex" value="" style="html=1;shape=flexArrow;fillColor=#DAE8FC;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="40" as="sourcePoint"/>
+            <mxPoint x="760" y="110" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="660" y="40"/>
+              <mxPoint x="660" y="110"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flex-both" value="" style="html=1;shape=flexArrow;startArrow=block;endArrow=block;width=14;endWidth=30;endSize=8;fillColor=#DAE8FC;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="160" as="sourcePoint"/>
+            <mxPoint x="240" y="230" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="140" y="160"/>
+              <mxPoint x="140" y="230"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flex-plain" value="" style="html=1;shape=flexArrow;endArrow=none;dashed=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="160" as="sourcePoint"/>
+            <mxPoint x="500" y="230" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="400" y="160"/>
+              <mxPoint x="400" y="230"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flex-curved" value="" style="html=1;shape=flexArrow;curved=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="160" as="sourcePoint"/>
+            <mxPoint x="760" y="230" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="660" y="160"/>
+              <mxPoint x="660" y="230"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow" value="" style="html=1;shape=arrow;fillColor=#DAE8FC;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="280" as="sourcePoint"/>
+            <mxPoint x="240" y="350" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="140" y="280"/>
+              <mxPoint x="140" y="350"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tapered" value="" style="html=1;shape=taperedArrow;endArrow=none;fillColor=#DAE8FC;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="280" as="sourcePoint"/>
+            <mxPoint x="500" y="350" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="400" y="280"/>
+              <mxPoint x="400" y="350"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tapered-arrow" value="" style="html=1;shape=taperedArrow;startWidth=4;endWidth=10;endArrow=block;fillColor=#DAE8FC;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="280" as="sourcePoint"/>
+            <mxPoint x="760" y="350" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="660" y="280"/>
+              <mxPoint x="660" y="350"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pipe" value="" style="html=1;shape=pipe;endArrow=none;fillColor=#DAE8FC;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="400" as="sourcePoint"/>
+            <mxPoint x="240" y="470" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="140" y="400"/>
+              <mxPoint x="140" y="470"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pipe-wide" value="" style="html=1;shape=pipe;width=10;dashed=1;strokeWidth=2;endArrow=none;fillColor=#DAE8FC;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="400" as="sourcePoint"/>
+            <mxPoint x="500" y="470" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="400" y="400"/>
+              <mxPoint x="400" y="470"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wire" value="" style="html=1;shape=wire;dashed=1;strokeWidth=4;endArrow=none;fillColor=#FFFFFF;strokeColor=#B85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="400" as="sourcePoint"/>
+            <mxPoint x="760" y="470" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="660" y="400"/>
+              <mxPoint x="660" y="470"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="filled" value="" style="html=1;shape=filledEdge;strokeWidth=10;endArrow=none;fillColor=#DAE8FC;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="520" as="sourcePoint"/>
+            <mxPoint x="240" y="590" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="140" y="520"/>
+              <mxPoint x="140" y="590"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="filled-thin" value="" style="html=1;shape=filledEdge;strokeWidth=2;fillColor=#DAE8FC;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="520" as="sourcePoint"/>
+            <mxPoint x="500" y="590" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="400" y="520"/>
+              <mxPoint x="400" y="590"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rounded" value="" style="html=1;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="520" as="sourcePoint"/>
+            <mxPoint x="760" y="590" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="660" y="520"/>
+              <mxPoint x="660" y="590"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rounded-large" value="" style="html=1;rounded=1;arcSize=60;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="640" as="sourcePoint"/>
+            <mxPoint x="240" y="710" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="140" y="640"/>
+              <mxPoint x="140" y="710"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bezier" value="" style="html=1;curved=1;bezier=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="640" as="sourcePoint"/>
+            <mxPoint x="500" y="710" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="400" y="640"/>
+              <mxPoint x="400" y="710"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="curved" value="" style="html=1;curved=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="640" as="sourcePoint"/>
+            <mxPoint x="760" y="710" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="660" y="640"/>
+              <mxPoint x="660" y="710"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

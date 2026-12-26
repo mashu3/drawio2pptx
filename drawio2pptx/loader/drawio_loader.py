@@ -20,6 +20,7 @@ from .resolver import ShapeResolver
 from .shapes import ShapeReader, normalize_image_path
 from .style import StyleExtractor
 from .text import TextReader
+from .wide_connectors import widen
 
 
 class DrawIOLoader:
@@ -65,7 +66,8 @@ class DrawIOLoader:
             connector, labels = self.connector_reader.read(cell, xml, outlines)
             if connector:
                 # The labels are in front of the line
-                items.append((cell, [connector, *labels]))
+                values = self.style_extractor.extract_style_values(cell.get("style", ""))
+                items.append((cell, [*widen(connector, values.get("shape", ""), values), *labels]))
                 if connector.id:
                     outlines[connector.id] = outline_of_line(connector.points)
 

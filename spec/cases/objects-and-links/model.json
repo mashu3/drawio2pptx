@@ -84,6 +84,7 @@
           "id": "x",
           "link": "https://example.com",
           "points": [[40.0, 160.0], [200.0, 200.0]],
+          "corner_radius": 10.0,
           "style": {"stroke": "000000"}
         }
       ]

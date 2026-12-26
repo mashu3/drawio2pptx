@@ -33,6 +33,8 @@
           "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
         },
         "curved": {"type": "boolean", "default": false},
+        "bezier": {"type": "boolean", "default": false},
+        "corner_radius": {"type": "number", "default": 0.0},
         "source_id": {"type": "string"},
         "target_id": {"type": "string"},
         "start_arrow": {"$ref": "#/$defs/Arrow"},

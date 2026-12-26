@@ -1,6 +1,6 @@
 /** Adds lines and connectors to slides. */
 import { isNativeArrow, mapArrow } from "../data/lines";
-import { distance, type Point } from "../geom/polyline";
+import { cutStart, distance, pathSegments, type Point } from "../geom/polyline";
 import { pxToEmu } from "../geom/units";
 import type { Arrow, ConnectorElement, Style } from "../model/model";
 import { elbowGeometry } from "./connector_shape";
@@ -48,22 +48,22 @@ export function addLine(slide: Slide, name: string | null, start: Point, end: Po
  */
 export function addConnector(slide: Slide, connector: ConnectorElement): XmlNode | null {
   const { style, curved, start_arrow: start, end_arrow: end } = connector;
-  const points = simplify(connector.points);
+  const points = connector.bezier ? connector.points : simplify(connector.points);
   const last = points.length - 1;
   const startMarker = start && !isNativeArrow(start) ? findMarker(start, style.stroke_width, true) : null;
   const endMarker = end && !isNativeArrow(end) ? findMarker(end, style.stroke_width, false) : null;
-  const path = trim(trim(points, startMarker?.cut ?? 0).reverse(), endMarker?.cut ?? 0).reverse();
+  const path = cutStart(cutStart(points, startMarker?.cut ?? 0).reverse(), endMarker?.cut ?? 0).reverse();
 
   const name = connector.id ? `drawio2pptx:connector:${connector.id}` : null;
   const look = paint(style, start, end);
-  const elbow = elbowGeometry(path, curved);
+  const elbow = connector.bezier ? null : elbowGeometry(path, curved);
   let ends: XmlNode | null = null;
   if (points.length === 2) {
     ends = slide.addConnector(name, straightFrame(path[0], path[path.length - 1]), [presetNode("line"), ...look]);
   } else if (elbow) {
     ends = slide.addConnector(name, elbow.frame, [presetNode(elbow.preset, elbow.guides), ...look]);
   } else {
-    addFreeform(slide, name, path, curved, look);
+    addFreeform(slide, name, path, connector, look);
   }
 
   for (const [side, arrow, marker, tip, before] of [
@@ -78,9 +78,9 @@ export function addConnector(slide: Slide, connector: ConnectorElement): XmlNode
   return ends;
 }
 
-/** Add an open path through the points. A curve passes the middle of each segment, as in draw.io. */
+/** Add an open path through the points. */
 function addFreeform(
-  slide: Slide, name: string | null, points: Point[], curved: boolean, look: (XmlNode | null)[],
+  slide: Slide, name: string | null, points: Point[], connector: ConnectorElement, look: (XmlNode | null)[],
 ): void {
   const emu = points.map((point): Point => [pxToEmu(point[0]), pxToEmu(point[1])]);
   const [xs, ys] = [emu.map(([x]) => x), emu.map(([, y]) => y)];
@@ -89,16 +89,15 @@ function addFreeform(
   const corners = emu.map(([left, top]): Point => [left - x, top - y]);
   const command = (tag: string, ...items: Point[]) => el(tag, {}, ...items.map(([px, py]) => el("a:pt", { x: px, y: py })));
 
-  const path = [command("a:moveTo", corners[0])];
-  if (!curved || corners.length < 3) {
-    path.push(...corners.slice(1).map((corner) => command("a:lnTo", corner)));
-  } else {
-    for (let index = 1; index < corners.length - 1; index++) {
-      const [control, end] = [corners[index], corners[index + 1]];
-      const middle: Point = [Math.floor((control[0] + end[0]) / 2), Math.floor((control[1] + end[1]) / 2)];
-      path.push(command("a:quadBezTo", control, index < corners.length - 2 ? middle : end));
-    }
-  }
+  const { curved, bezier, corner_radius: radius } = connector;
+  const segments = pathSegments(corners, curved, bezier, pxToEmu(radius));
+  const path = [
+    command("a:moveTo", corners[0]),
+    ...segments.map((segment) => command(
+      ["a:lnTo", "a:quadBezTo", "a:cubicBezTo"][segment.length - 1],
+      ...segment.map(([px, py]): Point => [Math.floor(px), Math.floor(py)]),
+    )),
+  ];
   slide.addShape(name, { x, y, w, h }, null, [geometryNode(path, w, h, false), el("a:noFill"), ...look], emptyText());
 }
 
@@ -124,24 +123,4 @@ function simplify(points: Point[]): Point[] {
   }
   const isBent = bends.some((point) => distanceToSegment(point, first, last, false) > STRAIGHT_TOLERANCE);
   return isBent ? [first, ...bends, last] : [first, last];
-}
-
-/** Shorten a path at its start. */
-function trim(points: Point[], by: number): Point[] {
-  const result = [...points];
-  while (by > 1e-6) {
-    const [[x1, y1], [x2, y2]] = result;
-    const length = distance(result[0], result[1]);
-    if (result.length > 2 && length <= by) {
-      by -= length;
-      result.shift();
-      continue;
-    }
-    if (length > 1e-6) {
-      const t = Math.min(by / length, 0.9);
-      result[0] = [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t];
-    }
-    break;
-  }
-  return result;
 }

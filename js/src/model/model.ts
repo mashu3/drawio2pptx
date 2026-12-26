@@ -158,6 +158,8 @@ export class ConnectorElement {
   description: string | null = null;
   points: Point[] = [];
   curved = false;
+  bezier = false; // Two of three points are the control points of a curve
+  corner_radius = 0;
   source_id: string | null = null;
   target_id: string | null = null;
   start_arrow: Arrow | null = null;

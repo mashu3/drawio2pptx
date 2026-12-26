@@ -2,7 +2,7 @@
 Positions along the path of a connector.
 """
 import math
-from typing import Sequence, Tuple
+from typing import List, Sequence, Tuple
 
 Point = Tuple[float, float]
 
@@ -39,3 +39,71 @@ def middle_of(points: Sequence[Point]) -> Point:
     """The point halfway along a path. draw.io rounds its distance from the start to whole pixels."""
     length = sum(math.dist(start, end) for start, end in zip(points, points[1:]))
     return point_along(points, math.floor(length / 2 + 0.5) / length)[0] if length else points[0]
+
+
+# Steps that a curve is divided into where only straight lines can be used
+_CURVE_STEPS = 16
+
+
+def path_segments(points: Sequence[Point], curved: bool, bezier: bool, corner_radius: float) -> List[Tuple[Point, ...]]:
+    """
+    The lines, quadratic and cubic curves that follow each other from the first point on.
+
+    Each one has its control points and its end. A curve passes the middle of each segment, as in draw.io.
+    """
+    if bezier and len(points) > 2 and len(points) % 3 == 1:
+        return [tuple(points[index:index + 3]) for index in range(1, len(points), 3)]
+    result: List[Tuple[Point, ...]] = []
+    if curved or bezier:
+        for control, end in zip(points[1:-2], points[2:-1]):
+            result.append((control, ((control[0] + end[0]) / 2, (control[1] + end[1]) / 2)))
+        return result + [tuple(points[-2:]) if len(points) > 2 else (points[-1],)]
+    previous = points[0]
+    for corner, following in zip(points[1:-1], points[2:]):
+        before, after = math.dist(previous, corner), math.dist(corner, following)
+        if corner_radius <= 0 or not before or not after:
+            result.append((corner,))
+            previous = corner
+            continue
+        start, end = (
+            (corner[0] + (x - corner[0]) * part, corner[1] + (y - corner[1]) * part)
+            for (x, y), part in (
+                (previous, min(corner_radius / before, 0.5)), (following, min(corner_radius / after, 0.5)),
+            )
+        )
+        result += [(start,), (corner, end)]
+        previous = end
+    return result + [(points[-1],)]
+
+
+def flatten_path(points: Sequence[Point], curved: bool, bezier: bool, corner_radius: float) -> List[Point]:
+    """The path of a connector as straight lines."""
+    result = [points[0]]
+    for segment in path_segments(points, curved, bezier, corner_radius):
+        if len(segment) == 1:
+            result.append(segment[0])
+            continue
+        hull = (result[-1], *segment)
+        for step in range(1, _CURVE_STEPS + 1):
+            t, level = step / _CURVE_STEPS, hull
+            while len(level) > 1:
+                level = tuple((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for a, b in zip(level, level[1:]))
+            result.append(level[0])
+    return result
+
+
+def cut_start(points: Sequence[Point], distance: float) -> List[Point]:
+    """Shorten a path at its start. Something of its last segment always remains."""
+    points = list(points)
+    while distance > 1e-6:
+        length = math.dist(points[0], points[1])
+        if len(points) > 2 and length <= distance:
+            distance -= length
+            points.pop(0)
+            continue
+        if length > 1e-6:
+            t = min(distance / length, 0.9)
+            (x1, y1), (x2, y2) = points[:2]
+            points[0] = (x1 + (x2 - x1) * t, y1 + (y2 - y1) * t)
+        break
+    return points

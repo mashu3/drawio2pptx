@@ -634,11 +634,19 @@
                 <a:pt x="0" y="23812"/>
               </a:moveTo>
               <a:lnTo>
+                <a:pt x="95985" y="11814"/>
+              </a:lnTo>
+              <a:quadBezTo>
                 <a:pt x="190500" y="0"/>
-              </a:lnTo>
+                <a:pt x="190500" y="95250"/>
+              </a:quadBezTo>
               <a:lnTo>
-                <a:pt x="190500" y="190500"/>
+                <a:pt x="190500" y="142875"/>
               </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="190500" y="190500"/>
+                <a:pt x="95985" y="178685"/>
+              </a:quadBezTo>
               <a:lnTo>
                 <a:pt x="0" y="166687"/>
               </a:lnTo>
@@ -698,11 +706,19 @@
                 <a:pt x="0" y="25945"/>
               </a:moveTo>
               <a:lnTo>
+                <a:pt x="113049" y="11814"/>
+              </a:lnTo>
+              <a:quadBezTo>
                 <a:pt x="207564" y="0"/>
-              </a:lnTo>
+                <a:pt x="207564" y="95250"/>
+              </a:quadBezTo>
               <a:lnTo>
-                <a:pt x="207564" y="190500"/>
+                <a:pt x="207564" y="142875"/>
               </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="207564" y="190500"/>
+                <a:pt x="113049" y="178685"/>
+              </a:quadBezTo>
               <a:lnTo>
                 <a:pt x="0" y="164554"/>
               </a:lnTo>
@@ -804,11 +820,19 @@
                 <a:pt x="108857" y="381000"/>
               </a:moveTo>
               <a:lnTo>
+                <a:pt x="26167" y="91585"/>
+              </a:lnTo>
+              <a:quadBezTo>
                 <a:pt x="0" y="0"/>
-              </a:lnTo>
+                <a:pt x="95250" y="0"/>
+              </a:quadBezTo>
               <a:lnTo>
-                <a:pt x="381000" y="0"/>
+                <a:pt x="285750" y="0"/>
               </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="381000" y="0"/>
+                <a:pt x="354832" y="91585"/>
+              </a:quadBezTo>
               <a:lnTo>
                 <a:pt x="272142" y="381000"/>
               </a:lnTo>
@@ -868,11 +892,19 @@
                 <a:pt x="152400" y="0"/>
               </a:moveTo>
               <a:lnTo>
+                <a:pt x="59502" y="116122"/>
+              </a:lnTo>
+              <a:quadBezTo>
                 <a:pt x="0" y="190500"/>
-              </a:lnTo>
+                <a:pt x="95250" y="190500"/>
+              </a:quadBezTo>
               <a:lnTo>
-                <a:pt x="762000" y="190500"/>
+                <a:pt x="666750" y="190500"/>
               </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="762000" y="190500"/>
+                <a:pt x="702497" y="116122"/>
+              </a:quadBezTo>
               <a:lnTo>
                 <a:pt x="609600" y="0"/>
               </a:lnTo>
@@ -1036,11 +1068,19 @@
                 <a:pt x="0" y="0"/>
               </a:moveTo>
               <a:lnTo>
+                <a:pt x="123148" y="123148"/>
+              </a:lnTo>
+              <a:quadBezTo>
                 <a:pt x="190500" y="190500"/>
-              </a:lnTo>
+                <a:pt x="190500" y="285750"/>
+              </a:quadBezTo>
               <a:lnTo>
-                <a:pt x="190500" y="381000"/>
+                <a:pt x="190500" y="333375"/>
               </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="190500" y="381000"/>
+                <a:pt x="95985" y="369185"/>
+              </a:quadBezTo>
               <a:lnTo>
                 <a:pt x="0" y="357187"/>
               </a:lnTo>

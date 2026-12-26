@@ -5,14 +5,16 @@ import { anchorPoint, perimeterPoint, type Outline } from "../geom/perimeter";
 import { distance, labelNormal, pointAlong, type Point } from "../geom/polyline";
 import type { Rect } from "../geom/rect";
 import {
-  elbowBends, End, loopBends, orthogonalBends, relationBends, tidy, waypointBends,
+  elbowBends, End, isometricBends, loopBends, messageBends, orthogonalBends, relationBends, segmentBends, tidy,
+  waypointBends,
 } from "../geom/routing";
-import { Arrow, ConnectorElement, create, Label, TextElement, type Insets } from "../model/model";
+import { Arrow, ConnectorElement, create, Label, TextElement, type Element as ModelElement, type Insets } from "../model/model";
 import { parseNumber } from "../numbers";
 import { parseColor } from "./color";
 import { getParentPosition, readPosition } from "./geometry";
 import { CellStyle } from "./style";
 import { estimateTextSize, readText } from "./text";
+import { widen } from "./wide_connectors";
 
 /** How far (px) a loose end may be from a shape and still be attached to it. */
 const ATTACH_DISTANCE = 30;
@@ -51,6 +53,14 @@ function findShapeAt(point: Point, outlines: Outlines): string | null {
     if (away < nearest[1]) nearest = [id, away];
   }
   return nearest[0];
+}
+
+/** The lifeline of a sequence diagram that a bar belongs to, or the shape itself. */
+function getLifeline(id: string | null, page: Element): string | null {
+  const cells = new Map(findAll(page, "mxCell").map((cell) => [cell.getAttribute("id"), cell]));
+  const isLifeline = (key: string | null) => (cells.get(key)?.getAttribute("style") ?? "").includes("shape=umlLifeline");
+  const parent = cells.get(id)?.getAttribute("parent") ?? null;
+  return !isLifeline(id) && isLifeline(parent) ? parent : id;
 }
 
 /** How far an orthogonal connector runs straight before its first bend. */
@@ -142,7 +152,7 @@ function readArrow(
  */
 function resolvePoints(
   source: Outline | undefined, target: Outline | undefined, waypoints: Point[],
-  sourcePoint: Point | null, targetPoint: Point | null, style: StyleValues,
+  sourcePoint: Point | null, targetPoint: Point | null, style: StyleValues, isSelfCall: boolean,
 ): Point[] {
   const number = (key: string, fallback: number) => parseNumber(style[key]) ?? fallback;
   const fixPoint = (shape: Outline | undefined, point: Point | null, name: "exit" | "entry"): Point | null => {
@@ -160,21 +170,36 @@ function resolvePoints(
   const [from, to] = [makeEnd(source, start, "source"), makeEnd(target, stop, "target")];
 
   const edgeStyle = (style.edgeStyle ?? "").toLowerCase();
-  const orthogonal = ["elbow", "orthogonal", "segment", "entityrelation"].some((name) => edgeStyle.includes(name));
+  let orthogonal = ["elbow", "orthogonal", "segment", "entityrelation", "sidetoside", "toptobottom"]
+    .some((name) => edgeStyle.includes(name));
   // Connectors with orthogonalLoop=1 and a fixed end take the usual way
   const isLoop =
     source !== undefined && source === target && waypoints.length < 2 &&
     ((!start && !stop) || style.orthogonalLoop !== "1");
   const waypoint = waypoints[0] ?? null;
   let bends = waypoints;
-  if (isLoop) {
-    if (!start || !stop) bends = loopBends(source.area, waypoint, style.direction ?? "west", number("segment", 10));
+  if (isLoop && start && stop) {
+    bends = waypoints;
+  } else if (source && (isLoop || edgeStyle.includes("loop"))) {
+    bends = loopBends(source.area, waypoint, style.direction ?? "west", number("segment", 10));
   } else if (edgeStyle.includes("elbow")) {
     bends = elbowBends(from, to, waypoint, style.elbow === "vertical");
+  } else if (edgeStyle.includes("sequence")) {
+    const right = isSelfCall && source && target
+      ? perimeterPoint(source, [source.area.right + 1, (start ?? source.area.center)[1]])[0]
+      : null;
+    bends = messageBends(from, to, waypoints, right);
+    orthogonal = bends.length > 0;
+  } else if (edgeStyle.includes("sidetoside") || edgeStyle.includes("toptobottom")) {
+    bends = elbowBends(from, to, waypoint, edgeStyle.includes("toptobottom"), true);
+  } else if (edgeStyle.includes("isometric")) {
+    bends = isometricBends(from, to, waypoint, style.elbow === "vertical");
   } else if (orthogonal && waypoint) {
     bends = waypointBends(from, to, waypoints);
   } else if (edgeStyle.includes("entityrelation")) {
     bends = relationBends(from, to, number("segment", 30));
+  } else if (edgeStyle.includes("segment")) {
+    bends = segmentBends(from, to);
   } else if (orthogonal) {
     bends = orthogonalBends(from, to, [getJettySize(style, "source", "start"), getJettySize(style, "target", "end")]);
   }
@@ -187,10 +212,10 @@ function resolvePoints(
   return tidy([first, ...bends, last]);
 }
 
-/** Return the connector of a cell and its labels, or nothing if its ends are unknown. */
+/** Return the path of a connector and what is drawn for it and its labels, or null if its ends are unknown. */
 export function readConnector(
   cell: Element, page: Element, outlines: Outlines,
-): [] | [ConnectorElement, ...TextElement[]] {
+): { points: Point[]; elements: ModelElement[] } | null {
   const style = new CellStyle(cell);
   const { values } = style;
   let [sourceId, targetId] = [cell.getAttribute("source"), cell.getAttribute("target")];
@@ -198,9 +223,11 @@ export function readConnector(
   const [source, target] = [outlines.get(sourceId), outlines.get(targetId)];
   let points = waypoints;
   if ((source || sourcePoint) && (target || targetPoint)) {
-    points = resolvePoints(source, target, waypoints, sourcePoint, targetPoint, values);
+    const isSelfCall = (values.edgeStyle ?? "").toLowerCase().includes("sequence") &&
+      getLifeline(sourceId, page) === getLifeline(targetId, page);
+    points = resolvePoints(source, target, waypoints, sourcePoint, targetPoint, values, isSelfCall);
   } else if (waypoints.length < 2) {
-    return [];
+    return null;
   }
 
   // An end that only touches a shape is attached to it, but the line stays where it was drawn.
@@ -215,12 +242,15 @@ export function readConnector(
   const connector = create(ConnectorElement, {
     id: cell.getAttribute("id"), link: cell.getAttribute("link"), points,
     curved: values.curved === "1" || (!orthogonal && edgeStyle.includes("curved")),
+    bezier: values.bezier === "1" && values.curved === "1",
+    corner_radius: (values.rounded ?? "1") === "1" ? style.number("arcSize", 20) / 2 : 0,
     source_id: sourceId, target_id: targetId,
     start_arrow: readArrow(values, "start", style.stroke, "none"),
     end_arrow: readArrow(values, "end", style.stroke, attribute(page, "arrows") === "1" ? "classic" : "none"),
-    style: style.build(page),
+    style: style.build(page, style.fill),
   });
-  return [connector, ...readLabels(cell, style, page, connector, orthogonal, outlines)];
+  const labels = readLabels(cell, style, page, connector, orthogonal, outlines);
+  return { points, elements: [...widen(connector, values.shape ?? "", values), ...labels] };
 }
 
 /** The label of the connector itself, and the ones that are cells of their own. */

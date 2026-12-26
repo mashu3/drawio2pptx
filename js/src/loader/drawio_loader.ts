@@ -48,9 +48,9 @@ async function extractPage(xml: Element, reader: ShapeReader, logger: Conversion
   }
   for (const cell of sortConnectors(cells.filter((item) => attribute(item, "edge") === "1"))) {
     const id = cell.getAttribute("id");
-    const [connector, ...labels] = readConnector(cell, xml, outlines);
+    const connector = readConnector(cell, xml, outlines);
     if (!connector) continue;
-    add(cell, [connector, ...labels]);
+    add(cell, connector.elements);
     if (id) outlines.set(id, outlineOfLine(connector.points));
   }
 

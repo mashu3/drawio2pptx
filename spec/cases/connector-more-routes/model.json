@@ -1,0 +1,390 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "segment-a",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "segment-b",
+          "x": 170.0,
+          "y": 110.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "segment",
+          "points": [[100.0, 60.0], [200.0, 60.0], [200.0, 110.0]],
+          "corner_radius": 10.0,
+          "source_id": "segment-a",
+          "target_id": "segment-b",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "segment-waypoints-a",
+          "x": 300.0,
+          "y": 40.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "segment-waypoints-b",
+          "x": 430.0,
+          "y": 110.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "segment-waypoints",
+          "points": [[330.0, 80.0], [330.0, 100.0], [390.0, 100.0], [390.0, 130.0], [430.0, 130.0]],
+          "corner_radius": 10.0,
+          "source_id": "segment-waypoints-a",
+          "target_id": "segment-waypoints-b",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "segment-straight-a",
+          "x": 560.0,
+          "y": 40.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "segment-straight-b",
+          "x": 690.0,
+          "y": 50.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "segment-straight",
+          "points": [[620.0, 60.0], [690.0, 60.0]],
+          "corner_radius": 10.0,
+          "source_id": "segment-straight-a",
+          "target_id": "segment-straight-b",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "isometric-a",
+          "x": 40.0,
+          "y": 230.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "isometric-b",
+          "x": 170.0,
+          "y": 300.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "isometric",
+          "points": [
+            [100.0, 232.679492],
+            [72.189111, 248.736116],
+            [135.0, 285.0],
+            [197.810889, 321.263884],
+            [170.0, 337.320508]
+          ],
+          "corner_radius": 10.0,
+          "source_id": "isometric-a",
+          "target_id": "isometric-b",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "isometric-vertical-a",
+          "x": 300.0,
+          "y": 230.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "isometric-vertical-b",
+          "x": 430.0,
+          "y": 300.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "isometric-vertical",
+          "points": [
+            [360.0, 267.320508],
+            [392.810889, 286.263884],
+            [395.0, 285.0],
+            [397.189111, 283.736116],
+            [430.0, 302.679492]
+          ],
+          "corner_radius": 10.0,
+          "source_id": "isometric-vertical-a",
+          "target_id": "isometric-vertical-b",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "isometric-waypoint-a",
+          "x": 560.0,
+          "y": 230.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "isometric-waypoint-b",
+          "x": 690.0,
+          "y": 300.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "isometric-waypoint",
+          "points": [
+            [620.0, 232.679492],
+            [616.339746, 234.792741],
+            [660.0, 260.0],
+            [741.961524, 307.320508],
+            [750.0, 302.679492]
+          ],
+          "corner_radius": 10.0,
+          "source_id": "isometric-waypoint-a",
+          "target_id": "isometric-waypoint-b",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "side-a",
+          "x": 40.0,
+          "y": 420.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "side-b",
+          "x": 170.0,
+          "y": 490.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "side",
+          "points": [[100.0, 440.0], [135, 440.0], [135, 510.0], [170.0, 510.0]],
+          "corner_radius": 10.0,
+          "source_id": "side-a",
+          "target_id": "side-b",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "side-waypoint-a",
+          "x": 300.0,
+          "y": 420.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "side-waypoint-b",
+          "x": 430.0,
+          "y": 490.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "side-waypoint",
+          "points": [[360.0, 440.0], [410.0, 440.0], [410.0, 510.0], [430.0, 510.0]],
+          "corner_radius": 10.0,
+          "source_id": "side-waypoint-a",
+          "target_id": "side-waypoint-b",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "top-a",
+          "x": 560.0,
+          "y": 420.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "top-b",
+          "x": 690.0,
+          "y": 490.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "top",
+          "points": [[590.0, 460.0], [590.0, 475], [720.0, 475], [720.0, 490.0]],
+          "corner_radius": 10.0,
+          "source_id": "top-a",
+          "target_id": "top-b",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "loop-a",
+          "x": 40.0,
+          "y": 610.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "loop",
+          "points": [[100.0, 624.0], [120.0, 620.0], [120.0, 640.0], [100.0, 636.0]],
+          "corner_radius": 10.0,
+          "source_id": "loop-a",
+          "target_id": "loop-a",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "self-call-a",
+          "x": 300.0,
+          "y": 610.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "self-call",
+          "points": [[360.0, 624.0], [380.0, 620.0], [380.0, 640.0], [360.0, 636.0]],
+          "corner_radius": 10.0,
+          "source_id": "self-call-a",
+          "target_id": "self-call-a",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "message-a",
+          "x": 560.0,
+          "y": 610.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "message-b",
+          "x": 690.0,
+          "y": 630.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "message",
+          "points": [[620.0, 640.0], [690.0, 640.0]],
+          "corner_radius": 10.0,
+          "source_id": "message-a",
+          "target_id": "message-b",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "message-apart-a",
+          "x": 40.0,
+          "y": 800.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "message-apart-b",
+          "x": 170.0,
+          "y": 870.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "message-apart",
+          "points": [[100.0, 836.153846], [170.0, 873.846154]],
+          "corner_radius": 10.0,
+          "source_id": "message-apart-a",
+          "target_id": "message-apart-b",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "message-waypoint-a",
+          "x": 300.0,
+          "y": 800.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "message-waypoint-b",
+          "x": 430.0,
+          "y": 820.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "message-waypoint",
+          "points": [[360.0, 835.0], [430.0, 835.0]],
+          "corner_radius": 10.0,
+          "source_id": "message-waypoint-a",
+          "target_id": "message-waypoint-b",
+          "style": {"stroke": "000000"}
+        }
+      ]
+    }
+  ]
+}

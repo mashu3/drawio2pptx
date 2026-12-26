@@ -175,6 +175,8 @@ class ConnectorElement(BaseElement):
     """A line between two shapes or points."""
     points: List[Tuple[float, float]] = field(default_factory=list)
     curved: bool = False
+    bezier: bool = False  # Two of three points are the control points of a curve
+    corner_radius: float = 0.0
     source_id: Optional[str] = None
     target_id: Optional[str] = None
     start_arrow: Optional[Arrow] = None

@@ -19,6 +19,7 @@
           "type": "connector",
           "id": "orthogonal",
           "points": [[100.0, 60.0], [100.0, 30.0], [200.0, 30.0], [200.0, 90.0], [160.0, 90.0]],
+          "corner_radius": 10.0,
           "source_id": "a",
           "target_id": "a",
           "style": {"stroke": "000000"}
@@ -37,6 +38,7 @@
           "id": "curved",
           "points": [[352.5, 60.0], [340.0, 10.0], [400.0, 10.0], [375.0, 60.0]],
           "curved": true,
+          "corner_radius": 10.0,
           "source_id": "b",
           "target_id": "b",
           "style": {"stroke": "000000"}
@@ -127,6 +129,7 @@
           "type": "connector",
           "id": "l0",
           "points": [[160.0, 222.5], [180.0, 220.0], [180.0, 240.0], [160.0, 237.5]],
+          "corner_radius": 10.0,
           "source_id": "s0",
           "target_id": "s0",
           "style": {"stroke": "000000"}
@@ -135,6 +138,7 @@
           "type": "connector",
           "id": "l1",
           "points": [[418.20855, 222.723931], [440.0, 220.0], [440.0, 240.0], [418.20855, 237.276069]],
+          "corner_radius": 10.0,
           "source_id": "s1",
           "target_id": "s1",
           "end_arrow": {"type": "classic"},
@@ -144,6 +148,7 @@
           "type": "connector",
           "id": "l2",
           "points": [[680.0, 220.0], [700.0, 220.0], [700.0, 240.0], [680.0, 240.0]],
+          "corner_radius": 10.0,
           "source_id": "s2",
           "target_id": "s2",
           "style": {"stroke": "000000"}
@@ -152,6 +157,7 @@
           "type": "connector",
           "id": "l3",
           "points": [[91.428571, 380.0], [80.0, 340.0], [120.0, 340.0], [108.571429, 380.0]],
+          "corner_radius": 10.0,
           "source_id": "s3",
           "target_id": "s3",
           "style": {"stroke": "000000"}
@@ -160,6 +166,7 @@
           "type": "connector",
           "id": "l4",
           "points": [[336.0, 440.0], [320.0, 460.0], [400.0, 460.0], [384.0, 440.0]],
+          "corner_radius": 10.0,
           "source_id": "s4",
           "target_id": "s4",
           "style": {"stroke": "000000"}
@@ -169,6 +176,7 @@
           "id": "l5",
           "points": [[560.0, 402.5], [540.0, 400.0], [540.0, 420.0], [560.0, 417.5]],
           "curved": true,
+          "corner_radius": 10.0,
           "source_id": "s5",
           "target_id": "s5",
           "style": {"stroke": "000000"}
@@ -177,6 +185,7 @@
           "type": "connector",
           "id": "l6",
           "points": [[160.0, 575.0], [170.0, 575.0], [170.0, 605.0], [160.0, 605.0]],
+          "corner_radius": 10.0,
           "source_id": "s6",
           "target_id": "s6",
           "style": {"stroke": "000000"}
@@ -185,6 +194,7 @@
           "type": "connector",
           "id": "l7",
           "points": [[420.0, 560.0], [440.0, 580.0], [440.0, 600.0], [420.0, 597.5]],
+          "corner_radius": 10.0,
           "source_id": "s7",
           "target_id": "s7",
           "style": {"stroke": "000000"}
@@ -193,6 +203,7 @@
           "type": "connector",
           "id": "l8",
           "points": [[600.0, 560.0], [600.0, 520.0], [640.0, 520.0], [640.0, 560.0]],
+          "corner_radius": 10.0,
           "source_id": "s8",
           "target_id": "s8",
           "style": {"stroke": "000000"}

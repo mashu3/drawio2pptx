@@ -8,13 +8,19 @@ from lxml import etree as ET
 
 from ..geom.perimeter import Outline, Rect, anchor_point, perimeter_point
 from ..geom.polyline import label_normal, point_along
-from ..geom.routing import End, elbow_bends, loop_bends, orthogonal_bends, relation_bends, tidy, waypoint_bends
+from ..geom.routing import (
+    End, elbow_bends, isometric_bends, loop_bends, message_bends, orthogonal_bends, relation_bends, segment_bends, tidy,
+    waypoint_bends,
+)
 from ..model.intermediate import Arrow, ConnectorElement, Label, TextElement
 from .geometry import get_parent_position
 from .style import StyleExtractor
 from .text import TextReader, estimate_text_size
 
 Point = Tuple[float, float]
+
+# Edge styles whose lines end at right angles to shapes
+_ORTHOGONAL_STYLES = ("elbow", "orthogonal", "segment", "entityrelation", "sidetoside", "toptobottom")
 
 # How far (px) a loose end may be from a shape and still be attached to it
 _ATTACH_DISTANCE = 30.0
@@ -56,6 +62,14 @@ def _find_shape_at(point: Point, outlines: Mapping[str, Outline]) -> Optional[st
         if area.x <= point[0] <= area.right and area.y <= point[1] <= area.bottom:
             distances[shape_id] = math.dist(point, area.center)
     return min(distances, key=distances.get) if distances else None
+
+
+def _get_lifeline(cell_id: Optional[str], page: ET.Element) -> Optional[str]:
+    """The lifeline of a sequence diagram that a bar belongs to, or the shape itself."""
+    cells = {cell.get("id"): cell for cell in page.iter("mxCell")}
+    parent = cells[cell_id].get("parent") if cell_id in cells else None
+    is_bar = parent in cells and "shape=umlLifeline" in cells[parent].get("style", "")
+    return parent if is_bar and "shape=umlLifeline" not in cells[cell_id].get("style", "") else cell_id
 
 
 def _get_jetty_size(values: Mapping[str, str], end: str, marker: str) -> float:
@@ -154,7 +168,12 @@ class ConnectorReader:
         waypoints, source_point, target_point = read_connector_points(cell, page)
         source, target = outlines.get(source_id), outlines.get(target_id)
         if (source or source_point) and (target or target_point):
-            points = self._resolve_points(source, target, waypoints, source_point, target_point, values)
+            is_self_call = "sequence" in values.get("edgeStyle", "").lower() and (
+                _get_lifeline(source_id, page) == _get_lifeline(target_id, page)
+            )
+            points = self._resolve_points(
+                source, target, waypoints, source_point, target_point, values, is_self_call
+            )
         elif len(waypoints) >= 2:
             points = waypoints
         else:
@@ -170,12 +189,16 @@ class ConnectorReader:
 
         edge_style = values.get("edgeStyle", "").lower()
         orthogonal = "orthogonal" in edge_style or "elbow" in edge_style
-        style = self.style_extractor.build_style(cell, page)
+        style = self.style_extractor.build_style(cell, page, self.style_extractor.extract_fill_color(cell))
+        bezier = values.get("bezier") == "1" and values.get("curved") == "1"
+        radius = self.style_extractor.extract_style_float(style_str, "arcSize", 20.0) / 2
         connector = ConnectorElement(
             id=cell.get("id"),
             link=cell.get("link"),
             points=points,
             curved=values.get("curved") == "1" or (not orthogonal and "curved" in edge_style),
+            bezier=bezier,
+            corner_radius=radius if values.get("rounded", "1") == "1" else 0.0,
             source_id=source_id,
             target_id=target_id,
             start_arrow=self._read_arrow(values, "start", style.stroke),
@@ -202,6 +225,7 @@ class ConnectorReader:
     def _resolve_points(
         source: Optional[Outline], target: Optional[Outline], waypoints: List[Point],
         source_point: Optional[Point], target_point: Optional[Point], values: Mapping[str, str],
+        is_self_call: bool = False,
     ) -> List[Point]:
         """
         The path of a connector as draw.io draws it. An end without a shape stays at its point.
@@ -234,23 +258,38 @@ class ConnectorReader:
         ]
 
         edge_style = values.get("edgeStyle", "").lower()
-        orthogonal = any(name in edge_style for name in ("elbow", "orthogonal", "segment", "entityrelation"))
+        orthogonal = any(name in edge_style for name in _ORTHOGONAL_STYLES)
         # Connectors with orthogonalLoop=1 and a fixed end take the usual way
         is_loop = source is not None and source is target and len(waypoints) < 2 and (
             fixed == [None, None] or values.get("orthogonalLoop") != "1"
         )
         if is_loop and None not in fixed:
             bends = list(waypoints)
-        elif is_loop:
+        elif is_loop or source is not None and "loop" in edge_style:
             bends = loop_bends(
                 source.area, waypoints[0] if waypoints else None, values.get("direction", "west"), number("segment", 10.0)
             )
         elif "elbow" in edge_style:
             bends = elbow_bends(*ends, waypoints[0] if waypoints else None, values.get("elbow") == "vertical")
+        elif "sequence" in edge_style:
+            right = None
+            if is_self_call and source is not None and target is not None:
+                area = source.area
+                right = perimeter_point(source, (area.right + 1, (fixed[0] or area.center)[1]))[0]
+            bends = message_bends(*ends, waypoints, right)
+            orthogonal = bool(bends)
+        elif "sidetoside" in edge_style or "toptobottom" in edge_style:
+            bends = elbow_bends(
+                *ends, waypoints[0] if waypoints else None, vertical="toptobottom" in edge_style, forced=True
+            )
+        elif "isometric" in edge_style:
+            bends = isometric_bends(*ends, waypoints[0] if waypoints else None, values.get("elbow") == "vertical")
         elif orthogonal and waypoints:
             bends = waypoint_bends(*ends, waypoints)
         elif "entityrelation" in edge_style:
             bends = relation_bends(*ends, stub=number("segment", 30.0))
+        elif "segment" in edge_style:
+            bends = segment_bends(*ends)
         elif orthogonal:
             bends = orthogonal_bends(*ends, buffers=(
                 _get_jetty_size(values, "source", "start"), _get_jetty_size(values, "target", "end"),

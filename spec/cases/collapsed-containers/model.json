@@ -66,6 +66,7 @@
           "type": "connector",
           "id": "to-hidden",
           "points": [[185.454545, 70.0], [320.0, 100.833333]],
+          "corner_radius": 10.0,
           "source_id": "outer",
           "target_id": "b",
           "style": {"stroke": "000000"}
@@ -74,6 +75,7 @@
           "type": "connector",
           "id": "from-hidden",
           "points": [[320.0, 110.0], [120.0, 110.0], [120.0, 70.0]],
+          "corner_radius": 10.0,
           "source_id": "b",
           "target_id": "outer",
           "style": {"stroke": "000000"}

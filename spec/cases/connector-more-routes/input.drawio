@@ -1,0 +1,156 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="segment-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="segment-b" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="170" y="110" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="segment" value="" style="edgeStyle=segmentEdgeStyle;" edge="1" parent="1" source="segment-a" target="segment-b">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="segment-waypoints-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="segment-waypoints-b" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="430" y="110" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="segment-waypoints" value="" style="edgeStyle=segmentEdgeStyle;" edge="1" parent="1" source="segment-waypoints-a" target="segment-waypoints-b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="100"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="segment-straight-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="segment-straight-b" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="690" y="50" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="segment-straight" value="" style="edgeStyle=segmentEdgeStyle;" edge="1" parent="1" source="segment-straight-a" target="segment-straight-b">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="isometric-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="isometric-b" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="170" y="300" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="isometric" value="" style="edgeStyle=isometricEdgeStyle;" edge="1" parent="1" source="isometric-a" target="isometric-b">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="isometric-vertical-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="300" y="230" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="isometric-vertical-b" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="430" y="300" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="isometric-vertical" value="" style="edgeStyle=isometricEdgeStyle;elbow=vertical;" edge="1" parent="1" source="isometric-vertical-a" target="isometric-vertical-b">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="isometric-waypoint-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="560" y="230" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="isometric-waypoint-b" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="690" y="300" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="isometric-waypoint" value="" style="edgeStyle=isometricEdgeStyle;" edge="1" parent="1" source="isometric-waypoint-a" target="isometric-waypoint-b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="260"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="side-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="side-b" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="170" y="490" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="side" value="" style="edgeStyle=sideToSideEdgeStyle;" edge="1" parent="1" source="side-a" target="side-b">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="side-waypoint-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="300" y="420" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="side-waypoint-b" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="430" y="490" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="side-waypoint" value="" style="edgeStyle=sideToSideEdgeStyle;" edge="1" parent="1" source="side-waypoint-a" target="side-waypoint-b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="480"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="top-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="560" y="420" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="top-b" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="690" y="490" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="top" value="" style="edgeStyle=topToBottomEdgeStyle;" edge="1" parent="1" source="top-a" target="top-b">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="loop-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="610" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="loop" value="" style="edgeStyle=loopEdgeStyle;" edge="1" parent="1" source="loop-a" target="loop-a">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self-call-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="300" y="610" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="self-call" value="" style="edgeStyle=sequenceEdgeStyle;" edge="1" parent="1" source="self-call-a" target="self-call-a">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="560" y="610" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="message-b" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="690" y="630" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="message" value="" style="edgeStyle=sequenceEdgeStyle;" edge="1" parent="1" source="message-a" target="message-b">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-apart-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="800" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="message-apart-b" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="170" y="870" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="message-apart" value="" style="edgeStyle=sequenceEdgeStyle;" edge="1" parent="1" source="message-apart-a" target="message-apart-b">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-waypoint-a" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="300" y="800" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="message-waypoint-b" value="" style="" vertex="1" parent="1">
+          <mxGeometry x="430" y="820" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="message-waypoint" value="" style="edgeStyle=sequenceEdgeStyle;" edge="1" parent="1" source="message-waypoint-a" target="message-waypoint-b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="835"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -30,6 +30,7 @@
           "type": "connector",
           "id": "e0",
           "points": [[104.987802, 75.617376], [215.012198, 144.382624]],
+          "corner_radius": 10.0,
           "source_id": "a0",
           "target_id": "b0",
           "style": {"stroke": "000000"}
@@ -58,6 +59,7 @@
           "type": "connector",
           "id": "e1",
           "points": [[377.777778, 71.111111], [502.222222, 148.888889]],
+          "corner_radius": 10.0,
           "source_id": "a1",
           "target_id": "b1",
           "style": {"stroke": "000000"}
@@ -98,6 +100,7 @@
           "type": "connector",
           "id": "e2",
           "points": [[651.428571, 67.142857], [773.333333, 143.333333]],
+          "corner_radius": 10.0,
           "source_id": "a2",
           "target_id": "b2",
           "style": {"stroke": "000000"}
@@ -128,6 +131,7 @@
           "type": "connector",
           "id": "e3",
           "points": [[112.0, 270.0], [208.0, 330.0]],
+          "corner_radius": 10.0,
           "source_id": "a3",
           "target_id": "b3",
           "style": {"stroke": "000000"}
@@ -158,6 +162,7 @@
           "type": "connector",
           "id": "e4",
           "points": [[385.6, 266.0], [494.4, 334.0]],
+          "corner_radius": 10.0,
           "source_id": "a4",
           "target_id": "b4",
           "style": {"stroke": "000000"}
@@ -188,6 +193,7 @@
           "type": "connector",
           "id": "e5",
           "points": [[672.0, 270.0], [768.0, 330.0]],
+          "corner_radius": 10.0,
           "source_id": "a5",
           "target_id": "b5",
           "style": {"stroke": "000000"}
@@ -216,6 +222,7 @@
           "type": "connector",
           "id": "e6",
           "points": [[113.940719, 461.21295], [206.059281, 518.78705]],
+          "corner_radius": 10.0,
           "source_id": "a6",
           "target_id": "b6",
           "style": {"stroke": "000000"}
@@ -256,6 +263,7 @@
           "type": "connector",
           "id": "e7",
           "points": [[372.307692, 447.692308], [488.0, 520.0]],
+          "corner_radius": 10.0,
           "source_id": "a7",
           "target_id": "b7",
           "style": {"stroke": "000000"}
@@ -282,6 +290,7 @@
           "type": "connector",
           "id": "e8",
           "points": [[684.8, 468.0], [755.2, 512.0]],
+          "corner_radius": 10.0,
           "source_id": "a8",
           "target_id": "b8",
           "style": {"stroke": "000000"}
@@ -308,6 +317,7 @@
           "type": "connector",
           "id": "e9",
           "points": [[120.0, 610.0], [200.0, 750.0]],
+          "corner_radius": 10.0,
           "source_id": "a9",
           "target_id": "b9",
           "style": {"stroke": "000000"}
@@ -334,6 +344,7 @@
           "type": "connector",
           "id": "e10",
           "points": [[370.0, 655.0], [480.0, 710.0]],
+          "corner_radius": 10.0,
           "source_id": "a10",
           "target_id": "b10",
           "style": {"stroke": "000000"}
@@ -360,6 +371,7 @@
           "type": "connector",
           "id": "e11",
           "points": [[688.0, 660.0], [752.0, 700.0]],
+          "corner_radius": 10.0,
           "source_id": "a11",
           "target_id": "b11",
           "style": {"stroke": "000000"}
@@ -377,6 +389,7 @@
           "type": "connector",
           "id": "loose",
           "points": [[120.0, 867.272727], [300.0, 900.0]],
+          "corner_radius": 10.0,
           "source_id": "s",
           "style": {"stroke": "000000"}
         },
@@ -384,12 +397,14 @@
           "type": "connector",
           "id": "free",
           "points": [[400.0, 840.0], [500.0, 900.0]],
+          "corner_radius": 10.0,
           "style": {"stroke": "000000"}
         },
         {
           "type": "connector",
           "id": "down",
           "points": [[87.142857, 880.0], [130.0, 1000.0]],
+          "corner_radius": 10.0,
           "source_id": "s",
           "style": {"stroke": "000000"}
         },
@@ -427,6 +442,7 @@
           "type": "connector",
           "id": "im-ic",
           "points": [[440.0, 940.0], [470.0, 940.0], [470.0, 980.0], [500.0, 980.0]],
+          "corner_radius": 10.0,
           "source_id": "im",
           "target_id": "ic",
           "style": {"stroke": "000000"}

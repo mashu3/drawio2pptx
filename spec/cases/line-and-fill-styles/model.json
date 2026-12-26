@@ -303,6 +303,7 @@
           "type": "connector",
           "id": "edge",
           "points": [[40.0, 360.0], [400.0, 360.0]],
+          "corner_radius": 10.0,
           "style": {
             "stroke": "000000",
             "stroke_width": 3.0,
@@ -315,6 +316,7 @@
           "type": "connector",
           "id": "edge2",
           "points": [[40.0, 380.0], [400.0, 380.0]],
+          "corner_radius": 10.0,
           "end_arrow": {"type": "block"},
           "style": {"stroke": "0000FF", "stroke_opacity": 0.5}
         }

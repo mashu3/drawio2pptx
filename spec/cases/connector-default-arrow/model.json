@@ -28,6 +28,7 @@
           "type": "connector",
           "id": "e0",
           "points": [[112.0, 80.0], [208.0, 140.0]],
+          "corner_radius": 10.0,
           "source_id": "a0",
           "target_id": "b0",
           "end_arrow": {"type": "classic"},
@@ -55,6 +56,7 @@
           "type": "connector",
           "id": "e1",
           "points": [[392.0, 80.0], [488.0, 140.0]],
+          "corner_radius": 10.0,
           "source_id": "a1",
           "target_id": "b1",
           "style": {"stroke": "000000"}

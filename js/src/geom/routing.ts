@@ -33,6 +33,9 @@ export class End {
   }
 }
 
+/** Size (px) of a message from a lifeline to itself. */
+const SELF_CALL = 30;
+
 function swap(rect: Rect): Rect {
   return new Rect(rect.y, rect.x, rect.h, rect.w);
 }
@@ -40,9 +43,12 @@ function swap(rect: Rect): Rect {
 /**
  * Bends of an elbow connector. Its middle segment goes through the waypoint, or lies halfway
  * between the shapes. "vertical" asks for a line that runs up or down first (elbow=vertical).
+ * It is ignored where the other direction fits better, unless it is forced.
  */
-export function elbowBends(source: End, target: End, waypoint: Point | null, vertical: boolean): Point[] {
-  if (source.bounds && target.bounds) {
+export function elbowBends(
+  source: End, target: End, waypoint: Point | null, vertical: boolean, isForced = false,
+): Point[] {
+  if (!isForced && source.bounds && target.bounds) {
     const [s, t] = [source.bounds, target.bounds];
     let beside: boolean;
     let aboveOrBelow: boolean;
@@ -76,6 +82,55 @@ export function elbowBends(source: End, target: End, waypoint: Point | null, ver
   const bends = [y1, y2].filter(isFree).map((level): Point => [x, level]);
   if (bends.length < 2 && (!waypoint || (!bends.length && isFree(y)))) bends.push([x, y]);
   return vertical ? bends.map(([position, level]): Point => [level, position]) : bends;
+}
+
+/** Bends of a segment connector without waypoints: straight, or with one corner at the height of its start. */
+export function segmentBends(source: End, target: End): Point[] {
+  const [[x1, y1], box] = [source.area.center, target.area];
+  const corner: Point = [box.center[0], y1];
+  if ((box.y <= y1 && y1 <= box.bottom) || (!source.point && source.bounds!.contains(...corner))) return [];
+  return Math.abs(corner[0] - x1) > 1e-6 ? [corner] : [];
+}
+
+/** Bends of a line that follows the axes of an isometric drawing, which rise by 30 degrees to both sides. */
+export function isometricBends(source: End, target: End, waypoint: Point | null, vertical: boolean): Point[] {
+  const [start, end] = [source.area.center, target.area.center];
+  const middle = waypoint ?? [(start[0] + end[0]) / 2, (start[1] + end[1]) / 2];
+  const [cos, sin] = [Math.cos(Math.PI / 6), 0.5];
+  /** The two steps along the axes that lead from one point to another. */
+  const steps = (from: Point, to: Point): [Point, Point] => {
+    const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
+    const [rightwards, leftwards] = [(dx / cos - dy / sin) / 2, (-dx / cos - dy / sin) / 2];
+    const first: Point = [rightwards * cos, -rightwards * sin];
+    const second: Point = [-leftwards * cos, -leftwards * sin];
+    return vertical ? [second, first] : [first, second];
+  };
+  const result: Point[] = [];
+  let [x, y] = start;
+  for (const [dx, dy] of [...steps(start, middle), steps(middle, end)[1]]) {
+    [x, y] = [x + dx, y + dy];
+    result.push([x, y]);
+  }
+  return result;
+}
+
+/**
+ * The bends of a message in a sequence diagram: a horizontal line, or a way out and back if both
+ * ends are at the same lifeline. "right" is where the line leaves this one.
+ */
+export function messageBends(source: End, target: End, waypoints: Point[], right: number | null): Point[] {
+  if (right !== null && waypoints.length < 3) {
+    const y1 = source.point?.[1] ?? waypoints[0]?.[1] ?? source.bounds!.center[1];
+    const y2 = target.point?.[1] ?? waypoints[1]?.[1] ?? y1 + SELF_CALL;
+    const x = waypoints[0]?.[0] ?? right + SELF_CALL;
+    return [[x, y1], [x, y2]];
+  }
+  if (waypoints.length > 1 || (source.point && target.point)) return waypoints;
+  const [a, b] = [source.area, target.area];
+  const [top, bottom] = [Math.max(a.y, b.y), Math.min(a.bottom, b.bottom)];
+  if (top > bottom) return [];
+  const level = waypoints[0]?.[1] ?? (a.center[1] + b.center[1]) / 2;
+  return [[(Math.max(a.x, b.x) + Math.min(a.right, b.right)) / 2, Math.min(bottom, Math.max(top, level))]];
 }
 
 /**

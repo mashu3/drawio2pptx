@@ -121,6 +121,7 @@
           "type": "connector",
           "id": "e",
           "points": [[160.0, 74.615385], [560.0, 105.384615]],
+          "corner_radius": 10.0,
           "source_id": "behind",
           "target_id": "c1",
           "style": {"stroke": "000000"}

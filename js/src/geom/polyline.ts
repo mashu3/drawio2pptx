@@ -45,3 +45,78 @@ export function middleOf(points: Point[]): Point {
   const length = sum(segmentLengths(points));
   return length ? pointAlong(points, Math.floor(length / 2 + 0.5) / length)[0] : points[0];
 }
+
+/** Steps that a curve is divided into where only straight lines can be used. */
+const CURVE_STEPS = 16;
+
+function between(a: Point, b: Point, part: number): Point {
+  return [a[0] + (b[0] - a[0]) * part, a[1] + (b[1] - a[1]) * part];
+}
+
+/**
+ * The lines, quadratic and cubic curves that follow each other from the first point on.
+ *
+ * Each one has its control points and its end. A curve passes the middle of each segment, as in draw.io.
+ */
+export function pathSegments(points: Point[], curved: boolean, bezier: boolean, cornerRadius: number): Point[][] {
+  const last = points[points.length - 1];
+  const result: Point[][] = [];
+  if (bezier && points.length > 2 && points.length % 3 === 1) {
+    for (let index = 1; index < points.length; index += 3) result.push(points.slice(index, index + 3));
+    return result;
+  }
+  if (curved || bezier) {
+    for (let index = 1; index < points.length - 2; index++) {
+      result.push([points[index], between(points[index], points[index + 1], 0.5)]);
+    }
+    return [...result, points.length > 2 ? points.slice(-2) : [last]];
+  }
+  let previous = points[0];
+  for (let index = 1; index < points.length - 1; index++) {
+    const [corner, following] = [points[index], points[index + 1]];
+    const [before, after] = [distance(previous, corner), distance(corner, following)];
+    if (cornerRadius <= 0 || !before || !after) {
+      result.push([corner]);
+      previous = corner;
+      continue;
+    }
+    const end = between(corner, following, Math.min(cornerRadius / after, 0.5));
+    result.push([between(corner, previous, Math.min(cornerRadius / before, 0.5))], [corner, end]);
+    previous = end;
+  }
+  return [...result, [last]];
+}
+
+/** The path of a connector as straight lines. */
+export function flattenPath(points: Point[], curved: boolean, bezier: boolean, cornerRadius: number): Point[] {
+  const result = [points[0]];
+  for (const segment of pathSegments(points, curved, bezier, cornerRadius)) {
+    if (segment.length === 1) {
+      result.push(segment[0]);
+      continue;
+    }
+    const hull = [result[result.length - 1], ...segment];
+    for (let step = 1; step <= CURVE_STEPS; step++) {
+      let level = hull;
+      while (level.length > 1) level = level.slice(1).map((end, index) => between(level[index], end, step / CURVE_STEPS));
+      result.push(level[0]);
+    }
+  }
+  return result;
+}
+
+/** Shorten a path at its start. Something of its last segment always remains. */
+export function cutStart(points: Point[], by: number): Point[] {
+  const result = [...points];
+  while (by > 1e-6) {
+    const length = distance(result[0], result[1]);
+    if (result.length > 2 && length <= by) {
+      by -= length;
+      result.shift();
+      continue;
+    }
+    if (length > 1e-6) result[0] = between(result[0], result[1], Math.min(by / length, 0.9));
+    break;
+  }
+  return result;
+}
