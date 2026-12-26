@@ -82,35 +82,44 @@
         <mxCell id="japanese" value="日本語 \(x\) 数式 $$\text{速度} = \frac{距離}{時間}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="20" y="420" width="150" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="top" value="$$E=mc^2$$" style="html=1;whiteSpace=wrap;verticalAlign=top;" vertex="1" parent="1">
+        <mxCell id="list2" value="&lt;ul&gt;&lt;li&gt;$$x$$&lt;/li&gt;&lt;/ul&gt;" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="180" y="420" width="150" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="entities" value="\(E=mc^2\) &amp;amp; \(a&amp;lt;b\)" style="html=1;whiteSpace=wrap;verticalAlign=bottom;align=right;" vertex="1" parent="1">
+        <mxCell id="list3" value="&lt;ol&gt;&lt;li&gt;one $$x$$&lt;/li&gt;&lt;/ol&gt;" style="html=1;whiteSpace=wrap;align=right;" vertex="1" parent="1">
           <mxGeometry x="340" y="420" width="150" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="upright" value="$$\frac{x}{y}$$" style="html=1;whiteSpace=wrap;horizontal=0;" vertex="1" parent="1">
+        <mxCell id="list4" value="&lt;ol&gt;&lt;li&gt;one $$x$$&lt;/li&gt;&lt;/ol&gt;" style="html=1;whiteSpace=wrap;align=left;" vertex="1" parent="1">
           <mxGeometry x="500" y="420" width="150" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="format" value="$$x \in \{1,\dots,n\}$$" style="html=1;whiteSpace=wrap;fontSize=18;fontColor=#0000FF;fontStyle=5;textShadow=1;textOpacity=50;" vertex="1" parent="1">
+        <mxCell id="top" value="$$E=mc^2$$" style="html=1;whiteSpace=wrap;verticalAlign=top;" vertex="1" parent="1">
           <mxGeometry x="660" y="420" width="150" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="plain" value="plain $$x&#10;+y$$ `a&lt;b`" style="whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="entities" value="\(E=mc^2\) &amp;amp; \(a&amp;lt;b\)" style="html=1;whiteSpace=wrap;verticalAlign=bottom;align=right;" vertex="1" parent="1">
           <mxGeometry x="20" y="500" width="150" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="border" value="\(\frac{a}{b}\)" style="html=1;whiteSpace=wrap;labelBorderColor=#FF0000;labelBackgroundColor=#FFFF00;" vertex="1" parent="1">
+        <mxCell id="upright" value="$$\frac{x}{y}$$" style="html=1;whiteSpace=wrap;horizontal=0;" vertex="1" parent="1">
           <mxGeometry x="180" y="500" width="150" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="other" value="A 󰀁 icon, 𝒙 and \(𝒙\)" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="format" value="$$x \in \{1,\dots,n\}$$" style="html=1;whiteSpace=wrap;fontSize=18;fontColor=#0000FF;fontStyle=5;textShadow=1;textOpacity=50;" vertex="1" parent="1">
           <mxGeometry x="340" y="500" width="150" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="mixed" value='&lt;b&gt;Bold \(x\)&lt;/b&gt; &lt;font color="#FF0000"&gt;$$y$$&lt;/font&gt;&lt;p&gt;next&lt;/p&gt;' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="plain" value="plain $$x&#10;+y$$ `a&lt;b`" style="whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="500" y="500" width="150" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="beside" value="$$a$$" style="html=1;whiteSpace=wrap;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+        <mxCell id="border" value="\(\frac{a}{b}\)" style="html=1;whiteSpace=wrap;labelBorderColor=#FF0000;labelBackgroundColor=#FFFF00;" vertex="1" parent="1">
           <mxGeometry x="660" y="500" width="150" height="70" as="geometry"/>
         </mxCell>
+        <mxCell id="other" value="A 󰀁 icon, 𝒙 and \(𝒙\)" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="580" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="mixed" value='&lt;b&gt;Bold \(x\)&lt;/b&gt; &lt;font color="#FF0000"&gt;$$y$$&lt;/font&gt;&lt;p&gt;next&lt;/p&gt;' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="580" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="beside" value="$$a$$" style="html=1;whiteSpace=wrap;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="340" y="580" width="150" height="70" as="geometry"/>
+        </mxCell>
         <mxCell id="table" value="" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;" vertex="1" parent="1">
-          <mxGeometry x="20" y="560" width="240" height="100" as="geometry"/>
+          <mxGeometry x="20" y="660" width="240" height="100" as="geometry"/>
         </mxCell>
         <mxCell id="row" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;fillColor=none;" vertex="1" parent="table">
           <mxGeometry x="0" y="0" width="240" height="100" as="geometry"/>
@@ -122,18 +131,18 @@
           <mxGeometry x="120" y="0" width="120" height="100" as="geometry"/>
         </mxCell>
         <mxCell id="text" value="$$\sqrt{x}$$" style="text;html=1;" vertex="1" parent="1">
-          <mxGeometry x="300" y="560" width="60" height="30" as="geometry"/>
+          <mxGeometry x="300" y="660" width="60" height="30" as="geometry"/>
         </mxCell>
         <mxCell id="e1" value="$$\frac{x}{2}$$" style="html=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="400" y="600" as="sourcePoint"/>
-            <mxPoint x="560" y="600" as="targetPoint"/>
+            <mxPoint x="400" y="700" as="sourcePoint"/>
+            <mxPoint x="560" y="700" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
         <mxCell id="e2" value="\(x^2\)" style="html=1;labelBackgroundColor=#FFFF00;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="600" y="600" as="sourcePoint"/>
-            <mxPoint x="780" y="600" as="targetPoint"/>
+            <mxPoint x="600" y="700" as="sourcePoint"/>
+            <mxPoint x="780" y="700" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
       </root>

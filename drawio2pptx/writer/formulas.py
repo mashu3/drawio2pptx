@@ -58,23 +58,31 @@ def _space(width: float) -> str:
     return "\u2003" * round(width)
 
 
+def _make_symbol(text: str) -> ET._Element:
+    result = ET.Element("mo")
+    result.text = text
+    return result
+
+
+def _make_strut(nodes: List[ET._Element]) -> ET._Element:
+    """Something invisible without a width, which is as high as the given nodes."""
+    strut = ET.Element("strut")
+    strut.extend(copy.deepcopy(nodes))
+    return strut
+
+
 def _align(cells: List[List[ET._Element]], sides: List[str], has_gaps: bool) -> List[ET._Element]:
     """
     Join the cells of a line of a table. PowerPoint centers all columns of a real table, but it can align lines
     at every other character &. Those in between only separate the columns.
     """
-    def make_mark(text: str) -> ET._Element:
-        mark = ET.Element("mo")
-        mark.text = text
-        return mark
-
     result: List[ET._Element] = []
     for index, (cell, side) in enumerate(zip(cells, sides)):
         if index:
             # Without gaps, only pairs of columns have some space between them
-            result.append(make_mark("&\u2003" if has_gaps else "&\u2003\u2003" if side == "right" else "&"))
+            result.append(_make_symbol("&\u2003" if has_gaps else "&\u2003\u2003" if side == "right" else "&"))
         if has_gaps:
-            result += [make_mark("&"), *cell] if side == "left" else [*cell, make_mark("&")]
+            result += [_make_symbol("&"), *cell] if side == "left" else [*cell, _make_symbol("&")]
         else:
             result += cell
     return result
@@ -227,6 +235,8 @@ class _FormulaWriter:
             return [self.write_table(node)]
         if tag == "menclose":
             return [self.write_box(node)]
+        if tag == "strut":
+            return [self.structure("phant", [_value("show", "0"), _value("zeroWid", "1")], ("e", children))]
         if tag == "mphantom":
             return [self.structure("phant", [_value("show", "0")], ("e", children))]
         return [self.write_limits(node)]
@@ -256,6 +266,11 @@ class _FormulaWriter:
             result = None if upper is None else self.structure("limUpp", [], ("e", [base]), ("lim", [upper]))
         if lower is None:
             return result
+        if base.get("accentunder") and base[1].text in _WIDE_MARKS:
+            # PowerPoint for Mac draws braces lower than it thinks, so an invisible line keeps the text below them
+            lower = ET.Element("mtable")
+            for cell in (_make_strut([_make_symbol("x")]), marks[0]):
+                ET.SubElement(ET.SubElement(lower, "mtr"), "mtd").append(copy.deepcopy(cell))
         outer = self.structure("limLow", [], ("e", [base]), ("lim", [lower]))
         if result is not None:
             outer.find(_m("e"))[:] = [result]
@@ -284,11 +299,32 @@ class _FormulaWriter:
                 properties.append(_value(tag, "1"))
         return self.structure("borderBox", properties, ("e", list(node)))
 
+    def write_table_with_lines(
+        self, rows: List[List[List[ET._Element]]], sides: List[str], lines: List[int],
+    ) -> ET._Element:
+        """Write a table with vertical lines as tables next to each other. In each, rows are as high as in all."""
+        gap = ET.Element("mspace", width="0.25em")
+        parts = []
+        for start, end in zip([0, *lines], [*lines, len(sides)]):
+            part = ET.Element("mtable", columnalign=" ".join(sides[start:end]))
+            for cells in rows:
+                line = ET.SubElement(part, "mtr")
+                for index in range(start, end):
+                    ET.SubElement(line, "mtd").extend(copy.deepcopy(cells[index] if index < len(cells) else []))
+                others = [node for cell in (*cells[:start], *cells[end:]) for node in cell]
+                line[-1].append(_make_strut(others))
+            parts.append(("e", [gap, part, gap]))
+        properties = [_value("begChr", ""), _value("sepChr", "|"), _value("endChr", "")]
+        return self.structure("d", properties, *parts)
+
     def write_table(self, node: ET._Element) -> ET._Element:
         rows = [[list(cell) for cell in line] for line in node]
         count = max(map(len, rows))
         sides = (node.get("columnalign") or "center").split()
         sides += sides[-1:] * (count - len(sides))
+        lines = [index for index, line in enumerate((node.get("columnlines") or "").split(), 1) if line == "solid"]
+        if lines:
+            return self.write_table_with_lines(rows, sides, [index for index in lines if index < count])
         if count == 1 and sides[0] == "center":
             return self.structure("eqArr", [], *(("e", cells[0]) for cells in rows))
         if "center" not in sides or node.get("columnspacing"):
@@ -304,7 +340,7 @@ class _FormulaWriter:
         return result
 
 
-def write_formula(run: ET._Element, formula: str, align: str) -> None:
+def write_formula(run: ET._Element, formula: str, align: str, margin: float = 0.0) -> None:
     """
     Replace a run by a formula. Programs that cannot show it keep the run, which has its source.
 
@@ -312,6 +348,7 @@ def write_formula(run: ET._Element, formula: str, align: str) -> None:
         run: The run, with the size and color for the formula
         formula: The formula in MathML
         align: Position of formulas with a line of their own
+        margin: Space before the formula, relative to the font size
     """
     run_format = copy.deepcopy(run.find(a("rPr")))
     for name in ("u", "strike", "spc", "baseline"):
@@ -322,6 +359,8 @@ def write_formula(run: ET._Element, formula: str, align: str) -> None:
     ET.SubElement(run_format, a("latin"), typeface="Cambria Math")
 
     math = ET.fromstring(formula)
+    if margin:
+        math.insert(0, ET.Element("mspace", width=f"{margin}em"))
     content = _element("oMath", *_FormulaWriter(run_format).write_row(list(math)))
     if math.get("display") == "block":
         side = align if align in ("left", "right") else "center"

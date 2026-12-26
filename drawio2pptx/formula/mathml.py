@@ -105,6 +105,11 @@ def set_alphabet(root: Math, name: str) -> Math:
     return root
 
 
+def is_block(formula: Optional[str]) -> bool:
+    """Whether this is a formula that has a line of its own."""
+    return formula is not None and formula.startswith('<math display="block"')
+
+
 def write_math(content: Math, is_block: bool) -> str:
     """Return a formula as text."""
     math = element("math", content, **({"display": "block"} if is_block else {}))

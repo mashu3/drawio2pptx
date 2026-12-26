@@ -2,6 +2,7 @@
 import type { ConversionConfig } from "../config";
 import { lookup } from "../data/lookup";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
+import { isBlock } from "../formula/mathml";
 import { PT_PER_PX, ptToHundredths, pxToEmu } from "../geom/units";
 import { create, TextRun, type Insets, type Label, type TextParagraph } from "../model/model";
 import { round } from "../numbers";
@@ -62,11 +63,18 @@ export function writeParagraphs(label: Label, slide: Slide, config: ConversionCo
       previous.bullet_number + 1 === data.bullet_number;
     if (data.list_level && !follows) start = data.bullet_number;
     previous = data;
+    // PowerPoint for Mac puts formulas too far to the left if they have a line of their own that is indented
+    const isMoved =
+      (data.align === "center" || data.align === "right") && !(data.list_level && data.bullet_style) &&
+      data.runs.some(({ formula }) => isBlock(formula));
+    const margin = getMargin(data);
     const runs = data.runs.map((run) => {
       const node = writeRun(data.rule ? strikeTab(run) : run, label, slide, config);
-      return run.formula ? writeFormula(node, run.formula, data.align) : node;
+      // Space on one side moves what is in the center by half of it
+      const space = isMoved && data.align === "center" ? margin / (run.font_size || DEFAULT_FONT_SIZE) : 0;
+      return run.formula ? writeFormula(node, run.formula, data.align, space) : node;
     });
-    paragraphs.push(el("a:p", {}, writeFormat(data, start, label), ...runs));
+    paragraphs.push(el("a:p", {}, writeFormat(data, isMoved ? 0 : margin, start, label), ...runs));
   }
   return paragraphs;
 }
@@ -76,21 +84,24 @@ function strikeTab(run: TextRun): TextRun {
   return create(TextRun, { ...run, text: "\t", strike: true, underline: false });
 }
 
+/** How far (px) a paragraph is indented. */
+function getMargin(data: TextParagraph): number {
+  return data.indent + 2 * LIST_INDENT * data.list_level;
+}
+
 /** The format of a paragraph. Lines of lists are indented and have a bullet or number. */
-function writeFormat(data: TextParagraph, start: number, label: Label): XmlNode {
-  const indent = pxToEmu(LIST_INDENT);
+function writeFormat(data: TextParagraph, margin: number, start: number, label: Label): XmlNode {
   const bullet = data.list_level ? data.bullet_style : null;
   const spacing = (name: string, value: number) => el(name, {}, el("a:spcPts", { val: value }));
   const number = bullet && lookup(NUMBERS, bullet);
   const bullets = number
     ? [el("a:buFont", { typeface: "+mj-lt" }), el("a:buAutoNum", { type: number, startAt: start === 1 ? null : start })]
     : [el("a:buFont", { typeface: "Arial" }), el("a:buChar", { char: BULLETS[bullet ?? "bullet"] })];
-  const margin = pxToEmu(data.indent) + (data.list_level ? 2 * indent * data.list_level : 0);
   const width = Math.max(label.w - label.insets[1] - label.insets[3], 1);
   return el(
     "a:pPr",
     {
-      algn: ALIGN[data.align], marL: margin || null, indent: bullet && -indent,
+      algn: ALIGN[data.align], marL: pxToEmu(margin) || null, indent: bullet && -pxToEmu(LIST_INDENT),
       rtl: label.direction === "rtl" ? 1 : null,
     },
     el("a:lnSpc", {}, el("a:spcPct", { val: Math.trunc(data.line_spacing * 100000) })),

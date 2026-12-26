@@ -1,0 +1,1248 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 1100.0,
+      "height": 850.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "v0",
+          "x": 5.0,
+          "y": 5.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{H2O}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mi mathvariant=\"normal\">H</mi><mn>2</mn></msub><mi mathvariant=\"normal\">O</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v1",
+          "x": 210.0,
+          "y": 5.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{2H2 + O2 -> 2H2O}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mn>2</mn><mspace width=\"0.167em\"/><msub><mi mathvariant=\"normal\">H</mi><mn>2</mn></msub><mo>+</mo><msub><mi mathvariant=\"normal\">O</mi><mn>2</mn></msub><mo>⟶</mo><mn>2</mn><mspace width=\"0.167em\"/><msub><mi mathvariant=\"normal\">H</mi><mn>2</mn></msub><mi mathvariant=\"normal\">O</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v2",
+          "x": 415.0,
+          "y": 5.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{SO4^2-}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">SO</mi></mrow><mn>4</mn></msub><msup><mrow/><mrow><mn>2</mn><mo>−</mo></mrow></msup></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v3",
+          "x": 620.0,
+          "y": 5.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{Na+ + Cl- -> NaCl(aq)}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msup><mrow><mi mathvariant=\"normal\">Na</mi></mrow><mo>+</mo></msup><mo>+</mo><msup><mrow><mi mathvariant=\"normal\">Cl</mi></mrow><mo>−</mo></msup><mo>⟶</mo><mrow><mi mathvariant=\"normal\">NaCl</mi></mrow><mspace width=\"0.167em\"/><mo>(</mo><mrow><mi mathvariant=\"normal\">aq</mi></mrow><mo>)</mo></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v4",
+          "x": 825.0,
+          "y": 5.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{^{227}_{90}Th+}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msubsup><mrow/><mn>90</mn><mn>227</mn></msubsup><msup><mrow><mi mathvariant=\"normal\">Th</mi></mrow><mo>+</mo></msup></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v5",
+          "x": 5.0,
+          "y": 70.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{CO2 + C <=> 2CO}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">CO</mi></mrow><mn>2</mn></msub><mo>+</mo><mi mathvariant=\"normal\">C</mi><mo>⇌</mo><mn>2</mn><mspace width=\"0.167em\"/><mrow><mi mathvariant=\"normal\">CO</mi></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v6",
+          "x": 210.0,
+          "y": 70.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{A ->[H2O] B}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi mathvariant=\"normal\">A</mi><mspace width=\"0.167em\"/><mover><mo stretchy=\"true\">→</mo><mrow><msub><mi mathvariant=\"normal\">H</mi><mn>2</mn></msub><mi mathvariant=\"normal\">O</mi></mrow></mover><mspace width=\"0.167em\"/><mi mathvariant=\"normal\">B</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v7",
+          "x": 415.0,
+          "y": 70.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{A ->[above][below] B}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi mathvariant=\"normal\">A</mi><mspace width=\"0.167em\"/><munderover><mo stretchy=\"true\">→</mo><mrow><mrow><mi mathvariant=\"normal\">below</mi></mrow></mrow><mrow><mi mathvariant=\"normal\">above</mi></mrow></munderover><mspace width=\"0.167em\"/><mi mathvariant=\"normal\">B</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v8",
+          "x": 620.0,
+          "y": 70.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{CuSO4.5H2O}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">CuSO</mi></mrow><mn>4</mn></msub><mo>⋅</mo><mn>5</mn><mspace width=\"0.167em\"/><msub><mi mathvariant=\"normal\">H</mi><mn>2</mn></msub><mi mathvariant=\"normal\">O</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v9",
+          "x": 825.0,
+          "y": 70.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{CuSO4*5H2O}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">CuSO</mi></mrow><mn>4</mn></msub><mo>⋅</mo><mn>5</mn><mspace width=\"0.167em\"/><msub><mi mathvariant=\"normal\">H</mi><mn>2</mn></msub><mi mathvariant=\"normal\">O</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v10",
+          "x": 5.0,
+          "y": 135.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{C6H5-CHO}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mi mathvariant=\"normal\">C</mi><mn>6</mn></msub><msub><mi mathvariant=\"normal\">H</mi><mn>5</mn></msub><mtext>−</mtext><mrow><mi mathvariant=\"normal\">CHO</mi></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v11",
+          "x": 210.0,
+          "y": 135.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{A-B=C#D}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi mathvariant=\"normal\">A</mi><mtext>−</mtext><mi mathvariant=\"normal\">B</mi><mtext>=</mtext><mi mathvariant=\"normal\">C</mi><mtext>≡</mtext><mi mathvariant=\"normal\">D</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v12",
+          "x": 415.0,
+          "y": 135.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{SO4^2- + Ba^2+ -> BaSO4 v}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">SO</mi></mrow><mn>4</mn></msub><msup><mrow/><mrow><mn>2</mn><mo>−</mo></mrow></msup><mo>+</mo><msup><mrow><mi mathvariant=\"normal\">Ba</mi></mrow><mrow><mn>2</mn><mo>+</mo></mrow></msup><mo>⟶</mo><msub><mrow><mi mathvariant=\"normal\">BaSO</mi></mrow><mn>4</mn></msub><mspace width=\"0.25em\"/><mo>↓</mo></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v13",
+          "x": 620.0,
+          "y": 135.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{CaCO3 -> CaO + CO2 ^}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">CaCO</mi></mrow><mn>3</mn></msub><mo>⟶</mo><mrow><mi mathvariant=\"normal\">CaO</mi></mrow><mo>+</mo><msub><mrow><mi mathvariant=\"normal\">CO</mi></mrow><mn>2</mn></msub><mspace width=\"0.25em\"/><mo>↑</mo></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v14",
+          "x": 825.0,
+          "y": 135.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{1/2O2}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace width=\"0.167em\"/><msub><mi mathvariant=\"normal\">O</mi><mn>2</mn></msub></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v15",
+          "x": 5.0,
+          "y": 200.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{0.5 H2O}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mn>0.5</mn><mspace width=\"0.167em\"/><msub><mi mathvariant=\"normal\">H</mi><mn>2</mn></msub><mi mathvariant=\"normal\">O</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v16",
+          "x": 210.0,
+          "y": 200.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{n H2O}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi>n</mi><mspace width=\"0.167em\"/><msub><mi mathvariant=\"normal\">H</mi><mn>2</mn></msub><mi mathvariant=\"normal\">O</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v17",
+          "x": 415.0,
+          "y": 200.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{Fe^{II}Fe^{III}2O4}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msup><mrow><mi mathvariant=\"normal\">Fe</mi></mrow><mrow><mi mathvariant=\"normal\">II</mi></mrow></msup><msup><mrow><mi mathvariant=\"normal\">Fe</mi></mrow><mrow><mi mathvariant=\"normal\">III</mi></mrow></msup><msub><mrow/><mn>2</mn></msub><msub><mi mathvariant=\"normal\">O</mi><mn>4</mn></msub></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v18",
+          "x": 620.0,
+          "y": 200.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{[AgCl2]-}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mo>[</mo><msub><mrow><mi mathvariant=\"normal\">AgCl</mi></mrow><mn>2</mn></msub><msup><mo>]</mo><mo>−</mo></msup></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v19",
+          "x": 825.0,
+          "y": 200.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{Y^{99}+}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><msup><mi mathvariant=\"normal\">Y</mi><mrow><mn>99</mn><mo>+</mo></mrow></msup></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v20",
+          "x": 5.0,
+          "y": 265.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{H2_{(aq)}}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><msub><mi mathvariant=\"normal\">H</mi><mrow><mn>2</mn><mspace width=\"0.167em\"/><mo>(</mo><mrow><mi mathvariant=\"normal\">aq</mi></mrow><mo>)</mo></mrow></msub></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v21",
+          "x": 210.0,
+          "y": 265.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{Zn^2+ <=>[+ 2OH-][+ 2H+] Zn(OH)2 v}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msup><mrow><mi mathvariant=\"normal\">Zn</mi></mrow><mrow><mn>2</mn><mo>+</mo></mrow></msup><mspace width=\"0.167em\"/><munderover><mo stretchy=\"true\">⇌</mo><mrow><mo>+</mo><mn>2</mn><mspace width=\"0.167em\"/><msup><mi mathvariant=\"normal\">H</mi><mo>+</mo></msup></mrow><mrow><mo>+</mo><mn>2</mn><mspace width=\"0.167em\"/><msup><mrow><mi mathvariant=\"normal\">OH</mi></mrow><mo>−</mo></msup></mrow></munderover><mspace width=\"0.167em\"/><mrow><mi mathvariant=\"normal\">Zn</mi></mrow><mo>(</mo><mrow><mi mathvariant=\"normal\">OH</mi></mrow><msub><mo>)</mo><mn>2</mn></msub><mspace width=\"0.25em\"/><mo>↓</mo></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v22",
+          "x": 415.0,
+          "y": 265.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{A <- B <-> C}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi mathvariant=\"normal\">A</mi><mo>⟵</mo><mi mathvariant=\"normal\">B</mi><mo>⟷</mo><mi mathvariant=\"normal\">C</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v23",
+          "x": 620.0,
+          "y": 265.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{A <=>> B <<=> C <--> D}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi mathvariant=\"normal\">A</mi><mo>⇌</mo><mi mathvariant=\"normal\">B</mi><mo>⇌</mo><mi mathvariant=\"normal\">C</mi><mo>⇄</mo><mi mathvariant=\"normal\">D</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v24",
+          "x": 825.0,
+          "y": 265.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{$K = \\frac{a}{b}$ x}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mrow><mi>K</mi><mo>=</mo><mfrac><mi>a</mi><mi>b</mi></mfrac></mrow><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">x</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v25",
+          "x": 5.0,
+          "y": 330.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{Fe_x O_{n+1}}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">Fe</mi></mrow><mi>x</mi></msub><mspace width=\"0.25em\"/><msub><mi mathvariant=\"normal\">O</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v26",
+          "x": 210.0,
+          "y": 330.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{(NH4)2S}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mo>(</mo><msub><mrow><mi mathvariant=\"normal\">NH</mi></mrow><mn>4</mn></msub><msub><mo>)</mo><mn>2</mn></msub><mi mathvariant=\"normal\">S</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v27",
+          "x": 415.0,
+          "y": 330.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$K = \\ce{\\frac{[Hg^2+][Hg]}{[Hg2^2+]}}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi>K</mi><mo>=</mo><mfrac><mrow><mo>[</mo><msup><mrow><mi mathvariant=\"normal\">Hg</mi></mrow><mrow><mn>2</mn><mo>+</mo></mrow></msup><mo>]</mo><mo>[</mo><mrow><mi mathvariant=\"normal\">Hg</mi></mrow><mo>]</mo></mrow><mrow><mo>[</mo><msub><mrow><mi mathvariant=\"normal\">Hg</mi></mrow><mn>2</mn></msub><msup><mrow/><mrow><mn>2</mn><mo>+</mo></mrow></msup><mo>]</mo></mrow></mfrac></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v28",
+          "x": 620.0,
+          "y": 330.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{\\alpha-D \\Delta H}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi>α</mi><mtext>−</mtext><mi mathvariant=\"normal\">D</mi><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">Δ</mi><mi mathvariant=\"normal\">H</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v29",
+          "x": 825.0,
+          "y": 330.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{A\\bond{-}B\\bond{=}C\\bond{~}D}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi mathvariant=\"normal\">A</mi><mtext>−</mtext><mi mathvariant=\"normal\">B</mi><mtext>=</mtext><mi mathvariant=\"normal\">C</mi><mtext>---</mtext><mi mathvariant=\"normal\">D</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v30",
+          "x": 5.0,
+          "y": 395.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{OCO^{.-}}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><msup><mrow><mi mathvariant=\"normal\">OCO</mi></mrow><mrow><mo>∙</mo><mo>−</mo></mrow></msup></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v31",
+          "x": 210.0,
+          "y": 395.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{NO3^-}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">NO</mi></mrow><mn>3</mn></msub><msup><mrow/><mo>−</mo></msup></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v32",
+          "x": 415.0,
+          "y": 395.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{H+, OH-}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msup><mi mathvariant=\"normal\">H</mi><mo>+</mo></msup><mo>,</mo><mspace width=\"0.25em\"/><msup><mrow><mi mathvariant=\"normal\">OH</mi></mrow><mo>−</mo></msup></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v33",
+          "x": 620.0,
+          "y": 395.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{e-}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><msup><mi mathvariant=\"normal\">e</mi><mo>−</mo></msup></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v34",
+          "x": 825.0,
+          "y": 395.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{A + B}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi mathvariant=\"normal\">A</mi><mo>+</mo><mi mathvariant=\"normal\">B</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v35",
+          "x": 5.0,
+          "y": 460.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{CH3CH2OH (l)}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">CH</mi></mrow><mn>3</mn></msub><msub><mrow><mi mathvariant=\"normal\">CH</mi></mrow><mn>2</mn></msub><mrow><mi mathvariant=\"normal\">OH</mi></mrow><mspace width=\"0.167em\"/><mo>(</mo><mi mathvariant=\"normal\">l</mi><mo>)</mo></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v36",
+          "x": 210.0,
+          "y": 460.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{{Gluconic Acid} + H2O2}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mtext>Gluconic Acid</mtext><mo>+</mo><msub><mi mathvariant=\"normal\">H</mi><mn>2</mn></msub><msub><mi mathvariant=\"normal\">O</mi><mn>2</mn></msub></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v37",
+          "x": 415.0,
+          "y": 460.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{A ->[\\Delta] B}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi mathvariant=\"normal\">A</mi><mspace width=\"0.167em\"/><mover><mo stretchy=\"true\">→</mo><mi mathvariant=\"normal\">Δ</mi></mover><mspace width=\"0.167em\"/><mi mathvariant=\"normal\">B</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v38",
+          "x": 620.0,
+          "y": 460.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{^14C}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msup><mrow/><mn>14</mn></msup><mi mathvariant=\"normal\">C</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v39",
+          "x": 825.0,
+          "y": 460.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{(CH2)n x y}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mo>(</mo><msub><mrow><mi mathvariant=\"normal\">CH</mi></mrow><mn>2</mn></msub><mo>)</mo><mi mathvariant=\"normal\">n</mi><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">x</mi><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">y</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v40",
+          "x": 5.0,
+          "y": 525.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{CrO4^2-}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">CrO</mi></mrow><mn>4</mn></msub><msup><mrow/><mrow><mn>2</mn><mo>−</mo></mrow></msup></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v41",
+          "x": 210.0,
+          "y": 525.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{Al2(SO4)3 . 18 H2O}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">Al</mi></mrow><mn>2</mn></msub><mo>(</mo><msub><mrow><mi mathvariant=\"normal\">SO</mi></mrow><mn>4</mn></msub><msub><mo>)</mo><mn>3</mn></msub><mo>⋅</mo><mn>18</mn><mspace width=\"0.167em\"/><msub><mi mathvariant=\"normal\">H</mi><mn>2</mn></msub><mi mathvariant=\"normal\">O</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v42",
+          "x": 415.0,
+          "y": 525.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{A ->[$\\Delta$, 100 °C] B}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi mathvariant=\"normal\">A</mi><mspace width=\"0.167em\"/><mover><mo stretchy=\"true\">→</mo><mrow><mrow><mi mathvariant=\"normal\">Δ</mi></mrow><mo>,</mo><mspace width=\"0.25em\"/><mn>100</mn><mspace width=\"0.167em\"/><mo>°</mo><mi mathvariant=\"normal\">C</mi></mrow></mover><mspace width=\"0.167em\"/><mi mathvariant=\"normal\">B</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v43",
+          "x": 620.0,
+          "y": 525.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{pH pKa}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">pH</mi></mrow><mspace width=\"0.25em\"/><mrow><mi mathvariant=\"normal\">pKa</mi></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v44",
+          "x": 825.0,
+          "y": 525.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{NaOH(aq,$\\infty$)}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">NaOH</mi></mrow><mspace width=\"0.167em\"/><mo>(</mo><mrow><mi mathvariant=\"normal\">aq</mi></mrow><mo>,</mo><mrow><mi mathvariant=\"normal\">∞</mi></mrow><mo>)</mo></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v45",
+          "x": 5.0,
+          "y": 590.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{H2SO4(l) -> 2H+ (aq) + SO4^2-(aq)}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mi mathvariant=\"normal\">H</mi><mn>2</mn></msub><msub><mrow><mi mathvariant=\"normal\">SO</mi></mrow><mn>4</mn></msub><mspace width=\"0.167em\"/><mo>(</mo><mi mathvariant=\"normal\">l</mi><mo>)</mo><mo>⟶</mo><mn>2</mn><mspace width=\"0.167em\"/><msup><mi mathvariant=\"normal\">H</mi><mo>+</mo></msup><mspace width=\"0.167em\"/><mo>(</mo><mrow><mi mathvariant=\"normal\">aq</mi></mrow><mo>)</mo><mo>+</mo><msub><mrow><mi mathvariant=\"normal\">SO</mi></mrow><mn>4</mn></msub><msup><mrow/><mrow><mn>2</mn><mo>−</mo></mrow></msup><mspace width=\"0.167em\"/><mo>(</mo><mrow><mi mathvariant=\"normal\">aq</mi></mrow><mo>)</mo></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v46",
+          "x": 210.0,
+          "y": 590.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{->}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mo>⟶</mo></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v47",
+          "x": 415.0,
+          "y": 590.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{Hg^2+ ->[I-] HgI2 ->[I-] [Hg^{II}I4]^2-}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msup><mrow><mi mathvariant=\"normal\">Hg</mi></mrow><mrow><mn>2</mn><mo>+</mo></mrow></msup><mspace width=\"0.167em\"/><mover><mo stretchy=\"true\">→</mo><msup><mi mathvariant=\"normal\">I</mi><mo>−</mo></msup></mover><mspace width=\"0.167em\"/><msub><mrow><mi mathvariant=\"normal\">HgI</mi></mrow><mn>2</mn></msub><mspace width=\"0.167em\"/><mover><mo stretchy=\"true\">→</mo><msup><mi mathvariant=\"normal\">I</mi><mo>−</mo></msup></mover><mspace width=\"0.167em\"/><mo>[</mo><msup><mrow><mi mathvariant=\"normal\">Hg</mi></mrow><mrow><mi mathvariant=\"normal\">II</mi></mrow></msup><msub><mi mathvariant=\"normal\">I</mi><mn>4</mn></msub><msup><mo>]</mo><mrow><mn>2</mn><mo>−</mo></mrow></msup></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v48",
+          "x": 620.0,
+          "y": 590.0,
+          "w": 200.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "$$\\ce{A_ ->}$$", "font_family": "Helvetica"}]}],
+            "w": 200.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        }
+      ]
+    }
+  ]
+}

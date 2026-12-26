@@ -136,6 +136,18 @@
         <mxCell id="v43" value="$$\begin{rcases}a\end{rcases} \xcancel{x} \bcancel{y}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="500" y="740" width="150" height="80" as="geometry"/>
         </mxCell>
+        <mxCell id="v44" value="$$\underbrace{\underbrace{x}_{a}+\frac{y}{b}}_{\text{sum}}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="660" y="740" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v45" value="$$\left[\begin{array}{rr|l}1&amp;amp;22&amp;amp;x\\33&amp;amp;4&amp;amp;yy\end{array}\right]$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="830" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v46" value="$$\begin{array}{|c|c|}a&amp;amp;b\\\frac{c}{d}&amp;amp;d\end{array}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="830" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="v47" value="$$\begin{array}{|*{2}{l|}@{}p{2cm}}aaa&amp;amp;b&amp;amp;c\\c&amp;amp;ddd\\f\end{array}$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="830" width="150" height="80" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

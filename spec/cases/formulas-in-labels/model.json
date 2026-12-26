@@ -514,7 +514,17 @@
           "h": 70.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "$$\\ce{H2O}$$", "font_family": "Helvetica"}]}],
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\ce{H2O}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msub><mi mathvariant=\"normal\">H</mi><mn>2</mn></msub><mi mathvariant=\"normal\">O</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
             "w": 150.0,
             "h": 70.0,
             "insets": [2.0, 0.0, 2.0, 0.0],
@@ -652,8 +662,104 @@
         },
         {
           "type": "shape",
-          "id": "top",
+          "id": "list2",
           "x": 180.0,
+          "y": 420.0,
+          "w": 150.0,
+          "h": 70.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$x$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mi>x</mi></math>"
+                  }
+                ],
+                "bullet_style": "bullet",
+                "list_level": 1
+              }
+            ],
+            "w": 150.0,
+            "h": 70.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "list3",
+          "x": 340.0,
+          "y": 420.0,
+          "w": 150.0,
+          "h": 70.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "one ", "font_family": "Helvetica"}],
+                "align": "right",
+                "bullet_style": "number",
+                "list_level": 1,
+                "space_after_pt": 9.0
+              },
+              {
+                "runs": [
+                  {
+                    "text": "$$x$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mi>x</mi></math>"
+                  }
+                ],
+                "align": "right",
+                "list_level": 1
+              }
+            ],
+            "w": 150.0,
+            "h": 70.0,
+            "insets": [2.0, 0.0, 2.0, 2.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "list4",
+          "x": 500.0,
+          "y": 420.0,
+          "w": 150.0,
+          "h": 70.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "one ", "font_family": "Helvetica"}],
+                "align": "left",
+                "bullet_style": "number",
+                "list_level": 1,
+                "space_after_pt": 9.0
+              },
+              {
+                "runs": [
+                  {
+                    "text": "$$x$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mi>x</mi></math>"
+                  }
+                ],
+                "align": "left",
+                "list_level": 1
+              }
+            ],
+            "w": 150.0,
+            "h": 70.0,
+            "insets": [2.0, 2.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "top",
+          "x": 660.0,
           "y": 420.0,
           "w": 150.0,
           "h": 70.0,
@@ -680,8 +786,8 @@
         {
           "type": "shape",
           "id": "entities",
-          "x": 340.0,
-          "y": 420.0,
+          "x": 20.0,
+          "y": 500.0,
           "w": 150.0,
           "h": 70.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
@@ -713,8 +819,8 @@
         {
           "type": "shape",
           "id": "upright",
-          "x": 500.0,
-          "y": 420.0,
+          "x": 180.0,
+          "y": 500.0,
           "w": 150.0,
           "h": 70.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
@@ -740,8 +846,8 @@
         {
           "type": "shape",
           "id": "format",
-          "x": 660.0,
-          "y": 420.0,
+          "x": 340.0,
+          "y": 500.0,
           "w": 150.0,
           "h": 70.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
@@ -771,7 +877,7 @@
         {
           "type": "shape",
           "id": "plain",
-          "x": 20.0,
+          "x": 500.0,
           "y": 500.0,
           "w": 150.0,
           "h": 70.0,
@@ -808,7 +914,7 @@
         {
           "type": "shape",
           "id": "border",
-          "x": 180.0,
+          "x": 660.0,
           "y": 500.0,
           "w": 150.0,
           "h": 70.0,
@@ -838,8 +944,8 @@
         {
           "type": "shape",
           "id": "other",
-          "x": 340.0,
-          "y": 500.0,
+          "x": 20.0,
+          "y": 580.0,
           "w": 150.0,
           "h": 70.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
@@ -862,8 +968,8 @@
         {
           "type": "shape",
           "id": "mixed",
-          "x": 500.0,
-          "y": 500.0,
+          "x": 180.0,
+          "y": 580.0,
           "w": 150.0,
           "h": 70.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
@@ -898,8 +1004,8 @@
         {
           "type": "shape",
           "id": "beside",
-          "x": 660.0,
-          "y": 500.0,
+          "x": 340.0,
+          "y": 580.0,
           "w": 150.0,
           "h": 70.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
@@ -928,7 +1034,7 @@
           "type": "table",
           "id": "table",
           "x": 20.0,
-          "y": 560.0,
+          "y": 660.0,
           "columns": [120.0, 120.0],
           "rows": [100.0],
           "cells": [
@@ -989,7 +1095,7 @@
           "type": "shape",
           "id": "text",
           "x": 300.0,
-          "y": 560.0,
+          "y": 660.0,
           "w": 60.0,
           "h": 30.0,
           "label": {
@@ -1015,7 +1121,7 @@
         {
           "type": "connector",
           "id": "e1",
-          "points": [[400.0, 600.0], [560.0, 600.0]],
+          "points": [[400.0, 700.0], [560.0, 700.0]],
           "corner_radius": 10.0,
           "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
@@ -1023,7 +1129,7 @@
         {
           "type": "text",
           "x": 470.1,
-          "y": 586.8,
+          "y": 686.8,
           "label": {
             "paragraphs": [
               {
@@ -1046,7 +1152,7 @@
         {
           "type": "connector",
           "id": "e2",
-          "points": [[600.0, 600.0], [780.0, 600.0]],
+          "points": [[600.0, 700.0], [780.0, 700.0]],
           "corner_radius": 10.0,
           "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
@@ -1054,7 +1160,7 @@
         {
           "type": "text",
           "x": 680.1,
-          "y": 591.09,
+          "y": 691.09,
           "label": {
             "paragraphs": [
               {

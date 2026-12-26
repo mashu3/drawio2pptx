@@ -1,5 +1,6 @@
 /** Reads formulas in LaTeX. */
 import { lookup } from "../data/lookup";
+import { chemistryToLatex } from "./chemistry";
 import {
   APPLY, SYMBOLS, FormulaError, character, element, fence, row, scripts, setAlphabet, symbol, table, upright, words,
   writeMath, type MathNode,
@@ -26,6 +27,9 @@ const BOXES: Record<string, string> = {
   boxed: "box", fbox: "box", cancel: "updiagonalstrike", bcancel: "downdiagonalstrike",
   xcancel: "updiagonalstrike downdiagonalstrike",
 };
+const REPEATED_COLUMNS = /\*\{([0-9]{1,2})\}\{([^{}]*)\}/g;
+const COLUMN_SPACES = /[@!<>]\{[^{}]*\}/g;
+const COLUMN_WIDTHS = /[pmb]\{[^{}]*\}/g;
 const SIDES: Record<string, string> = { l: "left", c: "center", r: "right" };
 
 /** A part of a formula, before its scripts are added. */
@@ -266,6 +270,8 @@ class LatexParser {
         return atom(this.readEnvironment());
       case "substack":
         return atom(new LatexParser(this.readText(), false, this.parseColor).read());
+      case "ce":
+        return atom(new LatexParser(chemistryToLatex(this.readText()), false, this.parseColor).read());
       case "not": {
         const node = this.readArgument();
         if (node.tag !== "mo" && node.tag !== "mi") throw new FormulaError("\\not needs a symbol");
@@ -333,6 +339,24 @@ class LatexParser {
     return fence(opening, parts, this.readDelimiter(), separators);
   }
 
+  /** Read the format of the columns of an array. Returns attributes, and the lines to the left and right. */
+  private readColumns(): [attributes: Record<string, string>, edges: string[]] {
+    const text = this.readText()
+      .replace(REPEATED_COLUMNS, (_, count: string, columns: string) => columns.repeat(Number(count)))
+      .replace(COLUMN_SPACES, "").replace(COLUMN_WIDTHS, "l");
+    const sides: string[] = [];
+    const lines = new Set<number>();
+    for (const char of text) {
+      const side = lookup(SIDES, char);
+      if (side) sides.push(side);
+      else if (char === "|") lines.add(sides.length);
+    }
+    const attributes: Record<string, string> = { columnalign: sides.join(" ") };
+    const inner = sides.slice(1).map((_, index) => (lines.has(index + 1) ? "solid" : "none"));
+    if (inner.includes("solid")) attributes.columnlines = inner.join(" ");
+    return [attributes, [lines.has(0) ? "|" : "", sides.length && lines.has(sides.length) ? "|" : ""]];
+  }
+
   private readEnvironment(): MathNode {
     const readName = () => this.readText().replace(/\*+$/, "");
     const name = readName();
@@ -341,8 +365,9 @@ class LatexParser {
     const isAligned = ALIGNED.includes(name);
     const isCentered = CENTERED.includes(name);
     let attributes: Record<string, string> = {};
+    let edges = ["", ""];
     if (name === "array" || name === "subarray") {
-      attributes.columnalign = Array.from(this.readText()).flatMap((char) => lookup(SIDES, char) ?? []).join(" ");
+      [attributes, edges] = this.readColumns();
     } else if (name === "alignat" || name === "alignedat") {
       this.readText();
     } else if (matrix === undefined && !isAligned && !isCentered && !cases) {
@@ -378,6 +403,7 @@ class LatexParser {
     }
     const content = table(rows, attributes);
     if (cases) return fence(cases[0], [content], cases[1]);
+    if (edges[0] || edges[1]) return fence(edges[0], [content], edges[1]);
     return matrix ? fence(matrix[0], [content], matrix[1]) : content;
   }
 }

@@ -787,15 +787,59 @@
                         </m:groupChr>
                       </m:e>
                       <m:lim>
-                        <m:r>
-                          <a:rPr sz="900" b="0" i="1">
-                            <a:solidFill>
-                              <a:srgbClr val="000000"/>
-                            </a:solidFill>
-                            <a:latin typeface="Cambria Math"/>
-                          </a:rPr>
-                          <m:t>n</m:t>
-                        </m:r>
+                        <m:eqArr>
+                          <m:eqArrPr>
+                            <m:ctrlPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                            </m:ctrlPr>
+                          </m:eqArrPr>
+                          <m:e>
+                            <m:phant>
+                              <m:phantPr>
+                                <m:show m:val="0"/>
+                                <m:zeroWid m:val="1"/>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:phantPr>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>x</m:t>
+                                </m:r>
+                              </m:e>
+                            </m:phant>
+                          </m:e>
+                          <m:e>
+                            <m:r>
+                              <a:rPr sz="900" b="0" i="1">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t>n</m:t>
+                            </m:r>
+                          </m:e>
+                        </m:eqArr>
                       </m:lim>
                     </m:limLow>
                   </m:oMath>
@@ -3004,17 +3048,11 @@
                     <m:jc m:val="center"/>
                   </m:oMathParaPr>
                   <m:oMath>
-                    <m:m>
-                      <m:mPr>
-                        <m:plcHide m:val="1"/>
-                        <m:mcs>
-                          <m:mc>
-                            <m:mcPr>
-                              <m:count m:val="2"/>
-                              <m:mcJc m:val="center"/>
-                            </m:mcPr>
-                          </m:mc>
-                        </m:mcs>
+                    <m:d>
+                      <m:dPr>
+                        <m:begChr m:val=""/>
+                        <m:sepChr m:val="|"/>
+                        <m:endChr m:val=""/>
                         <m:ctrlPr>
                           <a:rPr sz="900" b="0" i="0">
                             <a:solidFill>
@@ -3023,56 +3061,252 @@
                             <a:latin typeface="Cambria Math"/>
                           </a:rPr>
                         </m:ctrlPr>
-                      </m:mPr>
-                      <m:mr>
-                        <m:e>
-                          <m:r>
-                            <a:rPr sz="900" b="0" i="1">
-                              <a:solidFill>
-                                <a:srgbClr val="000000"/>
-                              </a:solidFill>
-                              <a:latin typeface="Cambria Math"/>
-                            </a:rPr>
-                            <m:t>a</m:t>
-                          </m:r>
-                        </m:e>
-                        <m:e>
-                          <m:r>
-                            <a:rPr sz="900" b="0" i="1">
-                              <a:solidFill>
-                                <a:srgbClr val="000000"/>
-                              </a:solidFill>
-                              <a:latin typeface="Cambria Math"/>
-                            </a:rPr>
-                            <m:t>bbb</m:t>
-                          </m:r>
-                        </m:e>
-                      </m:mr>
-                      <m:mr>
-                        <m:e>
-                          <m:r>
-                            <a:rPr sz="900" b="0" i="1">
-                              <a:solidFill>
-                                <a:srgbClr val="000000"/>
-                              </a:solidFill>
-                              <a:latin typeface="Cambria Math"/>
-                            </a:rPr>
-                            <m:t>ccc</m:t>
-                          </m:r>
-                        </m:e>
-                        <m:e>
-                          <m:r>
-                            <a:rPr sz="900" b="0" i="1">
-                              <a:solidFill>
-                                <a:srgbClr val="000000"/>
-                              </a:solidFill>
-                              <a:latin typeface="Cambria Math"/>
-                            </a:rPr>
-                            <m:t>d</m:t>
-                          </m:r>
-                        </m:e>
-                      </m:mr>
-                    </m:m>
+                      </m:dPr>
+                      <m:e>
+                        <m:r>
+                          <m:rPr>
+                            <m:sty m:val="p"/>
+                          </m:rPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t> </m:t>
+                        </m:r>
+                        <m:eqArr>
+                          <m:eqArrPr>
+                            <m:ctrlPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                            </m:ctrlPr>
+                          </m:eqArrPr>
+                          <m:e>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t>&amp;</m:t>
+                            </m:r>
+                            <m:r>
+                              <a:rPr sz="900" b="0" i="1">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t>a</m:t>
+                            </m:r>
+                            <m:phant>
+                              <m:phantPr>
+                                <m:show m:val="0"/>
+                                <m:zeroWid m:val="1"/>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:phantPr>
+                              <m:e>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>bbb</m:t>
+                                </m:r>
+                              </m:e>
+                            </m:phant>
+                          </m:e>
+                          <m:e>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t>&amp;</m:t>
+                            </m:r>
+                            <m:r>
+                              <a:rPr sz="900" b="0" i="1">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t>ccc</m:t>
+                            </m:r>
+                            <m:phant>
+                              <m:phantPr>
+                                <m:show m:val="0"/>
+                                <m:zeroWid m:val="1"/>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:phantPr>
+                              <m:e>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>d</m:t>
+                                </m:r>
+                              </m:e>
+                            </m:phant>
+                          </m:e>
+                        </m:eqArr>
+                        <m:r>
+                          <m:rPr>
+                            <m:sty m:val="p"/>
+                          </m:rPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t> </m:t>
+                        </m:r>
+                      </m:e>
+                      <m:e>
+                        <m:r>
+                          <m:rPr>
+                            <m:sty m:val="p"/>
+                          </m:rPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t> </m:t>
+                        </m:r>
+                        <m:eqArr>
+                          <m:eqArrPr>
+                            <m:ctrlPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                            </m:ctrlPr>
+                          </m:eqArrPr>
+                          <m:e>
+                            <m:r>
+                              <a:rPr sz="900" b="0" i="1">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t>bbb</m:t>
+                            </m:r>
+                            <m:phant>
+                              <m:phantPr>
+                                <m:show m:val="0"/>
+                                <m:zeroWid m:val="1"/>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:phantPr>
+                              <m:e>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>a</m:t>
+                                </m:r>
+                              </m:e>
+                            </m:phant>
+                          </m:e>
+                          <m:e>
+                            <m:r>
+                              <a:rPr sz="900" b="0" i="1">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t>d</m:t>
+                            </m:r>
+                            <m:phant>
+                              <m:phantPr>
+                                <m:show m:val="0"/>
+                                <m:zeroWid m:val="1"/>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:phantPr>
+                              <m:e>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>ccc</m:t>
+                                </m:r>
+                              </m:e>
+                            </m:phant>
+                          </m:e>
+                        </m:eqArr>
+                        <m:r>
+                          <m:rPr>
+                            <m:sty m:val="p"/>
+                          </m:rPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                          <m:t> </m:t>
+                        </m:r>
+                      </m:e>
+                    </m:d>
                   </m:oMath>
                 </m:oMathPara>
               </a14:m>
@@ -8366,6 +8600,1748 @@
                   <a:latin typeface="Helvetica"/>
                 </a:rPr>
                 <a:t>$$\begin{rcases}a\end{rcases} \xcancel{x} \bcancel{y}$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="46" name="drawio2pptx:shape:v44"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="6286500" y="7048500"/>
+          <a:ext cx="1428750" cy="762000"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:limLow>
+                      <m:limLowPr>
+                        <m:ctrlPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:limLowPr>
+                      <m:e>
+                        <m:groupChr>
+                          <m:groupChrPr>
+                            <m:chr m:val="⏟"/>
+                            <m:pos m:val="bot"/>
+                            <m:vertJc m:val="top"/>
+                            <m:ctrlPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                            </m:ctrlPr>
+                          </m:groupChrPr>
+                          <m:e>
+                            <m:limLow>
+                              <m:limLowPr>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:limLowPr>
+                              <m:e>
+                                <m:groupChr>
+                                  <m:groupChrPr>
+                                    <m:chr m:val="⏟"/>
+                                    <m:pos m:val="bot"/>
+                                    <m:vertJc m:val="top"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:groupChrPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>x</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:groupChr>
+                              </m:e>
+                              <m:lim>
+                                <m:eqArr>
+                                  <m:eqArrPr>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:eqArrPr>
+                                  <m:e>
+                                    <m:phant>
+                                      <m:phantPr>
+                                        <m:show m:val="0"/>
+                                        <m:zeroWid m:val="1"/>
+                                        <m:ctrlPr>
+                                          <a:rPr sz="900" b="0" i="0">
+                                            <a:solidFill>
+                                              <a:srgbClr val="000000"/>
+                                            </a:solidFill>
+                                            <a:latin typeface="Cambria Math"/>
+                                          </a:rPr>
+                                        </m:ctrlPr>
+                                      </m:phantPr>
+                                      <m:e>
+                                        <m:r>
+                                          <m:rPr>
+                                            <m:sty m:val="p"/>
+                                          </m:rPr>
+                                          <a:rPr sz="900" b="0" i="0">
+                                            <a:solidFill>
+                                              <a:srgbClr val="000000"/>
+                                            </a:solidFill>
+                                            <a:latin typeface="Cambria Math"/>
+                                          </a:rPr>
+                                          <m:t>x</m:t>
+                                        </m:r>
+                                      </m:e>
+                                    </m:phant>
+                                  </m:e>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>a</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:eqArr>
+                              </m:lim>
+                            </m:limLow>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t>+</m:t>
+                            </m:r>
+                            <m:f>
+                              <m:fPr>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:fPr>
+                              <m:num>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>y</m:t>
+                                </m:r>
+                              </m:num>
+                              <m:den>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>b</m:t>
+                                </m:r>
+                              </m:den>
+                            </m:f>
+                          </m:e>
+                        </m:groupChr>
+                      </m:e>
+                      <m:lim>
+                        <m:eqArr>
+                          <m:eqArrPr>
+                            <m:ctrlPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                            </m:ctrlPr>
+                          </m:eqArrPr>
+                          <m:e>
+                            <m:phant>
+                              <m:phantPr>
+                                <m:show m:val="0"/>
+                                <m:zeroWid m:val="1"/>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:phantPr>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>x</m:t>
+                                </m:r>
+                              </m:e>
+                            </m:phant>
+                          </m:e>
+                          <m:e>
+                            <m:r>
+                              <m:rPr>
+                                <m:nor/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t>sum</m:t>
+                            </m:r>
+                          </m:e>
+                        </m:eqArr>
+                      </m:lim>
+                    </m:limLow>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$\underbrace{\underbrace{x}_{a}+\frac{y}{b}}_{\text{sum}}$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="47" name="drawio2pptx:shape:v45"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="190500" y="7905750"/>
+          <a:ext cx="1428750" cy="762000"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:d>
+                      <m:dPr>
+                        <m:begChr m:val="["/>
+                        <m:endChr m:val="]"/>
+                        <m:ctrlPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:dPr>
+                      <m:e>
+                        <m:d>
+                          <m:dPr>
+                            <m:begChr m:val=""/>
+                            <m:sepChr m:val="|"/>
+                            <m:endChr m:val=""/>
+                            <m:ctrlPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                            </m:ctrlPr>
+                          </m:dPr>
+                          <m:e>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                            <m:eqArr>
+                              <m:eqArrPr>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:eqArrPr>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>1&amp;&amp; 22</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>x</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>&amp;</m:t>
+                                </m:r>
+                              </m:e>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>33&amp;&amp; 4</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>yy</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>&amp;</m:t>
+                                </m:r>
+                              </m:e>
+                            </m:eqArr>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                          </m:e>
+                          <m:e>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                            <m:eqArr>
+                              <m:eqArrPr>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:eqArrPr>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>&amp;</m:t>
+                                </m:r>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>x</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <m:rPr>
+                                        <m:sty m:val="p"/>
+                                      </m:rPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>122</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>&amp;</m:t>
+                                </m:r>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>yy</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <m:rPr>
+                                        <m:sty m:val="p"/>
+                                      </m:rPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>334</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                            </m:eqArr>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                          </m:e>
+                        </m:d>
+                      </m:e>
+                    </m:d>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$\left[\begin{array}{rr|l}1&amp;22&amp;x\\33&amp;4&amp;yy\end{array}\right]$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="48" name="drawio2pptx:shape:v46"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1714500" y="7905750"/>
+          <a:ext cx="1428750" cy="762000"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:d>
+                      <m:dPr>
+                        <m:begChr m:val="|"/>
+                        <m:endChr m:val="|"/>
+                        <m:ctrlPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:dPr>
+                      <m:e>
+                        <m:d>
+                          <m:dPr>
+                            <m:begChr m:val=""/>
+                            <m:sepChr m:val="|"/>
+                            <m:endChr m:val=""/>
+                            <m:ctrlPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                            </m:ctrlPr>
+                          </m:dPr>
+                          <m:e>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                            <m:eqArr>
+                              <m:eqArrPr>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:eqArrPr>
+                              <m:e>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>a</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>b</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                              <m:e>
+                                <m:f>
+                                  <m:fPr>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:fPr>
+                                  <m:num>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>c</m:t>
+                                    </m:r>
+                                  </m:num>
+                                  <m:den>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>d</m:t>
+                                    </m:r>
+                                  </m:den>
+                                </m:f>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>d</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                            </m:eqArr>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                          </m:e>
+                          <m:e>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                            <m:eqArr>
+                              <m:eqArrPr>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:eqArrPr>
+                              <m:e>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>b</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>a</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                              <m:e>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>d</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:f>
+                                      <m:fPr>
+                                        <m:ctrlPr>
+                                          <a:rPr sz="900" b="0" i="0">
+                                            <a:solidFill>
+                                              <a:srgbClr val="000000"/>
+                                            </a:solidFill>
+                                            <a:latin typeface="Cambria Math"/>
+                                          </a:rPr>
+                                        </m:ctrlPr>
+                                      </m:fPr>
+                                      <m:num>
+                                        <m:r>
+                                          <a:rPr sz="900" b="0" i="1">
+                                            <a:solidFill>
+                                              <a:srgbClr val="000000"/>
+                                            </a:solidFill>
+                                            <a:latin typeface="Cambria Math"/>
+                                          </a:rPr>
+                                          <m:t>c</m:t>
+                                        </m:r>
+                                      </m:num>
+                                      <m:den>
+                                        <m:r>
+                                          <a:rPr sz="900" b="0" i="1">
+                                            <a:solidFill>
+                                              <a:srgbClr val="000000"/>
+                                            </a:solidFill>
+                                            <a:latin typeface="Cambria Math"/>
+                                          </a:rPr>
+                                          <m:t>d</m:t>
+                                        </m:r>
+                                      </m:den>
+                                    </m:f>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                            </m:eqArr>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                          </m:e>
+                        </m:d>
+                      </m:e>
+                    </m:d>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$\begin{array}{|c|c|}a&amp;b\\\frac{c}{d}&amp;d\end{array}$$</a:t>
+              </a:r>
+            </mc:Fallback>
+          </mc:AlternateContent>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="49" name="drawio2pptx:shape:v47"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="3238500" y="7905750"/>
+          <a:ext cx="1428750" cy="762000"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+            <mc:Choice Requires="a14">
+              <a14:m>
+                <m:oMathPara>
+                  <m:oMathParaPr>
+                    <m:jc m:val="center"/>
+                  </m:oMathParaPr>
+                  <m:oMath>
+                    <m:d>
+                      <m:dPr>
+                        <m:begChr m:val="|"/>
+                        <m:endChr m:val=""/>
+                        <m:ctrlPr>
+                          <a:rPr sz="900" b="0" i="0">
+                            <a:solidFill>
+                              <a:srgbClr val="000000"/>
+                            </a:solidFill>
+                            <a:latin typeface="Cambria Math"/>
+                          </a:rPr>
+                        </m:ctrlPr>
+                      </m:dPr>
+                      <m:e>
+                        <m:d>
+                          <m:dPr>
+                            <m:begChr m:val=""/>
+                            <m:sepChr m:val="|"/>
+                            <m:endChr m:val=""/>
+                            <m:ctrlPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                            </m:ctrlPr>
+                          </m:dPr>
+                          <m:e>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                            <m:eqArr>
+                              <m:eqArrPr>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:eqArrPr>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>&amp;</m:t>
+                                </m:r>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>aaa</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>bc</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>&amp;</m:t>
+                                </m:r>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>c</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>ddd</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>&amp;</m:t>
+                                </m:r>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>f</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <m:rPr>
+                                        <m:sty m:val="p"/>
+                                      </m:rPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>​</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                            </m:eqArr>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                          </m:e>
+                          <m:e>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                            <m:eqArr>
+                              <m:eqArrPr>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:eqArrPr>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>&amp;</m:t>
+                                </m:r>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>b</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>aaa</m:t>
+                                    </m:r>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>c</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>&amp;</m:t>
+                                </m:r>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>ddd</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>c</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>&amp;</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>f</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                            </m:eqArr>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                          </m:e>
+                          <m:e>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                            <m:eqArr>
+                              <m:eqArrPr>
+                                <m:ctrlPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                </m:ctrlPr>
+                              </m:eqArrPr>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>&amp;</m:t>
+                                </m:r>
+                                <m:r>
+                                  <a:rPr sz="900" b="0" i="1">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>c</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>aaa</m:t>
+                                    </m:r>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>b</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>&amp;</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>c</m:t>
+                                    </m:r>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>ddd</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                              <m:e>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t>&amp;</m:t>
+                                </m:r>
+                                <m:phant>
+                                  <m:phantPr>
+                                    <m:show m:val="0"/>
+                                    <m:zeroWid m:val="1"/>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:phantPr>
+                                  <m:e>
+                                    <m:r>
+                                      <a:rPr sz="900" b="0" i="1">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>f</m:t>
+                                    </m:r>
+                                  </m:e>
+                                </m:phant>
+                              </m:e>
+                            </m:eqArr>
+                            <m:r>
+                              <m:rPr>
+                                <m:sty m:val="p"/>
+                              </m:rPr>
+                              <a:rPr sz="900" b="0" i="0">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:latin typeface="Cambria Math"/>
+                              </a:rPr>
+                              <m:t> </m:t>
+                            </m:r>
+                          </m:e>
+                        </m:d>
+                      </m:e>
+                    </m:d>
+                  </m:oMath>
+                </m:oMathPara>
+              </a14:m>
+            </mc:Choice>
+            <mc:Fallback>
+              <a:r>
+                <a:rPr sz="900" b="0" i="0" u="none">
+                  <a:solidFill>
+                    <a:srgbClr val="000000"/>
+                  </a:solidFill>
+                  <a:latin typeface="Helvetica"/>
+                </a:rPr>
+                <a:t>$$\begin{array}{|*{2}{l|}@{}p{2cm}}aaa&amp;b&amp;c\\c&amp;ddd\\f\end{array}$$</a:t>
               </a:r>
             </mc:Fallback>
           </mc:AlternateContent>

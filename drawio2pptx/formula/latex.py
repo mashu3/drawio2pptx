@@ -4,8 +4,9 @@ Reads formulas in LaTeX.
 import re
 import unicodedata
 from dataclasses import dataclass
-from typing import Callable, List, Optional
+from typing import Callable, Dict, List, Optional, Tuple
 
+from .chemistry import chemistry_to_latex
 from .mathml import (
     APPLY, SYMBOLS, FormulaError, Math, character, element, fence, row, scripts, set_alphabet, symbol,
     table, upright, words, write_math,
@@ -27,6 +28,10 @@ _CENTERED = {"gather", "gathered", "multline", "equation", "displaymath", "math"
 _CASES = {"cases": ("{", ""), "dcases": ("{", ""), "rcases": ("", "}")}
 _FRACTIONS = {"frac", "dfrac", "tfrac", "cfrac"}
 _BINOMIALS = {"binom", "dbinom", "tbinom"}
+_SIDES = {"l": "left", "c": "center", "r": "right"}
+_REPEATED_COLUMNS = re.compile(r"\*\{([0-9]{1,2})\}\{([^{}]*)\}")
+_COLUMN_SPACES = re.compile(r"[@!<>]\{[^{}]*\}")
+_COLUMN_WIDTHS = re.compile(r"[pmb]\{[^{}]*\}")
 _BOXES = {
     "boxed": "box", "fbox": "box", "cancel": "updiagonalstrike", "bcancel": "downdiagonalstrike",
     "xcancel": "updiagonalstrike downdiagonalstrike",
@@ -243,6 +248,8 @@ class _LatexParser:
             return _Atom(self.read_environment())
         if name == "substack":
             return _Atom(_LatexParser(self.read_text(), False, self.parse_color).read())
+        if name == "ce":
+            return _Atom(_LatexParser(chemistry_to_latex(self.read_text()), False, self.parse_color).read())
         if name == "not":
             node = self.read_argument()
             if node.tag not in ("mo", "mi"):
@@ -299,13 +306,30 @@ class _LatexParser:
             parts.append(row(self.read_until("\\middle", "\\right")))
         return fence(opening, parts, self.read_delimiter(), separators)
 
+    def read_columns(self) -> Tuple[Dict[str, str], Tuple[str, str]]:
+        """Read the format of the columns of an array. Returns attributes, and the lines to the left and right."""
+        text = _REPEATED_COLUMNS.sub(lambda match: match.group(2) * int(match.group(1)), self.read_text())
+        text = _COLUMN_WIDTHS.sub("l", _COLUMN_SPACES.sub("", text))
+        sides: List[str] = []
+        lines = set()
+        for char in text:
+            if char in _SIDES:
+                sides.append(_SIDES[char])
+            elif char == "|":
+                lines.add(len(sides))
+        attributes = {"columnalign": " ".join(sides)}
+        inner = ["solid" if index in lines else "none" for index in range(1, len(sides))]
+        if "solid" in inner:
+            attributes["columnlines"] = " ".join(inner)
+        return attributes, ("|" if 0 in lines else "", "|" if sides and len(sides) in lines else "")
+
     def read_environment(self) -> Math:
         name = self.read_text().rstrip("*")
         matrix = _DATA["matrices"].get(name)
         attributes = {}
+        edges = ("", "")
         if name in ("array", "subarray"):
-            sides = {"l": "left", "c": "center", "r": "right"}
-            attributes["columnalign"] = " ".join(sides[char] for char in self.read_text() if char in sides)
+            attributes, edges = self.read_columns()
         elif name in ("alignat", "alignedat"):
             self.read_text()
         elif matrix is None and name not in _ALIGNED | _CENTERED | set(_CASES):
@@ -340,6 +364,8 @@ class _LatexParser:
         if name in _CASES:
             opening, closing = _CASES[name]
             return fence(opening, [content], closing)
+        if any(edges):
+            return fence(edges[0], [content], edges[1])
         return fence(matrix[0], [content], matrix[1]) if matrix else content
 
 

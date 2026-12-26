@@ -9,6 +9,7 @@ from pptx.enum.text import PP_ALIGN
 from pptx.util import Pt
 
 from ..config import ConversionConfig
+from ..formula.mathml import is_block
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY, replace_font
 from ..geom.units import px_to_emu, scale_font_size_for_pptx
 from ..model.intermediate import Label, TextParagraph, TextRun
@@ -81,8 +82,13 @@ def write_paragraphs(text_frame, label: Label, config: ConversionConfig) -> None
                 list_start = data.bullet_number
             _set_bullet(paragraph, data, list_start)
         previous = data
+        margin = 0.0
+        has_block = any(is_block(run.formula) for run in data.runs)
+        if has_block and data.align in ("center", "right") and not data.bullet_style:
+            # PowerPoint for Mac puts such formulas too far to the left if the paragraph is indented
+            margin = int(paragraph._p.get_or_add_pPr().attrib.pop("marL", 0)) / px_to_emu(1)
         for run_data in data.runs:
-            _add_run(paragraph, run_data, data.align, label, config)
+            _add_run(paragraph, run_data, data.align, label, config, margin)
 
 
 def _add_rule(paragraph, data: TextParagraph, label: Label) -> None:
@@ -110,7 +116,9 @@ def _set_bullet(paragraph, data: TextParagraph, start: int) -> None:
         ET.SubElement(properties, a("buChar"), char=_BULLETS[data.bullet_style])
 
 
-def _add_run(paragraph, data: TextRun, align: str, label: Label, config: ConversionConfig) -> None:
+def _add_run(
+    paragraph, data: TextRun, align: str, label: Label, config: ConversionConfig, margin: float = 0.0,
+) -> None:
     run = paragraph.add_run()
     run.text = data.text
     font, family = run.font, data.font_family or DRAWIO_DEFAULT_FONT_FAMILY
@@ -142,4 +150,6 @@ def _add_run(paragraph, data: TextRun, align: str, label: Label, config: Convers
     if data.link and is_web_link(data.link):
         run.hyperlink.address = data.link
     if data.formula:
-        write_formula(run._r, data.formula, align)
+        # Space on one side moves what is in the center by half of it
+        space = margin / (data.font_size or _DEFAULT_FONT_SIZE) if align == "center" else 0.0
+        write_formula(run._r, data.formula, align, space)

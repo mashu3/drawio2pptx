@@ -121,3 +121,8 @@ export function readMath(text: string): MathNode {
   };
   return convert(parseXml(text)!);
 }
+
+/** Whether this is a formula that has a line of its own. */
+export function isBlock(formula: string | null): boolean {
+  return formula?.startsWith('<math display="block"') ?? false;
+}

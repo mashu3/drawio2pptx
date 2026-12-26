@@ -427,7 +427,7 @@
                   {
                     "text": "$$\\begin{array}{l|c}a&bbb\\\\ccc&d\\end{array}$$",
                     "font_family": "Helvetica",
-                    "formula": "<math display=\"block\"><mtable columnalign=\"left center\"><mtr><mtd><mi>a</mi></mtd><mtd><mrow><mi>b</mi><mi>b</mi><mi>b</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>c</mi><mi>c</mi><mi>c</mi></mrow></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math>"
+                    "formula": "<math display=\"block\"><mtable columnalign=\"left center\" columnlines=\"solid\"><mtr><mtd><mi>a</mi></mtd><mtd><mrow><mi>b</mi><mi>b</mi><mi>b</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>c</mi><mi>c</mi><mi>c</mi></mrow></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math>"
                   }
                 ]
               }
@@ -1126,6 +1126,110 @@
             "w": 150.0,
             "h": 80.0,
             "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v44",
+          "x": 660.0,
+          "y": 740.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\underbrace{\\underbrace{x}_{a}+\\frac{y}{b}}_{\\text{sum}}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><munder><munder accentunder=\"true\"><mrow><munder><munder accentunder=\"true\"><mi>x</mi><mo>⏟</mo></munder><mi>a</mi></munder><mo>+</mo><mfrac><mi>y</mi><mi>b</mi></mfrac></mrow><mo>⏟</mo></munder><mtext>sum</mtext></munder></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v45",
+          "x": 20.0,
+          "y": 830.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\left[\\begin{array}{rr|l}1&22&x\\\\33&4&yy\\end{array}\\right]$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mo fence=\"true\">[</mo><mtable columnalign=\"right right left\" columnlines=\"none solid\"><mtr><mtd><mn>1</mn></mtd><mtd><mn>22</mn></mtd><mtd><mi>x</mi></mtd></mtr><mtr><mtd><mn>33</mn></mtd><mtd><mn>4</mn></mtd><mtd><mrow><mi>y</mi><mi>y</mi></mrow></mtd></mtr></mtable><mo fence=\"true\">]</mo></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v46",
+          "x": 180.0,
+          "y": 830.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\begin{array}{|c|c|}a&b\\\\\\frac{c}{d}&d\\end{array}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mo fence=\"true\">|</mo><mtable columnalign=\"center center\" columnlines=\"solid\"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mfrac><mi>c</mi><mi>d</mi></mfrac></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo fence=\"true\">|</mo></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v47",
+          "x": 340.0,
+          "y": 830.0,
+          "w": 150.0,
+          "h": 80.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\begin{array}{|*{2}{l|}@{}p{2cm}}aaa&b&c\\\\c&ddd\\\\f\\end{array}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mo fence=\"true\">|</mo><mtable columnalign=\"left left left\" columnlines=\"solid solid\"><mtr><mtd><mrow><mi>a</mi><mi>a</mi><mi>a</mi></mrow></mtd><mtd><mi>b</mi></mtd><mtd><mi>c</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mrow><mi>d</mi><mi>d</mi><mi>d</mi></mrow></mtd></mtr><mtr><mtd><mi>f</mi></mtd></mtr></mtable><mo fence=\"true\"/></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
           }
         }
       ]

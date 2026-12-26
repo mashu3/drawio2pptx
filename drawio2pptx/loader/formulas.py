@@ -11,7 +11,7 @@ from typing import Callable, List, Optional
 
 from ..formula.asciimath import asciimath_to_mathml
 from ..formula.latex import latex_to_mathml
-from ..formula.mathml import FormulaError
+from ..formula.mathml import FormulaError, is_block
 from ..logger import ConversionLogger
 from ..model.intermediate import TextParagraph, TextRun
 
@@ -56,8 +56,8 @@ def _convert(source: str, parse_color: ColorParser) -> str:
     """Convert a formula with what is around it, such as $$, to MathML."""
     if source.startswith("`"):
         return asciimath_to_mathml(source[1:-1], parse_color)
-    is_block = not source.startswith("\\(")
-    return latex_to_mathml(source if source.startswith("\\begin") else source[2:-2], is_block, parse_color)
+    content = source if source.startswith("\\begin") else source[2:-2]
+    return latex_to_mathml(content, not source.startswith("\\("), parse_color)
 
 
 def _mark(source: str) -> str:
@@ -127,16 +127,11 @@ def _split_run(run: TextRun, parse_color: ColorParser) -> List[TextRun]:
     return runs
 
 
-def is_block(run: TextRun) -> bool:
-    """Whether a run is a formula that has a line of its own."""
-    return run.formula is not None and run.formula.startswith('<math display="block"')
-
-
 def _split_paragraph(paragraph: TextParagraph) -> List[TextParagraph]:
     """Give formulas a line of their own where they need it."""
     lines: List[List[TextRun]] = [[]]
     for run in paragraph.runs:
-        if is_block(run):
+        if is_block(run.formula):
             lines += [[run], []]
         else:
             lines[-1].append(run)
@@ -161,7 +156,8 @@ def read_formulas(paragraphs: List[TextParagraph], parse_color: ColorParser) -> 
         result += _split_paragraph(replace(paragraph, runs=runs))
     # Formulas with a line of their own have some space around them. PowerPoint ignores the one before them.
     margins = [
-        (line.runs[0].font_size or 12.0) * 0.75 if line.runs and is_block(line.runs[0]) else 0.0 for line in result
+        (line.runs[0].font_size or 12.0) * 0.75 if line.runs and is_block(line.runs[0].formula) else 0.0
+        for line in result
     ]
     for index, line in enumerate(result[:-1]):
         margin = max(margins[index:index + 2])

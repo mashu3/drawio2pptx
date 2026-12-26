@@ -3198,15 +3198,59 @@
                       </m:groupChr>
                     </m:e>
                     <m:lim>
-                      <m:r>
-                        <a:rPr sz="900" b="0" i="1">
-                          <a:solidFill>
-                            <a:srgbClr val="000000"/>
-                          </a:solidFill>
-                          <a:latin typeface="Cambria Math"/>
-                        </a:rPr>
-                        <m:t>n</m:t>
-                      </m:r>
+                      <m:eqArr>
+                        <m:eqArrPr>
+                          <m:ctrlPr>
+                            <a:rPr sz="900" b="0" i="0">
+                              <a:solidFill>
+                                <a:srgbClr val="000000"/>
+                              </a:solidFill>
+                              <a:latin typeface="Cambria Math"/>
+                            </a:rPr>
+                          </m:ctrlPr>
+                        </m:eqArrPr>
+                        <m:e>
+                          <m:phant>
+                            <m:phantPr>
+                              <m:show m:val="0"/>
+                              <m:zeroWid m:val="1"/>
+                              <m:ctrlPr>
+                                <a:rPr sz="900" b="0" i="0">
+                                  <a:solidFill>
+                                    <a:srgbClr val="000000"/>
+                                  </a:solidFill>
+                                  <a:latin typeface="Cambria Math"/>
+                                </a:rPr>
+                              </m:ctrlPr>
+                            </m:phantPr>
+                            <m:e>
+                              <m:r>
+                                <m:rPr>
+                                  <m:sty m:val="p"/>
+                                </m:rPr>
+                                <a:rPr sz="900" b="0" i="0">
+                                  <a:solidFill>
+                                    <a:srgbClr val="000000"/>
+                                  </a:solidFill>
+                                  <a:latin typeface="Cambria Math"/>
+                                </a:rPr>
+                                <m:t>x</m:t>
+                              </m:r>
+                            </m:e>
+                          </m:phant>
+                        </m:e>
+                        <m:e>
+                          <m:r>
+                            <a:rPr sz="900" b="0" i="1">
+                              <a:solidFill>
+                                <a:srgbClr val="000000"/>
+                              </a:solidFill>
+                              <a:latin typeface="Cambria Math"/>
+                            </a:rPr>
+                            <m:t>n</m:t>
+                          </m:r>
+                        </m:e>
+                      </m:eqArr>
                     </m:lim>
                   </m:limLow>
                 </m:oMath>

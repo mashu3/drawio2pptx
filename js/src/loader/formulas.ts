@@ -8,6 +8,7 @@ import { lookup } from "../data/lookup";
 import { unescapeHtml } from "../dom";
 import { asciimathToMathml } from "../formula/asciimath";
 import { latexToMathml } from "../formula/latex";
+import { isBlock } from "../formula/mathml";
 import type { ConversionLogger } from "../logger";
 import { create, TextParagraph, TextRun } from "../model/model";
 import { parseColor } from "./color";
@@ -117,17 +118,12 @@ function splitRun(run: TextRun): TextRun[] {
   });
 }
 
-/** Whether a run is a formula that has a line of its own. */
-function isBlock(run: TextRun | undefined): boolean {
-  return run?.formula?.startsWith('<math display="block"') ?? false;
-}
-
 /** Give formulas a line of their own where they need it. */
 function splitParagraph(paragraph: TextParagraph): TextParagraph[] {
-  if (!paragraph.runs.some(isBlock)) return [paragraph];
+  if (!paragraph.runs.some(({ formula }) => isBlock(formula))) return [paragraph];
   let lines: TextRun[][] = [[]];
   for (const run of paragraph.runs) {
-    if (isBlock(run)) lines.push([run], []);
+    if (isBlock(run.formula)) lines.push([run], []);
     else lines.at(-1)!.push(run);
   }
   lines = lines.filter((runs) => runs.some((run) => run.text.trim()));
@@ -144,7 +140,7 @@ export function readFormulas(paragraphs: TextParagraph[]): TextParagraph[] {
   const result = paragraphs.flatMap((paragraph) =>
     splitParagraph(create(TextParagraph, { ...paragraph, runs: paragraph.runs.flatMap(splitRun) })));
   // Formulas with a line of their own have some space around them. PowerPoint ignores the one before them.
-  const margins = result.map(({ runs: [run] }) => (isBlock(run) ? (run.font_size || 12) * 0.75 : 0));
+  const margins = result.map(({ runs: [run] }) => (run && isBlock(run.formula) ? (run.font_size || 12) * 0.75 : 0));
   for (const [index, line] of result.slice(0, -1).entries()) {
     const margin = Math.max(margins[index], margins[index + 1]);
     if (margin) line.space_after_pt = (line.space_after_pt ?? 0) + margin;

@@ -60,6 +60,11 @@ function align(cells: MathNode[][], sides: string[], hasGaps: boolean): MathNode
   });
 }
 
+/** Something invisible without a width, which is as high as the given nodes. */
+function makeStrut(nodes: MathNode[]): MathNode {
+  return element("strut", nodes);
+}
+
 type Part = [name: string, nodes: MathNode[]];
 
 class FormulaWriter {
@@ -228,6 +233,8 @@ class FormulaWriter {
         return [this.writeTable(node)];
       case "menclose":
         return [this.writeBox(node)];
+      case "strut":
+        return [this.structure("phant", [value("m:show", 0), value("m:zeroWid", 1)], ["e", children])];
       case "mphantom":
         return [this.structure("phant", [value("m:show", 0)], ["e", children])];
     }
@@ -246,7 +253,7 @@ class FormulaWriter {
   /** Write something with marks or other things above or below. */
   private writeLimits({ tag, attributes, children: [base, ...marks] }: MathNode): XmlNode {
     if (attributes.accent || attributes.accentunder) return this.writeMark(base, marks[0].text, tag === "mover");
-    const lower = tag === "mover" ? null : marks[0];
+    let lower = tag === "mover" ? null : marks[0];
     const upper = tag === "munder" ? null : marks[marks.length - 1];
     let result: XmlNode | null = null;
     if (base.attributes.stretchy) {
@@ -257,6 +264,11 @@ class FormulaWriter {
       result = this.structure("limUpp", [], ["e", [base]], ["lim", [upper]]);
     }
     if (!lower) return result!;
+    if (base.attributes.accentunder && has(WIDE_MARKS, base.children[1].text)) {
+      // PowerPoint for Mac draws braces lower than it thinks, so an invisible line keeps the text below them
+      const lines = [makeStrut([symbol("mo", "x")]), lower];
+      lower = element("mtable", lines.map((line) => element("mtr", [element("mtd", [line])])));
+    }
     return el(
       "m:limLow", {}, this.writeProperties("limLow", []),
       el("m:e", {}, ...(result ? [result] : this.writePart([base]))),
@@ -287,11 +299,32 @@ class FormulaWriter {
     return this.structure("borderBox", properties, ["e", children]);
   }
 
+  /**
+   * Write a table with vertical lines as tables next to each other. In each of them, rows are as high as in all.
+   */
+  private writeTableWithLines(rows: MathNode[][][], sides: string[], lines: number[]): XmlNode {
+    const gap = element("mspace", [], { width: "0.25em" });
+    const ends = [...lines, sides.length];
+    const parts = ends.map((end, part): Part => {
+      const start = part ? ends[part - 1] : 0;
+      const table = element("mtable", rows.map((cells) => {
+        const line = Array.from({ length: end - start }, (_, index) => element("mtd", [...cells[start + index] ?? []]));
+        line[line.length - 1].children.push(makeStrut([...cells.slice(0, start), ...cells.slice(end)].flat()));
+        return element("mtr", line);
+      }), { columnalign: sides.slice(start, end).join(" ") });
+      return ["e", [gap, table, gap]];
+    });
+    return this.structure("d", [value("m:begChr", ""), value("m:sepChr", "|"), value("m:endChr", "")], ...parts);
+  }
+
   private writeTable({ attributes, children }: MathNode): XmlNode {
     const rows = children.map((line) => line.children.map((cell) => cell.children));
     const count = Math.max(...rows.map((cells) => cells.length));
     const given = (attributes.columnalign || "center").split(" ");
     const sides = [...given, ...Array<string>(Math.max(count - given.length, 0)).fill(given[given.length - 1])];
+    const lines = (attributes.columnlines ?? "").split(" ")
+      .flatMap((line, index) => (line === "solid" && index + 1 < count ? [index + 1] : []));
+    if (attributes.columnlines) return this.writeTableWithLines(rows, sides, lines);
     if (count === 1 && sides[0] === "center") {
       return this.structure("eqArr", [], ...rows.map(([cell]): Part => ["e", cell]));
     }
@@ -314,13 +347,15 @@ class FormulaWriter {
  * Turn a run into a formula in MathML. Programs that cannot show it keep the run, which has its source.
  *
  * The formula gets the size and color of the run. "align" is for formulas with a line of their own.
+ * "margin" is space before the formula, relative to the font size.
  */
-export function writeFormula(run: XmlNode, formula: string, align: string): XmlNode {
+export function writeFormula(run: XmlNode, formula: string, align: string, margin = 0): XmlNode {
   const [{ attributes: { sz }, children }] = run.children as XmlNode[];
   const formats = ["a:solidFill", "a:effectLst", "a:highlight"];
   const kept = (children as XmlNode[]).filter(({ name }) => formats.includes(name));
   const format = el("a:rPr", { sz }, ...kept, el("a:latin", { typeface: "Cambria Math" }));
   const math = readMath(formula);
+  if (margin) math.children.unshift(element("mspace", [], { width: `${margin}em` }));
   let content = el("m:oMath", {}, ...new FormulaWriter(format).writeRow(math.children));
   if (math.attributes.display === "block") {
     const side = align === "left" || align === "right" ? align : "center";
