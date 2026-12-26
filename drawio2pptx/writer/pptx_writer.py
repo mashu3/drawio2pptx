@@ -64,6 +64,8 @@ class PPTXWriter:
             Tuple of (Presentation, blank layout)
         """
         presentation = Presentation()
+        # The template of python-pptx has the name of its author, and dates of its own
+        del presentation.core_properties._element[:]
         if page_size and page_size[0] and page_size[1]:
             if max(page_size) > MAX_SLIDE_SIZE_PX and self.logger:
                 self.logger.warning("The diagram is larger than the largest slide of PowerPoint, so part of it is cut off")

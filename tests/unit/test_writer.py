@@ -3,6 +3,8 @@ Unit tests for pptx_writer: create_presentation, add_slide with Shape/Connector/
 """
 from __future__ import annotations
 
+from pptx import Presentation
+
 from drawio2pptx.writer import PPTXWriter
 from drawio2pptx.model.intermediate import (
     ShapeElement,
@@ -35,6 +37,14 @@ def test_create_presentation_zero_page_size() -> None:
     writer = PPTXWriter()
     prs, layout = writer.create_presentation((0.0, 0.0))
     assert prs is not None
+
+
+def test_file_does_not_name_the_author_of_the_template(tmp_path) -> None:
+    prs, _ = PPTXWriter().create_presentation(None)
+    prs.save(tmp_path / "test.pptx")
+    properties = Presentation(tmp_path / "test.pptx").core_properties
+    assert (properties.author, properties.last_modified_by, properties.comments) == ("", "", "")
+    assert properties.created is None and properties.modified is None
 
 
 def test_add_slide_shape_element() -> None:
