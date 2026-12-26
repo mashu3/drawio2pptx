@@ -1,7 +1,8 @@
-/** Reads .drawio and .xml files and returns their pages as XML. */
+/** Reads draw.io files and returns their pages as XML. */
 import { attribute, findAll, findChildren, findFirst, parseXml, unescapeHtml } from "../dom";
 import type { ConversionLogger } from "../logger";
 import { decodeBase64, inflate } from "../stencil/library";
+import { readRoot } from "./files";
 import { fillInPlaceholders } from "./placeholders";
 
 /**
@@ -98,8 +99,7 @@ function readVariables(root: Element): [string, string][] {
  * They get the id and name of their diagram as "diagramId" and "diagramName".
  */
 export async function readPages(content: string, logger: ConversionLogger): Promise<Element[]> {
-  const root = parseXml(content);
-  if (!root) throw new Error("The file is not a draw.io diagram: it is no valid XML");
+  const root = readRoot(content);
   const pages: Element[] = [];
   for (const diagram of findAll(root, "diagram")) {
     let page = findFirst(diagram, "mxGraphModel");

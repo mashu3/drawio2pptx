@@ -1,7 +1,7 @@
 /** Tests of the whole conversion, from the content of a draw.io file to a .pptx file. */
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
-import { inflateRawSync } from "node:zlib";
+import { deflateRawSync, deflateSync, inflateRawSync } from "node:zlib";
 import { openPage, readText } from "./browser.js";
 
 let page;
@@ -109,4 +109,47 @@ test("files without a diagram are refused", async () => {
     return names;
   }, ["<mxfile/>", "no XML"]);
   assert.deepEqual(errors, ["NoDiagramError", "Error"]);
+});
+
+test("diagrams are found inside of images, pages and documents", async () => {
+  const source = file(diagram(box("Größe + 1%")));
+  const encoded = encodeURIComponent(source);
+  const chunk = (kind, content) => {
+    const size = Buffer.alloc(4);
+    size.writeUInt32BE(content.length);
+    return Buffer.concat([size, Buffer.from(kind), content, Buffer.alloc(4)]); // without a checksum
+  };
+  const png = (kind, ...content) => Buffer.concat([
+    Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), chunk("IHDR", Buffer.alloc(13)),
+    chunk(kind, Buffer.concat(content.map((part) => Buffer.from(part)))), chunk("IEND", Buffer.alloc(0)),
+  ]);
+  const pdf = (content) => Buffer.concat([
+    Buffer.from("%PDF-1.7\nstream\nnot zlib\nendstream\nstream\r\n"), deflateSync(content), Buffer.from("\r\nendstream"),
+  ]);
+  const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+  const svg = (content) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" content="${content}"/>`);
+  const digits = Buffer.from(encoded, "utf16le").swap16().toString("hex");
+  const files = {
+    "png-text": png("tEXt", "mxfile\0", encoded),
+    "png-compressed": png("zTXt", "mxfile\0\0", deflateSync(encoded.replaceAll("%20", "+"))),
+    "png-raw-deflate": png("zTXt", "mxGraphModel\0\0", deflateRawSync(encoded)),
+    svg: svg(escape(source)),
+    "svg-encoded": svg(encoded),
+    "svg-base64": svg(Buffer.from(encoded).toString("base64")),
+    html: Buffer.from(`<!DOCTYPE html><br><div class="mxgraph" data-mxgraph="${escape(JSON.stringify({ xml: source }))}"></div>`),
+    "pdf-attachment": pdf(source),
+    "pdf-subject": pdf(`<</Subject <FEFF${digits}>>>`),
+    "pdf-plain-subject": Buffer.from(`%PDF-1.4\n<</Subject (${encoded.replace("Gr", "\\\nGr")})>>`),
+  };
+  for (const [name, data] of Object.entries(files)) {
+    const text = await page.evaluate(async (content) => {
+      const { pptx } = await drawio2pptx.convert(Uint8Array.from(content).buffer);
+      return Array.from(new Uint8Array(await pptx.arrayBuffer()), (byte) => String.fromCharCode(byte)).join("");
+    }, [...data]);
+    assert.match(readZip(Buffer.from(text, "latin1")).get("ppt/slides/slide1.xml").toString(), /Größe \+ 1%/, name);
+  }
+  const error = await page.evaluate(
+    (content) => drawio2pptx.convert(Uint8Array.from(content).buffer).catch(({ name }) => name), [...png("tEXt", "Comment\0a")],
+  );
+  assert.equal(error, "NoDiagramError");
 });

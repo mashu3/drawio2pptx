@@ -1,6 +1,7 @@
 /** Converts a draw.io file to a PowerPoint file. */
 import { defaultConfig, type ConversionConfig } from "./config";
 import { loadPages } from "./loader/drawio_loader";
+import { readText } from "./loader/files";
 import { ConversionLogger } from "./logger";
 import { createPackage } from "./writer/package";
 import { writePages } from "./writer/pptx_writer";
@@ -19,21 +20,14 @@ export interface ConversionResult {
 
 async function readSource(source: string | Blob | ArrayBuffer): Promise<string> {
   if (typeof source === "string") return source.replace(/^\ufeff/, "");
-  const content = new Uint8Array(source instanceof Blob ? await source.arrayBuffer() : source);
-  let encoding = "utf-8";
-  if (content[0] === 0xff && content[1] === 0xfe) encoding = "utf-16le";
-  else if (content[0] === 0xfe && content[1] === 0xff) encoding = "utf-16be";
-  else {
-    const start = new TextDecoder("latin1").decode(content.subarray(0, 200));
-    encoding = /^[^<]*<\?xml[^>]*\sencoding\s*=\s*["']([\w-]+)["']/.exec(start)?.[1] ?? encoding;
-  }
-  return new TextDecoder(encoding).decode(content);
+  return readText(new Uint8Array(source instanceof Blob ? await source.arrayBuffer() : source));
 }
 
 /**
  * Convert a draw.io file to a PowerPoint file.
  *
- * The source is the content of a .drawio or .xml file. Throws a NoDiagramError if it has no diagram.
+ * The source is the content of a .drawio or .xml file, or of a PNG, SVG, HTML or PDF file that
+ * contains a copy of its diagram. Throws a NoDiagramError if it has no diagram.
  */
 export async function convert(
   source: string | Blob | ArrayBuffer, options: Partial<ConversionConfig> = {},

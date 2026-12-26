@@ -393,7 +393,7 @@
   </div>
 
   <label class="drop-zone">
-    <input type="file" id="fileInput" accept=".drawio,.xml">
+    <input type="file" id="fileInput" accept=".drawio,.xml,.png,.svg,.html,.pdf">
     <span class="button">Choose a .drawio file</span>
     <span>or drop it anywhere on this page</span>
   </label>
@@ -495,7 +495,7 @@ const { pptx } = await drawio2pptx.convert(file);</code></pre>
       const count = warnings.length;
       const differences = ` ${count} thing${count === 1 ? '' : 's'} could not be drawn as in draw.io:`;
       showResult(`${file.name} was converted.${count ? differences : ''}`, warnings);
-      offer(download, pptx, file.name.replace(/(\.drawio)?(\.xml)?$/i, '') + '.pptx');
+      offer(download, pptx, file.name.replace(/(\.drawio)?(\.(xml|png|svg|html|pdf))?$/i, '') + '.pptx');
     } catch (error) {
       if (current === latestFile) showResult(`${file.name} could not be converted. ${error.message}`);
     }

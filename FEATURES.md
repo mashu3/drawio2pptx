@@ -26,7 +26,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Collapsed containers | ✅ | ✅ | Connectors to their contents end at the container | [collapsed-containers](spec/cases/collapsed-containers) |
 | Page background | 🔶 | 🔶 | Colors and images. Pages used as a background are left out, with a warning | [page-background](spec/cases/page-background) |
 | Names of pages | 🔶 | 🔶 | As the name of the slide, which macros can use. Slides have no title | [page-names-and-links](spec/cases/page-names-and-links) |
-| Diagrams inside PNG, SVG, HTML and PDF files | ❌ | ❌ | Export them as `.drawio` first |  |
+| Diagrams inside PNG, SVG, HTML and PDF files | ✅ | ✅ | Of exports that include a copy of the diagram | [test_files.py](tests/unit/test_files.py), [converter.test.js](js/tests/converter.test.js) |
 
 ## Colors, fills and lines
 

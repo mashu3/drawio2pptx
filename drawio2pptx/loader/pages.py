@@ -1,5 +1,5 @@
 """
-Reads .drawio and .xml files and returns their pages as XML.
+Reads draw.io files and returns their pages as XML.
 """
 import base64
 import html as html_module
@@ -12,6 +12,7 @@ from urllib.parse import unquote
 from lxml import etree as ET
 
 from ..logger import ConversionLogger
+from .files import read_root
 from .placeholders import fill_in_placeholders
 
 
@@ -115,8 +116,7 @@ def read_pages(path: Path, logger: Optional[ConversionLogger] = None) -> List[ET
         List of mxGraphModel elements (corresponding to each diagram), empty if the file has none.
         They get the id and name of their diagram as "diagramId" and "diagramName".
     """
-    tree = ET.parse(path)
-    root = tree.getroot()
+    root = read_root(path.read_bytes())
 
     diagrams = []
     # Process <diagram> elements

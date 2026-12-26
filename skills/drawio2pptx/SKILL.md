@@ -1,6 +1,6 @@
 ---
 name: drawio2pptx
-description: Converts draw.io (diagrams.net) diagrams to PowerPoint presentations with editable native shapes. Use it when the user wants a .drawio file, or an .xml file from draw.io, as a .pptx file or as PowerPoint slides.
+description: Converts draw.io (diagrams.net) diagrams to PowerPoint presentations with editable native shapes. Use it when the user wants a .drawio file, or an .xml, .png, .svg, .html or .pdf file that draw.io exported with a copy of the diagram, as a .pptx file or as PowerPoint slides.
 ---
 
 # Convert draw.io diagrams to PowerPoint

@@ -30,7 +30,7 @@ There are two versions, which pass the [same tests](https://github.com/mashu3/dr
 - **Text**: fonts, colors, lists and other formats of plain and HTML labels
 - **Styles**: fills, gradients, lines, arrowheads, opacity, shadows, rotation and flipping
 - **Images and links**: PNG, JPEG, GIF and SVG images, and links to web pages
-- **Files**: `.drawio` and `.xml` files, compressed or not, with any number of pages and layers
+- **Files**: `.drawio` and `.xml` files, compressed or not, with any number of pages and layers. PNG, SVG, HTML and PDF files work too if they were exported with a copy of the diagram
 
 [FEATURES.md](https://github.com/mashu3/drawio2pptx/blob/main/FEATURES.md) lists what is supported, partly supported and not supported, with a test diagram for each feature. drawio2pptx is in **alpha**: the result can differ from draw.io, and a message tells you about shapes, icons, images and links that could not be converted.
 

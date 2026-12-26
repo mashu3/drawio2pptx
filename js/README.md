@@ -12,7 +12,7 @@ A port of the converter to TypeScript. It runs in the browser: diagrams are not 
 </script>
 ```
 
-`convert(source, options)` takes the content of a `.drawio` or `.xml` file as a string, `Blob` or `ArrayBuffer`. `pptx` is a `Blob`, and `warnings` has a message for everything that could not be drawn as in draw.io. If the file has no diagram, it throws an error with the name `NoDiagramError`.
+`convert(source, options)` takes the content of a `.drawio` or `.xml` file, or of a PNG, SVG, HTML or PDF file that contains a copy of its diagram, as a string, `Blob` or `ArrayBuffer`. `pptx` is a `Blob`, and `warnings` has a message for everything that could not be drawn as in draw.io. If the file has no diagram, it throws an error with the name `NoDiagramError`.
 
 | Option | Default | Meaning |
 | --- | --- | --- |
