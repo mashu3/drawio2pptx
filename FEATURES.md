@@ -139,7 +139,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Straight, orthogonal, elbow and entity relation connectors | ✅ | ✅ | Native PowerPoint connectors if there is one with the same path, otherwise freeforms | [connector-routes](spec/cases/connector-routes) |
 | Segment, isometric, `sideToSide…`, `topToBottom…`, `loop…` and `sequenceEdgeStyle` connectors | ✅ | ✅ |  | [connector-more-routes](spec/cases/connector-more-routes), [connector-routes](spec/cases/connector-routes) |
 | Rounded corners (`rounded`, `arcSize`) | 🔶 | 🔶 | Native elbow connectors of PowerPoint have sharp corners. Freeforms are rounded | [connector-shapes](spec/cases/connector-shapes), [connector-routes](spec/cases/connector-routes) |
-| Line jumps (`jumpStyle`) | ❌ | ❌ | Lines cross without a jump | [connector-routes](spec/cases/connector-routes) |
+| Line jumps (`jumpStyle`, `jumpSize`, `noJump`, `jumpLayers`) | 🔶 | 🔶 | Lines with jumps are freeforms, which do not follow a shape that is moved in PowerPoint. Curves have no jumps, also with `curveGeometry` | [connector-jumps](spec/cases/connector-jumps) |
 | Curved connectors, also with `bezier` | ✅ | ✅ |  | [connector-curves](spec/cases/connector-curves), [connector-shapes](spec/cases/connector-shapes) |
 | Connectors from a shape to itself | ✅ | ✅ |  | [connector-loops](spec/cases/connector-loops) |
 | Connectors that end at another connector | ✅ | ✅ | They end at its middle, but do not follow it in PowerPoint | [connector-to-connector](spec/cases/connector-to-connector) |

@@ -102,7 +102,7 @@ export class Slide {
   addShape(
     name: string | null, frame: Frame, preset: string | null, properties: (XmlNode | null)[], text: XmlNode,
   ): Drawn {
-    const [id, description] = this.describe("Shape", name);
+    const [id, description] = this.describe(preset ? "Shape" : "Freeform", name);
     this.target.push(el(
       "p:sp", {}, el("p:nvSpPr", {}, description, el("p:cNvSpPr"), el("p:nvPr")),
       el("p:spPr", {}, frameNode(frame), ...properties), styleNode(1, 3, 2, "lt1"), text,

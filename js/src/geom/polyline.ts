@@ -6,6 +6,16 @@ export function distance(a: Point, b: Point): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1]);
 }
 
+/** The distance of a point from a segment or, if it is not clamped, from the whole line. */
+export function distanceToSegment(point: Point, start: Point, end: Point, clamp: boolean): number {
+  const [dx, dy] = [end[0] - start[0], end[1] - start[1]];
+  const lengthSquared = dx * dx + dy * dy;
+  if (lengthSquared <= 1e-9) return clamp ? distance(point, start) : 0;
+  let t = ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / lengthSquared;
+  if (clamp) t = Math.min(Math.max(t, 0), 1);
+  return distance(point, [start[0] + t * dx, start[1] + t * dy]);
+}
+
 export function sum(values: number[]): number {
   return values.reduce((total, value) => total + value, 0);
 }

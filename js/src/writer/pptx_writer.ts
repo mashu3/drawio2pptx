@@ -108,6 +108,7 @@ async function addElements(
     } else if (element.type === "connector") {
       const ends = addConnector(slide, element);
       if (ends) connectors.push([ends, element]);
+      if (element.jumps && slide.nodes.length > count + 1) addGroup(slide, "connector-group", element.id, count);
     } else {
       const name = element.id ? `drawio2pptx:text:${element.id}` : null;
       addTextBox(slide, name, element.label, element.x, element.y, config);

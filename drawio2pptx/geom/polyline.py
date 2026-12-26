@@ -92,6 +92,18 @@ def flatten_path(points: Sequence[Point], curved: bool, bezier: bool, corner_rad
     return result
 
 
+def distance_to_segment(point: Point, start: Point, end: Point, clamp: bool = True) -> float:
+    """The distance of a point from a segment or, if it is not clamped, from the whole line."""
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    length_squared = dx * dx + dy * dy
+    if length_squared <= 1e-9:
+        return math.dist(point, start) if clamp else 0.0
+    t = ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / length_squared
+    if clamp:
+        t = min(max(t, 0.0), 1.0)
+    return math.dist(point, (start[0] + t * dx, start[1] + t * dy))
+
+
 def cut_start(points: Sequence[Point], distance: float) -> List[Point]:
     """Shorten a path at its start. Something of its last segment always remains."""
     points = list(points)

@@ -39,6 +39,7 @@
         "target_id": {"type": "string"},
         "start_arrow": {"$ref": "#/$defs/Arrow"},
         "end_arrow": {"$ref": "#/$defs/Arrow"},
+        "jumps": {"$ref": "#/$defs/LineJumps"},
         "style": {"$ref": "#/$defs/Style"}
       },
       "required": ["type"],
@@ -123,6 +124,20 @@
         "shadow": {"$ref": "#/$defs/Shadow"},
         "direction": {"enum": ["ltr", "rtl", "vertical-rl", "vertical-lr"], "default": "ltr"}
       },
+      "additionalProperties": false
+    },
+    "LineJumps": {
+      "type": "object",
+      "description": "Where a connector jumps over others.",
+      "properties": {
+        "kind": {"type": "string"},
+        "size": {"type": "number", "default": 0.0},
+        "points": {
+          "type": "array",
+          "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+        }
+      },
+      "required": ["kind"],
       "additionalProperties": false
     },
     "Page": {

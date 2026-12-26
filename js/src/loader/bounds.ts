@@ -53,8 +53,11 @@ function getOffset(low: number, high: number, page: number, isOffPage: boolean):
 
 function move(elements: Element[], dx: number, dy: number): void {
   for (const element of elements) {
-    if (element.type === "connector") element.points = element.points.map(([x, y]): Point => [x + dx, y + dy]);
-    else if (element.type === "group") move(element.elements, dx, dy);
+    if (element.type === "connector") {
+      for (const path of [element, element.jumps]) {
+        if (path) path.points = path.points.map(([x, y]): Point => [x + dx, y + dy]);
+      }
+    } else if (element.type === "group") move(element.elements, dx, dy);
     else {
       element.x += dx;
       element.y += dy;

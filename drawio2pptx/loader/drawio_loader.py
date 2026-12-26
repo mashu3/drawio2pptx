@@ -18,6 +18,7 @@ from .connectors import ConnectorReader, sort_connectors
 from .formulas import mark_formulas
 from .geometry import extract_page_size, get_draw_order
 from .groups import group_elements
+from .line_jumps import add_line_jumps
 from .pages import read_pages
 from .resolver import ShapeResolver
 from .shapes import ShapeReader
@@ -90,11 +91,13 @@ class DrawIOLoader:
                     items.append((cell, [shape, caption] if caption else [shape]))
                 if cell.get("id"):
                     outlines[cell.get("id")] = outline
+        lines: Dict[ET.Element, Tuple[Dict[str, str], List[Tuple[float, float]]]] = {}
         for cell in sort_connectors([cell for cell in cells if cell.get("edge") == "1"]):
             connector, labels = self.connector_reader.read(cell, xml, outlines)
             if connector:
-                # The labels are in front of the line
                 values = self.style_extractor.extract_style_values(cell.get("style", ""))
+                lines[cell] = (values, connector.points)
+                # The labels are in front of the line
                 items.append((cell, [*widen(connector, values.get("shape", ""), values), *labels]))
                 if connector.id:
                     outlines[connector.id] = outline_of_line(connector.points)
@@ -103,6 +106,7 @@ class DrawIOLoader:
         for cell, (element, *_) in items:
             element.description = cell.get("tooltip")
         items.sort(key=lambda item: draw_order.get(item[0].get("id"), 0))
+        add_line_jumps(items, lines, cells)
         width, height = extract_page_size(xml)
         background = self.style_extractor.color_parser.parse(xml.get("background"))
         page = Page(

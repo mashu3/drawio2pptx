@@ -202,6 +202,13 @@ export class TableElement {
   cells: TableCell[] = [];
 }
 
+/** Where a connector jumps over others. */
+export class LineJumps {
+  kind = ""; // "arc", "sharp" or "line". Anything else is a gap
+  size = 0; // From the middle of a jump to its ends
+  points: Point[] = []; // In the order of the path
+}
+
 /** A line between two shapes or points. */
 export class ConnectorElement {
   readonly type = "connector";
@@ -216,6 +223,7 @@ export class ConnectorElement {
   target_id: string | null = null;
   start_arrow: Arrow | null = null;
   end_arrow: Arrow | null = null;
+  jumps: LineJumps | null = null;
   style = new Style();
 }
 

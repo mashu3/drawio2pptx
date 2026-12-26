@@ -1,9 +1,10 @@
 /** Adds lines and connectors to slides. */
 import { isNativeArrow, mapArrow } from "../data/lines";
-import { cutStart, distance, pathSegments, type Point } from "../geom/polyline";
+import { cutStart, distance, distanceToSegment, pathSegments, type Point } from "../geom/polyline";
 import { pxToEmu } from "../geom/units";
-import type { Arrow, ConnectorElement, Style } from "../model/model";
+import type { Arrow, ConnectorElement, LineJumps, Style } from "../model/model";
 import { elbowGeometry } from "./connector_shape";
+import { jumpPaths } from "./line_jumps";
 import { addMarker, findMarker, type Marker } from "./markers";
 import { presetNode, type Frame, type Slide } from "./slide";
 import { emptyText } from "./text";
@@ -58,7 +59,9 @@ export function addConnector(slide: Slide, connector: ConnectorElement): XmlNode
   const look = paint(style, start, end);
   const elbow = connector.bezier ? null : elbowGeometry(path, curved);
   let ends: XmlNode | null = null;
-  if (points.length === 2) {
+  if (connector.jumps) {
+    addJumpingLine(slide, name, path, connector, connector.jumps);
+  } else if (points.length === 2) {
     ends = slide.addConnector(name, straightFrame(path[0], path[path.length - 1]), [presetNode("line"), ...look]);
   } else if (elbow) {
     ends = slide.addConnector(name, elbow.frame, [presetNode(elbow.preset, elbow.guides), ...look]);
@@ -78,37 +81,48 @@ export function addConnector(slide: Slide, connector: ConnectorElement): XmlNode
   return ends;
 }
 
+/** Add a freeform with open paths. Each has its start, and its lines and curves. Their positions are in EMU. */
+function addPaths(slide: Slide, name: string | null, paths: Point[][][], look: (XmlNode | null)[]): void {
+  const points = paths.flat(2);
+  const [xs, ys] = [points.map(([x]) => x), points.map(([, y]) => y)];
+  const [x, y] = [Math.min(...xs), Math.min(...ys)];
+  const [w, h] = [Math.max(...xs) - x, Math.max(...ys) - y];
+  const command = (tag: string, items: Point[]) => el(
+    tag, {}, ...items.map(([px, py]) => el("a:pt", { x: Math.floor(px - x), y: Math.floor(py - y) })),
+  );
+  const nodes = paths.flatMap(([start, ...segments]) => [
+    command("a:moveTo", start),
+    ...segments.map((segment) => command(["a:lnTo", "a:quadBezTo", "a:cubicBezTo"][segment.length - 1], segment)),
+  ]);
+  slide.addShape(name, { x, y, w, h }, null, [geometryNode(nodes, w, h, false), el("a:noFill"), ...look], emptyText());
+}
+
+const toEmu = ([x, y]: Point): Point => [pxToEmu(x), pxToEmu(y)];
+
 /** Add an open path through the points. */
 function addFreeform(
   slide: Slide, name: string | null, points: Point[], connector: ConnectorElement, look: (XmlNode | null)[],
 ): void {
-  const emu = points.map((point): Point => [pxToEmu(point[0]), pxToEmu(point[1])]);
-  const [xs, ys] = [emu.map(([x]) => x), emu.map(([, y]) => y)];
-  const [x, y] = [Math.min(...xs), Math.min(...ys)];
-  const [w, h] = [Math.max(...xs) - x, Math.max(...ys) - y];
-  const corners = emu.map(([left, top]): Point => [left - x, top - y]);
-  const command = (tag: string, ...items: Point[]) => el(tag, {}, ...items.map(([px, py]) => el("a:pt", { x: px, y: py })));
-
+  const corners = points.map(toEmu);
   const { curved, bezier, corner_radius: radius } = connector;
-  const segments = pathSegments(corners, curved, bezier, pxToEmu(radius));
-  const path = [
-    command("a:moveTo", corners[0]),
-    ...segments.map((segment) => command(
-      ["a:lnTo", "a:quadBezTo", "a:cubicBezTo"][segment.length - 1],
-      ...segment.map(([px, py]): Point => [Math.floor(px), Math.floor(py)]),
-    )),
-  ];
-  slide.addShape(name, { x, y, w, h }, null, [geometryNode(path, w, h, false), el("a:noFill"), ...look], emptyText());
+  addPaths(slide, name, [[[corners[0]], ...pathSegments(corners, curved, bezier, pxToEmu(radius))]], look);
 }
 
-/** The distance of a point from a segment or, if it is not clamped, from the whole line. */
-function distanceToSegment(point: Point, start: Point, end: Point, clamp: boolean): number {
-  const [dx, dy] = [end[0] - start[0], end[1] - start[1]];
-  const lengthSquared = dx * dx + dy * dy;
-  if (lengthSquared <= 1e-9) return clamp ? distance(point, start) : 0;
-  let t = ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / lengthSquared;
-  if (clamp) t = Math.min(Math.max(t, 0), 1);
-  return distance(point, [start[0] + t * dx, start[1] + t * dy]);
+/** Add a path that jumps over others, as up to three freeforms. */
+function addJumpingLine(
+  slide: Slide, name: string | null, points: Point[], connector: ConnectorElement, jumps: LineJumps,
+): void {
+  const paths = jumpPaths(points, jumps, connector.corner_radius).map((path) => path.map((item) => item.map(toEmu)));
+  const { style, start_arrow, end_arrow } = connector;
+  const [start, end] = [start_arrow, end_arrow].map((arrow) => (arrow && isNativeArrow(arrow) ? arrow : null));
+  // Every path of a freeform has the arrowheads, so the ends of a line with gaps are shapes of their own
+  const [first, last] = [start ? 1 : 0, paths.length - (end ? 1 : 0)];
+  const parts: [Point[][][], Arrow | null, Arrow | null][] = paths.length > 1
+    ? [[paths.slice(0, first), start, null], [paths.slice(first, last), null, null], [paths.slice(last), null, end]]
+    : [[paths, start, end]];
+  for (const [part, startArrow, endArrow] of parts) {
+    if (part.length) addPaths(slide, name, part, paint(style, startArrow, endArrow));
+  }
 }
 
 /** Leave out points that lie on a straight line. Only the two ends remain if the whole path is straight. */

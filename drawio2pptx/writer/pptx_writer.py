@@ -108,8 +108,10 @@ class PPTXWriter:
                         self.shape_writer.add_label_images(slide.shapes, cell.label, area)
             elif isinstance(element, ConnectorElement):
                 line = add_connector(slide.shapes, element)
-                if line._element.tag == p("cxnSp"):
+                if line is not None:
                     connectors.append((line, element))
+                if element.jumps and len(tree) > count + 1:
+                    self._add_group(slide, "connector-group", element.id, tree[count:])
             else:
                 box = add_text_box(slide.shapes, element.label, element.x, element.y, self.config)
                 if element.id:

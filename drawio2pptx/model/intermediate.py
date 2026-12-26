@@ -220,6 +220,14 @@ class TableElement(BaseElement):
 
 
 @dataclass
+class LineJumps:
+    """Where a connector jumps over others."""
+    kind: str  # "arc", "sharp" or "line". Anything else is a gap
+    size: float = 0.0  # From the middle of a jump to its ends
+    points: List[Tuple[float, float]] = field(default_factory=list)  # In the order of the path
+
+
+@dataclass
 class ConnectorElement(BaseElement):
     """A line between two shapes or points."""
     points: List[Tuple[float, float]] = field(default_factory=list)
@@ -230,6 +238,7 @@ class ConnectorElement(BaseElement):
     target_id: Optional[str] = None
     start_arrow: Optional[Arrow] = None
     end_arrow: Optional[Arrow] = None
+    jumps: Optional[LineJumps] = None
     style: Style = field(default_factory=Style)
 
 

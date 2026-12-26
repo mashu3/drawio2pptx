@@ -65,7 +65,8 @@ def _get_offset(low: float, high: float, page: float, off_page: bool) -> float:
 def _move(elements: List[Element], dx: float, dy: float) -> None:
     for element in elements:
         if isinstance(element, ConnectorElement):
-            element.points = [(x + dx, y + dy) for x, y in element.points]
+            for path in filter(None, (element, element.jumps)):
+                path.points = [(x + dx, y + dy) for x, y in path.points]
         elif isinstance(element, GroupElement):
             _move(element.elements, dx, dy)
         else:

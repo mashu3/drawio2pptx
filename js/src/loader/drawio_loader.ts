@@ -1,7 +1,9 @@
 /** Reads draw.io files into the intermediate model. */
 import type { ConversionConfig } from "../config";
+import type { StyleValues } from "../data/shapes";
 import { attribute } from "../dom";
 import { outlineOfLine, type Outline } from "../geom/perimeter";
+import type { Point } from "../geom/polyline";
 import type { ConversionLogger } from "../logger";
 import { normalizeImagePath } from "../media/image_utils";
 import { create, Page, Picture, ShapeElement, type Element as ModelElement } from "../model/model";
@@ -12,6 +14,7 @@ import { readConnector, sortConnectors } from "./connectors";
 import { markFormulas } from "./formulas";
 import { extractPageSize, getDrawOrder } from "./geometry";
 import { groupElements } from "./groups";
+import { addLineJumps } from "./line_jumps";
 import { readPages } from "./pages";
 import { ShapeResolver } from "./resolver";
 import { ShapeReader } from "./shapes";
@@ -68,10 +71,12 @@ async function extractPage(xml: Element, reader: ShapeReader, logger: Conversion
     add(cell, result.elements);
     if (id) outlines.set(id, result.outline);
   }
+  const lines = new Map<Element, [values: StyleValues, path: Point[]]>();
   for (const cell of sortConnectors(cells.filter((item) => attribute(item, "edge") === "1"))) {
     const id = cell.getAttribute("id");
     const connector = readConnector(cell, xml, outlines);
     if (!connector) continue;
+    lines.set(cell, [parseStyle(attribute(cell, "style")), connector.points]);
     add(cell, connector.elements);
     if (id) outlines.set(id, outlineOfLine(connector.points));
   }
@@ -80,6 +85,7 @@ async function extractPage(xml: Element, reader: ShapeReader, logger: Conversion
   for (const [cell, elements] of items) elements[0].description = attribute(cell, "tooltip") || null;
   const orderOf = ([cell]: [Element, unknown]) => drawOrder.get(cell.getAttribute("id") ?? "") ?? 0;
   items.sort((a, b) => orderOf(a) - orderOf(b));
+  addLineJumps(items, lines, cells);
   const size = extractPageSize(xml);
   const background = parseColor(attribute(xml, "background"));
   const page = create(Page, {
