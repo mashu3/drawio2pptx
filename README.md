@@ -74,10 +74,10 @@ In Python, this is `ConversionConfig(image_dir="./images")`.
 
 ## 🌐 JavaScript
 
-Download `drawio2pptx.min.js` from the [latest release](https://github.com/mashu3/drawio2pptx/releases/latest). It is one file without dependencies. It is not on npm: the npm package `drawio2pptx` is a different project by someone else.
+Load `drawio2pptx.min.js` from a CDN, as below, or download it from the [latest release](https://github.com/mashu3/drawio2pptx/releases/latest). It is one file without dependencies. `@0.1` stands for the newest 0.1 version, and `@0.1.3` for exactly that one.
 
 ```html
-<script src="drawio2pptx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mashu3/drawio2pptx@0.1"></script>
 <input type="file" onchange="convertFile(this.files[0])">
 <script>
   async function convertFile(file) {
@@ -91,6 +91,8 @@ Download `drawio2pptx.min.js` from the [latest release](https://github.com/mashu
 ```
 
 [js/README.md](https://github.com/mashu3/drawio2pptx/blob/main/js/README.md) describes the options.
+
+On npm, it is [`@mashu3/drawio2pptx`](https://www.npmjs.com/package/@mashu3/drawio2pptx), which only works in browsers. The npm package `drawio2pptx` (without `@mashu3/`) is a different project by someone else.
 
 ## 🤖 Skill for AI Agents
 
