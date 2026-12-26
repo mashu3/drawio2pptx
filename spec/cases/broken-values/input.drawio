@@ -1,0 +1,42 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="nan" pageScale="nan">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="good" value="good" style="rounded=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="nan" value="not a number" style="rounded=0;html=1;strokeWidth=nan;fontSize=inf;rotation=nan;opacity=nan;" vertex="1" parent="1">
+          <mxGeometry x="nan" y="140" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="text" value="text" style="rounded=0;html=1;strokeWidth=abc;arcSize=abc;" vertex="1" parent="1">
+          <mxGeometry x="abc" y="240" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="far" value="far" style="rounded=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="-inf" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="large" value="large font" style="rounded=0;html=1;fontSize=99999;" vertex="1" parent="1">
+          <mxGeometry x="200" y="140" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="small" value="small font" style="rounded=0;html=1;fontSize=-5;strokeWidth=-1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="240" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="first" value="in the second" style="rounded=0;html=1;" vertex="1" parent="second">
+          <mxGeometry x="10" y="10" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="second" value="in the first" style="rounded=0;html=1;" vertex="1" parent="first">
+          <mxGeometry x="340" y="40" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="self" value="in itself" style="rounded=0;html=1;" vertex="1" parent="self">
+          <mxGeometry x="340" y="240" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="line" value="line" style="html=1;endSize=nan;exitX=nan;exitY=0.5;jettySize=nan;" edge="1" parent="1" source="good">
+          <mxGeometry x="nan" relative="1" as="geometry">
+            <mxPoint x="180" y="inf" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

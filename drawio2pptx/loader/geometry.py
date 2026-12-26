@@ -1,9 +1,41 @@
 """
 Where the cells of a page are, and the order they are drawn in.
 """
-from typing import Dict, List, Optional
+import math
+from typing import Dict, List, Optional, Set
 
 from lxml import etree as ET
+
+from ..numbers import parse_number
+
+# Positions and sizes (px) that are larger are broken. PowerPoint cannot open files with much larger ones.
+_MAX_LENGTH = 100000.0
+
+
+def repair_geometry(page: ET.Element) -> None:
+    """Make positions and sizes in a broken diagram usable, and take cells that contain themselves out of each other."""
+    for element in page.iter("mxGeometry", "mxPoint"):
+        for name in ("x", "y", "width", "height"):
+            # Positions that are parts of the size of something else would become much larger
+            is_part = element.get("relative") == "1" and name in ("x", "y")
+            limit = _MAX_LENGTH / 10 if is_part else _MAX_LENGTH
+            value = parse_number(element.get(name)) if element.get(name) else 0.0
+            if value is None:
+                del element.attrib[name]
+            elif abs(value) > limit:
+                element.set(name, str(math.copysign(limit, value)))
+    cells: Dict[Optional[str], ET.Element] = {}
+    for cell in page.iter("mxCell"):
+        cells.setdefault(cell.get("id"), cell)
+    done: Set[Optional[str]] = set()
+    for cell_id in cells:
+        path = []
+        while cell_id in cells and cell_id not in done:
+            done.add(cell_id)
+            path.append(cell_id)
+            cell_id = cells[cell_id].get("parent")
+        if cell_id in path:
+            cells[path[-1]].attrib.pop("parent", None)
 
 
 def parse_geometry(cell: ET.Element) -> Optional[tuple[float, float, float, float]]:
@@ -114,27 +146,9 @@ def extract_page_size(mgm_root: ET.Element) -> tuple:
     Returns:
         (width, height) tuple (px), or (None, None)
     """
-    page_width = mgm_root.attrib.get("pageWidth")
-    page_height = mgm_root.attrib.get("pageHeight")
-    page_scale_str = mgm_root.attrib.get("pageScale") or mgm_root.attrib.get("scale")
-    page_scale = 1.0
-    if page_scale_str:
-        try:
-            page_scale = float(page_scale_str)
-            if page_scale <= 0:
-                page_scale = 1.0
-        except ValueError:
-            page_scale = 1.0
-
-    if page_width and page_height:
-        try:
-            width = float(page_width)
-            height = float(page_height)
-            # diagrams.net stores pageWidth/pageHeight in "page units" and uses pageScale
-            # to derive the effective canvas size. Without this, diagrams authored with
-            # pageScale != 1 can appear shifted/clipped in PowerPoint.
-            return (width * page_scale, height * page_scale)
-        except ValueError:
-            pass
-
-    return (None, None)
+    width, height = (parse_number(mgm_root.get(name)) for name in ("pageWidth", "pageHeight"))
+    if width is None or height is None:
+        return (None, None)
+    # The size is in units of the page. Without the scale, the diagram would be moved or cut off.
+    scale = parse_number(mgm_root.get("pageScale") or mgm_root.get("scale"))
+    return (width * scale, height * scale) if scale is not None and scale > 0 else (width, height)

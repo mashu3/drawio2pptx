@@ -10,6 +10,8 @@ import { writeFormula } from "./formulas";
 import type { Slide } from "./slide";
 import { colorNode, el, fillNode, shadowNode, type XmlNode } from "./xml";
 
+/** PowerPoint cannot open files with larger ones. */
+const MAX_FONT_SIZE_PT = 4000;
 const DEFAULT_FONT_SIZE = 12;
 const ALIGN = { left: "l", center: "ctr", right: "r", justify: "just" };
 export const ANCHOR = { top: "t", middle: "ctr", bottom: "b" };
@@ -126,7 +128,8 @@ function writeRun(data: TextRun, label: Label, slide: Slide, config: ConversionC
   const format = el(
     "a:rPr",
     {
-      sz: ptToHundredths((data.font_size || DEFAULT_FONT_SIZE) * PT_PER_PX), b: Number(data.bold), i: Number(data.italic),
+      sz: ptToHundredths(Math.min(Math.max((data.font_size || DEFAULT_FONT_SIZE) * PT_PER_PX, 1), MAX_FONT_SIZE_PT)),
+      b: Number(data.bold), i: Number(data.italic),
       u: data.underline ? "sng" : "none", strike: data.strike ? "sngStrike" : null,
       baseline: data.baseline ? data.baseline * 1000 : null,
       spc: data.letter_spacing ? round(data.letter_spacing * 75) : null,

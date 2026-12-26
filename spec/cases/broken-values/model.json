@@ -1,0 +1,182 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "elements": [
+        {
+          "type": "shape",
+          "id": "good",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "good", "font_family": "Helvetica"}]}],
+            "w": 80.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "group",
+          "id": "second",
+          "elements": [
+            {
+              "type": "shape",
+              "id": "second",
+              "x": 340.0,
+              "y": 40.0,
+              "w": 100.0,
+              "h": 60.0,
+              "style": {"fill": "FFFFFF", "stroke": "000000"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "in the first", "font_family": "Helvetica"}]}],
+                "w": 100.0,
+                "h": 60.0,
+                "insets": [2.0, 0.0, 2.0, 0.0],
+                "word_wrap": false
+              }
+            },
+            {
+              "type": "shape",
+              "id": "first",
+              "x": 350.0,
+              "y": 50.0,
+              "w": 80.0,
+              "h": 40.0,
+              "style": {"fill": "FFFFFF", "stroke": "000000"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "in the second", "font_family": "Helvetica"}]}],
+                "w": 80.0,
+                "h": 40.0,
+                "insets": [2.0, 0.0, 2.0, 0.0],
+                "word_wrap": false
+              }
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "id": "self",
+          "x": 340.0,
+          "y": 240.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "in itself", "font_family": "Helvetica"}]}],
+            "w": 80.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "nan",
+          "y": 140.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "not a number", "font_family": "Helvetica"}]}],
+            "w": 80.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "text",
+          "y": 240.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "text", "font_family": "Helvetica"}]}],
+            "w": 80.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "far",
+          "x": 200.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "far", "font_family": "Helvetica"}]}],
+            "w": 80.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "large",
+          "x": 200.0,
+          "y": 140.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "large font", "font_family": "Helvetica", "font_size": 99999.0}]}],
+            "w": 80.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "small",
+          "x": 200.0,
+          "y": 240.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000", "stroke_width": -1.0},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "small font", "font_family": "Helvetica", "font_size": -5.0}]}],
+            "w": 80.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "connector",
+          "id": "line",
+          "points": [[113.333333, 40.0], [180.0, 0.0]],
+          "corner_radius": 10.0,
+          "source_id": "good",
+          "target_id": "far",
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "text",
+          "x": 146.775557,
+          "y": 19.934666,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "line", "font_family": "Helvetica", "font_size": 11.0}]}],
+            "x": -16.5,
+            "y": -7.7,
+            "w": 33.0,
+            "h": 15.4,
+            "inside": false,
+            "word_wrap": false,
+            "background": "FFFFFF"
+          }
+        }
+      ]
+    }
+  ]
+}

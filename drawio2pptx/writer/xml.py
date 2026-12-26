@@ -101,10 +101,13 @@ def set_line(shape, style: Style) -> ET._Element:
     return line
 
 
+_MAX_LINE_WIDTH = 20116800  # PowerPoint cannot open files with wider lines
+
+
 def write_line(line: ET._Element, style: Style) -> None:
     """Fill in the empty element of a line."""
     if style.stroke is not None and style.stroke_width > 0:
-        line.set("w", str(int(px_to_pt(style.stroke_width))))
+        line.set("w", str(min(int(px_to_pt(style.stroke_width)), _MAX_LINE_WIDTH)))
     add_fill(line, style.stroke, style.stroke_opacity)
     if style.stroke is not None:
         add_line_details(line, style, map_dash_pattern(style.dash))

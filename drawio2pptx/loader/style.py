@@ -12,6 +12,7 @@ from ..data.lines import FILL_PATTERNS
 from ..data.shapes import EDGE_DEFAULTS, NAMED_STYLES, SHAPE_NAMES, UNPREFIXED_SHAPES
 from ..logger import ConversionLogger
 from ..model.intermediate import Shadow, Style
+from ..numbers import parse_number
 from .color import ColorParser
 
 
@@ -112,13 +113,8 @@ class StyleExtractor:
 
     def extract_style_float(self, style_str: str, key: str, default: Optional[float] = None) -> Optional[float]:
         """Extract float value from style string"""
-        value_str = self.extract_style_value(style_str, key)
-        if value_str:
-            try:
-                return float(value_str)
-            except ValueError:
-                pass
-        return default
+        value = parse_number(self.extract_style_value(style_str, key))
+        return default if value is None else value
     
     def _parse_font_style(self, font_style_str: Optional[str]) -> dict[str, bool]:
         """
@@ -243,11 +239,8 @@ class StyleExtractor:
 
     def _extract_dash_pattern(self, style_str: str, stroke_width: float) -> List[float]:
         """Return dashPattern in line widths. draw.io uses px if fixDash is on."""
-        try:
-            pattern = [float(value) for value in (self.extract_style_value(style_str, "dashPattern") or "").split()]
-        except ValueError:
-            return []
-        if min(pattern, default=0) < 0 or not any(pattern):
+        pattern = [parse_number(value) for value in (self.extract_style_value(style_str, "dashPattern") or "").split()]
+        if None in pattern or min(pattern, default=0) < 0 or not any(pattern):
             return []
         scale = 1.0
         if self.extract_style_value(style_str, "fixDash") == "1":

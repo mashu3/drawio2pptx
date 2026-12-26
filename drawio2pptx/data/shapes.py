@@ -3,6 +3,8 @@ Facts about the shapes of draw.io: names, defaults, and the PowerPoint shapes th
 """
 from typing import Dict, Mapping, Optional, Tuple
 
+from ..numbers import parse_number
+
 # Short names for shapes that draw.io can name in more than one way
 SHAPE_NAMES: Dict[str, str] = {
     # Basic shapes
@@ -144,10 +146,8 @@ def find_preset(shape_type: Optional[str]) -> Optional[str]:
 
 def style_number(style: Mapping[str, str], key: str, default: float) -> float:
     """Return a number of a style, or the default if it is missing or broken."""
-    try:
-        return float(style.get(key))
-    except (TypeError, ValueError):
-        return default
+    value = parse_number(style.get(key))
+    return default if value is None else value
 
 
 def shape_size(shape_type: str, style: Mapping[str, str], key: str) -> float:

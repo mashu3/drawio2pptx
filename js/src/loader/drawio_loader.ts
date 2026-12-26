@@ -12,7 +12,7 @@ import { fitPage } from "./bounds";
 import { parseColor } from "./color";
 import { isLabel, readConnector, sortConnectors } from "./connectors";
 import { markFormulas } from "./formulas";
-import { extractPageSize, getDrawOrder } from "./geometry";
+import { extractPageSize, getDrawOrder, repairGeometry } from "./geometry";
 import { groupElements } from "./groups";
 import { addLineJumps } from "./line_jumps";
 import { readPages, type PageXml } from "./pages";
@@ -49,6 +49,7 @@ function prepareLabels(xml: Element, cells: Element[], logger: ConversionLogger)
 
 /** Return what is drawn for the cells of a page, from back to front. */
 async function readElements(xml: Element, reader: ShapeReader, logger: ConversionLogger): Promise<ModelElement[]> {
+  repairGeometry(xml);
   const [cells, drawOrder] = getDrawOrder(xml);
   prepareLabels(xml, cells, logger);
   for (const cell of cells) {

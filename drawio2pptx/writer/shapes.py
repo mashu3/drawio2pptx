@@ -192,7 +192,7 @@ class ShapeWriter:
 
     @staticmethod
     def _transform(result, transform: Transform) -> None:
-        if transform.rotation:
+        if transform.rotation % 360:
             result.rotation = transform.rotation
         frame = result._element.spPr.find(a("xfrm"))
         if transform.flip_h:

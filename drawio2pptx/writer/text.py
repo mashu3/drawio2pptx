@@ -19,6 +19,7 @@ from .formulas import write_formula
 from .text_area import Insets
 from .xml import a, add_color, add_shadow
 
+_MAX_FONT_SIZE_PT = 4000.0  # PowerPoint cannot open files with larger ones
 _DEFAULT_FONT_SIZE = 12.0
 _ALIGN = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "justify": PP_ALIGN.JUSTIFY}
 ANCHOR = {"top": "t", "middle": "ctr", "bottom": "b"}
@@ -133,7 +134,8 @@ def _add_run(
     run.text = data.text
     font, family = run.font, data.font_family or DRAWIO_DEFAULT_FONT_FAMILY
     font.name = replace_font(family, config=config) or family
-    font.size = Pt(scale_font_size_for_pptx(data.font_size or _DEFAULT_FONT_SIZE))
+    size = scale_font_size_for_pptx(data.font_size or _DEFAULT_FONT_SIZE)
+    font.size = Pt(min(max(size, 1.0), _MAX_FONT_SIZE_PT))
     font.bold, font.italic, font.underline = data.bold, data.italic, data.underline
     font.fill.solid()
     font.color.rgb = RGBColor.from_string(data.font_color or "000000")

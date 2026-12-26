@@ -3,6 +3,39 @@ import { attribute, findAll, findChildren, findFirst } from "../dom";
 import type { Point } from "../geom/polyline";
 import { parseNumber } from "../numbers";
 
+/** Positions and sizes (px) that are larger are broken. PowerPoint cannot open files with much larger ones. */
+const MAX_LENGTH = 100000;
+
+/** Make positions and sizes in a broken diagram usable, and take cells that contain themselves out of each other. */
+export function repairGeometry(page: Element): void {
+  for (const element of [...findAll(page, "mxGeometry"), ...findAll(page, "mxPoint")]) {
+    for (const name of ["x", "y", "width", "height"]) {
+      // Positions that are parts of the size of something else would become much larger
+      const isPart = attribute(element, "relative") === "1" && (name === "x" || name === "y");
+      const limit = isPart ? MAX_LENGTH / 10 : MAX_LENGTH;
+      const value = parseNumber(element.getAttribute(name) || "0");
+      if (value === null) element.removeAttribute(name);
+      else if (Math.abs(value) > limit) element.setAttribute(name, String(Math.sign(value) * limit));
+    }
+  }
+  const cells = new Map<string | null, Element>();
+  for (const cell of findAll(page, "mxCell")) {
+    const id = cell.getAttribute("id");
+    if (!cells.has(id)) cells.set(id, cell);
+  }
+  const done = new Set<string | null>();
+  for (const first of cells.keys()) {
+    const path: (string | null)[] = [];
+    let id = first;
+    while (cells.has(id) && !done.has(id)) {
+      done.add(id);
+      path.push(id);
+      id = cells.get(id)!.getAttribute("parent");
+    }
+    if (path.includes(id)) cells.get(path[path.length - 1])!.removeAttribute("parent");
+  }
+}
+
 type Geometry = [x: number, y: number, w: number, h: number];
 
 /** Read a number. Nothing counts as 0, and anything else that is not a number as null. */
@@ -29,7 +62,7 @@ export function findCell(id: string | null, page: Element): Element | null {
   let cells = cellsOfPages.get(page);
   if (!cells) {
     // The first one counts if an id is repeated
-    cells = new Map(findAll(page, "mxCell").toReversed().map((cell) => [attribute(cell, "id"), cell]));
+    cells = new Map([...findAll(page, "mxCell")].reverse().map((cell) => [attribute(cell, "id"), cell]));
     cellsOfPages.set(page, cells);
   }
   return (id !== null && cells.get(id)) || null;

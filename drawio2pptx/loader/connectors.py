@@ -14,6 +14,7 @@ from ..geom.routing import (
     waypoint_bends,
 )
 from ..model.intermediate import Arrow, ConnectorElement, GroupElement, Label, TextElement
+from ..numbers import parse_number
 from .geometry import get_parent_position
 from .labels import get_label_side, get_margins, shrink_to_text
 from .style import StyleExtractor
@@ -37,7 +38,7 @@ def read_connector_points(cell: ET.Element, page: ET.Element) -> Tuple[List[Poin
     parent_x, parent_y = get_parent_position(cell.get("parent"), page)
 
     def position(point: ET.Element) -> Point:
-        return (float(point.get("x") or 0) + parent_x, float(point.get("y") or 0) + parent_y)
+        return (_number(point, "x") + parent_x, _number(point, "y") + parent_y)
 
     ends: Dict[str, Point] = {}
     loose: List[Point] = []
@@ -75,22 +76,17 @@ def _get_lifeline(cell_id: Optional[str], page: ET.Element) -> Optional[str]:
 def _get_jetty_size(values: Mapping[str, str], end: str, marker: str) -> float:
     """How far an orthogonal connector runs straight before its first bend."""
     size = values.get(f"{end}JettySize", values.get("jettySize", "10"))
-    try:
-        if size != "auto":
-            return float(size)
-        arrow = values.get(f"{marker}Arrow", "none" if marker == "start" else "classic")
-        if arrow == "none":
+    if size == "auto":
+        if values.get(f"{marker}Arrow", "none" if marker == "start" else "classic") == "none":
             return 20.0
-        return max(2, math.ceil((float(values.get(f"{marker}Size", 6)) + 10) / 10)) * 10.0
-    except ValueError:
-        return 10.0
+        arrow_size = parse_number(values.get(f"{marker}Size", "6"))
+        return 10.0 if arrow_size is None else max(2, math.ceil((arrow_size + 10) / 10)) * 10.0
+    result = parse_number(size)
+    return 10.0 if result is None else result
 
 
 def _number(element: Optional[ET.Element], name: str) -> float:
-    try:
-        return float(element.get(name) or 0) if element is not None else 0.0
-    except ValueError:
-        return 0.0
+    return parse_number(element.get(name)) or 0.0 if element is not None else 0.0
 
 
 def is_label(cell: ET.Element) -> bool:
@@ -202,10 +198,7 @@ class ConnectorReader:
         name = values.get(f"{end}Arrow", default)
         if not name or name.lower() == "none":
             return None
-        try:
-            size = float(values[f"{end}Size"])
-        except (KeyError, ValueError):
-            size = None
+        size = parse_number(values.get(f"{end}Size"))
         colors = [self.style_extractor.color_parser.parse(values.get(f"{end}{part}Color")) for part in ("Fill", "Stroke")]
         fill, stroke = (None if color == line_color else color for color in colors)
         return Arrow(name, filled=values.get(f"{end}Fill") != "0", size=size, fill=fill, stroke=stroke)
@@ -223,10 +216,8 @@ class ConnectorReader:
         move along the outline of their shape, because these depend on the bends.
         """
         def number(key: str, default: Optional[float] = None) -> Optional[float]:
-            try:
-                return float(values[key])
-            except (KeyError, ValueError):
-                return default
+            value = parse_number(values.get(key))
+            return default if value is None else value
 
         fixed: List[Optional[Point]] = []
         for shape, point, name in ((source, source_point, "exit"), (target, target_point, "entry")):

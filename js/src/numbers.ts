@@ -1,9 +1,10 @@
 /** Numbers as the Python version reads and rounds them. */
 
-/** Parse a decimal number. Returns null if the text is something else, unlike parseFloat. */
+/** Parse a decimal number. Returns null if the text is something else, unlike parseFloat, or too large. */
 export function parseNumber(text: string | null | undefined): number | null {
   const trimmed = (text ?? "").trim();
-  return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(trimmed) ? Number(trimmed) : null;
+  if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(trimmed)) return null;
+  return Number.isFinite(Number(trimmed)) ? Number(trimmed) : null;
 }
 
 /** Round to a whole number. A half goes to the even neighbor. */

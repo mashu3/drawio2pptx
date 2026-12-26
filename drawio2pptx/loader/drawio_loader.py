@@ -16,7 +16,7 @@ from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, 
 from .bounds import fit_page
 from .connectors import ConnectorReader, is_label, sort_connectors
 from .formulas import mark_formulas
-from .geometry import extract_page_size, get_draw_order
+from .geometry import extract_page_size, get_draw_order, repair_geometry
 from .groups import group_elements
 from .line_jumps import add_line_jumps
 from .pages import read_pages
@@ -84,6 +84,7 @@ class DrawIOLoader:
 
     def _read_elements(self, xml: ET.Element) -> List[Element]:
         """Return what is drawn for the cells of a page, from back to front."""
+        repair_geometry(xml)
         cells, draw_order = get_draw_order(xml)
         self._prepare_labels(xml, cells)
         for cell in cells:

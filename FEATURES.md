@@ -17,6 +17,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
 | `.drawio` and `.xml` files, compressed or not | ✅ | ✅ |  | [file-pages](spec/cases/file-pages) |
+| Broken diagrams | ✅ | ✅ | Values that are no numbers or far too large, and shapes that contain themselves, do not stop the conversion | [broken-values](spec/cases/broken-values) |
 | Several pages | ✅ | ✅ | One slide per page. All slides have the size of the largest page, because PowerPoint has one size per file | [file-pages](spec/cases/file-pages) |
 | Page size and `pageScale` | ✅ | ✅ | At most 56 inches, the limit of PowerPoint | [file-pages](spec/cases/file-pages) |
 | Diagrams outside the page | ✅ | ✅ | Moved onto the slide | [page-off-the-page](spec/cases/page-off-the-page) |
