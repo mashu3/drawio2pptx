@@ -110,9 +110,10 @@ export class CellStyle {
     return parseNumber(this.values[key]) ?? fallback;
   }
 
-  /** The fill. Shapes are white if their style has none. */
+  /** The fill. Shapes are white if their style has none, and black if it is empty. */
   get fill(): string | null {
     const raw = this.get("fillColor");
+    if (raw?.trim() === "") return "000000";
     const color = readColor(raw, "FFFFFF");
     if (color || (raw ?? "").trim().toLowerCase() === "none") return color;
     if (attribute(this.cell, "vertex") !== "1" || isTextStyle(this.text) || isGroupStyle(this.text)) return null;

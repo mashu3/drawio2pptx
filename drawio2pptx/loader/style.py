@@ -153,8 +153,10 @@ class StyleExtractor:
         return default if low in ("default", "auto") else self.color_parser.parse(value.strip())
 
     def extract_fill_color(self, cell: ET.Element) -> Optional[str]:
-        """Extract fillColor. Shapes are white if their style has none."""
+        """Extract fillColor. Shapes are white if their style has none, and black if it is empty."""
         raw = self._get_attr_or_style_value(cell, "fillColor")
+        if raw is not None and not raw.strip():
+            return "000000"
         color = self._parse_color_value(raw, default="FFFFFF")
         if color or (raw or "").strip().lower() == "none":
             return color
