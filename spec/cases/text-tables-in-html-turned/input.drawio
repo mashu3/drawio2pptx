@@ -1,0 +1,102 @@
+<mxfile host="drawio2pptx">
+  <diagram id="p" name="Page-1">
+    <mxGraphModel grid="0" page="1" pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="h1" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="100" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="h2" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;horizontal=0;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="160" y="40" width="100" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="h3" value="&lt;table width=&quot;100%&quot; height=&quot;100%&quot; border=&quot;1&quot; style=&quot;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td width=&quot;30%&quot;&gt;a&lt;/td&gt;&lt;td&gt;b&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td height=&quot;20&quot;&gt;c&lt;/td&gt;&lt;td valign=&quot;bottom&quot;&gt;d&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;horizontal=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry x="280" y="40" width="80" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="h4" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;horizontal=0;rotation=30;align=right;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="400" y="40" width="100" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="h5" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="swimlane;html=1;horizontal=0;startSize=60;" vertex="1" parent="1">
+          <mxGeometry x="540" y="40" width="140" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="b1" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;labelBorderColor=#FF0000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="140" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="b2" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;labelBorderColor=#009900;labelBackgroundColor=#E6FFCC;align=left;verticalAlign=bottom;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="200" y="200" width="140" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="b3" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;labelBackgroundColor=#E6FFCC;horizontal=0;labelBorderColor=#009900;" vertex="1" parent="1">
+          <mxGeometry x="360" y="190" width="100" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="b4" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="ellipse;html=1;verticalLabelPosition=bottom;verticalAlign=top;labelBorderColor=#0000FF;" vertex="1" parent="1">
+          <mxGeometry x="520" y="200" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;אבג&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;textDirection=rtl;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="140" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="&lt;table width=&quot;100%&quot; height=&quot;100%&quot; border=&quot;1&quot; style=&quot;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td width=&quot;30%&quot;&gt;a&lt;/td&gt;&lt;td&gt;b&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td height=&quot;20&quot;&gt;c&lt;/td&gt;&lt;td valign=&quot;bottom&quot;&gt;d&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;textDirection=rtl;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry x="200" y="340" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="&lt;div style=&quot;width:120px&quot;&gt;text&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" style="html=1;textDirection=rtl;align=left;" vertex="1" parent="1">
+          <mxGeometry x="340" y="340" width="160" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="r4" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;مرحبا&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;textDirection=auto;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="540" y="330" width="100" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="w1" value="&lt;table border=&quot;1&quot;&gt;&lt;tr&gt;&lt;td&gt;日本&lt;/td&gt;&lt;td&gt;語&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;padding-left:12px&quot;&gt;縦書きab&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;textDirection=vertical-rl;" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="120" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="w2" value="&lt;table border=&quot;1&quot;&gt;&lt;tr&gt;&lt;td&gt;日本&lt;/td&gt;&lt;td&gt;語&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;padding-left:12px&quot;&gt;縦書きab&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;textDirection=vertical-lr;" vertex="1" parent="1">
+          <mxGeometry x="180" y="480" width="120" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="w3" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;textDirection=vertical-rl;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="320" y="480" width="120" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="w4" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;textDirection=vertical-lr;align=right;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="460" y="480" width="120" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="w5" value="&lt;table width=&quot;100%&quot; height=&quot;100%&quot; border=&quot;1&quot; style=&quot;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td width=&quot;30%&quot;&gt;a&lt;/td&gt;&lt;td&gt;b&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td height=&quot;20&quot;&gt;c&lt;/td&gt;&lt;td valign=&quot;bottom&quot;&gt;d&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;textDirection=vertical-rl;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry x="600" y="480" width="100" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="660" as="sourcePoint"/>
+            <mxPoint x="240" y="660" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c2" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;align=left;verticalAlign=bottom;labelBackgroundColor=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="280" y="680" as="sourcePoint"/>
+            <mxPoint x="480" y="680" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c3" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;horizontal=0;labelBorderColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="540" y="620" as="sourcePoint"/>
+            <mxPoint x="700" y="720" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c4" value="" style="html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="760" as="sourcePoint"/>
+            <mxPoint x="400" y="760" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c4a" value="&lt;table style=&quot;border:1px solid #6c8ebf&quot; cellspacing=&quot;3&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#fff2cc&quot; style=&quot;padding:2px 12px 2px 4px&quot;&gt;first&lt;/td&gt;&lt;td style=&quot;border-bottom:2px solid red&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; align=&quot;right&quot;&gt;both columns&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="c4">
+          <mxGeometry x="-0.4" y="10" relative="1" as="geometry">
+            <mxPoint x="5" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j0" value="日本語の縦書き、「長音ー」と（括弧）。&lt;br&gt;2行目はABCと12です。" style="html=1;whiteSpace=wrap;textDirection=vertical-rl;" vertex="1" parent="1">
+          <mxGeometry x="40" y="800" width="140" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="j3" value="&lt;table border=&quot;1&quot; width=&quot;100%&quot; height=&quot;100%&quot;&gt;&lt;tr&gt;&lt;td&gt;項目&lt;/td&gt;&lt;td&gt;「値ー」&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;合計&lt;/td&gt;&lt;td&gt;12個、ABC&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;whiteSpace=wrap;textDirection=vertical-rl;overflow=fill;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="210" y="800" width="140" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="j4" value="&lt;table border=&quot;1&quot; width=&quot;100%&quot; height=&quot;100%&quot;&gt;&lt;tr&gt;&lt;td&gt;項目&lt;/td&gt;&lt;td&gt;「値ー」&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;合計&lt;/td&gt;&lt;td&gt;12個、ABC&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="html=1;whiteSpace=wrap;textDirection=vertical-lr;overflow=fill;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="380" y="800" width="140" height="240" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

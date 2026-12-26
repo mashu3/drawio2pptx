@@ -140,7 +140,8 @@ function addLabel(
   const wordWrap = style.wordWrap && paragraphs.some(({ runs }) => LINE_BREAK.test(runs.map((run) => run.text).join("")));
   const { w, h } = shape;
   shape.label = formatLabel(
-    buildLabel(paragraphs, shapeType, style.values, w, h, isImage, wordWrap, style.labelBackground), style,
+    buildLabel(paragraphs, shapeType, style.values, w, h, isImage, wordWrap, style.labelBackground), source,
+    style,
   );
   const texts = placeHtml(shape.label, source, style);
   if (!texts.length) {

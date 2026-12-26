@@ -101,7 +101,9 @@ def write_paragraphs(text_frame, label: Label, config: ConversionConfig) -> None
 
 def _add_rule(paragraph, data: TextParagraph, label: Label) -> None:
     """Draw a horizontal line as a struck out tab that is as wide as the text area."""
-    width = max(label.w - label.insets[1] - label.insets[3], 1.0)
+    top, left, bottom, right = label.insets
+    is_upright = label.vertical or label.direction in VERTICAL
+    width = max(label.h - top - bottom if is_upright else label.w - left - right, 1.0)
     tabs = ET.SubElement(paragraph._p.get_or_add_pPr(), a("tabLst"))
     ET.SubElement(tabs, a("tab"), pos=str(int(px_to_emu(width))), algn="l")
     data.runs[0] = replace(data.runs[0], text="\t", strike=True, underline=False)

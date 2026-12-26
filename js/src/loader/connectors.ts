@@ -8,12 +8,15 @@ import {
   elbowBends, End, isometricBends, loopBends, messageBends, orthogonalBends, relationBends, segmentBends, tidy,
   waypointBends,
 } from "../geom/routing";
-import { Arrow, ConnectorElement, create, Label, TextElement, type Element as ModelElement, type Insets } from "../model/model";
+import {
+  Arrow, ConnectorElement, create, GroupElement, Label, TextElement, type Element as ModelElement, type Insets,
+} from "../model/model";
 import { parseNumber } from "../numbers";
 import { parseColor } from "./color";
 import { getParentPosition, readPosition } from "./geometry";
+import { getMargins } from "./labels";
 import { CellStyle } from "./style";
-import { estimateTextSize, formatLabel, readText } from "./text";
+import { estimateTextSize, formatLabel, placeHtml, readText } from "./text";
 import { widen } from "./wide_connectors";
 
 /** How far (px) a loose end may be from a shape and still be attached to it. */
@@ -23,6 +26,8 @@ const ATTACH_DISTANCE = 30;
 const LABEL_GAP = 5;
 
 type Outlines = Map<string | null, Outline>;
+/** Cells of tables are a group. */
+type LabelElement = TextElement | GroupElement;
 type LabelEnd = "start" | "end" | null;
 
 /** Return the waypoints of an edge and the points where its loose ends are, in page coordinates. */
@@ -256,7 +261,7 @@ export function readConnector(
 /** The label of the connector itself, and the ones that are cells of their own. */
 function readLabels(
   cell: Element, style: CellStyle, page: Element, connector: ConnectorElement, orthogonal: boolean, outlines: Outlines,
-): TextElement[] {
+): LabelElement[] {
   const { fontColor } = style;
   const place = (item: Element, itemStyle: CellStyle, end: LabelEnd) => buildLabelText(
     item, itemStyle, itemStyle.fontColor ?? fontColor, itemStyle.labelBackground,
@@ -271,6 +276,10 @@ function readLabels(
     const end = getLabelEnd(child, values.align);
     const text = place(child, childStyle, end);
     if (!text) continue;
+    if (text.type === "group") {
+      labels.push(text);
+      continue;
+    }
     const { w, h } = text.label;
     if (end === "start") text.x += w / 2;
     if (end === "end") text.x -= w / 2;
@@ -287,18 +296,20 @@ function readLabels(
 /** The text of a cell, centered on a point. */
 function buildLabelText(
   cell: Element, style: CellStyle, color: string | null, background: string | null, [x, y]: Point,
-): TextElement | null {
+): LabelElement | null {
   const value = attribute(cell, "value");
   const paragraphs = value.trim() ? readText(value, color, style.text) : [];
   if (!paragraphs.length) return null;
   const [w, h] = estimateTextSize(paragraphs);
-  const align = (style.values.verticalAlign ?? "").toLowerCase();
-  return create(TextElement, {
-    x: x - w / 2, y: y - h / 2,
-    label: formatLabel(create(Label, {
-      paragraphs, w, h, word_wrap: false, background, inside: false,
-      insets: ["Top", "Left", "Bottom", "Right"].map((side) => style.number(`spacing${side}`, 0)) as Insets,
-      vertical_align: align === "top" || align === "bottom" ? align : "middle",
-    }), style),
-  });
+  const verticalAlign = (style.values.verticalAlign ?? "").toLowerCase();
+  const label = formatLabel(create(Label, {
+    paragraphs, w, h, word_wrap: false, background, inside: false,
+    insets: ["Top", "Left", "Bottom", "Right"].map((side) => style.number(`spacing${side}`, 0)) as Insets,
+    vertical_align: verticalAlign === "top" || verticalAlign === "bottom" ? verticalAlign : "middle",
+  }), value, style);
+  const insets = getMargins(style.values, (style.values.align ?? "").toLowerCase(), label.vertical_align);
+  const area = create(Label, { ...label, w: 0, h: 0, insets, vertical: style.values.horizontal === "0" });
+  const elements = placeHtml(area, value, style, color).map((text) => create(TextElement, { x, y, label: text }));
+  if (elements.length) return elements.length === 1 ? elements[0] : create(GroupElement, { elements });
+  return create(TextElement, { x: x - w / 2, y: y - h / 2, label });
 }

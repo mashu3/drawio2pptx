@@ -2,7 +2,8 @@
 Turns the edges of draw.io into connectors of the intermediate model, and their labels into texts.
 """
 import math
-from typing import Dict, List, Mapping, Optional, Tuple
+from dataclasses import replace
+from typing import Dict, List, Mapping, Optional, Tuple, Union
 
 from lxml import etree as ET
 
@@ -12,12 +13,14 @@ from ..geom.routing import (
     End, elbow_bends, isometric_bends, loop_bends, message_bends, orthogonal_bends, relation_bends, segment_bends, tidy,
     waypoint_bends,
 )
-from ..model.intermediate import Arrow, ConnectorElement, Label, TextElement
+from ..model.intermediate import Arrow, ConnectorElement, GroupElement, Label, TextElement
 from .geometry import get_parent_position
+from .labels import get_margins
 from .style import StyleExtractor
 from .text import TextReader, estimate_text_size
 
 Point = Tuple[float, float]
+LabelElement = Union[TextElement, GroupElement]  # Cells of tables are a group
 
 # Edge styles whose lines end at right angles to shapes
 _ORTHOGONAL_STYLES = ("elbow", "orthogonal", "segment", "entityrelation", "sidetoside", "toptobottom")
@@ -160,7 +163,7 @@ class ConnectorReader:
 
     def read(
         self, cell: ET.Element, page: ET.Element, outlines: Mapping[str, Outline]
-    ) -> Tuple[Optional[ConnectorElement], List[TextElement]]:
+    ) -> Tuple[Optional[ConnectorElement], List[LabelElement]]:
         """Return the connector of a cell and its labels."""
         style_str = cell.get("style", "")
         values = self.style_extractor.extract_style_values(style_str)
@@ -310,7 +313,7 @@ class ConnectorReader:
     def _read_labels(
         self, cell: ET.Element, page: ET.Element, connector: ConnectorElement, orthogonal: bool,
         outlines: Mapping[str, Outline],
-    ) -> List[TextElement]:
+    ) -> List[LabelElement]:
         """The label of the edge itself, and those that are cells of their own."""
         color = self.style_extractor.extract_font_color(cell)
         background = self.style_extractor.extract_label_background_color(cell)
@@ -329,7 +332,7 @@ class ConnectorReader:
     def _read_label_cell(
         self, cell: ET.Element, connector: ConnectorElement, orthogonal: bool,
         color: Optional[str], outlines: Mapping[str, Outline],
-    ) -> Optional[TextElement]:
+    ) -> Optional[LabelElement]:
         """A label that is a cell of its own."""
         values = self.style_extractor.extract_style_values(cell.get("style", ""))
         end = _get_label_end(cell, values.get("align"))
@@ -338,8 +341,8 @@ class ConnectorReader:
             cell, self.style_extractor.extract_font_color(cell) or color,
             self.style_extractor.extract_label_background_color(cell), x, y,
         )
-        if text is None:
-            return None
+        if text is None or isinstance(text, GroupElement):
+            return text
         w, h = text.label.w, text.label.h
         text.x = {"start": x, "end": x - w}.get(end, text.x)
         if values.get("verticalAlign") in ("top", "bottom"):
@@ -351,7 +354,7 @@ class ConnectorReader:
 
     def _build_label(
         self, cell: ET.Element, color: Optional[str], background: Optional[str], x: float, y: float
-    ) -> Optional[TextElement]:
+    ) -> Optional[LabelElement]:
         """The text of a cell, centered on a point."""
         value, style_str = cell.get("value", ""), cell.get("style", "")
         paragraphs = self.text_reader.extract_text(value, color, style_str) if value.strip() else []
@@ -369,4 +372,12 @@ class ConnectorReader:
             vertical_align=vertical_align if vertical_align in ("top", "bottom") else "middle",
         )
         self.text_reader.format_label(label, cell)
+        align = values.get("align", "").lower()
+        texts = self.text_reader.place_html(replace(
+            label, w=0.0, h=0.0, insets=get_margins(values, align, label.vertical_align),
+            vertical=values.get("horizontal") == "0",
+        ), cell, color)
+        if texts:
+            elements = [TextElement(x=x, y=y, label=text) for text in texts]
+            return elements[0] if len(elements) == 1 else GroupElement(elements=elements)
         return TextElement(x=x - w / 2, y=y - h / 2, label=label)

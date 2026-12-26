@@ -27,6 +27,8 @@ Sides = Tuple[float, float, float, float]  # top, right, bottom, left
 Border = Tuple[float, str]  # Width (px) and color
 _NO_SIDES: Sides = (0.0, 0.0, 0.0, 0.0)
 _NAMES = ("top", "right", "bottom", "left")
+# Which of these sides is above, to the right of, below and to the left of lines that run downwards
+_VERTICAL_SIDES = {"vertical-rl": (1, 2, 3, 0), "vertical-lr": (3, 2, 1, 0)}
 
 
 @dataclass
@@ -236,8 +238,9 @@ class _Table:
 
     def __init__(
         self, cells: List[_Cell], row_heights: List[Optional[_Length]], columns: Dict[int, _Length], spacing: float,
-        frame: _Block, width: Optional[_Length], height: Optional[_Length], share: float,
+        frame: _Block, width: Optional[_Length], height: Optional[_Length], share: float, is_rtl: bool,
     ):
+        self.is_rtl = is_rtl
         self.cells = cells
         self.row_heights = row_heights
         self.spacing = spacing
@@ -360,12 +363,14 @@ class _Table:
         x += max(width - own, 0.0) * self.share
         self.frame.place(x, y, own, height, None, result)
         x, y = x + self.frame.edges[3], y + self.frame.edges[0]
+        inner = sum(columns) + self.spacing * (len(columns) + 1)
         for cell in self.cells:
+            left = sum(columns[:cell.column]) + self.spacing * (cell.column + 1)
+            size = self._get_size(columns, cell.column, cell.column_span)
             cell.block.place(
-                x + sum(columns[:cell.column]) + self.spacing * (cell.column + 1),
+                x + (inner - left - size if self.is_rtl else left),
                 y + sum(rows[:cell.row]) + self.spacing * (cell.row + 1),
-                self._get_size(columns, cell.column, cell.column_span), self._get_size(rows, cell.row, cell.row_span),
-                None, result,
+                size, self._get_size(rows, cell.row, cell.row_span), None, result,
             )
 
 
@@ -400,8 +405,16 @@ def _get_share(elem, css: Dict[str, str], default: float) -> float:
 class _Reader:
     """Turns HTML into texts and tables."""
 
-    def __init__(self, finish: Callable[[List[TextParagraph]], List[TextParagraph]]):
+    def __init__(self, finish: Callable[[List[TextParagraph]], List[TextParagraph]], direction: str):
         self.finish = finish
+        self.is_rtl = direction == "rtl"
+        self.sides = _VERTICAL_SIDES.get(direction, (0, 1, 2, 3))
+        # What HTML calls width is across the lines if these run downwards
+        self.width, self.height = ("height", "width") if direction in _VERTICAL_SIDES else ("width", "height")
+
+    def _order(self, sides: Sequence) -> tuple:
+        """The sides of a box in the order that they have for its lines."""
+        return tuple(sides[index] for index in self.sides)
 
     def _enter(self, elem, outer: _Format) -> Tuple[_Format, Dict[str, str], float]:
         """The format in an element, its CSS and its font size."""
@@ -465,20 +478,21 @@ class _Reader:
         if not is_container and elem.tag not in BLOCK_TAGS:
             return None
         inner, css, font_size = self._enter(elem, outer)
-        padding, borders = _read_padding(css, font_size), _read_borders(css, font_size)
+        padding = self._order(_read_padding(css, font_size))
+        borders = self._order(_read_borders(css, font_size))
         fill = _read_fill(elem, css) if elem.tag in BLOCK_TAGS else None
-        margins: Sides = tuple(max(get_margin(css, name, font_size) or 0.0, 0.0) for name in _NAMES)
+        margins: Sides = self._order([max(get_margin(css, name, font_size) or 0.0, 0.0) for name in _NAMES])
         has_box = bool(fill) or any(padding) or any(borders) or margins[1] > 0
         if not is_container and (elem.tag not in ("div", "p") or not has_box):
             return None
         block = _Block(
-            self.read_content(elem, inner), padding, borders, fill, _read_length(elem, css, "height", font_size)
+            self.read_content(elem, inner), padding, borders, fill, _read_length(elem, css, self.height, font_size)
         )
         return _Block([block], margins) if any(margins) else block
 
     def _read_table(self, elem, outer: _Format) -> Optional[_Node]:
         table, css, font_size = self._enter(elem, outer)
-        table.table_share = 0.0
+        table.table_share = 1.0 if self.is_rtl else 0.0
         groups = [(part, part.tag, table) for part in elem if part.tag in ("thead", "tbody", "tfoot", "tr")]
         groups.sort(key=lambda group: {"thead": 0, "tfoot": 2}.get(group[1], 1))
         rows = []
@@ -503,7 +517,7 @@ class _Reader:
         taken = set()
         for index, (row, style) in enumerate(rows):
             style, row_css, size = self._enter(row, style)
-            heights.append(_read_length(row, row_css, "height", size))
+            heights.append(_read_length(row, row_css, self.height, size))
             row_fill, row_share = _read_fill(row, row_css), _get_share(row, row_css, 0.5)
             column = 0
             for cell in (cell for cell in row if cell.tag in ("td", "th")):
@@ -515,14 +529,14 @@ class _Reader:
                 taken.update((index + r, column + c) for r in range(row_span) for c in range(column_span))
                 block = _Block(
                     self.read_content(cell, inner),
-                    _read_padding(cell_css, size, padding.value if padding else _CELL_PADDING),
-                    _read_borders(cell_css, size, (1.0, color) if line > 0 else None),
+                    self._order(_read_padding(cell_css, size, padding.value if padding else _CELL_PADDING)),
+                    self._order(_read_borders(cell_css, size, (1.0, color) if line > 0 else None)),
                     _read_fill(cell, cell_css) or row_fill, share=_get_share(cell, cell_css, row_share),
                     is_collapsed=is_collapsed,
                 )
                 cells.append(_Cell(
                     block, index, column, row_span, column_span,
-                    _read_length(cell, cell_css, "width", size), _read_length(cell, cell_css, "height", size),
+                    _read_length(cell, cell_css, self.width, size), _read_length(cell, cell_css, self.height, size),
                 ))
                 column += column_span
         if not cells:
@@ -530,42 +544,89 @@ class _Reader:
         columns: Dict[int, _Length] = {}
         parts = [part for group in elem for part in ([group] if group.tag == "col" else group)]
         for index, column in enumerate(part for part in parts if part.tag == "col"):
-            length = _read_length(column, parse_css(column.get("style", "")), "width", font_size)
+            length = _read_length(column, parse_css(column.get("style", "")), self.width, font_size)
             if length:
                 columns[index] = length
-        borders = _read_borders(css, font_size, (line, color) if line > 0 else None)
+        borders = self._order(_read_borders(css, font_size, (line, color) if line > 0 else None))
         if is_collapsed and any(any(cell.block.borders) for cell in cells):
             borders = [None] * 4  # The cells have the same lines
         margins = css.get("margin", "").split() + [css.get("margin-left"), css.get("margin-right")]
         share = {"center": 0.5, "right": 1.0}.get((elem.get("align") or "").lower(), outer.table_share)
         return _Table(
             cells, heights, columns, 0.0 if is_collapsed else spacing.value if spacing else _CELL_SPACING,
-            _Block([], _read_padding(css, font_size), borders, _read_fill(elem, css)),
-            _read_length(elem, css, "width", font_size), _read_length(elem, css, "height", font_size),
-            0.5 if "auto" in margins else share,
+            _Block([], self._order(_read_padding(css, font_size)), borders, _read_fill(elem, css)),
+            _read_length(elem, css, self.width, font_size), _read_length(elem, css, self.height, font_size),
+            0.5 if "auto" in margins else share, self.is_rtl,
         )
 
 
+@dataclass
+class Area:
+    """Where the content of a label goes, and how."""
+    w: float
+    h: float
+    align: str = "center"
+    vertical_align: str = "middle"
+    wraps: bool = False
+    fills_width: bool = False  # The content is as wide as the area. Otherwise it is as large as needed
+    fills_height: bool = False
+    direction: str = "ltr"  # As in labels
+    is_turned: bool = False  # Counterclockwise by 90 degrees
+    fill: Optional[str] = None  # Of the whole content
+    border: Optional[Border] = None
+
+
+def _turn(label: Label, area: Area) -> None:
+    """Move what was placed as if lines ran from left to right to where it is if they run up or down."""
+    x, y, w, h = label.x, label.y, label.w, label.h
+    top, left, bottom, right = label.insets
+    if area.is_turned:
+        label.x, label.y, label.insets = y, area.h - x - w, (right, top, left, bottom)
+    elif area.direction == "vertical-rl":
+        label.x, label.y, label.insets = area.w - y - h, x, (left, bottom, right, top)
+    else:
+        label.x, label.y, label.insets = y, x, (left, top, right, bottom)
+    label.w, label.h = h, w
+    label.vertical = area.is_turned
+
+
 def lay_out_html(
-    root, run: TextRun, align: str, vertical_align: str, w: float, h: float, wraps: bool, fills_width: bool,
-    fills_height: bool, finish: Callable[[List[TextParagraph]], List[TextParagraph]],
+    root, run: TextRun, area: Area, finish: Callable[[List[TextParagraph]], List[TextParagraph]],
 ) -> List[Label]:
     """
     Place the content of an element in an area.
 
     Args:
         run: Format of what HTML does not format
-        fills_width, fills_height: Whether the content is as large as the area. Otherwise it is as large as needed
         finish: What to do with all paragraphs before they are measured
     """
-    content = _Block(_Reader(finish).read_content(root, _Format(run, align, can_wrap=wraps)))
-    width = w
-    if not fills_width:
+    is_vertical = area.direction.startswith("vertical") and not area.is_turned
+    is_rtl = area.direction == "rtl"
+    reader = _Reader(finish, area.direction if is_vertical or is_rtl else "ltr")
+    nodes = reader.read_content(
+        root, _Format(run, area.align, can_wrap=area.wraps, table_share=1.0 if is_rtl else 0.0)
+    )
+    content = _Block(nodes, borders=[area.border] * 4, fill=area.fill)
+    # Along the lines and across them, as if they ran from left to right
+    w, h = (area.h, area.w) if area.is_turned or is_vertical else (area.w, area.h)
+    x_share = {"left": 0.0, "right": 1.0}.get(area.align, 0.5)
+    y_share = {"top": 0.0, "bottom": 1.0}.get(area.vertical_align, 0.5)
+    fills_width, fills_height = area.fills_width, area.fills_height
+    if is_vertical:
+        fills_width, fills_height = fills_height, fills_width
+        x_share, y_share = y_share, 1 - x_share if area.direction == "vertical-rl" else x_share
+    if fills_width:
+        width = w
+    elif is_vertical:
+        width = max(min(content.max_width, w), content.min_width) if area.wraps else content.max_width
+    else:
         # draw.io makes labels that do not wrap as narrow as possible
-        width = max(min(content.max_width, w), content.min_width) if wraps else content.min_width
+        width = max(min(content.max_width, w), content.min_width) if area.wraps else content.min_width
     height = h if fills_height else content.get_height(width)
     result: List[Label] = []
-    x = (w - width) * {"left": 0.0, "right": 1.0}.get(align, 0.5)
-    y = (h - height) * {"top": 0.0, "bottom": 1.0}.get(vertical_align, 0.5)
-    content.place(x, y, width, height, h if fills_height else None, result)
+    content.place((w - width) * x_share, (h - height) * y_share, width, height, h if fills_height else None, result)
+    for label in result:
+        if area.is_turned or is_vertical:
+            _turn(label, area)
+        label.direction = area.direction
     return result

@@ -25,6 +25,8 @@ const MAX_SPAN = 100;
 
 type Side = "top" | "right" | "bottom" | "left";
 const SIDES: Side[] = ["top", "right", "bottom", "left"];
+/** Which of these sides is above, to the right of, below and to the left of lines that run downwards. */
+const VERTICAL_SIDES: Record<string, number[]> = { "vertical-rl": [1, 2, 3, 0], "vertical-lr": [3, 2, 1, 0] };
 type Sides = [top: number, right: number, bottom: number, left: number];
 type Border = [width: number, color: string];
 
@@ -258,6 +260,7 @@ interface TableLook {
   width: Length | null;
   height: Length | null;
   share: number;
+  isRtl: boolean;
 }
 
 /** The cells of a table, and the size of its columns and rows. */
@@ -397,10 +400,13 @@ class Table implements Item {
     x += Math.max(width - own, 0) * share;
     frame.place(x, y, own, height, null, result);
     [x, y] = [x + frame.edges[3], y + frame.edges[0]];
+    const inner = sum(columns) + spacing * (columns.length + 1);
     for (const { block, row, column, rowSpan, columnSpan } of this.cells) {
+      const left = sum(columns.slice(0, column)) + spacing * (column + 1);
+      const size = this.getSize(columns, column, columnSpan);
       block.place(
-        x + sum(columns.slice(0, column)) + spacing * (column + 1), y + sum(rows.slice(0, row)) + spacing * (row + 1),
-        this.getSize(columns, column, columnSpan), this.getSize(rows, row, rowSpan), null, result,
+        x + (this.look.isRtl ? inner - left - size : left), y + sum(rows.slice(0, row)) + spacing * (row + 1),
+        size, this.getSize(rows, row, rowSpan), null, result,
       );
     }
   }
@@ -422,7 +428,26 @@ const childrenOf = (element: Element, ...names: string[]): Element[] =>
 
 /** Turns HTML into texts and tables. */
 class Reader {
-  constructor(private readonly finish: (paragraphs: TextParagraph[]) => TextParagraph[]) {}
+  private readonly isRtl: boolean;
+  private readonly sides: number[];
+  /** What HTML calls width is across the lines if these run downwards. */
+  private readonly width: "width" | "height" = "width";
+  private readonly height: "width" | "height" = "height";
+
+  constructor(private readonly finish: (paragraphs: TextParagraph[]) => TextParagraph[], direction: string) {
+    this.isRtl = direction === "rtl";
+    this.sides = VERTICAL_SIDES[direction] ?? [0, 1, 2, 3];
+    if (direction in VERTICAL_SIDES) [this.width, this.height] = ["height", "width"];
+  }
+
+  /** The sides of a box in the order that they have for its lines. */
+  private order<T extends Sides | (Border | null)[]>(sides: T): T {
+    return this.sides.map((index) => sides[index]) as T;
+  }
+
+  private readSize(element: Element, css: Css, name: "width" | "height", fontSize: number): Length | null {
+    return readLength([css[name], attribute(element, name)], fontSize);
+  }
 
   /** The format in an element, its CSS and its font size. */
   private enter(element: Element, outer: Format): [format: Format, css: Css, fontSize: number] {
@@ -476,19 +501,19 @@ class Reader {
     const isContainer = element.getElementsByTagName("table").length > 0;
     if (!isContainer && !BLOCK_TAGS.has(tag)) return null;
     const [inner, css, fontSize] = this.enter(element, outer);
-    const [padding, borders] = [readPadding(css, fontSize), readBorders(css, fontSize)];
+    const [padding, borders] = [this.order(readPadding(css, fontSize)), this.order(readBorders(css, fontSize))];
     const fill = BLOCK_TAGS.has(tag) ? readFill(element, css) : null;
-    const margins = SIDES.map((side) => Math.max(getMargin(css, side, fontSize) ?? 0, 0)) as Sides;
+    const margins = this.order(SIDES.map((side) => Math.max(getMargin(css, side, fontSize) ?? 0, 0)) as Sides);
     const hasBox = fill !== null || padding.some(Boolean) || borders.some(Boolean) || margins[1] > 0;
     if (!isContainer && ((tag !== "div" && tag !== "p") || !hasBox)) return null;
-    const height = readLength([css.height, attribute(element, "height")], fontSize);
+    const height = this.readSize(element, css, this.height, fontSize);
     const block = new Block(this.readContent(element, inner), { padding, borders, fill, height });
     return margins.some(Boolean) ? new Block([block], { padding: margins }) : block;
   }
 
   private readTable(element: Element, outer: Format): Item | null {
     const [table, css, fontSize] = this.enter(element, outer);
-    table.tableShare = 0;
+    table.tableShare = this.isRtl ? 1 : 0;
     const rank = (part: Element) => lookup({ thead: 0, tfoot: 2 }, part.localName) ?? 1;
     const parts = childrenOf(element, "thead", "tbody", "tfoot", "tr").sort((a, b) => rank(a) - rank(b));
     const rows = parts.flatMap((part): [Element, Format][] => {
@@ -508,7 +533,7 @@ class Reader {
     const taken = new Set<string>();
     for (const [row, [rowElement, outerFormat]] of rows.entries()) {
       const [style, rowCss, rowSize] = this.enter(rowElement, outerFormat);
-      rowHeights.push(readLength([rowCss.height, attribute(rowElement, "height")], rowSize));
+      rowHeights.push(this.readSize(rowElement, rowCss, this.height, rowSize));
       const [rowFill, rowShare] = [readFill(rowElement, rowCss), getShare(rowElement, rowCss, 0.5)];
       let column = 0;
       for (const cell of childrenOf(rowElement, "td", "th")) {
@@ -518,14 +543,14 @@ class Reader {
         const columnSpan = readSpan(cell, "colspan");
         for (const r of range(row, rowSpan)) for (const c of range(column, columnSpan)) taken.add(`${r} ${c}`);
         const block = new Block(this.readContent(cell, inner), {
-          padding: readPadding(cellCss, size, padding ? padding.value : CELL_PADDING),
-          borders: readBorders(cellCss, size, line > 0 ? [1, color] : null),
+          padding: this.order(readPadding(cellCss, size, padding ? padding.value : CELL_PADDING)),
+          borders: this.order(readBorders(cellCss, size, line > 0 ? [1, color] : null)),
           fill: readFill(cell, cellCss) ?? rowFill, share: getShare(cell, cellCss, rowShare), isCollapsed,
         });
         cells.push({
           block, row, column, rowSpan, columnSpan,
-          width: readLength([cellCss.width, attribute(cell, "width")], size),
-          height: readLength([cellCss.height, attribute(cell, "height")], size),
+          width: this.readSize(cell, cellCss, this.width, size),
+          height: this.readSize(cell, cellCss, this.height, size),
         });
         column += columnSpan;
       }
@@ -535,25 +560,25 @@ class Reader {
     const groups = childrenOf(element, "colgroup", "col");
     const definitions = groups.flatMap((group) => (group.localName === "col" ? [group] : childrenOf(group, "col")));
     for (const [index, column] of definitions.entries()) {
-      const own = parseCss(attribute(column, "style"));
-      const length = readLength([own.width, attribute(column, "width")], fontSize);
+      const length = this.readSize(column, parseCss(attribute(column, "style")), this.width, fontSize);
       if (length) columns.set(index, length);
     }
     // If the cells have lines, these are the same as the ones of the table
     const hasLines = isCollapsed && cells.some(({ block }) => block.borders.some(Boolean));
-    const borders = hasLines ? undefined : readBorders(css, fontSize, line > 0 ? [line, color] : null);
+    const borders = hasLines ? undefined : this.order(readBorders(css, fontSize, line > 0 ? [line, color] : null));
     const margins = [...(css.margin ?? "").split(/\s+/), css["margin-left"], css["margin-right"]];
     const share = lookup({ center: 0.5, right: 1 }, attribute(element, "align").toLowerCase()) ?? outer.tableShare;
     return new Table(cells, {
       rowHeights, columns, spacing: isCollapsed ? 0 : spacing ? spacing.value : CELL_SPACING,
-      frame: new Block([], { padding: readPadding(css, fontSize), borders, fill: readFill(element, css) }),
-      width: readLength([css.width, attribute(element, "width")], fontSize),
-      height: readLength([css.height, attribute(element, "height")], fontSize),
-      share: margins.includes("auto") ? 0.5 : share,
+      frame: new Block([], { padding: this.order(readPadding(css, fontSize)), borders, fill: readFill(element, css) }),
+      width: this.readSize(element, css, this.width, fontSize),
+      height: this.readSize(element, css, this.height, fontSize),
+      share: margins.includes("auto") ? 0.5 : share, isRtl: this.isRtl,
     });
   }
 }
 
+/** Where the content of a label goes, and how. */
 export interface HtmlArea {
   w: number;
   h: number;
@@ -563,6 +588,25 @@ export interface HtmlArea {
   /** Whether the content is as large as the area. Otherwise it is as large as needed. */
   fillsWidth: boolean;
   fillsHeight: boolean;
+  direction: Label["direction"];
+  /** Counterclockwise by 90 degrees. */
+  isTurned: boolean;
+  /** Of the whole content. */
+  fill: string | null;
+  border: Border | null;
+}
+
+/** Move what was placed as if lines ran from left to right to where it is if they run up or down. */
+function turn(label: Label, { w: areaW, h: areaH, isTurned, direction }: HtmlArea): void {
+  const { x, y, w, h, insets: [top, left, bottom, right] } = label;
+  if (isTurned) {
+    Object.assign(label, { x: y, y: areaH - x - w, insets: [right, top, left, bottom] });
+  } else if (direction === "vertical-rl") {
+    Object.assign(label, { x: areaW - y - h, y: x, insets: [left, bottom, right, top] });
+  } else {
+    Object.assign(label, { x: y, y: x, insets: [left, top, right, bottom] });
+  }
+  Object.assign(label, { w: h, h: w, vertical: isTurned });
 }
 
 /**
@@ -572,16 +616,32 @@ export interface HtmlArea {
 export function layOutHtml(
   root: Element, run: TextRun, area: HtmlArea, finish: (paragraphs: TextParagraph[]) => TextParagraph[],
 ): Label[] {
-  const { w, h, align, verticalAlign, wraps, fillsWidth, fillsHeight } = area;
-  const format: Format = { run, align, lineSpacing: 1, canWrap: wraps, tableShare: 0 };
-  const content = new Block(new Reader(finish).readContent(root, format));
+  const { align, verticalAlign, wraps, direction, isTurned, fill, border } = area;
+  const isVertical = direction.startsWith("vertical") && !isTurned;
+  const isRtl = direction === "rtl";
+  const reader = new Reader(finish, isVertical || isRtl ? direction : "ltr");
+  const format: Format = { run, align, lineSpacing: 1, canWrap: wraps, tableShare: isRtl ? 1 : 0 };
+  const content = new Block(reader.readContent(root, format), { borders: [border, border, border, border], fill });
+  // Along the lines and across them, as if they ran from left to right
+  const [w, h] = isTurned || isVertical ? [area.h, area.w] : [area.w, area.h];
+  let xShare = align === "left" ? 0 : align === "right" ? 1 : 0.5;
+  let yShare = verticalAlign === "top" ? 0 : verticalAlign === "bottom" ? 1 : 0.5;
+  let { fillsWidth, fillsHeight } = area;
+  if (isVertical) {
+    [fillsWidth, fillsHeight] = [fillsHeight, fillsWidth];
+    [xShare, yShare] = [yShare, direction === "vertical-rl" ? 1 - xShare : xShare];
+  }
   // draw.io makes labels that do not wrap as narrow as possible
-  const own = wraps ? Math.max(Math.min(content.maxWidth, w), content.minWidth) : content.minWidth;
+  const own = wraps
+    ? Math.max(Math.min(content.maxWidth, w), content.minWidth)
+    : isVertical ? content.maxWidth : content.minWidth;
   const width = fillsWidth ? w : own;
   const height = fillsHeight ? h : content.getHeight(width);
-  const x = (w - width) * (align === "left" ? 0 : align === "right" ? 1 : 0.5);
-  const y = (h - height) * (verticalAlign === "top" ? 0 : verticalAlign === "bottom" ? 1 : 0.5);
   const result: Label[] = [];
-  content.place(x, y, width, height, fillsHeight ? h : null, result);
+  content.place((w - width) * xShare, (h - height) * yShare, width, height, fillsHeight ? h : null, result);
+  for (const label of result) {
+    if (isTurned || isVertical) turn(label, area);
+    label.direction = direction;
+  }
   return result;
 }

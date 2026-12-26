@@ -102,7 +102,9 @@ function writeFormat(data: TextParagraph, margin: number, start: number, label: 
   const bullets = number
     ? [el("a:buFont", { typeface: "+mj-lt" }), el("a:buAutoNum", { type: number, startAt: start === 1 ? null : start })]
     : [el("a:buFont", { typeface: "Arial" }), el("a:buChar", { char: BULLETS[bullet ?? "bullet"] })];
-  const width = Math.max(label.w - label.insets[1] - label.insets[3], 1);
+  const [top, left, bottom, right] = label.insets;
+  const isUpright = label.vertical || lookup(VERTICAL, label.direction) !== undefined;
+  const width = Math.max(isUpright ? label.h - top - bottom : label.w - left - right, 1);
   return el(
     "a:pPr",
     {

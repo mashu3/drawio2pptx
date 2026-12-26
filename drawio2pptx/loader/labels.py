@@ -33,8 +33,14 @@ def get_label_side(style: Mapping[str, str], is_image: bool) -> Tuple[int, int]:
     return (0, 1) if is_image and side == (0, 0) else side
 
 
+def get_margins(style: Mapping[str, str], align: str, vertical_align: Optional[str]) -> Insets:
+    """Space that draw.io leaves around a label. It turns with the text."""
+    top, left, bottom, right = _get_margins(style, align, vertical_align)
+    return (right, top, left, bottom) if style.get("horizontal") == "0" else (top, left, bottom, right)
+
+
 def _get_margins(style: Mapping[str, str], align: str, vertical_align: Optional[str]) -> Insets:
-    """Space that draw.io leaves around a label."""
+    """The space around a label that is not turned."""
     if style.get("overflow") in ("fill", "width"):
         return (0.0, 0.0, 0.0, 0.0)
     spacing = style_number(style, "spacing", _SPACING)
@@ -167,10 +173,7 @@ def build_label(
         label.inside = False
         label.insets = _get_margins(style, align, vertical_align)
     else:
-        margins = _get_margins(style, align, vertical_align)
-        if style.get("horizontal") == "0":
-            top, left, bottom, right = margins
-            margins = (right, top, left, bottom)  # They turn with the text
+        margins = get_margins(style, align, vertical_align)
         free = _get_title_insets(shape_type, style, w, h)
         label.insets = tuple(margin + space for margin, space in zip(margins, free))
         label.vertical = style.get("horizontal") == "0"

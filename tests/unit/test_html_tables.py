@@ -2,14 +2,15 @@
 import pytest
 from lxml import html
 
-from drawio2pptx.loader.html_tables import lay_out_html
+from drawio2pptx.loader.html_tables import Area, lay_out_html
 from drawio2pptx.model.intermediate import TextRun
 
 
-def lay_out(text, w=200.0, h=100.0, fills=True, wraps=False, align="left"):
+def lay_out(text, w=200.0, h=100.0, fills=True, wraps=False, align="left", **others):
     root = html.fromstring(f"<div>{text}</div>")
     run = TextRun("", "Helvetica", 10.0)
-    return lay_out_html(root, run, align, "middle", w, h, wraps, fills, fills, lambda paragraphs: paragraphs)
+    area = Area(w, h, align, "middle", wraps, fills, fills, **others)
+    return lay_out_html(root, run, area, lambda paragraphs: paragraphs)
 
 
 def texts_of(labels):
@@ -86,3 +87,49 @@ def test_deeply_nested_tables_are_quick():
     for _ in range(15):
         text = f"<table><tr><td>{text}</td></tr></table>"
     assert len(lay_out(text)) == 1
+
+
+SMALL = (
+    '<table cellspacing="0" cellpadding="0" style="width:100%;height:100%">'
+    '<tr><td width="25%" height="30%">a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table>'
+)
+
+
+@pytest.mark.parametrize("others, a, d", [
+    ({"direction": "rtl"}, (150, 0, 50, 30), (0, 30, 150, 70)),
+    # Turned counterclockwise: lines start at the bottom, and the first row is on the left
+    ({"is_turned": True}, (0, 75, 60, 25), (60, 0, 140, 75)),
+    # The width is still the one from left to right if lines run downwards
+    ({"direction": "vertical-rl"}, (150, 0, 50, 30), (0, 30, 150, 70)),
+    ({"direction": "vertical-lr"}, (0, 0, 50, 30), (50, 30, 150, 70)),
+])
+def test_direction_of_the_lines(others, a, d):
+    cells = texts_of(lay_out(SMALL, **others))
+    assert (cells["a"].x, cells["a"].y, cells["a"].w, cells["a"].h) == pytest.approx(a)
+    assert (cells["d"].x, cells["d"].y, cells["d"].w, cells["d"].h) == pytest.approx(d)
+    assert cells["a"].vertical == others.get("is_turned", False)
+    assert cells["a"].direction == others.get("direction", "ltr")
+
+
+@pytest.mark.parametrize("others", [{"is_turned": True}, {"direction": "vertical-rl"}, {"direction": "vertical-lr"}])
+def test_padding_and_lines_of_text_that_is_not_horizontal(others):
+    cell = 'style="padding-left:9px;border-right:2px solid red"'
+    labels = lay_out(f"<table><tr><td {cell}>a</td></tr></table>", **others)
+    line, text = sorted(labels, key=lambda item: item.w * item.h)
+    top, left, bottom, right = text.insets
+    if "is_turned" in others:
+        # What was on the left is at the bottom
+        assert bottom == 9 and line.h == 2 and line.y == text.y
+    else:
+        assert left == 9 and line.w == 2 and line.x + line.w == pytest.approx(text.x + text.w)
+
+
+def test_box_around_all():
+    box, cell = lay_out("<table><tr><td>a</td></tr></table>", fills=False, border=(1.0, "FF0000"), fill="00FF00")
+    assert (box.border, box.fill, cell.border, cell.fill) == ("FF0000", "00FF00", None, None)
+    assert box.x < cell.x and box.x + box.w > cell.x + cell.w
+
+
+def test_label_of_a_connector_is_around_its_point():
+    (cell,) = lay_out("<table><tr><td>a</td></tr></table>", w=0, h=0, fills=False, align="center")
+    assert (cell.x + cell.w / 2, cell.y + cell.h / 2) == pytest.approx((0, 0))

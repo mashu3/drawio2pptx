@@ -542,6 +542,7 @@
           "w": 180.0,
           "h": 80.0,
           "texts": [
+            {"x": 45.988, "y": 28.3, "w": 88.024, "h": 23.4, "inside": false, "fill": "FFFFCC", "opacity": 0.6},
             {
               "paragraphs": [{"runs": [{"text": "outer", "font_family": "Helvetica"}]}],
               "x": 45.988,
@@ -551,7 +552,6 @@
               "inside": false,
               "insets": [4.5, 10.5, 4.5, 10.5],
               "word_wrap": false,
-              "background": "FFFFCC",
               "border": "0066CC",
               "opacity": 0.6
             },
@@ -561,7 +561,6 @@
               "w": 39.676,
               "h": 23.4,
               "inside": false,
-              "background": "FFFFCC",
               "border": "0066CC",
               "opacity": 0.6
             },
@@ -571,7 +570,6 @@
               "w": 35.676,
               "h": 19.4,
               "inside": false,
-              "background": "FFFFCC",
               "border": "808080",
               "opacity": 0.6
             },
@@ -584,7 +582,6 @@
               "inside": false,
               "insets": [1.5, 1.5, 1.5, 1.5],
               "word_wrap": false,
-              "background": "FFFFCC",
               "border": "808080",
               "opacity": 0.6
             },
@@ -597,7 +594,6 @@
               "inside": false,
               "insets": [1.5, 1.5, 1.5, 1.5],
               "word_wrap": false,
-              "background": "FFFFCC",
               "border": "808080",
               "opacity": 0.6
             }
@@ -642,23 +638,31 @@
           "y": 480.0,
           "w": 60.0,
           "h": 100.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
-          "label": {
-            "paragraphs": [
-              {
-                "runs": [
-                  {"text": "up", "font_family": "Helvetica"},
-                  {"text": " ", "font_family": "Helvetica"},
-                  {"text": "wards", "font_family": "Helvetica"}
-                ]
-              }
-            ],
-            "w": 60.0,
-            "h": 100.0,
-            "insets": [0.0, 2.0, 0.0, 2.0],
-            "word_wrap": false,
-            "vertical": true
-          }
+          "texts": [
+            {
+              "paragraphs": [{"runs": [{"text": "up", "font_family": "Helvetica"}]}],
+              "x": 21.8,
+              "y": 60.33,
+              "w": 16.4,
+              "h": 15.344,
+              "inside": false,
+              "insets": [1.0, 1.0, 1.0, 1.0],
+              "word_wrap": false,
+              "vertical": true
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "wards", "font_family": "Helvetica"}]}],
+              "x": 21.8,
+              "y": 24.326,
+              "w": 16.4,
+              "h": 34.004,
+              "inside": false,
+              "insets": [1.0, 1.0, 1.0, 1.0],
+              "word_wrap": false,
+              "vertical": true
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
         },
         {
           "type": "shape",

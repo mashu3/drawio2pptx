@@ -16,7 +16,7 @@ from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..logger import ConversionLogger
 from ..model.intermediate import Label, TextParagraph, TextRun
 from .formulas import read_formulas
-from .html_tables import lay_out_html
+from .html_tables import Area, lay_out_html
 from .html_text import html_to_paragraphs
 from .label_images import place_images, reserve_space
 from .style import StyleExtractor
@@ -65,10 +65,10 @@ def estimate_text_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
     return (width, height)
 
 
-def get_direction(name: str, paragraphs: List[TextParagraph]) -> str:
-    """The direction of a text for the value of textDirection. "auto" goes by the first letter."""
+def get_direction(name: str, source: str) -> str:
+    """The direction of a text for the value of textDirection. "auto" goes by the first letter, even in a tag."""
     if name == "auto":
-        letter = _LETTER.search("".join(run.text for paragraph in paragraphs for run in paragraph.runs))
+        letter = _LETTER.search(source)
         return "rtl" if letter and letter.group() > "z" else "ltr"
     return name if name in ("rtl", "vertical-rl", "vertical-lr") else "ltr"
 
@@ -153,17 +153,33 @@ class TextReader:
         """
         style_str = cell.get("style", "")
         base, text, align = self._read_label(cell.get("value", ""), font_color, style_str)
-        if not _NEEDS_LAYOUT.search(text) or label.vertical or label.direction != "ltr" or label.border:
+        values = self.style_extractor.extract_style_values(style_str)
+        is_vertical = label.direction.startswith("vertical")
+        # PowerPoint has no lines around text, and those of the text box would be around the whole shape
+        has_frame = label.border and values.get("html") == "1" and (label.vertical or is_vertical)
+        if not _NEEDS_LAYOUT.search(text) and not has_frame:
             return []
-        overflow = self.style_extractor.extract_style_value(style_str, "overflow")
+        overflow = values.get("overflow")
         top, left, bottom, right = label.insets
+        w, h = label.w - left - right, label.h - top - bottom
+
+        def finish(paragraphs: List[TextParagraph]) -> List[TextParagraph]:
+            paragraphs = self._finish(_apply_defaults(paragraphs, base))
+            for run in (run for paragraph in paragraphs for run in paragraph.runs if is_vertical):
+                run.image = None
+            return paragraphs
+
         try:
             texts = lay_out_html(
                 self._parse_html(text, style_str),
-                replace(base, bold=False, italic=False, underline=False, strike=False), align, label.vertical_align,
-                max(label.w - left - right, 1.0), max(label.h - top - bottom, 1.0),
-                self.style_extractor.extract_word_wrap(style_str), overflow in ("fill", "width"), overflow == "fill",
-                lambda paragraphs: self._finish(_apply_defaults(paragraphs, base)),
+                replace(base, bold=False, italic=False, underline=False, strike=False),
+                Area(
+                    # The label of a connector is on a point
+                    max(w, 1.0) if label.w else w, max(h, 1.0) if label.h else h, align, label.vertical_align,
+                    bool(label.w) and self.style_extractor.extract_word_wrap(style_str),
+                    overflow in ("fill", "width"), overflow == "fill", label.direction, label.vertical,
+                    label.background, (label.border_width, label.border) if label.border else None,
+                ), finish,
             )
         except Exception as e:
             if self.logger:
@@ -171,7 +187,7 @@ class TextReader:
             return []
         for item in texts:
             item.x, item.y = item.x + label.x + left, item.y + label.y + top
-            item.background, item.opacity, item.shadow = label.background, label.opacity, label.shadow
+            item.opacity, item.shadow = label.opacity, label.shadow
         return [place_images(item) for item in texts]
 
     def format_label(self, label: Label, cell: ET.Element) -> None:
@@ -184,7 +200,7 @@ class TextReader:
         label.opacity = min(max(style_number(values, "textOpacity", 100.0) / 100, 0.0), 1.0)
         if values.get("textShadow") == "1":
             label.shadow = self.style_extractor.read_shadow(style_str)
-        label.direction = get_direction(values.get("textDirection", ""), label.paragraphs)
+        label.direction = get_direction(values.get("textDirection", ""), cell.get("value", ""))
         if label.direction.startswith("vertical") and values.get("html") != "1":
             label.direction = "ltr"  # as in draw.io
         if label.direction.startswith("vertical"):

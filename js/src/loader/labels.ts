@@ -33,8 +33,14 @@ function getLabelSide(style: StyleValues, isImage: boolean): [number, number] {
   return isImage && !x && !y ? [0, 1] : [x, y];
 }
 
-/** Space that draw.io leaves around a label. */
-function getMargins(style: StyleValues, align: string, verticalAlign: VerticalAlign): Insets {
+/** Space that draw.io leaves around a label. It turns with the text. */
+export function getMargins(style: StyleValues, align: string, verticalAlign: VerticalAlign): Insets {
+  const [top, left, bottom, right] = getUprightMargins(style, align, verticalAlign);
+  return style.horizontal === "0" ? [right, top, left, bottom] : [top, left, bottom, right];
+}
+
+/** The space around a label that is not turned. */
+function getUprightMargins(style: StyleValues, align: string, verticalAlign: VerticalAlign): Insets {
   if (style.overflow === "fill" || style.overflow === "width") return [0, 0, 0, 0];
   const spacing = styleNumber(style, "spacing", SPACING);
   const [top, left, bottom, right] = ["Top", "Left", "Bottom", "Right"].map((side) =>
@@ -192,11 +198,7 @@ export function fitLabel(label: Label, style: StyleValues): Label {
 
 function placeInside(label: Label, shapeType: string, style: StyleValues, align: string): void {
   const { w, h } = label;
-  let margins = getMargins(style, align, label.vertical_align);
-  if (style.horizontal === "0") {
-    const [top, left, bottom, right] = margins;
-    margins = [right, top, left, bottom]; // They turn with the text
-  }
+  const margins = getMargins(style, align, label.vertical_align);
   const free = getTitleInsets(shapeType, style, w, h);
   label.insets = margins.map((margin, index) => margin + free[index]) as Insets;
   label.vertical = style.horizontal === "0";

@@ -93,39 +93,52 @@ export function readText(source: string, fontColor: string | null, styleText: st
  * Return the texts of a label in HTML that is more than lines of text, or nothing if there are only lines.
  * They go where the label is, which has the same content as a single text.
  */
-export function placeHtml(label: Label, source: string, style: CellStyle): Label[] {
+export function placeHtml(
+  label: Label, source: string, style: CellStyle, fontColor = style.fontColor,
+): Label[] {
   const { values } = style;
-  const [base, text, align] = readSource(source, style.fontColor, values);
-  if (!NEEDS_LAYOUT.test(text) || label.vertical || label.direction !== "ltr" || label.border) return [];
+  const [base, text, align] = readSource(source, fontColor, values);
+  const isVertical = label.direction.startsWith("vertical");
+  // PowerPoint has no lines around text, and those of the text box would be around the whole shape
+  const hasFrame = label.border !== null && values.html === "1" && (label.vertical || isVertical);
+  if (!NEEDS_LAYOUT.test(text) && !hasFrame) return [];
   const [top, left, bottom, right] = label.insets;
+  const [w, h] = [label.w - left - right, label.h - top - bottom];
+  const { background, border, border_width, opacity, shadow } = label;
+  const finish = (paragraphs: TextParagraph[]) => {
+    const finished = reserveSpace(readFormulas(applyDefaults(paragraphs, base)));
+    if (isVertical) for (const run of finished.flatMap(({ runs }) => runs)) run.image = null;
+    return finished;
+  };
   const texts = layOutHtml(parseLabel(text, values), withoutFlags(base), {
-    w: Math.max(label.w - left - right, 1), h: Math.max(label.h - top - bottom, 1), align,
-    verticalAlign: label.vertical_align, wraps: style.wordWrap,
+    // The label of a connector is on a point
+    w: label.w ? Math.max(w, 1) : w, h: label.h ? Math.max(h, 1) : h, align,
+    verticalAlign: label.vertical_align, wraps: label.w > 0 && style.wordWrap,
     fillsWidth: values.overflow === "fill" || values.overflow === "width", fillsHeight: values.overflow === "fill",
-  }, (paragraphs) => reserveSpace(readFormulas(applyDefaults(paragraphs, base))));
-  const { background, opacity, shadow } = label;
+    direction: label.direction, isTurned: label.vertical, fill: background,
+    border: border === null ? null : [border_width, border],
+  }, finish);
   return texts.map((item) => placeImages(create(Label, {
-    ...item, x: item.x + label.x + left, y: item.y + label.y + top, background, opacity, shadow,
+    ...item, x: item.x + label.x + left, y: item.y + label.y + top, opacity, shadow,
   })));
 }
 
-/** The direction of a text for the value of textDirection. "auto" goes by the first letter. */
-function getDirection(name: string | undefined, paragraphs: TextParagraph[]): Label["direction"] {
+/** The direction of a text for the value of textDirection. "auto" goes by the first letter, even in a tag. */
+function getDirection(name: string | undefined, source: string): Label["direction"] {
   if (name === "auto") {
-    const text = paragraphs.flatMap(({ runs }) => runs.map((run) => run.text)).join("");
-    return (/[A-Za-z\u0590-\u08ff]/.exec(text)?.[0] ?? "") > "z" ? "rtl" : "ltr";
+    return (/[A-Za-z\u0590-\u08ff]/.exec(source)?.[0] ?? "") > "z" ? "rtl" : "ltr";
   }
   return name === "rtl" || name === "vertical-rl" || name === "vertical-lr" ? name : "ltr";
 }
 
 /** Set what applies to the whole text of a cell. */
-export function formatLabel(label: Label, style: CellStyle): Label {
+export function formatLabel(label: Label, source: string, style: CellStyle): Label {
   const { values } = style;
   label.border = parseColor(values.labelBorderColor);
   if (label.border) label.border_width = Math.max(style.number("labelBorderWidth", 1), 0);
   label.opacity = Math.min(Math.max(style.number("textOpacity", 100) / 100, 0), 1);
   if (values.textShadow === "1") label.shadow = style.shadow;
-  label.direction = getDirection(values.textDirection, label.paragraphs);
+  label.direction = getDirection(values.textDirection, source);
   if (label.direction.startsWith("vertical") && values.html !== "1") label.direction = "ltr"; // as in draw.io
   const runs = label.paragraphs.flatMap((paragraph) => paragraph.runs).filter((run) => run.image);
   if (label.direction.startsWith("vertical")) for (const run of runs) run.image = null;
