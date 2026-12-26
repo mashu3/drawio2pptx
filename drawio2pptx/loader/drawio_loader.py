@@ -12,7 +12,7 @@ from ..config import ConversionConfig, default_config
 from ..geom.perimeter import Outline, outline_of_line
 from ..logger import ConversionLogger
 from ..media.image_utils import normalize_image_path
-from ..model.intermediate import Element, Page, Picture, ShapeElement
+from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, Picture, ShapeElement
 from .bounds import fit_page
 from .connectors import ConnectorReader, sort_connectors
 from .formulas import mark_formulas
@@ -28,6 +28,20 @@ from .text import TextReader
 from .wide_connectors import widen
 
 _LABEL_IMAGE = re.compile(r"<img\b", re.IGNORECASE)
+
+# Id of the image or page behind a diagram
+_BACKGROUND = "background"
+
+
+def _prefix_ids(elements: List[Element]) -> None:
+    """Make the ids of a page in the background different from those of the page in front of it."""
+    for element in elements:
+        names = ("id", "source_id", "target_id") if isinstance(element, ConnectorElement) else ("id",)
+        for name in names:
+            if getattr(element, name):
+                setattr(element, name, f"{_BACKGROUND}:{getattr(element, name)}")
+        if isinstance(element, GroupElement):
+            _prefix_ids(element.elements)
 
 
 class DrawIOLoader:
@@ -48,7 +62,7 @@ class DrawIOLoader:
 
     def load(self, path: Path) -> List[Page]:
         """Return the pages of a file. The list is empty if the file has no diagram."""
-        return [self.extract_page(page) for page in read_pages(path, self.logger)]
+        return [self.extract_page(*page) for page in read_pages(path, self.logger)]
 
     def _has_vertical_image(self, cell: ET.Element) -> bool:
         if not _LABEL_IMAGE.search(cell.get("value") or ""):
@@ -68,8 +82,8 @@ class DrawIOLoader:
                 parse_color = self.style_extractor.color_parser.parse
                 cell.set("value", mark_formulas(cell.get("value"), is_html, parse_color, self.logger))
 
-    def extract_page(self, xml: ET.Element) -> Page:
-        """Convert the <mxGraphModel> element of a page."""
+    def _read_elements(self, xml: ET.Element) -> List[Element]:
+        """Return what is drawn for the cells of a page, from back to front."""
         cells, draw_order = get_draw_order(xml)
         self._prepare_labels(xml, cells)
         for cell in cells:
@@ -107,12 +121,23 @@ class DrawIOLoader:
             element.description = cell.get("tooltip")
         items.sort(key=lambda item: draw_order.get(item[0].get("id"), 0))
         add_line_jumps(items, lines, cells)
+        return group_elements(items, cells)
+
+    def extract_page(self, xml: ET.Element, background_xml: Optional[ET.Element] = None) -> Page:
+        """Convert the <mxGraphModel> element of a page, and of the one that is drawn behind it."""
+        elements = self._read_elements(xml)
+        if background_xml is not None:
+            behind = self._read_elements(background_xml)
+            _prefix_ids(behind)
+            behind = [GroupElement(id=_BACKGROUND, elements=behind)] if behind else []
+        else:
+            behind = self._read_background_image(xml)
         width, height = extract_page_size(xml)
         background = self.style_extractor.color_parser.parse(xml.get("background"))
         page = Page(
             id=xml.get("diagramId") or None, name=xml.get("diagramName") or None, width=width, height=height,
             background=None if background == "FFFFFF" else background,
-            elements=[*self._read_background_image(xml), *group_elements(items, cells)],
+            elements=[*behind, *elements],
         )
         fit_page(page)
         return page
@@ -130,5 +155,5 @@ class DrawIOLoader:
         except (ValueError, TypeError, KeyError):
             return []
         return [ShapeElement(
-            id="background", w=w, h=h, picture=Picture(normalize_image_path(source), w=w, h=h, stretch=True),
+            id=_BACKGROUND, w=w, h=h, picture=Picture(normalize_image_path(source), w=w, h=h, stretch=True),
         )]

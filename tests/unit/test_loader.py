@@ -244,7 +244,7 @@ def test_loader_load_file_diagram_with_mxgraph(tmp_path: Path) -> None:
     </mxGraphModel>
   </diagram>
 </mxfile>""", encoding="utf-8")
-    diagrams = read_pages(drawio)
+    diagrams = [page.model for page in read_pages(drawio)]
     assert len(diagrams) == 1
     root = diagrams[0]
     assert root.tag.endswith("mxGraphModel") or root.tag == "mxGraphModel"
@@ -259,7 +259,7 @@ def test_loader_load_file_diagram_empty_inner_uses_fallback(tmp_path: Path) -> N
   <diagram name="Page-1"></diagram>
   <mxGraphModel><root><mxCell id="0"/></root></mxGraphModel>
 </mxfile>""", encoding="utf-8")
-    diagrams = read_pages(drawio)
+    diagrams = [page.model for page in read_pages(drawio)]
     assert len(diagrams) >= 1
 
 
@@ -585,7 +585,7 @@ def compress(page: str) -> str:
 def test_load_file_reads_every_page_encoding(tmp_path, content) -> None:
     path = tmp_path / "page.drawio"
     path.write_text(f"<mxfile><diagram>{content}</diagram></mxfile>", encoding="utf-8")
-    (page,) = read_pages(path)
+    ((page, _),) = read_pages(path)
     assert page.find(".//mxCell[@id='a']").get("value") == "<b>日本 100%</b>"
 
 
@@ -594,7 +594,7 @@ def test_unreadable_page_is_reported_and_left_empty(tmp_path, caplog) -> None:
     path.write_text(f'<mxfile><diagram name="Bad">broken!</diagram><diagram>{PAGE}</diagram></mxfile>', encoding="utf-8")
     logger = ConversionLogger()
     logger.logger.propagate = True
-    bad, good = read_pages(path, logger)
+    bad, good = (page.model for page in read_pages(path, logger))
     assert "Page 'Bad' could not be read" in caplog.text
     assert [warning.message for warning in logger.get_warnings()] == ["Page 'Bad' could not be read"]
     assert not bad.findall(".//mxCell") and good.findall(".//mxCell")

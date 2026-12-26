@@ -2,11 +2,12 @@
 Reads draw.io files and returns their pages as XML.
 """
 import base64
+import copy
 import html as html_module
 import json
 import zlib
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, NamedTuple, Optional
 from urllib.parse import unquote
 
 from lxml import etree as ET
@@ -14,6 +15,17 @@ from lxml import etree as ET
 from ..logger import ConversionLogger
 from .files import read_root
 from .placeholders import fill_in_placeholders
+
+
+# How draw.io refers to a page: this and its id
+_PAGE_REFERENCE = "data:page/id,"
+
+
+class PageXml(NamedTuple):
+    """The <mxGraphModel> elements of a page, and of the page that is drawn behind it if there is one."""
+
+    model: ET.Element
+    background: Optional[ET.Element] = None
 
 
 def _unwrap_objects(mgm_root: ET.Element) -> None:
@@ -105,7 +117,20 @@ def _read_variables(root: ET.Element) -> Dict[str, str]:
     return {name: str(value) for name, value in variables.items()} if isinstance(variables, dict) else {}
 
 
-def read_pages(path: Path, logger: Optional[ConversionLogger] = None) -> List[ET.Element]:
+def _copy_background(page: ET.Element, pages: List[ET.Element]) -> Optional[ET.Element]:
+    """Return a copy of the page that another one has as its background image."""
+    try:
+        source = str(json.loads(page.get("backgroundImage") or "null")["src"])
+    except (ValueError, TypeError, KeyError):
+        return None
+    if not source.startswith(_PAGE_REFERENCE):
+        return None
+    wanted = source[len(_PAGE_REFERENCE):].strip()
+    found = next((other for other in pages if other.get("diagramId") == wanted), None)
+    return None if found is None or found is page else copy.deepcopy(found)
+
+
+def read_pages(path: Path, logger: Optional[ConversionLogger] = None) -> List[PageXml]:
     """
     Load draw.io file and return list of diagrams
 
@@ -113,7 +138,7 @@ def read_pages(path: Path, logger: Optional[ConversionLogger] = None) -> List[ET
         path: File path
 
     Returns:
-        List of mxGraphModel elements (corresponding to each diagram), empty if the file has none.
+        List of pages (corresponding to each diagram), empty if the file has none.
         They get the id and name of their diagram as "diagramId" and "diagramName".
     """
     root = read_root(path.read_bytes())
@@ -142,12 +167,17 @@ def read_pages(path: Path, logger: Optional[ConversionLogger] = None) -> List[ET
         elif root.tag == "mxGraphModel" or root.find(".//mxCell") is not None:
             diagrams.append(root)
 
-    for number, diagram in enumerate(diagrams, 1):
-        _unwrap_objects(diagram)
-        fill_in_placeholders(diagram, {
+    pages = [PageXml(diagram, _copy_background(diagram, diagrams)) for diagram in diagrams]
+    for number, page in enumerate(pages, 1):
+        # A page in the background shows the name and number of the page in front of it
+        variables = {
             **_read_variables(root), "pagenumber": str(number), "pagecount": str(len(diagrams)),
-            "page": diagram.get("diagramName") or f"Page-{number}",
-        })
-        _remove_hidden_cells(diagram)
-        _hide_collapsed_contents(diagram)
-    return diagrams
+            "page": page.model.get("diagramName") or f"Page-{number}",
+        }
+        for diagram in page:
+            if diagram is not None:
+                _unwrap_objects(diagram)
+                fill_in_placeholders(diagram, variables)
+                _remove_hidden_cells(diagram)
+                _hide_collapsed_contents(diagram)
+    return pages

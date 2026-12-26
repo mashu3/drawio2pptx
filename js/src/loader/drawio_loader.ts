@@ -6,7 +6,7 @@ import { outlineOfLine, type Outline } from "../geom/perimeter";
 import type { Point } from "../geom/polyline";
 import type { ConversionLogger } from "../logger";
 import { normalizeImagePath } from "../media/image_utils";
-import { create, Page, Picture, ShapeElement, type Element as ModelElement } from "../model/model";
+import { create, GroupElement, Page, Picture, ShapeElement, type Element as ModelElement } from "../model/model";
 import { StencilLibrary } from "../stencil/library";
 import { fitPage } from "./bounds";
 import { parseColor } from "./color";
@@ -15,11 +15,14 @@ import { markFormulas } from "./formulas";
 import { extractPageSize, getDrawOrder } from "./geometry";
 import { groupElements } from "./groups";
 import { addLineJumps } from "./line_jumps";
-import { readPages } from "./pages";
+import { readPages, type PageXml } from "./pages";
 import { ShapeResolver } from "./resolver";
 import { ShapeReader } from "./shapes";
 import { expandNamedStyle, inheritColors, parseStyle } from "./style";
 import { convertTables } from "./tables";
+
+/** Id of the image or page behind a diagram. */
+const BACKGROUND = "background";
 
 /** Return the pages of a draw.io file. The list is empty if the file has no diagram. */
 export async function loadPages(content: string, config: ConversionConfig, logger: ConversionLogger): Promise<Page[]> {
@@ -44,8 +47,8 @@ function prepareLabels(xml: Element, cells: Element[], logger: ConversionLogger)
   }
 }
 
-/** Convert the <mxGraphModel> element of a page. */
-async function extractPage(xml: Element, reader: ShapeReader, logger: ConversionLogger): Promise<Page> {
+/** Return what is drawn for the cells of a page, from back to front. */
+async function readElements(xml: Element, reader: ShapeReader, logger: ConversionLogger): Promise<ModelElement[]> {
   const [cells, drawOrder] = getDrawOrder(xml);
   prepareLabels(xml, cells, logger);
   for (const cell of cells) {
@@ -86,15 +89,42 @@ async function extractPage(xml: Element, reader: ShapeReader, logger: Conversion
   const orderOf = ([cell]: [Element, unknown]) => drawOrder.get(cell.getAttribute("id") ?? "") ?? 0;
   items.sort((a, b) => orderOf(a) - orderOf(b));
   addLineJumps(items, lines, cells);
+  return groupElements(items, cells);
+}
+
+/** Make the ids of a page in the background different from those of the page in front of it. */
+function prefixIds(elements: ModelElement[]): void {
+  const prefix = (id: string | null) => (id ? `${BACKGROUND}:${id}` : id);
+  for (const element of elements) {
+    element.id = prefix(element.id);
+    if (element.type === "group") prefixIds(element.elements);
+    if (element.type !== "connector") continue;
+    element.source_id = prefix(element.source_id);
+    element.target_id = prefix(element.target_id);
+  }
+}
+
+/** Convert a page, together with the one that is drawn behind it. */
+async function extractPage(page: PageXml, reader: ShapeReader, logger: ConversionLogger): Promise<Page> {
+  const xml = page.model;
+  const elements = await readElements(xml, reader, logger);
+  let behind: ModelElement[];
+  if (page.background) {
+    behind = await readElements(page.background, reader, logger);
+    prefixIds(behind);
+    if (behind.length) behind = [create(GroupElement, { id: BACKGROUND, elements: behind })];
+  } else {
+    behind = readBackgroundImage(xml, logger);
+  }
   const size = extractPageSize(xml);
   const background = parseColor(attribute(xml, "background"));
-  const page = create(Page, {
+  const result = create(Page, {
     id: attribute(xml, "diagramId") || null, name: attribute(xml, "diagramName") || null,
     width: size?.[0] ?? null, height: size?.[1] ?? null, background: background === "FFFFFF" ? null : background,
-    elements: [...readBackgroundImage(xml, logger), ...groupElements(items, cells)],
+    elements: [...behind, ...elements],
   });
-  fitPage(page);
-  return page;
+  fitPage(result);
+  return result;
 }
 
 /** Return a list with the image behind the diagram, or an empty one. */
@@ -112,5 +142,5 @@ function readBackgroundImage(xml: Element, logger: ConversionLogger): ModelEleme
   }
   if (!source || Number.isNaN(w) || Number.isNaN(h)) return [];
   const picture = create(Picture, { source: normalizeImagePath(source), w, h, stretch: true });
-  return [create(ShapeElement, { id: "background", w, h, picture })];
+  return [create(ShapeElement, { id: BACKGROUND, w, h, picture })];
 }

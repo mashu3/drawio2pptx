@@ -24,7 +24,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Groups and containers | ✅ | ✅ | Groups of PowerPoint, so that the contents move together with their container | [order-groups-and-layers](spec/cases/order-groups-and-layers), [swimlanes](spec/cases/swimlanes), [tables](spec/cases/tables) |
 | Hidden shapes | ✅ | ✅ | Left out, together with their connectors | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
 | Collapsed containers | ✅ | ✅ | Connectors to their contents end at the container | [collapsed-containers](spec/cases/collapsed-containers) |
-| Page background | 🔶 | 🔶 | Colors and images. Pages used as a background are left out, with a warning | [page-background](spec/cases/page-background) |
+| Page background | ✅ | ✅ | Colors, images and other pages. The contents of a page in the background are in a group | [page-background](spec/cases/page-background) |
 | Names of pages | 🔶 | 🔶 | As the name of the slide, which macros can use. Slides have no title | [page-names-and-links](spec/cases/page-names-and-links) |
 | Diagrams inside PNG, SVG, HTML and PDF files | ✅ | ✅ | Of exports that include a copy of the diagram | [test_files.py](tests/unit/test_files.py), [converter.test.js](js/tests/converter.test.js) |
 

@@ -5,6 +5,15 @@ import { decodeBase64, inflate } from "../stencil/library";
 import { readRoot } from "./files";
 import { fillInPlaceholders } from "./placeholders";
 
+/** How draw.io refers to a page: this and its id. */
+const PAGE_REFERENCE = "data:page/id,";
+
+/** The <mxGraphModel> elements of a page, and of the page that is drawn behind it if there is one. */
+export interface PageXml {
+  model: Element;
+  background: Element | null;
+}
+
 /**
  * Copy id, label, link and tooltip to the cell of shapes with a link, tooltip or custom data.
  * draw.io stores these as <UserObject id="…" label="…"><mxCell …/></UserObject>.
@@ -94,11 +103,25 @@ function readVariables(root: Element): [string, string][] {
   }
 }
 
+/** Return a copy of the page that another one has as its background image. */
+function copyBackground(page: Element, pages: Element[]): Element | null {
+  let source: unknown;
+  try {
+    source = (JSON.parse(attribute(page, "backgroundImage") || "null") as { src?: unknown } | null)?.src;
+  } catch {
+    return null;
+  }
+  if (typeof source !== "string" || !source.startsWith(PAGE_REFERENCE)) return null;
+  const wanted = source.slice(PAGE_REFERENCE.length).trim();
+  const found = pages.find((other) => attribute(other, "diagramId") === wanted);
+  return found && found !== page ? found.cloneNode(true) as Element : null;
+}
+
 /**
- * Return the pages of a file as <mxGraphModel> elements. The list is empty if the file has none.
+ * Return the pages of a file. The list is empty if the file has none.
  * They get the id and name of their diagram as "diagramId" and "diagramName".
  */
-export async function readPages(content: string, logger: ConversionLogger): Promise<Element[]> {
+export async function readPages(content: string, logger: ConversionLogger): Promise<PageXml[]> {
   const root = readRoot(content);
   const pages: Element[] = [];
   for (const diagram of findAll(root, "diagram")) {
@@ -121,14 +144,19 @@ export async function readPages(content: string, logger: ConversionLogger): Prom
     if (page) pages.push(page);
     else if (root.tagName === "mxGraphModel" || findFirst(root, "mxCell")) pages.push(root);
   }
-  for (const [index, page] of pages.entries()) {
-    unwrapObjects(page);
-    fillInPlaceholders(page, new Map([
+  const result = pages.map((model) => ({ model, background: copyBackground(model, pages) }));
+  for (const [index, { model, background }] of result.entries()) {
+    // A page in the background shows the name and number of the page in front of it
+    const variables = new Map([
       ...readVariables(root), ["pagenumber", String(index + 1)], ["pagecount", String(pages.length)],
-      ["page", attribute(page, "diagramName") || `Page-${index + 1}`],
-    ]));
-    removeHiddenCells(page);
-    hideCollapsedContents(page);
+      ["page", attribute(model, "diagramName") || `Page-${index + 1}`],
+    ] as [string, string][]);
+    for (const page of background ? [model, background] : [model]) {
+      unwrapObjects(page);
+      fillInPlaceholders(page, variables);
+      removeHiddenCells(page);
+      hideCollapsedContents(page);
+    }
   }
-  return pages;
+  return result;
 }

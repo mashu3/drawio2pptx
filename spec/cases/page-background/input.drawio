@@ -26,6 +26,39 @@
       </root>
     </mxGraphModel>
   </diagram>
+  <diagram id="b" name="Template">
+    <mxGraphModel pageWidth="850" pageHeight="1100" background="#FFF2CC" backgroundImage="{&quot;src&quot;:&quot;data:page/id,c&quot;}">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="" style="fillColor=#D5E8D4;strokeColor=none;" vertex="1" parent="1"><mxGeometry width="850" height="80" as="geometry"/></mxCell>
+        <object id="3" label="%page% (%pagenumber%)" placeholders="1"><mxCell style="text;html=1;fontSize=20;" vertex="1" parent="1"><mxGeometry x="20" y="25" width="300" height="30" as="geometry"/></mxCell></object>
+        <mxCell id="4" value="A" style="ellipse;" vertex="1" parent="1"><mxGeometry x="600" y="20" width="60" height="40" as="geometry"/></mxCell>
+        <mxCell id="5" value="B" style="ellipse;" vertex="1" parent="1"><mxGeometry x="760" y="20" width="60" height="40" as="geometry"/></mxCell>
+        <mxCell id="6" style="" edge="1" parent="1" source="4" target="5"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f" name="In front">
+    <mxGraphModel pageWidth="850" pageHeight="1100" backgroundImage="{&quot;src&quot;:&quot;data:page/id,b&quot;}">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="4" value="C" style="" vertex="1" parent="1"><mxGeometry x="80" y="200" width="120" height="60" as="geometry"/></mxCell>
+        <mxCell id="5" value="D" style="" vertex="1" parent="1"><mxGeometry x="400" y="200" width="120" height="60" as="geometry"/></mxCell>
+        <mxCell id="6" style="" edge="1" parent="1" source="4" target="5"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="m" name="Missing">
+    <mxGraphModel pageWidth="850" pageHeight="1100" backgroundImage="{&quot;src&quot;:&quot;data:page/id,none&quot;}">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="m1" value="Its background does not exist" style="" vertex="1" parent="1"><mxGeometry x="40" y="40" width="160" height="60" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
   <diagram id="x" name="Broken">
     <mxGraphModel pageWidth="850" pageHeight="1100" background="#FFFFFF" backgroundImage="{">
       <root>
