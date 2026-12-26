@@ -14,6 +14,7 @@ from ..model.intermediate import GLASS_FILL, Label, ShapeElement, Style, Transfo
 from .connectors import add_line
 from .images import add_image
 from .text import write_label
+from .text_area import Insets, text_area_insets
 from .vector_shape import add_vector_part, set_partly_filled_box
 from .xml import a, add_fill, add_shape_fill, set_line, set_shadow
 
@@ -33,6 +34,18 @@ def add_text_box(shapes, label: Label, x: float, y: float, config: ConversionCon
         box.line.fill.background()
     write_label(box.text_frame, label, config)
     return box
+
+
+def _has_two_fills(shape: ShapeElement) -> bool:
+    """Whether the header of a swimlane has another fill than its body, so that it is a freeform."""
+    return shape.header is not None and shape.style.fill != shape.header.body_fill
+
+
+def _get_own_insets(shape: ShapeElement) -> Insets:
+    """What the PowerPoint shape keeps free around its text. Freeforms use their whole bounds."""
+    if shape.parts or _has_two_fills(shape):
+        return (0.0, 0.0, 0.0, 0.0)
+    return text_area_insets(shape.preset, shape.adjustments, shape.w, shape.h)
 
 
 class ShapeWriter:
@@ -57,7 +70,7 @@ class ShapeWriter:
         # Mirroring a shape in PowerPoint mirrors its text too, so the label needs its own box
         flipped = shape.transform.flip_h or shape.transform.flip_v
         if label and label.inside and not flipped:
-            write_label(text_shape.text_frame, label, self.config)
+            write_label(text_shape.text_frame, label, self.config, _get_own_insets(shape))
         if shape.header and shape.header.line and shape.style.stroke:
             self._add_divider(shapes, shape)
 
@@ -95,7 +108,7 @@ class ShapeWriter:
         self._transform(result, shape.transform)
 
         style, properties = shape.style, result._element.spPr
-        if shape.header and style.fill != shape.header.body_fill:
+        if _has_two_fills(shape):
             set_partly_filled_box(properties, shape, is_header=not shape.header.body_fill)
             add_fill(properties, shape.header.body_fill or style.fill, style.fill_opacity)
         else:

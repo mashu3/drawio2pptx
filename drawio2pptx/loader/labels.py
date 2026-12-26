@@ -72,16 +72,6 @@ def cylinder_lid(shape_type: str, style: Mapping[str, str], h: float) -> float:
     return max(0.0, min(size, h / 2))
 
 
-def _get_preset_insets(preset: Optional[str], shape_type: str, style: Mapping[str, str], h: float) -> Tuple[float, float]:
-    """What the PowerPoint shape itself keeps free above and below its text."""
-    if preset == "can":
-        lid = cylinder_lid(shape_type, style, h)
-        return 2 * lid, lid
-    if preset == "flowChartDocument":
-        return 0.0, h * (1 - 17322 / 21600)
-    return 0.0, 0.0
-
-
 def _estimate_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
     """The size (px) of a text that does not wrap, rather too large than too small."""
     widths, height = [0.0], 0.0
@@ -119,9 +109,9 @@ def _detach(label: Label, align: str) -> None:
 
 def build_label(
     paragraphs: List[TextParagraph], shape_type: str, style: Mapping[str, str], w: float, h: float,
-    is_image: bool, word_wrap: bool, background: Optional[str], preset: Optional[str] = None,
+    is_image: bool, word_wrap: bool, background: Optional[str],
 ) -> Label:
-    """Place the text of a shape of the given size. preset is the PowerPoint shape, if it is one."""
+    """Place the text of a shape of the given size."""
     vertical_align = style.get("verticalAlign", "").lower() or None
     align = style.get("align", "").lower()
     align = align if align in ("left", "right") else "center"
@@ -136,10 +126,7 @@ def build_label(
     else:
         margins = _get_margins(style, align, vertical_align)
         free = _get_title_insets(shape_type, style, w, h)
-        own_top, own_bottom = _get_preset_insets(preset, shape_type, style, h)
-        label.insets = (
-            margins[0] + free[0] - own_top, margins[1] + free[1], margins[2] + free[2] - own_bottom, margins[3] + free[3]
-        )
+        label.insets = tuple(margin + space for margin, space in zip(margins, free))
         label.vertical = style.get("horizontal") == "0"
         label.shrink = style.get("overflow", "").lower() == "hidden"
         if label.shrink:

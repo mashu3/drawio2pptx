@@ -4,11 +4,12 @@ import type { Point } from "../geom/polyline";
 import { EMU_PER_PX, pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
 import { ImageLoader } from "../media/image_utils";
-import { create, GLASS_FILL, Style, type Label, type ShapeElement } from "../model/model";
+import { create, GLASS_FILL, Style, type Insets, type Label, type ShapeElement } from "../model/model";
 import { round } from "../numbers";
 import { addLine } from "./connectors";
 import { presetNode, type Drawn, type Frame, type Slide } from "./slide";
 import { emptyText, writeLabel } from "./text";
+import { textAreaInsets } from "./text_area";
 import { partlyFilledBox, writeVectorPart } from "./vector_shape";
 import { el, fillNode, lineNode, shadowNode, shapeFillNode, type XmlNode } from "./xml";
 
@@ -28,7 +29,18 @@ export function addTextBox(
     ? lineNode(create(Style, { stroke: label.border, stroke_width: label.border_width }))
     : el("a:ln", {}, el("a:noFill"));
   const frame = frameOf(x + label.x, y + label.y, label.w, label.h);
-  slide.addTextBox(name, frame, line, writeLabel(label, slide, config, true));
+  slide.addTextBox(name, frame, line, writeLabel(label, slide, config, null));
+}
+
+/** Whether the header of a swimlane has another fill than its body, so that it is a freeform. */
+function hasTwoFills({ header, style }: ShapeElement): boolean {
+  return header !== null && style.fill !== header.body_fill;
+}
+
+/** What the PowerPoint shape keeps free around its text. Freeforms use their whole bounds. */
+function getOwnInsets(shape: ShapeElement): Insets {
+  if (shape.parts.length || hasTwoFills(shape)) return [0, 0, 0, 0];
+  return textAreaInsets(shape.preset, shape.adjustments, shape.w, shape.h);
 }
 
 /** Writes shapes with their label, image and additional lines. */
@@ -50,7 +62,7 @@ export class ShapeWriter {
 
     // Mirroring a shape in PowerPoint mirrors its text too, so the label needs its own box
     const isFlipped = transform.flip_h || transform.flip_v;
-    const text = label?.inside && !isFlipped ? writeLabel(label, slide, this.config, false) : emptyText();
+    const text = label?.inside && !isFlipped ? writeLabel(label, slide, this.config, getOwnInsets(shape)) : emptyText();
     const frame: Frame = {
       ...frameOf(shape.x, shape.y, shape.w, shape.h),
       rotation: transform.rotation, flipH: transform.flip_h, flipV: transform.flip_v,

@@ -143,7 +143,6 @@ function readLabel(
   const wordWrap = style.wordWrap && paragraphs.some(({ runs }) => LINE_BREAK.test(runs.map((run) => run.text).join("")));
   return formatLabel(buildLabel(
     paragraphs, shapeType, style.values, shape.w, shape.h, isImage, wordWrap, style.labelBackground,
-    shape.parts.length ? null : shape.preset,
   ), style);
 }
 

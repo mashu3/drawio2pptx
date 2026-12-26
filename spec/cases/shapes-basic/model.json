@@ -288,7 +288,7 @@
             "paragraphs": [{"runs": [{"text": "cylinder3", "font_family": "Helvetica"}]}],
             "w": 120.0,
             "h": 60.0,
-            "insets": [-18.0, 0.0, -8.0, 0.0],
+            "insets": [2.0, 0.0, 2.0, 0.0],
             "word_wrap": false
           }
         },
@@ -306,7 +306,7 @@
             "paragraphs": [{"runs": [{"text": "cylinder", "font_family": "Helvetica"}]}],
             "w": 120.0,
             "h": 60.0,
-            "insets": [2.0, 0.0, -10.0, 0.0],
+            "insets": [26.0, 0.0, 2.0, 0.0],
             "word_wrap": false
           }
         },

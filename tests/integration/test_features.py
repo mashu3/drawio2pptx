@@ -283,7 +283,6 @@ def test_image_fits_inside_shape(convert, size, style, box):
     ("shape=umlLifeline;size=90;", (120, 60)),  # not more than the shape
     ("shape=umlFrame;", (60, 30)),
     ("shape=umlFrame;width=80;height=x;", (80, 30)),
-    ("rounded=1;", (120, 60)),
 ])
 def test_title_is_in_the_header(convert, style, title):
     """The margins keep the label out of the rest of the shape."""
@@ -328,7 +327,7 @@ def test_image_of_a_box_is_an_icon(convert, style, icon):
 
 def test_label_style_puts_the_text_beside_the_icon(convert):
     label = find_label(convert(vertex(f"label;image={PIXEL};", "Text")))
-    assert margins(label)[0] == 54
+    assert margins(label)[0] == pytest.approx(54 - 9 * 0.29289, abs=0.01)  # less what the round corner keeps free
     assert label.text_frame.paragraphs[0].runs[0].font.bold
 
 

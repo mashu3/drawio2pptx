@@ -156,7 +156,7 @@ class ShapeReader:
         )
         shape.label = build_label(
             paragraphs, shape_type, values, shape.w, shape.h, is_image, word_wrap,
-            self.style_extractor.extract_label_background_color(cell), None if shape.parts else shape.preset,
+            self.style_extractor.extract_label_background_color(cell),
         )
         self.text_reader.format_label(shape.label, cell)
 

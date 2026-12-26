@@ -111,7 +111,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | `labelBorderColor`, `textShadow` | ✅ | ✅ | The box with the border has an estimated size | [text-effects](spec/cases/text-effects) |
 | Hidden labels (`noLabel`) | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
 | `align`, `verticalAlign`, `spacing…` | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
-| `whiteSpace=wrap` | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
+| `whiteSpace=wrap` | ✅ | ✅ | Lines are as long as in draw.io in all shapes | [text-position](spec/cases/text-position), [text-area-of-shapes](spec/cases/text-area-of-shapes) |
 | `overflow` | 🔶 | 🔶 | `hidden` makes the text smaller instead of cutting it off | [text-position](spec/cases/text-position) |
 | Vertical text (`horizontal=0`) | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
 | `textDirection` | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-position](spec/cases/text-position) |

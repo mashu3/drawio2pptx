@@ -1,0 +1,598 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "c0",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "diamond",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c1",
+          "x": 170.0,
+          "y": 40.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "ellipse",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c2",
+          "x": 300.0,
+          "y": 40.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "roundRect",
+          "adjustments": [0.15],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c3",
+          "x": 430.0,
+          "y": 40.0,
+          "w": 100.0,
+          "h": 80.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 100.0, 40.0], ["L", 0.0, 80.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c4",
+          "x": 560.0,
+          "y": 40.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "triangle",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c5",
+          "x": 690.0,
+          "y": 40.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "rtTriangle",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c6",
+          "x": 40.0,
+          "y": 150.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "hexagon",
+          "adjustments": [0.3125],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c7",
+          "x": 170.0,
+          "y": 150.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "parallelogram",
+          "adjustments": [0.25],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c8",
+          "x": 300.0,
+          "y": 150.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "trapezoid",
+          "adjustments": [0.25],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c9",
+          "x": 430.0,
+          "y": 150.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "chevron",
+          "adjustments": [0.25],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c10",
+          "x": 560.0,
+          "y": 150.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "pentagon",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c11",
+          "x": 690.0,
+          "y": 150.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "octagon",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c12",
+          "x": 40.0,
+          "y": 260.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "cloud",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c13",
+          "x": 170.0,
+          "y": 260.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "star5",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c14",
+          "x": 300.0,
+          "y": 260.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "star6",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c15",
+          "x": 430.0,
+          "y": 260.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "star8",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c16",
+          "x": 560.0,
+          "y": 260.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "star4",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c17",
+          "x": 690.0,
+          "y": 260.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "smileyFace",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c18",
+          "x": 40.0,
+          "y": 370.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "flowChartDocument",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c19",
+          "x": 170.0,
+          "y": 370.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "flowChartPunchedTape",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c20",
+          "x": 300.0,
+          "y": 370.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "flowChartInputOutput",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c21",
+          "x": 430.0,
+          "y": 370.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "flowChartDecision",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c22",
+          "x": 560.0,
+          "y": 370.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "flowChartManualInput",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c23",
+          "x": 690.0,
+          "y": 370.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "flowChartExtract",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c24",
+          "x": 40.0,
+          "y": 480.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "flowChartMerge",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c25",
+          "x": 170.0,
+          "y": 480.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "flowChartPredefinedProcess",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c26",
+          "x": 300.0,
+          "y": 480.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "can",
+          "adjustments": [0.375],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c27",
+          "x": 430.0,
+          "y": 480.0,
+          "w": 100.0,
+          "h": 80.0,
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 28.0],
+                ["L", 80.0, 28.0],
+                ["L", 80.0, 0.0],
+                ["L", 100.0, 40.0],
+                ["L", 80.0, 80.0],
+                ["L", 80.0, 52.0],
+                ["L", 0.0, 52.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "top-left",
+          "x": 560.0,
+          "y": 480.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "diamond",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}], "align": "left"}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [7.0, 2.0, 2.0, 0.0],
+            "vertical_align": "top"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "bottom-right",
+          "x": 690.0,
+          "y": 480.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "ellipse",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}], "align": "right"}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 3.0, 2.0],
+            "vertical_align": "bottom"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "no-wrap",
+          "x": 40.0,
+          "y": 590.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "diamond",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "hidden",
+          "x": 170.0,
+          "y": 590.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "diamond",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Is the lamp plugged in? Is the lamp plugged in? Is the lamp plugged in? ",
+                    "font_family": "Helvetica"
+                  }
+                ]
+              }
+            ],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "shrink": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "vertical",
+          "x": 300.0,
+          "y": 590.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "diamond",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "vertical": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "flipped",
+          "x": 430.0,
+          "y": 590.0,
+          "w": 100.0,
+          "h": 80.0,
+          "preset": "flowChartDocument",
+          "transform": {"flip_h": true},
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Is the lamp plugged in?", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        }
+      ]
+    }
+  ]
+}

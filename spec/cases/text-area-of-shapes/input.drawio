@@ -1,0 +1,112 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c0" value="Is the lamp plugged in?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1" value="Is the lamp plugged in?" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="40" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="Is the lamp plugged in?" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="Is the lamp plugged in?" style="triangle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="40" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="Is the lamp plugged in?" style="shape=mxgraph.basic.acute_triangle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="Is the lamp plugged in?" style="shape=mxgraph.basic.orthogonal_triangle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="40" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" value="Is the lamp plugged in?" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="150" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c7" value="Is the lamp plugged in?" style="shape=parallelogram;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="150" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c8" value="Is the lamp plugged in?" style="shape=trapezoid;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="150" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c9" value="Is the lamp plugged in?" style="shape=step;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="150" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c10" value="Is the lamp plugged in?" style="shape=mxgraph.basic.pentagon;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="150" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c11" value="Is the lamp plugged in?" style="shape=mxgraph.basic.octagon2;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="150" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c12" value="Is the lamp plugged in?" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c13" value="Is the lamp plugged in?" style="shape=mxgraph.basic.star;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="260" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c14" value="Is the lamp plugged in?" style="shape=mxgraph.basic.6_point_star;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="260" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c15" value="Is the lamp plugged in?" style="shape=mxgraph.basic.8_point_star;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="260" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c16" value="Is the lamp plugged in?" style="shape=mxgraph.basic.4_point_star_2;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="260" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c17" value="Is the lamp plugged in?" style="shape=mxgraph.basic.smiley;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="260" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c18" value="Is the lamp plugged in?" style="shape=document;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="370" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c19" value="Is the lamp plugged in?" style="shape=tape;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="370" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c20" value="Is the lamp plugged in?" style="shape=mxgraph.flowchart.data;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="370" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c21" value="Is the lamp plugged in?" style="shape=mxgraph.flowchart.decision;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="370" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c22" value="Is the lamp plugged in?" style="shape=mxgraph.flowchart.manual_input;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="370" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c23" value="Is the lamp plugged in?" style="shape=mxgraph.flowchart.extract;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="370" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c24" value="Is the lamp plugged in?" style="shape=mxgraph.flowchart.merge_or_storage;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c25" value="Is the lamp plugged in?" style="shape=mxgraph.flowchart.predefined_process;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="480" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c26" value="Is the lamp plugged in?" style="shape=cylinder3;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="480" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c27" value="Is the lamp plugged in?" style="shape=singleArrow;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="480" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="top-left" value="Is the lamp plugged in?" style="rhombus;whiteSpace=wrap;html=1;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="560" y="480" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="bottom-right" value="Is the lamp plugged in?" style="ellipse;whiteSpace=wrap;html=1;align=right;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="690" y="480" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="no-wrap" value="Is the lamp plugged in?" style="rhombus;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="hidden" value="Is the lamp plugged in? Is the lamp plugged in? Is the lamp plugged in? " style="rhombus;whiteSpace=wrap;html=1;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="170" y="590" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="vertical" value="Is the lamp plugged in?" style="rhombus;whiteSpace=wrap;html=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="300" y="590" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="flipped" value="Is the lamp plugged in?" style="shape=document;whiteSpace=wrap;html=1;flipH=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="590" width="100" height="80" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

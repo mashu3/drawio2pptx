@@ -3,7 +3,7 @@ import type { ConversionConfig } from "../config";
 import { lookup } from "../data/lookup";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
 import { PT_PER_PX, ptToHundredths, pxToEmu } from "../geom/units";
-import { create, TextRun, type Label, type TextParagraph } from "../model/model";
+import { create, TextRun, type Insets, type Label, type TextParagraph } from "../model/model";
 import { round } from "../numbers";
 import type { Slide } from "./slide";
 import { colorNode, el, fillNode, shadowNode, type XmlNode } from "./xml";
@@ -35,13 +35,13 @@ export function emptyText(): XmlNode {
   );
 }
 
-/** The text of a shape, or of a text box. */
-export function writeLabel(label: Label, slide: Slide, config: ConversionConfig, isBox: boolean): XmlNode {
-  const [tIns, lIns, bIns, rIns] = label.insets.map(pxToEmu);
+/** The text of a shape, which keeps some space free besides the insets of the label, or of a text box. */
+export function writeLabel(label: Label, slide: Slide, config: ConversionConfig, ownInsets: Insets | null): XmlNode {
+  const [tIns, lIns, bIns, rIns] = label.insets.map((inset, index) => pxToEmu(inset - (ownInsets?.[index] ?? 0)));
   const body = el(
     "a:bodyPr",
     {
-      rtlCol: isBox ? null : 0, wrap: label.word_wrap ? "square" : "none", tIns, lIns, bIns, rIns,
+      rtlCol: ownInsets ? 0 : null, wrap: label.word_wrap ? "square" : "none", tIns, lIns, bIns, rIns,
       anchor: ANCHOR[label.vertical_align], vert: label.vertical ? "vert270" : lookup(VERTICAL, label.direction) ?? null,
     },
     label.shrink ? el("a:normAutofit") : null, // PowerPoint cannot clip text, so make it small enough

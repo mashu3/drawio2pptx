@@ -65,14 +65,6 @@ export function cylinderLid(shapeType: string, style: StyleValues, h: number): n
   return Math.max(0, Math.min(size, h / 2));
 }
 
-/** What the PowerPoint shape itself keeps free above and below its text. */
-function getPresetInsets(
-  preset: string | null, shapeType: string, style: StyleValues, h: number,
-): [top: number, bottom: number] {
-  if (preset === "can") return [2 * cylinderLid(shapeType, style, h), cylinderLid(shapeType, style, h)];
-  return preset === "flowChartDocument" ? [0, h * (1 - 17322 / 21600)] : [0, 0];
-}
-
 /** The size (px) of a text that does not wrap, rather too large than too small. */
 function estimateSize(paragraphs: TextParagraph[]): [width: number, height: number] {
   let [width, height] = [0, 0];
@@ -113,10 +105,10 @@ function detach(label: Label, align: string): void {
   label.inside = false;
 }
 
-/** Place the text of a shape of the given size. preset is the PowerPoint shape, if it is one. */
+/** Place the text of a shape of the given size. */
 export function buildLabel(
   paragraphs: TextParagraph[], shapeType: string, style: StyleValues, w: number, h: number,
-  isImage: boolean, wordWrap: boolean, background: string | null, preset: string | null,
+  isImage: boolean, wordWrap: boolean, background: string | null,
 ): Label {
   const given = (style.align ?? "").toLowerCase();
   const align = given === "left" || given === "right" ? given : "center";
@@ -131,7 +123,7 @@ export function buildLabel(
     label.inside = false;
     label.insets = getMargins(style, align, label.vertical_align);
   } else {
-    placeInside(label, shapeType, style, align, preset);
+    placeInside(label, shapeType, style, align);
   }
   if (!label.vertical && style.overflow !== "fill" && style.overflow !== "width") {
     if ((style.labelBorderColor ?? "none") !== "none") detach(label, align);
@@ -140,14 +132,11 @@ export function buildLabel(
   return label;
 }
 
-function placeInside(label: Label, shapeType: string, style: StyleValues, align: string, preset: string | null): void {
+function placeInside(label: Label, shapeType: string, style: StyleValues, align: string): void {
   const { w, h } = label;
   const margins = getMargins(style, align, label.vertical_align);
   const free = getTitleInsets(shapeType, style, w, h);
-  const [ownTop, ownBottom] = getPresetInsets(preset, shapeType, style, h);
-  label.insets = [
-    margins[0] + free[0] - ownTop, margins[1] + free[1], margins[2] + free[2] - ownBottom, margins[3] + free[3],
-  ];
+  label.insets = margins.map((margin, index) => margin + free[index]) as Insets;
   label.vertical = style.horizontal === "0";
   label.shrink = (style.overflow ?? "").toLowerCase() === "hidden";
   if (label.shrink) label.insets = label.insets.map((value) => Math.max(value, 0)) as Insets;

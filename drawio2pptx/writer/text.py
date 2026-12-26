@@ -12,6 +12,7 @@ from ..config import ConversionConfig
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY, replace_font
 from ..geom.units import px_to_emu, scale_font_size_for_pptx
 from ..model.intermediate import Label, TextParagraph, TextRun
+from .text_area import Insets
 from .xml import a, add_color, add_shadow
 
 _DEFAULT_FONT_SIZE = 12.0
@@ -34,13 +35,13 @@ def is_web_link(link: str) -> bool:
     return link.lower().startswith(("http://", "https://", "mailto:"))
 
 
-def write_label(text_frame, label: Label, config: ConversionConfig) -> None:
-    """Replace the content of a text frame."""
+def write_label(text_frame, label: Label, config: ConversionConfig, own_insets: Insets = (0.0, 0.0, 0.0, 0.0)) -> None:
+    """Replace the content of a text frame. own_insets is what its shape keeps free besides the insets of the label."""
     text_frame.word_wrap = label.word_wrap
     text_frame.auto_size = None
     body = text_frame._txBody.bodyPr
-    for side, inset in zip("tlbr", label.insets):
-        body.set(f"{side}Ins", str(int(px_to_emu(inset))))
+    for side, inset, own_inset in zip("tlbr", label.insets, own_insets):
+        body.set(f"{side}Ins", str(int(px_to_emu(inset - own_inset))))
     body.set("anchor", _ANCHOR[label.vertical_align])
     if label.vertical:
         body.set("vert", "vert270")
