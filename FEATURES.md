@@ -36,7 +36,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | --- | :-: | :-: | --- | --- |
 | Colors: `#RRGGBB`, `#RGB`, `rgb()`, `hsl()`, names, `light-dark()` | ✅ | ✅ | `light-dark()` uses the light color | [colors](spec/cases/colors) |
 | Colors with opacity: `#RRGGBBAA`, `rgba()`, `hsla()` | ✅ | ✅ | The opacity counts for fills and lines, but not for text | [colors](spec/cases/colors), [line-and-fill-styles](spec/cases/line-and-fill-styles) |
-| `fillColor`, `strokeColor` | ✅ | ✅ | Including `none` and `default` | [colors](spec/cases/colors), [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
+| `fillColor`, `strokeColor` | ✅ | ✅ | Including `none`, `default`, `inherit` and names of other colors, such as `fillColor=strokeColor` | [colors](spec/cases/colors), [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
 | `strokeWidth` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
 | `dashed`, `dashPattern`, `fixDash` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [line-and-fill-styles](spec/cases/line-and-fill-styles), [connector-styles](spec/cases/connector-styles) |
 | `opacity`, `fillOpacity`, `strokeOpacity` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles) |

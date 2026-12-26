@@ -22,7 +22,7 @@ from .line_jumps import add_line_jumps
 from .pages import read_pages
 from .resolver import ShapeResolver
 from .shapes import ShapeReader
-from .style import StyleExtractor, inherit_colors
+from .style import StyleExtractor, resolve_color_references
 from .tables import convert_tables
 from .text import TextReader
 from .wide_connectors import widen
@@ -91,7 +91,7 @@ class DrawIOLoader:
             if cell.get("style") or is_edge:
                 cell.set("style", self.style_extractor.expand_named_style(cell.get("style") or "", is_edge))
 
-        inherit_colors(cells)
+        resolve_color_references(cells)
 
         # Shapes come first, because connectors depend on them
         items: List[Tuple[ET.Element, List[Element]]] = []

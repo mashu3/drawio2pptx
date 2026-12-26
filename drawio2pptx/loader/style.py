@@ -21,27 +21,38 @@ def _parse_style(style_str: str) -> Dict[str, str]:
     return {key.strip(): value.strip() for key, value in entries}
 
 
-def inherit_colors(cells: List[ET._Element]) -> None:
-    """Replace colors that are "inherit" by the one of the parent. Without one, the default applies."""
+# Colors that stand for another one: whether it is the one of the parent, its key (None for the same key), and what
+# applies without it
+_COLOR_REFERENCES = {
+    "inherit": (True, None, None), "parentFillColor": (True, "fillColor", None),
+    "parentStrokeColor": (True, "strokeColor", None),
+    "fillColor": (False, "fillColor", "#ffffff"), "strokeColor": (False, "strokeColor", "#000000"),
+}
+
+
+def resolve_color_references(cells: List[ET._Element]) -> None:
+    """Replace colors that stand for another one of the same cell or its parent. Without one, the default applies."""
     by_id = {cell.get("id"): cell for cell in cells}
 
-    def find(cell: Optional[ET._Element], key: str) -> Optional[str]:
-        while cell is not None:
-            value = _parse_style(cell.get("style") or "").get(key)
-            if value != "inherit":
-                return value
-            cell = by_id.get(cell.get("parent"))
-        return None
+    def find(cell: Optional[ET._Element], key: str, depth: int = 0) -> Optional[str]:
+        value = _parse_style(cell.get("style") or "").get(key) if cell is not None else None
+        if value not in _COLOR_REFERENCES or depth > len(cells):
+            return None if value in _COLOR_REFERENCES else value
+        of_parent, other, default = _COLOR_REFERENCES[value]
+        if value == key:
+            return None
+        color = find(by_id.get(cell.get("parent")) if of_parent else cell, other or key, depth + 1)
+        return default if color in (None, "default") and default else color
 
     for cell in reversed(cells):  # Those inside of others come last
         parts = (cell.get("style") or "").split(";")
-        if not any(part.endswith("=inherit") for part in parts):
+        if not any(part.partition("=")[2] in _COLOR_REFERENCES for part in parts):
             continue
         result = []
         for part in parts:
             key, _, value = part.partition("=")
-            color = find(cell, key.strip()) if value == "inherit" else None
-            if value != "inherit":
+            color = find(cell, key.strip()) if value in _COLOR_REFERENCES else None
+            if value not in _COLOR_REFERENCES:
                 result.append(part)
             elif color is not None:
                 result.append(f"{key}={color}")

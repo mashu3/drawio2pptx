@@ -33,23 +33,42 @@ export function expandNamedStyle(style: string, isEdge = false): string {
   return extra.length ? [style.replace(/;+$/, ""), ...extra].join(";") : style;
 }
 
-/** Replace colors that are "inherit" by the one of the parent. Without one, the default applies. */
-export function inheritColors(cells: Element[]): void {
+interface ColorReference {
+  ofParent: boolean;
+  key?: string;
+  /** What applies without that color. */
+  fallback?: string;
+}
+
+/** Colors that stand for another one. Without a key, it is the one with the same key. */
+const COLOR_REFERENCES: Record<string, ColorReference> = {
+  inherit: { ofParent: true },
+  parentFillColor: { ofParent: true, key: "fillColor" },
+  parentStrokeColor: { ofParent: true, key: "strokeColor" },
+  fillColor: { ofParent: false, key: "fillColor", fallback: "#ffffff" },
+  strokeColor: { ofParent: false, key: "strokeColor", fallback: "#000000" },
+};
+
+/** Replace colors that stand for another one of the same cell or its parent. Without one, the default applies. */
+export function resolveColorReferences(cells: Element[]): void {
   const byId = new Map(cells.map((cell) => [cell.getAttribute("id"), cell]));
-  const find = (cell: Element | undefined, key: string): string | undefined => {
-    while (cell) {
-      const value = parseStyle(attribute(cell, "style"))[key];
-      if (value !== "inherit") return value;
-      cell = byId.get(cell.getAttribute("parent"));
-    }
-    return undefined;
+  const find = (cell: Element | undefined, key: string, depth = 0): string | undefined => {
+    const value = cell && parseStyle(attribute(cell, "style"))[key];
+    const reference = lookup(COLOR_REFERENCES, value ?? "");
+    if (!cell || !reference) return value;
+    if (value === key || depth > cells.length) return undefined;
+    const owner = reference.ofParent ? byId.get(cell.getAttribute("parent")) : cell;
+    const color = find(owner, reference.key ?? key, depth + 1);
+    return reference.fallback && (color === undefined || color === "default") ? reference.fallback : color;
   };
+  const isReference = (part: string): boolean =>
+    part.includes("=") && lookup(COLOR_REFERENCES, part.slice(part.indexOf("=") + 1)) !== undefined;
   for (const cell of [...cells].reverse()) { // Those inside of others come last
     const parts = attribute(cell, "style").split(";");
-    if (!parts.some((part) => part.endsWith("=inherit"))) continue;
+    if (!parts.some(isReference)) continue;
     cell.setAttribute("style", parts.flatMap((part) => {
-      if (!part.endsWith("=inherit") || part.indexOf("=") !== part.length - 8) return [part];
-      const key = part.slice(0, -8);
+      if (!isReference(part)) return [part];
+      const key = part.slice(0, part.indexOf("="));
       const color = find(cell, key.trim());
       return color === undefined ? [] : [`${key}=${color}`];
     }).join(";"));

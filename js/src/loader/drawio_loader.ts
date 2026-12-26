@@ -18,7 +18,7 @@ import { addLineJumps } from "./line_jumps";
 import { readPages, type PageXml } from "./pages";
 import { ShapeResolver } from "./resolver";
 import { ShapeReader } from "./shapes";
-import { expandNamedStyle, inheritColors, parseStyle } from "./style";
+import { expandNamedStyle, resolveColorReferences, parseStyle } from "./style";
 import { convertTables } from "./tables";
 
 /** Id of the image or page behind a diagram. */
@@ -58,7 +58,7 @@ async function readElements(xml: Element, reader: ShapeReader, logger: Conversio
     }
   }
 
-  inheritColors(cells);
+  resolveColorReferences(cells);
 
   let items: [cell: Element, elements: ModelElement[]][] = [];
   const add = (cell: Element, elements: ModelElement[]) => {

@@ -46,6 +46,24 @@
         <mxCell id="v14" value="" style="strokeColor=#FF0000;fontColor=blue;" vertex="1" parent="1">
           <mxGeometry x="200" y="340" width="120" height="60" as="geometry"/>
         </mxCell>
+        <mxCell id="r1" value="" style="fillColor=strokeColor;strokeColor=#009900;" vertex="1" parent="1">
+          <mxGeometry x="360" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="" style="fillColor=strokeColor;" vertex="1" parent="1">
+          <mxGeometry x="520" y="340" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="text" style="fillColor=#FFCC00;strokeColor=fillColor;fontColor=#003366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="r5" value="" style="fillColor=#99CCFF;strokeColor=#003366;" vertex="1" parent="1">
+          <mxGeometry x="360" y="440" width="280" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="r6" value="" style="fillColor=parentStrokeColor;strokeColor=parentFillColor;" vertex="1" parent="r5">
+          <mxGeometry x="20" y="20" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="r7" value="text" style="fillColor=inherit;fontColor=parentStrokeColor;" vertex="1" parent="r5">
+          <mxGeometry x="160" y="20" width="100" height="60" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

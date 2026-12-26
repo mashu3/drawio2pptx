@@ -208,6 +208,80 @@
           "w": 120.0,
           "h": 60.0,
           "style": {"fill": "FFFFFF", "stroke": "FF0000"}
+        },
+        {
+          "type": "shape",
+          "id": "r1",
+          "x": 360.0,
+          "y": 340.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "009900", "stroke": "009900"}
+        },
+        {
+          "type": "shape",
+          "id": "r2",
+          "x": 520.0,
+          "y": 340.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "000000", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "r3",
+          "x": 40.0,
+          "y": 440.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFCC00", "stroke": "FFCC00"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "text", "font_family": "Helvetica", "font_color": "003366"}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "group",
+          "id": "r5",
+          "elements": [
+            {
+              "type": "shape",
+              "id": "r5",
+              "x": 360.0,
+              "y": 440.0,
+              "w": 280.0,
+              "h": 100.0,
+              "style": {"fill": "99CCFF", "stroke": "003366"}
+            },
+            {
+              "type": "shape",
+              "id": "r6",
+              "x": 380.0,
+              "y": 460.0,
+              "w": 100.0,
+              "h": 60.0,
+              "style": {"fill": "003366", "stroke": "99CCFF"}
+            },
+            {
+              "type": "shape",
+              "id": "r7",
+              "x": 520.0,
+              "y": 460.0,
+              "w": 100.0,
+              "h": 60.0,
+              "style": {"fill": "99CCFF", "stroke": "000000"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "text", "font_family": "Helvetica", "font_color": "003366"}]}],
+                "w": 100.0,
+                "h": 60.0,
+                "insets": [2.0, 0.0, 2.0, 0.0],
+                "word_wrap": false
+              }
+            }
+          ]
         }
       ]
     }
