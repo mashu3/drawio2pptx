@@ -53,7 +53,11 @@ function measureNode(node: MathNode): Size {
   return tag === "msqrt" ? [width + 0.8, height + 0.2] : [width, height];
 }
 
-/** Estimate the width and height of a formula in MathML, relative to the font size. */
+/** How much larger the font of formulas is, so that its small letters are as high as those of the text around it. */
+export const FONT_SCALE = 1.12;
+
+/** Estimate the width and height of a formula in MathML, relative to the size of the text around it. */
 export function measure(formula: string): Size {
-  return measureNodes(readMath(formula).children);
+  const [width, height] = measureNodes(readMath(formula).children);
+  return [width * FONT_SCALE, height * FONT_SCALE];
 }

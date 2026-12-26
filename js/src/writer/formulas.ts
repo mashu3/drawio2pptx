@@ -1,9 +1,11 @@
 /** Writes formulas as equations of Office. */
 import { APPLY, element, readMath, symbol, type MathNode } from "../formula/mathml";
-import { measureNodes } from "../formula/size";
+import { FONT_SCALE, measureNodes } from "../formula/size";
 import { lookup } from "../data/lookup";
 import { el, type XmlNode } from "./xml";
 
+/** PowerPoint cannot open files with larger ones (hundredths of a point). */
+const MAX_FONT_SIZE = 400000;
 const NAMESPACES = {
   "xmlns:mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
   "xmlns:a14": "http://schemas.microsoft.com/office/drawing/2010/main",
@@ -494,11 +496,12 @@ class FormulaWriter {
  */
 export function writeFormula(run: XmlNode, formula: string, align: string, relate: Relate, margin = 0): XmlNode {
   const [{ attributes: { lang, altLang, sz }, children }] = run.children as XmlNode[];
+  const size = Math.min(Math.floor(Number(sz) * FONT_SCALE + 0.5), MAX_FONT_SIZE);
   const formats = ["a:solidFill", "a:effectLst", "a:highlight"];
   const kept = (children as XmlNode[]).filter(({ name }) => formats.includes(name));
-  const format = el("a:rPr", { lang, altLang, sz }, ...kept, el("a:latin", { typeface: "Cambria Math" }));
+  const format = el("a:rPr", { lang, altLang, sz: size }, ...kept, el("a:latin", { typeface: "Cambria Math" }));
   const math = readMath(formula);
-  if (margin) math.children.unshift(element("mspace", [], { width: `${margin}em` }));
+  if (margin) math.children.unshift(element("mspace", [], { width: `${margin / FONT_SCALE}em` }));
   let content = el("m:oMath", {}, ...new FormulaWriter(format, relate).writeRow(math.children));
   if (math.attributes.display === "block") {
     const side = align === "left" || align === "right" ? align : "center";

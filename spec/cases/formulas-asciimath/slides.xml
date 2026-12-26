@@ -60,7 +60,7 @@
                   <m:sSubSup>
                     <m:sSubSupPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -70,7 +70,7 @@
                     </m:sSubSupPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -84,7 +84,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -98,7 +98,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -112,7 +112,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -123,7 +123,7 @@
                   <m:f>
                     <m:fPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -133,7 +133,7 @@
                     </m:fPr>
                     <m:num>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -144,7 +144,7 @@
                     </m:num>
                     <m:den>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -236,7 +236,7 @@
                       <m:subHide m:val="0"/>
                       <m:supHide m:val="0"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -249,7 +249,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -263,7 +263,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -274,7 +274,7 @@
                     </m:sup>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -287,7 +287,7 @@
                           <m:begChr m:val="("/>
                           <m:endChr m:val=")"/>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -297,7 +297,7 @@
                         </m:dPr>
                         <m:e>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -308,7 +308,7 @@
                         </m:e>
                       </m:d>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -398,7 +398,7 @@
                       <m:begChr m:val="["/>
                       <m:endChr m:val="]"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -419,7 +419,7 @@
                             </m:mc>
                           </m:mcs>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -430,7 +430,7 @@
                         <m:mr>
                           <m:e>
                             <m:r>
-                              <a:rPr sz="900" b="0" i="1">
+                              <a:rPr sz="1008" b="0" i="1">
                                 <a:solidFill>
                                   <a:srgbClr val="000000"/>
                                 </a:solidFill>
@@ -441,7 +441,7 @@
                           </m:e>
                           <m:e>
                             <m:r>
-                              <a:rPr sz="900" b="0" i="1">
+                              <a:rPr sz="1008" b="0" i="1">
                                 <a:solidFill>
                                   <a:srgbClr val="000000"/>
                                 </a:solidFill>
@@ -454,7 +454,7 @@
                         <m:mr>
                           <m:e>
                             <m:r>
-                              <a:rPr sz="900" b="0" i="1">
+                              <a:rPr sz="1008" b="0" i="1">
                                 <a:solidFill>
                                   <a:srgbClr val="000000"/>
                                 </a:solidFill>
@@ -465,7 +465,7 @@
                           </m:e>
                           <m:e>
                             <m:r>
-                              <a:rPr sz="900" b="0" i="1">
+                              <a:rPr sz="1008" b="0" i="1">
                                 <a:solidFill>
                                   <a:srgbClr val="000000"/>
                                 </a:solidFill>
@@ -558,7 +558,7 @@
                       <m:begChr m:val="{"/>
                       <m:endChr m:val=""/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -570,7 +570,7 @@
                       <m:eqArr>
                         <m:eqArrPr>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -583,7 +583,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -592,7 +592,7 @@
                             <m:t>&amp;</m:t>
                           </m:r>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -604,7 +604,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -616,7 +616,7 @@
                             <m:rPr>
                               <m:nor/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -625,7 +625,7 @@
                             <m:t> if </m:t>
                           </m:r>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -637,7 +637,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -651,7 +651,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -663,7 +663,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -672,7 +672,7 @@
                             <m:t>−</m:t>
                           </m:r>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -684,7 +684,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -693,7 +693,7 @@
                             <m:t>&amp; &amp;</m:t>
                           </m:r>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -784,7 +784,7 @@
                     <m:accPr>
                       <m:chr m:val="̂"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -794,7 +794,7 @@
                     </m:accPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -808,7 +808,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -820,7 +820,7 @@
                     <m:accPr>
                       <m:chr m:val="⃗"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -830,7 +830,7 @@
                     </m:accPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -844,7 +844,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -856,7 +856,7 @@
                     <m:barPr>
                       <m:pos m:val="top"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -866,7 +866,7 @@
                     </m:barPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -880,7 +880,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -892,7 +892,7 @@
                     <m:barPr>
                       <m:pos m:val="bot"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -902,7 +902,7 @@
                     </m:barPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -990,7 +990,7 @@
                   <m:rad>
                     <m:radPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1003,7 +1003,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1014,7 +1014,7 @@
                     </m:deg>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1028,7 +1028,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1041,7 +1041,7 @@
                       <m:begChr m:val="|"/>
                       <m:endChr m:val="|"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1051,7 +1051,7 @@
                     </m:dPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1065,7 +1065,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1078,7 +1078,7 @@
                       <m:begChr m:val="‖"/>
                       <m:endChr m:val="‖"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1088,7 +1088,7 @@
                     </m:dPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1177,7 +1177,7 @@
                     <m:rPr>
                       <m:nor/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1186,7 +1186,7 @@
                     <m:t>text here</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1272,7 +1272,7 @@
                   <m:func>
                     <m:funcPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1285,7 +1285,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1296,7 +1296,7 @@
                     </m:fName>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1310,7 +1310,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1321,7 +1321,7 @@
                   <m:func>
                     <m:funcPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1333,7 +1333,7 @@
                       <m:sSub>
                         <m:sSubPr>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -1346,7 +1346,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -1360,7 +1360,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -1373,7 +1373,7 @@
                     </m:fName>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1387,7 +1387,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1398,7 +1398,7 @@
                   <m:func>
                     <m:funcPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1410,7 +1410,7 @@
                       <m:limLow>
                         <m:limLowPr>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -1423,7 +1423,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -1434,7 +1434,7 @@
                         </m:e>
                         <m:lim>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -1446,7 +1446,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -1459,7 +1459,7 @@
                     </m:fName>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1472,7 +1472,7 @@
                           <m:begChr m:val="("/>
                           <m:endChr m:val=")"/>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -1482,7 +1482,7 @@
                         </m:dPr>
                         <m:e>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -1573,7 +1573,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1582,7 +1582,7 @@
                     <m:t>∀</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1594,7 +1594,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1603,7 +1603,7 @@
                     <m:t>∈ℝ,</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1615,7 +1615,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1627,7 +1627,7 @@
                     <m:radPr>
                       <m:degHide m:val="1"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1638,7 +1638,7 @@
                     <m:deg/>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1652,7 +1652,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1738,7 +1738,7 @@
                   <m:f>
                     <m:fPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1748,7 +1748,7 @@
                     </m:fPr>
                     <m:num>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1760,7 +1760,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1769,7 +1769,7 @@
                         <m:t>+</m:t>
                       </m:r>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1780,7 +1780,7 @@
                     </m:num>
                     <m:den>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1792,7 +1792,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1801,7 +1801,7 @@
                         <m:t>+</m:t>
                       </m:r>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1815,7 +1815,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1826,7 +1826,7 @@
                   <m:sSup>
                     <m:sSupPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1836,7 +1836,7 @@
                     </m:sSupPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1847,7 +1847,7 @@
                     </m:e>
                     <m:sup>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -1936,7 +1936,7 @@
                     <m:rPr>
                       <m:sty m:val="b"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="1" i="0">
+                    <a:rPr sz="1008" b="1" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1948,7 +1948,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1961,7 +1961,7 @@
                       <m:scr m:val="double-struck"/>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1973,7 +1973,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1986,7 +1986,7 @@
                       <m:scr m:val="script"/>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -1998,7 +1998,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2011,7 +2011,7 @@
                       <m:scr m:val="fraktur"/>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2095,7 +2095,7 @@
               <a14:m>
                 <m:oMath>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2107,7 +2107,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2116,7 +2116,7 @@
                     <m:t>×</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2128,7 +2128,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2137,7 +2137,7 @@
                     <m:t>÷</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2149,7 +2149,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2233,7 +2233,7 @@
               <a14:m>
                 <m:oMath>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2245,7 +2245,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2254,7 +2254,7 @@
                     <m:t>+</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2265,7 +2265,7 @@
                   <m:f>
                     <m:fPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2275,7 +2275,7 @@
                     </m:fPr>
                     <m:num>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2289,7 +2289,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2377,7 +2377,7 @@
                   <m:f>
                     <m:fPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2387,7 +2387,7 @@
                     </m:fPr>
                     <m:num>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2400,7 +2400,7 @@
                           <m:begChr m:val="("/>
                           <m:endChr m:val=")"/>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -2410,7 +2410,7 @@
                         </m:dPr>
                         <m:e>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -2423,7 +2423,7 @@
                     </m:num>
                     <m:den>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2436,7 +2436,7 @@
                           <m:begChr m:val="("/>
                           <m:endChr m:val=")"/>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -2446,7 +2446,7 @@
                         </m:dPr>
                         <m:e>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -2540,7 +2540,7 @@
                       <m:subHide m:val="0"/>
                       <m:supHide m:val="0"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2550,7 +2550,7 @@
                     </m:naryPr>
                     <m:sub>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2562,7 +2562,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2576,7 +2576,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2589,7 +2589,7 @@
                       <m:f>
                         <m:fPr>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -2602,7 +2602,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -2613,7 +2613,7 @@
                         </m:num>
                         <m:den>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -2627,7 +2627,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2717,7 +2717,7 @@
                       <m:begChr m:val="("/>
                       <m:endChr m:val="]"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2727,7 +2727,7 @@
                     </m:dPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2739,7 +2739,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2748,7 +2748,7 @@
                         <m:t>,</m:t>
                       </m:r>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2837,7 +2837,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2846,7 +2846,7 @@
                     <m:t>3.14</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2858,7 +2858,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -2944,7 +2944,7 @@
                   <m:sSup>
                     <m:sSupPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2954,7 +2954,7 @@
                     </m:sSupPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -2968,7 +2968,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3054,7 +3054,7 @@
               <a14:m>
                 <m:oMath>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="FF0000"/>
                       </a:solidFill>
@@ -3140,7 +3140,7 @@
                   <m:limLow>
                     <m:limLowPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3155,7 +3155,7 @@
                           <m:pos m:val="bot"/>
                           <m:vertJc m:val="top"/>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -3165,7 +3165,7 @@
                         </m:groupChrPr>
                         <m:e>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -3177,7 +3177,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -3186,7 +3186,7 @@
                             <m:t>+</m:t>
                           </m:r>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -3201,7 +3201,7 @@
                       <m:eqArr>
                         <m:eqArrPr>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -3215,7 +3215,7 @@
                               <m:show m:val="0"/>
                               <m:zeroWid m:val="1"/>
                               <m:ctrlPr>
-                                <a:rPr sz="900" b="0" i="0">
+                                <a:rPr sz="1008" b="0" i="0">
                                   <a:solidFill>
                                     <a:srgbClr val="000000"/>
                                   </a:solidFill>
@@ -3228,7 +3228,7 @@
                                 <m:rPr>
                                   <m:sty m:val="p"/>
                                 </m:rPr>
-                                <a:rPr sz="900" b="0" i="0">
+                                <a:rPr sz="1008" b="0" i="0">
                                   <a:solidFill>
                                     <a:srgbClr val="000000"/>
                                   </a:solidFill>
@@ -3241,7 +3241,7 @@
                         </m:e>
                         <m:e>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -3333,7 +3333,7 @@
                       <m:begChr m:val="‖"/>
                       <m:endChr m:val="‖"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3347,7 +3347,7 @@
                           <m:begChr m:val="["/>
                           <m:endChr m:val="]"/>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -3359,7 +3359,7 @@
                           <m:eqArr>
                             <m:eqArrPr>
                               <m:ctrlPr>
-                                <a:rPr sz="900" b="0" i="0">
+                                <a:rPr sz="1008" b="0" i="0">
                                   <a:solidFill>
                                     <a:srgbClr val="000000"/>
                                   </a:solidFill>
@@ -3369,7 +3369,7 @@
                             </m:eqArrPr>
                             <m:e>
                               <m:r>
-                                <a:rPr sz="900" b="0" i="1">
+                                <a:rPr sz="1008" b="0" i="1">
                                   <a:solidFill>
                                     <a:srgbClr val="000000"/>
                                   </a:solidFill>
@@ -3380,7 +3380,7 @@
                             </m:e>
                             <m:e>
                               <m:r>
-                                <a:rPr sz="900" b="0" i="1">
+                                <a:rPr sz="1008" b="0" i="1">
                                   <a:solidFill>
                                     <a:srgbClr val="000000"/>
                                   </a:solidFill>
@@ -3398,7 +3398,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -3411,7 +3411,7 @@
                       <m:begChr m:val="{"/>
                       <m:endChr m:val="}"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3421,7 +3421,7 @@
                     </m:dPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3435,7 +3435,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -3447,7 +3447,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -3456,7 +3456,7 @@
                     <m:t>[</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -3544,7 +3544,7 @@
                       <m:begChr m:val="|"/>
                       <m:endChr m:val="|"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3554,7 +3554,7 @@
                     </m:dPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3568,7 +3568,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -3577,7 +3577,7 @@
                     <m:t>+</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -3590,7 +3590,7 @@
                       <m:begChr m:val="|"/>
                       <m:endChr m:val="|"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3600,7 +3600,7 @@
                     </m:dPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3612,7 +3612,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3623,7 +3623,7 @@
                     </m:e>
                   </m:d>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -3709,7 +3709,7 @@
                   <m:limUpp>
                     <m:limUppPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3724,7 +3724,7 @@
                           <m:pos m:val="top"/>
                           <m:vertJc m:val="bot"/>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -3734,7 +3734,7 @@
                         </m:groupChrPr>
                         <m:e>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -3746,7 +3746,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -3755,7 +3755,7 @@
                             <m:t>+</m:t>
                           </m:r>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -3768,7 +3768,7 @@
                     </m:e>
                     <m:lim>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3782,7 +3782,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -3794,7 +3794,7 @@
                     <m:barPr>
                       <m:pos m:val="bot"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3804,7 +3804,7 @@
                     </m:barPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3818,7 +3818,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -3834,7 +3834,7 @@
                       <m:hideRight m:val="1"/>
                       <m:strikeBLTR m:val="1"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3844,7 +3844,7 @@
                     </m:borderBoxPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3932,7 +3932,7 @@
                   <m:limUpp>
                     <m:limUppPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3945,7 +3945,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3959,7 +3959,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3972,7 +3972,7 @@
                   <m:limLow>
                     <m:limLowPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3982,7 +3982,7 @@
                     </m:limLowPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -3993,7 +3993,7 @@
                     </m:e>
                     <m:lim>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4006,7 +4006,7 @@
                   <m:f>
                     <m:fPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4016,7 +4016,7 @@
                     </m:fPr>
                     <m:num>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4027,7 +4027,7 @@
                     </m:num>
                     <m:den>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4115,7 +4115,7 @@
                   <m:func>
                     <m:funcPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4127,7 +4127,7 @@
                       <m:sSup>
                         <m:sSupPr>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4140,7 +4140,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4154,7 +4154,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4167,7 +4167,7 @@
                     </m:fName>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4181,7 +4181,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -4192,7 +4192,7 @@
                   <m:f>
                     <m:fPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4205,7 +4205,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4218,7 +4218,7 @@
                           <m:begChr m:val="("/>
                           <m:endChr m:val=")"/>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4228,7 +4228,7 @@
                         </m:dPr>
                         <m:e>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4244,7 +4244,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4258,7 +4258,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -4269,7 +4269,7 @@
                   <m:func>
                     <m:funcPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4281,7 +4281,7 @@
                       <m:limLow>
                         <m:limLowPr>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4294,7 +4294,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4305,7 +4305,7 @@
                         </m:e>
                         <m:lim>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4320,7 +4320,7 @@
                       <m:sSub>
                         <m:sSubPr>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4330,7 +4330,7 @@
                         </m:sSubPr>
                         <m:e>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4341,7 +4341,7 @@
                         </m:e>
                         <m:sub>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4357,7 +4357,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -4441,7 +4441,7 @@
               <a14:m>
                 <m:oMath>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -4453,7 +4453,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -4462,7 +4462,7 @@
                     <m:t>)</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -4474,7 +4474,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -4487,7 +4487,7 @@
                       <m:begChr m:val="⟨"/>
                       <m:endChr m:val="⟩"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4497,7 +4497,7 @@
                     </m:dPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4509,7 +4509,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4518,7 +4518,7 @@
                         <m:t>,</m:t>
                       </m:r>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4532,7 +4532,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -4545,7 +4545,7 @@
                       <m:begChr m:val="⌊"/>
                       <m:endChr m:val="⌋"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4555,7 +4555,7 @@
                     </m:dPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4644,7 +4644,7 @@
                     <m:accPr>
                       <m:chr m:val="̇"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4654,7 +4654,7 @@
                     </m:accPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4668,7 +4668,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -4680,7 +4680,7 @@
                     <m:accPr>
                       <m:chr m:val="̈"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4690,7 +4690,7 @@
                     </m:accPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4704,7 +4704,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -4716,7 +4716,7 @@
                     <m:accPr>
                       <m:chr m:val="̃"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4726,7 +4726,7 @@
                     </m:accPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4740,7 +4740,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -4752,7 +4752,7 @@
                     <m:rPr>
                       <m:nor/>
                     </m:rPr>
-                    <a:rPr sz="900" b="1" i="0">
+                    <a:rPr sz="1008" b="1" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -4838,7 +4838,7 @@
                   <m:f>
                     <m:fPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -4850,7 +4850,7 @@
                       <m:sSubSup>
                         <m:sSubSupPr>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4860,7 +4860,7 @@
                         </m:sSubSupPr>
                         <m:e>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4871,7 +4871,7 @@
                         </m:e>
                         <m:sub>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4885,7 +4885,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4900,7 +4900,7 @@
                       <m:sSup>
                         <m:sSupPr>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4910,7 +4910,7 @@
                         </m:sSupPr>
                         <m:e>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4924,7 +4924,7 @@
                             <m:rPr>
                               <m:sty m:val="p"/>
                             </m:rPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -4940,7 +4940,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -4949,7 +4949,7 @@
                     <m:t>+</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5036,7 +5036,7 @@
                     <m:rPr>
                       <m:nor/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5048,7 +5048,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5059,7 +5059,7 @@
                   <m:f>
                     <m:fPr>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5072,7 +5072,7 @@
                         <m:rPr>
                           <m:nor/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5086,7 +5086,7 @@
                         <m:rPr>
                           <m:nor/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5178,7 +5178,7 @@
                       <m:subHide m:val="0"/>
                       <m:supHide m:val="1"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5188,7 +5188,7 @@
                     </m:naryPr>
                     <m:sub>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5202,7 +5202,7 @@
                       <m:sSub>
                         <m:sSubPr>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -5212,7 +5212,7 @@
                         </m:sSubPr>
                         <m:e>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -5223,7 +5223,7 @@
                         </m:e>
                         <m:sub>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -5239,7 +5239,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5254,7 +5254,7 @@
                       <m:subHide m:val="1"/>
                       <m:supHide m:val="1"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5266,7 +5266,7 @@
                     <m:sup/>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5280,7 +5280,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5295,7 +5295,7 @@
                       <m:subHide m:val="0"/>
                       <m:supHide m:val="1"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5305,7 +5305,7 @@
                     </m:naryPr>
                     <m:sub>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5319,7 +5319,7 @@
                       <m:sSub>
                         <m:sSubPr>
                           <m:ctrlPr>
-                            <a:rPr sz="900" b="0" i="0">
+                            <a:rPr sz="1008" b="0" i="0">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -5329,7 +5329,7 @@
                         </m:sSubPr>
                         <m:e>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -5340,7 +5340,7 @@
                         </m:e>
                         <m:sub>
                           <m:r>
-                            <a:rPr sz="900" b="0" i="1">
+                            <a:rPr sz="1008" b="0" i="1">
                               <a:solidFill>
                                 <a:srgbClr val="000000"/>
                               </a:solidFill>
@@ -5431,7 +5431,7 @@
                     <m:rPr>
                       <m:nor/>
                     </m:rPr>
-                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5443,7 +5443,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5452,7 +5452,7 @@
                     <m:t>+</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="1">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5464,7 +5464,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5473,7 +5473,7 @@
                     <m:t>+</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="1">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5485,7 +5485,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5494,7 +5494,7 @@
                     <m:t> </m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="1">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5506,7 +5506,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5515,7 +5515,7 @@
                     <m:t> </m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="1">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5604,7 +5604,7 @@
                       <m:begChr m:val="("/>
                       <m:endChr m:val=")"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5614,7 +5614,7 @@
                     </m:dPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5626,7 +5626,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5635,7 +5635,7 @@
                         <m:t>,</m:t>
                       </m:r>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5649,7 +5649,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5662,7 +5662,7 @@
                       <m:begChr m:val="("/>
                       <m:endChr m:val=")"/>
                       <m:ctrlPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5672,7 +5672,7 @@
                     </m:dPr>
                     <m:e>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5684,7 +5684,7 @@
                         <m:rPr>
                           <m:sty m:val="p"/>
                         </m:rPr>
-                        <a:rPr sz="900" b="0" i="0">
+                        <a:rPr sz="1008" b="0" i="0">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5693,7 +5693,7 @@
                         <m:t>,</m:t>
                       </m:r>
                       <m:r>
-                        <a:rPr sz="900" b="0" i="1">
+                        <a:rPr sz="1008" b="0" i="1">
                           <a:solidFill>
                             <a:srgbClr val="000000"/>
                           </a:solidFill>
@@ -5707,7 +5707,7 @@
                     <m:rPr>
                       <m:nor/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5716,7 +5716,7 @@
                     <m:t> if </m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5728,7 +5728,7 @@
                     <m:rPr>
                       <m:nor/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr sz="1008" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5737,7 +5737,7 @@
                     <m:t> and </m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr sz="1008" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>

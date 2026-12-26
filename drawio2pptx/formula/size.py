@@ -11,6 +11,9 @@ from .mathml import APPLY, Math
 _LINE = 1.2
 _SCRIPT = 0.7
 
+# How much larger the font of formulas is, so that its small letters are as high as those of the text around it
+FONT_SCALE = 1.12
+
 Size = Tuple[float, float]
 
 
@@ -59,5 +62,6 @@ def _measure(node: Math) -> Size:
 
 
 def measure(formula: str) -> Size:
-    """Estimate the width and height of a formula in MathML, relative to the font size."""
-    return measure_nodes(list(ET.fromstring(formula)))
+    """Estimate the width and height of a formula in MathML, relative to the size of the text around it."""
+    width, height = measure_nodes(list(ET.fromstring(formula)))
+    return width * FONT_SCALE, height * FONT_SCALE

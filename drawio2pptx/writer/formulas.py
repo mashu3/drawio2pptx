@@ -9,9 +9,10 @@ from typing import Callable, List, Optional, Tuple
 from lxml import etree as ET
 
 from ..formula.mathml import APPLY
-from ..formula.size import measure_nodes
+from ..formula.size import FONT_SCALE, measure_nodes
 from .xml import RELATION_ID, a
 
+_MAX_FONT_SIZE = 400000  # PowerPoint cannot open files with larger ones (hundredths of a point)
 _NS_M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 _NS_MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
 _NS_A14 = "http://schemas.microsoft.com/office/drawing/2010/main"
@@ -508,13 +509,14 @@ def write_formula(run: ET._Element, formula: str, align: str, relate: Relate, ma
     for child in list(run_format):
         if child.tag not in (a("solidFill"), a("effectLst"), a("highlight")):
             run_format.remove(child)
+    run_format.set("sz", str(min(math.floor(int(run_format.get("sz")) * FONT_SCALE + 0.5), _MAX_FONT_SIZE)))
     ET.SubElement(run_format, a("latin"), typeface="Cambria Math")
 
-    math = ET.fromstring(formula)
+    tree = ET.fromstring(formula)
     if margin:
-        math.insert(0, ET.Element("mspace", width=f"{margin}em"))
-    content = _element("oMath", *_FormulaWriter(run_format, relate).write_row(list(math)))
-    if math.get("display") == "block":
+        tree.insert(0, ET.Element("mspace", width=f"{margin / FONT_SCALE}em"))
+    content = _element("oMath", *_FormulaWriter(run_format, relate).write_row(list(tree)))
+    if tree.get("display") == "block":
         side = align if align in ("left", "right") else "center"
         content = _element("oMathPara", _element("oMathParaPr", _value("jc", side)), content)
 
