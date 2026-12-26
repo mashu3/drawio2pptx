@@ -169,9 +169,6 @@
           <a:solidFill>
             <a:srgbClr val="6C8EBF"/>
           </a:solidFill>
-          <a:custDash>
-            <a:ds d="500000" sp="500000"/>
-          </a:custDash>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -264,7 +261,6 @@
           <a:solidFill>
             <a:srgbClr val="6C8EBF"/>
           </a:solidFill>
-          <a:prstDash val="dash"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>

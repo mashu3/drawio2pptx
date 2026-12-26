@@ -169,18 +169,25 @@ export class CellStyle {
     });
   }
 
-  /** The dashes and gaps in line widths. draw.io uses px if fixDash is on. */
-  private getDashPattern(strokeWidth: number): number[] {
-    const pattern = (this.values.dashPattern ?? "").split(/\s+/).filter(Boolean).map(parseNumber);
-    if (!pattern.every((value) => value !== null && value >= 0) || !pattern.some(Boolean)) return [];
+  /**
+   * The dashes and gaps in line widths. draw.io uses px if fixDash is on.
+   *
+   * The list is empty for the usual dashes, and null stands for a solid line: draw.io ignores a single number.
+   */
+  private getDashPattern(strokeWidth: number): number[] | null {
+    if (!this.values.dashPattern) return [];
+    const texts = this.values.dashPattern.split(/\s+/).filter(Boolean);
+    const pattern = texts.map(parseNumber).filter((value) => value !== null);
+    if (texts.length < 2 || !pattern.every((value) => value >= 0) || !pattern.some(Boolean)) return null;
     const scale = this.values.fixDash === "1" && strokeWidth > 0 ? 1 / strokeWidth : 1;
-    return (pattern.length % 2 ? [...pattern, ...pattern] : pattern).map((value) => value! * scale);
+    return (pattern.length % 2 ? [...pattern, ...pattern] : pattern).map((value) => value * scale);
   }
 
   /** The hatching, which is the default of sketched shapes, or null for a plain fill. */
   private getFillPattern(fill: string | null): string | null {
     const name = this.values.fillStyle || "auto";
-    if (name === "auto") return this.values.sketch === "1" && fill !== null && fill !== "FFFFFF" ? "hachure" : null;
+    const sketched = this.values.sketch === "1";
+    if (name === "auto") return sketched && fill !== null && fill !== "FFFFFF" ? "hachure" : null;
     return lookup(FILL_PATTERNS, name) ? name : null;
   }
 
@@ -189,9 +196,10 @@ export class CellStyle {
     const strokeWidth = this.number("strokeWidth", 1);
     const { dash, opacity } = this;
     const { linecap: cap, linejoin: join } = this.values;
+    const pattern = dash ? this.getDashPattern(strokeWidth) : [];
     return create(Style, {
-      fill, fill_pattern: this.getFillPattern(fill), stroke: this.stroke, stroke_width: strokeWidth, dash,
-      dash_pattern: dash ? this.getDashPattern(strokeWidth) : [],
+      fill, fill_pattern: this.getFillPattern(fill), stroke: this.stroke, stroke_width: strokeWidth,
+      dash: pattern && dash, dash_pattern: pattern ?? [],
       line_cap: cap === "round" || cap === "square" ? cap : null,
       line_join: join === "round" || join === "bevel" || join === "miter" ? join : null,
       fill_opacity: opacity.fill * parseAlpha(this.get("fillColor")),

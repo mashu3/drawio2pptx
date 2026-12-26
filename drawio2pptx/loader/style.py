@@ -239,11 +239,18 @@ class StyleExtractor:
             opacity=min(max(self.extract_style_float(style_str, "shadowOpacity", 100.0) / 100, 0.0), 1.0),
         )
 
-    def _extract_dash_pattern(self, style_str: str, stroke_width: float) -> List[float]:
-        """Return dashPattern in line widths. draw.io uses px if fixDash is on."""
-        pattern = [parse_number(value) for value in (self.extract_style_value(style_str, "dashPattern") or "").split()]
-        if None in pattern or min(pattern, default=0) < 0 or not any(pattern):
+    def _extract_dash_pattern(self, style_str: str, stroke_width: float) -> Optional[List[float]]:
+        """
+        Return dashPattern in line widths. draw.io uses px if fixDash is on.
+
+        The list is empty for the usual dashes, and None stands for a solid line: draw.io ignores a single number.
+        """
+        text = self.extract_style_value(style_str, "dashPattern")
+        if not text:
             return []
+        pattern = [number for number in map(parse_number, text.split()) if number is not None]
+        if len(text.split()) < 2 or min(pattern, default=-1) < 0 or not any(pattern):
+            return None
         scale = 1.0
         if self.extract_style_value(style_str, "fixDash") == "1":
             scale = 1 / stroke_width if stroke_width > 0 else 1.0
@@ -252,8 +259,8 @@ class StyleExtractor:
     def _extract_fill_pattern(self, style_str: str, fill: Optional[str]) -> Optional[str]:
         """Return the hatching, which is the default of sketched shapes, or None for a plain fill."""
         name = self.extract_style_value(style_str, "fillStyle") or "auto"
+        sketched = self.extract_style_value(style_str, "sketch") == "1"
         if name == "auto":
-            sketched = self.extract_style_value(style_str, "sketch") == "1"
             return "hachure" if sketched and fill not in (None, "FFFFFF") else None
         return name if name in FILL_PATTERNS else None
 
@@ -262,6 +269,7 @@ class StyleExtractor:
         style_str = cell.get("style", "")
         stroke_width = self.extract_style_float(style_str, "strokeWidth", 1.0)
         dash = self.extract_dash(style_str)
+        dash_pattern = self._extract_dash_pattern(style_str, stroke_width) if dash else []
         cap, join = self.extract_style_value(style_str, "linecap"), self.extract_style_value(style_str, "linejoin")
         opacity = self.extract_opacity(style_str)
         no_stroke = self.is_text_style(style_str) or self.extract_no_stroke(cell)
@@ -270,8 +278,8 @@ class StyleExtractor:
             fill_pattern=self._extract_fill_pattern(style_str, fill),
             stroke=None if no_stroke else self.extract_stroke_color(cell),
             stroke_width=stroke_width,
-            dash=dash,
-            dash_pattern=self._extract_dash_pattern(style_str, stroke_width) if dash else [],
+            dash=None if dash_pattern is None else dash,
+            dash_pattern=dash_pattern or [],
             line_cap=cap if cap in ("round", "square") else None,
             line_join=join if join in ("round", "bevel", "miter") else None,
             fill_opacity=opacity["fill"] * self._extract_alpha(cell, "fillColor"),
