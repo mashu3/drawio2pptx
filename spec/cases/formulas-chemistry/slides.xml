@@ -3944,7 +3944,7 @@
                       <m:e>
                         <m:groupChr>
                           <m:groupChrPr>
-                            <m:chr m:val="⇌"/>
+                            <m:chr m:val="←"/>
                             <m:pos m:val="bot"/>
                             <m:vertJc m:val="bot"/>
                             <m:ctrlPr>
@@ -3957,32 +3957,11 @@
                             </m:ctrlPr>
                           </m:groupChrPr>
                           <m:e>
-                            <m:r>
-                              <m:rPr>
-                                <m:sty m:val="p"/>
-                              </m:rPr>
-                              <a:rPr sz="900" b="0" i="0">
-                                <a:solidFill>
-                                  <a:srgbClr val="000000"/>
-                                </a:solidFill>
-                                <a:latin typeface="Cambria Math"/>
-                              </a:rPr>
-                              <m:t> </m:t>
-                            </m:r>
-                            <m:r>
-                              <m:rPr>
-                                <m:sty m:val="p"/>
-                              </m:rPr>
-                              <a:rPr sz="900" b="0" i="0">
-                                <a:solidFill>
-                                  <a:srgbClr val="000000"/>
-                                </a:solidFill>
-                                <a:latin typeface="Cambria Math"/>
-                              </a:rPr>
-                              <m:t>+2 </m:t>
-                            </m:r>
-                            <m:sSup>
-                              <m:sSupPr>
+                            <m:groupChr>
+                              <m:groupChrPr>
+                                <m:chr m:val="→"/>
+                                <m:pos m:val="bot"/>
+                                <m:vertJc m:val="bot"/>
                                 <m:ctrlPr>
                                   <a:rPr sz="900" b="0" i="0">
                                     <a:solidFill>
@@ -3991,7 +3970,7 @@
                                     <a:latin typeface="Cambria Math"/>
                                   </a:rPr>
                                 </m:ctrlPr>
-                              </m:sSupPr>
+                              </m:groupChrPr>
                               <m:e>
                                 <m:r>
                                   <m:rPr>
@@ -4003,10 +3982,8 @@
                                     </a:solidFill>
                                     <a:latin typeface="Cambria Math"/>
                                   </a:rPr>
-                                  <m:t>OH</m:t>
+                                  <m:t> </m:t>
                                 </m:r>
-                              </m:e>
-                              <m:sup>
                                 <m:r>
                                   <m:rPr>
                                     <m:sty m:val="p"/>
@@ -4017,22 +3994,62 @@
                                     </a:solidFill>
                                     <a:latin typeface="Cambria Math"/>
                                   </a:rPr>
-                                  <m:t>−</m:t>
+                                  <m:t>+2 </m:t>
                                 </m:r>
-                              </m:sup>
-                            </m:sSup>
-                            <m:r>
-                              <m:rPr>
-                                <m:sty m:val="p"/>
-                              </m:rPr>
-                              <a:rPr sz="900" b="0" i="0">
-                                <a:solidFill>
-                                  <a:srgbClr val="000000"/>
-                                </a:solidFill>
-                                <a:latin typeface="Cambria Math"/>
-                              </a:rPr>
-                              <m:t> </m:t>
-                            </m:r>
+                                <m:sSup>
+                                  <m:sSupPr>
+                                    <m:ctrlPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                    </m:ctrlPr>
+                                  </m:sSupPr>
+                                  <m:e>
+                                    <m:r>
+                                      <m:rPr>
+                                        <m:sty m:val="p"/>
+                                      </m:rPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>OH</m:t>
+                                    </m:r>
+                                  </m:e>
+                                  <m:sup>
+                                    <m:r>
+                                      <m:rPr>
+                                        <m:sty m:val="p"/>
+                                      </m:rPr>
+                                      <a:rPr sz="900" b="0" i="0">
+                                        <a:solidFill>
+                                          <a:srgbClr val="000000"/>
+                                        </a:solidFill>
+                                        <a:latin typeface="Cambria Math"/>
+                                      </a:rPr>
+                                      <m:t>−</m:t>
+                                    </m:r>
+                                  </m:sup>
+                                </m:sSup>
+                                <m:r>
+                                  <m:rPr>
+                                    <m:sty m:val="p"/>
+                                  </m:rPr>
+                                  <a:rPr sz="900" b="0" i="0">
+                                    <a:solidFill>
+                                      <a:srgbClr val="000000"/>
+                                    </a:solidFill>
+                                    <a:latin typeface="Cambria Math"/>
+                                  </a:rPr>
+                                  <m:t> </m:t>
+                                </m:r>
+                              </m:e>
+                            </m:groupChr>
                           </m:e>
                         </m:groupChr>
                       </m:e>

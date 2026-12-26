@@ -1,0 +1,10 @@
+{
+  "model": [
+    "The formula $$\\begin{array}{cc}a&b\\\\\\cline{1-1}c&d\\end{array}$$ is shown as its source",
+    "The formula $$\\def\\x{\\x}\\x$$ is shown as its source",
+    "The formula $$\\newcommand{\\x}[1][a]{b}$$ is shown as its source",
+    "The formula $$\\enclose{circle}{x}$$ is shown as its source",
+    "The formula $$\\unicode{xFFFF}$$ is shown as its source"
+  ],
+  "slides": []
+}

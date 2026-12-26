@@ -200,6 +200,46 @@ class _ChemistryParser:
             self.add(char, has_base=char in ")]")
 
 
+_QUANTITY = re.compile(r"\s*([+-]?[0-9]+(?:[.,][0-9]+)?)?(?:\s*([eE]|x\s*10\^)\{?([+-]?[0-9]+)\}?)?\s*(.*)", re.DOTALL)
+_UNIT = re.compile(r"([A-Za-zµΩÅ°%]+|\\[A-Za-z]+)\s*(?:\^?\{?([+-]?[0-9]+)\}?)?")
+
+
+def _units(source: str) -> str:
+    """Convert units with exponents, such as mol s^-1."""
+    result, position = "", 0
+    while position < len(source):
+        unit = _UNIT.match(source, position)
+        if unit:
+            position = unit.end()
+            name = unit.group(1)
+            result += f"{name} " if name[0] == "\\" else f"\\mathrm{{{name.replace('%', chr(92) + '%')}}}"
+            result += f"^{{{unit.group(2)}}}" if unit.group(2) else ""
+            continue
+        char = source[position]
+        position += 1
+        if char.isspace() or char in "*.":
+            result += "\\cdot " if char == "*" else "\\,"
+        elif char in "/()":
+            result += f"\\text{{{char}}}"
+        else:
+            raise FormulaError("Unknown unit")
+    return result
+
+
+def unit_to_latex(source: str) -> str:
+    """Convert a number with a unit, such as 12 kJ//mol, to LaTeX."""
+    number, power, exponent, rest = _QUANTITY.fullmatch(source).groups()
+    parts = [number.replace(",", "{,}")] if number else []
+    if exponent:
+        parts.append(f"10^{{{exponent}}}")
+    unit, *below = re.split(r"\s*//\s*", rest.strip())
+    if len(below) > 1:
+        raise FormulaError("Too many fractions")
+    result = ("\\cdot " if power in ("e", "E") else "\\times ").join(parts)
+    latex = f"\\tfrac{{{_units(unit)}}}{{{_units(below[0])}}}" if below else _units(unit)
+    return result + ("\\," if result and latex else "") + latex
+
+
 def chemistry_to_latex(source: str) -> str:
     """Convert a chemical equation, such as 2H2 + O2 -> 2H2O, to LaTeX."""
     return _ChemistryParser(source).read()

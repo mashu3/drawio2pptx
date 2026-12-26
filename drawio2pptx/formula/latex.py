@@ -1,12 +1,13 @@
 """
 Reads formulas in LaTeX.
 """
+import math
 import re
 import unicodedata
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Tuple
 
-from .chemistry import chemistry_to_latex
+from .chemistry import chemistry_to_latex, unit_to_latex
 from .mathml import (
     APPLY, SYMBOLS, FormulaError, Math, character, element, fence, row, scripts, set_alphabet, symbol,
     table, upright, words, write_math,
@@ -17,6 +18,7 @@ ColorParser = Callable[[str], Optional[str]]
 _DATA = SYMBOLS["latex"]
 _SPACE = re.compile(r"(?:\s|%[^\n]*(?:\n|$))+")
 _TOKEN = re.compile(r"\\(?:[A-Za-z]+|.)|\d+(?:\.\d+)?|\.\d+|.", re.DOTALL)
+_OPTION = re.compile(r"\s*\[([^\]]*)\]")
 _LINE_SPACE = re.compile(r"\s*\[[^\]]*\]")
 
 # These end a part of a formula, so they are wrong anywhere else
@@ -32,10 +34,48 @@ _SIDES = {"l": "left", "c": "center", "r": "right"}
 _REPEATED_COLUMNS = re.compile(r"\*\{([0-9]{1,2})\}\{([^{}]*)\}")
 _COLUMN_SPACES = re.compile(r"[@!<>]\{[^{}]*\}")
 _COLUMN_WIDTHS = re.compile(r"[pmb]\{[^{}]*\}")
+_BRACKETS = {"choose": "()", "brace": "{}", "brack": "[]"}
+_LINES = ("\\hline", "\\hdashline")
+
+_LENGTH = re.compile(r"\s*([+-]?)\s*([0-9]*\.?[0-9]+)\s*(em|ex|pt|pc|px|mu|cm|mm|in)")
+_UNITS = {
+    "em": 1.0, "ex": 0.43, "pt": 0.1, "pc": 1.2, "px": 0.0625, "mu": 0.0556, "cm": 2.845, "mm": 0.2845, "in": 7.227,
+}
+
+_NAME = re.compile(r"\s*\{?\s*\\([A-Za-z]+|.)\s*\}?")
+_COUNT = re.compile(r"\s*\[([0-9])\]")
+_PARAMETERS = re.compile(r"(?:\s*#[1-9])*")
+_PARAMETER = re.compile(r"(\\[A-Za-z]+)?#([1-9])")
+_NOTATIONS = {
+    "box": "box", "roundedbox": "box", "updiagonalstrike": "updiagonalstrike",
+    "downdiagonalstrike": "downdiagonalstrike", "horizontalstrike": "horizontalstrike",
+    "verticalstrike": "verticalstrike", "left": "left", "right": "right", "top": "top", "bottom": "bottom",
+}
 _BOXES = {
     "boxed": "box", "fbox": "box", "cancel": "updiagonalstrike", "bcancel": "downdiagonalstrike",
     "xcancel": "updiagonalstrike downdiagonalstrike",
 }
+
+
+class _Macros:
+    """Commands that stand for other LaTeX, with the number of their arguments. Formulas can define their own."""
+
+    def __init__(self) -> None:
+        self.bodies: Dict[str, Tuple[int, str]] = {name: tuple(macro) for name, macro in _DATA["macros"].items()}
+        self.count = 0
+
+    def expand(self, name: str, arguments: List[str]) -> str:
+        self.count += 1
+        if self.count > 1000:
+            raise FormulaError("A command stands for itself")
+
+        def insert(match: "re.Match[str]") -> str:
+            index = int(match.group(2)) - 1
+            if index >= len(arguments):
+                raise FormulaError("Unknown argument")
+            return (f"{match.group(1)} " if match.group(1) else "") + arguments[index]
+
+        return _PARAMETER.sub(insert, self.bodies[name][1]) + " "
 
 
 @dataclass
@@ -47,11 +87,16 @@ class _Atom:
 
 
 class _LatexParser:
-    def __init__(self, source: str, is_block: bool, parse_color: ColorParser):
+    def __init__(self, source: str, is_block: bool, parse_color: ColorParser, macros: Optional[_Macros] = None):
         self.source = source
         self.position = 0
         self.is_block = is_block
         self.parse_color = parse_color
+        self.macros = macros or _Macros()
+
+    def parse(self, source: str, is_block: bool = False) -> Math:
+        """Read another formula that is a part of this one."""
+        return _LatexParser(source, is_block, self.parse_color, self.macros).read()
 
     def read(self) -> Math:
         lines = [row(self.read_until("", *_ROW_ENDS))]
@@ -63,12 +108,29 @@ class _LatexParser:
 
     # ---- tokens and arguments ----
     def peek(self) -> str:
-        """The next command or character, or an empty text at the end."""
-        space = _SPACE.match(self.source, self.position)
-        if space:
-            self.position = space.end()
-        match = _TOKEN.match(self.source, self.position)
-        return match.group() if match else ""
+        """The next command or character, or an empty text at the end. Macros are replaced by what they stand for."""
+        while True:
+            self.take(_SPACE)
+            match = _TOKEN.match(self.source, self.position)
+            token = match.group() if match else ""
+            if token[:1] != "\\" or token[1:] not in self.macros.bodies:
+                return token
+            self.position += len(token)
+            arguments = [self.read_text() for _ in range(self.macros.bodies[token[1:]][0])]
+            self.insert(self.macros.expand(token[1:], arguments))
+
+    def take(self, pattern: "re.Pattern[str]") -> "Optional[re.Match[str]]":
+        match = pattern.match(self.source, self.position)
+        if match:
+            self.position = match.end()
+        return match
+
+    def insert(self, source: str) -> None:
+        """Put something before the rest of the formula."""
+        self.source = source + self.source[self.position:]
+        self.position = 0
+        if len(self.source) > 100000:
+            raise FormulaError("Too long")
 
     def next(self) -> str:
         token = self.peek()
@@ -126,10 +188,12 @@ class _LatexParser:
             name = token[1:]
             if token in _ENDS:
                 raise FormulaError(f"Misplaced {token or 'end'}")
-            if token in ("\\over", "\\atop", "\\choose"):
-                line = {} if name == "over" else {"linethickness": "0"}
+            if token in ("\\over", "\\above", "\\atop", "\\choose", "\\brace", "\\brack"):
+                if name == "above":
+                    self.read_length()
+                line = {} if name in ("over", "above") else {"linethickness": "0"}
                 fraction = element("mfrac", row(nodes), row(self.read_until(*ends)), **line)
-                return [fence("(", [fraction], ")") if name == "choose" else fraction]
+                return [fence(_BRACKETS[name][0], [fraction], _BRACKETS[name][1]) if name in _BRACKETS else fraction]
             if len(name) <= 4 and name in _DATA["alphabets"]:  # Applies to all that follows, such as \bf
                 return [*nodes, set_alphabet(element("mrow", *self.read_until(*ends)), _DATA["alphabets"][name])]
             atom = self.read_with_scripts(token)
@@ -238,18 +302,14 @@ class _LatexParser:
             return _Atom(element("menclose", self.read_argument(self.is_block), notation=_BOXES[name]))
         if name == "phantom":
             return _Atom(element("mphantom", self.read_argument(self.is_block)))
-        if name in ("color", "textcolor"):
-            color = self.parse_color(self.read_text())
-            content = self.read_argument(self.is_block)
-            return _Atom(element("mstyle", content, mathcolor=f"#{color}") if color else content)
         if name == "left":
             return _Atom(self.read_fence())
         if name == "begin":
             return _Atom(self.read_environment())
         if name == "substack":
-            return _Atom(_LatexParser(self.read_text(), False, self.parse_color).read())
-        if name == "ce":
-            return _Atom(_LatexParser(chemistry_to_latex(self.read_text()), False, self.parse_color).read())
+            return _Atom(self.parse(self.read_text()))
+        if name in ("ce", "pu"):
+            return _Atom(self.parse((chemistry_to_latex if name == "ce" else unit_to_latex)(self.read_text())))
         if name == "not":
             node = self.read_argument()
             if node.tag not in ("mo", "mi"):
@@ -267,17 +327,132 @@ class _LatexParser:
             if name != "mod":
                 nodes = [symbol("mo", "("), *nodes, symbol("mo", ")")]
             return _Atom(element("mrow", element("mspace", width="1em"), *nodes))
+        if name in ("color", "textcolor", "colorbox", "fcolorbox", "bbox"):
+            return _Atom(self.read_colors(name))
+        if name in ("vphantom", "hphantom", "smash", "rlap"):
+            content = self.read_argument(self.is_block)
+            size = {"width": "0"} if name in ("vphantom", "rlap") else {"height": "0", "depth": "0"}
+            if name in ("vphantom", "hphantom"):
+                content = element("mphantom", content)
+            return _Atom(element("mpadded", content, **size))
+        if name in ("hspace", "mspace", "kern", "mkern", "hskip", "mskip"):
+            width = self.read_length()
+            return _Atom(element("mspace", width=f"{width:g}em")) if width > 0 else None
+        if name in ("raise", "lower"):  # Formulas of PowerPoint cannot move something up or down
+            self.read_length()
+            return _Atom(self.read_argument(self.is_block))
+        if name == "genfrac":
+            brackets = [self.read_text().strip() for _ in range(2)]
+            line = {"linethickness": "0"} if re.match(r"0*\.?0+(?![.0-9])", self.read_text().strip()) else {}
+            self.read_text()
+            fraction = element("mfrac", self.read_argument(), self.read_argument(), **line)
+            if not any(brackets):
+                return _Atom(fraction)
+            opening, closing = (
+                _LatexParser(text or ".", False, self.parse_color).read_delimiter() for text in brackets
+            )
+            return _Atom(fence(opening, [fraction], closing))
+        if name == "buildrel":
+            mark = row(self.read_until("\\over"))
+            self.next()
+            return _Atom(element("mover", self.read_argument(self.is_block), mark))
+        if name == "root":
+            degree = row(self.read_until("\\of"))
+            self.next()
+            return _Atom(element("mroot", self.read_argument(self.is_block), degree))
+        if name == "sideset":
+            left, right, operator = self.read_text(), self.read_text(), self.next()
+            self.insert(f"{{}}{left}\\mathop{{{operator}\\nolimits {right}}}")
+            return None
+        if name == "mathchoice":
+            choices = [self.read_text() for _ in range(4)]
+            return _Atom(self.parse(choices[0 if self.is_block else 1], self.is_block))
+        if name == "enclose":
+            notations = [_NOTATIONS.get(part) for part in re.split(r"[\s,]+", self.read_text().strip())]
+            if None in notations:
+                raise FormulaError("Unknown notation")
+            return _Atom(element("menclose", self.read_argument(self.is_block), notation=" ".join(notations)))
+        if name == "unicode":
+            self.read_option()
+            code = re.fullmatch(r"\s*(?:[xX]([0-9A-Fa-f]{1,5})|([0-9]{1,6}))\s*", self.read_text())
+            number = int(code.group(1) or code.group(2), 16 if code.group(1) else 10) if code else 0
+            if number < 32 or 0xD800 <= number < 0xE000 or number in (0xFFFE, 0xFFFF):
+                raise FormulaError("Unknown character")
+            return _Atom(words(chr(number)))
+        if name == "tag":
+            has_brackets = self.peek() != "*"
+            if not has_brackets:
+                self.next()
+            text = self.read_text()
+            return _Atom(element("mrow", element("mspace", width="2em"), words(f"({text})" if has_brackets else text)))
+        if name in ("newcommand", "renewcommand", "def", "DeclareMathOperator"):
+            self.define(name)
+            return None
         if name == "label":
             self.read_text()
             return None
         raise FormulaError(f"\\{name} is not supported")
+
+    def define(self, kind: str) -> None:
+        """Read the definition of a command."""
+        star = "*" if self.source.startswith("*", self.position) else ""
+        self.position += len(star)
+        name = self.take(_NAME)
+        if not name:
+            raise FormulaError("A name is missing")
+        if kind == "def":
+            parameters = self.take(_PARAMETERS)
+            count = parameters.group().count("#") if parameters else 0
+        else:
+            option = self.take(_COUNT)
+            count = int(option.group(1)) if option else 0
+        if self.peek() != "{":
+            raise FormulaError("Unknown kind of definition")
+        body = self.read_text()
+        self.macros.bodies[name.group(1)] = (
+            count, f"\\operatorname{star}{{{body}}}" if kind == "DeclareMathOperator" else body,
+        )
+
+    def read_length(self) -> float:
+        """Read a length, which can be in braces. Returns it relative to the font size."""
+        if self.source.startswith("*", self.position):
+            self.position += 1
+        if self.peek() == "{":
+            match = _LENGTH.match(self.read_text())
+        else:
+            match = self.take(_LENGTH)
+        if not match:
+            raise FormulaError("A length is missing")
+        length = min(math.floor(float(match.group(2)) * _UNITS[match.group(3)] * 1000 + 0.5) / 1000, 100.0)
+        return -length if match.group(1) == "-" else length
+
+    def read_colors(self, name: str) -> Math:
+        """Read something with a color for itself, its background or its border."""
+        if name == "bbox":
+            option = _OPTION.match(self.source, self.position)
+            self.position = option.end() if option else self.position
+            colors = [self.parse_color(part.strip()) for part in option.group(1).split(",")] if option else []
+            attributes = {"mathbackground": f"#{color}" for color in colors if color}
+            content = self.read_argument(self.is_block)
+            return element("mstyle", content, **attributes) if attributes else content
+        colors = [self.parse_color(self.read_text()) for _ in range(2 if name == "fcolorbox" else 1)]
+        if name in ("color", "textcolor"):
+            content = self.read_argument(self.is_block)
+            return element("mstyle", content, mathcolor=f"#{colors[0]}") if colors[0] else content
+        content = self.read_words("")
+        if colors[-1]:
+            content = element("mstyle", content, mathbackground=f"#{colors[-1]}")
+        if name == "colorbox":
+            return content
+        border = {"mathcolor": f"#{colors[0]}"} if colors[0] else {}
+        return element("menclose", content, notation="box", **border)
 
     def read_words(self, alphabet: str) -> Math:
         """Read text, in which parts between $ are formulas again."""
         nodes = []
         for index, part in enumerate(self.read_text().split("$")):
             if index % 2:
-                nodes.append(_LatexParser(part, False, self.parse_color).read())
+                nodes.append(self.parse(part))
             elif part:
                 part = re.sub(r"\\([%$#&_{} ])", r"\1", re.sub(r"\s+", " ", part))
                 if "\\" in part:
@@ -306,8 +481,8 @@ class _LatexParser:
             parts.append(row(self.read_until("\\middle", "\\right")))
         return fence(opening, parts, self.read_delimiter(), separators)
 
-    def read_columns(self) -> Tuple[Dict[str, str], Tuple[str, str]]:
-        """Read the format of the columns of an array. Returns attributes, and the lines to the left and right."""
+    def read_columns(self) -> Tuple[Dict[str, str], List[str]]:
+        """Read the format of the columns of an array. Returns attributes, and where lines are around it."""
         text = _REPEATED_COLUMNS.sub(lambda match: match.group(2) * int(match.group(1)), self.read_text())
         text = _COLUMN_WIDTHS.sub("l", _COLUMN_SPACES.sub("", text))
         sides: List[str] = []
@@ -321,13 +496,13 @@ class _LatexParser:
         inner = ["solid" if index in lines else "none" for index in range(1, len(sides))]
         if "solid" in inner:
             attributes["columnlines"] = " ".join(inner)
-        return attributes, ("|" if 0 in lines else "", "|" if sides and len(sides) in lines else "")
+        return attributes, ["left"] * (0 in lines) + ["right"] * (bool(sides) and len(sides) in lines)
 
     def read_environment(self) -> Math:
         name = self.read_text().rstrip("*")
         matrix = _DATA["matrices"].get(name)
         attributes = {}
-        edges = ("", "")
+        edges: List[str] = []
         if name in ("array", "subarray"):
             attributes, edges = self.read_columns()
         elif name in ("alignat", "alignedat"):
@@ -337,7 +512,11 @@ class _LatexParser:
         is_block, self.is_block = self.is_block, name in _ALIGNED | _CENTERED
         rows: List[List[Math]] = [[]]
         end = ""
+        lines = set()
         while end != "\\end":
+            while not rows[-1] and self.peek() in _LINES:
+                self.next()
+                lines.add(len(rows) - 1)
             rows[-1].append(row(self.read_until("&", "\\end", *_ROW_ENDS)))
             end = self.next()
             if end in _ROW_ENDS:
@@ -360,12 +539,16 @@ class _LatexParser:
             return rows[0][0]
         elif name in _CASES:
             attributes["columnalign"] = "left"
+        inner = ["solid" if index in lines else "none" for index in range(1, len(rows))]
+        if "solid" in inner:
+            attributes["rowlines"] = " ".join(inner)
+        edges += ["top"] * (0 in lines) + ["bottom"] * (len(rows) in lines)
         content = table(rows, **attributes)
+        if edges:
+            content = element("menclose", content, notation=" ".join(edges))
         if name in _CASES:
             opening, closing = _CASES[name]
             return fence(opening, [content], closing)
-        if any(edges):
-            return fence(edges[0], [content], edges[1])
         return fence(matrix[0], [content], matrix[1]) if matrix else content
 
 

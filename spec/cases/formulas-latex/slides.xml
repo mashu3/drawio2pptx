@@ -9368,10 +9368,10 @@
                     <m:jc m:val="center"/>
                   </m:oMathParaPr>
                   <m:oMath>
-                    <m:d>
-                      <m:dPr>
-                        <m:begChr m:val="|"/>
-                        <m:endChr m:val="|"/>
+                    <m:borderBox>
+                      <m:borderBoxPr>
+                        <m:hideTop m:val="1"/>
+                        <m:hideBot m:val="1"/>
                         <m:ctrlPr>
                           <a:rPr sz="900" b="0" i="0">
                             <a:solidFill>
@@ -9380,7 +9380,7 @@
                             <a:latin typeface="Cambria Math"/>
                           </a:rPr>
                         </m:ctrlPr>
-                      </m:dPr>
+                      </m:borderBoxPr>
                       <m:e>
                         <m:d>
                           <m:dPr>
@@ -9668,7 +9668,7 @@
                           </m:e>
                         </m:d>
                       </m:e>
-                    </m:d>
+                    </m:borderBox>
                   </m:oMath>
                 </m:oMathPara>
               </a14:m>
@@ -9749,10 +9749,11 @@
                     <m:jc m:val="center"/>
                   </m:oMathParaPr>
                   <m:oMath>
-                    <m:d>
-                      <m:dPr>
-                        <m:begChr m:val="|"/>
-                        <m:endChr m:val=""/>
+                    <m:borderBox>
+                      <m:borderBoxPr>
+                        <m:hideTop m:val="1"/>
+                        <m:hideBot m:val="1"/>
+                        <m:hideRight m:val="1"/>
                         <m:ctrlPr>
                           <a:rPr sz="900" b="0" i="0">
                             <a:solidFill>
@@ -9761,7 +9762,7 @@
                             <a:latin typeface="Cambria Math"/>
                           </a:rPr>
                         </m:ctrlPr>
-                      </m:dPr>
+                      </m:borderBoxPr>
                       <m:e>
                         <m:d>
                           <m:dPr>
@@ -10328,7 +10329,7 @@
                           </m:e>
                         </m:d>
                       </m:e>
-                    </m:d>
+                    </m:borderBox>
                   </m:oMath>
                 </m:oMathPara>
               </a14:m>

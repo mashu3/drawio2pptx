@@ -36,6 +36,45 @@ function script(content: string): string {
   });
 }
 
+const QUANTITY =
+  /^\s*([+-]?[0-9]+(?:[.,][0-9]+)?)?(?:\s*([eE]|x\s*10\^)\{?([+-]?[0-9]+)\}?)?\s*(.*)$/su;
+const UNIT = /([A-Za-zµΩÅ°%]+|\\[A-Za-z]+)\s*(?:\^?\{?([+-]?[0-9]+)\}?)?/uy;
+
+/** Convert units with exponents, such as mol s^-1. */
+function units(source: string): string {
+  let result = "";
+  for (let position = 0; position < source.length;) {
+    UNIT.lastIndex = position;
+    const unit = UNIT.exec(source);
+    if (unit) {
+      const [text, name, exponent] = unit;
+      position += text.length;
+      result += name[0] === "\\" ? `${name} ` : `\\mathrm{${name.replaceAll("%", "\\%")}}`;
+      if (exponent) result += `^{${exponent}}`;
+      continue;
+    }
+    const char = source[position];
+    position += 1;
+    if (char === "*") result += "\\cdot ";
+    else if (/[\s.]/.test(char)) result += "\\,";
+    else if ("/()".includes(char)) result += `\\text{${char}}`;
+    else throw new FormulaError("Unknown unit");
+  }
+  return result;
+}
+
+/** Convert a number with a unit, such as 12 kJ//mol, to LaTeX. */
+export function unitToLatex(source: string): string {
+  const [, number, power, exponent, rest] = QUANTITY.exec(source)!;
+  const parts = number ? [number.replace(",", "{,}")] : [];
+  if (exponent) parts.push(`10^{${exponent}}`);
+  const [unit, ...below] = rest.trim().split(/\s*\/\/\s*/);
+  if (below.length > 1) throw new FormulaError("Too many fractions");
+  const result = parts.join(/^e$/i.test(power ?? "") ? "\\cdot " : "\\times ");
+  const latex = below.length ? `\\tfrac{${units(unit)}}{${units(below[0])}}` : units(unit);
+  return result + (result && latex ? "\\," : "") + latex;
+}
+
 class ChemistryParser {
   private position = 0;
   /** Scripts have _ or ^ as their kind, all else an empty one. */

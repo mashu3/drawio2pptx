@@ -10,7 +10,8 @@ type Size = [width: number, height: number];
 
 const total = (values: number[]) => values.reduce((sum, value) => sum + value, 0);
 
-function measureRow(nodes: MathNode[]): Size {
+/** Estimate the size of parts next to each other, relative to the font size. */
+export function measureNodes(nodes: MathNode[]): Size {
   const sizes = nodes.map(measureNode);
   return [total(sizes.map(([width]) => width)), Math.max(LINE, ...sizes.map(([, height]) => height))];
 }
@@ -27,7 +28,7 @@ function measureNode(node: MathNode): Size {
     return [attributes.fence || "()[]{},.!′".includes(text) ? 0.4 : 1, LINE];
   }
   if (tag === "mtable") {
-    const rows = children.map((line) => line.children.map((cell) => measureRow(cell.children)));
+    const rows = children.map((line) => line.children.map((cell) => measureNodes(cell.children)));
     const count = Math.max(0, ...rows.map((cells) => cells.length));
     const widthOf = (index: number) => Math.max(...rows.map((cells) => cells[index]?.[0] ?? 0));
     const widths = Array.from({ length: count }, (_, index) => widthOf(index));
@@ -46,11 +47,12 @@ function measureNode(node: MathNode): Size {
     if (tag.startsWith("ms")) return [width + scriptWidth, height + scriptHeight / 2];
     return [Math.max(width, scriptWidth), height + scriptHeight];
   }
-  const [width, height] = measureRow(children);
+  const [width, height] = measureNodes(children);
+  if (tag === "mpadded") return ["width" in attributes ? 0 : width, "height" in attributes ? 0 : height];
   return tag === "msqrt" ? [width + 0.8, height + 0.2] : [width, height];
 }
 
 /** Estimate the width and height of a formula in MathML, relative to the font size. */
 export function measure(formula: string): Size {
-  return measureRow(readMath(formula).children);
+  return measureNodes(readMath(formula).children);
 }

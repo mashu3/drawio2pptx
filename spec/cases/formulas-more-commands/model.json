@@ -1,0 +1,1074 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "v0",
+          "x": 20.0,
+          "y": 20.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\begin{array}{|c|c|}\\hline A&B\\\\\\hline 0&1\\\\1&\\frac{1}{2}\\\\\\hline\\end{array}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><menclose notation=\"left right top bottom\"><mtable columnalign=\"center center\" columnlines=\"solid\" rowlines=\"solid none\"><mtr><mtd><mi>A</mi></mtd><mtd><mi>B</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable></menclose></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v1",
+          "x": 180.0,
+          "y": 20.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\begin{array}{c|c}p&q\\\\\\hline T&F\\end{array}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mtable columnalign=\"center center\" columnlines=\"solid\" rowlines=\"solid\"><mtr><mtd><mi>p</mi></mtd><mtd><mi>q</mi></mtd></mtr><mtr><mtd><mi>T</mi></mtd><mtd><mi>F</mi></mtd></mtr></mtable></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v2",
+          "x": 340.0,
+          "y": 20.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\begin{array}{lr}aa&b\\\\\\hline c&ddd\\\\\\hline\\hline e&f\\end{array}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mtable columnalign=\"left right\" rowlines=\"solid solid\"><mtr><mtd><mrow><mi>a</mi><mi>a</mi></mrow></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mrow><mi>d</mi><mi>d</mi><mi>d</mi></mrow></mtd></mtr><mtr><mtd><mi>e</mi></mtd><mtd><mi>f</mi></mtd></mtr></mtable></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v3",
+          "x": 500.0,
+          "y": 20.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\begin{pmatrix}a&b\\\\\\hdashline c&d\\end{pmatrix}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mo fence=\"true\">(</mo><mtable rowlines=\"solid\"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo fence=\"true\">)</mo></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v4",
+          "x": 660.0,
+          "y": 20.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\begin{array}{rcl}a&=&b\\\\\\hline c&=&\\frac{d}{2}\\end{array}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mtable columnalign=\"right center left\" rowlines=\"solid\"><mtr><mtd><mi>a</mi></mtd><mtd><mo>=</mo></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><mi>d</mi><mn>2</mn></mfrac></mtd></mtr></mtable></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v5",
+          "x": 20.0,
+          "y": 120.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\begin{array}{r}12\\\\+3\\\\\\hline 15\\end{array}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mtable columnalign=\"right\" rowlines=\"none solid\"><mtr><mtd><mn>12</mn></mtd></mtr><mtr><mtd><mrow><mo>+</mo><mn>3</mn></mrow></mtd></mtr><mtr><mtd><mn>15</mn></mtd></mtr></mtable></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v6",
+          "x": 180.0,
+          "y": 120.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\begin{array}{c}a\\\\\\hline b\\end{array}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mtable columnalign=\"center\" rowlines=\"solid\"><mtr><mtd><mi>a</mi></mtd></mtr><mtr><mtd><mi>b</mi></mtd></mtr></mtable></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v7",
+          "x": 340.0,
+          "y": 120.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\begin{array}{|l}\\hline\\end{array}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><menclose notation=\"left top\"><mtable columnalign=\"left\"><mtr><mtd><mrow/></mtd></mtr></mtable></menclose></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v8",
+          "x": 500.0,
+          "y": 120.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\xrightleftharpoons[ab]{abcd} \\xtofrom{x}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><munderover><mo stretchy=\"true\">⇌</mo><mrow><mi>a</mi><mi>b</mi></mrow><mrow><mi>a</mi><mi>b</mi><mi>c</mi><mi>d</mi></mrow></munderover><mover><mo stretchy=\"true\">⇄</mo><mi>x</mi></mover></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v9",
+          "x": 660.0,
+          "y": 120.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\newcommand{\\v}[2]{\\frac{#1}{#2}}\\v{a}{b}+\\v x y$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>+</mo><mfrac><mi>x</mi><mi>y</mi></mfrac></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v10",
+          "x": 20.0,
+          "y": 220.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\def\\q#1{x^{#1}}\\q2 \\renewcommand\\vec[1]{\\mathbf{#1}}\\vec a$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant=\"bold\">a</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v11",
+          "x": 180.0,
+          "y": 220.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\DeclareMathOperator*{\\foo}{foo}\\foo_x y$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><munder><mrow><mi mathvariant=\"normal\">foo</mi></mrow><mi>x</mi></munder><mo>⁡</mo><mi>y</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v12",
+          "x": 340.0,
+          "y": 220.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\bra{a}\\ket{b}\\braket{a|b} \\Set{x | \\frac{1}{2}}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mo>⟨</mo><mi>a</mi><mo>|</mo><mo>|</mo><mi>b</mi><mo>⟩</mo><mo>⟨</mo><mi>a</mi><mo>|</mo><mi>b</mi><mo>⟩</mo><mrow><mo fence=\"true\">{</mo><mrow><mi>x</mi><mo>|</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mo fence=\"true\">}</mo></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v13",
+          "x": 500.0,
+          "y": 220.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\genfrac(]{0pt}{0}{a}{b}\\genfrac{}{}{}{}cd$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mrow><mo fence=\"true\">(</mo><mfrac linethickness=\"0\"><mi>a</mi><mi>b</mi></mfrac><mo fence=\"true\">]</mo></mrow><mfrac><mi>c</mi><mi>d</mi></mfrac></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v14",
+          "x": 660.0,
+          "y": 220.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$${a\\brace b}{c\\brack d}{e\\above 1pt f}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mrow><mrow><mo fence=\"true\">{</mo><mfrac linethickness=\"0\"><mi>a</mi><mi>b</mi></mfrac><mo fence=\"true\">}</mo></mrow></mrow><mrow><mrow><mo fence=\"true\">[</mo><mfrac linethickness=\"0\"><mi>c</mi><mi>d</mi></mfrac><mo fence=\"true\">]</mo></mrow></mrow><mrow><mfrac><mi>e</mi><mi>f</mi></mfrac></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v15",
+          "x": 20.0,
+          "y": 320.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\buildrel a\\over b \\root 3\\of{x}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mover><mi>b</mi><mi>a</mi></mover><mroot><mi>x</mi><mn>3</mn></mroot></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v16",
+          "x": 180.0,
+          "y": 320.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\sideset{_a^b}{_c^d}\\sum x$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msubsup><mrow/><mi>a</mi><mi>b</mi></msubsup><msubsup><mo>∑</mo><mi>c</mi><mi>d</mi></msubsup><mi>x</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v17",
+          "x": 340.0,
+          "y": 320.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\varinjlim x + \\varlimsup_{n} y$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><munder accentunder=\"true\"><mrow><mi mathvariant=\"normal\">lim</mi></mrow><mo>→</mo></munder><mi>x</mi><mo>+</mo><munder><mover accent=\"true\"><mrow><mi mathvariant=\"normal\">lim</mi></mrow><mo>‾</mo></mover><mi>n</mi></munder><mi>y</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v18",
+          "x": 500.0,
+          "y": 320.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\idotsint x \\iiiint y$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mo>∫</mo><mi mathvariant=\"normal\">⋯</mi><mo>∫</mo><mi>x</mi><mo>⨌</mo><mi>y</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v19",
+          "x": 660.0,
+          "y": 320.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\cases{a&b\\cr c&d} \\pmatrix{a&b\\cr c&d}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mrow><mo fence=\"true\">{</mo><mtable columnalign=\"left\"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo fence=\"true\"/></mrow><mrow><mo fence=\"true\">(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo fence=\"true\">)</mo></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v20",
+          "x": 20.0,
+          "y": 420.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\displaylines{a\\cr b} \\eqalign{a&=b\\cr c&=d}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mtable><mtr><mtd><mi>a</mi></mtd></mtr><mtr><mtd><mi>b</mi></mtd></mtr></mtable><mtable columnalign=\"right left\" columnspacing=\"0em\"><mtr><mtd><mi>a</mi></mtd><mtd><mrow><mo>=</mo><mi>b</mi></mrow></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mrow><mo>=</mo><mi>d</mi></mrow></mtd></mtr></mtable></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v21",
+          "x": 180.0,
+          "y": 420.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\enclose{horizontalstrike,box}{x+y} \\enclose{top left}{z}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><menclose notation=\"horizontalstrike box\"><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow></menclose><menclose notation=\"top left\"><mi>z</mi></menclose></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v22",
+          "x": 340.0,
+          "y": 420.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\fcolorbox{red}{yellow}{a $x$} \\colorbox{lime}{b}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><menclose notation=\"box\" mathcolor=\"#FF0000\"><mstyle mathbackground=\"#FFFF00\"><mrow><mtext>a </mtext><mi>x</mi></mrow></mstyle></menclose><mstyle mathbackground=\"#00FF00\"><mtext>b</mtext></mstyle></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v23",
+          "x": 500.0,
+          "y": 420.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\bbox[yellow,5px]{x+y} \\color{blue}{\\bbox[lime]{z}}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mstyle mathbackground=\"#FFFF00\"><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow></mstyle><mstyle mathcolor=\"#0000FF\"><mstyle mathbackground=\"#00FF00\"><mi>z</mi></mstyle></mstyle></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v24",
+          "x": 660.0,
+          "y": 420.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$x+y=z \\tag{1}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mi>z</mi><mrow><mspace width=\"2em\"/><mtext>(1)</mtext></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v25",
+          "x": 20.0,
+          "y": 520.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$a \\tag*{A b}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi>a</mi><mrow><mspace width=\"2em\"/><mtext>A b</mtext></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v26",
+          "x": 180.0,
+          "y": 520.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$a\\hspace{2em}b\\kern5pt c\\mkern-3mu d\\hskip 1em e$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi>a</mi><mspace width=\"2em\"/><mi>b</mi><mspace width=\"0.5em\"/><mi>c</mi><mi>d</mi><mspace width=\"1em\"/><mi>e</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v27",
+          "x": 340.0,
+          "y": 520.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\vphantom{\\frac{a}{b}}x\\hphantom{xx}y\\smash{z}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mpadded width=\"0\"><mphantom><mfrac><mi>a</mi><mi>b</mi></mfrac></mphantom></mpadded><mi>x</mi><mpadded height=\"0\" depth=\"0\"><mphantom><mrow><mi>x</mi><mi>x</mi></mrow></mphantom></mpadded><mi>y</mi><mpadded height=\"0\" depth=\"0\"><mi>z</mi></mpadded></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v28",
+          "x": 500.0,
+          "y": 520.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\rlap{x}y \\llap{x}y \\raise3pt{a}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mpadded width=\"0\"><mi>x</mi></mpadded><mi>y</mi><mrow><mi>x</mi></mrow><mi>y</mi><mi>a</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v29",
+          "x": 660.0,
+          "y": 520.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\mathchoice{a}{b}{c}{d} \\textstyle\\mathchoice{a}{b}{c}{d}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi>a</mi><mi>b</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v30",
+          "x": 20.0,
+          "y": 620.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\cancelto{0}{x} \\skew3\\hat x$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><msup><mrow><menclose notation=\"updiagonalstrike\"><mi>x</mi></menclose></mrow><mn>0</mn></msup><mover accent=\"true\"><mi>x</mi><mo>̂</mo></mover></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v31",
+          "x": 180.0,
+          "y": 620.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\unicode{x3b1}\\unicode[a]{66} \\TeX$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mtext>α</mtext><mtext>B</mtext><mrow><mi mathvariant=\"normal\">TeX</mi></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v32",
+          "x": 340.0,
+          "y": 620.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\href{a}{x} \\class{a}{y} \\mathstrut$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mrow><mi>x</mi></mrow><mrow><mi>y</mi></mrow><mpadded width=\"0\"><mphantom><mo>(</mo></mphantom></mpadded></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v33",
+          "x": 500.0,
+          "y": 620.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\pu{123 kJ/mol}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mn>123</mn><mspace width=\"0.167em\"/><mrow><mi mathvariant=\"normal\">kJ</mi></mrow><mtext>/</mtext><mrow><mi mathvariant=\"normal\">mol</mi></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v34",
+          "x": 660.0,
+          "y": 620.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\pu{1.2e5 m s-1}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mn>1.2</mn><mo>⋅</mo><msup><mn>10</mn><mn>5</mn></msup><mspace width=\"0.167em\"/><mi mathvariant=\"normal\">m</mi><msup><mi mathvariant=\"normal\">s</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v35",
+          "x": 20.0,
+          "y": 720.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\pu{25 °C} \\pu{12 kJ//mol}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mrow><mn>25</mn><mspace width=\"0.167em\"/><mrow><mo>°</mo><mi mathvariant=\"normal\">C</mi></mrow></mrow><mrow><mn>12</mn><mspace width=\"0.167em\"/><mfrac><mrow><mi mathvariant=\"normal\">kJ</mi></mrow><mrow><mi mathvariant=\"normal\">mol</mi></mrow></mfrac></mrow></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v36",
+          "x": 180.0,
+          "y": 720.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\pu{5 x 10^3 \\Omega} \\pu{kg*m//s2}$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mrow><mn>5</mn><mo>×</mo><msup><mn>10</mn><mn>3</mn></msup><mspace width=\"0.167em\"/><mi mathvariant=\"normal\">Ω</mi></mrow><mfrac><mrow><mrow><mi mathvariant=\"normal\">kg</mi></mrow><mo>⋅</mo><mi mathvariant=\"normal\">m</mi></mrow><msup><mi mathvariant=\"normal\">s</mi><mn>2</mn></msup></mfrac></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v37",
+          "x": 340.0,
+          "y": 720.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\varkappa \\varGamma \\Join \\lessgtr \\subseteqq \\AA$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mi>ϰ</mi><mi>Γ</mi><mo>⋈</mo><mo>≶</mo><mo>⫅</mo><mi mathvariant=\"normal\">Å</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v38",
+          "x": 500.0,
+          "y": 720.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$\\left\\lgroup x\\right\\rgroup \\nRightarrow \\iddots$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mrow><mrow><mo fence=\"true\">(</mo><mi>x</mi><mo fence=\"true\">)</mo></mrow><mo>⇏</mo><mi mathvariant=\"normal\">⋰</mi></mrow></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v39",
+          "x": 660.0,
+          "y": 720.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "$$\\begin{array}{cc}a&b\\\\\\cline{1-1}c&d\\end{array}$$", "font_family": "Helvetica"}]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v40",
+          "x": 20.0,
+          "y": 820.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "$$\\def\\x{\\x}\\x$$", "font_family": "Helvetica"}]}],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v41",
+          "x": 180.0,
+          "y": 820.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "$$\\newcommand{\\x}[1][a]{b}$$", "font_family": "Helvetica"}]}],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v42",
+          "x": 340.0,
+          "y": 820.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "$$\\enclose{circle}{x}$$", "font_family": "Helvetica"}]}],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v43",
+          "x": 500.0,
+          "y": 820.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "$$\\unicode{xFFFF}$$", "font_family": "Helvetica"}]}],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    }
+  ]
+}

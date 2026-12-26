@@ -1,5 +1,6 @@
 /** Writes formulas as equations of Office. */
 import { APPLY, element, readMath, symbol, type MathNode } from "../formula/mathml";
+import { measureNodes } from "../formula/size";
 import { lookup } from "../data/lookup";
 import { el, type XmlNode } from "./xml";
 
@@ -10,7 +11,7 @@ const NAMESPACES = {
 };
 
 /** Operators that have what they apply to inside of them. */
-const LARGE = "∑∏∐⋃⋂⋁⋀⨁⨂⨀⨄⨆∫∬∭∮∯∰";
+const LARGE = "∑∏∐⋃⋂⋁⋀⨁⨂⨀⨄⨆∫∬∭⨌∮∯∰";
 /** What they apply to ends at one of these. */
 const LOOSE = "=≠<>≤≥≈≡∼≃≅∝→⇒⇔⟹⟺∈∉⊂⊆+−±∓,;:";
 const OPENING = "([{⟨⌊⌈";
@@ -18,6 +19,14 @@ const CLOSING = ")]}⟩⌋⌉";
 
 /** Marks above or below that become as wide as what they belong to. */
 const WIDE_MARKS = "⏞⏟⎴⎵⏜⏝→←↔";
+
+/** Arrows in both directions. */
+const PAIRS = "⇌⇄";
+
+const STRIKES = [
+  ["horizontalstrike", "strikeH"], ["verticalstrike", "strikeV"],
+  ["updiagonalstrike", "strikeBLTR"], ["downdiagonalstrike", "strikeTLBR"],
+];
 
 /** Alphabets that are a style of the letters. All others have a value of their own. */
 const STYLES: Record<string, string> = { normal: "p", bold: "b", "bold-italic": "bi" };
@@ -62,13 +71,14 @@ function align(cells: MathNode[][], sides: string[], hasGaps: boolean): MathNode
 
 /** Something invisible without a width, which is as high as the given nodes. */
 function makeStrut(nodes: MathNode[]): MathNode {
-  return element("strut", nodes);
+  return element("mpadded", [element("mphantom", nodes)], { width: "0" });
 }
 
 type Part = [name: string, nodes: MathNode[]];
 
 class FormulaWriter {
   private color: string | null = null;
+  private background: string | null = null;
 
   constructor(private runFormat: XmlNode) {}
 
@@ -80,11 +90,17 @@ class FormulaWriter {
       const [color] = node.children as XmlNode[];
       return el(node.name, {}, el(color.name, { val: this.color }, ...color.children));
     };
+    let format = (children as XmlNode[])
+      .map((node) => (this.color && node.name === "a:solidFill" ? recolor(node) : node));
+    if (this.background) {
+      const highlight = el("a:highlight", {}, el("a:srgbClr", { val: this.background }));
+      format = format.filter(({ name }) => name !== "a:highlight")
+        .flatMap((node) => (node.name === "a:latin" ? [highlight, node] : [node]));
+    }
     return {
       name: "a:rPr",
       attributes: { ...attributes, b: Number(variant.includes("bold")), i: Number(variant.includes("italic")) },
-      children: children.map((node) =>
-        (this.color && typeof node !== "string" && node.name === "a:solidFill" ? recolor(node) : node)),
+      children: format,
     };
   }
 
@@ -206,10 +222,11 @@ class FormulaWriter {
       case "mrow":
         return first?.attributes.fence ? [this.writeFence(children)] : this.writeRow(children);
       case "mstyle": {
-        const before = this.color;
-        this.color = attributes.mathcolor.slice(1);
+        const before = [this.color, this.background];
+        this.color = attributes.mathcolor?.slice(1) ?? this.color;
+        this.background = attributes.mathbackground?.slice(1) ?? this.background;
         const result = this.writeRow(children);
-        this.color = before;
+        [this.color, this.background] = before;
         return result;
       }
       case "mfrac": {
@@ -230,11 +247,16 @@ class FormulaWriter {
       case "msubsup":
         return [this.structure("sSubSup", [], ["e", [first]], ["sub", [second]], ["sup", [third]])];
       case "mtable":
-        return [this.writeTable(node)];
+        return this.writeTable(node);
       case "menclose":
         return [this.writeBox(node)];
-      case "strut":
-        return [this.structure("phant", [value("m:show", 0), value("m:zeroWid", 1)], ["e", children])];
+      case "mpadded": {
+        const isHidden = children.length === 1 && first.tag === "mphantom";
+        const sizes = [["width", "zeroWid"], ["height", "zeroAsc"], ["depth", "zeroDesc"]];
+        const zeros = sizes.filter(([size]) => attributes[size]).map(([, name]) => value(`m:${name}`, 1));
+        const properties = [value("m:show", isHidden ? 0 : 1), ...zeros];
+        return [this.structure("phant", properties, ["e", isHidden ? first.children : children])];
+      }
       case "mphantom":
         return [this.structure("phant", [value("m:show", 0)], ["e", children])];
     }
@@ -256,6 +278,7 @@ class FormulaWriter {
     let lower = tag === "mover" ? null : marks[0];
     const upper = tag === "munder" ? null : marks[marks.length - 1];
     let result: XmlNode | null = null;
+    if (base.attributes.stretchy && has(PAIRS, base.text)) return this.writePair(upper, lower);
     if (base.attributes.stretchy) {
       // An arrow that is as long as the text above it
       const gap = element("mspace", [], { width: "0.5em" });
@@ -276,6 +299,24 @@ class FormulaWriter {
     );
   }
 
+  /** Write arrows in both directions as two of them, since only single arrows become as long as their text. */
+  private writePair(upper: MathNode | null, lower: MathNode | null): XmlNode {
+    const labels = [upper, lower].map((label) => (label ? [label] : []));
+    const [width, other] = labels.map((label) => measureNodes(label)[0]);
+    const gap = element("mspace", [], { width: `${Math.max(other - width, 0) / 2 + 0.5}em` });
+    const inner = this.writeGroup([gap, ...labels[0], gap], "→", "bot", "bot");
+    const arrows = el(
+      "m:groupChr", {},
+      this.writeProperties("groupChr", [value("m:chr", "←"), value("m:pos", "bot"), value("m:vertJc", "bot")]),
+      el("m:e", {}, inner),
+    );
+    if (!lower) return arrows;
+    return el(
+      "m:limLow", {}, this.writeProperties("limLow", []), el("m:e", {}, arrows),
+      el("m:lim", {}, ...this.writePart(labels[1])),
+    );
+  }
+
   /** Write something with a wide character above ("top") or below ("bot"). One of them is on the line. */
   private writeGroup(nodes: MathNode[], char: string, position: string, line: string): XmlNode {
     return this.structure(
@@ -290,13 +331,20 @@ class FormulaWriter {
     return this.structure("acc", [value("m:chr", mark)], ["e", [base]]);
   }
 
-  private writeBox({ attributes: { notation }, children }: MathNode): XmlNode {
+  private writeBox({ attributes: { notation, mathcolor }, children }: MathNode): XmlNode {
     const names = notation.split(" ");
-    const hidden = notation === "box" ? [] : ["Top", "Bot", "Left", "Right"];
-    const properties = hidden.map((side) => value(`m:hide${side}`, 1));
-    if (names.includes("updiagonalstrike")) properties.push(value("m:strikeBLTR", 1));
-    if (names.includes("downdiagonalstrike")) properties.push(value("m:strikeTLBR", 1));
-    return this.structure("borderBox", properties, ["e", children]);
+    const sides = [["top", "Top"], ["bottom", "Bot"], ["left", "Left"], ["right", "Right"]];
+    const hidden = names.includes("box") ? [] : sides.filter(([side]) => !names.includes(side));
+    const strikes = STRIKES.filter(([strike]) => names.includes(strike));
+    const content = this.writePart(children);
+    const before = this.color;
+    this.color = mathcolor?.slice(1) ?? this.color;
+    const properties = this.writeProperties(
+      "borderBox", [...hidden.map(([, name]) => `hide${name}`), ...strikes.map(([, name]) => name)]
+        .map((name) => value(`m:${name}`, 1)),
+    );
+    this.color = before;
+    return el("m:borderBox", {}, properties, el("m:e", {}, ...content));
   }
 
   /**
@@ -317,7 +365,27 @@ class FormulaWriter {
     return this.structure("d", [value("m:begChr", ""), value("m:sepChr", "|"), value("m:endChr", "")], ...parts);
   }
 
-  private writeTable({ attributes, children }: MathNode): XmlNode {
+  /** Write a table. Its horizontal lines are drawn over it. */
+  private writeTable(node: MathNode): XmlNode[] {
+    const content = this.writeColumns(node);
+    const { rowlines, ...others } = node.attributes;
+    const lines = (rowlines ?? "").split(" ");
+    if (!lines.includes("solid")) return [content];
+    const size = { height: "0", depth: "0" };
+    const width = element("mpadded", [element("mphantom", [{ ...node, attributes: others }])], size);
+    const rows = node.children.map((line, index) => {
+      const strut = makeStrut(line.children.flatMap((cell) => cell.children));
+      if (lines[index - 1] !== "solid") return [strut];
+      const bar = element("mover", [element("mrow", [strut, width]), symbol("mo", "‾")], { accent: "true" });
+      return [strut, element("mpadded", [bar], { width: "0", ...size })];
+    });
+    const overlay = content.name === "m:m" ? this.writeMatrix(rows.map((cell) => [cell]), 1)
+      : this.structure("eqArr", [], ...rows.map((cell): Part => ["e", cell]));
+    const properties = this.writeProperties("phant", [value("m:show", 1), value("m:zeroWid", 1)]);
+    return [el("m:phant", {}, properties, el("m:e", {}, overlay)), content];
+  }
+
+  private writeColumns({ attributes, children }: MathNode): XmlNode {
     const rows = children.map((line) => line.children.map((cell) => cell.children));
     const count = Math.max(...rows.map((cells) => cells.length));
     const given = (attributes.columnalign || "center").split(" ");
@@ -333,6 +401,10 @@ class FormulaWriter {
         "eqArr", [], ...rows.map((cells): Part => ["e", align(cells, sides, !attributes.columnspacing)]),
       );
     }
+    return this.writeMatrix(rows, count);
+  }
+
+  private writeMatrix(rows: MathNode[][][], count: number): XmlNode {
     const columns = el("m:mc", {}, el("m:mcPr", {}, value("m:count", count), value("m:mcJc", "center")));
     return el(
       "m:m", {}, this.writeProperties("m", [value("m:plcHide", 1), el("m:mcs", {}, columns)]),

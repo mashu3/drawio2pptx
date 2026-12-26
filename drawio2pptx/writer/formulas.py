@@ -8,6 +8,7 @@ from typing import List, Optional
 from lxml import etree as ET
 
 from ..formula.mathml import APPLY
+from ..formula.size import measure_nodes
 from .xml import a
 
 _NS_M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
@@ -15,7 +16,7 @@ _NS_MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
 _NS_A14 = "http://schemas.microsoft.com/office/drawing/2010/main"
 
 # Operators that have what they apply to inside of them
-_LARGE = set("∑∏∐⋃⋂⋁⋀⨁⨂⨀⨄⨆∫∬∭∮∯∰")
+_LARGE = set("∑∏∐⋃⋂⋁⋀⨁⨂⨀⨄⨆∫∬∭⨌∮∯∰")
 # What they apply to ends at one of these
 _LOOSE = set("=≠<>≤≥≈≡∼≃≅∝→⇒⇔⟹⟺∈∉⊂⊆+−±∓,;:")
 _OPENING, _CLOSING = set("([{⟨⌊⌈"), set(")]}⟩⌋⌉")
@@ -24,6 +25,13 @@ _OPENING, _CLOSING = set("([{⟨⌊⌈"), set(")]}⟩⌋⌉")
 _WIDE_MARKS = set("⏞⏟⎴⎵⏜⏝→←↔")
 
 # Alphabets that are a style of the letters. All others have a value of their own.
+_STRIKES = (
+    ("horizontalstrike", "strikeH"), ("verticalstrike", "strikeV"),
+    ("updiagonalstrike", "strikeBLTR"), ("downdiagonalstrike", "strikeTLBR"),
+)
+
+_PAIRS = "⇌⇄"
+
 _STYLES = {"normal": "p", "bold": "b", "bold-italic": "bi"}
 
 _LEAVES = ("mi", "mn", "mo", "mtext")
@@ -64,11 +72,21 @@ def _make_symbol(text: str) -> ET._Element:
     return result
 
 
+def _make_node(tag: str, children: List[ET._Element], **attributes: str) -> ET._Element:
+    """Create an element with copies of the given ones."""
+    result = ET.Element(tag, attributes)
+    result.extend(copy.deepcopy(children))
+    return result
+
+
+def _pad(nodes: List[ET._Element], **size: str) -> ET._Element:
+    """Something that is drawn as if it had no width or height."""
+    return _make_node("mpadded", nodes, **size)
+
+
 def _make_strut(nodes: List[ET._Element]) -> ET._Element:
     """Something invisible without a width, which is as high as the given nodes."""
-    strut = ET.Element("strut")
-    strut.extend(copy.deepcopy(nodes))
-    return strut
+    return _pad([_make_node("mphantom", nodes)], width="0")
 
 
 def _align(cells: List[List[ET._Element]], sides: List[str], has_gaps: bool) -> List[ET._Element]:
@@ -92,6 +110,7 @@ class _FormulaWriter:
     def __init__(self, run_format: ET._Element):
         self.run_format = run_format
         self.color: Optional[str] = None
+        self.background: Optional[str] = None
 
     # ---- text ----
     def make_format(self, variant: str = "normal") -> ET._Element:
@@ -101,6 +120,13 @@ class _FormulaWriter:
         result.set("i", str(int("italic" in variant)))
         if self.color:
             result.find(f"{a('solidFill')}/{a('srgbClr')}").set("val", self.color)
+        if self.background:
+            highlight = result.find(a("highlight"))
+            if highlight is not None:
+                result.remove(highlight)
+            highlight = ET.Element(a("highlight"))
+            ET.SubElement(highlight, a("srgbClr"), val=self.background)
+            result.find(a("latin")).addprevious(highlight)
         return result
 
     def write_text(self, text: str, variant: str = "normal", is_formula: bool = True) -> ET._Element:
@@ -212,9 +238,11 @@ class _FormulaWriter:
         if tag == "mrow":
             return [self.write_fence(children)] if children and children[0].get("fence") else self.write_row(children)
         if tag == "mstyle":
-            before, self.color = self.color, node.get("mathcolor")[1:]
+            before = self.color, self.background
+            self.color = (node.get("mathcolor") or "")[1:] or self.color
+            self.background = (node.get("mathbackground") or "")[1:] or self.background
             result = self.write_row(children)
-            self.color = before
+            self.color, self.background = before
             return result
         if tag == "mfrac":
             kind = [_value("type", "noBar")] if node.get("linethickness") == "0" else []
@@ -232,11 +260,15 @@ class _FormulaWriter:
         if tag == "msubsup":
             return [self.structure("sSubSup", [], ("e", children[:1]), ("sub", children[1:2]), ("sup", children[2:]))]
         if tag == "mtable":
-            return [self.write_table(node)]
+            return self.write_table(node)
         if tag == "menclose":
             return [self.write_box(node)]
-        if tag == "strut":
-            return [self.structure("phant", [_value("show", "0"), _value("zeroWid", "1")], ("e", children))]
+        if tag == "mpadded":
+            is_hidden = len(children) == 1 and children[0].tag == "mphantom"
+            sizes = [("width", "zeroWid"), ("height", "zeroAsc"), ("depth", "zeroDesc")]
+            properties = [_value("show", str(int(not is_hidden)))]
+            properties += [_value(name, "1") for size, name in sizes if node.get(size)]
+            return [self.structure("phant", properties, ("e", list(children[0]) if is_hidden else children))]
         if tag == "mphantom":
             return [self.structure("phant", [_value("show", "0")], ("e", children))]
         return [self.write_limits(node)]
@@ -257,6 +289,8 @@ class _FormulaWriter:
             return self.write_mark(base, marks[0].text, node.tag == "mover")
         lower = marks[0] if node.tag != "mover" else None
         upper = marks[-1] if node.tag != "munder" else None
+        if base.get("stretchy") and base.text in _PAIRS:
+            return self.write_pair(upper, lower)
         if base.get("stretchy"):
             # An arrow that is as long as the text above it
             space = ET.Element("mspace", width="0.5em")
@@ -276,6 +310,20 @@ class _FormulaWriter:
             outer.find(_m("e"))[:] = [result]
         return outer
 
+    def write_pair(self, upper: Optional[ET._Element], lower: Optional[ET._Element]) -> ET._Element:
+        """Write arrows in both directions as two of them, since only single arrows become as long as their text."""
+        labels = [[] if label is None else [label] for label in (upper, lower)]
+        width, other = (measure_nodes(label)[0] for label in labels)
+        space = ET.Element("mspace", width=f"{max(other - width, 0) / 2 + 0.5:.3f}em")
+        inner = self.write_group([space, *labels[0], copy.deepcopy(space)], "→", "bot", "bot")
+        arrows = self.write_group([], "←", "bot", "bot")
+        arrows.find(_m("e"))[:] = [inner]
+        if lower is None:
+            return arrows
+        result = self.structure("limLow", [], ("e", []), ("lim", labels[1]))
+        result.find(_m("e"))[:] = [arrows]
+        return result
+
     def write_group(self, nodes: List[ET._Element], char: str, position: str, line: str) -> ET._Element:
         """Write something with a wide character above ("top") or below ("bot"). One of them is on the line."""
         properties = [_value("chr", char), _value("pos", position), _value("vertJc", line)]
@@ -292,12 +340,16 @@ class _FormulaWriter:
     def write_box(self, node: ET._Element) -> ET._Element:
         notation = node.get("notation").split()
         properties = []
-        if notation != ["box"]:
-            properties = [_value(f"hide{side}", "1") for side in ("Top", "Bot", "Left", "Right")]
-        for name, tag in (("updiagonalstrike", "strikeBLTR"), ("downdiagonalstrike", "strikeTLBR")):
-            if name in notation:
-                properties.append(_value(tag, "1"))
-        return self.structure("borderBox", properties, ("e", list(node)))
+        if "box" not in notation:
+            sides = [("top", "Top"), ("bottom", "Bot"), ("left", "Left"), ("right", "Right")]
+            properties = [_value(f"hide{name}", "1") for side, name in sides if side not in notation]
+        properties += [_value(name, "1") for strike, name in _STRIKES if strike in notation]
+        content = self.write_row(list(node)) or [self.write_text(_NOTHING)]
+        before, self.color = self.color, (node.get("mathcolor") or "")[1:] or self.color
+        result = self.structure("borderBox", properties, ("e", []))
+        self.color = before
+        result.find(_m("e"))[:] = content
+        return result
 
     def write_table_with_lines(
         self, rows: List[List[List[ET._Element]]], sides: List[str], lines: List[int],
@@ -317,7 +369,32 @@ class _FormulaWriter:
         properties = [_value("begChr", ""), _value("sepChr", "|"), _value("endChr", "")]
         return self.structure("d", properties, *parts)
 
-    def write_table(self, node: ET._Element) -> ET._Element:
+    def write_table(self, node: ET._Element) -> List[ET._Element]:
+        """Write a table. Its horizontal lines are drawn over it."""
+        lines = [index for index, line in enumerate((node.get("rowlines") or "").split(), 1) if line == "solid"]
+        content = self.write_columns(node)
+        if not lines:
+            return [content]
+        size = {"height": "0", "depth": "0"}
+        plain = _make_node("mtable", list(node), **node.attrib)
+        plain.attrib.pop("rowlines")
+        width = _pad([_make_node("mphantom", [plain])], **size)
+        rows = []
+        for index, line in enumerate(node):
+            strut = _make_strut([part for cell in line for part in cell])
+            rows.append([strut])
+            if index in lines:
+                bar = _make_node("mover", [_make_node("mrow", [strut, width]), _make_symbol("‾")], accent="true")
+                rows[-1].append(_pad([bar], width="0", **size))
+        if content.tag == _m("m"):
+            overlay = self.write_matrix([[cell] for cell in rows], 1)
+        else:
+            overlay = self.structure("eqArr", [], *(("e", cell) for cell in rows))
+        result = self.structure("phant", [_value("show", "1"), _value("zeroWid", "1")], ("e", []))
+        result.find(_m("e"))[:] = [overlay]
+        return [result, content]
+
+    def write_columns(self, node: ET._Element) -> ET._Element:
         rows = [[list(cell) for cell in line] for line in node]
         count = max(map(len, rows))
         sides = (node.get("columnalign") or "center").split()
@@ -330,6 +407,9 @@ class _FormulaWriter:
         if "center" not in sides or node.get("columnspacing"):
             has_gaps = not node.get("columnspacing")
             return self.structure("eqArr", [], *(("e", _align(cells, sides, has_gaps)) for cells in rows))
+        return self.write_matrix(rows, count)
+
+    def write_matrix(self, rows: List[List[List[ET._Element]]], count: int) -> ET._Element:
         columns = _element("mc", _element("mcPr", _value("count", str(count)), _value("mcJc", "center")))
         result = self.structure("m", [_value("plcHide", "1"), _element("mcs", columns)])
         for cells in rows:

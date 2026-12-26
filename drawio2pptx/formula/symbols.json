@@ -4,8 +4,10 @@
       "alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ϵ", "zeta": "ζ", "eta": "η", "theta": "θ",
       "iota": "ι", "kappa": "κ", "lambda": "λ", "mu": "μ", "nu": "ν", "xi": "ξ", "pi": "π", "rho": "ρ", "sigma": "σ",
       "tau": "τ", "upsilon": "υ", "phi": "ϕ", "chi": "χ", "psi": "ψ", "omega": "ω", "varepsilon": "ε",
-      "vartheta": "ϑ", "varpi": "ϖ", "varrho": "ϱ", "varsigma": "ς", "varphi": "φ", "omicron": "ο", "digamma": "ϝ",
-      "ell": "ℓ", "partial": "∂", "imath": "ı", "jmath": "ȷ"
+      "vartheta": "ϑ", "varpi": "ϖ", "varrho": "ϱ", "varsigma": "ς", "varphi": "φ", "omicron": "ο", "varkappa": "ϰ",
+      "varGamma": "Γ", "varDelta": "Δ", "varTheta": "Θ", "varLambda": "Λ", "varXi": "Ξ", "varPi": "Π",
+      "varSigma": "Σ", "varUpsilon": "Υ", "varPhi": "Φ", "varPsi": "Ψ", "varOmega": "Ω", "digamma": "ϝ", "ell": "ℓ",
+      "partial": "∂", "imath": "ı", "jmath": "ȷ"
     },
     "symbols": {
       "Gamma": "Γ", "Delta": "Δ", "Theta": "Θ", "Lambda": "Λ", "Xi": "Ξ", "Pi": "Π", "Sigma": "Σ", "Upsilon": "Υ",
@@ -18,7 +20,9 @@
       "degree": "°", "checkmark": "✓", "bigstar": "★", "eth": "ð", "mho": "℧", "complement": "∁", "dots": "…",
       "ldots": "…", "dotsc": "…", "dotso": "…", "cdots": "⋯", "dotsb": "⋯", "dotsm": "⋯", "dotsi": "⋯", "vdots": "⋮",
       "ddots": "⋱", "S": "§", "P": "¶", "pounds": "£", "yen": "¥", "copyright": "©", "dag": "†", "ddag": "‡",
-      "Finv": "Ⅎ", "Bbbk": "𝕜", "%": "%", "$": "$", "#": "#", "&": "&", "_": "_"
+      "Finv": "Ⅎ", "Bbbk": "𝕜", "Game": "⅁", "triangledown": "▽", "vartriangle": "△", "blacktriangle": "▲",
+      "blacktriangledown": "▼", "blacklozenge": "⧫", "iddots": "⋰", "circledR": "®", "circledS": "Ⓢ", "maltese": "✠",
+      "AA": "Å", "%": "%", "$": "$", "#": "#", "&": "&", "_": "_"
     },
     "operators": {
       "pm": "±", "mp": "∓", "times": "×", "div": "÷", "cdot": "⋅", "ast": "∗", "star": "⋆", "circ": "∘",
@@ -45,17 +49,37 @@
       "leftharpoonup": "↼", "leftharpoondown": "↽", "rightleftharpoons": "⇌", "leftrightharpoons": "⇋",
       "rightleftarrows": "⇄", "leftrightarrows": "⇆", "nearrow": "↗", "searrow": "↘", "swarrow": "↙", "nwarrow": "↖",
       "nrightarrow": "↛", "nleftarrow": "↚", "rightsquigarrow": "⇝", "leadsto": "⇝", "twoheadrightarrow": "↠",
-      "circlearrowleft": "↺", "circlearrowright": "↻", "rightrightarrows": "⇉", "colon": ":", "backslash": "\\",
-      "lbrace": "{", "rbrace": "}", "{": "{", "}": "}", "lbrack": "[", "rbrack": "]", "langle": "⟨", "rangle": "⟩",
-      "lfloor": "⌊", "rfloor": "⌋", "lceil": "⌈", "rceil": "⌉", "vert": "|", "lvert": "|", "rvert": "|", "Vert": "‖",
-      "lVert": "‖", "rVert": "‖", "|": "‖", "lt": "<", "gt": ">", "ulcorner": "⌜", "urcorner": "⌝", "llcorner": "⌞",
-      "lrcorner": "⌟", "slash": "/"
+      "circlearrowleft": "↺", "circlearrowright": "↻", "rightrightarrows": "⇉", "twoheadleftarrow": "↞",
+      "leftarrowtail": "↢", "rightarrowtail": "↣", "leftleftarrows": "⇇", "upuparrows": "⇈", "downdownarrows": "⇊",
+      "Lleftarrow": "⇚", "Rrightarrow": "⇛", "curvearrowleft": "↶", "curvearrowright": "↷", "Lsh": "↰", "Rsh": "↱",
+      "looparrowleft": "↫", "looparrowright": "↬", "leftrightsquigarrow": "↭", "nLeftarrow": "⇍", "nRightarrow": "⇏",
+      "nLeftrightarrow": "⇎", "dashrightarrow": "⇢", "dashleftarrow": "⇠", "upharpoonright": "↾", "restriction": "↾",
+      "upharpoonleft": "↿", "downharpoonright": "⇂", "downharpoonleft": "⇃", "multimap": "⊸", "Vvdash": "⊪",
+      "nvdash": "⊬", "nvDash": "⊭", "nVdash": "⊮", "nVDash": "⊯", "lhd": "⊲", "rhd": "⊳", "unlhd": "⊴", "unrhd": "⊵",
+      "trianglelefteq": "⊴", "trianglerighteq": "⊵", "vartriangleleft": "⊲", "vartriangleright": "⊳",
+      "ntriangleleft": "⋪", "ntriangleright": "⋫", "ntrianglelefteq": "⋬", "ntrianglerighteq": "⋭",
+      "blacktriangleleft": "◀", "blacktriangleright": "▶", "precsim": "≾", "succsim": "≿", "precapprox": "⪷",
+      "succapprox": "⪸", "preccurlyeq": "≼", "succcurlyeq": "≽", "curlyeqprec": "⋞", "curlyeqsucc": "⋟", "nprec": "⊀",
+      "nsucc": "⊁", "lessgtr": "≶", "gtrless": "≷", "lesseqgtr": "⋚", "gtreqless": "⋛", "lneq": "⪇", "gneq": "⪈",
+      "lneqq": "≨", "gneqq": "≩", "lessdot": "⋖", "gtrdot": "⋗", "lessapprox": "⪅", "gtrapprox": "⪆",
+      "subseteqq": "⫅", "supseteqq": "⫆", "subsetneqq": "⫋", "supsetneqq": "⫌", "varsubsetneq": "⊊",
+      "varsupsetneq": "⊋", "sqsubset": "⊏", "sqsupset": "⊐", "Subset": "⋐", "Supset": "⋑", "thicksim": "∼",
+      "thickapprox": "≈", "backsim": "∽", "backsimeq": "⋍", "eqsim": "≂", "nsim": "≁", "ncong": "≇", "bumpeq": "≏",
+      "Bumpeq": "≎", "doteqdot": "≑", "Doteq": "≑", "fallingdotseq": "≒", "risingdotseq": "≓", "circeq": "≗",
+      "eqcirc": "≖", "pitchfork": "⋔", "Join": "⋈", "shortmid": "∣", "shortparallel": "∥", "leftthreetimes": "⋋",
+      "rightthreetimes": "⋌", "circledast": "⊛", "circledcirc": "⊚", "circleddash": "⊝", "divideontimes": "⋇",
+      "intercal": "⊺", "doublebarwedge": "⩞", "curlywedge": "⋏", "curlyvee": "⋎", "Cap": "⋒", "Cup": "⋓",
+      "doublecap": "⋒", "doublecup": "⋓", "centerdot": "⋅", "lgroup": "(", "rgroup": ")", "lmoustache": "⎰",
+      "rmoustache": "⎱", "colon": ":", "backslash": "\\", "lbrace": "{", "rbrace": "}", "{": "{", "}": "}",
+      "lbrack": "[", "rbrack": "]", "langle": "⟨", "rangle": "⟩", "lfloor": "⌊", "rfloor": "⌋", "lceil": "⌈",
+      "rceil": "⌉", "vert": "|", "lvert": "|", "rvert": "|", "Vert": "‖", "lVert": "‖", "rVert": "‖", "|": "‖",
+      "lt": "<", "gt": ">", "ulcorner": "⌜", "urcorner": "⌝", "llcorner": "⌞", "lrcorner": "⌟", "slash": "/"
     },
     "large": {
       "sum": "∑", "prod": "∏", "coprod": "∐", "bigcup": "⋃", "bigcap": "⋂", "bigvee": "⋁", "bigwedge": "⋀",
       "bigoplus": "⨁", "bigotimes": "⨂", "bigodot": "⨀", "biguplus": "⨄", "bigsqcup": "⨆"
     },
-    "integrals": {"int": "∫", "iint": "∬", "iiint": "∭", "oint": "∮", "oiint": "∯", "oiiint": "∰", "smallint": "∫"},
+    "integrals": {"int": "∫", "iint": "∬", "iiint": "∭", "oint": "∮", "oiint": "∯", "oiiint": "∰", "iiiint": "⨌", "smallint": "∫"},
     "functions": [
       "arccos", "arcsin", "arctan", "arg", "cos", "cosh", "cot", "coth", "csc", "deg", "dim", "exp", "hom", "ker",
       "lg", "ln", "log", "sec", "sin", "sinh", "tan", "tanh"
@@ -80,14 +104,16 @@
     },
     "spaces": {
       ",": "0.167em", "thinspace": "0.167em", ":": "0.222em", ">": "0.222em", "medspace": "0.222em", ";": "0.278em",
-      "thickspace": "0.278em", " ": "0.25em", "enspace": "0.5em", "enskip": "0.5em", "quad": "1em", "qquad": "2em"
+      "thickspace": "0.278em", " ": "0.25em", "space": "0.25em", "enspace": "0.5em", "enskip": "0.5em", "quad": "1em",
+      "qquad": "2em"
     },
     "alphabets": {
       "mathrm": "normal", "mathup": "normal", "mathit": "italic", "mathnormal": "italic", "mathbf": "bold",
       "mathbfup": "bold", "boldsymbol": "bold-italic", "bm": "bold-italic", "pmb": "bold-italic",
       "mathbfit": "bold-italic", "mathbb": "double-struck", "Bbb": "double-struck", "mathcal": "script",
       "mathscr": "script", "mathfrak": "fraktur", "mathsf": "sans-serif", "mathtt": "monospace", "rm": "normal",
-      "it": "italic", "bf": "bold", "cal": "script", "frak": "fraktur", "sf": "sans-serif", "tt": "monospace"
+      "it": "italic", "mit": "italic", "bf": "bold", "cal": "script", "frak": "fraktur", "sf": "sans-serif",
+      "tt": "monospace"
     },
     "texts": {
       "text": "", "mbox": "", "hbox": "", "textrm": "", "textnormal": "", "textup": "", "textbf": "bold",
@@ -99,11 +125,42 @@
     },
     "ignored": [
       "!", "negthinspace", "negmedspace", "negthickspace", "displaystyle", "textstyle", "scriptstyle",
-      "scriptscriptstyle", "limits", "nolimits", "nonumber", "notag", "hline", "allowbreak", "nobreak", "strut",
-      "mathstrut", "mathbin", "mathrel", "mathord", "mathopen", "mathclose", "mathpunct", "mathinner", "tiny",
-      "scriptsize", "small", "normalsize", "large", "Large", "LARGE", "huge", "Huge", "big", "Big", "bigg", "Bigg",
-      "bigl", "Bigl", "biggl", "Biggl", "bigr", "Bigr", "biggr", "Biggr", "bigm", "Bigm", "biggm", "Biggm"
-    ]
+      "scriptscriptstyle", "limits", "nolimits", "nonumber", "notag", "allowbreak", "nobreak", "mathbin", "mathrel",
+      "mathord", "mathopen", "mathclose", "mathpunct", "mathinner", "oldstyle", "*", "tiny", "scriptsize", "small",
+      "normalsize", "large", "Large", "LARGE", "huge", "Huge", "big", "Big", "bigg", "Bigg", "bigl", "Bigl", "biggl",
+      "Biggl", "bigr", "Bigr", "biggr", "Biggr", "bigm", "Bigm", "biggm", "Biggm"
+    ],
+    "macros": {
+      "TeX": [0, "\\mathrm{TeX}"],
+      "LaTeX": [0, "\\mathrm{LaTeX}"],
+      "bra": [1, "\\langle #1|"],
+      "ket": [1, "|#1\\rangle"],
+      "braket": [1, "\\langle #1\\rangle"],
+      "ketbra": [2, "|#1\\rangle\\langle #2|"],
+      "Bra": [1, "\\left\\langle #1\\right|"],
+      "Ket": [1, "\\left|#1\\right\\rangle"],
+      "Braket": [1, "\\left\\langle #1\\right\\rangle"],
+      "set": [1, "\\{#1\\}"],
+      "Set": [1, "\\left\\{#1\\right\\}"],
+      "cancelto": [2, "{\\cancel{#2}}^{#1}"],
+      "href": [2, "{#2}"],
+      "class": [2, "{#2}"],
+      "cssId": [2, "{#2}"],
+      "llap": [1, "{#1}"],
+      "skew": [1, ""],
+      "strut": [0, "\\vphantom{(}"],
+      "mathstrut": [0, "\\vphantom{(}"],
+      "idotsint": [0, "\\int\\cdots\\int"],
+      "varinjlim": [0, "\\mathop{\\underrightarrow{\\mathrm{lim}}}"],
+      "varprojlim": [0, "\\mathop{\\underleftarrow{\\mathrm{lim}}}"],
+      "varliminf": [0, "\\mathop{\\underline{\\mathrm{lim}}}"],
+      "varlimsup": [0, "\\mathop{\\overline{\\mathrm{lim}}}"],
+      "matrix": [1, "\\begin{matrix}#1\\end{matrix}"],
+      "pmatrix": [1, "\\begin{pmatrix}#1\\end{pmatrix}"],
+      "cases": [1, "\\begin{cases}#1\\end{cases}"],
+      "eqalign": [1, "\\begin{aligned}#1\\end{aligned}"],
+      "displaylines": [1, "\\begin{gathered}#1\\end{gathered}"]
+    }
   },
   "asciimath": {
     "letters": {

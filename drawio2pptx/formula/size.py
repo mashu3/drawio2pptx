@@ -14,7 +14,8 @@ _SCRIPT = 0.7
 Size = Tuple[float, float]
 
 
-def _measure_row(nodes: List[Math]) -> Size:
+def measure_nodes(nodes: List[Math]) -> Size:
+    """Estimate the size of parts next to each other, relative to the font size."""
     sizes = [_measure(node) for node in nodes]
     return sum(width for width, _ in sizes), max([_LINE, *(height for _, height in sizes)])
 
@@ -28,7 +29,7 @@ def _measure(node: Math) -> Size:
     if node.tag == "mo":
         return 0.0 if text in ("", APPLY) else 0.4 if node.get("fence") or text in "()[]{},.!′" else 1.0, _LINE
     if node.tag == "mtable":
-        rows = [[_measure_row(list(cell)) for cell in line] for line in node]
+        rows = [[measure_nodes(list(cell)) for cell in line] for line in node]
         count = max(map(len, rows), default=0)
         widths = [max(line[index][0] for line in rows if index < len(line)) for index in range(count)]
         gap = 0.0 if node.get("columnspacing") else 1.0
@@ -46,7 +47,9 @@ def _measure(node: Math) -> Size:
         if node.tag.startswith("ms"):
             return width + script_width, height + script_height / 2
         return max(width, script_width), height + script_height
-    width, height = _measure_row(list(node))
+    width, height = measure_nodes(list(node))
+    if node.tag == "mpadded":
+        return 0.0 if "width" in node.attrib else width, 0.0 if "height" in node.attrib else height
     if node.tag == "msqrt":
         return width + 0.8, height + 0.2
     return width, height
@@ -54,4 +57,4 @@ def _measure(node: Math) -> Size:
 
 def measure(formula: str) -> Size:
     """Estimate the width and height of a formula in MathML, relative to the font size."""
-    return _measure_row(list(ET.fromstring(formula)))
+    return measure_nodes(list(ET.fromstring(formula)))

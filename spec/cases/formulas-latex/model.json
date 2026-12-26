@@ -1195,7 +1195,7 @@
                   {
                     "text": "$$\\begin{array}{|c|c|}a&b\\\\\\frac{c}{d}&d\\end{array}$$",
                     "font_family": "Helvetica",
-                    "formula": "<math display=\"block\"><mrow><mo fence=\"true\">|</mo><mtable columnalign=\"center center\" columnlines=\"solid\"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mfrac><mi>c</mi><mi>d</mi></mfrac></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo fence=\"true\">|</mo></mrow></math>"
+                    "formula": "<math display=\"block\"><menclose notation=\"left right\"><mtable columnalign=\"center center\" columnlines=\"solid\"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mfrac><mi>c</mi><mi>d</mi></mfrac></mtd><mtd><mi>d</mi></mtd></mtr></mtable></menclose></math>"
                   }
                 ]
               }
@@ -1221,7 +1221,7 @@
                   {
                     "text": "$$\\begin{array}{|*{2}{l|}@{}p{2cm}}aaa&b&c\\\\c&ddd\\\\f\\end{array}$$",
                     "font_family": "Helvetica",
-                    "formula": "<math display=\"block\"><mrow><mo fence=\"true\">|</mo><mtable columnalign=\"left left left\" columnlines=\"solid solid\"><mtr><mtd><mrow><mi>a</mi><mi>a</mi><mi>a</mi></mrow></mtd><mtd><mi>b</mi></mtd><mtd><mi>c</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mrow><mi>d</mi><mi>d</mi><mi>d</mi></mrow></mtd></mtr><mtr><mtd><mi>f</mi></mtd></mtr></mtable><mo fence=\"true\"/></mrow></math>"
+                    "formula": "<math display=\"block\"><menclose notation=\"left\"><mtable columnalign=\"left left left\" columnlines=\"solid solid\"><mtr><mtd><mrow><mi>a</mi><mi>a</mi><mi>a</mi></mrow></mtd><mtd><mi>b</mi></mtd><mtd><mi>c</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mrow><mi>d</mi><mi>d</mi><mi>d</mi></mrow></mtd></mtr><mtr><mtd><mi>f</mi></mtd></mtr></mtable></menclose></math>"
                   }
                 ]
               }
