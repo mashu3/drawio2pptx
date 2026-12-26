@@ -562,14 +562,9 @@
         <a:prstGeom prst="rect">
           <a:avLst/>
         </a:prstGeom>
-        <a:pattFill prst="wdUpDiag">
-          <a:fgClr>
-            <a:srgbClr val="DAE8FC"/>
-          </a:fgClr>
-          <a:bgClr>
-            <a:srgbClr val="FFFFFF"/>
-          </a:bgClr>
-        </a:pattFill>
+        <a:solidFill>
+          <a:srgbClr val="DAE8FC"/>
+        </a:solidFill>
         <a:ln w="9525">
           <a:solidFill>
             <a:srgbClr val="6C8EBF"/>

@@ -187,6 +187,7 @@ export class CellStyle {
   private getFillPattern(fill: string | null): string | null {
     const name = this.values.fillStyle || "auto";
     const sketched = this.values.sketch === "1";
+    if (!sketched && name === "hachure") return null; // draw.io only has it for sketched shapes
     if (name === "auto") return sketched && fill !== null && fill !== "FFFFFF" ? "hachure" : null;
     return lookup(FILL_PATTERNS, name) ? name : null;
   }

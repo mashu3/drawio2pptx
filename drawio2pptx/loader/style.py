@@ -260,6 +260,8 @@ class StyleExtractor:
         """Return the hatching, which is the default of sketched shapes, or None for a plain fill."""
         name = self.extract_style_value(style_str, "fillStyle") or "auto"
         sketched = self.extract_style_value(style_str, "sketch") == "1"
+        if not sketched and name == "hachure":
+            return None  # draw.io only has it for sketched shapes
         if name == "auto":
             return "hachure" if sketched and fill not in (None, "FFFFFF") else None
         return name if name in FILL_PATTERNS else None
