@@ -777,6 +777,7 @@
                   {
                     "text": "`日本 + é + x\\ y quad z`",
                     "font_family": "Helvetica",
+                    "language": "zh-CN",
                     "formula": "<math><mrow><mtext>日</mtext><mtext>本</mtext><mo>+</mo><mi>é</mi><mo>+</mo><mi>x</mi><mspace width=\"0.25em\"/><mi>y</mi><mspace width=\"1em\"/><mi>z</mi></mrow></math>"
                   }
                 ]

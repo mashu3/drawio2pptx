@@ -5431,7 +5431,7 @@
                     <m:rPr>
                       <m:nor/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5443,7 +5443,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5452,7 +5452,7 @@
                     <m:t>+</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5464,7 +5464,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5473,7 +5473,7 @@
                     <m:t>+</m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5485,7 +5485,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5494,7 +5494,7 @@
                     <m:t> </m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5506,7 +5506,7 @@
                     <m:rPr>
                       <m:sty m:val="p"/>
                     </m:rPr>
-                    <a:rPr sz="900" b="0" i="0">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5515,7 +5515,7 @@
                     <m:t> </m:t>
                   </m:r>
                   <m:r>
-                    <a:rPr sz="900" b="0" i="1">
+                    <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="1">
                       <a:solidFill>
                         <a:srgbClr val="000000"/>
                       </a:solidFill>
@@ -5528,11 +5528,12 @@
             </mc:Choice>
             <mc:Fallback>
               <a:r>
-                <a:rPr sz="900" b="0" i="0" u="none">
+                <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0" u="none">
                   <a:solidFill>
                     <a:srgbClr val="000000"/>
                   </a:solidFill>
                   <a:latin typeface="Helvetica"/>
+                  <a:ea typeface="Microsoft YaHei"/>
                 </a:rPr>
                 <a:t>`日本 + é + x\ y quad z`</a:t>
               </a:r>

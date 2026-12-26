@@ -9,8 +9,21 @@ const WIDTHS = [
   556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334,
   260, 334, 584,
 ];
+/** Names of fonts with East Asian characters. Many of them are written in these characters. */
+const EAST_ASIAN_FONTS = new RegExp(
+  "[\\u2e80-\\ud7a3\\uff01-\\uffef]|meiryo|gothic|mincho|hiragino|biz ud|kosugi|sawarabi|zen (kaku|maru|old)|m ?plus|" +
+  "noto (sans|serif)( mono)? (cjk|jp|kr|sc|tc|hk)|source han|simsun|simhei|yahei|jhenghei|mingliu|pingfang|heiti|" +
+  "songti|kaiti|fangsong|malgun|batang|gulim|dotum|nanum", "i",
+);
+const WESTERN_GOTHICS = /(century|franklin|letter|news|trade|copperplate) gothic/i;
 const BOLD = 1.06; // How much wider bold text is
 const MONOSPACED = 0.6;
+
+/** The font for East Asian text, or null for the one of the theme. PowerPoint does not choose well for other fonts. */
+export function eastAsianFont(fontFamily: string, language: string): string | null {
+  if (EAST_ASIAN_FONTS.test(fontFamily) && !WESTERN_GOTHICS.test(fontFamily)) return fontFamily;
+  return language === "zh-CN" ? "Microsoft YaHei" : null; // The theme has one with serifs
+}
 
 /** Estimate the width of a character, relative to the font size. */
 export function charWidth(char: string, fontFamily: string | null = null, bold = false): number {

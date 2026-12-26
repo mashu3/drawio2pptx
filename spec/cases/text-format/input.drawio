@@ -49,6 +49,15 @@
         <mxCell id="v15" value="hidden label" style="noLabel=1;" vertex="1" parent="1">
           <mxGeometry x="360" y="340" width="120" height="60" as="geometry"/>
         </mxCell>
+        <mxCell id="ja" value="設計のメモ" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ja-kanji" value="設計 v2" style="html=1;fontFamily=Meiryo;" vertex="1" parent="1">
+          <mxGeometry x="200" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ko" value="한국어" style="html=1;fontFamily=Century Gothic;" vertex="1" parent="1">
+          <mxGeometry x="360" y="440" width="120" height="60" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

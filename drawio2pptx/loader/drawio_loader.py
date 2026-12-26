@@ -18,6 +18,7 @@ from .connectors import ConnectorReader, is_label, sort_connectors
 from .formulas import mark_formulas
 from .geometry import extract_page_size, get_draw_order, repair_geometry
 from .groups import group_elements
+from .languages import set_languages
 from .line_jumps import add_line_jumps
 from .pages import read_pages
 from .resolver import ShapeResolver
@@ -62,7 +63,9 @@ class DrawIOLoader:
 
     def load(self, path: Path) -> List[Page]:
         """Return the pages of a file. The list is empty if the file has no diagram."""
-        return [self.extract_page(*page) for page in read_pages(path, self.logger)]
+        pages = [self.extract_page(*page) for page in read_pages(path, self.logger)]
+        set_languages(pages)
+        return pages
 
     def _has_vertical_image(self, cell: ET.Element) -> bool:
         if not _LABEL_IMAGE.search(cell.get("value") or ""):

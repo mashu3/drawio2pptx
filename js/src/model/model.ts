@@ -26,6 +26,7 @@ export class TextRun {
   link: string | null = null;
   background: string | null = null;
   letter_spacing = 0; // px
+  language: string | null = null; // Of East Asian text, such as "ja-JP"
   formula: string | null = null; // In MathML. The text is its source
   image: InlineImage | null = null; // Drawn on top of the text, which is a space of the same size
 }

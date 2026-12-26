@@ -493,10 +493,10 @@ class FormulaWriter {
  * "relate" creates relations to links. "margin" is space before the formula, relative to the font size.
  */
 export function writeFormula(run: XmlNode, formula: string, align: string, relate: Relate, margin = 0): XmlNode {
-  const [{ attributes: { sz }, children }] = run.children as XmlNode[];
+  const [{ attributes: { lang, altLang, sz }, children }] = run.children as XmlNode[];
   const formats = ["a:solidFill", "a:effectLst", "a:highlight"];
   const kept = (children as XmlNode[]).filter(({ name }) => formats.includes(name));
-  const format = el("a:rPr", { sz }, ...kept, el("a:latin", { typeface: "Cambria Math" }));
+  const format = el("a:rPr", { lang, altLang, sz }, ...kept, el("a:latin", { typeface: "Cambria Math" }));
   const math = readMath(formula);
   if (margin) math.children.unshift(element("mspace", [], { width: `${margin}em` }));
   let content = el("m:oMath", {}, ...new FormulaWriter(format, relate).writeRow(math.children));

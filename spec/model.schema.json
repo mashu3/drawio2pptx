@@ -335,6 +335,7 @@
         "link": {"type": "string"},
         "background": {"type": "string"},
         "letter_spacing": {"type": "number", "default": 0.0},
+        "language": {"type": "string"},
         "formula": {"type": "string"},
         "image": {"$ref": "#/$defs/InlineImage"}
       },

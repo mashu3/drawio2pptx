@@ -782,7 +782,7 @@
               "direction": "vertical-rl"
             },
             {
-              "paragraphs": [{"runs": [{"text": "日本", "font_family": "Helvetica"}]}],
+              "paragraphs": [{"runs": [{"text": "日本", "font_family": "Helvetica", "language": "ja-JP"}]}],
               "x": 67.0,
               "y": 33.828,
               "w": 17.4,
@@ -794,7 +794,7 @@
               "direction": "vertical-rl"
             },
             {
-              "paragraphs": [{"runs": [{"text": "語", "font_family": "Helvetica"}]}],
+              "paragraphs": [{"runs": [{"text": "語", "font_family": "Helvetica", "language": "ja-JP"}]}],
               "x": 67.0,
               "y": 68.501455,
               "w": 17.4,
@@ -806,7 +806,7 @@
               "direction": "vertical-rl"
             },
             {
-              "paragraphs": [{"runs": [{"text": "縦書きab", "font_family": "Helvetica"}]}],
+              "paragraphs": [{"runs": [{"text": "縦書きab", "font_family": "Helvetica", "language": "ja-JP"}]}],
               "x": 35.6,
               "y": 33.828,
               "w": 28.4,
@@ -838,7 +838,7 @@
               "direction": "vertical-lr"
             },
             {
-              "paragraphs": [{"runs": [{"text": "日本", "font_family": "Helvetica"}]}],
+              "paragraphs": [{"runs": [{"text": "日本", "font_family": "Helvetica", "language": "ja-JP"}]}],
               "x": 35.6,
               "y": 33.828,
               "w": 17.4,
@@ -850,7 +850,7 @@
               "direction": "vertical-lr"
             },
             {
-              "paragraphs": [{"runs": [{"text": "語", "font_family": "Helvetica"}]}],
+              "paragraphs": [{"runs": [{"text": "語", "font_family": "Helvetica", "language": "ja-JP"}]}],
               "x": 35.6,
               "y": 68.501455,
               "w": 17.4,
@@ -862,7 +862,7 @@
               "direction": "vertical-lr"
             },
             {
-              "paragraphs": [{"runs": [{"text": "縦書きab", "font_family": "Helvetica"}]}],
+              "paragraphs": [{"runs": [{"text": "縦書きab", "font_family": "Helvetica", "language": "ja-JP"}]}],
               "x": 56.0,
               "y": 33.828,
               "w": 28.4,
@@ -1418,8 +1418,8 @@
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
             "paragraphs": [
-              {"runs": [{"text": "日本語の縦書き、「長音ー」と（括弧）。", "font_family": "Helvetica"}]},
-              {"runs": [{"text": "2行目はABCと12です。", "font_family": "Helvetica"}]}
+              {"runs": [{"text": "日本語の縦書き、「長音ー」と（括弧）。", "font_family": "Helvetica", "language": "ja-JP"}]},
+              {"runs": [{"text": "2行目はABCと12です。", "font_family": "Helvetica", "language": "ja-JP"}]}
             ],
             "w": 140.0,
             "h": 240.0,
@@ -1445,7 +1445,7 @@
               "direction": "vertical-rl"
             },
             {
-              "paragraphs": [{"runs": [{"text": "項目", "font_family": "Helvetica", "font_size": 16.0}]}],
+              "paragraphs": [{"runs": [{"text": "項目", "font_family": "Helvetica", "font_size": 16.0, "language": "ja-JP"}]}],
               "x": 71.5,
               "y": 3.5,
               "w": 65.0,
@@ -1457,7 +1457,7 @@
               "direction": "vertical-rl"
             },
             {
-              "paragraphs": [{"runs": [{"text": "「値ー」", "font_family": "Helvetica", "font_size": 16.0}]}],
+              "paragraphs": [{"runs": [{"text": "「値ー」", "font_family": "Helvetica", "font_size": 16.0, "language": "ja-JP"}]}],
               "x": 71.5,
               "y": 73.575117,
               "w": 65.0,
@@ -1469,7 +1469,7 @@
               "direction": "vertical-rl"
             },
             {
-              "paragraphs": [{"runs": [{"text": "合計", "font_family": "Helvetica", "font_size": 16.0}]}],
+              "paragraphs": [{"runs": [{"text": "合計", "font_family": "Helvetica", "font_size": 16.0, "language": "ja-JP"}]}],
               "x": 3.5,
               "y": 3.5,
               "w": 65.0,
@@ -1481,7 +1481,9 @@
               "direction": "vertical-rl"
             },
             {
-              "paragraphs": [{"runs": [{"text": "12個、ABC", "font_family": "Helvetica", "font_size": 16.0}]}],
+              "paragraphs": [
+                {"runs": [{"text": "12個、ABC", "font_family": "Helvetica", "font_size": 16.0, "language": "ja-JP"}]}
+              ],
               "x": 3.5,
               "y": 73.575117,
               "w": 65.0,
@@ -1513,7 +1515,7 @@
               "direction": "vertical-lr"
             },
             {
-              "paragraphs": [{"runs": [{"text": "項目", "font_family": "Helvetica", "font_size": 16.0}]}],
+              "paragraphs": [{"runs": [{"text": "項目", "font_family": "Helvetica", "font_size": 16.0, "language": "ja-JP"}]}],
               "x": 3.5,
               "y": 3.5,
               "w": 65.0,
@@ -1525,7 +1527,7 @@
               "direction": "vertical-lr"
             },
             {
-              "paragraphs": [{"runs": [{"text": "「値ー」", "font_family": "Helvetica", "font_size": 16.0}]}],
+              "paragraphs": [{"runs": [{"text": "「値ー」", "font_family": "Helvetica", "font_size": 16.0, "language": "ja-JP"}]}],
               "x": 3.5,
               "y": 73.575117,
               "w": 65.0,
@@ -1537,7 +1539,7 @@
               "direction": "vertical-lr"
             },
             {
-              "paragraphs": [{"runs": [{"text": "合計", "font_family": "Helvetica", "font_size": 16.0}]}],
+              "paragraphs": [{"runs": [{"text": "合計", "font_family": "Helvetica", "font_size": 16.0, "language": "ja-JP"}]}],
               "x": 71.5,
               "y": 3.5,
               "w": 65.0,
@@ -1549,7 +1551,9 @@
               "direction": "vertical-lr"
             },
             {
-              "paragraphs": [{"runs": [{"text": "12個、ABC", "font_family": "Helvetica", "font_size": 16.0}]}],
+              "paragraphs": [
+                {"runs": [{"text": "12個、ABC", "font_family": "Helvetica", "font_size": 16.0, "language": "ja-JP"}]}
+              ],
               "x": 71.5,
               "y": 73.575117,
               "w": 65.0,

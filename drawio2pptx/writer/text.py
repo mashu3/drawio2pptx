@@ -12,7 +12,7 @@ from pptx.util import Pt
 
 from ..config import ConversionConfig
 from ..formula.mathml import is_block
-from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY, replace_font
+from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY, east_asian_font, replace_font
 from ..geom.units import PT_PER_PX, px_to_emu, scale_font_size_for_pptx
 from ..model.intermediate import Label, TextParagraph, TextRun
 from .formulas import write_formula
@@ -134,6 +134,12 @@ def _add_run(
     run.text = data.text
     font, family = run.font, data.font_family or DRAWIO_DEFAULT_FONT_FAMILY
     font.name = replace_font(family, config=config) or family
+    if data.language:
+        font._element.set("lang", data.language)
+        font._element.set("altLang", "en-US")
+        east_asian = east_asian_font(font.name, data.language)
+        if east_asian:
+            font._element.find(a("latin")).addnext(ET.Element(a("ea"), typeface=east_asian))
     size = scale_font_size_for_pptx(data.font_size or _DEFAULT_FONT_SIZE)
     font.size = Pt(min(max(size, 1.0), _MAX_FONT_SIZE_PT))
     font.bold, font.italic, font.underline = data.bold, data.italic, data.underline

@@ -639,9 +639,9 @@
             "paragraphs": [
               {
                 "runs": [
-                  {"text": "日本語 ", "font_family": "Helvetica"},
+                  {"text": "日本語 ", "font_family": "Helvetica", "language": "zh-CN"},
                   {"text": "\\(x\\)", "font_family": "Helvetica", "formula": "<math><mi>x</mi></math>"},
-                  {"text": " 数式 ", "font_family": "Helvetica"}
+                  {"text": " 数式 ", "font_family": "Helvetica", "language": "zh-CN"}
                 ],
                 "space_after_pt": 9.0
               },
@@ -650,6 +650,7 @@
                   {
                     "text": "$$\\text{速度} = \\frac{距離}{時間}$$",
                     "font_family": "Helvetica",
+                    "language": "zh-CN",
                     "formula": "<math display=\"block\"><mrow><mtext>速度</mtext><mo>=</mo><mfrac><mrow><mtext>距</mtext><mtext>離</mtext></mrow><mrow><mtext>時</mtext><mtext>間</mtext></mrow></mfrac></mrow></math>"
                   }
                 ]

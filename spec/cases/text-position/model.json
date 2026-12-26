@@ -260,7 +260,7 @@
           "h": 60.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
-            "paragraphs": [{"runs": [{"text": "日本語の長い説明文は図形の中で折り返される", "font_family": "Helvetica"}]}],
+            "paragraphs": [{"runs": [{"text": "日本語の長い説明文は図形の中で折り返される", "font_family": "Helvetica", "language": "ja-JP"}]}],
             "w": 120.0,
             "h": 60.0,
             "insets": [2.0, 0.0, 2.0, 0.0]

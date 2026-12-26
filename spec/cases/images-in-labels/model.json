@@ -1195,7 +1195,7 @@
               {
                 "runs": [
                   {"text": "Bold", "font_family": "Helvetica", "bold": true},
-                  {"text": " 日本語の文章に ", "font_family": "Helvetica"},
+                  {"text": " 日本語の文章に ", "font_family": "Helvetica", "language": "ja-JP"},
                   {
                     "text": " ",
                     "font_family": "Arial",
@@ -1211,7 +1211,7 @@
                       "rise": 18.0
                     }
                   },
-                  {"text": " を入れて折り返す", "font_family": "Helvetica"}
+                  {"text": " を入れて折り返す", "font_family": "Helvetica", "language": "ja-JP"}
                 ],
                 "align": "left"
               }

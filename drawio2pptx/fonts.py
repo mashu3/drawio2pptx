@@ -1,7 +1,9 @@
 """
 Font replacement module
 """
+import re
 from typing import Optional
+
 from .config import ConversionConfig, default_config
 
 # draw.io's default font family
@@ -17,6 +19,13 @@ _WIDTHS = (
     556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334,
     260, 334, 584,
 )
+# Names of fonts with East Asian characters. Many of them are written in these characters
+_EAST_ASIAN_FONTS = re.compile(
+    "[\u2e80-\ud7a3\uff01-\uffef]|meiryo|gothic|mincho|hiragino|biz ud|kosugi|sawarabi|zen (kaku|maru|old)|m ?plus|"
+    "noto (sans|serif)( mono)? (cjk|jp|kr|sc|tc|hk)|source han|simsun|simhei|yahei|jhenghei|mingliu|pingfang|heiti|"
+    "songti|kaiti|fangsong|malgun|batang|gulim|dotum|nanum", re.IGNORECASE,
+)
+_WESTERN_GOTHICS = re.compile("(century|franklin|letter|news|trade|copperplate) gothic", re.IGNORECASE)
 _BOLD = 1.06  # How much wider bold text is
 _MONOSPACED = 0.6
 
@@ -43,6 +52,13 @@ def replace_font(font_family: Optional[str], config: Optional[ConversionConfig] 
         return replacements[font_family]
     
     return font_family
+
+
+def east_asian_font(font_family: str, language: str) -> Optional[str]:
+    """The font for East Asian text, or None for the one of the theme. PowerPoint does not choose well for other fonts."""
+    if _EAST_ASIAN_FONTS.search(font_family) and not _WESTERN_GOTHICS.search(font_family):
+        return font_family
+    return "Microsoft YaHei" if language == "zh-CN" else None  # The theme has one with serifs
 
 
 def char_width(char: str, font_family: Optional[str] = None, bold: bool = False) -> float:

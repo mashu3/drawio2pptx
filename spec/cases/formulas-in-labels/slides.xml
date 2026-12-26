@@ -3166,11 +3166,12 @@
             </a:spcAft>
           </a:pPr>
           <a:r>
-            <a:rPr sz="900" b="0" i="0" u="none">
+            <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0" u="none">
               <a:solidFill>
                 <a:srgbClr val="000000"/>
               </a:solidFill>
               <a:latin typeface="Helvetica"/>
+              <a:ea typeface="Microsoft YaHei"/>
             </a:rPr>
             <a:t>日本語 </a:t>
           </a:r>
@@ -3203,11 +3204,12 @@
             </mc:Fallback>
           </mc:AlternateContent>
           <a:r>
-            <a:rPr sz="900" b="0" i="0" u="none">
+            <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0" u="none">
               <a:solidFill>
                 <a:srgbClr val="000000"/>
               </a:solidFill>
               <a:latin typeface="Helvetica"/>
+              <a:ea typeface="Microsoft YaHei"/>
             </a:rPr>
             <a:t> 数式 </a:t>
           </a:r>
@@ -3236,7 +3238,7 @@
                       <m:rPr>
                         <m:nor/>
                       </m:rPr>
-                      <a:rPr sz="900" b="0" i="0">
+                      <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
                         <a:solidFill>
                           <a:srgbClr val="000000"/>
                         </a:solidFill>
@@ -3248,7 +3250,7 @@
                       <m:rPr>
                         <m:sty m:val="p"/>
                       </m:rPr>
-                      <a:rPr sz="900" b="0" i="0">
+                      <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
                         <a:solidFill>
                           <a:srgbClr val="000000"/>
                         </a:solidFill>
@@ -3259,7 +3261,7 @@
                     <m:f>
                       <m:fPr>
                         <m:ctrlPr>
-                          <a:rPr sz="900" b="0" i="0">
+                          <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
                             <a:solidFill>
                               <a:srgbClr val="000000"/>
                             </a:solidFill>
@@ -3272,7 +3274,7 @@
                           <m:rPr>
                             <m:nor/>
                           </m:rPr>
-                          <a:rPr sz="900" b="0" i="0">
+                          <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
                             <a:solidFill>
                               <a:srgbClr val="000000"/>
                             </a:solidFill>
@@ -3286,7 +3288,7 @@
                           <m:rPr>
                             <m:nor/>
                           </m:rPr>
-                          <a:rPr sz="900" b="0" i="0">
+                          <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0">
                             <a:solidFill>
                               <a:srgbClr val="000000"/>
                             </a:solidFill>
@@ -3302,11 +3304,12 @@
             </mc:Choice>
             <mc:Fallback>
               <a:r>
-                <a:rPr sz="900" b="0" i="0" u="none">
+                <a:rPr lang="zh-CN" altLang="en-US" sz="900" b="0" i="0" u="none">
                   <a:solidFill>
                     <a:srgbClr val="000000"/>
                   </a:solidFill>
                   <a:latin typeface="Helvetica"/>
+                  <a:ea typeface="Microsoft YaHei"/>
                 </a:rPr>
                 <a:t>$$\text{速度} = \frac{距離}{時間}$$</a:t>
               </a:r>

@@ -14,6 +14,7 @@ import { isLabel, readConnector, sortConnectors } from "./connectors";
 import { markFormulas } from "./formulas";
 import { extractPageSize, getDrawOrder, repairGeometry } from "./geometry";
 import { groupElements } from "./groups";
+import { setLanguages } from "./languages";
 import { addLineJumps } from "./line_jumps";
 import { readPages, type PageXml } from "./pages";
 import { ShapeResolver } from "./resolver";
@@ -29,6 +30,7 @@ export async function loadPages(content: string, config: ConversionConfig, logge
   const reader = new ShapeReader(new ShapeResolver(new StencilLibrary(config, logger), logger));
   const pages: Page[] = [];
   for (const page of await readPages(content, logger)) pages.push(await extractPage(page, reader, logger));
+  setLanguages(pages);
   return pages;
 }
 

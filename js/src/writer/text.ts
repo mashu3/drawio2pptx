@@ -1,7 +1,7 @@
 /** Writes the text of labels. */
 import type { ConversionConfig } from "../config";
 import { lookup } from "../data/lookup";
-import { DEFAULT_FONT_FAMILY } from "../fonts";
+import { DEFAULT_FONT_FAMILY, eastAsianFont } from "../fonts";
 import { isBlock } from "../formula/mathml";
 import { PT_PER_PX, ptToHundredths, pxToEmu } from "../geom/units";
 import { create, TextRun, type Insets, type Label, type TextParagraph } from "../model/model";
@@ -124,10 +124,13 @@ function writeFormat(data: TextParagraph, margin: number, start: number, label: 
 
 function writeRun(data: TextRun, label: Label, slide: Slide, config: ConversionConfig): XmlNode {
   const family = data.font_family || DEFAULT_FONT_FAMILY;
+  const typeface = lookup(config.fontReplacements, family) || family;
+  const eastAsian = data.language && eastAsianFont(typeface, data.language);
   const background = data.background || label.background;
   const format = el(
     "a:rPr",
     {
+      lang: data.language, altLang: data.language && "en-US",
       sz: ptToHundredths(Math.min(Math.max((data.font_size || DEFAULT_FONT_SIZE) * PT_PER_PX, 1), MAX_FONT_SIZE_PT)),
       b: Number(data.bold), i: Number(data.italic),
       u: data.underline ? "sng" : "none", strike: data.strike ? "sngStrike" : null,
@@ -137,7 +140,8 @@ function writeRun(data: TextRun, label: Label, slide: Slide, config: ConversionC
     fillNode(data.font_color || "000000", label.opacity),
     label.shadow ? shadowNode(label.shadow) : null,
     background ? el("a:highlight", {}, colorNode(background)) : null,
-    el("a:latin", { typeface: lookup(config.fontReplacements, family) || family }),
+    el("a:latin", { typeface }),
+    eastAsian ? el("a:ea", { typeface: eastAsian }) : null,
     data.link && isWebLink(data.link) && !data.image
       ? el("a:hlinkClick", { "r:id": slide.relate({ link: data.link }) })
       : null,

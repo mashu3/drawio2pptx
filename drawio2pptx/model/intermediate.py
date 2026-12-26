@@ -28,6 +28,7 @@ class TextRun:
     link: Optional[str] = None  # URL
     background: Optional[str] = None
     letter_spacing: float = 0.0  # px
+    language: Optional[str] = None  # Of East Asian text, such as "ja-JP"
     formula: Optional[str] = None  # In MathML. The text is its source
     image: Optional["InlineImage"] = None  # Drawn on top of the text, which is a space of the same size
 
