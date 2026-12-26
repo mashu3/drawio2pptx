@@ -156,6 +156,8 @@ def build_label(
     vertical_align = style.get("verticalAlign", "").lower() or None
     align = style.get("align", "").lower()
     align = align if align in ("left", "right") else "center"
+    if style.get("overflow") == "fill" and (style.get("html") == "1" or style.get("whiteSpace") == "wrap"):
+        vertical_align = "top"  # HTML that fills the shape starts at its top
     side_x, side_y = get_label_side(style, is_image)
     label = Label(paragraphs, side_x * w, side_y * h, w, h, word_wrap=word_wrap, background=background)
     if (side_x, side_y) != (0, 0):

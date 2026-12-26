@@ -13,6 +13,8 @@ const EXTRA_BOTTOM = 1;
 type VerticalAlign = Label["vertical_align"];
 
 function readVerticalAlign(style: StyleValues): VerticalAlign {
+  // HTML that fills the shape starts at its top
+  if (style.overflow === "fill" && (style.html === "1" || style.whiteSpace === "wrap")) return "top";
   const align = (style.verticalAlign ?? "").toLowerCase();
   return align === "top" || align === "bottom" ? align : "middle";
 }
