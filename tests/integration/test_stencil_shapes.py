@@ -73,7 +73,9 @@ def test_several_parts_become_a_group(convert):
 def test_gradient_is_kept(convert):
     (shape,) = convert("shape=mxgraph.test.icons.glyph;fillColor=#0000FF;gradientColor=#FF0000")
     stops = shape._element.spPr.findall(f"{A}gradFill/{A}gsLst/{A}gs/{A}srgbClr")
-    assert [s.get("val") for s in stops] == ["0000FF", "FF0000"]
+    assert [stops[0].get("val"), stops[-1].get("val")] == ["0000FF", "FF0000"]
+    # PowerPoint would make the middle brighter than draw.io does
+    assert "800080" in [stop.get("val") for stop in stops]
 
 
 def test_known_shape_stays_a_native_shape(convert):

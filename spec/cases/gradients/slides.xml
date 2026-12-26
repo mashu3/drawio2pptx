@@ -19,6 +19,15 @@
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
             </a:gs>
+            <a:gs pos="25000">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="50000">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="75000">
+              <a:srgbClr val="4000BF"/>
+            </a:gs>
             <a:gs pos="100000">
               <a:srgbClr val="0000FF"/>
             </a:gs>
@@ -73,6 +82,15 @@
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
             </a:gs>
+            <a:gs pos="25000">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="50000">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="75000">
+              <a:srgbClr val="4000BF"/>
+            </a:gs>
             <a:gs pos="100000">
               <a:srgbClr val="0000FF"/>
             </a:gs>
@@ -126,6 +144,15 @@
           <a:gsLst>
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
+            </a:gs>
+            <a:gs pos="25000">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="50000">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="75000">
+              <a:srgbClr val="4000BF"/>
             </a:gs>
             <a:gs pos="100000">
               <a:srgbClr val="0000FF"/>
@@ -212,6 +239,15 @@
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
             </a:gs>
+            <a:gs pos="25000">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="50000">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="75000">
+              <a:srgbClr val="4000BF"/>
+            </a:gs>
             <a:gs pos="100000">
               <a:srgbClr val="0000FF"/>
             </a:gs>
@@ -297,6 +333,15 @@
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
             </a:gs>
+            <a:gs pos="25000">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="50000">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="75000">
+              <a:srgbClr val="4000BF"/>
+            </a:gs>
             <a:gs pos="100000">
               <a:srgbClr val="0000FF"/>
             </a:gs>
@@ -381,6 +426,21 @@
           <a:gsLst>
             <a:gs pos="0">
               <a:srgbClr val="FF0000">
+                <a:alpha val="40000"/>
+              </a:srgbClr>
+            </a:gs>
+            <a:gs pos="25000">
+              <a:srgbClr val="BF0040">
+                <a:alpha val="40000"/>
+              </a:srgbClr>
+            </a:gs>
+            <a:gs pos="50000">
+              <a:srgbClr val="800080">
+                <a:alpha val="40000"/>
+              </a:srgbClr>
+            </a:gs>
+            <a:gs pos="75000">
+              <a:srgbClr val="4000BF">
                 <a:alpha val="40000"/>
               </a:srgbClr>
             </a:gs>
@@ -473,6 +533,15 @@
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
             </a:gs>
+            <a:gs pos="25000">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="50000">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="75000">
+              <a:srgbClr val="4000BF"/>
+            </a:gs>
             <a:gs pos="100000">
               <a:srgbClr val="0000FF"/>
             </a:gs>
@@ -557,6 +626,15 @@
           <a:gsLst>
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
+            </a:gs>
+            <a:gs pos="25000">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="50000">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="75000">
+              <a:srgbClr val="4000BF"/>
             </a:gs>
             <a:gs pos="100000">
               <a:srgbClr val="0000FF"/>
@@ -660,6 +738,15 @@
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
             </a:gs>
+            <a:gs pos="25000">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="50000">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="75000">
+              <a:srgbClr val="4000BF"/>
+            </a:gs>
             <a:gs pos="100000">
               <a:srgbClr val="0000FF"/>
             </a:gs>
@@ -715,6 +802,15 @@
           <a:gsLst>
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
+            </a:gs>
+            <a:gs pos="25000">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="50000">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="75000">
+              <a:srgbClr val="4000BF"/>
             </a:gs>
             <a:gs pos="100000">
               <a:srgbClr val="0000FF"/>
@@ -904,6 +1000,15 @@
           <a:gsLst>
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
+            </a:gs>
+            <a:gs pos="25000">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="50000">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="75000">
+              <a:srgbClr val="4000BF"/>
             </a:gs>
             <a:gs pos="100000">
               <a:srgbClr val="0000FF"/>

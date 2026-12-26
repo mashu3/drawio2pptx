@@ -2,7 +2,7 @@
 Helpers for the parts of DrawingML that python-pptx has no functions for.
 """
 import math
-from typing import Optional
+from typing import List, Optional, Tuple
 
 from lxml import etree as ET
 
@@ -15,6 +15,9 @@ _NS_P = "http://schemas.openxmlformats.org/presentationml/2006/main"
 _NS_R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 
 _GRADIENT_ANGLES = {"east": 0, "south": 90, "west": 180, "north": 270}
+
+# How far (of 255) a color may be from the one in draw.io before a gradient gets another stop
+_VISIBLE = 15
 
 RELATION_ID = f"{{{_NS_R}}}id"
 
@@ -56,6 +59,41 @@ def add_shape_fill(parent: ET._Element, style: Style, opacity: float = 1.0) -> N
         add_fill(parent, style.fill, opacity)
 
 
+Stop = Tuple[float, Tuple[float, ...], float]  # Position (0 to 1), red, green and blue (0 to 255), opacity
+
+
+def _to_light(value: float) -> float:
+    value /= 255
+    return value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+
+
+def _from_light(light: float) -> float:
+    return 255 * (light * 12.92 if light <= 0.0031308 else 1.055 * light ** (1 / 2.4) - 0.055)
+
+
+def _mix_stops(first: Stop, last: Stop) -> List[Stop]:
+    """
+    Return the stops that are needed between two others, without the last one.
+
+    PowerPoint mixes the light of colors, which makes the middle of a gradient brighter than in browsers.
+    """
+    middle = [(a + b) / 2 for a, b in zip(first[1], last[1])]
+    shown = [_from_light((_to_light(a) + _to_light(b)) / 2) for a, b in zip(first[1], last[1])]
+    if max(abs(a - b) for a, b in zip(middle, shown)) <= _VISIBLE:
+        return [first]
+    stop = ((first[0] + last[0]) / 2, tuple(middle), (first[2] + last[2]) / 2)
+    return _mix_stops(first, stop) + _mix_stops(stop, last)
+
+
+def _add_stops(gradient: ET._Element, first: Tuple[float, str, float], last: Tuple[float, str, float]) -> None:
+    """Add the colors of a gradient. Both ends are a position (0 to 1), a color and an opacity."""
+    ends = [(position, tuple(bytes.fromhex(color)), opacity) for position, color, opacity in (first, last)]
+    stops = ET.SubElement(gradient, a("gsLst"))
+    for position, values, opacity in [*_mix_stops(*ends), ends[1]]:
+        color = "".join(f"{round(value):02X}" for value in values)
+        add_color(ET.SubElement(stops, a("gs"), pos=str(round(position * 100000))), color, opacity)
+
+
 def add_glass_fill(parent: ET._Element, end: float, opacity: float) -> None:
     """Add a white that fades out downwards. "end" is where it ends, as a part of the height."""
     gradient = ET.SubElement(parent, a("gradFill"), rotWithShape="1")
@@ -68,22 +106,18 @@ def add_glass_fill(parent: ET._Element, end: float, opacity: float) -> None:
 def add_part_gradient(parent: ET._Element, color: str, gradient: Gradient, opacity: float) -> None:
     """Add the gradient of a part, which covers only some of the height or width of the shape."""
     element = ET.SubElement(parent, a("gradFill"), rotWithShape="1")
-    stops = ET.SubElement(element, a("gsLst"))
-    ends = [(color, gradient.start_opacity), (gradient.color, gradient.end_opacity)]
+    ends = [(color, gradient.start_opacity * opacity), (gradient.color, gradient.end_opacity * opacity)]
     if gradient.direction in ("north", "west"):
         ends.reverse()
-    for position, (stop_color, stop_opacity) in zip((gradient.start, gradient.end), ends):
-        position = round(max(0.0, min(1.0, position)) * 100000)
-        add_color(ET.SubElement(stops, a("gs"), pos=str(position)), stop_color, stop_opacity * opacity)
+    start, end = (max(0.0, min(1.0, position)) for position in (gradient.start, gradient.end))
+    _add_stops(element, (start, *ends[0]), (end, *ends[1]))
     angle = "0" if gradient.direction in ("east", "west") else "5400000"
     ET.SubElement(element, a("lin"), ang=angle, scaled="0")
 
 
 def _add_gradient(parent: ET._Element, style: Style, opacity: float) -> None:
     gradient = ET.SubElement(parent, a("gradFill"), rotWithShape="1")
-    stops = ET.SubElement(gradient, a("gsLst"))
-    for position, color in (("0", style.fill), ("100000", style.gradient_color)):
-        add_color(ET.SubElement(stops, a("gs"), pos=position), color, opacity)
+    _add_stops(gradient, (0.0, style.fill, opacity), (1.0, style.gradient_color, opacity))
     direction = (style.gradient_direction or "").lower()
     if direction == "radial":
         path = ET.SubElement(gradient, a("path"), path="circle")

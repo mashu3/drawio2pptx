@@ -62,6 +62,45 @@ export function fillNode(color: string | null, opacity = 1): XmlNode {
 
 const GRADIENT_ANGLES: Record<string, number> = { east: 0, south: 90, west: 180, north: 270 };
 
+/** Position (0 to 1), red, green and blue (0 to 255), and opacity. */
+type Stop = [position: number, color: number[], opacity: number];
+
+/** How far (of 255) a color may be from the one in draw.io before a gradient gets another stop. */
+const VISIBLE = 15;
+
+function toLight(value: number): number {
+  const part = value / 255;
+  return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+}
+
+function fromLight(light: number): number {
+  return 255 * (light <= 0.0031308 ? light * 12.92 : 1.055 * light ** (1 / 2.4) - 0.055);
+}
+
+/**
+ * Return the stops that are needed between two others, without the last one.
+ *
+ * PowerPoint mixes the light of colors, which makes the middle of a gradient brighter than in browsers.
+ */
+function mixStops(first: Stop, last: Stop): Stop[] {
+  const middle = first[1].map((value, index) => (value + last[1][index]) / 2);
+  const shown = first[1].map((value, index) => fromLight((toLight(value) + toLight(last[1][index])) / 2));
+  if (middle.every((value, index) => Math.abs(value - shown[index]) <= VISIBLE)) return [first];
+  const stop: Stop = [(first[0] + last[0]) / 2, middle, (first[2] + last[2]) / 2];
+  return [...mixStops(first, stop), ...mixStops(stop, last)];
+}
+
+/** The colors of a gradient. Both ends are a position (0 to 1), a color and an opacity. */
+function stopsNode(...ends: [number, string, number][]): XmlNode {
+  const [first, last] = ends.map(([position, color, opacity]): Stop => [
+    position, [0, 2, 4].map((index) => Number.parseInt(color.slice(index, index + 2), 16)), opacity,
+  ]);
+  return el("a:gsLst", {}, ...[...mixStops(first, last), last].map(([position, values, opacity]) => {
+    const color = values.map((value) => round(value).toString(16).padStart(2, "0")).join("").toUpperCase();
+    return el("a:gs", { pos: round(position * 100000) }, colorNode(color, opacity));
+  }));
+}
+
 /** A white that fades out downwards. "end" is where it ends, as a part of the height. */
 export function glassFillNode(end: number, opacity: number): XmlNode {
   const stop = (pos: number, alpha: number) => el("a:gs", { pos }, colorNode("FFFFFF", alpha * opacity));
@@ -74,23 +113,23 @@ export function glassFillNode(end: number, opacity: number): XmlNode {
 
 /** The gradient of a part, which covers only some of the height or width of the shape. */
 export function partGradientNode(color: string, gradient: Gradient, opacity: number): XmlNode {
-  const { direction, start, end } = gradient;
-  const ends: [string, number][] = [[color, gradient.start_opacity], [gradient.color, gradient.end_opacity]];
+  const { direction } = gradient;
+  const ends: [string, number][] = [
+    [color, gradient.start_opacity * opacity], [gradient.color, gradient.end_opacity * opacity],
+  ];
   if (direction === "north" || direction === "west") ends.reverse();
-  const stops = [start, end].map((position, index) => {
-    const [stopColor, stopOpacity] = ends[index];
-    const pos = round(Math.max(0, Math.min(1, position)) * 100000);
-    return el("a:gs", { pos }, colorNode(stopColor, stopOpacity * opacity));
-  });
+  const [start, end] = [gradient.start, gradient.end].map((position) => Math.max(0, Math.min(1, position)));
   const ang = direction === "east" || direction === "west" ? 0 : 5400000;
-  return el("a:gradFill", { rotWithShape: 1 }, el("a:gsLst", {}, ...stops), el("a:lin", { ang, scaled: 0 }));
+  return el(
+    "a:gradFill", { rotWithShape: 1 }, stopsNode([start, ...ends[0]], [end, ...ends[1]]),
+    el("a:lin", { ang, scaled: 0 }),
+  );
 }
 
 function gradientNode(style: Style, opacity: number): XmlNode {
-  const stop = (pos: number, color: string) => el("a:gs", { pos }, colorNode(color, opacity));
   const direction = (style.gradient_direction ?? "").toLowerCase();
   return el(
-    "a:gradFill", { rotWithShape: 1 }, el("a:gsLst", {}, stop(0, style.fill!), stop(100000, style.gradient_color!)),
+    "a:gradFill", { rotWithShape: 1 }, stopsNode([0, style.fill!, opacity], [1, style.gradient_color!, opacity]),
     direction === "radial"
       ? el("a:path", { path: "circle" }, el("a:fillToRect", { l: 50000, t: 50000, r: 50000, b: 50000 }))
       : el("a:lin", { ang: (lookup(GRADIENT_ANGLES, direction) ?? 90) * 60000, scaled: 0 }),
