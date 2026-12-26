@@ -74,7 +74,7 @@ In Python, this is `ConversionConfig(image_dir="./images")`.
 
 ## 🌐 JavaScript
 
-Download `drawio2pptx.min.js` from the [latest release](https://github.com/mashu3/drawio2pptx/releases/latest). It is one file without dependencies.
+Download `drawio2pptx.min.js` from the [latest release](https://github.com/mashu3/drawio2pptx/releases/latest). It is one file without dependencies. It is not on npm: the npm package `drawio2pptx` is a different project by someone else.
 
 ```html
 <script src="drawio2pptx.min.js"></script>
