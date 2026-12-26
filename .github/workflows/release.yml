@@ -1,4 +1,4 @@
-# When a version tag such as v0.1.0 is pushed: publishes to PyPI, adds the JavaScript version to the
+# When a version tag such as v0.1.0 is pushed: publishes to PyPI and npm, adds the JavaScript version to the
 # GitHub release and updates the live demo.
 # PyPI trusts this file and the "pypi" environment (Trusted Publisher), so there is no token to store.
 name: Release
@@ -29,6 +29,11 @@ jobs:
           version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
             echo "::error::The tag is $GITHUB_REF_NAME, but pyproject.toml has version $version"
+            exit 1
+          fi
+          script=$(python -c "import json; print(json.load(open('js/package.json'))['version'])")
+          if [ "$script" != "$version" ]; then
+            echo "::error::js/package.json has version $script, but pyproject.toml has version $version"
             exit 1
           fi
       - run: python -m pip install build twine
@@ -86,6 +91,28 @@ jobs:
           gh release upload "$GITHUB_REF_NAME" js/dist/drawio2pptx.min.js --clobber
         env:
           GH_TOKEN: ${{ github.token }}
+
+  npm:
+    name: Publish to npm
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+        working-directory: js
+      - run: npm run build
+        working-directory: js
+      # npm trusts this file (Trusted Publisher), so there is no token to store
+      - run: npm publish
+        working-directory: js
 
   pages:
     name: Live demo

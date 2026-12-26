@@ -1,9 +1,11 @@
 # drawio2pptx for browsers
 
-A port of the converter to TypeScript. It runs in the browser: diagrams are not uploaded, and only stencils, scripts for shapes and images that a diagram refers to are downloaded. `npm run build` bundles it into one file without dependencies, `dist/drawio2pptx.min.js`. Each [release](https://github.com/mashu3/drawio2pptx/releases) has this file, too. It is not on npm: the npm package `drawio2pptx` is a different project by someone else.
+A port of the converter to TypeScript. It runs in the browser: diagrams are not uploaded, and only stencils, scripts for shapes and images that a diagram refers to are downloaded. `npm run build` bundles it into one file without dependencies, `dist/drawio2pptx.min.js`. Each [release](https://github.com/mashu3/drawio2pptx/releases) has this file, too.
+
+The npm package `@mashu3/drawio2pptx` contains this file as well, so web pages can load it from a CDN. It only works in browsers, not in Node.js. For the command line, use the [Python version](https://pypi.org/project/drawio2pptx/). The npm package `drawio2pptx` (without `@mashu3/`) is a different project by someone else.
 
 ```html
-<script src="drawio2pptx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mashu3/drawio2pptx@0.1"></script>
 <script>
   async function convertFile(file) {
     const { pptx, warnings } = await drawio2pptx.convert(file);
