@@ -36,6 +36,16 @@ python -m tests.spec_tools
 
 Then make the [JavaScript version](../js/README.md) pass them. Look at the changes before you commit them, and link new cases in [FEATURES.md](../FEATURES.md).
 
+## Comparing with draw.io
+
+The tests above do not know what draw.io draws. This command compares pictures of the cases by draw.io and by PowerPoint. It needs a Mac with PowerPoint, Chrome, Node.js and `pdftoppm`, and `pip install -e ".[visual]"`:
+
+```bash
+python -m tests.visual
+```
+
+It writes a page with the pictures side by side, on which the differences are marked. The number of a case is the count of pixels that differ by more than 3 px or in their color. Cases that got worse since [scores.json](../tests/visual/scores.json) come first, and `--accept` remembers new results. Some differences are intended, such as pictures that cannot be loaded.
+
 ## Shapes that draw.io draws in code
 
 [shapes.json](../drawio2pptx/stencil/shapes.json) (general shapes, Arrows and Basic) and [libraries.json](../drawio2pptx/stencil/libraries.json) (other libraries) describe them for all versions. Their keys are the names of the shapes in lower case. An entry that is only a text is another name for the shape of that name.

@@ -38,6 +38,11 @@ dev = [
     "coverage>=7.0.0",
     "jsonschema>=4.18.0",
 ]
+visual = [
+    "numpy",
+    "scipy",
+    "pillow",
+]
 
 [project.scripts]
 drawio2pptx = "drawio2pptx.main:main"

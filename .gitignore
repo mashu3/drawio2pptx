@@ -27,3 +27,6 @@ dist/
 build/
 node_modules/
 *.egg-info/
+
+# Pictures of the visual comparison
+tests/visual/results/
