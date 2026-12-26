@@ -2977,12 +2977,12 @@
         <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
         <a:lstStyle/>
         <a:p>
-          <a:pPr algn="ctr" marL="342900" indent="-171450">
+          <a:pPr algn="ctr" marL="381000" indent="-171450">
             <a:lnSpc>
               <a:spcPct val="100000"/>
             </a:lnSpc>
             <a:spcBef>
-              <a:spcPts val="0"/>
+              <a:spcPts val="900"/>
             </a:spcBef>
             <a:spcAft>
               <a:spcPts val="900"/>
@@ -3059,7 +3059,7 @@
           </mc:AlternateContent>
         </a:p>
         <a:p>
-          <a:pPr algn="ctr" marL="342900" indent="-171450">
+          <a:pPr algn="ctr" marL="381000" indent="-171450">
             <a:lnSpc>
               <a:spcPct val="100000"/>
             </a:lnSpc>
@@ -3067,7 +3067,7 @@
               <a:spcPts val="0"/>
             </a:spcBef>
             <a:spcAft>
-              <a:spcPts val="0"/>
+              <a:spcPts val="900"/>
             </a:spcAft>
             <a:buFont typeface="Arial"/>
             <a:buChar char="•"/>
@@ -3360,15 +3360,15 @@
         <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
         <a:lstStyle/>
         <a:p>
-          <a:pPr algn="ctr" marL="342900" indent="-171450">
+          <a:pPr algn="ctr" marL="381000" indent="-171450">
             <a:lnSpc>
               <a:spcPct val="100000"/>
             </a:lnSpc>
             <a:spcBef>
-              <a:spcPts val="0"/>
+              <a:spcPts val="900"/>
             </a:spcBef>
             <a:spcAft>
-              <a:spcPts val="0"/>
+              <a:spcPts val="900"/>
             </a:spcAft>
             <a:buFont typeface="Arial"/>
             <a:buChar char="•"/>
@@ -3451,12 +3451,12 @@
         <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="19050"/>
         <a:lstStyle/>
         <a:p>
-          <a:pPr algn="r" marL="342900" indent="-171450">
+          <a:pPr algn="r" marL="381000" indent="-171450">
             <a:lnSpc>
               <a:spcPct val="100000"/>
             </a:lnSpc>
             <a:spcBef>
-              <a:spcPts val="0"/>
+              <a:spcPts val="900"/>
             </a:spcBef>
             <a:spcAft>
               <a:spcPts val="900"/>
@@ -3483,7 +3483,7 @@
               <a:spcPts val="0"/>
             </a:spcBef>
             <a:spcAft>
-              <a:spcPts val="0"/>
+              <a:spcPts val="900"/>
             </a:spcAft>
           </a:pPr>
           <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
@@ -3564,12 +3564,12 @@
         <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="19050" bIns="19050" rIns="0"/>
         <a:lstStyle/>
         <a:p>
-          <a:pPr algn="l" marL="342900" indent="-171450">
+          <a:pPr algn="l" marL="381000" indent="-171450">
             <a:lnSpc>
               <a:spcPct val="100000"/>
             </a:lnSpc>
             <a:spcBef>
-              <a:spcPts val="0"/>
+              <a:spcPts val="900"/>
             </a:spcBef>
             <a:spcAft>
               <a:spcPts val="900"/>
@@ -3588,7 +3588,7 @@
           </a:r>
         </a:p>
         <a:p>
-          <a:pPr algn="l" marL="342900">
+          <a:pPr algn="l" marL="381000">
             <a:lnSpc>
               <a:spcPct val="100000"/>
             </a:lnSpc>
@@ -3596,7 +3596,7 @@
               <a:spcPts val="0"/>
             </a:spcBef>
             <a:spcAft>
-              <a:spcPts val="0"/>
+              <a:spcPts val="900"/>
             </a:spcAft>
           </a:pPr>
           <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
@@ -4757,7 +4757,7 @@
         </a:fontRef>
       </p:style>
       <p:txBody>
-        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="0" bIns="133350" rIns="0"/>
         <a:lstStyle/>
         <a:p>
           <a:pPr algn="ctr">
@@ -4870,10 +4870,10 @@
               <a:spcPct val="100000"/>
             </a:lnSpc>
             <a:spcBef>
-              <a:spcPts val="0"/>
+              <a:spcPts val="900"/>
             </a:spcBef>
             <a:spcAft>
-              <a:spcPts val="0"/>
+              <a:spcPts val="900"/>
             </a:spcAft>
           </a:pPr>
           <a:r>

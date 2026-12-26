@@ -24,7 +24,7 @@ const DEFAULT_FONT_SIZE = 12;
 /** Size of images that do not tell their size (px). */
 const UNKNOWN_SIZE = 100;
 /** Indent (px) of each level of a list. */
-const LIST_INDENT = 36;
+const LIST_INDENT = 40;
 
 /** Create an image of the given size. What is null comes from the image itself. */
 export function readImage(

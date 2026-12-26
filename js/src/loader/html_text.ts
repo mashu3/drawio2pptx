@@ -18,6 +18,11 @@ export const BLOCK_TAGS = new Set([
 /** Heading sizes relative to the label font size (HTML defaults). */
 const HEADING_SCALE: Record<string, number> = { h1: 2.0, h2: 1.5, h3: 1.17, h4: 1.0, h5: 0.83, h6: 0.67 };
 
+/** Margins above and below blocks in browsers, relative to the font size. */
+const MARGINS: Record<string, number> = {
+  p: 1, h1: 0.67, h2: 0.83, h3: 1, h4: 1.33, h5: 1.67, h6: 2.33, ul: 1, ol: 1, dl: 1, blockquote: 1, pre: 1,
+};
+
 /** Position of superscript and subscript in percent of the font size (PowerPoint defaults). */
 const BASELINES: Record<string, number> = { sup: 30, sub: -25 };
 
@@ -74,6 +79,13 @@ export function getMargin(css: Css, side: "top" | "right" | "bottom" | "left", f
   // Browsers use the opposite side, or the first one, for what is left out
   const value = values[index] ?? values[index - 2] ?? values[0];
   return parseLength(css[`margin-${side}`], fontSize) ?? parseLength(value, fontSize);
+}
+
+/** The margin above or below a block, which some of them have without CSS (px). */
+export function getBlockMargin(
+  tag: string, css: Css, side: "top" | "right" | "bottom" | "left", fontSize: number,
+): number {
+  return getMargin(css, side, fontSize) ?? (lookup(MARGINS, tag) ?? 0) * fontSize;
 }
 
 /** The CSS line height, relative to the one that draw.io uses. */
@@ -144,7 +156,7 @@ export class ParagraphBuilder {
     if (css.display === "block") this.endLine();
   }
 
-  private endLine(keepEmpty = false, spaceAfter: number | null = null): void {
+  private endLine(keepEmpty = false): void {
     const last = this.runs[this.runs.length - 1];
     if (last) last.text = last.text.replace(/ +$/, "");
     const runs = this.runs.filter((run) => run.text);
@@ -153,7 +165,7 @@ export class ParagraphBuilder {
     const paragraph = create(TextParagraph, {
       ...this.block,
       runs: runs.length ? runs : [create(TextRun, { ...this.base, text: "" })],
-      space_after_pt: spaceAfter, list_level: this.lists.length,
+      list_level: this.lists.length,
     });
     if (this.bullet) {
       paragraph.bullet_style = this.bullet.style;
@@ -247,10 +259,6 @@ export class ParagraphBuilder {
   walk(element: Element, parent: TextRun): void {
     const tag = element.localName;
     const [style, css, fontSize] = this.readStyle(element, parent);
-    // Browsers leave a margin below headings
-    const isHeading = lookup(HEADING_SCALE, tag) !== undefined;
-    const spaceAfter = isHeading ? Math.max(3, (style.font_size || DEFAULT_FONT_SIZE) * 0.6) : null;
-
     if (tag === "img") {
       this.addImage(element, css, style, fontSize);
       return;
@@ -261,10 +269,13 @@ export class ParagraphBuilder {
 
     const isList = tag === "ul" || tag === "ol";
     const list = this.lists[this.lists.length - 1];
+    // Lists in lists have no margins
+    const [above, below] = (["top", "bottom"] as const).map((side) =>
+      isList && list ? 0 : getBlockMargin(tag, css, side, fontSize) * 0.75);
     if (BLOCK_TAGS.has(tag)) {
       this.endLine();
       this.block = this.readBlock(element, css, fontSize);
-      this.spaceBefore = Math.max(this.spaceBefore, (getMargin(css, "top", fontSize) ?? 0) * 0.75);
+      this.spaceBefore = Math.max(this.spaceBefore, above);
     }
     if (tag === "hr") {
       const run = create(TextRun, { ...this.base, text: "", font_color: RULE_COLOR });
@@ -287,10 +298,9 @@ export class ParagraphBuilder {
       }
     }
     if (BLOCK_TAGS.has(tag)) {
-      this.endLine(false, spaceAfter);
-      const margin = getMargin(css, "bottom", fontSize);
+      this.endLine();
       const last = this.paragraphs[this.paragraphs.length - 1];
-      if (margin && last) last.space_after_pt = Math.max(last.space_after_pt ?? 0, margin * 0.75);
+      if (below && last) last.space_after_pt = Math.max(last.space_after_pt ?? 0, below);
     }
     if (isList) {
       this.lists.pop();

@@ -196,10 +196,29 @@ def shrink_to_text(label: Label, align: str, size: Tuple[float, float]) -> Label
     ))
 
 
+def _keep_margins(label: Label) -> None:
+    """PowerPoint ignores the margins above the first line and below the last one, so add them to the insets."""
+    if not label.paragraphs or label.direction.startswith("vertical"):
+        return
+    above, below = label.paragraphs[0].space_before_pt / 0.75, (label.paragraphs[-1].space_after_pt or 0.0) / 0.75
+    if label.vertical_align == "middle":
+        above, below = max(above - below, 0.0), max(below - above, 0.0)  # Which leaves the text at the same place
+    elif label.vertical_align == "top":
+        below = 0.0
+    else:
+        above = 0.0
+    top, left, bottom, right = label.insets
+    if label.vertical:
+        label.insets = (top, left + above, bottom, right + below)
+    else:
+        label.insets = (top + above, left, bottom + below, right)
+
+
 def fit_label(label: Label, style: Mapping[str, str]) -> Label:
     """Adjust a label whose format is complete to how PowerPoint aligns text."""
+    _keep_margins(label)
     if label.vertical or style.get("overflow") in ("fill", "width"):
-        return label
+        return place_images(label)
     align = style.get("align", "").lower()
     align = align if align in ("left", "right") else "center"
     if label.direction.startswith("vertical"):

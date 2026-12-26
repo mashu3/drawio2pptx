@@ -10,7 +10,7 @@ import { create, Label, TextParagraph, type Insets, type TextRun } from "../mode
 import { parseNumber } from "../numbers";
 import { parseColor } from "./color";
 import {
-  ALIGNMENTS, BLOCK_TAGS, getLineSpacing, getMargin, ParagraphBuilder, parseCss, parseLength, type Css,
+  ALIGNMENTS, BLOCK_TAGS, getBlockMargin, getLineSpacing, getMargin, ParagraphBuilder, parseCss, parseLength, type Css,
 } from "./html_text";
 import { longestWord, measureText } from "./label_images";
 
@@ -503,7 +503,10 @@ class Reader {
     const [inner, css, fontSize] = this.enter(element, outer);
     const [padding, borders] = [this.order(readPadding(css, fontSize)), this.order(readBorders(css, fontSize))];
     const fill = BLOCK_TAGS.has(tag) ? readFill(element, css) : null;
-    const margins = this.order(SIDES.map((side) => Math.max(getMargin(css, side, fontSize) ?? 0, 0)) as Sides);
+    const margins = this.order(SIDES.map((side) => Math.max(
+      side === "left" || side === "right" ? getMargin(css, side, fontSize) ?? 0
+        : getBlockMargin(element.localName, css, side, fontSize), 0,
+    )) as Sides);
     const hasBox = fill !== null || padding.some(Boolean) || borders.some(Boolean) || margins[1] > 0;
     if (!isContainer && ((tag !== "div" && tag !== "p") || !hasBox)) return null;
     const height = this.readSize(element, css, this.height, fontSize);

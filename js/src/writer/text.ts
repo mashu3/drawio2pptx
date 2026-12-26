@@ -16,8 +16,9 @@ const DEFAULT_FONT_SIZE = 12;
 const ALIGN = { left: "l", center: "ctr", right: "r", justify: "just" };
 export const ANCHOR = { top: "t", middle: "ctr", bottom: "b" };
 
-/** Indent (px) of each level of a list is twice this, which is close to the 40px of browsers. */
-const LIST_INDENT = 18;
+/** Indent (px) of each level of a list, and of its bullets from the text. */
+const LIST_INDENT = 40;
+const BULLET_INDENT = 18;
 
 const BULLETS: Record<string, string> = { bullet: "•", circle: "○", square: "▪" };
 const NUMBERS: Record<string, string> = {
@@ -93,7 +94,7 @@ function strikeTab(run: TextRun): TextRun {
 
 /** How far (px) a paragraph is indented. */
 function getMargin(data: TextParagraph): number {
-  return data.indent + 2 * LIST_INDENT * data.list_level;
+  return data.indent + LIST_INDENT * data.list_level;
 }
 
 /** The format of a paragraph. Lines of lists are indented and have a bullet or number. */
@@ -110,7 +111,7 @@ function writeFormat(data: TextParagraph, margin: number, start: number, label: 
   return el(
     "a:pPr",
     {
-      algn: ALIGN[data.align], marL: pxToEmu(margin) || null, indent: bullet && -pxToEmu(LIST_INDENT),
+      algn: ALIGN[data.align], marL: pxToEmu(margin) || null, indent: bullet && -pxToEmu(BULLET_INDENT),
       rtl: label.direction === "rtl" ? 1 : null,
     },
     data.line_height

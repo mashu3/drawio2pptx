@@ -714,9 +714,9 @@
                   ]
                 }
               ],
-              "x": 33.32,
-              "y": 35.4,
-              "w": 58.016,
+              "x": 31.32,
+              "y": 23.4,
+              "w": 62.016,
               "h": 16.4,
               "inside": false,
               "insets": [1.0, 1.0, 1.0, 1.0],
@@ -724,8 +724,8 @@
             },
             {
               "paragraphs": [{"runs": [{"text": "`a/b`", "font_family": "Helvetica"}]}],
-              "x": 93.336,
-              "y": 35.4,
+              "x": 95.336,
+              "y": 23.4,
               "w": 33.344,
               "h": 16.4,
               "inside": false,
@@ -734,20 +734,26 @@
             },
             {
               "paragraphs": [
-                {"runs": [{"text": "one", "font_family": "Helvetica"}], "bullet_style": "bullet", "list_level": 1},
+                {
+                  "runs": [{"text": "one", "font_family": "Helvetica"}],
+                  "bullet_style": "bullet",
+                  "list_level": 1,
+                  "space_before_pt": 9.0
+                },
                 {
                   "runs": [{"text": "two", "font_family": "Helvetica"}],
                   "bullet_style": "bullet",
                   "bullet_number": 2,
-                  "list_level": 1
+                  "list_level": 1,
+                  "space_after_pt": 9.0
                 }
               ],
-              "x": 33.32,
-              "y": 53.8,
-              "w": 58.016,
-              "h": 30.8,
+              "x": 31.32,
+              "y": 41.8,
+              "w": 62.016,
+              "h": 54.8,
               "inside": false,
-              "insets": [1.0, 1.0, 1.0, 1.0],
+              "insets": [13.0, 1.0, 13.0, 1.0],
               "word_wrap": false,
               "fill": "EEEEEE"
             },
@@ -760,10 +766,10 @@
                 },
                 {"runs": [{"text": "below", "font_family": "Helvetica"}]}
               ],
-              "x": 93.336,
-              "y": 53.8,
+              "x": 95.336,
+              "y": 41.8,
               "w": 33.344,
-              "h": 30.8,
+              "h": 54.8,
               "inside": false,
               "insets": [1.0, 1.0, 1.0, 1.0],
               "word_wrap": false,

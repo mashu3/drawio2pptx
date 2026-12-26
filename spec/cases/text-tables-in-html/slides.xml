@@ -3459,8 +3459,8 @@
         </p:nvSpPr>
         <p:spPr>
           <a:xfrm>
-            <a:off x="6222873" y="4909185"/>
-            <a:ext cx="552602" cy="156210"/>
+            <a:off x="6203823" y="4794885"/>
+            <a:ext cx="590702" cy="156210"/>
           </a:xfrm>
           <a:prstGeom prst="rect">
             <a:avLst/>
@@ -3514,7 +3514,7 @@
         </p:nvSpPr>
         <p:spPr>
           <a:xfrm>
-            <a:off x="6794525" y="4909185"/>
+            <a:off x="6813575" y="4794885"/>
             <a:ext cx="317601" cy="156210"/>
           </a:xfrm>
           <a:prstGeom prst="rect">
@@ -3560,8 +3560,8 @@
         </p:nvSpPr>
         <p:spPr>
           <a:xfrm>
-            <a:off x="6222873" y="5084445"/>
-            <a:ext cx="552602" cy="293370"/>
+            <a:off x="6203823" y="4970145"/>
+            <a:ext cx="590702" cy="521970"/>
           </a:xfrm>
           <a:prstGeom prst="rect">
             <a:avLst/>
@@ -3574,15 +3574,15 @@
           </a:ln>
         </p:spPr>
         <p:txBody>
-          <a:bodyPr wrap="none" tIns="9525" lIns="9525" bIns="9525" rIns="9525" anchor="ctr"/>
+          <a:bodyPr wrap="none" tIns="123825" lIns="9525" bIns="123825" rIns="9525" anchor="ctr"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr" marL="342900" indent="-171450">
+            <a:pPr algn="ctr" marL="381000" indent="-171450">
               <a:lnSpc>
                 <a:spcPct val="100000"/>
               </a:lnSpc>
               <a:spcBef>
-                <a:spcPts val="0"/>
+                <a:spcPts val="900"/>
               </a:spcBef>
               <a:spcAft>
                 <a:spcPts val="0"/>
@@ -3601,7 +3601,7 @@
             </a:r>
           </a:p>
           <a:p>
-            <a:pPr algn="ctr" marL="342900" indent="-171450">
+            <a:pPr algn="ctr" marL="381000" indent="-171450">
               <a:lnSpc>
                 <a:spcPct val="100000"/>
               </a:lnSpc>
@@ -3609,7 +3609,7 @@
                 <a:spcPts val="0"/>
               </a:spcBef>
               <a:spcAft>
-                <a:spcPts val="0"/>
+                <a:spcPts val="900"/>
               </a:spcAft>
               <a:buFont typeface="Arial"/>
               <a:buChar char="•"/>
@@ -3634,8 +3634,8 @@
         </p:nvSpPr>
         <p:spPr>
           <a:xfrm>
-            <a:off x="6794525" y="5084445"/>
-            <a:ext cx="317601" cy="293370"/>
+            <a:off x="6813575" y="4970145"/>
+            <a:ext cx="317601" cy="521970"/>
           </a:xfrm>
           <a:prstGeom prst="rect">
             <a:avLst/>

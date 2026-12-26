@@ -24,6 +24,12 @@ BLOCK_TAGS = {
 # Heading sizes relative to the label font size (HTML defaults).
 _HEADING_SCALE = {"h1": 2.00, "h2": 1.50, "h3": 1.17, "h4": 1.00, "h5": 0.83, "h6": 0.67}
 
+# Margins above and below blocks in browsers, relative to the font size
+_MARGINS = {
+    "p": 1.0, "h1": 0.67, "h2": 0.83, "h3": 1.0, "h4": 1.33, "h5": 1.67, "h6": 2.33, "ul": 1.0, "ol": 1.0, "dl": 1.0,
+    "blockquote": 1.0, "pre": 1.0,
+}
+
 # Position of superscript and subscript in percent of the font size (PowerPoint defaults).
 _BASELINES = {"sup": 30, "sub": -25}
 
@@ -73,6 +79,12 @@ def get_margin(css: Dict[str, str], side: str, font_size: float) -> Optional[flo
         values = values[index] if index < len(values) else values[index - 2 if index - 2 in range(len(values)) else 0]
     own = parse_length(css.get(f"margin-{side}"), font_size)
     return own if own is not None else parse_length(values or None, font_size)
+
+
+def get_block_margin(tag: str, css: Dict[str, str], side: str, font_size: float) -> float:
+    """The margin above or below a block, which some of them have without CSS (px)."""
+    margin = get_margin(css, side, font_size)
+    return _MARGINS.get(tag, 0.0) * font_size if margin is None else margin
 
 
 def get_line_spacing(text: Optional[str], font_size: float) -> Optional[float]:
@@ -131,7 +143,7 @@ class ParagraphBuilder:
         if display == "block":
             self.end_line()
 
-    def end_line(self, keep_empty: bool = False, space_after_pt: Optional[float] = None) -> None:
+    def end_line(self, keep_empty: bool = False) -> None:
         if self._runs:
             self._runs[-1].text = self._runs[-1].text.rstrip(" ")
         runs = [run for run in self._runs if run.text]
@@ -140,7 +152,6 @@ class ParagraphBuilder:
             paragraph = replace(
                 self._block,
                 runs=runs or [replace(self.base, text="")],
-                space_after_pt=space_after_pt,
                 list_level=len(self._lists),
             )
             if self._bullet:
@@ -217,18 +228,21 @@ class ParagraphBuilder:
         """Add the content of an element, which inherits the style of its parent."""
         tag = elem.tag
         style, css, font_size = self.read_style(elem, parent)
-        # Browsers leave a margin below headings
-        space_after = max(3.0, (style.font_size or _DEFAULT_FONT_SIZE) * 0.60) if tag in _HEADING_SCALE else None
         if tag == "img":
             self.add_image(elem, css, style, font_size)
             return
 
         outer = self._block, self._case
         self._case = css.get("text-transform", self._case)
+        # Lists in lists have no margins
+        margins = [
+            0.0 if tag in ("ul", "ol") and self._lists else get_block_margin(tag, css, side, font_size) * 0.75
+            for side in ("top", "bottom")
+        ]
         if tag in BLOCK_TAGS:
             self.end_line()
             self._block = self._read_block(elem, css, font_size)
-            self._space_before = max(self._space_before, (get_margin(css, "top", font_size) or 0.0) * 0.75)
+            self._space_before = max(self._space_before, margins[0])
         if tag == "hr":
             run = replace(self.base, text="", font_color=_RULE_COLOR)
             self._append(replace(self._block, runs=[run], align="left", rule=True))
@@ -248,10 +262,9 @@ class ParagraphBuilder:
                     self.add_text(" ", style)
             self.add_text(child.tail, style)
         if tag in BLOCK_TAGS:
-            self.end_line(space_after_pt=space_after)
-            margin = get_margin(css, "bottom", font_size)
-            if margin and self.paragraphs:
-                self.paragraphs[-1].space_after_pt = max(self.paragraphs[-1].space_after_pt or 0.0, margin * 0.75)
+            self.end_line()
+            if margins[1] and self.paragraphs:
+                self.paragraphs[-1].space_after_pt = max(self.paragraphs[-1].space_after_pt or 0.0, margins[1])
         if tag in ("ul", "ol"):
             self._lists.pop()
             self._bullet = None

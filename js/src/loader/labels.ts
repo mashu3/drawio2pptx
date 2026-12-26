@@ -189,9 +189,23 @@ export function shrinkToText(label: Label, align: string, [textW, h]: [w: number
   }));
 }
 
+/** PowerPoint ignores the margins above the first line and below the last one, so add them to the insets. */
+function keepMargins(label: Label): void {
+  const { paragraphs, vertical_align: align, insets: [top, left, bottom, right] } = label;
+  if (!paragraphs.length || label.direction.startsWith("vertical")) return;
+  let above = paragraphs[0].space_before_pt / 0.75;
+  let below = (paragraphs[paragraphs.length - 1].space_after_pt ?? 0) / 0.75;
+  // In the middle, only the difference moves the text
+  if (align === "middle") [above, below] = [Math.max(above - below, 0), Math.max(below - above, 0)];
+  else if (align === "top") below = 0;
+  else above = 0;
+  label.insets = label.vertical ? [top, left + above, bottom, right + below] : [top + above, left, bottom + below, right];
+}
+
 /** Adjust a label whose format is complete to how PowerPoint aligns text. */
 export function fitLabel(label: Label, style: StyleValues): Label {
-  if (label.vertical || style.overflow === "fill" || style.overflow === "width") return label;
+  keepMargins(label);
+  if (label.vertical || style.overflow === "fill" || style.overflow === "width") return placeImages(label);
   const given = (style.align ?? "").toLowerCase();
   const align = given === "left" || given === "right" ? given : "center";
   if (label.direction.startsWith("vertical")) {

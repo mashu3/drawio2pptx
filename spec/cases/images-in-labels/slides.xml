@@ -1361,12 +1361,12 @@
           <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" tIns="19050" lIns="19050" bIns="19050" rIns="0"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="l" marL="342900" indent="-171450">
+            <a:pPr algn="l" marL="381000" indent="-171450">
               <a:lnSpc>
                 <a:spcPct val="100000"/>
               </a:lnSpc>
               <a:spcBef>
-                <a:spcPts val="0"/>
+                <a:spcPts val="900"/>
               </a:spcBef>
               <a:spcAft>
                 <a:spcPts val="0"/>
@@ -1385,7 +1385,7 @@
             </a:r>
           </a:p>
           <a:p>
-            <a:pPr algn="l" marL="342900" indent="-171450">
+            <a:pPr algn="l" marL="381000" indent="-171450">
               <a:lnSpc>
                 <a:spcPct val="100000"/>
               </a:lnSpc>
@@ -1393,7 +1393,7 @@
                 <a:spcPts val="0"/>
               </a:spcBef>
               <a:spcAft>
-                <a:spcPts val="0"/>
+                <a:spcPts val="900"/>
               </a:spcAft>
               <a:buFont typeface="Arial"/>
               <a:buChar char="•"/>
@@ -1435,7 +1435,7 @@
         </p:blipFill>
         <p:spPr>
           <a:xfrm>
-            <a:off x="6648450" y="2120265"/>
+            <a:off x="6686550" y="2120265"/>
             <a:ext cx="152400" cy="152400"/>
           </a:xfrm>
           <a:prstGeom prst="rect">
@@ -2043,10 +2043,10 @@
       </p:nvGrpSpPr>
       <p:grpSpPr>
         <a:xfrm>
-          <a:off x="4762500" y="3007614"/>
-          <a:ext cx="1238250" cy="1088136"/>
-          <a:chOff x="4762500" y="3007614"/>
-          <a:chExt cx="1238250" cy="1088136"/>
+          <a:off x="4762500" y="2927375"/>
+          <a:ext cx="1238250" cy="1212799"/>
+          <a:chOff x="4762500" y="2927375"/>
+          <a:chExt cx="1238250" cy="1212799"/>
         </a:xfrm>
       </p:grpSpPr>
       <p:sp>
@@ -2096,10 +2096,10 @@
                 <a:spcPts val="3179"/>
               </a:lnSpc>
               <a:spcBef>
-                <a:spcPts val="0"/>
+                <a:spcPts val="900"/>
               </a:spcBef>
               <a:spcAft>
-                <a:spcPts val="0"/>
+                <a:spcPts val="900"/>
               </a:spcAft>
             </a:pPr>
             <a:r>
@@ -2118,10 +2118,10 @@
                 <a:spcPct val="100000"/>
               </a:lnSpc>
               <a:spcBef>
-                <a:spcPts val="0"/>
+                <a:spcPts val="153"/>
               </a:spcBef>
               <a:spcAft>
-                <a:spcPts val="842"/>
+                <a:spcPts val="1053"/>
               </a:spcAft>
             </a:pPr>
             <a:r>
@@ -2143,7 +2143,7 @@
                 <a:spcPts val="0"/>
               </a:spcBef>
               <a:spcAft>
-                <a:spcPts val="0"/>
+                <a:spcPts val="900"/>
               </a:spcAft>
             </a:pPr>
             <a:r>
@@ -2192,7 +2192,7 @@
         </p:blipFill>
         <p:spPr>
           <a:xfrm>
-            <a:off x="5191125" y="3007614"/>
+            <a:off x="5191125" y="2927375"/>
             <a:ext cx="381000" cy="381000"/>
           </a:xfrm>
           <a:prstGeom prst="rect">
@@ -2219,7 +2219,7 @@
         </p:blipFill>
         <p:spPr>
           <a:xfrm>
-            <a:off x="5349925" y="3678936"/>
+            <a:off x="5349925" y="3759174"/>
             <a:ext cx="190500" cy="381000"/>
           </a:xfrm>
           <a:prstGeom prst="rect">

@@ -12,7 +12,9 @@ from lxml import html as lxml_html
 
 from ..model.intermediate import Label, TextParagraph, TextRun
 from .color import ColorParser
-from .html_text import ALIGNMENTS, BLOCK_TAGS, ParagraphBuilder, get_line_spacing, get_margin, parse_css, parse_length
+from .html_text import (
+    ALIGNMENTS, BLOCK_TAGS, ParagraphBuilder, get_block_margin, get_line_spacing, get_margin, parse_css, parse_length,
+)
 from .label_images import longest_word, measure_text
 
 # What browsers use if a table does not say anything else (px)
@@ -481,7 +483,10 @@ class _Reader:
         padding = self._order(_read_padding(css, font_size))
         borders = self._order(_read_borders(css, font_size))
         fill = _read_fill(elem, css) if elem.tag in BLOCK_TAGS else None
-        margins: Sides = self._order([max(get_margin(css, name, font_size) or 0.0, 0.0) for name in _NAMES])
+        margins: Sides = self._order([
+            max(get_margin(css, name, font_size) or 0.0, 0.0) if name in ("left", "right")
+            else max(get_block_margin(elem.tag, css, name, font_size), 0.0) for name in _NAMES
+        ])
         has_box = bool(fill) or any(padding) or any(borders) or margins[1] > 0
         if not is_container and (elem.tag not in ("div", "p") or not has_box):
             return None

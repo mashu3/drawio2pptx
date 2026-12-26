@@ -32,6 +32,7 @@
             ],
             "w": 190.0,
             "h": 130.0,
+            "insets": [4.0, 0.0, 0.0, 0.0],
             "vertical_align": "top"
           }
         },
@@ -136,21 +137,23 @@
             "paragraphs": [
               {
                 "runs": [{"text": "One", "font_family": "Helvetica", "font_size": 24.0, "bold": true}],
-                "space_after_pt": 14.4
+                "space_after_pt": 12.06,
+                "space_before_pt": 12.06
               },
               {
                 "runs": [{"text": "Two", "font_family": "Helvetica", "font_size": 18.0, "bold": true}],
-                "space_after_pt": 10.8
+                "space_after_pt": 11.205
               },
               {
                 "runs": [{"text": "Three", "font_family": "Helvetica", "font_size": 20.0, "bold": true}],
-                "space_after_pt": 12.0
+                "space_after_pt": 15.0,
+                "space_before_pt": 3.795
               },
               {"runs": [{"text": "text", "font_family": "Helvetica"}]}
             ],
             "w": 190.0,
             "h": 130.0,
-            "insets": [2.0, 0.0, 2.0, 0.0],
+            "insets": [18.08, 0.0, 2.0, 0.0],
             "word_wrap": false
           }
         },
@@ -169,7 +172,8 @@
                 "align": "left",
                 "bullet_style": "number",
                 "bullet_number": 3,
-                "list_level": 1
+                "list_level": 1,
+                "space_before_pt": 9.0
               },
               {
                 "runs": [{"text": "four", "font_family": "Helvetica"}],
@@ -183,7 +187,8 @@
                 "align": "left",
                 "bullet_style": "number",
                 "bullet_number": 9,
-                "list_level": 1
+                "list_level": 1,
+                "space_after_pt": 9.0
               }
             ],
             "w": 190.0,
@@ -206,7 +211,8 @@
                 "runs": [{"text": "a", "font_family": "Helvetica"}],
                 "align": "left",
                 "bullet_style": "lower-alpha",
-                "list_level": 1
+                "list_level": 1,
+                "space_before_pt": 9.0
               },
               {
                 "runs": [{"text": "b", "font_family": "Helvetica"}],
@@ -226,13 +232,15 @@
                 "align": "left",
                 "bullet_style": "lower-roman",
                 "bullet_number": 2,
-                "list_level": 2
+                "list_level": 2,
+                "space_after_pt": 9.0
               },
               {
                 "runs": [{"text": "I", "font_family": "Helvetica"}],
                 "align": "left",
                 "bullet_style": "upper-roman",
-                "list_level": 1
+                "list_level": 1,
+                "space_after_pt": 9.0
               }
             ],
             "w": 190.0,
@@ -255,7 +263,8 @@
                 "runs": [{"text": "disc", "font_family": "Helvetica"}],
                 "align": "left",
                 "bullet_style": "bullet",
-                "list_level": 1
+                "list_level": 1,
+                "space_before_pt": 9.0
               },
               {
                 "runs": [{"text": "circle", "font_family": "Helvetica"}],
@@ -273,7 +282,8 @@
                 "runs": [{"text": "none", "font_family": "Helvetica"}],
                 "align": "left",
                 "bullet_number": 2,
-                "list_level": 1
+                "list_level": 1,
+                "space_after_pt": 9.0
               }
             ],
             "w": 190.0,

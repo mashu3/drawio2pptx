@@ -410,7 +410,8 @@
                 "runs": [{"text": "one", "font_family": "Helvetica"}],
                 "align": "left",
                 "bullet_style": "bullet",
-                "list_level": 1
+                "list_level": 1,
+                "space_before_pt": 9.0
               },
               {
                 "runs": [
@@ -421,7 +422,7 @@
                     "letter_spacing": 11.552,
                     "image": {
                       "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAzMCI+PGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTQiIGZpbGw9IiM0NDg4Y2MiLz48L3N2Zz4=",
-                      "x": 38.0,
+                      "x": 42.0,
                       "y": 52.6,
                       "w": 16.0,
                       "h": 16.0,
@@ -434,7 +435,8 @@
                 "align": "left",
                 "bullet_style": "bullet",
                 "bullet_number": 2,
-                "list_level": 1
+                "list_level": 1,
+                "space_after_pt": 9.0
               }
             ],
             "w": 130.0,
@@ -616,7 +618,7 @@
                     "image": {
                       "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAIAAAADnC86AAAAyElEQVR4nMXYwRHDIAxE0eV34/6LcTnKJIeME8cYhKToBGh33p0mmampfJpJTWZ7rb0JSba3tlkprBf8F5v3qdjmeKm0+bqX2Zyfamx+vhbYXC2ybTq7VJv+Os/mNpFkMxLKsBnMhduMR2NtptKBNrOFKBtHJ8TGV1u3cTcXbdzNRZsVeMVmEXbbrMM+mxDYYRMFz9oEwlM2sfC4TTg8aJMBj9gkwbc2eXDfJhXu2GTDVzYF8E+bGlgnuw7Wp10KH+3nr0/9NNkDHZV3S9xs/A4AAAAASUVORK5CYII=",
                       "x": 45.0,
-                      "y": -4.24,
+                      "y": -12.664,
                       "w": 40,
                       "h": 40.0,
                       "stretch": true,
@@ -624,11 +626,14 @@
                     }
                   }
                 ],
+                "space_after_pt": 9.0,
+                "space_before_pt": 9.0,
                 "line_height": 42.4
               },
               {
                 "runs": [{"text": "Head", "font_family": "Helvetica", "font_size": 14.04, "bold": true}],
-                "space_after_pt": 8.424
+                "space_after_pt": 10.53,
+                "space_before_pt": 1.53
               },
               {
                 "runs": [
@@ -641,7 +646,7 @@
                     "image": {
                       "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAiUlEQVR4nL3WMQ7CQAxE0e85E/Q5eg6QOxkhKIJCYNex/RtXo9fawB0jlDkY7us2PV3u4kICfN1suQXH4fQ6MVxxl904gCtHZh5XmswkrkyZGVzJMsO48mXGcJXIDOCqkvmHq1DmJ65amXNc5TInuDpkvuFqkjngjTKfeK/MDm+X3zh+SX5+Q+EeFWE+1rYDFPMAAAAASUVORK5CYII=",
                       "x": 61.672,
-                      "y": 66.24,
+                      "y": 74.664,
                       "w": 20,
                       "h": 40.0,
                       "stretch": true,
@@ -649,7 +654,8 @@
                     }
                   },
                   {"text": " x", "font_family": "Helvetica"}
-                ]
+                ],
+                "space_after_pt": 9.0
               }
             ],
             "w": 130.0,

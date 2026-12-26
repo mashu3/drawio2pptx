@@ -24,8 +24,9 @@ _DEFAULT_FONT_SIZE = 12.0
 _ALIGN = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "justify": PP_ALIGN.JUSTIFY}
 ANCHOR = {"top": "t", "middle": "ctr", "bottom": "b"}
 
-# Indent (px) of each level of a list is twice this, which is close to the 40px of browsers
-_LIST_INDENT = 18
+# Indent (px) of each level of a list, and of its bullets from the text
+_LIST_INDENT = 40
+_BULLET_INDENT = 18
 
 _BULLETS = {"bullet": "•", "circle": "○", "square": "▪"}
 _NUMBERS = {
@@ -113,10 +114,9 @@ def _add_rule(paragraph, data: TextParagraph, label: Label) -> None:
 def _set_bullet(paragraph, data: TextParagraph, start: int) -> None:
     """Indent a line of a list and add its bullet or number. Call it after setting the spacing."""
     properties = paragraph._p.get_or_add_pPr()
-    indent = int(px_to_emu(_LIST_INDENT))
-    properties.set("marL", str(2 * indent * data.list_level + int(px_to_emu(data.indent))))
+    properties.set("marL", str(int(px_to_emu(_LIST_INDENT * data.list_level + data.indent))))
     if data.bullet_style:
-        properties.set("indent", str(-indent))
+        properties.set("indent", str(-int(px_to_emu(_BULLET_INDENT))))
     if data.bullet_style in _NUMBERS:
         ET.SubElement(properties, a("buFont"), typeface="+mj-lt")
         number = ET.SubElement(properties, a("buAutoNum"), type=_NUMBERS[data.bullet_style])

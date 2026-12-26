@@ -599,7 +599,8 @@
                 "runs": [{"text": "one ", "font_family": "Helvetica"}],
                 "bullet_style": "bullet",
                 "list_level": 1,
-                "space_after_pt": 9.0
+                "space_after_pt": 9.0,
+                "space_before_pt": 9.0
               },
               {
                 "runs": [
@@ -619,7 +620,8 @@
                 ],
                 "bullet_style": "bullet",
                 "bullet_number": 2,
-                "list_level": 1
+                "list_level": 1,
+                "space_after_pt": 9.0
               }
             ],
             "w": 150.0,
@@ -680,7 +682,9 @@
                   }
                 ],
                 "bullet_style": "bullet",
-                "list_level": 1
+                "list_level": 1,
+                "space_after_pt": 9.0,
+                "space_before_pt": 9.0
               }
             ],
             "w": 150.0,
@@ -704,7 +708,8 @@
                 "align": "right",
                 "bullet_style": "number",
                 "list_level": 1,
-                "space_after_pt": 9.0
+                "space_after_pt": 9.0,
+                "space_before_pt": 9.0
               },
               {
                 "runs": [
@@ -715,7 +720,8 @@
                   }
                 ],
                 "align": "right",
-                "list_level": 1
+                "list_level": 1,
+                "space_after_pt": 9.0
               }
             ],
             "w": 150.0,
@@ -738,7 +744,8 @@
                 "align": "left",
                 "bullet_style": "number",
                 "list_level": 1,
-                "space_after_pt": 9.0
+                "space_after_pt": 9.0,
+                "space_before_pt": 9.0
               },
               {
                 "runs": [
@@ -749,7 +756,8 @@
                   }
                 ],
                 "align": "left",
-                "list_level": 1
+                "list_level": 1,
+                "space_after_pt": 9.0
               }
             ],
             "w": 150.0,
@@ -995,11 +1003,15 @@
                 ],
                 "space_after_pt": 9.0
               },
-              {"runs": [{"text": "next", "font_family": "Helvetica"}]}
+              {
+                "runs": [{"text": "next", "font_family": "Helvetica"}],
+                "space_after_pt": 9.0,
+                "space_before_pt": 9.0
+              }
             ],
             "w": 150.0,
             "h": 70.0,
-            "insets": [2.0, 0.0, 2.0, 0.0]
+            "insets": [2.0, 0.0, 14.0, 0.0]
           }
         },
         {

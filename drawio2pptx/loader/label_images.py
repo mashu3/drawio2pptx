@@ -28,7 +28,7 @@ _DEFAULT_FONT_SIZE = 12.0
 # Size of images that do not tell their size (px)
 _UNKNOWN_SIZE = 100.0
 # Indent (px) of each level of a list
-_LIST_INDENT = 36.0
+_LIST_INDENT = 40.0
 
 
 def read_image(
