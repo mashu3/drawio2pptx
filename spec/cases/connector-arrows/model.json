@@ -277,6 +277,7 @@
           "id": "s0",
           "points": [[440.0, 40.0], [600.0, 40.0]],
           "corner_radius": 10.0,
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -317,6 +318,7 @@
           "points": [[440.0, 190.0], [600.0, 190.0]],
           "corner_radius": 10.0,
           "start_arrow": {"type": "oval", "filled": false, "size": 12.0},
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000", "stroke_width": 2.0}
         }
       ]

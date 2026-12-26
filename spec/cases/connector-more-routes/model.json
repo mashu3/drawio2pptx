@@ -31,6 +31,7 @@
           "corner_radius": 10.0,
           "source_id": "segment-a",
           "target_id": "segment-b",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -58,6 +59,7 @@
           "corner_radius": 10.0,
           "source_id": "segment-waypoints-a",
           "target_id": "segment-waypoints-b",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -85,6 +87,7 @@
           "corner_radius": 10.0,
           "source_id": "segment-straight-a",
           "target_id": "segment-straight-b",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -118,6 +121,7 @@
           "corner_radius": 10.0,
           "source_id": "isometric-a",
           "target_id": "isometric-b",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -151,6 +155,7 @@
           "corner_radius": 10.0,
           "source_id": "isometric-vertical-a",
           "target_id": "isometric-vertical-b",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -184,6 +189,7 @@
           "corner_radius": 10.0,
           "source_id": "isometric-waypoint-a",
           "target_id": "isometric-waypoint-b",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -211,6 +217,7 @@
           "corner_radius": 10.0,
           "source_id": "side-a",
           "target_id": "side-b",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -238,6 +245,7 @@
           "corner_radius": 10.0,
           "source_id": "side-waypoint-a",
           "target_id": "side-waypoint-b",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -265,6 +273,7 @@
           "corner_radius": 10.0,
           "source_id": "top-a",
           "target_id": "top-b",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -283,6 +292,7 @@
           "corner_radius": 10.0,
           "source_id": "loop-a",
           "target_id": "loop-a",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -301,6 +311,7 @@
           "corner_radius": 10.0,
           "source_id": "self-call-a",
           "target_id": "self-call-a",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -328,6 +339,7 @@
           "corner_radius": 10.0,
           "source_id": "message-a",
           "target_id": "message-b",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -355,6 +367,7 @@
           "corner_radius": 10.0,
           "source_id": "message-apart-a",
           "target_id": "message-apart-b",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -382,6 +395,7 @@
           "corner_radius": 10.0,
           "source_id": "message-waypoint-a",
           "target_id": "message-waypoint-b",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         }
       ]

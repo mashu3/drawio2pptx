@@ -571,7 +571,7 @@
       <p:spPr>
         <a:xfrm>
           <a:off x="5334000" y="333375"/>
-          <a:ext cx="1905000" cy="762000"/>
+          <a:ext cx="1905000" cy="857250"/>
         </a:xfrm>
         <a:custGeom>
           <a:avLst/>
@@ -593,7 +593,7 @@
           </a:cxnLst>
           <a:rect l="0" t="0" r="r" b="b"/>
           <a:pathLst>
-            <a:path w="1905000" h="762000">
+            <a:path w="1905000" h="857250">
               <a:moveTo>
                 <a:pt x="0" y="95250"/>
               </a:moveTo>
@@ -700,10 +700,19 @@
                 <a:pt x="999357" y="762000"/>
               </a:lnTo>
               <a:lnTo>
-                <a:pt x="1905000" y="762000"/>
+                <a:pt x="1733550" y="762000"/>
               </a:lnTo>
               <a:lnTo>
-                <a:pt x="1905000" y="666750"/>
+                <a:pt x="1733550" y="857250"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="1905000" y="714375"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="1733550" y="571500"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="1733550" y="666750"/>
               </a:lnTo>
               <a:lnTo>
                 <a:pt x="1000892" y="666750"/>
@@ -1442,7 +1451,7 @@
       <p:spPr>
         <a:xfrm>
           <a:off x="5333462" y="1476378"/>
-          <a:ext cx="1906075" cy="761993"/>
+          <a:ext cx="1905537" cy="853887"/>
         </a:xfrm>
         <a:custGeom>
           <a:avLst/>
@@ -1464,7 +1473,7 @@
           </a:cxnLst>
           <a:rect l="0" t="0" r="r" b="b"/>
           <a:pathLst>
-            <a:path w="1906075" h="761993">
+            <a:path w="1905537" h="853887">
               <a:moveTo>
                 <a:pt x="0" y="95243"/>
               </a:moveTo>
@@ -1559,16 +1568,19 @@
                 <a:pt x="1679893" y="756732"/>
               </a:lnTo>
               <a:lnTo>
-                <a:pt x="1789065" y="760684"/>
+                <a:pt x="1732408" y="758633"/>
               </a:lnTo>
               <a:lnTo>
-                <a:pt x="1905000" y="761993"/>
+                <a:pt x="1731354" y="853887"/>
               </a:lnTo>
               <a:lnTo>
-                <a:pt x="1906075" y="666750"/>
+                <a:pt x="1905537" y="714371"/>
               </a:lnTo>
               <a:lnTo>
-                <a:pt x="1791326" y="665454"/>
+                <a:pt x="1736908" y="568191"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="1735854" y="663445"/>
               </a:lnTo>
               <a:lnTo>
                 <a:pt x="1684697" y="661593"/>
@@ -2691,6 +2703,7 @@
           <a:solidFill>
             <a:srgbClr val="6C8EBF"/>
           </a:solidFill>
+          <a:tailEnd type="stealth" w="med" len="med"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -2729,6 +2742,7 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
+          <a:tailEnd type="stealth" w="med" len="med"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -2767,6 +2781,7 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
+          <a:tailEnd type="stealth" w="med" len="med"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -2820,6 +2835,7 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
+          <a:tailEnd type="stealth" w="med" len="med"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -2865,6 +2881,7 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
+          <a:tailEnd type="stealth" w="med" len="med"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>

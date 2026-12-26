@@ -202,7 +202,7 @@ class ConnectorReader:
             source_id=source_id,
             target_id=target_id,
             start_arrow=self._read_arrow(values, "start", style.stroke),
-            end_arrow=self._read_arrow(values, "end", style.stroke, "classic" if page.get("arrows") == "1" else None),
+            end_arrow=self._read_arrow(values, "end", style.stroke, "classic"),
             style=style,
         )
         return connector, self._read_labels(cell, page, connector, orthogonal, outlines)

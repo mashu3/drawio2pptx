@@ -304,6 +304,7 @@
           "id": "edge",
           "points": [[40.0, 360.0], [400.0, 360.0]],
           "corner_radius": 10.0,
+          "end_arrow": {"type": "classic"},
           "style": {
             "stroke": "000000",
             "stroke_width": 3.0,

@@ -113,6 +113,7 @@
           <a:solidFill>
             <a:srgbClr val="FF0000"/>
           </a:solidFill>
+          <a:tailEnd type="stealth" w="lg" len="lg"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -245,6 +246,7 @@
             <a:srgbClr val="000000"/>
           </a:solidFill>
           <a:prstDash val="dash"/>
+          <a:tailEnd type="stealth" w="med" len="med"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -377,6 +379,7 @@
             <a:srgbClr val="000000"/>
           </a:solidFill>
           <a:prstDash val="dot"/>
+          <a:tailEnd type="stealth" w="med" len="med"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -510,6 +513,7 @@
               <a:alpha val="40000"/>
             </a:srgbClr>
           </a:solidFill>
+          <a:tailEnd type="stealth" w="med" len="med"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -641,6 +645,7 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
+          <a:tailEnd type="stealth" w="med" len="med"/>
         </a:ln>
         <a:effectLst>
           <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
@@ -894,7 +899,7 @@
       <p:spPr>
         <a:xfrm>
           <a:off x="1041558" y="4341114"/>
-          <a:ext cx="964882" cy="652271"/>
+          <a:ext cx="939641" cy="642175"/>
         </a:xfrm>
         <a:custGeom>
           <a:avLst/>
@@ -916,15 +921,24 @@
           </a:cxnLst>
           <a:rect l="0" t="0" r="r" b="b"/>
           <a:pathLst>
-            <a:path w="964882" h="652271">
+            <a:path w="939641" h="642175">
               <a:moveTo>
                 <a:pt x="0" y="80771"/>
               </a:moveTo>
               <a:lnTo>
-                <a:pt x="914400" y="652271"/>
+                <a:pt x="769010" y="561403"/>
               </a:lnTo>
               <a:lnTo>
-                <a:pt x="964882" y="571500"/>
+                <a:pt x="718528" y="642175"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="939641" y="611885"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="869975" y="399859"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="819493" y="480631"/>
               </a:lnTo>
               <a:lnTo>
                 <a:pt x="50482" y="0"/>

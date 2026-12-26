@@ -435,10 +435,11 @@ def test_style_of_a_connector() -> None:
     assert connector.end_arrow == Arrow("block")
 
 
-def test_default_end_arrow_depends_on_the_page() -> None:
-    assert read_edge("").end_arrow is None
-    assert read_edge("", '<mxGraphModel arrows="1"/>').end_arrow == Arrow("classic")
-    assert read_edge("endArrow=none", '<mxGraphModel arrows="1"/>').end_arrow is None
+def test_default_end_arrow() -> None:
+    """The setting of the page is only about the buttons that draw.io shows next to a shape."""
+    assert read_edge("").end_arrow == Arrow("classic")
+    assert read_edge("", '<mxGraphModel arrows="0"/>').end_arrow == Arrow("classic")
+    assert read_edge("endArrow=none").end_arrow is None
 
 
 def testread_connector_points_empty() -> None:

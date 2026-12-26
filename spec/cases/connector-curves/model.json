@@ -32,6 +32,7 @@
           "corner_radius": 10.0,
           "source_id": "a0",
           "target_id": "b0",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -60,6 +61,7 @@
           "corner_radius": 10.0,
           "source_id": "a1",
           "target_id": "b1",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -88,6 +90,7 @@
           "corner_radius": 10.0,
           "source_id": "a2",
           "target_id": "b2",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -116,6 +119,7 @@
           "corner_radius": 10.0,
           "source_id": "a3",
           "target_id": "b3",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         }
       ]

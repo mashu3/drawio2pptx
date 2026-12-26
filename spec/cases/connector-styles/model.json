@@ -31,6 +31,7 @@
           "corner_radius": 10.0,
           "source_id": "a0",
           "target_id": "b0",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "FF0000", "stroke_width": 3.0}
         },
         {
@@ -58,6 +59,7 @@
           "corner_radius": 10.0,
           "source_id": "a1",
           "target_id": "b1",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000", "dash": "dashed"}
         },
         {
@@ -85,6 +87,7 @@
           "corner_radius": 10.0,
           "source_id": "a2",
           "target_id": "b2",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000", "dash": "dotted"}
         },
         {
@@ -112,6 +115,7 @@
           "corner_radius": 10.0,
           "source_id": "a3",
           "target_id": "b3",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000", "fill_opacity": 0.4, "stroke_opacity": 0.4}
         },
         {
@@ -139,6 +143,7 @@
           "corner_radius": 10.0,
           "source_id": "a4",
           "target_id": "b4",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000", "shadow": {}}
         },
         {
@@ -191,11 +196,20 @@
           "id": "e6",
           "x": 109.350005,
           "y": 455.760008,
-          "w": 101.299989,
-          "h": 68.479983,
+          "w": 98.649995,
+          "h": 67.419985,
           "parts": [
             {
-              "commands": [["M", 0.0, 8.479983], ["L", 96.0, 68.479983], ["L", 101.299989, 60.0], ["L", 5.299989, 0.0], ["Z"]],
+              "commands": [
+                ["M", 0.0, 8.479983],
+                ["L", 80.736031, 58.940002],
+                ["L", 75.436041, 67.419985],
+                ["L", 98.649995, 64.239992],
+                ["L", 91.336009, 41.980036],
+                ["L", 86.03602, 50.460019],
+                ["L", 5.299989, 0.0],
+                ["Z"]
+              ],
               "fill": "shape-fill",
               "stroke": "shape-stroke"
             }

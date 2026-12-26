@@ -246,7 +246,7 @@ export function readConnector(
     corner_radius: (values.rounded ?? "1") === "1" ? style.number("arcSize", 20) / 2 : 0,
     source_id: sourceId, target_id: targetId,
     start_arrow: readArrow(values, "start", style.stroke, "none"),
-    end_arrow: readArrow(values, "end", style.stroke, attribute(page, "arrows") === "1" ? "classic" : "none"),
+    end_arrow: readArrow(values, "end", style.stroke, "classic"),
     style: style.build(page, style.fill),
   });
   const labels = readLabels(cell, style, page, connector, orthogonal, outlines);

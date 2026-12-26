@@ -124,6 +124,7 @@
           "corner_radius": 10.0,
           "source_id": "behind",
           "target_id": "c1",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {

@@ -69,6 +69,7 @@
           "corner_radius": 10.0,
           "source_id": "outer",
           "target_id": "b",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -78,6 +79,7 @@
           "corner_radius": 10.0,
           "source_id": "b",
           "target_id": "outer",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         }
       ]

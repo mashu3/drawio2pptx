@@ -33,6 +33,7 @@
           "corner_radius": 10.0,
           "source_id": "a0",
           "target_id": "b0",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -62,6 +63,7 @@
           "corner_radius": 10.0,
           "source_id": "a1",
           "target_id": "b1",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -103,6 +105,7 @@
           "corner_radius": 10.0,
           "source_id": "a2",
           "target_id": "b2",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -134,6 +137,7 @@
           "corner_radius": 10.0,
           "source_id": "a3",
           "target_id": "b3",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -165,6 +169,7 @@
           "corner_radius": 10.0,
           "source_id": "a4",
           "target_id": "b4",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -196,6 +201,7 @@
           "corner_radius": 10.0,
           "source_id": "a5",
           "target_id": "b5",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -225,6 +231,7 @@
           "corner_radius": 10.0,
           "source_id": "a6",
           "target_id": "b6",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -266,6 +273,7 @@
           "corner_radius": 10.0,
           "source_id": "a7",
           "target_id": "b7",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -293,6 +301,7 @@
           "corner_radius": 10.0,
           "source_id": "a8",
           "target_id": "b8",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -320,6 +329,7 @@
           "corner_radius": 10.0,
           "source_id": "a9",
           "target_id": "b9",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -347,6 +357,7 @@
           "corner_radius": 10.0,
           "source_id": "a10",
           "target_id": "b10",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -374,6 +385,7 @@
           "corner_radius": 10.0,
           "source_id": "a11",
           "target_id": "b11",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -391,6 +403,7 @@
           "points": [[120.0, 867.272727], [300.0, 900.0]],
           "corner_radius": 10.0,
           "source_id": "s",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -398,6 +411,7 @@
           "id": "free",
           "points": [[400.0, 840.0], [500.0, 900.0]],
           "corner_radius": 10.0,
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -406,6 +420,7 @@
           "points": [[87.142857, 880.0], [130.0, 1000.0]],
           "corner_radius": 10.0,
           "source_id": "s",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         },
         {
@@ -445,6 +460,7 @@
           "corner_radius": 10.0,
           "source_id": "im",
           "target_id": "ic",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
         }
       ]
