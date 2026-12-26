@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="456" viewBox="50 0 1180 456" font-family="Helvetica, Arial, sans-serif">
+  <title>drawio2pptx: a draw.io diagram becomes a PowerPoint slide with editable shapes</title>
+  <g transform="translate(447 8) scale(0.857)">
+    <rect width="84" height="84" rx="18" fill="#C43E1C"/>
+    <path d="M21 21h23v17.500h-23zM40 49h23v17.500h-23zM32 38.500v19.500h8" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <text x="539" y="62" font-size="50" font-weight="bold" fill="#F0F6FC">drawio<tspan fill="#F0714F">2</tspan>pptx</text>
+  <text x="640" y="118" font-size="23" text-anchor="middle" fill="#9DA7B3">draw.io diagrams in, editable PowerPoint slides out</text>
+  <text x="60" y="178" font-size="19" font-weight="bold" fill="#C9D1D9">diagram.drawio</text>
+  <rect x="60" y="192" width="440" height="256" rx="8" fill="#FFFFFF"/>
+  <path d="M90 192v256M120 192v256M150 192v256M180 192v256M210 192v256M240 192v256M270 192v256M300 192v256M330 192v256M360 192v256M390 192v256M420 192v256M450 192v256M480 192v256M60 222h440M60 252h440M60 282h440M60 312h440M60 342h440M60 372h440M60 402h440M60 432h440" stroke="#E3E7ED" stroke-width="1"/>
+  <rect x="60" y="192" width="440" height="256" rx="8" fill="none" stroke="#C5CCD6" stroke-width="2"/>
+  <g transform="translate(60 0)">
+    <path d="M160 268h90M320 306v44" fill="none" stroke="#4B5563" stroke-width="2.5"/>
+    <path d="M262 268l-14 -6v12zM320 362l-6 -14h12z" fill="#4B5563"/>
+    <rect x="44" y="242" width="116" height="52" rx="10" fill="#FBE3DB" stroke="#C43E1C" stroke-width="2.5"/><text x="102" y="274" text-anchor="middle" font-size="17" fill="#1F2937">Start</text>
+    <path d="M320 228l58 40l-58 40l-58 -40z" fill="#FFF1CC" stroke="#B7791F" stroke-width="2.5"/><text x="320" y="274" text-anchor="middle" font-size="17" fill="#1F2937">OK?</text>
+    <rect x="262" y="362" width="116" height="52" fill="#DCEBFA" stroke="#2B6CB0" stroke-width="2.5"/><text x="320" y="394" text-anchor="middle" font-size="17" fill="#1F2937">Done</text>
+  </g>
+  <path d="M568 320h136M676 290l30 30l-30 30" fill="none" stroke="#F0714F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="780" y="178" font-size="19" font-weight="bold" fill="#F0714F">diagram.pptx</text>
+  <rect x="780" y="192" width="440" height="256" rx="8" fill="#FFFFFF" stroke="#C43E1C" stroke-width="3"/>
+  <g transform="translate(780 0)">
+    <path d="M160 268h90M320 306v44" fill="none" stroke="#4B5563" stroke-width="2.5"/>
+    <path d="M262 268l-14 -6v12zM320 362l-6 -14h12z" fill="#4B5563"/>
+    <rect x="44" y="242" width="116" height="52" rx="10" fill="#FBE3DB" stroke="#C43E1C" stroke-width="2.5"/><text x="102" y="274" text-anchor="middle" font-size="17" fill="#1F2937">Start</text>
+    <path d="M320 228l58 40l-58 40l-58 -40z" fill="#FFF1CC" stroke="#B7791F" stroke-width="2.5"/><text x="320" y="274" text-anchor="middle" font-size="17" fill="#1F2937">OK?</text>
+    <rect x="262" y="362" width="116" height="52" fill="#DCEBFA" stroke="#2B6CB0" stroke-width="2.5"/><text x="320" y="394" text-anchor="middle" font-size="17" fill="#1F2937">Done</text>
+  </g>
+  <g fill="#FFFFFF" stroke="#C43E1C" stroke-width="2.5"><circle cx="1042" cy="362" r="6"/><circle cx="1042" cy="388" r="6"/><circle cx="1042" cy="414" r="6"/><circle cx="1100" cy="362" r="6"/><circle cx="1100" cy="414" r="6"/><circle cx="1158" cy="362" r="6"/><circle cx="1158" cy="388" r="6"/><circle cx="1158" cy="414" r="6"/></g>
+</svg>

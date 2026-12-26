@@ -5,6 +5,11 @@
 [![PyPi Version](https://img.shields.io/pypi/v/drawio2pptx?color=yellow)](https://pypi.org/project/drawio2pptx/)
 [![Downloads](https://static.pepy.tech/badge/drawio2pptx)](https://pepy.tech/project/drawio2pptx)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mashu3/drawio2pptx/main/docs/banner-dark.png">
+  <img src="https://raw.githubusercontent.com/mashu3/drawio2pptx/main/docs/banner.png" alt="drawio2pptx turns a draw.io diagram into a PowerPoint slide with editable shapes">
+</picture>
+
 **Convert your draw.io diagrams to PowerPoint presentations!** 🎨➡️📊
 
 **[Try it in your browser →](https://mashu3.github.io/drawio2pptx/)** Your diagram is not uploaded.
