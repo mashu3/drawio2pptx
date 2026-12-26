@@ -157,5 +157,5 @@ class DrawIOLoader:
         except (ValueError, TypeError, KeyError):
             return []
         return [ShapeElement(
-            id=_BACKGROUND, w=w, h=h, picture=Picture(normalize_image_path(source), w=w, h=h, stretch=True),
+            id=_BACKGROUND, w=w, h=h, picture=Picture(normalize_image_path(source), w=w, h=h),
         )]

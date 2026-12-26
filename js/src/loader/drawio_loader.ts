@@ -143,6 +143,6 @@ function readBackgroundImage(xml: Element, logger: ConversionLogger): ModelEleme
     return [];
   }
   if (!source || Number.isNaN(w) || Number.isNaN(h)) return [];
-  const picture = create(Picture, { source: normalizeImagePath(source), w, h, stretch: true });
+  const picture = create(Picture, { source: normalizeImagePath(source), w, h });
   return [create(ShapeElement, { id: BACKGROUND, w, h, picture })];
 }
