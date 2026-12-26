@@ -259,6 +259,7 @@ class TextElement(BaseElement):
     x: float = 0.0
     y: float = 0.0
     label: Label = field(default_factory=Label)
+    rotation: float = 0.0  # degrees, clockwise, around the position of the element
 
 
 @dataclass

@@ -193,6 +193,39 @@
         <mxCell id="p5a" value="has a size and wraps" style="edgeLabel;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" connectable="0" parent="p5">
           <mxGeometry x="-0.5" width="70" height="40" relative="1" as="geometry"/>
         </mxCell>
+        <mxCell id="q1" value="not turned" style="html=1;rotation=30;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="960" as="sourcePoint"/>
+            <mxPoint x="240" y="1060" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q1a" value="along the line" style="edgeLabel;html=1;align=center;verticalAlign=bottom;rotation=26.6;labelBackgroundColor=none;" vertex="1" connectable="0" parent="q1">
+          <mxGeometry x="0.5" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="q2" value="" style="html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="1060" as="sourcePoint"/>
+            <mxPoint x="500" y="960" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q2a" value="from the left" style="edgeLabel;html=1;align=left;verticalAlign=middle;rotation=-30;labelBackgroundColor=#FFFF88;" vertex="1" connectable="0" parent="q2">
+          <mxGeometry x="-0.4" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="q2b" value="turned twice" style="edgeLabel;html=1;align=center;verticalAlign=middle;rotation=-30;horizontal=0;" vertex="1" connectable="0" parent="q2">
+          <mxGeometry x="0.7" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="q3" value="" style="html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="1010" as="sourcePoint"/>
+            <mxPoint x="800" y="1010" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q3a" value="has a size and wraps" style="edgeLabel;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;rotation=45;" vertex="1" connectable="0" parent="q3">
+          <mxGeometry x="-0.7" width="70" height="40" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="q3b" value="&lt;table border=&quot;1&quot;&gt;&lt;tr&gt;&lt;td&gt;a&lt;/td&gt;&lt;td&gt;b&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;rotation=-20;" vertex="1" connectable="0" parent="q3">
+          <mxGeometry x="0.5" relative="1" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

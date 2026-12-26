@@ -1,7 +1,7 @@
 /** Fits the elements of a page on its slide. */
 import { DEFAULT_SLIDE_SIZE_PX, SLIDE_MARGIN_PX } from "../config";
 import type { Point } from "../geom/polyline";
-import type { Element, Page, ShapeElement } from "../model/model";
+import type { Element, Page, ShapeElement, TextElement } from "../model/model";
 import { modulo } from "../numbers";
 import { estimateTextSize } from "./text";
 
@@ -34,6 +34,17 @@ function getShapeBounds(shape: ShapeElement): Bounds {
   return join([box, around(labelX, labelY, width, height)]);
 }
 
+function getTextBounds({ x, y, label, rotation }: TextElement): Bounds {
+  if (!rotation) return [x, y, x + label.w, y + label.h];
+  const turn = (rotation * Math.PI) / 180;
+  const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+  const corners = [label.x, label.x + label.w].flatMap((dx) => [label.y, label.y + label.h].map((dy) => [dx, dy]));
+  return join(corners.map(([dx, dy]) => {
+    const [left, top] = [x + dx * cos - dy * sin, y + dx * sin + dy * cos];
+    return [left, top, left, top];
+  }));
+}
+
 function getBounds(element: Element): Bounds {
   if (element.type === "shape") return getShapeBounds(element);
   if (element.type === "connector") return join(element.points.map(([x, y]) => [x, y, x, y]));
@@ -42,7 +53,7 @@ function getBounds(element: Element): Bounds {
     const total = (sizes: number[]) => sizes.reduce((sum, size) => sum + size, 0);
     return [element.x, element.y, element.x + total(element.columns), element.y + total(element.rows)];
   }
-  return [element.x, element.y, element.x + element.label.w, element.y + element.label.h];
+  return getTextBounds(element);
 }
 
 function getOffset(low: number, high: number, page: number, isOffPage: boolean): number {

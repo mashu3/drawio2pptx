@@ -1,5 +1,5 @@
 /** Turns the edges of draw.io into connectors of the intermediate model, and their labels into texts. */
-import type { StyleValues } from "../data/shapes";
+import { styleNumber, type StyleValues } from "../data/shapes";
 import { attribute, findAll, findChildren, findFirst } from "../dom";
 import { anchorPoint, perimeterPoint, type Outline } from "../geom/perimeter";
 import { distance, labelPoint, type Point } from "../geom/polyline";
@@ -283,6 +283,11 @@ function buildLabelText(cell: Element, defaultColor: string | null, area: Rect):
     formatted.vertical = false;
     texts = [shrinkToText(formatted, align, estimateTextSize(paragraphs))];
   }
-  const elements = texts.map((text) => create(TextElement, { x, y, label: text }));
+  // Labels turn around the center of their area. Only those that are cells of their own can be turned.
+  const rotation = attribute(cell, "vertex") === "1" ? styleNumber(values, "rotation", 0) : 0;
+  const [centerX, centerY] = rotation ? [w / 2, h / 2] : [0, 0];
+  const elements = texts.map((text) => create(TextElement, {
+    x: x + centerX, y: y + centerY, rotation, label: create(Label, { ...text, x: text.x - centerX, y: text.y - centerY }),
+  }));
   return elements.length === 1 ? elements[0] : create(GroupElement, { elements });
 }

@@ -249,6 +249,7 @@ export class TextElement {
   x = 0;
   y = 0;
   label = new Label();
+  rotation = 0; // degrees, clockwise, around the position of the element
 }
 
 /** Elements that move together, such as a container and its contents. */

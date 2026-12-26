@@ -295,7 +295,8 @@
         "description": {"type": "string"},
         "x": {"type": "number", "default": 0.0},
         "y": {"type": "number", "default": 0.0},
-        "label": {"$ref": "#/$defs/Label"}
+        "label": {"$ref": "#/$defs/Label"},
+        "rotation": {"type": "number", "default": 0.0}
       },
       "required": ["type"],
       "additionalProperties": false

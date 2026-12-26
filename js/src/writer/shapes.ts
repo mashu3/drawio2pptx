@@ -25,9 +25,10 @@ function frameOf(x: number, y: number, w: number, h: number): Frame {
 
 /** Add a label in a text box of its own. The position is the one of the element that the label belongs to. */
 export function addTextBox(
-  slide: Slide, name: string | null, label: Label, x: number, y: number, config: ConversionConfig,
+  slide: Slide, name: string | null, label: Label, x: number, y: number, config: ConversionConfig, rotation = 0,
 ): void {
-  slide.addTextBox(name, frameOf(x + label.x, y + label.y, label.w, label.h), ...textBoxLook(slide, label, config));
+  const frame = { ...frameOf(x + label.x, y + label.y, label.w, label.h), rotation };
+  slide.addTextBox(name, frame, ...textBoxLook(slide, label, config));
 }
 
 function textBoxLook(
@@ -40,7 +41,7 @@ function textBoxLook(
 }
 
 /** The new position of a box that turns around the center of an area (degrees, clockwise). */
-function rotateWith(
+export function rotateWith(
   [x, y]: Point, [w, h]: [number, number], [areaW, areaH]: [number, number], angle: number,
 ): Point {
   const turn = (angle * Math.PI) / 180;

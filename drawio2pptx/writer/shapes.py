@@ -120,7 +120,9 @@ class ShapeWriter:
             image = run.image
             x, y = label.x + image.x, label.y + image.y
             if rotation:
-                x, y = rotate_with(x, y, image.w, image.h, element.w, element.h, rotation)
+                # Texts without a shape turn around their position
+                area = (element.w, element.h) if isinstance(element, ShapeElement) else (0.0, 0.0)
+                x, y = rotate_with(x, y, image.w, image.h, *area, rotation)
             picture = self._add_picture(shapes, ShapeElement(
                 id=element.id, x=element.x + x, y=element.y + y, w=image.w, h=image.h,
                 transform=Transform(rotation - 90 if label.vertical else rotation), picture=replace(image, x=0.0, y=0.0),

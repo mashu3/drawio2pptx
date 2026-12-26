@@ -6,6 +6,7 @@ from typing import Dict, List, Mapping, Optional, Tuple, Union
 
 from lxml import etree as ET
 
+from ..data.shapes import style_number
 from ..geom.perimeter import Outline, Rect, anchor_point, perimeter_point
 from ..geom.polyline import label_point
 from ..geom.routing import (
@@ -331,5 +332,11 @@ class ConnectorReader:
         if not texts:
             label.vertical = False
             texts = [shrink_to_text(label, align, estimate_text_size(paragraphs))]
-        elements = [TextElement(x=area.x, y=area.y, label=text) for text in texts]
+        # Labels turn around the center of their area. Only those that are cells of their own can be turned.
+        rotation = style_number(values, "rotation", 0.0) if cell.get("vertex") == "1" else 0.0
+        if rotation:
+            for text in texts:
+                text.x, text.y = text.x - area.w / 2, text.y - area.h / 2
+            area = Rect(area.x + area.w / 2, area.y + area.h / 2, 0.0, 0.0)
+        elements = [TextElement(x=area.x, y=area.y, label=text, rotation=rotation) for text in texts]
         return elements[0] if len(elements) == 1 else GroupElement(elements=elements)

@@ -158,4 +158,4 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Colors of arrowheads (`startFillColor`, `endStrokeColor`, …) | ✅ | ✅ | Arrowheads with a color of their own are drawn as shapes | [connector-marker-colors](spec/cases/connector-marker-colors) |
 | Size of arrowheads (`startSize`, `endSize`) | 🔶 | 🔶 | Exact for those drawn as shapes. The others have the three sizes of PowerPoint | [connector-arrows](spec/cases/connector-arrows), [connector-markers](spec/cases/connector-markers) |
 | Default arrow | ✅ | ✅ | Connectors end with a classic arrowhead if their style names none | [connector-default-arrow](spec/cases/connector-default-arrow) |
-| Labels | ✅ | ✅ | At the start, middle and end, with offsets | [connector-labels](spec/cases/connector-labels) |
+| Labels | ✅ | ✅ | At the start, middle and end, with offsets and `rotation` | [connector-labels](spec/cases/connector-labels) |

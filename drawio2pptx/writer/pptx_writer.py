@@ -15,6 +15,7 @@ from ..logger import ConversionLogger
 from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement, TableElement, TextElement
 from .connector_shape import attach_connector
 from .connectors import add_connector
+from .images import rotate_with
 from .shapes import ShapeWriter, add_text_box
 from .tables import add_table
 from .text import has_images, is_web_link
@@ -113,10 +114,15 @@ class PPTXWriter:
                 if element.jumps and len(tree) > count + 1:
                     self._add_group(slide, "connector-group", element.id, tree[count:])
             else:
-                box = add_text_box(slide.shapes, element.label, element.x, element.y, self.config)
+                label = element.label
+                if element.rotation:
+                    x, y = rotate_with(label.x, label.y, label.w, label.h, 0.0, 0.0, element.rotation)
+                    label = replace(label, x=x, y=y)
+                box = add_text_box(slide.shapes, label, element.x, element.y, self.config)
+                box.rotation = element.rotation
                 if element.id:
                     box.name = f"drawio2pptx:text:{element.id}"
-                self.shape_writer.add_label_images(slide.shapes, element.label, element)
+                self.shape_writer.add_label_images(slide.shapes, element.label, element, element.rotation)
             # Images move with their text, and the texts of a drawing with the shape
             has_parts = isinstance(element, ShapeElement) and bool(element.texts)
             has_parts |= isinstance(element, (ShapeElement, TextElement)) and has_images(element.label)

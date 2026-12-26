@@ -1,10 +1,11 @@
 """
 Fits the elements of a page on its slide.
 """
+import math
 from typing import List, Optional, Tuple
 
 from ..config import DEFAULT_SLIDE_SIZE_PX, SLIDE_MARGIN_PX
-from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement, TableElement
+from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement, TableElement, TextElement
 from .text import estimate_text_size
 
 Bounds = Tuple[float, float, float, float]  # left, top, right, bottom
@@ -33,6 +34,16 @@ def _get_shape_bounds(shape: ShapeElement) -> Bounds:
     return (x0, y0, x1, y1)
 
 
+def _get_text_bounds(text: TextElement) -> Bounds:
+    label, turn = text.label, math.radians(text.rotation)
+    if not turn:
+        return (text.x, text.y, text.x + label.w, text.y + label.h)
+    cos, sin = math.cos(turn), math.sin(turn)
+    corners = [(x, y) for x in (label.x, label.x + label.w) for y in (label.y, label.y + label.h)]
+    xs, ys = zip(*((text.x + x * cos - y * sin, text.y + x * sin + y * cos) for x, y in corners))
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
 def _get_bounds(elements: List[Element]) -> Optional[Bounds]:
     """The area that the elements take up, or None if there are none."""
     boxes: List[Bounds] = []
@@ -47,7 +58,7 @@ def _get_bounds(elements: List[Element]) -> Optional[Bounds]:
         elif isinstance(element, TableElement):
             boxes.append((element.x, element.y, element.x + sum(element.columns), element.y + sum(element.rows)))
         else:
-            boxes.append((element.x, element.y, element.x + element.label.w, element.y + element.label.h))
+            boxes.append(_get_text_bounds(element))
     if not boxes:
         return None
     left, top, right, bottom = zip(*boxes)

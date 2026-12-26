@@ -2,10 +2,10 @@
 import { DEFAULT_SLIDE_SIZE_PX, MAX_SLIDE_SIZE_PX, type ConversionConfig } from "../config";
 import { pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
-import type { ConnectorElement, Element, Page } from "../model/model";
+import { create, Label, type ConnectorElement, type Element, type Page } from "../model/model";
 import { attachConnector } from "./connector_shape";
 import { addConnector } from "./connectors";
-import { addTextBox, ShapeWriter } from "./shapes";
+import { addTextBox, rotateWith, ShapeWriter } from "./shapes";
 import { Slide, type Drawn } from "./slide";
 import { addTable } from "./tables";
 import { hasImages, isWebLink } from "./text";
@@ -111,8 +111,10 @@ async function addElements(
       if (element.jumps && slide.nodes.length > count + 1) addGroup(slide, "connector-group", element.id, count);
     } else {
       const name = element.id ? `drawio2pptx:text:${element.id}` : null;
-      addTextBox(slide, name, element.label, element.x, element.y, config);
-      await shapeWriter.addLabelImages(slide, element.label, element);
+      const { label, rotation } = element;
+      const [x, y] = rotation ? rotateWith([label.x, label.y], [label.w, label.h], [0, 0], rotation) : [label.x, label.y];
+      addTextBox(slide, name, create(Label, { ...label, x, y }), element.x, element.y, config, rotation);
+      await shapeWriter.addLabelImages(slide, label, element, rotation);
     }
     // Images move with their text, and the texts of a drawing with the shape
     const isText = element.type === "shape" || element.type === "text";
