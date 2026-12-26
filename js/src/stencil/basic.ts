@@ -272,7 +272,8 @@ class Shape {
   }
 }
 
-const POLYGON = "mxgraph.basic.polygon";
+/** The most lines of a pattern. */
+const MAX_LINES = 500;
 
 /** A polygon or line whose points, as parts of the size, are in the style. */
 function drawPolygon(style: StyleValues, w: number, h: number): string {
@@ -300,9 +301,46 @@ function drawPolygon(style: StyleValues, w: number, h: number): string {
   return `<path>${path}${isOpen ? "" : "<close/>"}</path><fillstroke/>`;
 }
 
+/** A rectangle with lines in it. Each of its sides can be left out. */
+function drawPatternRect(style: StyleValues, w: number, h: number): string {
+  const pattern = style.fillStyle ?? "none";
+  const step = styleNumber(style, "step", 5);
+  const slanted = step * 1.41;
+  const { max, min } = Math;
+  let path = "";
+  const add = (names: string[], length: number, distance: number, line: (at: number) => number[]) => {
+    if (!names.includes(pattern) || distance <= 0) return;
+    const count = min(Math.trunc(length / distance) + 1, MAX_LINES);
+    for (let index = 0; index < count; index++) {
+      const [x1, y1, x2, y2] = line(index * distance);
+      path += pointTag("M", [x1, y1]) + pointTag("L", [x2, y2]);
+    }
+  };
+  add(["diag", "diagGrid"], w + h, slanted, (at) => [max(at - h, 0), min(at, h), min(at, w), max(at - w, 0)]);
+  add(["diagRev", "diagGrid"], w + h, slanted, (at) => [w - max(at - h, 0), min(at, h), w - min(at, w), max(at - w, 0)]);
+  add(["vert", "grid"], w, step, (at) => [at, 0, at, h]);
+  add(["hor", "grid"], h, step, (at) => [0, at, w, at]);
+  let drawing = `<rect x="0" y="0" w="${w}" h="${h}"/><fill/>`;
+  if (path) {
+    const color = (style.fillStrokeColor ?? "#cccccc").replace(/[<>&"]/g, "");
+    const width = styleNumber(style, "fillStrokeWidth", 1);
+    drawing += `<save/><strokecolor color="${color}"/><strokewidth width="${width}" fixed="1"/>` +
+      `<path>${path}</path><stroke/><restore/>`;
+  }
+  let border = pointTag("M", [0, 0]);
+  const corners: [string, number, number][] = [["top", w, 0], ["right", w, h], ["bottom", 0, h], ["left", 0, 0]];
+  for (const [side, x, y] of corners) border += pointTag((style[side] ?? "1") === "1" ? "L" : "M", [x, y]);
+  return `${drawing}<path>${border}</path><stroke/>`;
+}
+
+/** Shapes that depend on their style in too many ways for shapes.json. */
+const CODED: Record<string, (style: StyleValues, w: number, h: number) => string> = {
+  "mxgraph.basic.polygon": drawPolygon, "mxgraph.basic.patternfillrect": drawPatternRect,
+};
+
 /** Whether this shape is known here. */
 export function isDrawn(name: string): boolean {
-  return BPMN_SHAPES.includes(name) || name === POLYGON || find(name) !== undefined;
+  return BPMN_SHAPES.includes(name) || name in CODED || find(name) !== undefined;
 }
 
 /** Whether "rounded" changes the look of this shape. */
@@ -316,7 +354,7 @@ export function basicShape(name: string, style: StyleValues, w: number, h: numbe
   const definition = find(name);
   let drawing: string;
   if (BPMN_SHAPES.includes(name)) drawing = drawBpmnShape(name, style, w, h);
-  else if (name === POLYGON) drawing = drawPolygon(style, w, h);
+  else if (name in CODED) drawing = CODED[name](style, w, h);
   else if (definition) drawing = new Shape(definition, style, w, h).draw();
   else return null;
   if (name.startsWith("mxgraph.bpmn.task")) drawing += drawEvent(style, [0, 0, 20, 20]);

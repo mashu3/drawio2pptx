@@ -24,9 +24,11 @@ DASH_PATTERN_MAP: Dict[str, str] = {
 }
 
 
-# Hatchings (draw.io → DrawingML pattFill). All others look like "hachure"
+# Hatchings (draw.io → DrawingML pattFill)
 FILL_PATTERNS: Dict[str, str] = {
     "hachure": "wdUpDiag",
+    "hatch": "wdUpDiag",
+    "zigzag": "wdUpDiag",
     "cross-hatch": "openDmnd",
     "dots": "pct20",
     "dashed": "dashUpDiag",

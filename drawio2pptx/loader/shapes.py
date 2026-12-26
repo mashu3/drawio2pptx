@@ -13,6 +13,7 @@ from ..model.intermediate import (
     Header, Label, Picture, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
 )
 from .geometry import get_absolute_position, parse_geometry
+from .frames import glossy_parts, needs_parts, swimlane_parts
 from .labels import build_label
 from .resolver import ShapeResolver
 from .style import StyleExtractor
@@ -106,10 +107,26 @@ class ShapeReader:
             shape.preset = "roundRect"
             shape.adjustments = [corner_radius(values, w, h) / min(w, h)]
 
+        if (
+            values.get("glass") == "1" and shape_type != "swimlane" and shape.preset in ("rect", "roundRect", "ellipse")
+            and shape.style.fill and not shape.parts
+        ):
+            shape.parts = glossy_parts(shape.preset, values, w, h, shape.style.stroke_width)
         self._add_label(shape, cell, shape_type, values, is_image)
+        if is_image:
+            # Behind the image
+            shape.style.fill = self.style_extractor.color_parser.parse(values.get("imageBackground"))
+            shape.style.stroke = self.style_extractor.color_parser.parse(values.get("imageBorder"))
         if shape_type == "swimlane":
             size = shape_size(shape_type, values, "startSize")
-            if size > 0:
+            has_fill = shape.style.fill is not None
+            if size > 0 and needs_parts(values, has_fill):
+                shape.parts = swimlane_parts(
+                    values, w, h, size, self.style_extractor.extract_swimlane_fill_color(cell),
+                    self.style_extractor.color_parser.parse(values.get("separatorColor")),
+                    shape.style.stroke_width, has_fill,
+                )
+            elif size > 0:
                 shape.header = Header(
                     size=size,
                     horizontal=values.get("horizontal", "1") == "1",

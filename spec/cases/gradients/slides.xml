@@ -764,20 +764,61 @@
           <a:off x="2857500" y="3810000"/>
           <a:ext cx="952500" cy="571500"/>
         </a:xfrm>
-        <a:prstGeom prst="rect">
+        <a:custGeom>
           <a:avLst/>
-        </a:prstGeom>
-        <a:gradFill rotWithShape="1">
-          <a:gsLst>
-            <a:gs pos="38332">
-              <a:srgbClr val="FF0000"/>
-            </a:gs>
-            <a:gs pos="38334">
-              <a:srgbClr val="FFFFFF"/>
-            </a:gs>
-          </a:gsLst>
-          <a:lin ang="5400000" scaled="1"/>
-        </a:gradFill>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst>
+            <a:cxn ang="3cd4">
+              <a:pos x="hc" y="t"/>
+            </a:cxn>
+            <a:cxn ang="cd2">
+              <a:pos x="l" y="vc"/>
+            </a:cxn>
+            <a:cxn ang="cd4">
+              <a:pos x="hc" y="b"/>
+            </a:cxn>
+            <a:cxn ang="0">
+              <a:pos x="r" y="vc"/>
+            </a:cxn>
+          </a:cxnLst>
+          <a:rect l="0" t="0" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="952500" h="571500" stroke="0">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="952500" y="0"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="952500" y="219075"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="0" y="219075"/>
+              </a:lnTo>
+              <a:close/>
+            </a:path>
+            <a:path w="952500" h="571500" fill="none">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="952500" y="0"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="952500" y="571500"/>
+              </a:lnTo>
+              <a:lnTo>
+                <a:pt x="0" y="571500"/>
+              </a:lnTo>
+              <a:close/>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:solidFill>
+          <a:srgbClr val="FF0000"/>
+        </a:solidFill>
         <a:ln w="9525">
           <a:solidFill>
             <a:srgbClr val="000000"/>

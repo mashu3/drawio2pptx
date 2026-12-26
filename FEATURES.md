@@ -42,7 +42,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | `gradientColor`, `gradientDirection` | ✅ | ✅ | Including radial gradients. Headers of swimlanes get the plain fill color | [gradients](spec/cases/gradients) |
 | `shadow` | ✅ | ✅ | On cells and on the page. If a shape has several parts, only the first one has a shadow | [shadow](spec/cases/shadow), [connector-styles](spec/cases/connector-styles) |
 | Color, offset, blur and opacity of shadows (`shadowColor`, …) | ✅ | ✅ |  | [shadow](spec/cases/shadow) |
-| `glass` | ❌ | ❌ |  |  |
+| `glass` | ✅ | ✅ | Of rectangles, ellipses and swimlanes. Other shapes stay matte | [glass-and-patterns](spec/cases/glass-and-patterns) |
 | Hand-drawn look and hatchings (`sketch`, `comic`, `fillStyle`) | 🔶 | 🔶 | Hatchings become patterns of PowerPoint on white. Lines stay straight | [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 | Double borders (`double`) | ✅ | ✅ |  | [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
 | `linecap`, `linejoin` | ✅ | ✅ |  | [line-and-fill-styles](spec/cases/line-and-fill-styles) |
@@ -63,10 +63,10 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Step, cylinder, cube, note, folder, actor | ✅ | ✅ | With their sizes (`size`, `fixedSize`, `tabWidth`, …) | [shapes-basic](spec/cases/shapes-basic), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
 | Flowchart: process, predefined process, decision, data, document, tape, stored data, internal storage, manual input, extract, merge, off-page connector | ✅ | ✅ |  | [shapes-flowchart](spec/cases/shapes-flowchart) |
 | UML: actor, boundary, entity, control, lifeline, frame, package, start and end state | ✅ | ✅ |  | [shapes-uml](spec/cases/shapes-uml) |
-| Swimlanes, UML classes and lists | 🔶 | 🔶 | If the header has no fill, the color of the body is left out. `swimlaneHead`, `swimlaneBody` and `separatorColor` are ignored | [swimlanes](spec/cases/swimlanes) |
+| Swimlanes, UML classes and lists | ✅ | ✅ | Including `swimlaneHead`, `swimlaneBody` and `separatorColor` | [swimlanes](spec/cases/swimlanes), [swimlane-styles](spec/cases/swimlane-styles) |
 | Tables | 🔶 | 🔶 | Drawn as rectangles with their borders, not as a PowerPoint table | [tables](spec/cases/tables) |
 | Callout, card, cross, corner, tee, arrows, double ellipse, or, xor, delay, display, collate, sort, curly bracket, component, module, message, dimension, UML state, provided and required interface, … | ✅ | ✅ |  | [shapes-general](spec/cases/shapes-general), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions), [unsupported-shapes](spec/cases/unsupported-shapes) |
-| Freehand drawings, polygons and shapes with edited geometry (`shape=stencil(…)`) | ✅ | ✅ |  | [shapes-free-forms](spec/cases/shapes-free-forms) |
+| Freehand drawings, polygons and shapes with edited geometry (`shape=stencil(…)`) | ✅ | ✅ |  | [shapes-free-forms](spec/cases/shapes-free-forms), [glass-and-patterns](spec/cases/glass-and-patterns) |
 
 ## Shape libraries
 
@@ -83,7 +83,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Entity Relation | 🔶 | 🔶 | All shapes of the palette. Older shapes that draw.io no longer offers are rectangles | [tables](spec/cases/tables), [swimlanes](spec/cases/swimlanes), [shapes-general](spec/cases/shapes-general), [shapes-other-libraries](spec/cases/shapes-other-libraries) |
 | UML, UML 2.5 | ✅ | ✅ |  | [shapes-uml](spec/cases/shapes-uml), [shapes-general](spec/cases/shapes-general), [shapes-other-libraries](spec/cases/shapes-other-libraries) |
 | SysML | 🔶 | 🔶 | All except composite blocks with ports | [shapes-sysml](spec/cases/shapes-sysml) |
-| BPMN | ✅ | ✅ | Tasks, events, gateways, conversations, data objects and choreographies | [shapes-bpmn](spec/cases/shapes-bpmn), [shapes-bpmn-library](spec/cases/shapes-bpmn-library) |
+| BPMN | ✅ | ✅ | Tasks, events, gateways, conversations, data objects and choreographies | [shapes-bpmn](spec/cases/shapes-bpmn), [shapes-bpmn-library](spec/cases/shapes-bpmn-library), [swimlane-styles](spec/cases/swimlane-styles) |
 | Data Flow, Threat Modeling, Enterprise Integration | ✅ | ✅ |  | [shapes-other-libraries](spec/cases/shapes-other-libraries), [shapes-icons-in-boxes](spec/cases/shapes-icons-in-boxes) |
 | Lean Mapping, Bootstrap, Android, Mockups | 🔶 | 🔶 | Only some of the shapes. Others are rectangles, with a warning | [unsupported-shapes](spec/cases/unsupported-shapes) |
 | Kubernetes | ✅ | ✅ |  | [stencils-kubernetes](spec/cases/stencils-kubernetes) |
@@ -125,7 +125,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | PNG, JPEG and GIF images, embedded or from the web | ✅ | 🔶 | Browsers only load images from sites that allow it (CORS), such as the ones of draw.io | [images](spec/cases/images), [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
 | SVG images | ✅ | ✅ | Converted to PNG | [images](spec/cases/images) |
 | `imageAspect`, `opacity` and `rotation` of images | ✅ | ✅ |  | [images](spec/cases/images) |
-| `flipH`, `flipV`, `imageBorder` and `imageBackground` of images | ❌ | ❌ |  | [images](spec/cases/images) |
+| `flipH`, `flipV`, `imageBorder` and `imageBackground` of images | ✅ | ✅ |  | [images](spec/cases/images) |
 | Icons in boxes (`imageAlign`, `imageWidth`, …) | ✅ | ✅ |  | [images](spec/cases/images) |
 | Local image files | ❌ | ❌ | Left out with a warning. Their path is never sent to a server | [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
 | Links to web pages and mail addresses | ✅ | ✅ | On shapes and connectors, and in labels | [objects-and-links](spec/cases/objects-and-links) |

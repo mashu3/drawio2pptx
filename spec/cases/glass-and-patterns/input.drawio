@@ -1,0 +1,52 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="glass" value="glass" style="fillColor=#1BA1E2;fontColor=#FFFFFF;glass=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="rounded" value="rounded" style="rounded=1;fillColor=#1BA1E2;fontColor=#FFFFFF;glass=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="thick" value="thick" style="strokeWidth=4;fillColor=#1BA1E2;fontColor=#FFFFFF;glass=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="no-fill" value="none" style="fillColor=none;glass=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="40" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ellipse" value="ellipse" style="ellipse;fillColor=#1BA1E2;fontColor=#FFFFFF;glass=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="diag" value="" style="shape=mxgraph.basic.patternFillRect;fillStyle=diag;" vertex="1" parent="1">
+          <mxGeometry x="170" y="140" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="rev" value="" style="shape=mxgraph.basic.patternFillRect;fillStyle=diagRev;step=8;fillStrokeColor=#FF0000;fillStrokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="140" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="diag-grid" value="" style="shape=mxgraph.basic.patternFillRect;fillStyle=diagGrid;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="430" y="140" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="vert" value="" style="shape=mxgraph.basic.patternFillRect;fillStyle=vert;step=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="hor" value="" style="shape=mxgraph.basic.patternFillRect;fillStyle=hor;step=10;top=0;" vertex="1" parent="1">
+          <mxGeometry x="170" y="240" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="grid" value="" style="shape=mxgraph.basic.patternFillRect;fillStyle=grid;step=10;right=0;left=0;" vertex="1" parent="1">
+          <mxGeometry x="300" y="240" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="plain" value="plain" style="shape=mxgraph.basic.patternFillRect;bottom=0;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="430" y="240" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="drop" value="" style="shape=mxgraph.basic.drop;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="100" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="drop-wide" value="" style="shape=mxgraph.basic.drop;fillColor=#DAE8FC;rotation=90;" vertex="1" parent="1">
+          <mxGeometry x="170" y="340" width="100" height="70" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

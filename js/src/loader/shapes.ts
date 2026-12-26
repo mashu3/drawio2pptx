@@ -8,6 +8,8 @@ import {
   create, Header, Label, Picture, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
 } from "../model/model";
 import { getAbsolutePosition, parseGeometry } from "./geometry";
+import { parseColor } from "./color";
+import { glossyParts, needsParts, swimlaneParts } from "./frames";
 import { buildLabel } from "./labels";
 import type { ShapeResolver } from "./resolver";
 import { CellStyle } from "./style";
@@ -105,10 +107,26 @@ export class ShapeReader {
       shape.adjustments = [cornerRadius(values, w, h) / Math.min(w, h)];
     }
 
+    const { style: { fill, stroke_width: strokeWidth } } = shape;
+    if (
+      values.glass === "1" && shapeType !== "swimlane" && ["rect", "roundRect", "ellipse"].includes(shape.preset ?? "") &&
+      fill && !shape.parts.length
+    ) {
+      shape.parts = glossyParts(shape.preset, values, w, h, strokeWidth);
+    }
     shape.label = readLabel(cell, style, shape, shapeType, isImage);
-    if (shapeType === "swimlane" && shapeSize(shapeType, values, "startSize") > 0) {
+    if (isImage) {
+      // Behind the image
+      shape.style.fill = parseColor(values.imageBackground);
+      shape.style.stroke = parseColor(values.imageBorder);
+    }
+    const headerSize = shapeType === "swimlane" ? shapeSize(shapeType, values, "startSize") : 0;
+    if (headerSize > 0 && needsParts(values, fill !== null)) {
+      const separator = parseColor(values.separatorColor);
+      shape.parts = swimlaneParts(values, w, h, headerSize, style.swimlaneFill, separator, strokeWidth, fill !== null);
+    } else if (headerSize > 0) {
       shape.header = create(Header, {
-        size: shapeSize(shapeType, values, "startSize"), horizontal: (values.horizontal ?? "1") === "1",
+        size: headerSize, horizontal: (values.horizontal ?? "1") === "1",
         line: values.swimlaneLine !== "0", body_fill: style.swimlaneFill,
       });
     }

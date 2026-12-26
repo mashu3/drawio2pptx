@@ -8,6 +8,7 @@ from typing import Dict, List, Optional
 from lxml import etree as ET
 from lxml import html as lxml_html
 
+from ..data.lines import FILL_PATTERNS
 from ..data.shapes import NAMED_STYLES, SHAPE_NAMES, UNPREFIXED_SHAPES
 from ..logger import ConversionLogger
 from ..model.intermediate import Shadow, Style
@@ -136,10 +137,10 @@ class StyleExtractor:
         """Extract gradientDirection (north, south, east or west)."""
         return self.extract_style_value(cell.get("style", ""), "gradientDirection") or None
 
-    def extract_swimlane_fill_color(self, cell: ET.Element) -> str:
-        """Extract swimlaneFillColor (below the header), which is white by default."""
+    def extract_swimlane_fill_color(self, cell: ET.Element) -> Optional[str]:
+        """Extract swimlaneFillColor (below the header). It has no fill by default."""
         raw = self.extract_style_value(cell.get("style", ""), "swimlaneFillColor")
-        return self._parse_color_value(raw) or "FFFFFF"
+        return self._parse_color_value(raw, default="FFFFFF")
 
     def extract_stroke_color(self, cell: ET.Element) -> str:
         """Extract strokeColor, which is black by default."""
@@ -221,7 +222,7 @@ class StyleExtractor:
         if name == "auto":
             sketched = self.extract_style_value(style_str, "sketch") == "1"
             return "hachure" if sketched and fill not in (None, "FFFFFF") else None
-        return None if name == "solid" else name
+        return name if name in FILL_PATTERNS else None
 
     def build_style(self, cell: ET.Element, page: ET.Element, fill: Optional[str] = None) -> Style:
         """How a shape or connector is painted, except for the gradient."""

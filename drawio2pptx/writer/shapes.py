@@ -9,12 +9,12 @@ from pptx.shapes.autoshape import AutoShapeType
 from ..config import ConversionConfig
 from ..geom.units import px_to_emu
 from ..logger import ConversionLogger
-from ..model.intermediate import Label, ShapeElement, Style, Transform
+from ..model.intermediate import GLASS_FILL, Label, ShapeElement, Style, Transform
 from .connectors import add_line
 from .images import add_image
 from .text import write_label
-from .vector_shape import add_vector_part
-from .xml import a, add_color, add_shape_fill, set_line, set_shadow
+from .vector_shape import add_vector_part, set_half_filled_box
+from .xml import a, add_color, add_fill, add_shape_fill, set_line, set_shadow
 
 
 def _set_name(shape, kind: str, element_id: Optional[str], suffix: str = "") -> None:
@@ -48,12 +48,15 @@ class ShapeWriter:
         if shape.preset == "line":
             return self._add_line(shapes, shape)
 
-        result = self._add_parts(shapes, shape) if shape.parts else self._add_preset(shapes, shape)
+        if shape.parts:
+            result, text_shape = self._add_parts(shapes, shape)
+        else:
+            result = text_shape = self._add_preset(shapes, shape)
         label = shape.label
         # Mirroring a shape in PowerPoint mirrors its text too, so the label needs its own box
         flipped = shape.transform.flip_h or shape.transform.flip_v
         if label and label.inside and not flipped:
-            write_label(result.text_frame, label, self.config)
+            write_label(text_shape.text_frame, label, self.config)
         if shape.header and shape.header.line and shape.style.stroke:
             self._add_divider(shapes, shape)
 
@@ -89,8 +92,13 @@ class ShapeWriter:
         self._transform(result, shape.transform)
 
         style, properties = shape.style, result._element.spPr
-        if shape.header and style.fill and style.fill != shape.header.body_fill:
-            self._add_header_fill(properties, shape)
+        if shape.header and style.fill != shape.header.body_fill:
+            if style.fill and shape.header.body_fill:
+                self._add_header_fill(properties, shape)
+            else:
+                # PowerPoint blurs such a gradient if one of its colors is transparent
+                set_half_filled_box(properties, shape)
+                add_fill(properties, style.fill or shape.header.body_fill, style.fill_opacity)
         else:
             add_shape_fill(properties, style)
         set_line(result, style)
@@ -103,7 +111,11 @@ class ShapeWriter:
         return result
 
     def _add_parts(self, shapes, shape: ShapeElement):
-        """Draw the parts of a shape as freeforms, grouped if there is more than one."""
+        """
+        Draw the parts of a shape as freeforms, grouped if there is more than one.
+
+        Returns the first one, and the one for the text, which has to be in front of the shine of glass.
+        """
         if len(shape.parts) > 1:
             group = shapes.add_group_shape()
             _set_name(group, "shape-group", shape.id)
@@ -118,7 +130,7 @@ class ShapeWriter:
                 _set_name(result, "shape", shape.id)
             else:
                 _set_name(result, "shape-part", shape.id, f":{index}")
-        return first
+        return first, result if shape.parts[-1].fill == GLASS_FILL else first
 
     @staticmethod
     def _transform(result, transform: Transform) -> None:

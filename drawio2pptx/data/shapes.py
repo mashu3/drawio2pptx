@@ -12,6 +12,7 @@ SHAPE_NAMES: Dict[str, str] = {
     "ellipse": "ellipse",
     "circle": "ellipse",
     "line": "line",
+    "mxgraph.bpmn.swimlane": "swimlane",
     # mxgraph.basic shapes
     "mxgraph.basic.pentagon": "pentagon",
     "mxgraph.basic.octagon2": "octagon",
@@ -52,6 +53,7 @@ _PRESETS: Dict[str, str] = {
     "rectangle": "rect",
     "square": "rect",
     "line": "line",
+    "mxgraph.bpmn.swimlane": "swimlane",
     "rhombus": "diamond",
     "parallelogram": "parallelogram",
     "cloud": "cloud",

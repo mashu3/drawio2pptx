@@ -588,7 +588,7 @@
         </a:stretch>
       </p:blipFill>
       <p:spPr>
-        <a:xfrm>
+        <a:xfrm flipH="1">
           <a:off x="5381625" y="1333500"/>
           <a:ext cx="285750" cy="571500"/>
         </a:xfrm>
@@ -963,9 +963,13 @@
         <a:prstGeom prst="rect">
           <a:avLst/>
         </a:prstGeom>
-        <a:noFill/>
-        <a:ln>
-          <a:noFill/>
+        <a:solidFill>
+          <a:srgbClr val="FFFF00"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="FF0000"/>
+          </a:solidFill>
         </a:ln>
         <a:effectLst/>
       </p:spPr>

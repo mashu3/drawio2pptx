@@ -1,7 +1,8 @@
 /** Writes vector parts as native PowerPoint freeform shapes (DrawingML custGeom). */
 import { pxToEmu } from "../geom/units";
-import { SHAPE_FILL, SHAPE_STROKE, type Command, type Style, type VectorPart } from "../model/model";
-import { el, fillNode, lineDetails, shapeFillNode, type XmlNode } from "./xml";
+import { GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, type Command, type ShapeElement, type Style, type VectorPart } from "../model/model";
+import type { Frame } from "./slide";
+import { el, fillNode, glassFillNode, lineDetails, shapeFillNode, type XmlNode } from "./xml";
 
 const COMMAND_TAGS = { M: "a:moveTo", L: "a:lnTo", C: "a:cubicBezTo" };
 
@@ -24,12 +25,45 @@ function commandNode([op, ...values]: Command): XmlNode {
 
 /** A path of its own. The size (EMU) is the unit of the path: some viewers do not scale path coordinates. */
 export function geometryNode(path: XmlNode[], w: number, h: number, hasSites: boolean): XmlNode {
+  return customGeometry([el("a:path", { w, h }, ...path)], hasSites);
+}
+
+function customGeometry(paths: XmlNode[], hasSites: boolean): XmlNode {
   const sites = SITES.map(([ang, x, y]) => el("a:cxn", { ang }, el("a:pos", { x, y })));
   const [l, t] = hasSites ? ["0", "0"] : ["l", "t"];
   return el(
     "a:custGeom", {}, el("a:avLst"), el("a:gdLst"), el("a:ahLst"), el("a:cxnLst", {}, ...(hasSites ? sites : [])),
-    el("a:rect", { l, t, r: "r", b: "b" }), el("a:pathLst", {}, el("a:path", { w, h }, ...path)),
+    el("a:rect", { l, t, r: "r", b: "b" }), el("a:pathLst", {}, ...paths),
   );
+}
+
+/** A box with a radius for each corner, clockwise from the top left. */
+function boxCommands(x0: number, y0: number, x1: number, y1: number, radii: number[]): Command[] {
+  const commands: Command[] = [];
+  const corners = [[x0, y0, 0, 1], [x1, y0, -1, 0], [x1, y1, 0, -1], [x0, y1, 1, 0]];
+  for (const [index, [x, y, dx, dy]] of corners.entries()) {
+    const r = Math.max(0, Math.min(radii[index], x1 - x0, y1 - y0));
+    commands.push([index ? "L" : "M", x + dx * r, y + dy * r]);
+    // The curve leaves the corner at a right angle, and its control points are at 0.4477 of the radius
+    const k = 0.4477 * r;
+    if (r) commands.push(["C", x + dx * k, y + dy * k, x + dy * k, y - dx * k, x + dy * r, y - dx * r]);
+  }
+  return [...commands, ["Z"]];
+}
+
+/** The geometry of a swimlane of which only the header or only the body gets the fill. Its size is in EMU. */
+export function halfFilledBox({ w, h, header, style, preset, adjustments }: ShapeElement, frame: Frame): XmlNode {
+  const { horizontal } = header!;
+  const size = Math.min(header!.size, horizontal ? h : w);
+  const r = preset === "roundRect" ? adjustments[0] * Math.min(w, h) : 0;
+  const boxes = horizontal
+    ? [boxCommands(0, 0, w, size, [r, r, 0, 0]), boxCommands(0, size, w, h, [0, 0, r, r])]
+    : [boxCommands(0, 0, size, h, [r, 0, 0, r]), boxCommands(size, 0, w, h, [0, r, r, 0])];
+  const bounds = { w: frame.w, h: frame.h };
+  return customGeometry([
+    el("a:path", { ...bounds, stroke: 0 }, ...boxes[style.fill ? 0 : 1].map(commandNode)),
+    el("a:path", { ...bounds, fill: "none" }, ...boxCommands(0, 0, w, h, [r, r, r, r]).map(commandNode)),
+  ], true);
 }
 
 /** The geometry, fill and line of a part of a shape with the given size (EMU). */
@@ -39,6 +73,9 @@ export function writeVectorPart(part: VectorPart, style: Style, w: number, h: nu
     geometryNode(part.commands.map(commandNode), w, h, true),
     part.fill === SHAPE_FILL
       ? shapeFillNode(style, part.fill_alpha)
+      : part.fill === GLASS_FILL
+      // The path starts at 40 % of the height of the glass, and the color ends at 60 %
+      ? glassFillNode((1.5 * pxToEmu(part.commands[0][2]!)) / h, style.fill_opacity)
       : fillNode(resolveColor(part.fill, style), part.fill_alpha * style.fill_opacity),
     el(
       "a:ln", { w: pxToEmu(part.stroke_width), cap },

@@ -56,6 +56,15 @@ def add_shape_fill(parent: ET._Element, style: Style, opacity: float = 1.0) -> N
         add_fill(parent, style.fill, opacity)
 
 
+def add_glass_fill(parent: ET._Element, end: float, opacity: float) -> None:
+    """Add a white that fades out downwards. "end" is where it ends, as a part of the height."""
+    gradient = ET.SubElement(parent, a("gradFill"), rotWithShape="1")
+    stops = ET.SubElement(gradient, a("gsLst"))
+    for position, alpha in ((0, 0.9), (round(min(end, 1.0) * 100000), 0.1), (100000, 0.1)):
+        add_color(ET.SubElement(stops, a("gs"), pos=str(position)), "FFFFFF", alpha * opacity)
+    ET.SubElement(gradient, a("lin"), ang="5400000", scaled="0")
+
+
 def _add_gradient(parent: ET._Element, style: Style, opacity: float) -> None:
     gradient = ET.SubElement(parent, a("gradFill"), rotWithShape="1")
     stops = ET.SubElement(gradient, a("gsLst"))

@@ -1,0 +1,49 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="back" value="" style="fillColor=#E0E0E0;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="640" height="420" as="geometry"/>
+        </mxCell>
+        <mxCell id="body-default" value="a" style="swimlane;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="130" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="body-none" value="b" style="swimlane;swimlaneFillColor=none;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="190" y="40" width="130" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="head-none" value="c" style="swimlane;fillColor=none;swimlaneFillColor=#FFF2CC;" vertex="1" parent="1">
+          <mxGeometry x="340" y="40" width="130" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="all-none" value="d" style="swimlane;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="490" y="40" width="130" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="no-head" value="e" style="swimlane;swimlaneHead=0;swimlaneFillColor=#FFF2CC;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="130" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="no-body" value="f" style="swimlane;swimlaneBody=0;swimlaneFillColor=#FFF2CC;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="190" y="160" width="130" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="separator" value="g" style="swimlane;separatorColor=#FF0000;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="340" y="160" width="130" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="left" value="h" style="swimlane;horizontal=0;swimlaneBody=0;separatorColor=#FF0000;startSize=30;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="490" y="160" width="130" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="bpmn" value="i" style="shape=mxgraph.bpmn.swimlane;startSize=20;isCollection=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="130" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="glass" value="j" style="swimlane;glass=1;fillColor=#1BA1E2;" vertex="1" parent="1">
+          <mxGeometry x="190" y="280" width="130" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="no-line" value="k" style="swimlane;swimlaneLine=0;swimlaneHead=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="340" y="280" width="130" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="rounded-none" value="l" style="swimlane;rounded=1;fillColor=none;swimlaneFillColor=#FFF2CC;" vertex="1" parent="1">
+          <mxGeometry x="490" y="280" width="130" height="100" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

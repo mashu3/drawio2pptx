@@ -74,7 +74,7 @@
         "size": {"type": "number"},
         "horizontal": {"type": "boolean", "default": true},
         "line": {"type": "boolean", "default": true},
-        "body_fill": {"type": "string", "default": "FFFFFF"}
+        "body_fill": {"type": "string"}
       },
       "required": ["size"],
       "additionalProperties": false
@@ -268,7 +268,7 @@
     },
     "VectorPart": {
       "type": "object",
-      "description": "A path painted with one fill and stroke, relative to the top left of the shape. Commands are (\"M\", x, y), (\"L\", x, y), (\"C\", x1, y1, x2, y2, x3, y3) and (\"Z\",). Colors are RRGGBB, SHAPE_FILL, SHAPE_STROKE, or None for no paint.",
+      "description": "A path painted with one fill and stroke, relative to the top left of the shape. Commands are (\"M\", x, y), (\"L\", x, y), (\"C\", x1, y1, x2, y2, x3, y3) and (\"Z\",). Colors are RRGGBB, SHAPE_FILL, SHAPE_STROKE, GLASS_FILL, or None for no paint.",
       "properties": {
         "commands": {
           "type": "array",

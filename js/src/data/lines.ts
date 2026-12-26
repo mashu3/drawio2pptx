@@ -15,9 +15,9 @@ const DASH_PATTERNS: Record<string, string> = {
   none: "solid",
 };
 
-/** Hatchings, by their name in DrawingML. All others look like "hachure". */
+/** Hatchings, by their name in DrawingML. */
 export const FILL_PATTERNS: Record<string, string> = {
-  hachure: "wdUpDiag",
+  hachure: "wdUpDiag", hatch: "wdUpDiag", zigzag: "wdUpDiag",
   "cross-hatch": "openDmnd",
   dots: "pct20",
   dashed: "dashUpDiag",

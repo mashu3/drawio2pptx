@@ -28,7 +28,8 @@ _POINT_TAGS = {
     "M": '<move x="{}" y="{}"/>', "L": '<line x="{}" y="{}"/>', "Q": '<quad x1="{}" y1="{}" x2="{}" y2="{}"/>',
     "C": '<curve x1="{}" y1="{}" x2="{}" y2="{}" x3="{}" y3="{}"/>',
 }
-_POLYGON = "mxgraph.basic.polygon"
+# The most lines of a pattern
+_MAX_LINES = 500
 _PAINT = {"F": "<fill/>", "S": "<stroke/>", "FS": "<fillstroke/>"}
 
 
@@ -257,9 +258,44 @@ def _draw_polygon(style: Mapping[str, str], w: float, h: float) -> str:
     return f"<path>{path}{'' if is_open else '<close/>'}</path><fillstroke/>"
 
 
+def _draw_pattern_rect(style: Mapping[str, str], w: float, h: float) -> str:
+    """mxgraph.basic.patternFillRect: a rectangle with lines in it. Each of its sides can be left out."""
+    pattern, step = style.get("fillStyle", "none"), style_number(style, "step", 5.0)
+    slanted = step * 1.41
+    lines: List[Tuple[float, float, float, float]] = []
+
+    def add(names: Tuple[str, str], length: float, distance: float, line) -> None:
+        if pattern in names and distance > 0:
+            lines.extend(line(index * distance) for index in range(min(int(length / distance) + 1, _MAX_LINES)))
+
+    add(("diag", "diagGrid"), w + h, slanted, lambda at: (max(at - h, 0), min(at, h), min(at, w), max(at - w, 0)))
+    add(("diagRev", "diagGrid"), w + h, slanted, lambda at: (
+        w - max(at - h, 0), min(at, h), w - min(at, w), max(at - w, 0)
+    ))
+    add(("vert", "grid"), w, step, lambda at: (at, 0, at, h))
+    add(("hor", "grid"), h, step, lambda at: (0, at, w, at))
+    point = _POINT_TAGS
+    drawing = f"<rect x=\"0\" y=\"0\" w=\"{w}\" h=\"{h}\"/><fill/>"
+    if lines:
+        path = "".join(point["M"].format(*line[:2]) + point["L"].format(*line[2:]) for line in lines)
+        color, width = quoteattr(style.get("fillStrokeColor", "#cccccc")), style_number(style, "fillStrokeWidth", 1.0)
+        drawing += (
+            f"<save/><strokecolor color={color}/><strokewidth width=\"{width}\" fixed=\"1\"/>"
+            f"<path>{path}</path><stroke/><restore/>"
+        )
+    border = point["M"].format(0, 0)
+    for side, x, y in (("top", w, 0), ("right", w, h), ("bottom", 0, h), ("left", 0, 0)):
+        border += point["L" if style.get(side, "1") == "1" else "M"].format(x, y)
+    return f"{drawing}<path>{border}</path><stroke/>"
+
+
+# Shapes that depend on their style in too many ways for shapes.json
+_CODED = {"mxgraph.basic.polygon": _draw_polygon, "mxgraph.basic.patternfillrect": _draw_pattern_rect}
+
+
 def is_drawn(name: str) -> bool:
     """Whether this shape is known here."""
-    return name in BPMN_SHAPES or name == _POLYGON or _find(name) is not None
+    return name in BPMN_SHAPES or name in _CODED or _find(name) is not None
 
 
 def has_round_corners(name: str) -> bool:
@@ -275,8 +311,8 @@ def basic_shape(name: str, style: Mapping[str, str], w: float, h: float) -> Opti
     definition = _find(name)
     if name in BPMN_SHAPES:
         drawing = draw_bpmn_shape(name, style, w, h)
-    elif name == _POLYGON:
-        drawing = _draw_polygon(style, w, h)
+    elif name in _CODED:
+        drawing = _CODED[name](style, w, h)
     elif definition is not None:
         drawing = _Shape(definition, style, w, h).draw()
         if name.startswith("mxgraph.bpmn.task"):

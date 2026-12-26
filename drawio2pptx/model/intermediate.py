@@ -9,6 +9,7 @@ from typing import List, Literal, Optional, Tuple, Union
 
 # Colors of a VectorPart that stand for the fill and stroke of its shape
 SHAPE_FILL = "shape-fill"
+GLASS_FILL = "glass"  # White that fades out towards the bottom
 SHAPE_STROKE = "shape-stroke"
 
 
@@ -122,7 +123,7 @@ class Header:
     size: float
     horizontal: bool = True  # At the top. Otherwise it is on the left
     line: bool = True  # Draw a line below the header
-    body_fill: str = "FFFFFF"
+    body_fill: Optional[str] = None
 
 
 @dataclass
@@ -131,7 +132,7 @@ class VectorPart:
     A path painted with one fill and stroke, relative to the top left of the shape.
 
     Commands are ("M", x, y), ("L", x, y), ("C", x1, y1, x2, y2, x3, y3) and ("Z",).
-    Colors are RRGGBB, SHAPE_FILL, SHAPE_STROKE, or None for no paint.
+    Colors are RRGGBB, SHAPE_FILL, SHAPE_STROKE, GLASS_FILL, or None for no paint.
     """
     commands: List[tuple] = field(default_factory=list)
     fill: Optional[str] = None

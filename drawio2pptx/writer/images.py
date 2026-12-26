@@ -16,7 +16,10 @@ from .xml import a
 def add_image(shapes, shape: ShapeElement, config: ConversionConfig):
     """Add the picture of a shape. Returns None if the image cannot be loaded."""
     picture = shape.picture
-    left, top = px_to_emu(shape.x + picture.x), px_to_emu(shape.y + picture.y)
+    flip_h, flip_v = shape.transform.flip_h, shape.transform.flip_v
+    x = shape.w - picture.x - picture.w if flip_h else picture.x
+    y = shape.h - picture.y - picture.h if flip_v else picture.y
+    left, top = px_to_emu(shape.x + x), px_to_emu(shape.y + y)
     width, height = px_to_emu(picture.w), px_to_emu(picture.h)
     embedded = picture.source.startswith("data:")
     content, image_width, image_height, _ = prepare_image_for_pptx(
@@ -40,6 +43,9 @@ def add_image(shapes, shape: ShapeElement, config: ConversionConfig):
     if picture.opacity < 1:
         ET.SubElement(result._element.find(f".//{a('blip')}"), a("alphaModFix"), amt=str(round(picture.opacity * 100000)))
     result.line.fill.background()
+    for name, is_set in (("flipH", flip_h), ("flipV", flip_v)):
+        if is_set:
+            result._element.spPr.find(a("xfrm")).set(name, "1")
     if shape.transform.rotation:
         result.rotation = shape.transform.rotation
     return result

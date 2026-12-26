@@ -8,6 +8,8 @@ import type { Point } from "../geom/polyline";
 
 /** Colors of a VectorPart that stand for the fill and stroke of its shape. */
 export const SHAPE_FILL = "shape-fill";
+/** White that fades out towards the bottom. */
+export const GLASS_FILL = "glass";
 export const SHAPE_STROKE = "shape-stroke";
 
 /** Text with the same format. */
@@ -116,14 +118,14 @@ export class Header {
   size = 0;
   horizontal = true; // At the top. Otherwise it is on the left
   line = true; // Draw a line below the header
-  body_fill = "FFFFFF";
+  body_fill: string | null = null;
 }
 
 export type Command = ["M" | "L", number, number] | ["C", number, number, number, number, number, number] | ["Z"];
 
 /**
  * A path painted with one fill and stroke, relative to the top left of the shape.
- * Colors are RRGGBB, SHAPE_FILL, SHAPE_STROKE, or null for no paint.
+ * Colors are RRGGBB, SHAPE_FILL, SHAPE_STROKE, GLASS_FILL, or null for no paint.
  */
 export class VectorPart {
   commands: Command[] = [];

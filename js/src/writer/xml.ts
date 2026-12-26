@@ -62,6 +62,16 @@ export function fillNode(color: string | null, opacity = 1): XmlNode {
 
 const GRADIENT_ANGLES: Record<string, number> = { east: 0, south: 90, west: 180, north: 270 };
 
+/** A white that fades out downwards. "end" is where it ends, as a part of the height. */
+export function glassFillNode(end: number, opacity: number): XmlNode {
+  const stop = (pos: number, alpha: number) => el("a:gs", { pos }, colorNode("FFFFFF", alpha * opacity));
+  return el(
+    "a:gradFill", { rotWithShape: 1 },
+    el("a:gsLst", {}, stop(0, 0.9), stop(round(Math.min(end, 1) * 100000), 0.1), stop(100000, 0.1)),
+    el("a:lin", { ang: 5400000, scaled: 0 }),
+  );
+}
+
 function gradientNode(style: Style, opacity: number): XmlNode {
   const stop = (pos: number, color: string) => el("a:gs", { pos }, colorNode(color, opacity));
   const direction = (style.gradient_direction ?? "").toLowerCase();

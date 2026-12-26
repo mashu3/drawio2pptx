@@ -4,13 +4,13 @@ import type { Point } from "../geom/polyline";
 import { EMU_PER_PX, pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
 import { ImageLoader } from "../media/image_utils";
-import { create, Style, type Label, type ShapeElement } from "../model/model";
+import { create, GLASS_FILL, Style, type Label, type ShapeElement } from "../model/model";
 import { round } from "../numbers";
 import { addLine } from "./connectors";
 import { presetNode, type Drawn, type Frame, type Slide } from "./slide";
 import { emptyText, writeLabel } from "./text";
-import { writeVectorPart } from "./vector_shape";
-import { colorNode, el, lineNode, shadowNode, shapeFillNode, type XmlNode } from "./xml";
+import { halfFilledBox, writeVectorPart } from "./vector_shape";
+import { colorNode, el, fillNode, lineNode, shadowNode, shapeFillNode, type XmlNode } from "./xml";
 
 function nameOf(kind: string, id: string | null, suffix = ""): string | null {
   return id ? `drawio2pptx:${kind}:${id}${suffix}` : null;
@@ -70,8 +70,11 @@ export class ShapeWriter {
   }
 
   private async addPicture(slide: Slide, shape: ShapeElement): Promise<Drawn | null> {
-    const { source, x, y, w, h, stretch, opacity } = shape.picture!;
-    const frame = { ...frameOf(shape.x + x, shape.y + y, w, h), rotation: shape.transform.rotation };
+    const { source, w, h, stretch, opacity } = shape.picture!;
+    const { rotation, flip_h: flipH, flip_v: flipV } = shape.transform;
+    const x = flipH ? shape.w - shape.picture!.x - w : shape.picture!.x;
+    const y = flipV ? shape.h - shape.picture!.y - h : shape.picture!.y;
+    const frame = { ...frameOf(shape.x + x, shape.y + y, w, h), rotation, flipH, flipV };
     const image = await this.images.load(source, [Math.trunc(frame.w / EMU_PER_PX), Math.trunc(frame.h / EMU_PER_PX)]);
     if (!image) {
       const name = source.startsWith("data:") ? `${source.slice(0, 40)}...` : source;
@@ -102,20 +105,31 @@ function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNod
     isNumbered ? `adj${index + 1}` : "adj", Math.trunc(value * 100000),
   ]));
   if (preset === "hexagon") guides.vf = 115470; // The height, which python-pptx also writes
-  const hasHeader = header && style.fill && style.fill !== header.body_fill;
+  const hasHeader = header && style.fill !== header.body_fill;
+  let look = [presetNode(preset, guides), shapeFillNode(style)];
+  if (hasHeader && style.fill && header.body_fill) look[1] = headerFill(shape);
+  else if (hasHeader) {
+    // PowerPoint blurs such a gradient if one of its colors is transparent
+    look = [halfFilledBox(shape, frame), fillNode(style.fill || header.body_fill, style.fill_opacity)];
+  }
   // Seen from the same side as in draw.io
   const scene = preset === "cube"
     ? el("a:scene3d", {}, el("a:camera", { prst: "isometricLeftDown" }), el("a:lightRig", { rig: "threePt", dir: "t" }))
     : null;
   return slide.addShape(nameOf("shape", shape.id), frame, preset, [
-    presetNode(preset, guides), hasHeader ? headerFill(shape) : shapeFillNode(style),
+    ...look,
     lineNode(style),
     shadowNode(style.shadow), scene,
   ], text);
 }
 
-/** Draw the parts of a shape as freeforms, grouped if there is more than one. The first one has the text. */
+/**
+ * Draw the parts of a shape as freeforms, grouped if there is more than one. The first one has the
+ * text, but it has to be in front of the shine of glass.
+ */
 function addParts(slide: Slide, { id, parts, style }: ShapeElement, frame: Frame, text: XmlNode): Drawn {
+  const last = parts.length - 1;
+  const textIndex = parts[last].fill === GLASS_FILL ? last : 0;
   const add = (): Drawn => {
     const drawn = parts.map((part, index) => {
       const name = index ? nameOf("shape-part", id, `:${index}`) : nameOf("shape", id);
@@ -123,7 +137,7 @@ function addParts(slide: Slide, { id, parts, style }: ShapeElement, frame: Frame
       const properties = [
         ...writeVectorPart(part, style, frame.w, frame.h), shadowNode(index ? null : style.shadow),
       ];
-      return slide.addShape(name, frame, null, properties, index ? emptyText() : text);
+      return slide.addShape(name, frame, null, properties, index === textIndex ? text : emptyText());
     });
     return drawn[0];
   };
@@ -137,7 +151,7 @@ function headerFill({ header, style, w, h }: ShapeElement): XmlNode {
   const stop = (pos: number, color: string) => el("a:gs", { pos }, colorNode(color, style.fill_opacity));
   return el(
     "a:gradFill", { rotWithShape: 1 },
-    el("a:gsLst", {}, stop(Math.max(0, position - 1), style.fill!), stop(Math.min(100000, position + 1), bodyFill)),
+    el("a:gsLst", {}, stop(Math.max(0, position - 1), style.fill!), stop(Math.min(100000, position + 1), bodyFill!)),
     el("a:lin", { ang: horizontal ? 5400000 : 0, scaled: 1 }),
   );
 }

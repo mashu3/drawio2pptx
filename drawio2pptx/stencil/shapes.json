@@ -727,6 +727,13 @@
       "L w b Q w*5/6 h-1.4*d w*2/3 b Q w/2 h+.4*d w/3 b Q w/6 h-1.4*d 0 b Z FS"
     ]
   },
+  "mxgraph.basic.drop": {
+    "let": {"r": "min(w, h)/2", "e": "h-r", "x": "r*sqrt(e*e-r*r)/e", "y": "e-r*r/e"},
+    "draw": [
+      "M w/2 0 L w/2+x y A r r 0 1 w/2+r e A r r 0 1 w/2 h",
+      "A r r 0 1 w/2-r e A r r 0 1 w/2-x y Z FS"
+    ]
+  },
   "mxgraph.gcp2.doublerect": {"draw": "RR 8 8 w-8 h-8 1 FS RR 0 0 w-8 h-8 1 FS"},
   "mxgraph.networks.bus": {
     "let": {"y": "h/2"},

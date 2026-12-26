@@ -1,4 +1,5 @@
 /** Reads the style of draw.io cells, such as "ellipse;fillColor=#FF0000;". */
+import { FILL_PATTERNS } from "../data/lines";
 import { lookup } from "../data/lookup";
 import { NAMED_STYLES, SHAPE_NAMES, UNPREFIXED_SHAPES, type StyleValues } from "../data/shapes";
 import { attribute, findAll, parseHtml } from "../dom";
@@ -80,9 +81,9 @@ export class CellStyle {
     return readColor(this.get("gradientColor"), "E0E0E0");
   }
 
-  /** The color below the header of a swimlane. */
-  get swimlaneFill(): string {
-    return readColor(this.values.swimlaneFillColor ?? null) ?? "FFFFFF";
+  /** The color below the header of a swimlane. It has none by default. */
+  get swimlaneFill(): string | null {
+    return readColor(this.values.swimlaneFillColor ?? null, "FFFFFF");
   }
 
   /** The line, which is black by default. */
@@ -137,7 +138,7 @@ export class CellStyle {
   private getFillPattern(fill: string | null): string | null {
     const name = this.values.fillStyle || "auto";
     if (name === "auto") return this.values.sketch === "1" && fill !== null && fill !== "FFFFFF" ? "hachure" : null;
-    return name === "solid" ? null : name;
+    return lookup(FILL_PATTERNS, name) ? name : null;
   }
 
   /** How a shape or connector is painted, except for the gradient. */

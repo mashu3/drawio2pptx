@@ -150,7 +150,7 @@ def test_style_extractor_extract_swimlane_fill_color() -> None:
     cell = _cell({"style": "swimlaneFillColor=#eeeeee"})
     assert ext.extract_swimlane_fill_color(cell) == "EEEEEE"
     cell = _cell({"style": "swimlaneFillColor=none"})
-    assert ext.extract_swimlane_fill_color(cell) == "FFFFFF"
+    assert ext.extract_swimlane_fill_color(cell) is None
 
 
 def test_style_extractor_extract_stroke_color() -> None:
