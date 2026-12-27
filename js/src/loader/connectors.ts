@@ -3,7 +3,7 @@ import { DEFAULT_ARROW_SIZE, FILL_PATTERNS, findNativeArrow } from "../data/line
 import { lookup } from "../data/lookup";
 import { styleNumber, type StyleValues } from "../data/shapes";
 import { attribute, findChildren, findFirst } from "../dom";
-import { anchorPoint, perimeterPoint, type Outline } from "../geom/perimeter";
+import { anchorPoint, perimeterPoint, turnedBounds, type Outline } from "../geom/perimeter";
 import { distance, labelPoint, type Point } from "../geom/polyline";
 import { Rect } from "../geom/rect";
 import {
@@ -166,6 +166,7 @@ function resolvePoints(
   const number = (key: string, fallback: number) => parseNumber(style[key]) ?? fallback;
   const fixPoint = (shape: Outline | undefined, point: Point | null, name: "exit" | "entry"): Point | null => {
     if (!shape) return point;
+    if (shape.style.perimeter === "centerPerimeter") return shape.area.center;
     const [relX, relY] = [parseNumber(style[`${name}X`]), parseNumber(style[`${name}Y`])];
     if (relX === null || relY === null) return null;
     const [dx, dy] = [number(`${name}Dx`, 0), number(`${name}Dy`, 0)];
@@ -173,12 +174,12 @@ function resolvePoints(
   };
   const makeEnd = (shape: Outline | undefined, point: Point | null, name: "source" | "target"): End =>
     shape
-      ? new End(shape.area, point, style[`${name}PortConstraint`] || shape.style.portConstraint)
+      ? new End(shape.area, point, shape.style.portConstraint || style[`${name}PortConstraint`])
       : new End(null, point);
   const [start, stop] = [fixPoint(source, sourcePoint, "exit"), fixPoint(target, targetPoint, "entry")];
   const [from, to] = [makeEnd(source, start, "source"), makeEnd(target, stop, "target")];
 
-  const edgeStyle = (style.edgeStyle ?? "").toLowerCase();
+  const edgeStyle = (style.noEdgeStyle ?? "0") === "0" ? (style.edgeStyle ?? "").toLowerCase() : "";
   let orthogonal = ["elbow", "orthogonal", "segment", "entityrelation", "sidetoside", "toptobottom"]
     .some((name) => edgeStyle.includes(name));
   // Connectors with orthogonalLoop=1 and a fixed end take the usual way
@@ -187,10 +188,10 @@ function resolvePoints(
     ((!start && !stop) || style.orthogonalLoop !== "1");
   const waypoint = waypoints[0] ?? null;
   let bends = waypoints;
-  if (isLoop && start && stop) {
-    bends = waypoints;
-  } else if (source && (isLoop || edgeStyle.includes("loop"))) {
-    bends = loopBends(source.area, waypoint, style.direction ?? "west", number("segment", 10));
+  if (isLoop || edgeStyle.includes("loop")) {
+    if (!start || !stop) {
+      bends = source ? loopBends(source.area, waypoint, style.direction ?? "west", number("segment", 10)) : [];
+    }
   } else if (edgeStyle.includes("elbow")) {
     bends = elbowBends(from, to, waypoint, style.elbow === "vertical");
   } else if (edgeStyle.includes("sequence")) {
@@ -203,15 +204,20 @@ function resolvePoints(
     bends = elbowBends(from, to, waypoint, edgeStyle.includes("toptobottom"), true);
   } else if (edgeStyle.includes("isometric")) {
     bends = isometricBends(from, to, waypoint, style.elbow === "vertical");
-  } else if (orthogonal && waypoint) {
-    bends = waypointBends(from, to, waypoints);
   } else if (edgeStyle.includes("entityrelation")) {
     bends = relationBends(from, to, number("segment", 30));
+  } else if (orthogonal && waypoint) {
+    bends = waypointBends(from, to, waypoints);
   } else if (edgeStyle.includes("segment")) {
     bends = segmentBends(from, to);
   } else if (orthogonal) {
-    bends = orthogonalBends(from, to, [getJettySize(style, "source", "start"), getJettySize(style, "target", "end")]);
+    let buffers: [number, number] = [getJettySize(style, "source", "start"), getJettySize(style, "target", "end")];
+    if (source === target) buffers = [Math.max(...buffers), Math.max(...buffers)];
+    const turn = (end: End, shape: Outline | undefined) =>
+      shape ? new End(turnedBounds(shape), end.point, end.allowed) : end;
+    bends = orthogonalBends(turn(from, source), turn(to, target), buffers);
   }
+  if (style.orthogonal !== undefined && !edgeStyle.includes("isometric")) orthogonal = style.orthogonal !== "0";
 
   const spacing = (name: string) => number("perimeterSpacing", 0) + number(`${name}PerimeterSpacing`, 0);
   const last = stop ?? perimeterPoint(

@@ -185,20 +185,21 @@ export function waypointBends(source: End, target: End, waypoints: Point[]): Poi
 
 /** Bends of an entity relation connector: a short horizontal piece at both ends and a straight line between. */
 export function relationBends(source: End, target: End, stub: number): Point[] {
-  const [s, t] = [source.box, target.box];
-  const [first, second] = ([[source, s, t], [target, t, s]] as [End, Rect, Rect][]).map(([end, box, other]) => {
-    let [x, y] = end.point ?? box.center;
-    const leftwards = end.point && end.bounds ? x < box.center[0] : other.right < box.x;
-    if (!end.point) x = leftwards ? box.x : box.right;
-    const outwards = leftwards ? -1 : 1;
-    return { x: x + outwards * stub, y, outwards };
+  const [s, t] = [source, target].map(({ point, bounds }) => (point ? new Rect(...point, 0, 0) : bounds!));
+  const [first, second] = ([
+    [source, s, !!source.bounds && !!target.bounds && t.right < s.x],
+    [target, t, !target.bounds || s.right < t.x],
+  ] as [End, Rect, boolean][]).map(([end, box, usual]) => {
+    const isForced = !end.point && end.allowed && !(end.allowed.includes("east") && end.allowed.includes("west"));
+    const leftwards = isForced ? end.allowed === "west" : usual;
+    return { x: leftwards ? box.x - stub : box.right + stub, y: box.center[1], leftwards };
   });
   const [x1, y1, x2, y2] = [first.x, first.y, second.x, second.y];
-  if (first.outwards === second.outwards) {
-    const x = first.outwards < 0 ? Math.min(x1, x2) : Math.max(x1, x2);
+  if (first.leftwards === second.leftwards) {
+    const x = first.leftwards ? Math.min(x1, x2) : Math.max(x1, x2);
     return [[x, y1], [x, y2]];
   }
-  if ((x2 - x1) * first.outwards < 0) {
+  if (x1 < x2 === first.leftwards) {
     const middle = (y1 + y2) / 2;
     return [[x1, y1], [x1, middle], [x2, middle], [x2, y2]];
   }

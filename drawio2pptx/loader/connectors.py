@@ -8,7 +8,7 @@ from lxml import etree as ET
 
 from ..data.lines import DEFAULT_ARROW_SIZE, FILL_PATTERNS, find_native_arrow
 from ..data.shapes import style_number
-from ..geom.perimeter import Outline, Rect, anchor_point, perimeter_point
+from ..geom.perimeter import Outline, Rect, anchor_point, perimeter_point, turned_bounds
 from ..geom.polyline import label_point
 from ..geom.routing import (
     End, elbow_bends, isometric_bends, loop_bends, message_bends, orthogonal_bends, relation_bends, segment_bends, tidy,
@@ -259,6 +259,8 @@ class ConnectorReader:
             rel_x, rel_y = number(f"{name}X"), number(f"{name}Y")
             if shape is None:
                 fixed.append(point)
+            elif shape.style.get("perimeter") == "centerPerimeter":
+                fixed.append(shape.area.center)
             elif rel_x is None or rel_y is None:
                 fixed.append(None)
             else:
@@ -267,23 +269,27 @@ class ConnectorReader:
                     on_outline=values.get(f"{name}Perimeter") != "0",
                 ))
         ends = [
-            End(shape.area, point, values.get(f"{name}PortConstraint") or shape.style.get("portConstraint", ""))
+            End(shape.area, point, shape.style.get("portConstraint") or values.get(f"{name}PortConstraint", ""))
             if shape is not None else End(None, point)
             for shape, point, name in zip((source, target), fixed, ("source", "target"))
         ]
 
-        edge_style = values.get("edgeStyle", "").lower()
+        edge_style = values.get("edgeStyle", "").lower() if values.get("noEdgeStyle", "0") == "0" else ""
         orthogonal = any(name in edge_style for name in _ORTHOGONAL_STYLES)
         # Connectors with orthogonalLoop=1 and a fixed end take the usual way
         is_loop = source is not None and source is target and len(waypoints) < 2 and (
             fixed == [None, None] or values.get("orthogonalLoop") != "1"
         )
-        if is_loop and None not in fixed:
-            bends = list(waypoints)
-        elif is_loop or source is not None and "loop" in edge_style:
-            bends = loop_bends(
-                source.area, waypoints[0] if waypoints else None, values.get("direction", "west"), number("segment", 10.0)
-            )
+        if is_loop or "loop" in edge_style:
+            if None not in fixed:
+                bends = list(waypoints)
+            elif source is None:
+                bends = []
+            else:
+                bends = loop_bends(
+                    source.area, waypoints[0] if waypoints else None, values.get("direction", "west"),
+                    number("segment", 10.0),
+                )
         elif "elbow" in edge_style:
             bends = elbow_bends(*ends, waypoints[0] if waypoints else None, values.get("elbow") == "vertical")
         elif "sequence" in edge_style:
@@ -299,18 +305,25 @@ class ConnectorReader:
             )
         elif "isometric" in edge_style:
             bends = isometric_bends(*ends, waypoints[0] if waypoints else None, values.get("elbow") == "vertical")
-        elif orthogonal and waypoints:
-            bends = waypoint_bends(*ends, waypoints)
         elif "entityrelation" in edge_style:
             bends = relation_bends(*ends, stub=number("segment", 30.0))
+        elif orthogonal and waypoints:
+            bends = waypoint_bends(*ends, waypoints)
         elif "segment" in edge_style:
             bends = segment_bends(*ends)
         elif orthogonal:
-            bends = orthogonal_bends(*ends, buffers=(
-                _get_jetty_size(values, "source", "start"), _get_jetty_size(values, "target", "end"),
-            ))
+            buffers = (_get_jetty_size(values, "source", "start"), _get_jetty_size(values, "target", "end"))
+            if source is target:
+                buffers = (max(buffers),) * 2
+            turned = (
+                end._replace(bounds=turned_bounds(shape)) if shape is not None else end
+                for end, shape in zip(ends, (source, target))
+            )
+            bends = orthogonal_bends(*turned, buffers=buffers)
         else:
             bends = list(waypoints)
+        if "orthogonal" in values and "isometric" not in edge_style:
+            orthogonal = values["orthogonal"] != "0"
 
         path: List[Optional[Point]] = [fixed[0], *bends, fixed[1]]
         for index, neighbor, shape, other, name in (

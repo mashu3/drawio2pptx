@@ -154,7 +154,8 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Connectors that end at another connector | ✅ | ✅ | They end at its middle. **Limit of PowerPoint**: connectors cannot be attached to other connectors, so they do not follow it | [connector-to-connector](spec/cases/connector-to-connector) |
 | Attached to shapes | ✅ | ✅ | Connectors follow when a shape is moved in PowerPoint | [connector-routes](spec/cases/connector-routes), [connector-ends](spec/cases/connector-ends) |
 | Fixed connection points (`exitX`, `entryX`, …) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends), [connector-routes](spec/cases/connector-routes) |
-| Ends on the outline of a shape (`perimeter…`) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends) |
+| Ends on the outline of a shape (`perimeter…`) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends), [connector-outlines](spec/cases/connector-outlines) |
+| `noEdgeStyle`, `orthogonal`, `portConstraint` | ✅ | ✅ |  | [connector-outlines](spec/cases/connector-outlines) |
 | Loose ends | ✅ | ✅ | Lines are left out if draw.io does not know where they end | [connector-ends](spec/cases/connector-ends) |
 | Color, width and dashes | ✅ | ✅ |  | [connector-styles](spec/cases/connector-styles), [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 | Double lines, block arrows, wires, pipes and tapered lines (`shape=link`, `flexArrow`, `arrow`, `wire`, `pipe`, `filledEdge`, `taperedArrow`) | ✅ | ✅ | **Limit of PowerPoint**: double lines, block arrows and tapered lines are freeforms, which do not follow a shape that is moved | [connector-shapes](spec/cases/connector-shapes), [connector-styles](spec/cases/connector-styles) |

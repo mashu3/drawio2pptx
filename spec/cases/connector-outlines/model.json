@@ -1,0 +1,708 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "a0",
+          "x": 20.0,
+          "y": 20.0,
+          "w": 80.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "waypoints of ER", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b0",
+          "x": 150.0,
+          "y": 80.0,
+          "w": 90.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e0",
+          "points": [[100.0, 45.0], [130.0, 45.0], [130.0, 75.0], [120.0, 75.0], [120.0, 105.0], [150.0, 105.0]],
+          "corner_radius": 10.0,
+          "source_id": "a0",
+          "target_id": "b0",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a1",
+          "x": 290.0,
+          "y": 20.0,
+          "w": 80.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "ER, forced side", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b1",
+          "x": 420.0,
+          "y": 80.0,
+          "w": 90.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e1",
+          "points": [[290.0, 45.0], [260.0, 45.0], [260.0, 75.0], [540.0, 75.0], [540.0, 105.0], [510.0, 105.0]],
+          "corner_radius": 10.0,
+          "source_id": "a1",
+          "target_id": "b1",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a2",
+          "x": 560.0,
+          "y": 20.0,
+          "w": 80.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "no edge style", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b2",
+          "x": 690.0,
+          "y": 80.0,
+          "w": 90.0,
+          "h": 50.0,
+          "preset": "ellipse",
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e2",
+          "points": [[622.727273, 70.0], [650.0, 100.0], [690.250148, 102.367656]],
+          "corner_radius": 10.0,
+          "source_id": "a2",
+          "target_id": "b2",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a3",
+          "x": 20.0,
+          "y": 170.0,
+          "w": 80.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "orthogonal=0", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b3",
+          "x": 150.0,
+          "y": 230.0,
+          "w": 90.0,
+          "h": 50.0,
+          "preset": "diamond",
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e3",
+          "points": [[100.0, 195.0], [125, 195.0], [125, 255.0], [150.0, 255.0]],
+          "corner_radius": 10.0,
+          "source_id": "a3",
+          "target_id": "b3",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a4",
+          "x": 290.0,
+          "y": 170.0,
+          "w": 80.0,
+          "h": 50.0,
+          "preset": "ellipse",
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "orthogonal=1", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b4",
+          "x": 420.0,
+          "y": 230.0,
+          "w": 90.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e4",
+          "points": [[362.0, 210.0], [380.0, 210.0], [420.0, 230.0]],
+          "corner_radius": 10.0,
+          "source_id": "a4",
+          "target_id": "b4",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a5",
+          "x": 560.0,
+          "y": 170.0,
+          "w": 80.0,
+          "h": 50.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 80.0, 25.0], ["L", 0.0, 50.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "transform": {"flip_h": true},
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "flipped, fixed", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b5",
+          "x": 690.0,
+          "y": 230.0,
+          "w": 90.0,
+          "h": 50.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 90.0, 25.0], ["L", 0.0, 50.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "transform": {"flip_h": true},
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e5",
+          "points": [[640.0, 195.0], [712.5, 248.75]],
+          "corner_radius": 10.0,
+          "source_id": "a5",
+          "target_id": "b5",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a6",
+          "x": 20.0,
+          "y": 320.0,
+          "w": 80.0,
+          "h": 50.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 80.0, 25.0], ["L", 0.0, 50.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "transform": {"flip_h": true},
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "flipped, not on the outline", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b6",
+          "x": 150.0,
+          "y": 380.0,
+          "w": 90.0,
+          "h": 50.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 90.0, 25.0], ["L", 0.0, 50.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "transform": {"flip_h": true},
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e6",
+          "points": [[20.0, 345.0], [240.0, 392.5]],
+          "corner_radius": 10.0,
+          "source_id": "a6",
+          "target_id": "b6",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a7",
+          "x": 290.0,
+          "y": 320.0,
+          "w": 80.0,
+          "h": 50.0,
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 0.0],
+                ["L", 80.0, 0.0],
+                ["L", 80.0, 30.0],
+                ["L", 60.0, 30.0],
+                ["L", 40.0, 50.0],
+                ["L", 40.0, 30.0],
+                ["L", 0.0, 30.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "callouts", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 22.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b7",
+          "x": 420.0,
+          "y": 380.0,
+          "w": 90.0,
+          "h": 50.0,
+          "parts": [
+            {
+              "commands": [
+                ["M", 90.0, 0.0],
+                ["L", 90.0, 50.0],
+                ["L", 20.0, 50.0],
+                ["L", 20.0, 45.0],
+                ["L", 0.0, 25.0],
+                ["L", 20.0, 25.0],
+                ["L", 20.0, 0.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e7",
+          "points": [[359.720497, 350.0], [440.0, 390.517241]],
+          "corner_radius": 10.0,
+          "source_id": "a7",
+          "target_id": "b7",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a8",
+          "x": 560.0,
+          "y": 320.0,
+          "w": 80.0,
+          "h": 50.0,
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 0.0],
+                ["L", 80.0, 0.0],
+                ["L", 80.0, 30.0],
+                ["L", 60.0, 30.0],
+                ["L", 40.0, 50.0],
+                ["L", 40.0, 30.0],
+                ["L", 0.0, 30.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "callouts, orthogonal", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 22.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b8",
+          "x": 690.0,
+          "y": 380.0,
+          "w": 90.0,
+          "h": 50.0,
+          "parts": [
+            {
+              "commands": [
+                ["M", 90.0, 0.0],
+                ["L", 90.0, 50.0],
+                ["L", 20.0, 50.0],
+                ["L", 20.0, 45.0],
+                ["L", 0.0, 25.0],
+                ["L", 20.0, 25.0],
+                ["L", 20.0, 0.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e8",
+          "points": [[640.0, 345.0], [735.0, 345.0], [735.0, 380.0]],
+          "corner_radius": 10.0,
+          "source_id": "a8",
+          "target_id": "b8",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a9",
+          "x": 20.0,
+          "y": 470.0,
+          "w": 80.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "to the center", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b9",
+          "x": 150.0,
+          "y": 530.0,
+          "w": 90.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e9",
+          "points": [[100.0, 495.0], [195.0, 495.0], [195.0, 555.0]],
+          "corner_radius": 10.0,
+          "source_id": "a9",
+          "target_id": "b9",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a10",
+          "x": 290.0,
+          "y": 470.0,
+          "w": 80.0,
+          "h": 50.0,
+          "preset": "hexagon",
+          "adjustments": [0.4],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "anchors inside", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b10",
+          "x": 420.0,
+          "y": 530.0,
+          "w": 90.0,
+          "h": 50.0,
+          "preset": "trapezoid",
+          "adjustments": [0.36],
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e10",
+          "points": [[330.0, 495.0], [465.0, 555.0]],
+          "corner_radius": 10.0,
+          "source_id": "a10",
+          "target_id": "b10",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a11",
+          "x": 560.0,
+          "y": 470.0,
+          "w": 80.0,
+          "h": 50.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 80.0, 25.0], ["L", 0.0, 50.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "anchors inside", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b11",
+          "x": 690.0,
+          "y": 530.0,
+          "w": 90.0,
+          "h": 50.0,
+          "preset": "ellipse",
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e11",
+          "points": [[560.0, 485.0], [703.180195, 572.67767]],
+          "corner_radius": 10.0,
+          "source_id": "a11",
+          "target_id": "b11",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a12",
+          "x": 20.0,
+          "y": 620.0,
+          "w": 80.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "orthogonal outline", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b12",
+          "x": 150.0,
+          "y": 680.0,
+          "w": 90.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e12",
+          "points": [[100.0, 670.0], [150.0, 680.0]],
+          "corner_radius": 10.0,
+          "source_id": "a12",
+          "target_id": "b12",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a13",
+          "x": 290.0,
+          "y": 620.0,
+          "w": 80.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "bus", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b13",
+          "x": 420.0,
+          "y": 680.0,
+          "w": 90.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000", "stroke_width": 6.0}
+        },
+        {
+          "type": "connector",
+          "id": "e13",
+          "points": [[369.473684, 670.0], [420.0, 702.0]],
+          "corner_radius": 10.0,
+          "source_id": "a13",
+          "target_id": "b13",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a14",
+          "x": 560.0,
+          "y": 620.0,
+          "w": 80.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "bus, upright", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b14",
+          "x": 690.0,
+          "y": 680.0,
+          "w": 90.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e14",
+          "points": [[603.5, 670.0], [690.0, 685.0]],
+          "corner_radius": 10.0,
+          "source_id": "a14",
+          "target_id": "b14",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a15",
+          "x": 20.0,
+          "y": 770.0,
+          "w": 80.0,
+          "h": 50.0,
+          "transform": {"rotation": 30.0},
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "turned", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b15",
+          "x": 150.0,
+          "y": 830.0,
+          "w": 90.0,
+          "h": 50.0,
+          "transform": {"rotation": 30.0},
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e15",
+          "points": [[106.188022, 795.0], [125.334936, 795.0], [125.334936, 855.0], [145.0, 855.0]],
+          "corner_radius": 10.0,
+          "source_id": "a15",
+          "target_id": "b15",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "a16",
+          "x": 290.0,
+          "y": 770.0,
+          "w": 80.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "port constraint of the shape", "font_family": "Helvetica", "font_size": 9.0}]}],
+            "w": 80.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b16",
+          "x": 420.0,
+          "y": 830.0,
+          "w": 90.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e16",
+          "points": [[330.0, 770.0], [330.0, 760.0], [395.0, 760.0], [395.0, 855.0], [420.0, 855.0]],
+          "corner_radius": 10.0,
+          "source_id": "a16",
+          "target_id": "b16",
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "b17",
+          "x": 690.0,
+          "y": 830.0,
+          "w": 90.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "e17",
+          "points": [[580.0, 790.0], [690.0, 836.129032]],
+          "corner_radius": 10.0,
+          "target_id": "b17",
+          "style": {"stroke": "000000"}
+        }
+      ]
+    }
+  ]
+}

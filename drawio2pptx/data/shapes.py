@@ -125,7 +125,7 @@ _SIZES: Dict[str, Dict[str, float]] = {
     "table": {"startSize": 40.0},
     "tablerow": {"startSize": 40.0},
     "umllifeline": {"size": 40.0},
-    "callout": {"size": 30.0},
+    "callout": {"size": 30.0, "position": 0.5, "position2": 0.5, "base": 20.0},
     "cylinder3": {"size": 15.0},
     "document": {"size": 0.3},
 }

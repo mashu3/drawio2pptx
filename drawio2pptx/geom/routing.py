@@ -183,24 +183,24 @@ def waypoint_bends(source: End, target: End, waypoints: List[Point]) -> List[Poi
 
 def relation_bends(source: End, target: End, stub: float = 30) -> List[Point]:
     """Bends of an entity relation connector: a short horizontal piece at both ends and a straight line between."""
-    s, t = source.bounds or source.area, target.bounds or target.area
-    bends = []
-    outwards = []
-    for end, box, other in ((source, s, t), (target, t, s)):
-        x, y = end.point or box.center
-        leftwards = x < box.center[0] if end.point and end.bounds else other.right < box.x
-        if end.point is None:
-            x = box.x if leftwards else box.right
-        outwards.append(-1 if leftwards else 1)
-        bends.append((x + outwards[-1] * stub, y))
-    (x1, y1), (x2, y2) = bends
-    if outwards[0] == outwards[1]:
-        x = min(x1, x2) if outwards[0] < 0 else max(x1, x2)
+    boxes = [Rect(*end.point, 0, 0) if end.point else end.bounds for end in (source, target)]
+    leftwards = [
+        bool(source.bounds and target.bounds) and boxes[1].right < boxes[0].x,
+        not target.bounds or boxes[0].right < boxes[1].x,
+    ]
+    for index, end in enumerate((source, target)):
+        if end.point is None and end.allowed and not ("east" in end.allowed and "west" in end.allowed):
+            leftwards[index] = end.allowed == "west"
+    (x1, y1), (x2, y2) = (
+        ((box.x - stub) if left else (box.right + stub), box.center[1]) for box, left in zip(boxes, leftwards)
+    )
+    if leftwards[0] == leftwards[1]:
+        x = min(x1, x2) if leftwards[0] else max(x1, x2)
         return [(x, y1), (x, y2)]
-    if (x2 - x1) * outwards[0] < 0:
+    if (x1 < x2) == leftwards[0]:
         middle = (y1 + y2) / 2
         return [(x1, y1), (x1, middle), (x2, middle), (x2, y2)]
-    return bends
+    return [(x1, y1), (x2, y2)]
 
 
 def loop_bends(shape: Rect, waypoint: Optional[Point], direction: str = "west", size: float = 10) -> List[Point]:
