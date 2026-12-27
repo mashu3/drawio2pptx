@@ -145,7 +145,7 @@ def extract_data_uri_image(data_uri: str) -> Optional[bytes]:
             decoded = base64.b64decode(text, validate=True)
         except ValueError:
             return text.encode('utf-8')
-        if 'svg' in header and b'<svg' not in decoded and b'<?xml' not in decoded[:1000]:
+        if 'svg' in header and b'<svg' not in decoded.replace(b'\0', b''):  # UTF-16 has zeros between the letters
             return text.encode('utf-8')
         return decoded
     except Exception:
@@ -322,9 +322,9 @@ def is_svg_image(image_bytes: bytes, data_uri: Optional[str] = None, file_path: 
         return True
     if data_uri and "svg" in data_uri.partition(",")[0].lower():
         return True
-    if image_bytes.startswith(b"<svg") or image_bytes.startswith(b"<?xml"):
-        return b"<svg" in image_bytes[:1000]
-    return False
+    # It can start with a byte order mark, and UTF-16 has zeros between the letters
+    start = re.sub(rb"^(\xef\xbb\xbf|\xff\xfe|\xfe\xff)", b"", image_bytes[:2000]).replace(b"\0", b"")
+    return start.startswith((b"<svg", b"<?xml")) and b"<svg" in start
 
 
 def _get_photo_orientation(image) -> int:

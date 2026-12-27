@@ -1,0 +1,839 @@
+<slides xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" width="8096250" height="10477500">
+  <slide name="Page-1">
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="2" name="drawio2pptx:shape:percent"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="381000" y="381000"/>
+          <a:ext cx="857250" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:pic>
+      <p:nvPicPr>
+        <p:cNvPr id="3" name="drawio2pptx:shape-image:percent" descr="image.png"/>
+        <p:cNvPicPr>
+          <a:picLocks noChangeAspect="1"/>
+        </p:cNvPicPr>
+        <p:nvPr/>
+      </p:nvPicPr>
+      <p:blipFill>
+        <a:blip r:embed="image"/>
+        <a:stretch>
+          <a:fillRect/>
+        </a:stretch>
+      </p:blipFill>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="381000" y="381000"/>
+          <a:ext cx="857250" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+    </p:pic>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="4" name="drawio2pptx:shape-label:percent"/>
+        <p:cNvSpPr txBox="1"/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="381000" y="952500"/>
+          <a:ext cx="857250" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+      <p:txBody>
+        <a:bodyPr wrap="none" tIns="66675" lIns="0" bIns="19050" rIns="0" anchor="t"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>percent</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="5" name="drawio2pptx:shape:bom"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1714500" y="381000"/>
+          <a:ext cx="857250" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:pic>
+      <p:nvPicPr>
+        <p:cNvPr id="6" name="drawio2pptx:shape-image:bom" descr="image.png"/>
+        <p:cNvPicPr>
+          <a:picLocks noChangeAspect="1"/>
+        </p:cNvPicPr>
+        <p:nvPr/>
+      </p:nvPicPr>
+      <p:blipFill>
+        <a:blip r:embed="image"/>
+        <a:stretch>
+          <a:fillRect/>
+        </a:stretch>
+      </p:blipFill>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1714500" y="381000"/>
+          <a:ext cx="857250" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+    </p:pic>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="7" name="drawio2pptx:shape-label:bom"/>
+        <p:cNvSpPr txBox="1"/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1714500" y="952500"/>
+          <a:ext cx="857250" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+      <p:txBody>
+        <a:bodyPr wrap="none" tIns="66675" lIns="0" bIns="19050" rIns="0" anchor="t"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>bom</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="8" name="drawio2pptx:shape:utf16"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="3048000" y="381000"/>
+          <a:ext cx="857250" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:pic>
+      <p:nvPicPr>
+        <p:cNvPr id="9" name="drawio2pptx:shape-image:utf16" descr="image.png"/>
+        <p:cNvPicPr>
+          <a:picLocks noChangeAspect="1"/>
+        </p:cNvPicPr>
+        <p:nvPr/>
+      </p:nvPicPr>
+      <p:blipFill>
+        <a:blip r:embed="image"/>
+        <a:stretch>
+          <a:fillRect/>
+        </a:stretch>
+      </p:blipFill>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="3048000" y="381000"/>
+          <a:ext cx="857250" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+    </p:pic>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="10" name="drawio2pptx:shape-label:utf16"/>
+        <p:cNvSpPr txBox="1"/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="3048000" y="952500"/>
+          <a:ext cx="857250" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+      <p:txBody>
+        <a:bodyPr wrap="none" tIns="66675" lIns="0" bIns="19050" rIns="0" anchor="t"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>utf16</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="11" name="drawio2pptx:shape:latin"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="4381500" y="381000"/>
+          <a:ext cx="857250" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:pic>
+      <p:nvPicPr>
+        <p:cNvPr id="12" name="drawio2pptx:shape-image:latin" descr="image.png"/>
+        <p:cNvPicPr>
+          <a:picLocks noChangeAspect="1"/>
+        </p:cNvPicPr>
+        <p:nvPr/>
+      </p:nvPicPr>
+      <p:blipFill>
+        <a:blip r:embed="image"/>
+        <a:stretch>
+          <a:fillRect/>
+        </a:stretch>
+      </p:blipFill>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="4381500" y="381000"/>
+          <a:ext cx="857250" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+    </p:pic>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="13" name="drawio2pptx:shape-label:latin"/>
+        <p:cNvSpPr txBox="1"/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="4381500" y="952500"/>
+          <a:ext cx="857250" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+      <p:txBody>
+        <a:bodyPr wrap="none" tIns="66675" lIns="0" bIns="19050" rIns="0" anchor="t"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>latin</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:grpSp>
+      <p:nvGrpSpPr>
+        <p:cNvPr id="16" name="drawio2pptx:label-group:bom-in-text"/>
+        <p:cNvGrpSpPr/>
+        <p:nvPr/>
+      </p:nvGrpSpPr>
+      <p:grpSpPr>
+        <a:xfrm>
+          <a:off x="1714500" y="1524000"/>
+          <a:ext cx="1143000" cy="571500"/>
+          <a:chOff x="1714500" y="1524000"/>
+          <a:chExt cx="1143000" cy="571500"/>
+        </a:xfrm>
+      </p:grpSpPr>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="14" name="drawio2pptx:shape:bom-in-text"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="1714500" y="1524000"/>
+            <a:ext cx="1143000" cy="571500"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="FFFFFF"/>
+          </a:solidFill>
+          <a:ln w="9525">
+            <a:solidFill>
+              <a:srgbClr val="000000"/>
+            </a:solidFill>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:lnRef>
+          <a:fillRef idx="3">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="2">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="100000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t>a </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="3000" b="0" i="0" u="none" spc="3666">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Arial"/>
+              </a:rPr>
+              <a:t> </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t> b</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:pic>
+        <p:nvPicPr>
+          <p:cNvPr id="15" name="drawio2pptx:label-image:bom-in-text" descr="image.png"/>
+          <p:cNvPicPr>
+            <a:picLocks noChangeAspect="1"/>
+          </p:cNvPicPr>
+          <p:nvPr/>
+        </p:nvPicPr>
+        <p:blipFill>
+          <a:blip r:embed="image"/>
+          <a:stretch>
+            <a:fillRect/>
+          </a:stretch>
+        </p:blipFill>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="2000250" y="1581150"/>
+            <a:ext cx="571500" cy="381000"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+        </p:spPr>
+      </p:pic>
+    </p:grpSp>
+    <p:grpSp>
+      <p:nvGrpSpPr>
+        <p:cNvPr id="19" name="drawio2pptx:label-group:utf16-in-text"/>
+        <p:cNvGrpSpPr/>
+        <p:nvPr/>
+      </p:nvGrpSpPr>
+      <p:grpSpPr>
+        <a:xfrm>
+          <a:off x="3048000" y="1524000"/>
+          <a:ext cx="1143000" cy="571500"/>
+          <a:chOff x="3048000" y="1524000"/>
+          <a:chExt cx="1143000" cy="571500"/>
+        </a:xfrm>
+      </p:grpSpPr>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="17" name="drawio2pptx:shape:utf16-in-text"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="3048000" y="1524000"/>
+            <a:ext cx="1143000" cy="571500"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="FFFFFF"/>
+          </a:solidFill>
+          <a:ln w="9525">
+            <a:solidFill>
+              <a:srgbClr val="000000"/>
+            </a:solidFill>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:lnRef>
+          <a:fillRef idx="3">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="2">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="100000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t>a </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="3000" b="0" i="0" u="none" spc="3666">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Arial"/>
+              </a:rPr>
+              <a:t> </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t> b</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:pic>
+        <p:nvPicPr>
+          <p:cNvPr id="18" name="drawio2pptx:label-image:utf16-in-text" descr="image.png"/>
+          <p:cNvPicPr>
+            <a:picLocks noChangeAspect="1"/>
+          </p:cNvPicPr>
+          <p:nvPr/>
+        </p:nvPicPr>
+        <p:blipFill>
+          <a:blip r:embed="image"/>
+          <a:stretch>
+            <a:fillRect/>
+          </a:stretch>
+        </p:blipFill>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="3333750" y="1581150"/>
+            <a:ext cx="571500" cy="381000"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+        </p:spPr>
+      </p:pic>
+    </p:grpSp>
+    <p:grpSp>
+      <p:nvGrpSpPr>
+        <p:cNvPr id="22" name="drawio2pptx:label-group:latin-in-text"/>
+        <p:cNvGrpSpPr/>
+        <p:nvPr/>
+      </p:nvGrpSpPr>
+      <p:grpSpPr>
+        <a:xfrm>
+          <a:off x="4381500" y="1524000"/>
+          <a:ext cx="1143000" cy="571500"/>
+          <a:chOff x="4381500" y="1524000"/>
+          <a:chExt cx="1143000" cy="571500"/>
+        </a:xfrm>
+      </p:grpSpPr>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="20" name="drawio2pptx:shape:latin-in-text"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="4381500" y="1524000"/>
+            <a:ext cx="1143000" cy="571500"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="FFFFFF"/>
+          </a:solidFill>
+          <a:ln w="9525">
+            <a:solidFill>
+              <a:srgbClr val="000000"/>
+            </a:solidFill>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:lnRef>
+          <a:fillRef idx="3">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="2">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="100000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t>a </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="3000" b="0" i="0" u="none" spc="3666">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Arial"/>
+              </a:rPr>
+              <a:t> </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t> b</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:pic>
+        <p:nvPicPr>
+          <p:cNvPr id="21" name="drawio2pptx:label-image:latin-in-text" descr="image.png"/>
+          <p:cNvPicPr>
+            <a:picLocks noChangeAspect="1"/>
+          </p:cNvPicPr>
+          <p:nvPr/>
+        </p:nvPicPr>
+        <p:blipFill>
+          <a:blip r:embed="image"/>
+          <a:stretch>
+            <a:fillRect/>
+          </a:stretch>
+        </p:blipFill>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="4667250" y="1581150"/>
+            <a:ext cx="571500" cy="381000"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+        </p:spPr>
+      </p:pic>
+    </p:grpSp>
+  </slide>
+</slides>

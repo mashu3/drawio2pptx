@@ -1,0 +1,218 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "percent",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 90.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "percent", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 90.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='40'><rect width='100%' height='100%' fill='%23ED7D31'/><text x='5' y='25'>%C3%A9</text></svg>",
+            "w": 90.0,
+            "h": 60.0
+          }
+        },
+        {
+          "type": "shape",
+          "id": "bom",
+          "x": 180.0,
+          "y": 40.0,
+          "w": 90.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "bom", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 90.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/svg+xml,77u/PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI0MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0VEN0QzMSIvPjx0ZXh0IHg9IjUiIHk9IjI1Ij7DqTwvdGV4dD48L3N2Zz4=",
+            "w": 90.0,
+            "h": 60.0
+          }
+        },
+        {
+          "type": "shape",
+          "id": "utf16",
+          "x": 320.0,
+          "y": 40.0,
+          "w": 90.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "utf16", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 90.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/svg+xml,//48AD8AeABtAGwAIAB2AGUAcgBzAGkAbwBuAD0AIgAxAC4AMAAiACAAZQBuAGMAbwBkAGkAbgBnAD0AIgBVAFQARgAtADEANgAiAD8APgA8AHMAdgBnACAAeABtAGwAbgBzAD0AIgBoAHQAdABwADoALwAvAHcAdwB3AC4AdwAzAC4AbwByAGcALwAyADAAMAAwAC8AcwB2AGcAIgAgAHcAaQBkAHQAaAA9ACIANgAwACIAIABoAGUAaQBnAGgAdAA9ACIANAAwACIAPgA8AHIAZQBjAHQAIAB3AGkAZAB0AGgAPQAiADEAMAAwACUAIgAgAGgAZQBpAGcAaAB0AD0AIgAxADAAMAAlACIAIABmAGkAbABsAD0AIgAjAEUARAA3AEQAMwAxACIALwA+ADwAdABlAHgAdAAgAHgAPQAiADUAIgAgAHkAPQAiADIANQAiAD4A6QA8AC8AdABlAHgAdAA+ADwALwBzAHYAZwA+AA==",
+            "w": 90.0,
+            "h": 60.0
+          }
+        },
+        {
+          "type": "shape",
+          "id": "latin",
+          "x": 460.0,
+          "y": 40.0,
+          "w": 90.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "latin", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 90.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/svg+xml,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iSVNPLTg4NTktMSI/PjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNjAiIGhlaWdodD0iNDAiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNFRDdEMzEiLz48dGV4dCB4PSI1IiB5PSIyNSI+6TwvdGV4dD48L3N2Zz4=",
+            "w": 90.0,
+            "h": 60.0
+          }
+        },
+        {
+          "type": "shape",
+          "id": "bom-in-text",
+          "x": 180.0,
+          "y": 160.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "a ", "font_family": "Helvetica"},
+                  {
+                    "text": " ",
+                    "font_family": "Arial",
+                    "font_size": 40.0,
+                    "letter_spacing": 48.88,
+                    "image": {
+                      "source": "data:image/svg+xml;base64,77u/PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI0MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0VEN0QzMSIvPjx0ZXh0IHg9IjUiIHk9IjI1Ij7DqTwvdGV4dD48L3N2Zz4=",
+                      "x": 30.0,
+                      "y": 6.0,
+                      "w": 60.0,
+                      "h": 40.0,
+                      "stretch": true,
+                      "rise": 40.0
+                    }
+                  },
+                  {"text": " b", "font_family": "Helvetica"}
+                ]
+              }
+            ],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "utf16-in-text",
+          "x": 320.0,
+          "y": 160.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "a ", "font_family": "Helvetica"},
+                  {
+                    "text": " ",
+                    "font_family": "Arial",
+                    "font_size": 40.0,
+                    "letter_spacing": 48.88,
+                    "image": {
+                      "source": "data:image/svg+xml;base64,//48AD8AeABtAGwAIAB2AGUAcgBzAGkAbwBuAD0AIgAxAC4AMAAiACAAZQBuAGMAbwBkAGkAbgBnAD0AIgBVAFQARgAtADEANgAiAD8APgA8AHMAdgBnACAAeABtAGwAbgBzAD0AIgBoAHQAdABwADoALwAvAHcAdwB3AC4AdwAzAC4AbwByAGcALwAyADAAMAAwAC8AcwB2AGcAIgAgAHcAaQBkAHQAaAA9ACIANgAwACIAIABoAGUAaQBnAGgAdAA9ACIANAAwACIAPgA8AHIAZQBjAHQAIAB3AGkAZAB0AGgAPQAiADEAMAAwACUAIgAgAGgAZQBpAGcAaAB0AD0AIgAxADAAMAAlACIAIABmAGkAbABsAD0AIgAjAEUARAA3AEQAMwAxACIALwA+ADwAdABlAHgAdAAgAHgAPQAiADUAIgAgAHkAPQAiADIANQAiAD4A6QA8AC8AdABlAHgAdAA+ADwALwBzAHYAZwA+AA==",
+                      "x": 30.0,
+                      "y": 6.0,
+                      "w": 60.0,
+                      "h": 40.0,
+                      "stretch": true,
+                      "rise": 40.0
+                    }
+                  },
+                  {"text": " b", "font_family": "Helvetica"}
+                ]
+              }
+            ],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "latin-in-text",
+          "x": 460.0,
+          "y": 160.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "a ", "font_family": "Helvetica"},
+                  {
+                    "text": " ",
+                    "font_family": "Arial",
+                    "font_size": 40.0,
+                    "letter_spacing": 48.88,
+                    "image": {
+                      "source": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iSVNPLTg4NTktMSI/PjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNjAiIGhlaWdodD0iNDAiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNFRDdEMzEiLz48dGV4dCB4PSI1IiB5PSIyNSI+6TwvdGV4dD48L3N2Zz4=",
+                      "x": 30.0,
+                      "y": 6.0,
+                      "w": 60.0,
+                      "h": 40.0,
+                      "stretch": true,
+                      "rise": 40.0
+                    }
+                  },
+                  {"text": " b", "font_family": "Helvetica"}
+                ]
+              }
+            ],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    }
+  ]
+}

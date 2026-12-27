@@ -1,0 +1,31 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="percent" value="percent" style="shape=image;html=1;verticalLabelPosition=bottom;verticalAlign=top;image=data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' width='60' height='40'&gt;&lt;rect width='100%' height='100%' fill='%23ED7D31'/&gt;&lt;text x='5' y='25'&gt;%C3%A9&lt;/text&gt;&lt;/svg&gt;;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="bom" value="bom" style="shape=image;html=1;verticalLabelPosition=bottom;verticalAlign=top;image=data:image/svg+xml,77u/PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI0MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0VEN0QzMSIvPjx0ZXh0IHg9IjUiIHk9IjI1Ij7DqTwvdGV4dD48L3N2Zz4=;" vertex="1" parent="1">
+          <mxGeometry x="180" y="40" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="utf16" value="utf16" style="shape=image;html=1;verticalLabelPosition=bottom;verticalAlign=top;image=data:image/svg+xml,//48AD8AeABtAGwAIAB2AGUAcgBzAGkAbwBuAD0AIgAxAC4AMAAiACAAZQBuAGMAbwBkAGkAbgBnAD0AIgBVAFQARgAtADEANgAiAD8APgA8AHMAdgBnACAAeABtAGwAbgBzAD0AIgBoAHQAdABwADoALwAvAHcAdwB3AC4AdwAzAC4AbwByAGcALwAyADAAMAAwAC8AcwB2AGcAIgAgAHcAaQBkAHQAaAA9ACIANgAwACIAIABoAGUAaQBnAGgAdAA9ACIANAAwACIAPgA8AHIAZQBjAHQAIAB3AGkAZAB0AGgAPQAiADEAMAAwACUAIgAgAGgAZQBpAGcAaAB0AD0AIgAxADAAMAAlACIAIABmAGkAbABsAD0AIgAjAEUARAA3AEQAMwAxACIALwA+ADwAdABlAHgAdAAgAHgAPQAiADUAIgAgAHkAPQAiADIANQAiAD4A6QA8AC8AdABlAHgAdAA+ADwALwBzAHYAZwA+AA==;" vertex="1" parent="1">
+          <mxGeometry x="320" y="40" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="latin" value="latin" style="shape=image;html=1;verticalLabelPosition=bottom;verticalAlign=top;image=data:image/svg+xml,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iSVNPLTg4NTktMSI/PjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNjAiIGhlaWdodD0iNDAiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNFRDdEMzEiLz48dGV4dCB4PSI1IiB5PSIyNSI+6TwvdGV4dD48L3N2Zz4=;" vertex="1" parent="1">
+          <mxGeometry x="460" y="40" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="bom-in-text" value='a &lt;img src="data:image/svg+xml;base64,77u/PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI0MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0VEN0QzMSIvPjx0ZXh0IHg9IjUiIHk9IjI1Ij7DqTwvdGV4dD48L3N2Zz4="&gt; b' style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="180" y="160" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="utf16-in-text" value='a &lt;img src="data:image/svg+xml;base64,//48AD8AeABtAGwAIAB2AGUAcgBzAGkAbwBuAD0AIgAxAC4AMAAiACAAZQBuAGMAbwBkAGkAbgBnAD0AIgBVAFQARgAtADEANgAiAD8APgA8AHMAdgBnACAAeABtAGwAbgBzAD0AIgBoAHQAdABwADoALwAvAHcAdwB3AC4AdwAzAC4AbwByAGcALwAyADAAMAAwAC8AcwB2AGcAIgAgAHcAaQBkAHQAaAA9ACIANgAwACIAIABoAGUAaQBnAGgAdAA9ACIANAAwACIAPgA8AHIAZQBjAHQAIAB3AGkAZAB0AGgAPQAiADEAMAAwACUAIgAgAGgAZQBpAGcAaAB0AD0AIgAxADAAMAAlACIAIABmAGkAbABsAD0AIgAjAEUARAA3AEQAMwAxACIALwA+ADwAdABlAHgAdAAgAHgAPQAiADUAIgAgAHkAPQAiADIANQAiAD4A6QA8AC8AdABlAHgAdAA+ADwALwBzAHYAZwA+AA=="&gt; b' style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="160" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="latin-in-text" value='a &lt;img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iSVNPLTg4NTktMSI/PjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNjAiIGhlaWdodD0iNDAiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNFRDdEMzEiLz48dGV4dCB4PSI1IiB5PSIyNSI+6TwvdGV4dD48L3N2Zz4="&gt; b' style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="160" width="120" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

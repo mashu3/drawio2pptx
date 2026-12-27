@@ -43,8 +43,8 @@ function getSvgSize(root: Element): Size | null {
  * The browser loads nothing that the image refers to.
  */
 async function svgToPng(svg: Uint8Array, area: Size, dpi: number): Promise<Uint8Array | null> {
-  const root = new DOMParser().parseFromString(new TextDecoder().decode(svg), "image/svg+xml").documentElement;
-  if (root.localName !== "svg" || root.getElementsByTagName("parsererror").length) return null;
+  const root = parseSvg(svg);
+  if (!root) return null;
   const size = getSvgSize(root) ?? [100, 100];
   if (!root.getAttribute("viewBox")) root.setAttribute("viewBox", `0 0 ${size[0]} ${size[1]}`);
   const [areaW, areaH] = area[0] && area[1] ? area : size;
@@ -86,12 +86,30 @@ async function straightenPhoto(content: Uint8Array): Promise<Uint8Array | null> 
   return drawAs("image/jpeg", image, image.width, image.height);
 }
 
+/** Decode what is written as "%20". Unlike in decodeURIComponent, a "%" can also stand for itself. */
+function decodeText(text: string): string {
+  return text.replace(/(%[\da-f]{2})+/gi, (codes) => (
+    new TextDecoder().decode(Uint8Array.from(codes.slice(1).split("%"), (code) => parseInt(code, 16)))
+  ));
+}
+
+/** Read an SVG image in the encoding that it is written in. */
+function parseSvg(content: Uint8Array): Element | null {
+  const [first, second] = content;
+  const isUtf16 = (first === 0xff && second === 0xfe) || (first === 0xfe && second === 0xff);
+  const named = /^<\?xml[^>]*\sencoding\s*=\s*["']([\w.-]+)/.exec(startOf(content))?.[1] ?? "utf-8";
+  const encoding = isUtf16 ? `utf-16${first === 0xff ? "le" : "be"}` : /^utf-?16/i.test(named) ? "utf-8" : named;
+  const text = new TextDecoder(encoding).decode(content);
+  const root = new DOMParser().parseFromString(text, "image/svg+xml").documentElement;
+  return root.localName === "svg" && !root.getElementsByTagName("parsererror").length ? root : null;
+}
+
 /** Read a data URI. draw.io leaves out ";base64", because ";" separates style entries. */
 function readDataUri(uri: string): Uint8Array {
   const comma = uri.indexOf(",");
   const [header, data] = [uri.slice(0, comma), uri.slice(comma + 1)];
-  if (header.includes("base64")) return decodeBase64(decodeURIComponent(data));
-  const text = decodeURIComponent(data);
+  const text = decodeText(data);
+  if (header.includes("base64")) return decodeBase64(text);
   const plain = new TextEncoder().encode(text);
   if (!/^[A-Za-z0-9+/]+={0,2}$/.test(text) || text.length % 4) return plain;
   const decoded = decodeBase64(text);
@@ -99,11 +117,12 @@ function readDataUri(uri: string): Uint8Array {
 }
 
 function startOf(content: Uint8Array): string {
-  return String.fromCharCode(...content.subarray(0, 1000));
+  return String.fromCharCode(...content.subarray(0, 2000));
 }
 
 function isSvg(content: Uint8Array): boolean {
-  return /^(<svg|<\?xml[^]*<svg)/.test(startOf(content));
+  // It can start with a byte order mark, and UTF-16 has zeros between the letters
+  return /^(<svg|<\?xml[^]*<svg)/.test(startOf(content).replace(/^(\xef\xbb\xbf|\xff\xfe|\xfe\xff)|\0/g, ""));
 }
 
 /** Find out the type and size of an image from its first bytes. Returns null if PowerPoint cannot show it. */
@@ -216,8 +235,7 @@ export function isBrokenDataUri(uri: string): boolean {
   try {
     const content = readDataUri(uri);
     if (!/^[^,]*svg/i.test(uri) && !isSvg(content)) return true;
-    const root = new DOMParser().parseFromString(new TextDecoder().decode(content), "image/svg+xml").documentElement;
-    return root.localName !== "svg" || root.getElementsByTagName("parsererror").length > 0;
+    return !parseSvg(content);
   } catch {
     return true; // broken images raise all kinds of errors
   }
@@ -229,7 +247,8 @@ export function getDataUriSize(uri: string): Size | null {
   try {
     const content = readDataUri(uri);
     if (!/^[^,]*svg/i.test(uri) && !isSvg(content)) return readWebImageSize(content) ?? identify(content)?.size ?? null;
-    return getSvgSize(new DOMParser().parseFromString(new TextDecoder().decode(content), "image/svg+xml").documentElement);
+    const root = parseSvg(content);
+    return root && getSvgSize(root);
   } catch {
     return null; // broken images raise all kinds of errors
   }

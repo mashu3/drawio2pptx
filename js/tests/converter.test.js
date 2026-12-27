@@ -106,6 +106,13 @@ test("photos are upright", async () => {
   assert.deepEqual(new Set(sizes), new Set(["48x32", "32x48"]));
 });
 
+test("images in all formats and encodings can be read", async () => {
+  for (const name of ["images", "images-svg-encodings"]) {
+    const { warnings } = await convert(await readText(`spec/cases/${name}/input.drawio`));
+    assert.deepEqual(warnings.filter((warning) => /could not be loaded/.test(JSON.stringify(warning))), [], name);
+  }
+});
+
 test("fonts can be replaced", async () => {
   const { files } = await convert(file(diagram(box("x"))), { fontReplacements: { Helvetica: "Arial" } });
   assert.match(files.get("ppt/slides/slide1.xml").toString(), /<a:latin typeface="Arial"\/>/);
