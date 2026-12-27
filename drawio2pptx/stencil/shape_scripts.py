@@ -286,7 +286,11 @@ class ShapeScripts:
                 "getState": native(lambda *_: parent),
                 "graph": Object({"getLabel": native(lambda *_: label), "model": model}),
             })
-            stroke_width = canvas.state.stroke_width
+            # Without a line width in the style, the one that the script gave to the shape
+            stroke_width = to_number(get_member(shape, "strokewidth"))
+            if "strokeWidth" in style or not math.isfinite(stroke_width) or stroke_width <= 0:
+                stroke_width = canvas.state.stroke_width
+            canvas.state.stroke_width = stroke_width
             shape.values.update({
                 "style": values, "state": Object({"style": values, "view": view, "cell": Object()}),
                 "fill": values.values["fillColor"], "stroke": values.values["strokeColor"],

@@ -260,6 +260,9 @@ export class ShapeScripts {
     });
     try {
       const shape = construct(this.shapes.get(name) ?? null, []) as ScriptObject;
+      // Without a line width in the style, the one that the script gave to the shape
+      const ownWidth = toNumber(shape.get("strokewidth"));
+      if (!("strokeWidth" in style) && Number.isFinite(ownWidth) && ownWidth > 0) canvas.state.strokeWidth = ownWidth;
       const fields: Record<string, Value> = {
         style: values, state: new ScriptObject({ style: values, view, cell: new ScriptObject() }),
         fill: values.get("fillColor"), stroke: values.get("strokeColor"), strokewidth: canvas.state.strokeWidth,

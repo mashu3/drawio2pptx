@@ -285,11 +285,13 @@
                 ["Z"]
               ],
               "fill": "shape-fill",
-              "stroke": "shape-stroke"
+              "stroke": "shape-stroke",
+              "stroke_width": 3.0
             },
             {
               "commands": [["M", 36.0, 24.0], ["L", 60.0, 24.0], ["L", 60.0, 56.0], ["L", 36.0, 56.0], ["Z"]],
-              "fill": "FFCC00"
+              "fill": "FFCC00",
+              "stroke_width": 3.0
             },
             {
               "commands": [
@@ -368,11 +370,13 @@
                 ["Z"]
               ],
               "fill": "shape-fill",
-              "stroke": "shape-stroke"
+              "stroke": "shape-stroke",
+              "stroke_width": 3.0
             },
             {
               "commands": [["M", 36.0, 24.0], ["L", 60.0, 24.0], ["L", 60.0, 56.0], ["L", 36.0, 56.0], ["Z"]],
-              "fill": "FFCC00"
+              "fill": "FFCC00",
+              "stroke_width": 3.0
             },
             {
               "commands": [
