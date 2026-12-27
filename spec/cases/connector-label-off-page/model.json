@@ -1,0 +1,79 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "a",
+          "x": 193.24539,
+          "y": 40.0,
+          "w": 40.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "A", "font_family": "Helvetica"}]}],
+            "w": 40.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b",
+          "x": 193.24539,
+          "y": 200.0,
+          "w": 40.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "B", "font_family": "Helvetica"}]}],
+            "w": 40.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "connector",
+          "id": "e",
+          "points": [[213.24539, 80.0], [213.24539, 200.0]],
+          "corner_radius": 10.0,
+          "source_id": "a",
+          "target_id": "b",
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "text",
+          "x": 213.24539,
+          "y": 140.0,
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "A label that is much longer than the whole diagram, such as a note about the message",
+                    "font_family": "Helvetica",
+                    "font_size": 11.0
+                  }
+                ]
+              }
+            ],
+            "x": -213.24539,
+            "y": -6.6,
+            "w": 426.49078,
+            "h": 13.2,
+            "inside": false,
+            "word_wrap": false,
+            "background": "FFFFFF"
+          }
+        }
+      ]
+    }
+  ]
+}

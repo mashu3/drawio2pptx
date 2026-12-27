@@ -52,8 +52,6 @@ def _get_shape_bounds(shape: ShapeElement) -> Bounds:
 
 def _get_text_bounds(text: TextElement) -> Bounds:
     label, turn = text.label, math.radians(text.rotation)
-    if not turn:
-        return (text.x, text.y, text.x + label.w, text.y + label.h)
     cos, sin = math.cos(turn), math.sin(turn)
     corners = [(x, y) for x in (label.x, label.x + label.w) for y in (label.y, label.y + label.h)]
     xs, ys = zip(*((text.x + x * cos - y * sin, text.y + x * sin + y * cos) for x, y in corners))

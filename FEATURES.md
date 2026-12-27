@@ -46,7 +46,7 @@ The most important differences. The tables below have the details.
 | Several pages | ✅ | ✅ | One slide per page. All slides have the size of the largest page. **Limit of PowerPoint**: a file has one size | [file-pages](spec/cases/file-pages) |
 | Page size and `pageScale` | ✅ | ✅ | **Limit of PowerPoint**: at most 56 inches | [file-pages](spec/cases/file-pages), [long-text-at-the-edge](spec/cases/long-text-at-the-edge) |
 | Diagrams outside the page | ✅ | ✅ | Moved onto the slide | [page-off-the-page](spec/cases/page-off-the-page) |
-| Diagrams larger than the page | ✅ | ✅ | The slide grows | [page-larger-than-the-page](spec/cases/page-larger-than-the-page) |
+| Diagrams larger than the page | ✅ | ✅ | The slide grows | [page-larger-than-the-page](spec/cases/page-larger-than-the-page), [connector-label-off-page](spec/cases/connector-label-off-page) |
 | Stacking order | ✅ | ✅ |  | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
 | Layers | 🔶 | 🔶 | The stacking order is kept and hidden layers are left out. **Limit of PowerPoint**: slides have no named layers to show, hide or lock together | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
 | Groups and containers | ✅ | ✅ | Groups of PowerPoint, so that the contents move together with their container | [order-groups-and-layers](spec/cases/order-groups-and-layers), [swimlanes](spec/cases/swimlanes), [tables](spec/cases/tables) |

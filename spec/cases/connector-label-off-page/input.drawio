@@ -1,0 +1,19 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="a" value="A" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b" value="B" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e" value="A label that is much longer than the whole diagram, such as a note about the message" style="html=1;" source="a" target="b" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

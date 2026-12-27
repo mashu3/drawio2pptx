@@ -53,7 +53,6 @@ function getShapeBounds(shape: ShapeElement): Bounds {
 }
 
 function getTextBounds({ x, y, label, rotation }: TextElement): Bounds {
-  if (!rotation) return [x, y, x + label.w, y + label.h];
   const turn = (rotation * Math.PI) / 180;
   const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
   const corners = [label.x, label.x + label.w].flatMap((dx) => [label.y, label.y + label.h].map((dy) => [dx, dy]));
