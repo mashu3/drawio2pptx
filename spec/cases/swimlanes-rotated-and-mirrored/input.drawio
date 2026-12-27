@@ -49,8 +49,17 @@
         <mxCell id="s16" value="dashed" style="swimlane;html=1;startSize=30;fillColor=#CCE5FF;swimlaneFillColor=#FFF2CC;rotation=20;swimlaneFillColor=none;dashed=1;" vertex="1" parent="1">
           <mxGeometry x="680" y="280" width="120" height="80" as="geometry"/>
         </mxCell>
+        <mxCell id="s17" value="too high" style="swimlane;html=1;startSize=30;fillColor=#CCE5FF;swimlaneFillColor=#FFF2CC;startSize=120;" vertex="1" parent="1">
+          <mxGeometry x="40" y="410" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="s18" value="too wide" style="swimlane;html=1;startSize=30;fillColor=#CCE5FF;swimlaneFillColor=#FFF2CC;startSize=200;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="410" width="120" height="80" as="geometry"/>
+        </mxCell>
         <mxCell id="s20" value="no size" style="swimlane;html=1;startSize=30;fillColor=#CCE5FF;swimlaneFillColor=#FFF2CC;startSize=0;" vertex="1" parent="1">
           <mxGeometry x="520" y="410" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="s21" value="too high" style="swimlane;html=1;startSize=30;fillColor=#CCE5FF;swimlaneFillColor=#FFF2CC;startSize=100;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="410" width="120" height="80" as="geometry"/>
         </mxCell>
         <mxCell id="s22" value="table" style="shape=table;html=1;startSize=30;fillColor=#CCE5FF;rotation=20;" vertex="1" parent="1">
           <mxGeometry x="40" y="540" width="120" height="80" as="geometry"/>

@@ -130,7 +130,9 @@ class ShapeReader:
         if shape.preset == "line" and values.get("direction") in ("north", "south"):
             shape.preset = "upright-line"
         has_title = shape_type in ("swimlane", "table")
-        title = shape_size(shape_type, values, "startSize") if has_title else 0.0
+        title = 0.0
+        if has_title:
+            title = min(shape_size(shape_type, values, "startSize"), size[0 if values.get("horizontal") == "0" else 1])
         radius = 0.0
         if shape.preset == "rect" and not shape.parts and values.get("rounded") == "1":
             radius = swimlane_radius(values, *size, title) if title > 0 else corner_radius(values, w, h)

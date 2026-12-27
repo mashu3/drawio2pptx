@@ -138,7 +138,8 @@ export class ShapeReader {
       shape.preset = "upright-line";
     }
     const hasTitle = shapeType === "swimlane" || shapeType === "table";
-    const title = hasTitle ? shapeSize(shapeType, values, "startSize") : 0;
+    const title = hasTitle
+      ? Math.min(shapeSize(shapeType, values, "startSize"), size[values.horizontal === "0" ? 0 : 1]) : 0;
     let radius = 0;
     if (shape.preset === "rect" && !shape.parts.length && values.rounded === "1") {
       radius = title > 0 ? swimlaneRadius(values, ...size, title) : cornerRadius(values, w, h);
