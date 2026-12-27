@@ -3,6 +3,8 @@ import os
 from pathlib import Path
 from typing import List, Optional, Union
 
+from lxml import etree as ET
+
 from .config import ConversionConfig, default_config
 from .loader import DrawIOLoader
 from .logger import ConversionLogger
@@ -20,7 +22,10 @@ def create_presentation(source: PathLike, config: ConversionConfig, logger: Conv
     path = Path(source)
     if not path.is_file():
         raise FileNotFoundError(f"Input file not found: {path}")
-    pages = DrawIOLoader(logger=logger, config=config).load(path)
+    try:
+        pages = DrawIOLoader(logger=logger, config=config).load(path)
+    except ET.ParseError as e:
+        raise NoDiagramError("The file is not a draw.io diagram: it is no valid XML") from e
     if not pages:
         raise NoDiagramError("No diagrams found in file")
 
@@ -41,7 +46,7 @@ def convert(source: PathLike, target: PathLike, config: Optional[ConversionConfi
 
     Raises:
         FileNotFoundError: The draw.io file does not exist
-        NoDiagramError: The draw.io file has no diagram (a ValueError)
+        NoDiagramError: The file has no diagram, or is something else (a ValueError)
     """
     config = config or default_config
     logger = ConversionLogger(config=config)

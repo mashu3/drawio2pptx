@@ -131,12 +131,13 @@ def test_main_prints_warnings(tmp_path: Path, capsys) -> None:
     assert "1 slides" in output and "Warnings (1):" in output and "unknownblob" in output
 
 
-@pytest.mark.parametrize("content, message", [("<mxfile/>", "No diagrams found in file"), ("not XML", "Error: ")])
+@pytest.mark.parametrize("content, message", [("<mxfile/>", "No diagrams found in file"), ("not XML", "it is no valid XML")])
 def test_main_exits_with_error_for_bad_files(tmp_path: Path, capsys, content: str, message: str) -> None:
     source, target = write(tmp_path / "in.drawio", content), tmp_path / "out.pptx"
     with patch("sys.argv", ["drawio2pptx", str(source), str(target)]), pytest.raises(SystemExit) as error:
         main()
-    assert error.value.code == 1 and message in capsys.readouterr().out
+    output = capsys.readouterr()
+    assert error.value.code == 1 and message in output.out and "Traceback" not in output.err
     assert not target.exists()
 
 
