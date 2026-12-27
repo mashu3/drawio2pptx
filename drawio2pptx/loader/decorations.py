@@ -38,12 +38,12 @@ def _make_copies(shape: ShapeElement, style: Mapping[str, str]) -> List[Element]
     return copies
 
 
-def _make_badge(text: str, x: float, y: float) -> TextElement:
-    """A text in a yellow box whose lower left corner is at this point."""
+def _make_badge(text: str, x: float, y: float, rotation: float) -> TextElement:
+    """A text in a yellow box whose lower left corner is at this point. It turns around this corner."""
     paragraphs = [TextParagraph([TextRun(text, DRAWIO_DEFAULT_FONT_FAMILY, 12.0)])]
     w, h = (size + 2 * _BADGE_PADDING for size in estimate_size(paragraphs))
-    return TextElement(x=x, y=y - h, label=Label(
-        paragraphs, w=w, h=h, inside=False, insets=(_BADGE_PADDING,) * 4, word_wrap=False, fill="FFFF00", border="808080",
+    return TextElement(x=x, y=y, rotation=rotation, label=Label(
+        paragraphs, y=-h, w=w, h=h, inside=False, insets=(_BADGE_PADDING,) * 4, word_wrap=False, fill="FFFF00", border="808080",
     ))
 
 
@@ -73,6 +73,8 @@ def decorate(
             else:
                 width = sum(first.columns) if isinstance(first, TableElement) else first.w
                 x, y = first.x + width - _BADGE_OFFSET, first.y + _BADGE_OFFSET
-            elements = [*elements, _make_badge(text, x, y)]
+            # Like the text of the shape
+            rotation = style_number(style, "rotation", 0.0) - (90 if style.get("horizontal", "1") == "0" else 0)
+            elements = [*elements, _make_badge(text, x, y, rotation % 360)]
         result.append((cell, elements))
     return result

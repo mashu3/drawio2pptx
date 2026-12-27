@@ -6,6 +6,7 @@ import { labelPoint, type Point } from "../geom/polyline";
 import {
   create, Label, ShapeElement, Style, TextElement, TextParagraph, TextRun, type Element as ModelElement,
 } from "../model/model";
+import { modulo } from "../numbers";
 import { estimateSize } from "./labels";
 import { parseStyle } from "./style";
 
@@ -34,16 +35,16 @@ function makeCopies(shape: ShapeElement, style: StyleValues): ShapeElement[] {
   return copies;
 }
 
-/** A text in a yellow box whose lower left corner is at this point. */
-function makeBadge(text: string, x: number, y: number): TextElement {
+/** A text in a yellow box whose lower left corner is at this point. It turns around this corner. */
+function makeBadge(text: string, x: number, y: number, rotation: number): TextElement {
   const run = create(TextRun, { text, font_family: DEFAULT_FONT_FAMILY, font_size: 12 });
   const paragraphs = [create(TextParagraph, { runs: [run] })];
   const [w, h] = estimateSize(paragraphs).map((size) => size + 2 * BADGE_PADDING);
   const label = create(Label, {
-    paragraphs, w, h, inside: false, insets: [BADGE_PADDING, BADGE_PADDING, BADGE_PADDING, BADGE_PADDING],
+    paragraphs, y: -h, w, h, inside: false, insets: [BADGE_PADDING, BADGE_PADDING, BADGE_PADDING, BADGE_PADDING],
     word_wrap: false, fill: "FFFF00", border: "808080",
   });
-  return create(TextElement, { x, y: y - h, label });
+  return create(TextElement, { x, y, label, rotation });
 }
 
 function decode(text: string): string {
@@ -69,7 +70,9 @@ export function decorate(items: Item[], lines: Map<Element, [values: StyleValues
         const width = first.type === "table" ? first.columns.reduce((sum, column) => sum + column, 0) : first.w;
         [x, y] = [first.x + width - BADGE_OFFSET, first.y + BADGE_OFFSET];
       }
-      result.push(makeBadge(text, x, y));
+      // Like the text of the shape
+      const rotation = styleNumber(style, "rotation", 0) - ((style.horizontal ?? "1") === "0" ? 90 : 0);
+      result.push(makeBadge(text, x, y, modulo(rotation, 360)));
     }
     return [cell, result];
   });
