@@ -70,12 +70,12 @@ The most important differences. The tables below have the details.
 | `gradientColor`, `gradientDirection` | 🔶 | 🔶 | **Limit of PowerPoint**: radial gradients are circles in shapes other than ellipses, also if the shape is not a square | [gradients](spec/cases/gradients) |
 | `shadow` | ✅ | ✅ | On cells and on the page. If a shape has several parts, only the first one has a shadow | [shadow](spec/cases/shadow), [connector-styles](spec/cases/connector-styles) |
 | `shadowColor`, `shadowOffsetX`, `shadowOffsetY`, `shadowBlur`, `shadowOpacity` | ✅ | ✅ |  | [shadow](spec/cases/shadow) |
-| `glass` | ✅ | ✅ | Of rectangles, ellipses and swimlanes. Other shapes stay matte | [glass-and-patterns](spec/cases/glass-and-patterns) |
+| `glass` | ✅ | ✅ | Of rectangles, ellipses and swimlanes. Other shapes stay matte | [glass-and-patterns](spec/cases/glass-and-patterns), [dashed-sketched-and-turned-boxes](spec/cases/dashed-sketched-and-turned-boxes) |
 | Hand-drawn look and hatchings (`sketch`, `comic`, `fillStyle`) | 🔶 | 🔶 | **Limit of PowerPoint**: it has a fixed set of hatchings, so the closest one on white is used. Lines are sketched outlines of PowerPoint, which older versions show as straight lines. Curved connectors and less common shapes keep their exact lines. Arrowheads are hollow or hatched as in draw.io. **On purpose**: those of connectors that are attached to a shape stay filled, because PowerPoint has no others that follow a shape that is moved | [sketched-lines](spec/cases/sketched-lines), [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 | Double borders (`double`) | ✅ | ✅ |  | [unusual-settings](spec/cases/unusual-settings), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
 | Copies behind a shape (`multiple`) | ✅ | ✅ | Connectors end at the shape itself, not at its copies | [unusual-settings](spec/cases/unusual-settings) |
 | Numbers beside shapes and connectors (`enumerate`) | ✅ | ✅ | As text boxes | [unusual-settings](spec/cases/unusual-settings) |
-| Footers of boxes and swimlanes (`footerSize`, `footerColor`), dots in ellipses (`centerRadius`, `centerColor`) | ✅ | ✅ |  | [unusual-settings](spec/cases/unusual-settings) |
+| Footers of boxes and swimlanes (`footerSize`, `footerColor`), dots in ellipses (`centerRadius`, `centerColor`) | ✅ | ✅ |  | [unusual-settings](spec/cases/unusual-settings), [dashed-sketched-and-turned-boxes](spec/cases/dashed-sketched-and-turned-boxes) |
 | `linecap`, `linejoin` | ✅ | ✅ |  | [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 | `miterlimit` | ❌ | ❌ | Pointed corners are never cut off |  |
 | Distance, angle and width of the lines of hatchings (`hachureGap`, `hachureAngle`, `fillWeight`, …) | 🚫 | 🚫 | **Limit of PowerPoint**: it has a fixed set of hatchings |  |

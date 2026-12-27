@@ -12,7 +12,8 @@ from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..geom.perimeter import Outline, Rect
 from ..media.image_utils import normalize_image_path
 from ..model.intermediate import (
-    Header, Label, Picture, ShapeElement, TextElement, TextParagraph, TextRun, Transform,
+    GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, Header, Label, Picture, ShapeElement, TextElement, TextParagraph, TextRun,
+    Transform,
 )
 from .clipping import clip_picture
 from .geometry import PageCells, get_absolute_position, parse_geometry
@@ -143,6 +144,7 @@ class ShapeReader:
                     shape.preset, values, *size, shape.style.stroke_width, bool(shape.style.fill),
                     self.style_extractor.color_parser.parse, shape_type in ("rectangle", "label"),
                 ), values, w, h)
+                self._finish_parts(shape, cell)
         self._add_label(shape, cell, shape_type, values, is_image)
         if is_image:
             # Behind the image
@@ -158,6 +160,7 @@ class ShapeReader:
                     self.style_extractor.color_parser.parse(values.get("separatorColor")),
                     shape.style.stroke_width, has_fill, radius,
                 ), values, w, h)
+                self._finish_parts(shape, cell)
             elif title > 0:
                 shape.header = Header(
                     size=title,
@@ -171,7 +174,16 @@ class ShapeReader:
                 shape.preset, shape.adjustments = "rect", []
                 if "0" in (values.get("swimlaneHead"), values.get("swimlaneBody")):
                     shape.parts = turn_parts(headless_parts(values, *size, shape.style.stroke_width), values, w, h)
+                    self._finish_parts(shape, cell)
         return shape
+
+    def _finish_parts(self, shape: ShapeElement, cell: ET.Element) -> None:
+        """Give the parts of a shape its dashes and its hatching."""
+        for part in shape.parts:
+            part.dashed |= bool(shape.style.dash and part.stroke)
+            color = shape.style.stroke if part.fill == SHAPE_STROKE else part.fill
+            if color and part.fill not in (SHAPE_FILL, GLASS_FILL) and not part.gradient:
+                part.pattern = self.style_extractor.extract_fill_pattern(cell.get("style", ""), color)
 
     def _add_label(
         self, shape: ShapeElement, cell: ET.Element, shape_type: str, values: Mapping[str, str], is_image: bool

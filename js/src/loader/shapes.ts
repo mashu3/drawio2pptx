@@ -6,8 +6,8 @@ import type { Outline } from "../geom/perimeter";
 import { Rect } from "../geom/rect";
 import { normalizeImagePath } from "../media/image_utils";
 import {
-  create, Header, Label, Picture, ShapeElement, TextElement, TextParagraph, TextRun, Transform,
-  type Insets,
+  create, GLASS_FILL, Header, Label, Picture, SHAPE_FILL, SHAPE_STROKE, ShapeElement, TextElement, TextParagraph,
+  TextRun, Transform, type Insets,
 } from "../model/model";
 import { clipPicture } from "./clipping";
 import { findCell, getAbsolutePosition, parseGeometry } from "./geometry";
@@ -56,6 +56,17 @@ function getIconArea(shapeType: string, style: StyleValues, w: number, h: number
     return placeIcon(style, w, h);
   }
   return null;
+}
+
+/** Give the parts of a shape its dashes and its hatching. */
+function finishParts(shape: ShapeElement, style: CellStyle): void {
+  for (const part of shape.parts) {
+    part.dashed ||= Boolean(shape.style.dash && part.stroke);
+    const color = part.fill === SHAPE_STROKE ? shape.style.stroke : part.fill;
+    if (color && part.fill !== SHAPE_FILL && part.fill !== GLASS_FILL && !part.gradient) {
+      part.pattern = style.getFillPattern(color);
+    }
+  }
 }
 
 /** Reads vertices. */
@@ -144,6 +155,7 @@ export class ShapeReader {
         shape.parts = turnParts(
           boxParts(shape.preset, values, ...size, strokeWidth, Boolean(fill), isBox), values, w, h,
         );
+        finishParts(shape, style);
       }
     }
     addLabel(cell, style, shape, shapeType, isImage);
@@ -158,6 +170,7 @@ export class ShapeReader {
       shape.parts = turnParts(
         swimlaneParts(values, ...size, title, bodyFill, separator, strokeWidth, fill !== null, radius), values, w, h,
       );
+      finishParts(shape, style);
     } else if (title > 0) {
       shape.header = create(Header, {
         size: title, horizontal: (values.horizontal ?? "1") === "1",
@@ -170,6 +183,7 @@ export class ShapeReader {
       Object.assign(shape, { preset: "rect", adjustments: [] });
       if (values.swimlaneHead === "0" || values.swimlaneBody === "0") {
         shape.parts = turnParts(headlessParts(values, ...size, strokeWidth), values, w, h);
+        finishParts(shape, style);
       }
     }
     return shape;

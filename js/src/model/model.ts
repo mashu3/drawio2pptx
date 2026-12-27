@@ -162,6 +162,7 @@ export class VectorPart {
   fill_alpha = 1;
   stroke_alpha = 1;
   gradient: Gradient | null = null;
+  pattern: string | null = null; // Hatching instead of a plain fill, named as in draw.io
 }
 
 /** Arrowhead at the end of a connector. */

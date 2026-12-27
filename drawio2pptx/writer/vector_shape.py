@@ -113,7 +113,8 @@ def add_vector_part(shapes, part: VectorPart, style: Style, x: float, y: float, 
     elif part.fill == GLASS_FILL:
         add_glass_fill(properties, style.fill_opacity)
     else:
-        add_fill(properties, color, part.fill_alpha * style.fill_opacity)
+        look = replace(style, fill=color, fill_pattern=part.pattern, gradient_color=None)
+        add_shape_fill(properties, look, part.fill_alpha)
 
     line = ET.SubElement(properties, a("ln"), w=str(min(px_to_emu(part.stroke_width), MAX_LINE_WIDTH)))
     add_fill(line, _resolve_color(part.stroke, style), part.stroke_alpha * style.stroke_opacity)

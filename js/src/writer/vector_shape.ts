@@ -86,7 +86,8 @@ function partFillNode(part: VectorPart, style: Style, size: [number, number]): X
   if (part.gradient && color) return partGradientNode(color, part.gradient, opacity);
   if (part.fill === SHAPE_FILL) return shapeFillNode(style, part.fill_alpha, size);
   if (part.fill === GLASS_FILL) return glassFillNode(style.fill_opacity);
-  return fillNode(color, opacity);
+  const look = create(Style, { ...style, fill: color, fill_pattern: part.pattern, gradient_color: null });
+  return shapeFillNode(look, part.fill_alpha, size);
 }
 
 /** The geometry, fill and line of a part of a shape with the given size (EMU). */

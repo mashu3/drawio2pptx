@@ -171,6 +171,7 @@ class VectorPart:
     fill_alpha: float = 1.0
     stroke_alpha: float = 1.0
     gradient: Optional[Gradient] = None
+    pattern: Optional[str] = None  # Hatching instead of a plain fill, named as in draw.io
 
     def same_paint(self, other: "VectorPart") -> bool:
         return replace(self, commands=[]) == replace(other, commands=[])

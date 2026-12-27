@@ -1,0 +1,70 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="dot" style="ellipse;html=1;dashed=1;verticalAlign=top;centerRadius=10;centerStroke=1;centerColor=#FFCCCC;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="footer" style="html=1;dashed=1;footerSize=15;footerColor=#FFCCCC;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="glass" style="html=1;dashed=1;glass=1;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="dash pattern" style="html=1;dashed=1;dashPattern=1 3;glass=1;rounded=1;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="copies" style="html=1;dashed=1;multiple=1;footerSize=15;" vertex="1" parent="1">
+          <mxGeometry x="680" y="40" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="swimlane" style="swimlane;html=1;dashed=1;footerSize=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="150" width="110" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="separator" style="swimlane;html=1;dashed=1;separatorColor=#FF0000;" vertex="1" parent="1">
+          <mxGeometry x="200" y="150" width="110" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="open" style="swimlane;html=1;dashed=1;startSize=0;swimlaneBody=0;" vertex="1" parent="1">
+          <mxGeometry x="360" y="150" width="110" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="sketch" style="html=1;sketch=1;footerSize=20;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="520" y="150" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="sketch, white" style="html=1;sketch=1;footerSize=20;footerColor=#FFFFFF;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="680" y="150" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="sketch, cross" style="html=1;sketch=1;fillStyle=cross-hatch;footerSize=20;footerColor=#CC0000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="sketch, body" style="swimlane;html=1;sketch=1;footerSize=15;swimlaneFillColor=#FFCC99;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="200" y="260" width="110" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="glass, south" style="html=1;direction=south;glass=1;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="360" y="260" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="glass, west" style="html=1;direction=west;glass=1;rounded=1;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="520" y="260" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="glass, north" style="ellipse;html=1;direction=north;glass=1;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="680" y="260" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="gradient, south" style="html=1;direction=south;gradientColor=#FF0000;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="40" y="370" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="gradient, west" style="html=1;direction=west;gradientColor=#FF0000;gradientDirection=north;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="200" y="370" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="gradient, north" style="ellipse;html=1;direction=north;gradientColor=#FF0000;gradientDirection=east;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="360" y="370" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="radial" style="html=1;direction=north;gradientColor=#FF0000;gradientDirection=radial;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="520" y="370" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="footer, north" style="html=1;direction=north;footerSize=15;footerColor=#FFCCCC;" vertex="1" parent="1">
+          <mxGeometry x="680" y="370" width="110" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

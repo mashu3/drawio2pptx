@@ -396,7 +396,8 @@
         "dashed": {"type": "boolean", "default": false},
         "fill_alpha": {"type": "number", "default": 1.0},
         "stroke_alpha": {"type": "number", "default": 1.0},
-        "gradient": {"$ref": "#/$defs/Gradient"}
+        "gradient": {"$ref": "#/$defs/Gradient"},
+        "pattern": {"type": "string"}
       },
       "additionalProperties": false
     }
