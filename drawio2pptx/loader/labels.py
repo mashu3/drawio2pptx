@@ -70,10 +70,13 @@ def _get_title_insets(shape_type: str, style: Mapping[str, str], w: float, h: fl
     width, height = w, h
     if shape_type in ("swimlane", "table", "tablerow"):
         header = shape_size(shape_type, style, "startSize")
+        if header <= 0:
+            # Without a header, the label of a swimlane is on its edge, and the one of a table in the middle
+            header = 0.0 if shape_type == "swimlane" else math.inf
         if style.get("horizontal", "1") == "0":
-            width = header or width
+            width = header
         else:
-            height = header or height
+            height = header
     else:
         return label_insets(shape_type, style, w, h)
     return (0.0, 0.0, max(h - height, 0.0), max(w - width, 0.0))

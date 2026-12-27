@@ -274,7 +274,7 @@ def test_image_fits_inside_shape(convert, size, style, box):
     ("swimlane;startSize=20;", (120, 20)),
     ("swimlane;startSize=20;horizontal=0;", (20, 60)),
     ("swimlane;", (120, 23)),
-    ("swimlane;startSize=0;", (120, 60)),
+    ("swimlane;startSize=0;", (120, 0)),
     ("shape=table;startSize=30;", (120, 30)),
     ("shape=table;", (120, 40)),
     ("shape=tableRow;horizontal=0;startSize=30;", (30, 60)),

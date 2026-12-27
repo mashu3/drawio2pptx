@@ -121,12 +121,12 @@
           "y": 200.0,
           "w": 200.0,
           "h": 120.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "style": {"stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "No header", "font_family": "Helvetica", "bold": true}]}],
             "w": 200.0,
             "h": 120.0,
-            "insets": [2.0, 0.0, 2.0, 0.0],
+            "insets": [2.0, 0.0, 122.0, 0.0],
             "word_wrap": false
           }
         },
@@ -163,6 +163,73 @@
             "word_wrap": false
           },
           "header": {"size": 23.0, "body_fill": "FFF2CC"}
+        },
+        {
+          "type": "shape",
+          "id": "none0",
+          "x": 40.0,
+          "y": 520.0,
+          "w": 140.0,
+          "h": 70.0,
+          "style": {"stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Turned", "font_family": "Helvetica", "bold": true}]}],
+            "w": 140.0,
+            "h": 70.0,
+            "insets": [0.0, 2.0, 0.0, 142.0],
+            "word_wrap": false,
+            "vertical": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "none1",
+          "x": 210.0,
+          "y": 520.0,
+          "w": 140.0,
+          "h": 70.0,
+          "style": {"stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Bottom", "font_family": "Helvetica", "bold": true}]}],
+            "w": 140.0,
+            "h": 70.0,
+            "insets": [2.0, 0.0, 73.0, 0.0],
+            "vertical_align": "bottom",
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "none2",
+          "x": 380.0,
+          "y": 520.0,
+          "w": 140.0,
+          "h": 70.0,
+          "style": {"fill": "FFF2CC", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Top left", "font_family": "Helvetica", "bold": true}], "align": "left"}],
+            "w": 140.0,
+            "h": 70.0,
+            "insets": [7.0, 2.0, 72.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "none3",
+          "x": 550.0,
+          "y": 520.0,
+          "w": 140.0,
+          "h": 70.0,
+          "style": {"stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Filled header", "font_family": "Helvetica", "bold": true}]}],
+            "w": 140.0,
+            "h": 70.0,
+            "insets": [2.0, 0.0, 72.0, 0.0],
+            "word_wrap": false
+          }
         }
       ]
     }

@@ -131,6 +131,8 @@ export class ShapeReader {
         size: headerSize, horizontal: (values.horizontal ?? "1") === "1",
         line: values.swimlaneLine !== "0", body_fill: style.swimlaneFill,
       });
+    } else if (shapeType === "swimlane") {
+      Object.assign(shape.style, { fill: style.swimlaneFill, gradient_color: null, fill_pattern: null });
     }
     return shape;
   }

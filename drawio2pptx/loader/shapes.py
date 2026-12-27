@@ -132,6 +132,9 @@ class ShapeReader:
                     line=values.get("swimlaneLine") != "0",
                     body_fill=self.style_extractor.extract_swimlane_fill_color(cell),
                 )
+            elif shape_type == "swimlane":
+                shape.style.fill = self.style_extractor.extract_swimlane_fill_color(cell)
+                shape.style.gradient_color = shape.style.fill_pattern = None
         return shape
 
     def _build_style(self, cell: ET.Element, page: ET.Element) -> Style:

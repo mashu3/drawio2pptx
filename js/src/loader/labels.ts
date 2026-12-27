@@ -67,9 +67,11 @@ function getUprightMargins(style: StyleValues, align: string, verticalAlign: Ver
  */
 function getTitleInsets(shapeType: string, style: StyleValues, w: number, h: number): Insets {
   if (!["swimlane", "table", "tablerow"].includes(shapeType)) return labelInsets(shapeType, style, w, h);
-  const header = shapeSize(shapeType, style, "startSize");
-  if (style.horizontal === "0") return [0, 0, 0, Math.max(w - (header || w), 0)];
-  return [0, 0, Math.max(h - (header || h), 0), 0];
+  // Without a header, the label of a swimlane is on its edge, and the one of a table in the middle
+  let header = shapeSize(shapeType, style, "startSize");
+  if (header <= 0) header = shapeType === "swimlane" ? 0 : Infinity;
+  if (style.horizontal === "0") return [0, 0, 0, Math.max(w - header, 0)];
+  return [0, 0, Math.max(h - header, 0), 0];
 }
 
 /** Height of the upper half of the lid of a cylinder. */

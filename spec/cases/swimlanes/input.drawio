@@ -31,6 +31,18 @@
         <mxCell id="v9" value="No header fill" style="swimlane;fillColor=none;swimlaneFillColor=#FFF2CC;" vertex="1" parent="1">
           <mxGeometry x="280" y="360" width="200" height="120" as="geometry"/>
         </mxCell>
+        <mxCell id="none0" value="Turned" style="swimlane;startSize=0;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="140" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="none1" value="Bottom" style="swimlane;startSize=0;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="210" y="520" width="140" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="none2" value="Top left" style="swimlane;startSize=0;verticalAlign=top;align=left;fillColor=#dae8fc;swimlaneFillColor=#fff2cc;" vertex="1" parent="1">
+          <mxGeometry x="380" y="520" width="140" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="none3" value="Filled header" style="swimlane;startSize=0;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="550" y="520" width="140" height="70" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
