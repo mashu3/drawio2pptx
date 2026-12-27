@@ -152,7 +152,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Attached to shapes | ✅ | ✅ | Connectors follow when a shape is moved in PowerPoint | [connector-routes](spec/cases/connector-routes), [connector-ends](spec/cases/connector-ends) |
 | Fixed connection points (`exitX`, `entryX`, …) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends), [connector-routes](spec/cases/connector-routes) |
 | Ends on the outline of a shape (`perimeter…`) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends) |
-| Loose ends | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends) |
+| Loose ends | ✅ | ✅ | Lines are left out if draw.io does not know where they end | [connector-ends](spec/cases/connector-ends) |
 | Color, width and dashes | ✅ | ✅ |  | [connector-styles](spec/cases/connector-styles), [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 | Double lines, block arrows, wires, pipes and tapered lines (`shape=link`, `flexArrow`, `arrow`, `wire`, `pipe`, `filledEdge`, `taperedArrow`) | ✅ | ✅ | Double lines, block arrows and tapered lines are freeforms that do not follow a shape when it is moved | [connector-shapes](spec/cases/connector-shapes), [connector-styles](spec/cases/connector-styles) |
 | `flowAnimation` | ❌ | ❌ | Lines do not move |  |

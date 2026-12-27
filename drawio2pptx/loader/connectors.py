@@ -65,6 +65,12 @@ def _find_shape_at(point: Point, outlines: Mapping[str, Outline]) -> Optional[st
     return min(distances, key=distances.get) if distances else None
 
 
+def _is_not_drawn(cell_id: Optional[str], cells: PageCells) -> bool:
+    """Whether the end of a connector is a layer, or another connector that has no end itself."""
+    cell = cells.find(cell_id)
+    return cell is not None and cell.get("vertex") != "1"
+
+
 def _get_lifeline(cell_id: Optional[str], cells: PageCells) -> Optional[str]:
     """The lifeline of a sequence diagram that a bar belongs to, or the shape itself."""
     def is_lifeline(cell: Optional[ET.Element]) -> bool:
@@ -154,17 +160,15 @@ class ConnectorReader:
         source_id, target_id = cell.get("source"), cell.get("target")
         waypoints, source_point, target_point = read_connector_points(cell, cells)
         source, target = outlines.get(source_id), outlines.get(target_id)
-        if (source or source_point) and (target or target_point):
-            is_self_call = "sequence" in values.get("edgeStyle", "").lower() and (
-                _get_lifeline(source_id, cells) == _get_lifeline(target_id, cells)
-            )
-            points = self._resolve_points(
-                source, target, waypoints, source_point, target_point, values, is_self_call
-            )
-        elif len(waypoints) >= 2:
-            points = waypoints
-        else:
+        # draw.io does not draw a line without an end, even if it has bends
+        if not (source or source_point and not _is_not_drawn(source_id, cells)):
             return None, []
+        if not (target or target_point and not _is_not_drawn(target_id, cells)):
+            return None, []
+        is_self_call = "sequence" in values.get("edgeStyle", "").lower() and (
+            _get_lifeline(source_id, cells) == _get_lifeline(target_id, cells)
+        )
+        points = self._resolve_points(source, target, waypoints, source_point, target_point, values, is_self_call)
 
         # An end that only touches a shape is attached to it, but the line stays where it was drawn.
         # A line with two loose ends stays loose.

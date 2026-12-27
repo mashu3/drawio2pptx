@@ -4,7 +4,7 @@
       "id": "p1",
       "name": "Page-1",
       "width": 850.0,
-      "height": 1100.0,
+      "height": 1230.0,
       "elements": [
         {
           "type": "shape",
@@ -462,6 +462,71 @@
           "target_id": "ic",
           "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "no0",
+          "x": 40.0,
+          "y": 1080.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "No end", "font_family": "Helvetica"}]}],
+            "w": 80.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "connector",
+          "id": "no5",
+          "points": [[120.0, 1120.0], [300.0, 1210.0]],
+          "corner_radius": 10.0,
+          "source_id": "no0",
+          "target_id": "nope",
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "text",
+          "x": 210.337146,
+          "y": 1165.168573,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "drawn", "font_family": "Helvetica", "font_size": 11.0}]}],
+            "x": -15.626265,
+            "y": -6.6,
+            "w": 31.25253,
+            "h": 13.2,
+            "inside": false,
+            "word_wrap": false,
+            "background": "FFFFFF"
+          }
+        },
+        {
+          "type": "connector",
+          "id": "no6",
+          "points": [[100.0, 1210.0], [210.337146, 1165.168573]],
+          "corner_radius": 10.0,
+          "target_id": "no5",
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "text",
+          "x": 155.586772,
+          "y": 1187.414367,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "drawn", "font_family": "Helvetica", "font_size": 11.0}]}],
+            "x": -15.626265,
+            "y": -6.6,
+            "w": 31.25253,
+            "h": 13.2,
+            "inside": false,
+            "word_wrap": false,
+            "background": "FFFFFF"
+          }
         }
       ]
     }

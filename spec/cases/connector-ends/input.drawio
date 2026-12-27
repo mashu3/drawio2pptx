@@ -153,6 +153,27 @@
           <mxGeometry relative="1" as="geometry">
           </mxGeometry>
         </mxCell>
+        <mxCell id="no0" value="No end" style="" vertex="1" parent="1">
+          <mxGeometry x="40" y="1080.0" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="no1" value="hidden" style="" source="no0" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="260" y="1100.0"/><mxPoint x="320" y="1130.0"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="no2" value="hidden" style="" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="260" y="1100.0"/><mxPoint x="320" y="1130.0"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="no3" value="hidden" style="" source="no0" target="1" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="300" y="1180.0" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="no4" value="hidden" style="" target="no1" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="200" y="1080.0" as="sourcePoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="no5" value="drawn" style="" source="no0" target="nope" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="300" y="1210.0" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="no6" value="drawn" style="" target="no5" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="100" y="1210.0" as="sourcePoint"/></mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

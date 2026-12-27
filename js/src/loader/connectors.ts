@@ -56,6 +56,12 @@ function findShapeAt(point: Point, outlines: Outlines): string | null {
   return nearest[0];
 }
 
+/** Whether the end of a connector is a layer, or another connector that has no end itself. */
+function isNotDrawn(id: string | null, page: Element): boolean {
+  const cell = findCell(id, page);
+  return cell !== null && cell.getAttribute("vertex") !== "1";
+}
+
 /** The lifeline of a sequence diagram that a bar belongs to, or the shape itself. */
 function getLifeline(id: string | null, page: Element): string | null {
   const isLifeline = (key: string | null) =>
@@ -218,14 +224,12 @@ export function readConnector(
   let [sourceId, targetId] = [cell.getAttribute("source"), cell.getAttribute("target")];
   const { waypoints, source: sourcePoint, target: targetPoint } = readPoints(cell, page);
   const [source, target] = [outlines.get(sourceId), outlines.get(targetId)];
-  let points = waypoints;
-  if ((source || sourcePoint) && (target || targetPoint)) {
-    const isSelfCall = (values.edgeStyle ?? "").toLowerCase().includes("sequence") &&
-      getLifeline(sourceId, page) === getLifeline(targetId, page);
-    points = resolvePoints(source, target, waypoints, sourcePoint, targetPoint, values, isSelfCall);
-  } else if (waypoints.length < 2) {
-    return null;
-  }
+  // draw.io does not draw a line without an end, even if it has bends
+  if (!source && (!sourcePoint || isNotDrawn(sourceId, page))) return null;
+  if (!target && (!targetPoint || isNotDrawn(targetId, page))) return null;
+  const isSelfCall = (values.edgeStyle ?? "").toLowerCase().includes("sequence") &&
+    getLifeline(sourceId, page) === getLifeline(targetId, page);
+  const points = resolvePoints(source, target, waypoints, sourcePoint, targetPoint, values, isSelfCall);
 
   // An end that only touches a shape is attached to it, but the line stays where it was drawn.
   // A line with two loose ends stays loose.
