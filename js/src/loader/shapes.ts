@@ -172,7 +172,7 @@ export class ShapeReader {
       // Behind the image
       shape.style.fill = parseColor(values.imageBackground);
       shape.style.stroke = parseColor(values.imageBorder);
-      shape.picture!.framed = shape.style.stroke !== null;
+      if (picture) picture.framed = shape.style.stroke !== null;
     }
     const bodyFill = style.swimlaneFill;
     if (title > 0 && needsParts(values, fill !== null, title, radius)) {

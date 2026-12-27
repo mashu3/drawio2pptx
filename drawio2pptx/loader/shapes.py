@@ -158,7 +158,8 @@ class ShapeReader:
             # Behind the image
             shape.style.fill = self.style_extractor.color_parser.parse(values.get("imageBackground"))
             shape.style.stroke = self.style_extractor.color_parser.parse(values.get("imageBorder"))
-            shape.picture.framed = shape.style.stroke is not None
+            if picture:
+                picture.framed = shape.style.stroke is not None
         if has_title:
             has_fill = shape.style.fill is not None
             body_fill = self.style_extractor.extract_swimlane_fill_color(cell)
