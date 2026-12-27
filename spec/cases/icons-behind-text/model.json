@@ -467,6 +467,180 @@
             "insets": [2.0, 54.0, 2.0, 0.0],
             "word_wrap": false
           }
+        },
+        {
+          "type": "shape",
+          "id": "31",
+          "x": 360.0,
+          "y": 370.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "roundRect",
+          "adjustments": [0.15],
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 9.0],
+                ["C", 0.0, 4.029437, 4.029437, 0.0, 9.0, 0.0],
+                ["L", 111.0, 0.0],
+                ["C", 115.970563, 0.0, 120.0, 4.029437, 120.0, 9.0],
+                ["L", 120.0, 51.0],
+                ["C", 120.0, 55.970563, 115.970563, 60.0, 111.0, 60.0],
+                ["L", 9.0, 60.0],
+                ["C", 4.029437, 60.0, 0.0, 55.970563, 0.0, 51.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [
+                ["M", 0.0, 24.0],
+                ["L", 0.0, 9.0],
+                ["C", 0.0, 3.0, 3.0, 0.0, 9.0, 0.0],
+                ["L", 111.0, 0.0],
+                ["C", 117.0, 0.0, 120.0, 3.0, 120.0, 9.0],
+                ["L", 120.0, 24.0],
+                ["C", 80.0, 36.0, 40.0, 36.0, 0.0, 24.0],
+                ["Z"]
+              ],
+              "fill": "glass"
+            }
+          ],
+          "style": {"fill": "CCE5FF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "glass", "font_family": "Helvetica", "bold": true}], "align": "left"}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [0.0, 50.0, 0.0, 0.0],
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/png,iVBORw0KGgoAAAANSUhEUgAAADwAAAAoCAIAAAAt2Q6oAAAAaklEQVR42u3XMQ3AIBCGUeQggpkZJVVSEczMFVENVVEJrYJbIGF5ybffy79dekoJensOqr0FleMOOtsIyuMKStDQ0NDQ0MvRuw7PjAUNDQ0NDb0evevwzFjQ0NDQ0NDr0b5xaGhoaGjovw+khKmkHB9Y7QAAAABJRU5ErkJggg==",
+            "x": 5.0,
+            "y": 5.0,
+            "w": 40.0,
+            "h": 50.0,
+            "stretch": true,
+            "covered_by": 1
+          }
+        },
+        {
+          "type": "shape",
+          "id": "32",
+          "x": 520.0,
+          "y": 370.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "roundRect",
+          "adjustments": [0.15],
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 9.0],
+                ["C", 0.0, 4.029437, 4.029437, 0.0, 9.0, 0.0],
+                ["L", 111.0, 0.0],
+                ["C", 115.970563, 0.0, 120.0, 4.029437, 120.0, 9.0],
+                ["L", 120.0, 51.0],
+                ["C", 120.0, 55.970563, 115.970563, 60.0, 111.0, 60.0],
+                ["L", 9.0, 60.0],
+                ["C", 4.029437, 60.0, 0.0, 55.970563, 0.0, 51.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [
+                ["M", 0.0, 40.0],
+                ["L", 0.0, 51.0],
+                ["C", 0.0, 57.0, 3.0, 60.0, 9.0, 60.0],
+                ["L", 111.0, 60.0],
+                ["C", 117.0, 60.0, 120.0, 57.0, 120.0, 51.0],
+                ["L", 120.0, 40.0],
+                ["Z"]
+              ],
+              "fill": "FF0000",
+              "stroke": "FF0000"
+            },
+            {
+              "commands": [
+                ["M", 0.0, 24.0],
+                ["L", 0.0, 9.0],
+                ["C", 0.0, 3.0, 3.0, 0.0, 9.0, 0.0],
+                ["L", 111.0, 0.0],
+                ["C", 117.0, 0.0, 120.0, 3.0, 120.0, 9.0],
+                ["L", 120.0, 24.0],
+                ["C", 80.0, 36.0, 40.0, 36.0, 0.0, 24.0],
+                ["Z"]
+              ],
+              "fill": "glass"
+            }
+          ],
+          "style": {"fill": "CCE5FF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "footer", "font_family": "Helvetica", "bold": true}], "align": "left"}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [0.0, 50.0, 20.0, 0.0],
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/png,iVBORw0KGgoAAAANSUhEUgAAADwAAAAoCAIAAAAt2Q6oAAAAaklEQVR42u3XMQ3AIBCGUeQggpkZJVVSEczMFVENVVEJrYJbIGF5ybffy79dekoJensOqr0FleMOOtsIyuMKStDQ0NDQ0MvRuw7PjAUNDQ0NDb0evevwzFjQ0NDQ0NDr0b5xaGhoaGjovw+khKmkHB9Y7QAAAABJRU5ErkJggg==",
+            "x": 5.0,
+            "y": 5.0,
+            "w": 40.0,
+            "h": 50.0,
+            "stretch": true,
+            "covered_by": 2
+          }
+        },
+        {
+          "type": "shape",
+          "id": "33",
+          "x": 680.0,
+          "y": 370.0,
+          "w": 120.0,
+          "h": 60.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 23.0], ["L", 0.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 23.0]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [["M", 0.0, 23.0], ["L", 0.0, 60.0], ["L", 120.0, 60.0], ["L", 120.0, 23.0]],
+              "stroke": "shape-stroke"
+            },
+            {"commands": [["M", 0.0, 23.0], ["L", 120.0, 23.0]], "stroke": "shape-stroke"},
+            {
+              "commands": [
+                ["M", 0.0, 9.2],
+                ["L", 0.0, 0.0],
+                ["L", 120.0, 0.0],
+                ["L", 120.0, 9.2],
+                ["C", 80.0, 13.8, 40.0, 13.8, 0.0, 9.2],
+                ["Z"]
+              ],
+              "fill": "glass"
+            }
+          ],
+          "style": {"fill": "6C8EBF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "glass", "font_family": "Helvetica", "bold": true}]}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 39.0, 0.0],
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/png,iVBORw0KGgoAAAANSUhEUgAAADwAAAAoCAIAAAAt2Q6oAAAAaklEQVR42u3XMQ3AIBCGUeQggpkZJVVSEczMFVENVVEJrYJbIGF5ybffy79dekoJensOqr0FleMOOtsIyuMKStDQ0NDQ0MvRuw7PjAUNDQ0NDb0evevwzFjQ0NDQ0NDr0b5xaGhoaGjovw+khKmkHB9Y7QAAAABJRU5ErkJggg==",
+            "x": 104.0,
+            "w": 16.0,
+            "h": 16.0,
+            "stretch": true,
+            "covered_by": 1
+          }
         }
       ]
     }

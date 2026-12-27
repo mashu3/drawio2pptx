@@ -147,6 +147,8 @@ class ShapeReader:
                     self.style_extractor.color_parser.parse, shape_type in ("rectangle", "label"),
                 ), values, w, h)
                 self._finish_parts(shape, cell)
+                if shape.parts and shape.picture:
+                    shape.picture.covered_by = len(shape.parts) - 1  # Its footer and glass
         self._add_label(shape, cell, shape_type, values, is_image)
         picture = shape.picture
         if picture and shape.label and is_text_within(shape.label, picture.x, picture.y, picture.w, picture.h):
@@ -167,6 +169,8 @@ class ShapeReader:
                     shape.style.stroke_width, has_fill, radius,
                 ), values, w, h)
                 self._finish_parts(shape, cell)
+                if shape.picture and has_fill and values.get("glass") == "1":
+                    shape.picture.covered_by = 1
             elif title > 0:
                 shape.header = Header(
                     size=title,

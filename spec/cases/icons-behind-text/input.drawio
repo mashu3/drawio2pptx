@@ -55,6 +55,15 @@
         <mxCell id="30" value="no icon" style="label;html=1;rounded=1;fillColor=#CCE5FF;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAADwAAAAoCAIAAAAt2Q6oAAAAaklEQVR42u3XMQ3AIBCGUeQggpkZJVVSEczMFVENVVEJrYJbIGF5ybffy79dekoJensOqr0FleMOOtsIyuMKStDQ0NDQ0MvRuw7PjAUNDQ0NDb0evevwzFjQ0NDQ0NDr0b5xaGhoaGjovw+khKmkHB9Y7QAAAABJRU5ErkJggg==;imageWidth=0;imageHeight=0;" vertex="1" parent="1">
           <mxGeometry x="200" y="370" width="120" height="60" as="geometry"/>
         </mxCell>
+        <mxCell id="31" value="glass" style="label;html=1;rounded=1;fillColor=#CCE5FF;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAADwAAAAoCAIAAAAt2Q6oAAAAaklEQVR42u3XMQ3AIBCGUeQggpkZJVVSEczMFVENVVEJrYJbIGF5ybffy79dekoJensOqr0FleMOOtsIyuMKStDQ0NDQ0MvRuw7PjAUNDQ0NDb0evevwzFjQ0NDQ0NDr0b5xaGhoaGjovw+khKmkHB9Y7QAAAABJRU5ErkJggg==;glass=1;imageWidth=40;imageHeight=50;spacing=0;spacingLeft=50;" vertex="1" parent="1">
+          <mxGeometry x="360" y="370" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" value="footer" style="label;html=1;rounded=1;fillColor=#CCE5FF;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAADwAAAAoCAIAAAAt2Q6oAAAAaklEQVR42u3XMQ3AIBCGUeQggpkZJVVSEczMFVENVVEJrYJbIGF5ybffy79dekoJensOqr0FleMOOtsIyuMKStDQ0NDQ0MvRuw7PjAUNDQ0NDb0evevwzFjQ0NDQ0NDr0b5xaGhoaGjovw+khKmkHB9Y7QAAAABJRU5ErkJggg==;glass=1;footerSize=20;footerColor=#FF0000;imageWidth=40;imageHeight=50;spacing=0;spacingLeft=50;" vertex="1" parent="1">
+          <mxGeometry x="520" y="370" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="glass" style="swimlane;html=1;glass=1;fillColor=#6C8EBF;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAADwAAAAoCAIAAAAt2Q6oAAAAaklEQVR42u3XMQ3AIBCGUeQggpkZJVVSEczMFVENVVEJrYJbIGF5ybffy79dekoJensOqr0FleMOOtsIyuMKStDQ0NDQ0MvRuw7PjAUNDQ0NDb0evevwzFjQ0NDQ0NDr0b5xaGhoaGjovw+khKmkHB9Y7QAAAABJRU5ErkJggg==;" vertex="1" parent="1">
+          <mxGeometry x="680" y="370" width="120" height="60" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

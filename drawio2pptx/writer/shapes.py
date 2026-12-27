@@ -87,7 +87,13 @@ class ShapeWriter:
         is_framed = picture is not None and picture.framed
         if is_framed:
             shape = replace(shape, style=replace(style, stroke=None))
-        if shape.parts:
+        covered_by = picture.covered_by if picture else 0
+        if covered_by:
+            back, front = shape.parts[:-covered_by], shape.parts[-covered_by:]
+            result, _ = self._add_parts(shapes, replace(shape, parts=back))
+            self._add_picture(shapes, shape)
+            _, text_shape = self._add_parts(shapes, replace(shape, parts=front), len(back))
+        elif shape.parts:
             result, text_shape = self._add_parts(shapes, shape)
         else:
             result = text_shape = self._add_preset(shapes, shape)
@@ -99,7 +105,7 @@ class ShapeWriter:
         if shape.header and shape.header.line and shape.style.stroke:
             self._add_divider(shapes, shape)
 
-        if picture:
+        if picture and not covered_by:
             image = self._add_picture(shapes, shape)
             if image is not None and (picture.w, picture.h) == (shape.w, shape.h) and not picture.rotation:
                 result = image
@@ -192,27 +198,27 @@ class ShapeWriter:
         set_shadow(result, style.shadow)
         return result
 
-    def _add_parts(self, shapes, shape: ShapeElement):
+    def _add_parts(self, shapes, shape: ShapeElement, start: int = 0):
         """
         Draw the parts of a shape as freeforms, grouped if there is more than one.
 
         Returns the first one, and the last one, which is for the text because it is in front of the others.
+
+        Args:
+            start: Number of the first part, if others are behind the image of the shape
         """
         if len(shape.parts) > 1:
             group, shapes = add_group(shapes)
-            _set_name(group, "shape-group", shape.id)
+            _set_name(group, "shape-group", shape.id, f":{start}" if start else "")
         first = None
-        for index, part in enumerate(shape.parts):
+        for index, part in enumerate(shape.parts, start):
             result = add_vector_part(shapes, part, shape.style, shape.x, shape.y, shape.w, shape.h)
             self._transform(result, shape.transform)
             if part.stroke:
                 sketch_line(result, shape.style)
             set_shadow(result, shape.style.shadow if index == 0 else None)
-            if first is None:
-                first = result
-                _set_name(result, "shape", shape.id)
-            else:
-                _set_name(result, "shape-part", shape.id, f":{index}")
+            first = first or result
+            _set_name(result, "shape-part" if index else "shape", shape.id, f":{index}" if index else "")
         return first, result
 
     @staticmethod

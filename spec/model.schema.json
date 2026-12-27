@@ -108,6 +108,7 @@
         "opacity": {"type": "number", "default": 1.0},
         "rotation": {"type": "integer", "default": 0},
         "framed": {"type": "boolean", "default": false},
+        "covered_by": {"type": "integer", "default": 0},
         "crop": {
           "type": "array",
           "items": {"type": "number"},
@@ -208,6 +209,7 @@
         "opacity": {"type": "number", "default": 1.0},
         "rotation": {"type": "integer", "default": 0},
         "framed": {"type": "boolean", "default": false},
+        "covered_by": {"type": "integer", "default": 0},
         "crop": {
           "type": "array",
           "items": {"type": "number"},

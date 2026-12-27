@@ -157,6 +157,8 @@ export class ShapeReader {
           boxParts(shape.preset, values, ...size, strokeWidth, Boolean(fill), isBox), values, w, h,
         );
         finishParts(shape, style);
+        // Its footer and glass
+        if (shape.parts.length && shape.picture) shape.picture.covered_by = shape.parts.length - 1;
       }
     }
     addLabel(cell, style, shape, shapeType, isImage);
@@ -177,6 +179,7 @@ export class ShapeReader {
         swimlaneParts(values, ...size, title, bodyFill, separator, strokeWidth, fill !== null, radius), values, w, h,
       );
       finishParts(shape, style);
+      if (picture && fill !== null && values.glass === "1") picture.covered_by = 1;
     } else if (title > 0) {
       shape.header = create(Header, {
         size: title, horizontal: (values.horizontal ?? "1") === "1",

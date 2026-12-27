@@ -99,10 +99,19 @@ export class ShapeWriter {
       ...frameOf(shape.x, shape.y, shape.w, shape.h),
       rotation: transform.rotation, flipH: transform.flip_h, flipV: transform.flip_v,
     };
-    let result = shape.parts.length ? addParts(slide, shape, frame, text) : addPreset(slide, shape, frame, text);
+    const coveredBy = picture?.covered_by ?? 0;
+    let result: Drawn;
+    if (coveredBy) {
+      const count = shape.parts.length - coveredBy;
+      result = addParts(slide, create(ShapeElement, { ...shape, parts: shape.parts.slice(0, count) }), frame, emptyText());
+      await this.addPicture(slide, shape);
+      addParts(slide, create(ShapeElement, { ...shape, parts: shape.parts.slice(count) }), frame, text, count);
+    } else {
+      result = shape.parts.length ? addParts(slide, shape, frame, text) : addPreset(slide, shape, frame, text);
+    }
     if (shape.header?.line && shape.style.stroke) addDivider(slide, shape);
 
-    if (picture) {
+    if (picture && !coveredBy) {
       const added = await this.addPicture(slide, shape);
       if (added && picture.w === shape.w && picture.h === shape.h && !picture.rotation) result = added;
     }
@@ -252,23 +261,25 @@ function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNod
 
 /**
  * Draw the parts of a shape as freeforms, grouped if there is more than one. The last one has the
- * text, because it is in front of the others.
+ * text, because it is in front of the others. They are numbered from the start, if others are behind
+ * the image of the shape.
  */
-function addParts(slide: Slide, { id, parts, style }: ShapeElement, frame: Frame, text: XmlNode): Drawn {
+function addParts(slide: Slide, { id, parts, style }: ShapeElement, frame: Frame, text: XmlNode, start = 0): Drawn {
   const last = parts.length - 1;
   const add = (): Drawn => {
-    const drawn = parts.map((part, index) => {
+    const drawn = parts.map((part, position) => {
+      const index = start + position;
       const name = index ? nameOf("shape-part", id, `:${index}`) : nameOf("shape", id);
       // Every part has the full size of the shape, so all stay in place when they are rotated or flipped
       const properties = [
         ...writeVectorPart(part, style, frame.w, frame.h), shadowNode(index ? null : style.shadow),
       ];
       const look = part.stroke ? sketchLine(properties, frame, style) : properties;
-      return slide.addShape(name, frame, null, look, index === last ? text : emptyText());
+      return slide.addShape(name, frame, null, look, position === last ? text : emptyText());
     });
     return drawn[0];
   };
-  return parts.length > 1 ? slide.addGroup(nameOf("shape-group", id), frame, add) : add();
+  return parts.length > 1 ? slide.addGroup(nameOf("shape-group", id, start ? `:${start}` : ""), frame, add) : add();
 }
 
 /** Draw the line between the header of a swimlane and its body. */
