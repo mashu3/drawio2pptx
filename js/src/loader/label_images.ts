@@ -23,6 +23,9 @@ const MIDDLE = 0.26;
 const DEFAULT_FONT_SIZE = 12;
 /** Size of images that do not tell their size (px). */
 const UNKNOWN_SIZE = 100;
+/** Browsers show a small icon for images that are broken. Whether those of these types are is not known. */
+const BROKEN_SIZE = 16;
+const BROKEN = /^data:(?![^,]*(?:svg|webp|avif))/i;
 /** Indent (px) of each level of a list. */
 const LIST_INDENT = 40;
 
@@ -34,6 +37,7 @@ export function readImage(
   if (!isKnown) {
     const size = getDataUriSize(source);
     isKnown = size !== null;
+    if (!size && BROKEN.test(source)) [width, height] = [width || BROKEN_SIZE, height || BROKEN_SIZE];
     const [naturalWidth, naturalHeight] = size ?? [UNKNOWN_SIZE, UNKNOWN_SIZE];
     width ??= height === null ? naturalWidth : (height * naturalWidth) / naturalHeight;
     height ??= (width * naturalHeight) / naturalWidth;

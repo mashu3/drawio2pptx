@@ -27,6 +27,9 @@ _MIDDLE = 0.26
 _DEFAULT_FONT_SIZE = 12.0
 # Size of images that do not tell their size (px)
 _UNKNOWN_SIZE = 100.0
+# Browsers show a small icon for images that are broken. Whether those of these types are is not known
+_BROKEN_SIZE = 16.0
+_BROKEN = re.compile(r"data:(?![^,]*(?:svg|webp|avif))", re.IGNORECASE)
 # Indent (px) of each level of a list
 _LIST_INDENT = 40.0
 
@@ -39,6 +42,8 @@ def read_image(
     if not is_known:
         size = get_data_uri_size(source)
         is_known = size is not None
+        if size is None and _BROKEN.match(source):
+            width, height = width or _BROKEN_SIZE, height or _BROKEN_SIZE
         natural_width, natural_height = size or (_UNKNOWN_SIZE, _UNKNOWN_SIZE)
         if width is None:
             width = natural_width if height is None else height * natural_width / natural_height
