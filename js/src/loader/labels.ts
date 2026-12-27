@@ -99,16 +99,18 @@ export function estimateSize(paragraphs: TextParagraph[]): [width: number, heigh
  */
 function narrow(label: Label, align: string): void {
   const [top, left, bottom, right] = label.insets;
-  const free = Math.max(label.w - left - right - estimateSize(label.paragraphs)[0], 0);
+  const free = Math.max(label.w - left - right - estimateSize(label.paragraphs)[0] * label.scale, 0);
   const share = align === "left" ? 0 : align === "right" ? 1 : 0.5;
   label.insets = [top, left + free * share, bottom, right + free * (1 - share)];
 }
 
 /** Give a label a box of its own that is as large as its text, so that a line can be drawn around it. */
 function detach(label: Label, align: string): void {
+  const { paragraphs, scale, insets } = label;
+  const space = label.word_wrap ? Math.max(label.w - insets[1] - insets[3], 1) / scale : Infinity;
+  const height = Math.min(measureText(paragraphs, space)[1] * scale, Math.max(label.h, 1));
   narrow(label, align);
   const [top, left, bottom, right] = label.insets;
-  const height = Math.min(estimateSize(label.paragraphs)[1], Math.max(label.h - top - bottom, 1));
   const share = label.vertical_align === "top" ? 0 : label.vertical_align === "bottom" ? 1 : 0.5;
   label.x += left;
   label.y += top + (label.h - top - bottom - height) * share;

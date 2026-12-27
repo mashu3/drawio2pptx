@@ -906,6 +906,97 @@
             "vertical_align": "top",
             "shrink": true
           }
+        },
+        {
+          "type": "shape",
+          "id": "zb0",
+          "x": 40.0,
+          "y": 970.0,
+          "w": 120.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "one two three four five six seven eight nine ten eleven", "font_family": "Helvetica"}]
+              }
+            ],
+            "w": 120.0,
+            "h": 40.0,
+            "inside": false,
+            "shrink": true,
+            "border": "FF0000"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "zb1",
+          "x": 190.0,
+          "y": 970.0,
+          "w": 120.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "one two three four five six seven", "font_family": "Helvetica"}]}],
+            "y": 5.6,
+            "w": 120.0,
+            "h": 28.8,
+            "inside": false,
+            "shrink": true,
+            "border": "FF0000"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "zb2",
+          "x": 340.0,
+          "y": 970.0,
+          "w": 120.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {"runs": [{"text": "a", "font_family": "Helvetica"}]},
+              {"runs": [{"text": "b", "font_family": "Helvetica"}]},
+              {"runs": [{"text": "c", "font_family": "Helvetica"}]},
+              {"runs": [{"text": "d", "font_family": "Helvetica"}]},
+              {"runs": [{"text": "e", "font_family": "Helvetica"}]}
+            ],
+            "x": 57.871852,
+            "y": 0.2,
+            "w": 4.256296,
+            "h": 39.6,
+            "inside": false,
+            "word_wrap": false,
+            "shrink": true,
+            "scale": 0.55,
+            "border": "FF0000"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "zb3",
+          "x": 490.0,
+          "y": 970.0,
+          "w": 120.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "left text that is long enough to wrap twice", "font_family": "Helvetica"}],
+                "align": "left"
+              }
+            ],
+            "x": 2.0,
+            "y": 7.0,
+            "w": 118.0,
+            "h": 28.8,
+            "inside": false,
+            "vertical_align": "top",
+            "shrink": true,
+            "border": "FF0000"
+          }
         }
       ]
     }

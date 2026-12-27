@@ -145,6 +145,18 @@
         <mxCell id="cut5" value="Three lines that are cut off a little at the bottom" style="overflow=hidden;html=1;whiteSpace=wrap;verticalAlign=top;" vertex="1" parent="1">
           <mxGeometry x="790" y="870" width="100" height="46" as="geometry"/>
         </mxCell>
+        <mxCell id="zb0" value="one two three four five six seven eight nine ten eleven" style="labelBorderColor=#ff0000;overflow=hidden;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="970" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="zb1" value="one two three four five six seven" style="labelBorderColor=#ff0000;overflow=hidden;html=1;" vertex="1" parent="1">
+          <mxGeometry x="190" y="970" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="zb2" value="a&lt;br&gt;b&lt;br&gt;c&lt;br&gt;d&lt;br&gt;e" style="labelBorderColor=#ff0000;overflow=hidden;html=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="970" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="zb3" value="left text that is long enough to wrap twice" style="labelBorderColor=#ff0000;overflow=hidden;html=1;whiteSpace=wrap;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="490" y="970" width="120" height="40" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
