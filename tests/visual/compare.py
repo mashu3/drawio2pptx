@@ -34,8 +34,10 @@ def read_picture(path) -> np.ndarray:
 
 
 def _ink(picture: np.ndarray) -> np.ndarray:
-    """What differs from the background, which is the color in the corner."""
-    return np.abs(picture - picture[0, 0]).max(axis=2)
+    """What differs from the background, which is the most common color at the edges."""
+    edges = np.concatenate([picture[0], picture[-1], picture[:, 0], picture[:, -1]])
+    colors, counts = np.unique(edges, axis=0, return_counts=True)
+    return np.abs(picture - colors[counts.argmax()]).max(axis=2)
 
 
 def find_offsets(first: np.ndarray, second: np.ndarray, count: int = 4) -> List[Tuple[int, int]]:
