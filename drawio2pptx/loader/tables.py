@@ -5,6 +5,7 @@ draw.io draws a table as a box with rows and cells inside. Where a table of Powe
 such as with connectors to single rows, it stays a group of shapes, and only gets the lines between its cells.
 Cells that cannot be cells of PowerPoint, such as icons, stay shapes in front of an empty cell.
 """
+import math
 from dataclasses import dataclass, field, replace
 from typing import Dict, List, Mapping, Optional, Set, Tuple
 
@@ -198,7 +199,7 @@ def _is_box(shape: ShapeElement, outline: Outline, shape_types: Tuple[str, ...])
 
 
 def _has_plain_fill(shape: ShapeElement) -> bool:
-    return shape.style.gradient_color is None and shape.style.fill_pattern is None
+    return _is_plain(shape.style)
 
 
 def _has_plain_text(shape: ShapeElement) -> bool:
@@ -215,17 +216,42 @@ def _fill(style: Style) -> Style:
     )
 
 
+def _is_plain(style: Style) -> bool:
+    return style.gradient_color is None and style.fill_pattern is None
+
+
+def _mix(front: Style, back: Style) -> Style:
+    """The fill that looks like one in front of another. Both have a single color."""
+    share = back.fill_opacity * (1 - front.fill_opacity)
+    opacity = front.fill_opacity + share
+    if opacity <= 0:
+        return front
+    channels = (
+        (int(front.fill[i:i + 2], 16) * front.fill_opacity + int(back.fill[i:i + 2], 16) * share) / opacity
+        for i in (0, 2, 4)
+    )
+    return Style(fill="".join(f"{math.floor(channel + 0.5):02X}" for channel in channels), fill_opacity=opacity)
+
+
 def _find_fill(table: _Table, area: _Area, boxes: Set[Optional[str]]) -> Style:
-    """What is behind the text of an area."""
-    shape = table.shape
+    """What is behind the text of an area. A cell of PowerPoint has one fill, so it gets the mix of all."""
     if area.kind == "title":
-        return _fill(shape.style)
+        return _fill(table.shape.style)
+    front, *others = _find_fills(table, area, boxes)
+    for back in others:
+        if front.fill_opacity >= 1 or not _is_plain(front) or not _is_plain(back):
+            break
+        front = _mix(front, back)
+    return front
+
+
+def _find_fills(table: _Table, area: _Area, boxes: Set[Optional[str]]) -> List[Style]:
+    """The fills behind the text of an area, from the front."""
+    shape = table.shape
     owners = [table.rows[area.row].shape]
     if area.shape.id in boxes:
         owners.insert(0, area.shape)
-    for owner in owners:
-        if owner.style.fill:
-            return _fill(owner.style)
+    fills = [_fill(owner.style) for owner in owners if owner.style.fill]
     if area.kind == "cell":
         stripes = [("Row", area.row)]
         siblings = [other for other in table.areas if other.kind == "cell" and other.row == area.row]
@@ -233,9 +259,12 @@ def _find_fill(table: _Table, area: _Area, boxes: Set[Optional[str]]) -> Style:
         for name, index in stripes:
             color = ColorParser().parse(table.style.get(f"{'even' if index % 2 else 'odd'}{name}Color"))
             if color:
-                return Style(fill=color, fill_opacity=shape.style.fill_opacity)
+                fills.append(Style(fill=color, fill_opacity=shape.style.fill_opacity))
+                break
     fill = shape.header.body_fill if shape.header else shape.style.fill
-    return Style(fill=fill, fill_opacity=shape.style.fill_opacity)
+    if fill or not fills:
+        fills.append(Style(fill=fill, fill_opacity=shape.style.fill_opacity))
+    return fills
 
 
 def _build(

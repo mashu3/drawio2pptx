@@ -234,22 +234,53 @@ function fillOf({ fill, gradient_color, gradient_direction, fill_pattern, fill_o
   return create(Style, { fill, gradient_color, gradient_direction, fill_pattern, fill_opacity });
 }
 
-/** What is behind the text of an area. */
+function isPlain({ gradient_color, fill_pattern }: Style): boolean {
+  return gradient_color === null && fill_pattern === null;
+}
+
+/** The fill that looks like one in front of another. Both have a single color. */
+function mix(front: Style, back: Style): Style {
+  const share = back.fill_opacity * (1 - front.fill_opacity);
+  const opacity = front.fill_opacity + share;
+  if (opacity <= 0) return front;
+  const channel = (style: Style, index: number) => parseInt(style.fill!.slice(index, index + 2), 16);
+  const fill = [0, 2, 4].map((index) => {
+    const value = (channel(front, index) * front.fill_opacity + channel(back, index) * share) / opacity;
+    return Math.floor(value + 0.5).toString(16).padStart(2, "0").toUpperCase();
+  }).join("");
+  return create(Style, { fill, fill_opacity: opacity });
+}
+
+/** What is behind the text of an area. A cell of PowerPoint has one fill, so it gets the mix of all. */
 function findFill(table: Table, area: Area, boxes: Ids): Style {
-  const { style, header } = table.shape;
-  if (area.kind === "title") return fillOf(style);
-  for (const owner of [...(boxes.has(area.shape.id) ? [area.shape] : []), table.rows[area.row].shape]) {
-    if (owner.style.fill) return fillOf(owner.style);
+  if (area.kind === "title") return fillOf(table.shape.style);
+  let [front, ...others] = findFills(table, area, boxes);
+  for (const back of others) {
+    if (front.fill_opacity >= 1 || !isPlain(front) || !isPlain(back)) break;
+    front = mix(front, back);
   }
+  return front;
+}
+
+/** The fills behind the text of an area, from the front. */
+function findFills(table: Table, area: Area, boxes: Ids): Style[] {
+  const { style, header } = table.shape;
+  const owners = [...(boxes.has(area.shape.id) ? [area.shape] : []), table.rows[area.row].shape];
+  const fills = owners.filter((owner) => owner.style.fill).map((owner) => fillOf(owner.style));
   const { fill_opacity } = style;
   if (area.kind === "cell") {
     const siblings = table.areas.filter(({ kind, row }) => kind === "cell" && row === area.row);
     for (const [name, index] of [["Row", area.row], ["Column", siblings.indexOf(area)]] as const) {
       const fill = parseColor(lookup(table.style, `${index % 2 ? "even" : "odd"}${name}Color`));
-      if (fill) return create(Style, { fill, fill_opacity });
+      if (fill) {
+        fills.push(create(Style, { fill, fill_opacity }));
+        break;
+      }
     }
   }
-  return create(Style, { fill: header ? header.body_fill : style.fill, fill_opacity });
+  const fill = header ? header.body_fill : style.fill;
+  if (fill || !fills.length) fills.push(create(Style, { fill, fill_opacity }));
+  return fills;
 }
 
 /**
