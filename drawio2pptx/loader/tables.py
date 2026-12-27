@@ -462,7 +462,10 @@ def convert_tables(items: List[Item], cells: List[ET._Element], outlines: Dict[s
         outlines: The outlines of the shapes, by the id of their cell
     """
     parents = {cell.get("id"): cell.get("parent") for cell in cells}
-    shapes = {cell.get("id"): elements for cell, elements in items if isinstance(elements[0], ShapeElement)}
+    shapes = {
+        cell.get("id"): elements for cell, elements in items
+        if cell.get("id") and isinstance(elements[0], ShapeElement)
+    }
     linked = {cell.get(end) for cell in cells if cell.get("edge") == "1" for end in ("source", "target")}
     has_tooltip = {cell.get("id") for cell in cells if cell.get("tooltip")}
     contents: Dict[str, List[str]] = {}

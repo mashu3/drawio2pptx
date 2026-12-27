@@ -463,7 +463,9 @@ function joinLines({ xs, ys, slots, across, down }: Grid, table: Table): Connect
 export function convertTables(items: Item[], cells: Element[], outlines: Map<string | null, Outline>): Item[] {
   const idOf = (cell: Element) => cell.getAttribute("id");
   const parents = new Map(cells.map((cell) => [idOf(cell), cell.getAttribute("parent")]));
-  const shapes = new Map(items.filter(([, [first]]) => first.type === "shape").map(([cell, drawn]) => [idOf(cell), drawn]));
+  const shapes = new Map(
+    items.filter(([cell, [first]]) => idOf(cell) && first.type === "shape").map(([cell, drawn]) => [idOf(cell), drawn]),
+  );
   const shapeOf = (id: string | null) => shapes.get(id)![0] as ShapeElement;
   const edges = cells.filter((cell) => attribute(cell, "edge") === "1");
   const linked = new Set(edges.flatMap((cell) => [cell.getAttribute("source"), cell.getAttribute("target")]));
