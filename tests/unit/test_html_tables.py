@@ -125,7 +125,7 @@ def test_padding_and_lines_of_text_that_is_not_horizontal(others):
 
 
 def test_box_around_all():
-    box, cell = lay_out("<table><tr><td>a</td></tr></table>", fills=False, border=(1.0, "FF0000"), fill="00FF00")
+    box, cell = lay_out("<table><tr><td>a</td></tr></table>", fills=False, border=(1.0, "FF0000", None), fill="00FF00")
     assert (box.border, box.fill, cell.border, cell.fill) == ("FF0000", "00FF00", None, None)
     assert box.x < cell.x and box.x + box.w > cell.x + cell.w
 

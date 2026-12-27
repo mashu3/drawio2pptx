@@ -223,12 +223,12 @@
           "w": 140.0,
           "h": 80.0,
           "texts": [
-            {"x": 39.498, "y": 11.1, "w": 61.004, "h": 57.8, "inside": false, "border": "808080"},
+            {"x": 39.29784, "y": 11.1, "w": 61.40432, "h": 57.8, "inside": false, "border": "808080"},
             {
-              "paragraphs": [{"runs": [{"text": "h", "font_family": "Helvetica"}]}],
-              "x": 44.498,
+              "paragraphs": [{"runs": [{"text": "h", "font_family": "Helvetica", "bold": true}]}],
+              "x": 44.29784,
               "y": 16.1,
-              "w": 13.672,
+              "w": 14.07232,
               "h": 21.4,
               "inside": false,
               "insets": [3.5, 3.5, 3.5, 3.5],
@@ -240,7 +240,7 @@
                 {"runs": [{"text": "two", "font_family": "Helvetica"}]},
                 {"runs": [{"text": "rows", "font_family": "Helvetica"}]}
               ],
-              "x": 63.17,
+              "x": 63.37016,
               "y": 16.1,
               "w": 32.332,
               "h": 47.8,
@@ -251,9 +251,9 @@
             },
             {
               "paragraphs": [{"runs": [{"text": "x", "font_family": "Helvetica"}]}],
-              "x": 44.498,
+              "x": 44.29784,
               "y": 42.5,
-              "w": 13.672,
+              "w": 14.07232,
               "h": 21.4,
               "inside": false,
               "insets": [3.5, 3.5, 3.5, 3.5],
@@ -709,8 +709,8 @@
               "paragraphs": [
                 {
                   "runs": [
-                    {"text": "x", "font_family": "Helvetica"},
-                    {"text": "2", "font_family": "Helvetica", "baseline": 30}
+                    {"text": "x", "font_family": "Helvetica", "bold": true},
+                    {"text": "2", "font_family": "Helvetica", "bold": true, "baseline": 30}
                   ]
                 }
               ],
@@ -723,7 +723,7 @@
               "word_wrap": false
             },
             {
-              "paragraphs": [{"runs": [{"text": "`a/b`", "font_family": "Helvetica"}]}],
+              "paragraphs": [{"runs": [{"text": "`a/b`", "font_family": "Helvetica", "bold": true}]}],
               "x": 95.336,
               "y": 23.4,
               "w": 33.344,
@@ -822,7 +822,8 @@
               "vertical_align": "top",
               "word_wrap": false,
               "fill": "D5E8D4",
-              "border": "82B366"
+              "border": "82B366",
+              "border_dash": "dashed"
             },
             {
               "paragraphs": [{"runs": [{"text": "centered", "font_family": "Helvetica"}], "align": "left"}],

@@ -27,6 +27,15 @@ def _set_name(shape, kind: str, element_id: Optional[str], suffix: str = "") -> 
         shape.name = f"drawio2pptx:{kind}:{element_id}{suffix}"
 
 
+def _border_style(label: Label) -> Style:
+    # The dashes of browsers
+    dashes = [1.0, 1.0] if label.border_dash == "dotted" else [3.0, 2.0] if label.border_width < 3 else [2.0, 1.0]
+    return Style(
+        stroke=label.border, stroke_width=label.border_width, dash=label.border_dash,
+        dash_pattern=dashes if label.border_dash else [],
+    )
+
+
 def add_text_box(shapes, label: Label, x: float, y: float, config: ConversionConfig):
     """Add a label in a text box of its own. The position is the one of the element that the label belongs to."""
     box = shapes.add_textbox(*map(px_to_emu, (x + label.x, y + label.y, label.w, label.h)))
@@ -38,7 +47,7 @@ def add_text_box(shapes, label: Label, x: float, y: float, config: ConversionCon
     else:
         box.fill.background()
     if label.border:
-        set_line(box, Style(stroke=label.border, stroke_width=label.border_width))
+        set_line(box, _border_style(label))
     else:
         box.line.fill.background()
     write_label(box.text_frame, label, config)

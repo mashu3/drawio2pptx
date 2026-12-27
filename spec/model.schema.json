@@ -136,6 +136,7 @@
         "fill": {"type": "string"},
         "border": {"type": "string"},
         "border_width": {"type": "number", "default": 1.0},
+        "border_dash": {"enum": ["dashed", "dotted"]},
         "opacity": {"type": "number", "default": 1.0},
         "shadow": {"$ref": "#/$defs/Shadow"},
         "direction": {"enum": ["ltr", "rtl", "vertical-rl", "vertical-lr"], "default": "ltr"}

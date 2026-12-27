@@ -105,25 +105,47 @@
           "y": 200.0,
           "w": 190.0,
           "h": 130.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
-          "label": {
-            "paragraphs": [
-              {"runs": [{"text": "first", "font_family": "Helvetica"}], "align": "left"},
-              {
-                "runs": [{"text": "margins", "font_family": "Helvetica"}],
-                "align": "left",
-                "space_after_pt": 4.5,
-                "space_before_pt": 9.0,
-                "indent": 20.0
-              },
-              {"runs": [{"text": "padding", "font_family": "Helvetica"}], "align": "left", "indent": 24.0},
-              {"runs": [{"text": "quote", "font_family": "Helvetica"}], "align": "left", "indent": 40.0}
-            ],
-            "w": 190.0,
-            "h": 130.0,
-            "insets": [2.0, 2.0, 2.0, 0.0],
-            "word_wrap": false
-          }
+          "texts": [
+            {
+              "paragraphs": [
+                {"runs": [{"text": "first", "font_family": "Helvetica"}], "align": "left"},
+                {
+                  "runs": [{"text": "margins", "font_family": "Helvetica"}],
+                  "align": "left",
+                  "space_after_pt": 4.5,
+                  "space_before_pt": 9.0,
+                  "indent": 20.0
+                }
+              ],
+              "x": 2.0,
+              "y": 27.2,
+              "w": 70.024,
+              "h": 40.8,
+              "inside": false,
+              "word_wrap": false
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "padding", "font_family": "Helvetica"}], "align": "left"}],
+              "x": 2.0,
+              "y": 74.0,
+              "w": 70.024,
+              "h": 14.4,
+              "inside": false,
+              "insets": [0.0, 24.0, 0.0, 0.0],
+              "vertical_align": "top",
+              "word_wrap": false
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "quote", "font_family": "Helvetica"}], "align": "left", "indent": 40.0}],
+              "x": 2.0,
+              "y": 88.4,
+              "w": 70.024,
+              "h": 14.4,
+              "inside": false,
+              "word_wrap": false
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
         },
         {
           "type": "shape",

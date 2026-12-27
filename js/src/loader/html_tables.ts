@@ -28,7 +28,7 @@ const SIDES: Side[] = ["top", "right", "bottom", "left"];
 /** Which of these sides is above, to the right of, below and to the left of lines that run downwards. */
 const VERTICAL_SIDES: Record<string, number[]> = { "vertical-rl": [1, 2, 3, 0], "vertical-lr": [3, 2, 1, 0] };
 type Sides = [top: number, right: number, bottom: number, left: number];
-type Border = [width: number, color: string];
+type Border = [width: number, color: string, dash: Label["border_dash"]];
 
 /** What the elements in an element inherit. */
 interface Format {
@@ -107,7 +107,9 @@ function readBorders(css: Css, fontSize: number, fallback: Border | null = null)
       width = lookup(BORDER_WIDTHS, length) ?? parseLength(length, fontSize) ?? width;
       color = parseColor(css[`${name}-color`]) ?? color;
     }
-    return NO_BORDER.includes(style) || !(width > 0) ? null : [width, color];
+    return NO_BORDER.includes(style) || !(width > 0)
+      ? null
+      : [width, color, style === "dashed" || style === "dotted" ? style : null];
   });
 }
 
@@ -210,13 +212,13 @@ class Block implements Item {
   /** Add the fill, the borders and the text of the box, if there are any. */
   private placeBox(x: number, y: number, w: number, h: number, label: Label, result: Label[]): void {
     const [first] = this.borders;
-    const hasFrame = first && this.borders.every((border) => border?.[0] === first[0] && border[1] === first[1]);
+    const hasFrame = first && this.borders.every((border) => first.every((value, index) => border?.[index] === value));
     if (hasFrame) {
       // Lines are drawn around the middle of the border
       const inset = first[0] * (0.5 - this.outside);
       [x, y, w, h] = [x + inset, y + inset, w - 2 * inset, h - 2 * inset];
       label.insets = label.insets.map((value) => Math.max(value - inset, 0)) as Insets;
-      [label.border_width, label.border] = first;
+      [label.border_width, label.border, label.border_dash] = first;
     }
     Object.assign(label, { x, y, w: Math.max(w, 1), h: Math.max(h, 1), inside: false, fill: this.look.fill ?? null });
     if (label.paragraphs.length || label.fill || label.border) result.push(label);
@@ -458,7 +460,7 @@ class Reader {
     const given = (attribute(element, "align") || (tag === "center" ? "center" : "")).toLowerCase();
     let align = (css["text-align"] ?? "").toLowerCase();
     if (tag !== "table") {
-      align ||= given || (tag === "th" ? "center" : "");
+      align ||= given;
       if (["div", "center", "td", "th", "tr", "p"].includes(tag)) {
         inner.tableShare = lookup({ left: 0, center: 0.5, right: 1 }, given) ?? inner.tableShare;
       }
@@ -547,7 +549,7 @@ class Reader {
         for (const r of range(row, rowSpan)) for (const c of range(column, columnSpan)) taken.add(`${r} ${c}`);
         const block = new Block(this.readContent(cell, inner), {
           padding: this.order(readPadding(cellCss, size, padding ? padding.value : CELL_PADDING)),
-          borders: this.order(readBorders(cellCss, size, line > 0 ? [1, color] : null)),
+          borders: this.order(readBorders(cellCss, size, line > 0 ? [1, color, null] : null)),
           fill: readFill(cell, cellCss) ?? rowFill, share: getShare(cell, cellCss, rowShare), isCollapsed,
         });
         cells.push({
@@ -568,7 +570,7 @@ class Reader {
     }
     // If the cells have lines, these are the same as the ones of the table
     const hasLines = isCollapsed && cells.some(({ block }) => block.borders.some(Boolean));
-    const borders = hasLines ? undefined : this.order(readBorders(css, fontSize, line > 0 ? [line, color] : null));
+    const borders = hasLines ? undefined : this.order(readBorders(css, fontSize, line > 0 ? [line, color, null] : null));
     const margins = [...(css.margin ?? "").split(/\s+/), css["margin-left"], css["margin-right"]];
     const share = lookup({ center: 0.5, right: 1 }, attribute(element, "align").toLowerCase()) ?? outer.tableShare;
     return new Table(cells, {

@@ -71,6 +71,7 @@ export class Label {
   fill: string | null = null; // Of the box, if it is not the one of the shape
   border: string | null = null; // Color of a line around the box
   border_width = 1;
+  border_dash: "dashed" | "dotted" | null = null;
   opacity = 1;
   shadow: Shadow | null = null;
   direction: "ltr" | "rtl" | "vertical-rl" | "vertical-lr" = "ltr";

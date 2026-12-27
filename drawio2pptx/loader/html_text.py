@@ -18,8 +18,19 @@ from .label_images import SPACE, read_image
 # Elements that start and end a line, as in a browser.
 BLOCK_TAGS = {
     "p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "dl", "dt", "dd",
-    "table", "tr", "blockquote", "pre", "hr", "center",
+    "table", "tr", "blockquote", "pre", "hr", "center", "address", "article", "aside", "details", "fieldset",
+    "figcaption", "figure", "footer", "form", "header", "main", "nav", "section", "summary",
 }
+
+# What browsers do with the text of some elements
+_ITALIC, _MONOSPACED = {"italic": True}, {"font_family": "Courier New"}
+_TAG_FORMATS: Dict[str, dict] = {
+    "th": {"bold": True}, "ins": {"underline": True}, "mark": {"background": "FFFF00", "font_color": "000000"},
+    "cite": _ITALIC, "dfn": _ITALIC, "var": _ITALIC, "address": _ITALIC,
+    "code": _MONOSPACED, "kbd": _MONOSPACED, "samp": _MONOSPACED, "tt": _MONOSPACED, "pre": _MONOSPACED,
+}
+# Relative to the text around them
+_TAG_SCALES = {"small": 1 / 1.2, "big": 1.2}
 
 # Heading sizes relative to the label font size (HTML defaults).
 _HEADING_SCALE = {"h1": 2.00, "h2": 1.50, "h3": 1.17, "h4": 1.00, "h5": 0.83, "h6": 0.67}
@@ -27,16 +38,16 @@ _HEADING_SCALE = {"h1": 2.00, "h2": 1.50, "h3": 1.17, "h4": 1.00, "h5": 0.83, "h
 # Margins above and below blocks in browsers, relative to the font size
 _MARGINS = {
     "p": 1.0, "h1": 0.67, "h2": 0.83, "h3": 1.0, "h4": 1.33, "h5": 1.67, "h6": 2.33, "ul": 1.0, "ol": 1.0, "dl": 1.0,
-    "blockquote": 1.0, "pre": 1.0,
+    "blockquote": 1.0, "pre": 1.0, "figure": 1.0,
 }
 
 # Position of superscript and subscript in percent of the font size (PowerPoint defaults).
 _BASELINES = {"sup": 30, "sub": -25}
 
-# Font size of labels without one, line height of draw.io relative to the font size, and indent of quotes (px)
+# Font size of labels without one, line height of draw.io relative to the font size, and indent of some blocks (px)
 _DEFAULT_FONT_SIZE = 12.0
 _LINE_HEIGHT = 1.2
-_QUOTE_INDENT = 40.0
+_INDENTS = {"blockquote": 40.0, "figure": 40.0, "dd": 40.0}
 
 # Whitespace that HTML collapses. A non-breaking space is not part of it.
 _COLLAPSIBLE_SPACE = re.compile(r"[ \t\r\n\f]+")
@@ -107,6 +118,7 @@ class ParagraphBuilder:
         self.base = base
         self._block = block or TextParagraph()  # The format of new paragraphs
         self._case: Optional[str] = None  # text-transform
+        self._keeps_space = False
         self._space_before = 0.0
         self.paragraphs: List[TextParagraph] = []
         self._runs: List[TextRun] = []
@@ -114,9 +126,11 @@ class ParagraphBuilder:
         self._bullet: Optional[dict] = None  # Bullet of a list item without text yet
 
     def add_text(self, text: Optional[str], style: TextRun) -> None:
-        text = _COLLAPSIBLE_SPACE.sub(" ", text or "")
-        if not self._runs or self._runs[-1].text.endswith(" "):
-            text = text.lstrip(" ")
+        text = text or ""
+        if not self._keeps_space:
+            text = _COLLAPSIBLE_SPACE.sub(" ", text)
+            if not self._runs or self._runs[-1].text.endswith(" "):
+                text = text.lstrip(" ")
         if self._case == "uppercase":
             text = text.upper()
         elif self._case == "lowercase":
@@ -176,7 +190,9 @@ class ParagraphBuilder:
         if tag not in ("ul", "ol", "li"):
             margin = get_margin(css, "left", font_size)
             if margin is None:
-                margin = _QUOTE_INDENT if tag == "blockquote" else 0.0
+                margin = _INDENTS.get(tag, 0.0)
+                if block.align == "center" and tag != "dd":
+                    margin = 0.0  # There is as much space on the right
             block.indent = max(block.indent + margin + (parse_length(css.get("padding-left"), font_size) or 0.0), 0.0)
         return block
 
@@ -201,6 +217,9 @@ class ParagraphBuilder:
     def read_style(self, elem, parent: TextRun) -> Tuple[TextRun, Dict[str, str], float]:
         """The format of an element, which inherits the one of its parent, with its CSS and font size (px)."""
         tag = elem.tag
+        parent = replace(parent, **_TAG_FORMATS.get(tag, {}))
+        if tag in _TAG_SCALES:
+            parent.font_size = (parent.font_size or self.base.font_size or _DEFAULT_FONT_SIZE) * _TAG_SCALES[tag]
         style = _create_run_from_element(
             elem, "", parent.font_color, parent.font_family, parent.font_size, parent.font_color,
             parent.bold, parent.italic, parent.underline, self.base.font_family,
@@ -232,8 +251,11 @@ class ParagraphBuilder:
             self.add_image(elem, css, style, font_size)
             return
 
-        outer = self._block, self._case
+        outer = self._block, self._case, self._keeps_space
         self._case = css.get("text-transform", self._case)
+        space = css.get("white-space", "pre" if tag == "pre" else "").lower()
+        if space:
+            self._keeps_space = space in ("pre", "pre-wrap", "break-spaces")
         # Lists in lists have no margins
         margins = [
             0.0 if tag in ("ul", "ol") and self._lists else get_block_margin(tag, css, side, font_size) * 0.75
@@ -250,6 +272,8 @@ class ParagraphBuilder:
             self._start_list(elem, css)
         elif tag == "li" and self._lists:
             self._start_item(elem, css)
+        if tag == "q":
+            self.add_text("\u201c", style)
         self.add_text(elem.text, style)
         for child in elem:
             if child.tag == "br":
@@ -261,6 +285,8 @@ class ParagraphBuilder:
                 if child.tag in ("td", "th"):
                     self.add_text(" ", style)
             self.add_text(child.tail, style)
+        if tag == "q":
+            self.add_text("\u201d", style)
         if tag in BLOCK_TAGS:
             self.end_line()
             if margins[1] and self.paragraphs:
@@ -268,7 +294,7 @@ class ParagraphBuilder:
         if tag in ("ul", "ol"):
             self._lists.pop()
             self._bullet = None
-        self._block, self._case = outer
+        self._block, self._case, self._keeps_space = outer
 
 
 def html_to_paragraphs(html_text: str, default_font_color: str = None,

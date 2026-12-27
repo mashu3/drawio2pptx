@@ -12,8 +12,20 @@ import { cssColor } from "./style";
 /** Elements that start and end a line, as in a browser. */
 export const BLOCK_TAGS = new Set([
   "p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "dl", "dt", "dd",
-  "table", "tr", "blockquote", "pre", "hr", "center",
+  "table", "tr", "blockquote", "pre", "hr", "center", "address", "article", "aside", "details", "fieldset",
+  "figcaption", "figure", "footer", "form", "header", "main", "nav", "section", "summary",
 ]);
+
+/** What browsers do with the text of some elements. */
+const [ITALIC, MONOSPACED] = [{ italic: true }, { font_family: "Courier New" }];
+const TAG_FORMATS: Record<string, Partial<TextRun>> = {
+  th: { bold: true }, ins: { underline: true }, mark: { background: "FFFF00", font_color: "000000" },
+  cite: ITALIC, dfn: ITALIC, var: ITALIC, address: ITALIC,
+  code: MONOSPACED, kbd: MONOSPACED, samp: MONOSPACED, tt: MONOSPACED, pre: MONOSPACED,
+};
+
+/** Relative to the text around them. */
+const TAG_SCALES: Record<string, number> = { small: 1 / 1.2, big: 1.2 };
 
 /** Heading sizes relative to the label font size (HTML defaults). */
 const HEADING_SCALE: Record<string, number> = { h1: 2.0, h2: 1.5, h3: 1.17, h4: 1.0, h5: 0.83, h6: 0.67 };
@@ -21,6 +33,7 @@ const HEADING_SCALE: Record<string, number> = { h1: 2.0, h2: 1.5, h3: 1.17, h4: 
 /** Margins above and below blocks in browsers, relative to the font size. */
 const MARGINS: Record<string, number> = {
   p: 1, h1: 0.67, h2: 0.83, h3: 1, h4: 1.33, h5: 1.67, h6: 2.33, ul: 1, ol: 1, dl: 1, blockquote: 1, pre: 1,
+  figure: 1,
 };
 
 /** Position of superscript and subscript in percent of the font size (PowerPoint defaults). */
@@ -29,10 +42,10 @@ const BASELINES: Record<string, number> = { sup: 30, sub: -25 };
 /** Sizes of <font size="1"> to <font size="7">. */
 const FONT_SIZES = [8, 10, 12, 14, 18, 24, 36];
 
-/** Font size of labels without one, line height of draw.io relative to the font size, and indent of quotes (px). */
+/** Font size of labels without one, line height of draw.io relative to the font size, and indent of some blocks (px). */
 const DEFAULT_FONT_SIZE = 12;
 const LINE_HEIGHT = 1.2;
-const QUOTE_INDENT = 40;
+const INDENTS: Record<string, number> = { blockquote: 40, figure: 40, dd: 40 };
 
 export const ALIGNMENTS: Record<string, TextParagraph["align"]> = {
   left: "left", start: "left", center: "center", right: "right", end: "right", justify: "justify",
@@ -127,6 +140,7 @@ export class ParagraphBuilder {
 
   private block: TextParagraph; // The format of new paragraphs
   private letterCase: string | undefined; // text-transform
+  private keepsSpace = false;
   private spaceBefore = 0;
 
   constructor(private readonly base: TextRun, block = create(TextParagraph, {})) {
@@ -134,8 +148,10 @@ export class ParagraphBuilder {
   }
 
   private addText(text: string, style: TextRun): void {
-    text = text.replace(/[ \t\r\n\f]+/g, " "); // a non-breaking space stays
-    if (!this.runs.length || this.runs[this.runs.length - 1].text.endsWith(" ")) text = text.replace(/^ +/, "");
+    if (!this.keepsSpace) {
+      text = text.replace(/[ \t\r\n\f]+/g, " "); // a non-breaking space stays
+      if (!this.runs.length || this.runs[this.runs.length - 1].text.endsWith(" ")) text = text.replace(/^ +/, "");
+    }
     if (this.letterCase === "uppercase") text = text.toUpperCase();
     else if (this.letterCase === "lowercase") text = text.toLowerCase();
     else if (this.letterCase === "capitalize") {
@@ -191,7 +207,9 @@ export class ParagraphBuilder {
     block.align = lookup(ALIGNMENTS, align.toLowerCase()) ?? block.align;
     block.line_spacing = getLineSpacing(css["line-height"], fontSize) ?? block.line_spacing;
     if (!["ul", "ol", "li"].includes(tag)) {
-      const margin = getMargin(css, "left", fontSize) ?? (tag === "blockquote" ? QUOTE_INDENT : 0);
+      // Except for definitions, there is as much space on the right
+      const usual = block.align === "center" && tag !== "dd" ? 0 : lookup(INDENTS, tag) ?? 0;
+      const margin = getMargin(css, "left", fontSize) ?? usual;
       block.indent = Math.max(block.indent + margin + (parseLength(css["padding-left"], fontSize) ?? 0), 0);
     }
     return block;
@@ -215,6 +233,9 @@ export class ParagraphBuilder {
   readStyle(element: Element, parent: TextRun): [style: TextRun, css: Css, fontSize: number] {
     const tag = element.localName;
     const css = attribute(element, "style");
+    parent = create(TextRun, { ...parent, ...lookup(TAG_FORMATS, tag) });
+    const ownScale = lookup(TAG_SCALES, tag);
+    if (ownScale) parent.font_size = (parent.font_size || this.base.font_size || DEFAULT_FONT_SIZE) * ownScale;
     const style = create(TextRun, parent);
     const inherited = parent.font_family || this.base.font_family || DEFAULT_FONT_FAMILY;
     style.font_family = inherited;
@@ -264,8 +285,10 @@ export class ParagraphBuilder {
       return;
     }
 
-    const outer = [this.block, this.letterCase] as const;
+    const outer = [this.block, this.letterCase, this.keepsSpace] as const;
     this.letterCase = css["text-transform"] ?? this.letterCase;
+    const space = (css["white-space"] ?? (tag === "pre" ? "pre" : "")).toLowerCase();
+    if (space) this.keepsSpace = ["pre", "pre-wrap", "break-spaces"].includes(space);
 
     const isList = tag === "ul" || tag === "ol";
     const list = this.lists[this.lists.length - 1];
@@ -284,6 +307,7 @@ export class ParagraphBuilder {
     else if (tag === "li" && list) this.startItem(element, css, list);
     const isCell = tag === "td" || tag === "th";
     const nodes = Array.from(element.childNodes);
+    if (tag === "q") this.addText("\u201c", style);
     for (const [index, node] of nodes.entries()) {
       if (node.nodeType === Node.TEXT_NODE) {
         this.addText(node.nodeValue ?? "", style);
@@ -297,6 +321,7 @@ export class ParagraphBuilder {
         if (node.localName === "td" || node.localName === "th") this.addText(" ", style);
       }
     }
+    if (tag === "q") this.addText("\u201d", style);
     if (BLOCK_TAGS.has(tag)) {
       this.endLine();
       const last = this.paragraphs[this.paragraphs.length - 1];
@@ -306,7 +331,7 @@ export class ParagraphBuilder {
       this.lists.pop();
       this.bullet = null;
     }
-    [this.block, this.letterCase] = outer;
+    [this.block, this.letterCase, this.keepsSpace] = outer;
   }
 }
 

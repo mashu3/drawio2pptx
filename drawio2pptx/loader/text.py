@@ -21,8 +21,13 @@ from .html_text import html_to_paragraphs
 from .label_images import place_images, reserve_space
 from .style import StyleExtractor
 
-# Tables, and margins on the right
-_NEEDS_LAYOUT = re.compile(r"<table|margin-right\s*:\s*[1-9.]|margin\s*:\s*[^\s;\"']+\s+[1-9.]", re.IGNORECASE)
+# Tables, margins on the right, borders, and space within blocks
+_NEEDS_LAYOUT = re.compile(
+    r"<table|margin-right\s*:\s*[1-9.]|margin\s*:\s*[^\s;\"']+\s+[1-9.]"
+    r"|<(?:div|p)\s[^>]*\bborder(?:-top|-right|-bottom|-left)?(?:-style)?\s*:\s*(?!none|hidden|0|initial|unset|medium)"
+    r"|<(?:div|p)\s[^>]*\bpadding(?:-top|-right|-bottom|-left)?\s*:[^;\"']*[1-9]",
+    re.IGNORECASE,
+)
 # A letter of a script that is written from left to right or, for Hebrew and Arabic, from right to left
 _LETTER = re.compile("[A-Za-z\u0590-\u08ff]")
 
@@ -181,7 +186,7 @@ class TextReader:
                     max(w, 1.0) if label.w else w, max(h, 1.0) if label.h else h, align, label.vertical_align,
                     bool(label.w) and self.style_extractor.extract_word_wrap(style_str),
                     overflow in ("fill", "width"), overflow == "fill", label.direction, label.vertical,
-                    label.background, (label.border_width, label.border) if label.border else None,
+                    label.background, (label.border_width, label.border, None) if label.border else None,
                 ), finish,
             )
         except Exception as e:

@@ -71,6 +71,7 @@ class Label:
     fill: Optional[str] = None  # Of the box, if it is not the one of the shape
     border: Optional[str] = None  # Color of a line around the box
     border_width: float = 1.0
+    border_dash: Optional[Literal["dashed", "dotted"]] = None
     opacity: float = 1.0
     shadow: Optional["Shadow"] = None
     direction: Literal["ltr", "rtl", "vertical-rl", "vertical-lr"] = "ltr"

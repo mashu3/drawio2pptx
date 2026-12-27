@@ -107,6 +107,8 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | `labelBackgroundColor` | ✅ | ✅ | As highlighted text | [text-format](spec/cases/text-format), [connector-labels](spec/cases/connector-labels) |
 | Line breaks, paragraphs and HTML entities | ✅ | ✅ |  | [text-lines-and-lists](spec/cases/text-lines-and-lists), [text-with-tags](spec/cases/text-with-tags) |
 | Bulleted and numbered lists | ✅ | ✅ |  | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
+| Other elements in HTML (`th`, `small`, `big`, `mark`, `ins`, `cite`, `code`, `pre`, `q`, `blockquote`, `dl`, …) | ✅ | ✅ |  | [text-html-elements](spec/cases/text-html-elements) |
+| Borders in HTML | 🔶 | 🔶 | Also dashed and dotted ones around tables, cells and blocks. Those that are only on some sides are solid, and those of text within a line are left out | [text-html-elements](spec/cases/text-html-elements), [text-tables-in-html](spec/cases/text-tables-in-html) |
 | Headings | ✅ | ✅ |  | [text-paragraphs](spec/cases/text-paragraphs), [text-lines-and-lists](spec/cases/text-lines-and-lists) |
 | Tables and rules in HTML | ✅ | ✅ | Cells become text boxes at the same place, in a group. The tables cannot be edited as tables. Rules are struck out tabs | [text-tables-in-html](spec/cases/text-tables-in-html), [text-tables-in-html-turned](spec/cases/text-tables-in-html-turned), [text-paragraphs](spec/cases/text-paragraphs), [text-lines-and-lists](spec/cases/text-lines-and-lists) |
 | Alignment, indentation, margins and line height of single paragraphs in HTML | ✅ | ✅ | Margins only if they are set | [text-paragraphs](spec/cases/text-paragraphs) |

@@ -26,7 +26,7 @@ _NO_BORDER = {"none", "hidden"}
 _MAX_SPAN = 100
 
 Sides = Tuple[float, float, float, float]  # top, right, bottom, left
-Border = Tuple[float, str]  # Width (px) and color
+Border = Tuple[float, str, Optional[str]]  # Width (px), color and "dashed" or "dotted"
 _NO_SIDES: Sides = (0.0, 0.0, 0.0, 0.0)
 _NAMES = ("top", "right", "bottom", "left")
 # Which of these sides is above, to the right of, below and to the left of lines that run downwards
@@ -83,7 +83,7 @@ def _read_borders(css: Dict[str, str], font_size: float, default: Optional[Borde
     """The borders of an element at the top, right, bottom and left."""
     borders: List[Optional[Border]] = []
     for name in _NAMES:
-        width, color, style = (*default, "solid") if default else (_BORDER_WIDTHS["medium"], "000000", "none")
+        width, color, style = (*default[:2], "solid") if default else (_BORDER_WIDTHS["medium"], "000000", "none")
         for key in ("border", f"border-{name}"):
             if key not in css:
                 continue
@@ -103,7 +103,8 @@ def _read_borders(css: Dict[str, str], font_size: float, default: Optional[Borde
             length = css.get(f"{prefix}-width", "").lower()
             width = _BORDER_WIDTHS.get(length, parse_length(length, font_size) or (0.0 if length == "0" else width))
             color = ColorParser.parse(css.get(f"{prefix}-color")) or color
-        borders.append((width, color) if style not in _NO_BORDER and width > 0 else None)
+        dash = style if style in ("dashed", "dotted") else None
+        borders.append((width, color, dash) if style not in _NO_BORDER and width > 0 else None)
     return borders
 
 
@@ -198,13 +199,13 @@ class _Block:
             inset = first[0] * (0.5 - self.outside)
             x, y, w, h = x + inset, y + inset, w - 2 * inset, h - 2 * inset
             label.insets = tuple(max(value - inset, 0.0) for value in label.insets)
-            label.border, label.border_width = first[1], first[0]
+            label.border_width, label.border, label.border_dash = first
         label.x, label.y, label.w, label.h, label.inside, label.fill = x, y, max(w, 1.0), max(h, 1.0), False, self.fill
         if label.paragraphs or label.fill or label.border:
             result.append(label)
         for index, border in enumerate([] if has_frame else self.borders):
             if border:
-                size, color = border
+                size, color = border[:2]
                 shift = size * self.outside
                 line = (
                     (x, y - shift, w, size), (x + w - size + shift, y, size, h),
@@ -426,7 +427,7 @@ class _Reader:
         inner = replace(outer, run=run)
         given = (elem.get("align") or ("center" if elem.tag == "center" else "")).lower()
         if elem.tag != "table":
-            align = align or given or ("center" if elem.tag == "th" else "")
+            align = align or given
             if elem.tag in ("div", "center", "td", "th", "tr", "p"):
                 inner.table_share = {"left": 0.0, "center": 0.5, "right": 1.0}.get(given, inner.table_share)
         inner.align = ALIGNMENTS.get(align, outer.align)
@@ -535,7 +536,7 @@ class _Reader:
                 block = _Block(
                     self.read_content(cell, inner),
                     self._order(_read_padding(cell_css, size, padding.value if padding else _CELL_PADDING)),
-                    self._order(_read_borders(cell_css, size, (1.0, color) if line > 0 else None)),
+                    self._order(_read_borders(cell_css, size, (1.0, color, None) if line > 0 else None)),
                     _read_fill(cell, cell_css) or row_fill, share=_get_share(cell, cell_css, row_share),
                     is_collapsed=is_collapsed,
                 )
@@ -552,7 +553,7 @@ class _Reader:
             length = _read_length(column, parse_css(column.get("style", "")), self.width, font_size)
             if length:
                 columns[index] = length
-        borders = self._order(_read_borders(css, font_size, (line, color) if line > 0 else None))
+        borders = self._order(_read_borders(css, font_size, (line, color, None) if line > 0 else None))
         if is_collapsed and any(any(cell.block.borders) for cell in cells):
             borders = [None] * 4  # The cells have the same lines
         margins = css.get("margin", "").split() + [css.get("margin-left"), css.get("margin-right")]
