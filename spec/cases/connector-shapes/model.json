@@ -804,6 +804,7 @@
         },
         {
           "type": "connector",
+          "id": "filled-fill",
           "points": [[40.0, 520.0], [140.0, 520.0], [140.0, 590.0], [240.0, 590.0]],
           "corner_radius": 10.0,
           "style": {"stroke": "DAE8FC", "stroke_width": 8.0}

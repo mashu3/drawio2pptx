@@ -1,8 +1,10 @@
 /** Connectors that draw.io draws wider than a line: links, block arrows, tapered lines, pipes and wires. */
+import { DEFAULT_ARROW_SIZE } from "../data/lines";
+import { lookup } from "../data/lookup";
 import { styleNumber, type StyleValues } from "../data/shapes";
 import { cutStart, distance, flattenPath, type Point } from "../geom/polyline";
 import {
-  ConnectorElement, create, SHAPE_FILL, SHAPE_STROKE, ShapeElement, Style, VectorPart, type Arrow, type Command,
+  Arrow, ConnectorElement, create, SHAPE_FILL, SHAPE_STROKE, ShapeElement, Style, VectorPart, type Command,
 } from "../model/model";
 
 /** Of the plain arrow: width of the line, and width and length of the head. */
@@ -15,6 +17,11 @@ const SHAPES = [
   "mxgraph.arrows2.wedgearrow", "mxgraph.arrows2.wedgearrowdashed", "mxgraph.arrows2.wedgearrowdashed2",
 ];
 const NOT_FILLED = ["link", "mxgraph.arrows2.wedgearrowdashed", "mxgraph.arrows2.wedgearrowdashed2"];
+/** How far the tips of arrowheads are from the end of a line, in line widths. */
+const TIPS: Record<string, number> = {
+  classic: 1.118, classicthin: 1.118, block: 1.118, blockthin: 1.118, doubleblock: 1.118, async: 1.118,
+  open: 1.118, openthin: 1.118, diamond: 0.7071, diamondthin: 0.9862,
+};
 /** Of a dashed wedge. */
 const MOST_STEPS = 1000;
 
@@ -155,6 +162,26 @@ function drawOutline(connector: ConnectorElement, shape: string, values: StyleVa
     ({ length: 3 * size, halfWidth: half + number(name, 20) / 2, notch: 0 })));
 }
 
+/** Give two lines on top of each other the same arrowheads, of which the one in front has a thinner line. */
+function outlineArrows(back: ConnectorElement, front: ConnectorElement): void {
+  const thinner = back.style.stroke_width - front.style.stroke_width;
+  const { stroke } = front.style;
+  let points = [...back.points];
+  for (const name of ["start_arrow", "end_arrow"] as const) {
+    const arrow = back[name];
+    if (arrow) {
+      // With their own colors, they are drawn as shapes. Their tips are further back the wider the line is
+      const isOval = arrow.type.toLowerCase() === "oval"; // It does not grow with the line
+      const size = (arrow.size ?? DEFAULT_ARROW_SIZE) + (isOval ? 0 : thinner);
+      front[name] = create(Arrow, { ...arrow, size, fill: stroke, stroke });
+      back[name] = create(Arrow, { ...arrow, fill: back.style.stroke, stroke: back.style.stroke });
+      points = cutStart(points, (lookup(TIPS, arrow.type.toLowerCase()) ?? 0) * thinner);
+    }
+    points.reverse(); // The first point is now the end, and the start again after the second turn
+  }
+  front.points = points;
+}
+
 /**
  * Return what is drawn for a connector: itself, a shape instead of it, or two lines on top of each other.
  *
@@ -195,7 +222,13 @@ export function widen(connector: ConnectorElement, name: string, values: StyleVa
     ...style, stroke_width: outer, ...(shape === "fillededge" ? {} : { dash: null, dash_pattern: [] }),
   });
   if (fill === null) return [connector];
-  return [connector, create(ConnectorElement, {
+  const front = create(ConnectorElement, {
     ...connector, id: null, link: null, start_arrow: null, end_arrow: null, style: top,
-  })];
+  });
+  if (shape === "fillededge") {
+    top.stroke_opacity = style.stroke_opacity;
+    front.id = `${id}-fill`;
+    outlineArrows(connector, front);
+  }
+  return [connector, front];
 }

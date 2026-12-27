@@ -345,6 +345,7 @@
         },
         {
           "type": "connector",
+          "id": "e32-fill",
           "points": [[640.0, 20.0], [640.0, 190.0]],
           "jumps": {
             "kind": "gap",

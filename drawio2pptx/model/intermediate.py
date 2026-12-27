@@ -124,7 +124,8 @@ class Picture:
     h: float = 0.0
     stretch: bool = False  # Fill the area, instead of fitting into it with the same aspect ratio
     opacity: float = 1.0
-    crop: Tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)  # Hidden at the left, top, right and bottom (0 to 1)
+    # Hidden at the left, top, right and bottom (0 to 1)
+    crop: Tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
     clip: List[tuple] = field(default_factory=list)  # Outline of the visible part, as in VectorPart. A box if empty
 
 

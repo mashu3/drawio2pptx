@@ -5,6 +5,7 @@ import math
 from dataclasses import replace
 from typing import Callable, List, Mapping, NamedTuple, Optional, Tuple
 
+from ..data.lines import DEFAULT_ARROW_SIZE
 from ..data.shapes import style_number
 from ..geom.polyline import cut_start, flatten_path
 from ..model.intermediate import SHAPE_FILL, SHAPE_STROKE, ConnectorElement, Element, ShapeElement, VectorPart
@@ -21,6 +22,11 @@ _SHAPES = (
     "mxgraph.arrows2.wedgearrow", "mxgraph.arrows2.wedgearrowdashed", "mxgraph.arrows2.wedgearrowdashed2",
 )
 _NOT_FILLED = ("link", "mxgraph.arrows2.wedgearrowdashed", "mxgraph.arrows2.wedgearrowdashed2")
+# How far the tips of arrowheads are from the end of a line, in line widths
+_TIPS = {
+    "classic": 1.118, "classicthin": 1.118, "block": 1.118, "blockthin": 1.118, "doubleblock": 1.118, "async": 1.118,
+    "open": 1.118, "openthin": 1.118, "diamond": 0.7071, "diamondthin": 0.9862,
+}
 _MOST_STEPS = 1000  # of a dashed wedge
 
 
@@ -172,6 +178,25 @@ def _draw_outline(connector: ConnectorElement, shape: str, values: Mapping[str, 
     return _draw_band(points, lambda _: half, (start_head, end_head))
 
 
+def _outline_arrows(back: ConnectorElement, front: ConnectorElement) -> None:
+    """Give two lines on top of each other the same arrowheads, of which the one in front has a thinner line."""
+    thinner = back.style.stroke_width - front.style.stroke_width
+    points = list(back.points)
+    for name in ("start_arrow", "end_arrow"):
+        arrow = getattr(back, name)
+        if arrow:
+            # With their own colors, they are drawn as shapes. Their tips are further back the wider the line is
+            size = DEFAULT_ARROW_SIZE if arrow.size is None else arrow.size
+            setattr(front, name, replace(
+                arrow, size=size if arrow.type.lower() == "oval" else size + thinner,  # Ovals do not grow with the line
+                fill=front.style.stroke, stroke=front.style.stroke,
+            ))
+            setattr(back, name, replace(arrow, fill=back.style.stroke, stroke=back.style.stroke))
+            points = cut_start(points, _TIPS.get(arrow.type.lower(), 0.0) * thinner)
+        points.reverse()  # The first point is now the end, and the start again after the second turn
+    front.points = points
+
+
 def widen(connector: ConnectorElement, shape: str, values: Mapping[str, str]) -> List[Element]:
     """
     Return what is drawn for a connector: itself, a shape instead of it, or two lines on top of each other.
@@ -215,4 +240,9 @@ def widen(connector: ConnectorElement, shape: str, values: Mapping[str, str]) ->
     )
     if fill is None:
         return [connector]
-    return [connector, replace(connector, id=None, link=None, start_arrow=None, end_arrow=None, style=top)]
+    front = replace(connector, id=None, link=None, start_arrow=None, end_arrow=None, style=top)
+    if shape == "fillededge":
+        top.stroke_opacity = style.stroke_opacity
+        front.id = f"{connector.id}-fill"
+        _outline_arrows(connector, front)
+    return [connector, front]
