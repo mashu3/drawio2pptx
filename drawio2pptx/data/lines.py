@@ -36,21 +36,28 @@ FILL_PATTERNS: Dict[str, str] = {
 }
 
 
-# Arrow type mapping (draw.io → PowerPoint)
-ARROW_TYPE_MAP: Dict[str, Tuple[str, str, str]] = {
-    # (type, w, len) format. All others are drawn as shapes (see writer/markers.py)
-    'classic': ('stealth', 'med', 'med'),
-    'block': ('triangle', 'med', 'med'),
-    'classicthin': ('stealth', 'sm', 'sm'),
-    'blockthin': ('triangle', 'sm', 'sm'),
-    # PowerPoint supports an "arrow" line-end type which corresponds to an open arrow head.
-    'open': ('arrow', 'med', 'med'),
-    'openthin': ('arrow', 'sm', 'sm'),
-    'oval': ('oval', 'med', 'med'),
-    'diamond': ('diamond', 'med', 'med'),
-    'diamondthin': ('diamond', 'sm', 'sm'),
-    'none': None,
+# Arrowheads that PowerPoint has: their name there, and how long and wide they are in draw.io, each as a part of
+# the size in the style and a part of the line width. All others are drawn as shapes (see writer/markers.py).
+# Diamonds are among them, because the ones of PowerPoint lie half behind the end of the line
+_ARROWS: Dict[str, Tuple[str, Tuple[float, float], Tuple[float, float]]] = {
+    "classic": ("stealth", (1.0, 3.24), (1.0, 3.24)),
+    "classicthin": ("stealth", (1.0, 3.5), (0.67, 2.63)),
+    "block": ("triangle", (1.0, 2.62), (1.0, 2.62)),
+    "blockthin": ("triangle", (1.0, 2.62), (0.67, 2.06)),
+    "open": ("arrow", (1.0, 1.0), (1.0, 1.0)),
+    "openthin": ("arrow", (1.0, 1.0), (0.67, 0.67)),
+    "oval": ("oval", (1.0, 1.0), (1.0, 1.0)),
 }
+
+# The sizes of arrowheads in PowerPoint, in line widths. For thin lines they are those of a line of 2 pt
+_ARROW_SIZES = {"sm": 2.0, "med": 3.0, "lg": 5.0}
+_LEAST_WIDTH = 8 / 3
+
+# How far the size may be off (as a part of it) before an arrowhead is drawn as a shape
+_TOLERANCE = 0.35
+
+# Size (px) of arrowheads in draw.io if the style has none
+DEFAULT_ARROW_SIZE = 6.0
 
 
 def map_dash_pattern(drawio_dash: Optional[str]) -> Optional[str]:
@@ -73,59 +80,26 @@ def map_dash_pattern(drawio_dash: Optional[str]) -> Optional[str]:
 _OPEN_ARROWS = ("open", "openthin")
 
 
-def is_native_arrow(arrow: Arrow) -> bool:
-    """Whether PowerPoint has this arrowhead. It has no hollow ones, and none with a color of their own."""
-    name = arrow.type.lower()
-    if arrow.fill or arrow.stroke:
-        return False
-    return bool(ARROW_TYPE_MAP.get(name)) and (arrow.filled or name in _OPEN_ARROWS)
-
-
-def map_arrow_type(drawio_arrow: Optional[str]) -> Optional[Tuple[str, str, str]]:
+def find_native_arrow(arrow: Optional[Arrow], line_width: float) -> Optional[Tuple[str, str, str]]:
     """
-    Map arrow type
-    
-    Args:
-        drawio_arrow: draw.io arrow type name
-    
-    Returns:
-        (type, w, len) tuple, or None
+    Return the arrowhead of PowerPoint (type, width, length) that looks like one of draw.io, or None.
+
+    PowerPoint has no hollow ones, none with a color of their own, and only three sizes.
     """
-    if not drawio_arrow or drawio_arrow.lower() == "none":
+    name = arrow.type.lower() if arrow else ""
+    if name not in _ARROWS or arrow.fill or arrow.stroke or not (arrow.filled or name in _OPEN_ARROWS):
         return None
-    
-    return ARROW_TYPE_MAP.get(drawio_arrow.lower())
-
-
-def map_arrow_size_px_to_pptx(size_px: Optional[float]) -> Optional[str]:
-    """
-    Map draw.io marker size (startSize/endSize) in px to PowerPoint's discrete arrow size.
-
-    PowerPoint supports only 'sm' / 'med' / 'lg' for line-end width/length.
-    draw.io exposes a numeric marker size (often 6 by default). We approximate by thresholds.
-    """
-    if size_px is None:
-        return None
-    try:
-        v = float(size_px)
-    except Exception:
-        return None
-    if v <= 6.5:
-        return "sm"
-    if v <= 10.5:
-        return "med"
-    return "lg"
-
-
-def map_arrow_type_with_size(drawio_arrow: Optional[str], size_px: Optional[float]) -> Optional[Tuple[str, str, str]]:
-    """
-    Map arrow type, optionally overriding (w, len) based on draw.io startSize/endSize.
-    """
-    base = map_arrow_type(drawio_arrow)
-    if not base:
-        return None
-    override = map_arrow_size_px_to_pptx(size_px)
-    if not override:
-        return base
-    arrow_type, _w, _len = base
-    return (arrow_type, override, override)
+    size = max(DEFAULT_ARROW_SIZE if arrow.size is None else arrow.size, 1.0)
+    look, *parts = _ARROWS[name]
+    steps = []
+    for of_size, of_width in parts:
+        wanted = size * of_size + line_width * of_width
+        differences = {
+            step: abs(factor * max(line_width, _LEAST_WIDTH) - wanted) for step, factor in _ARROW_SIZES.items()
+        }
+        best = min(differences, key=differences.get)
+        if differences[best] > wanted * _TOLERANCE:
+            return None
+        steps.append(best)
+    length, width = steps
+    return look, width, length

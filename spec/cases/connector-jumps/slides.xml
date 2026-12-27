@@ -2402,7 +2402,7 @@
             <a:srgbClr val="CC0000"/>
           </a:solidFill>
           <a:miter lim="800000"/>
-          <a:tailEnd type="stealth" w="med" len="med"/>
+          <a:tailEnd type="stealth" w="lg" len="lg"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>

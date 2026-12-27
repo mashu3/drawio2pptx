@@ -4,7 +4,7 @@ from drawio2pptx.config import (
     ConversionConfig,
     default_config,
 )
-from drawio2pptx.data.lines import ARROW_TYPE_MAP, DASH_PATTERN_MAP
+from drawio2pptx.data.lines import DASH_PATTERN_MAP
 
 
 def test_conversion_config_default():
@@ -33,13 +33,6 @@ def test_dash_pattern_map():
     assert DASH_PATTERN_MAP['dotted'] == 'dot'
     assert DASH_PATTERN_MAP['dashDot'] == 'dashDot'
     assert DASH_PATTERN_MAP['solid'] == 'solid'
-
-
-def test_arrow_type_map():
-    """Test ARROW_TYPE_MAP contains expected mappings"""
-    assert ARROW_TYPE_MAP['classic'] == ('stealth', 'med', 'med')
-    assert ARROW_TYPE_MAP['oval'] == ('oval', 'med', 'med')
-    assert ARROW_TYPE_MAP['none'] is None
 
 
 def test_default_config():

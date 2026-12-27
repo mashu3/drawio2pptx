@@ -24,41 +24,63 @@ export const FILL_PATTERNS: Record<string, string> = {
   "zigzag-line": "zigZag",
 };
 
-/** Type, width and length of arrowheads. All others are drawn as shapes (see writer/markers.ts). */
+/** Type, width and length of an arrowhead in PowerPoint. */
 type ArrowLook = [type: string, width: string, length: string];
 
-const ARROWS: Record<string, ArrowLook> = {
-  classic: ["stealth", "med", "med"],
-  block: ["triangle", "med", "med"],
-  classicthin: ["stealth", "sm", "sm"],
-  blockthin: ["triangle", "sm", "sm"],
-  open: ["arrow", "med", "med"],
-  openthin: ["arrow", "sm", "sm"],
-  oval: ["oval", "med", "med"],
-  diamond: ["diamond", "med", "med"],
-  diamondthin: ["diamond", "sm", "sm"],
+/** Parts of the size in the style and of the line width. */
+type Part = [ofSize: number, ofWidth: number];
+
+/**
+ * Arrowheads that PowerPoint has: their name there, and how long and wide they are in draw.io. All others are drawn
+ * as shapes (see writer/markers.ts). Diamonds are among them, because the ones of PowerPoint lie half behind the end
+ * of the line.
+ */
+const ARROWS: Record<string, [type: string, length: Part, width: Part]> = {
+  classic: ["stealth", [1, 3.24], [1, 3.24]],
+  classicthin: ["stealth", [1, 3.5], [0.67, 2.63]],
+  block: ["triangle", [1, 2.62], [1, 2.62]],
+  blockthin: ["triangle", [1, 2.62], [0.67, 2.06]],
+  open: ["arrow", [1, 1], [1, 1]],
+  openthin: ["arrow", [1, 1], [0.67, 0.67]],
+  oval: ["oval", [1, 1], [1, 1]],
 };
+
+/** The sizes of arrowheads in PowerPoint, in line widths. For thin lines they are those of a line of 2 pt. */
+const ARROW_SIZES: [string, number][] = [["sm", 2], ["med", 3], ["lg", 5]];
+const LEAST_WIDTH = 8 / 3;
+
+/** How far the size may be off (as a part of it) before an arrowhead is drawn as a shape. */
+const TOLERANCE = 0.35;
+
+/** Size (px) of arrowheads in draw.io if the style has none. */
+export const DEFAULT_ARROW_SIZE = 6;
 
 /** Arrowheads that look the same whether they are filled or not. */
 const OPEN_ARROWS = ["open", "openthin"];
-
-/** Whether PowerPoint has this arrowhead. It has no hollow ones, and none with a color of their own. */
-export function isNativeArrow(arrow: Arrow): boolean {
-  if (arrow.fill || arrow.stroke) return false;
-  const name = arrow.type.toLowerCase();
-  return lookup(ARROWS, name) !== undefined && (arrow.filled || OPEN_ARROWS.includes(name));
-}
 
 /** Return the name of a dash pattern in DrawingML, or null. */
 export function mapDashPattern(name: string | null): string | null {
   return lookup(DASH_PATTERNS, (name ?? "").toLowerCase()) ?? null;
 }
 
-/** Return the arrowhead for a type of draw.io and its size (px), or null if there is none. */
-export function mapArrow(name: string, size: number | null): ArrowLook | null {
-  const look = lookup(ARROWS, name.toLowerCase());
-  if (!look) return null;
-  if (size === null) return look;
-  const step = size <= 6.5 ? "sm" : size <= 10.5 ? "med" : "lg"; // PowerPoint has only three sizes
-  return [look[0], step, step];
+/**
+ * Return the arrowhead of PowerPoint that looks like one of draw.io, or null. PowerPoint has no hollow ones, none with
+ * a color of their own, and only three sizes.
+ */
+export function findNativeArrow(arrow: Arrow | null, lineWidth: number): ArrowLook | null {
+  if (!arrow || arrow.fill || arrow.stroke) return null;
+  const name = arrow.type.toLowerCase();
+  const found = lookup(ARROWS, name);
+  if (!found || (!arrow.filled && !OPEN_ARROWS.includes(name))) return null;
+  const size = Math.max(arrow.size ?? DEFAULT_ARROW_SIZE, 1);
+  const findStep = ([ofSize, ofWidth]: Part): string | null => {
+    const wanted = size * ofSize + lineWidth * ofWidth;
+    const steps = ARROW_SIZES.map(([step, factor]): [string, number] => [
+      step, Math.abs(factor * Math.max(lineWidth, LEAST_WIDTH) - wanted),
+    ]);
+    const [best, difference] = steps.reduce((a, b) => (b[1] < a[1] ? b : a));
+    return difference > wanted * TOLERANCE ? null : best;
+  };
+  const [length, width] = [findStep(found[1]), findStep(found[2])];
+  return length && width ? [found[0], width, length] : null;
 }

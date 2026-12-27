@@ -7,7 +7,7 @@ from typing import List, Optional, Sequence, Tuple
 from lxml import etree as ET
 from pptx.enum.shapes import MSO_CONNECTOR
 
-from ..data.lines import is_native_arrow, map_arrow_type_with_size
+from ..data.lines import find_native_arrow
 from ..geom.polyline import cut_start, distance_to_segment, path_segments
 from ..geom.units import px_to_emu
 from ..model.intermediate import Arrow, ConnectorElement, Style
@@ -28,10 +28,6 @@ _COMMANDS = ("lnTo", "quadBezTo", "cubicBezTo")
 
 # Bends smaller than this (px) are left out
 _STRAIGHT_TOLERANCE = 0.5
-
-# Lines at least this thick (px) get large arrowheads if the style has no size
-_THICK_LINE = 2.5
-_LARGE_ARROW = 12.0
 
 
 def _to_emu(point: Point) -> Tuple[int, int]:
@@ -54,8 +50,10 @@ def add_connector(shapes, connector: ConnectorElement):
     points = connector.points if connector.bezier else _simplify(connector.points)
     style = connector.style
     start, end = connector.start_arrow, connector.end_arrow
-    start_marker = None if start is None or is_native_arrow(start) else find_marker(start, style.stroke_width, True)
-    end_marker = None if end is None or is_native_arrow(end) else find_marker(end, style.stroke_width, False)
+    start_marker, end_marker = (
+        find_marker(arrow, style.stroke_width, arrow is start)
+        if arrow and not find_native_arrow(arrow, style.stroke_width) else None for arrow in (start, end)
+    )
     path = cut_start(points, start_marker.cut if start_marker else 0.0)
     path = cut_start(path[::-1], end_marker.cut if end_marker else 0.0)[::-1]
 
@@ -89,13 +87,9 @@ def _paint(line, style: Style, start: Optional[Arrow] = None, end: Optional[Arro
     element = set_line(line, style)
     # The names are those of OOXML: the head is where the line starts
     for tag, arrow in (("headEnd", start), ("tailEnd", end)):
-        if arrow is None or not is_native_arrow(arrow):
-            continue
-        size = arrow.size
-        if size is None and style.stroke_width >= _THICK_LINE:
-            size = _LARGE_ARROW
-        look = map_arrow_type_with_size(arrow.type, size)
-        ET.SubElement(element, a(tag), type=look[0], w=look[1], len=look[2])
+        look = find_native_arrow(arrow, style.stroke_width)
+        if look:
+            ET.SubElement(element, a(tag), type=look[0], w=look[1], len=look[2])
     sketch_line(line, style, is_line=True)
     set_shadow(line, style.shadow)
 
@@ -130,7 +124,8 @@ def _add_jumping_line(shapes, points: List[Point], connector: ConnectorElement) 
         for path in jump_paths(points, connector.jumps, connector.corner_radius)
     ]
     start, end = (
-        arrow if arrow and is_native_arrow(arrow) else None for arrow in (connector.start_arrow, connector.end_arrow)
+        arrow if find_native_arrow(arrow, connector.style.stroke_width) else None
+        for arrow in (connector.start_arrow, connector.end_arrow)
     )
     # Every path of a freeform has the arrowheads, so the ends of a line with gaps are shapes of their own
     first, last = (1 if start else 0), len(paths) - (1 if end else 0)

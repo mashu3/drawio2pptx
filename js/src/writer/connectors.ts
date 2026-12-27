@@ -1,5 +1,5 @@
 /** Adds lines and connectors to slides. */
-import { isNativeArrow, mapArrow } from "../data/lines";
+import { findNativeArrow } from "../data/lines";
 import { cutStart, distance, distanceToSegment, pathSegments, type Point } from "../geom/polyline";
 import { pxToEmu } from "../geom/units";
 import type { Arrow, ConnectorElement, LineJumps, Style } from "../model/model";
@@ -15,10 +15,6 @@ import { el, lineNode, shadowNode, type XmlNode } from "./xml";
 /** Bends smaller than this (px) are left out. */
 const STRAIGHT_TOLERANCE = 0.5;
 
-/** Lines at least this thick (px) get large arrowheads if the style has no size. */
-const THICK_LINE = 2.5;
-const LARGE_ARROW = 12;
-
 function straightFrame(start: Point, end: Point): Frame {
   const [x1, y1, x2, y2] = [...start, ...end].map(pxToEmu);
   return {
@@ -30,8 +26,7 @@ function straightFrame(start: Point, end: Point): Frame {
 function paint(style: Style, start: Arrow | null = null, end: Arrow | null = null): (XmlNode | null)[] {
   // The names are those of OOXML: the head is where the line starts
   const ends = ([["a:headEnd", start], ["a:tailEnd", end]] as const).flatMap(([tag, arrow]) => {
-    if (!arrow || !isNativeArrow(arrow)) return [];
-    const look = mapArrow(arrow.type, arrow.size ?? (style.stroke_width >= THICK_LINE ? LARGE_ARROW : null));
+    const look = findNativeArrow(arrow, style.stroke_width);
     return look ? [el(tag, { type: look[0], w: look[1], len: look[2] })] : [];
   });
   const line = lineNode(style, ends);
@@ -53,8 +48,9 @@ export function addConnector(slide: Slide, connector: ConnectorElement): XmlNode
   const { style, curved, start_arrow: start, end_arrow: end } = connector;
   const points = connector.bezier ? connector.points : simplify(connector.points);
   const last = points.length - 1;
-  const startMarker = start && !isNativeArrow(start) ? findMarker(start, style.stroke_width, true) : null;
-  const endMarker = end && !isNativeArrow(end) ? findMarker(end, style.stroke_width, false) : null;
+  const [startMarker, endMarker] = [start, end].map((arrow) => (
+    arrow && !findNativeArrow(arrow, style.stroke_width) ? findMarker(arrow, style.stroke_width, arrow === start) : null
+  ));
   const path = cutStart(cutStart(points, startMarker?.cut ?? 0).reverse(), endMarker?.cut ?? 0).reverse();
 
   const name = connector.id ? `drawio2pptx:connector:${connector.id}` : null;
@@ -124,7 +120,7 @@ function addJumpingLine(
 ): void {
   const paths = jumpPaths(points, jumps, connector.corner_radius).map((path) => path.map((item) => item.map(toEmu)));
   const { style, start_arrow, end_arrow } = connector;
-  const [start, end] = [start_arrow, end_arrow].map((arrow) => (arrow && isNativeArrow(arrow) ? arrow : null));
+  const [start, end] = [start_arrow, end_arrow].map((arrow) => (findNativeArrow(arrow, style.stroke_width) ? arrow : null));
   // Every path of a freeform has the arrowheads, so the ends of a line with gaps are shapes of their own
   const [first, last] = [start ? 1 : 0, paths.length - (end ? 1 : 0)];
   const parts: [Point[][][], Arrow | null, Arrow | null][] = paths.length > 1

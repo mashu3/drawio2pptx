@@ -4,6 +4,7 @@ Arrowheads that PowerPoint does not have for lines. They are drawn as shapes.
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 
+from ..data.lines import DEFAULT_ARROW_SIZE
 from ..model.intermediate import SHAPE_FILL, SHAPE_STROKE, Arrow, Style, VectorPart
 from .shape_ids import add_group
 from .vector_shape import add_vector_part
@@ -11,9 +12,6 @@ from .xml import set_shadow
 
 Point = Tuple[float, float]
 Commands = List[tuple]
-
-# Size (px) of arrowheads in draw.io if the style has none
-_DEFAULT_SIZE = 6.0
 
 # How far a tip has to be moved back (in line widths) so that its outline ends where the connector ends
 _ARROW_TIP = 1.118
@@ -80,7 +78,7 @@ def _bowl(half: float, control: float) -> Commands:
 
 def find_marker(arrow: Arrow, stroke_width: float, at_start: bool) -> Optional[Marker]:
     """Return the shape of an arrowhead, or None if draw.io has no such arrowhead."""
-    size = max(_DEFAULT_SIZE if arrow.size is None else arrow.size, 1.0)
+    size = max(DEFAULT_ARROW_SIZE if arrow.size is None else arrow.size, 1.0)
     name = arrow.type.lower()
     length = size + stroke_width
     wide = length + 1

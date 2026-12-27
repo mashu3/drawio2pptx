@@ -1,11 +1,8 @@
 """Test module for style mapping"""
+import pytest
 
-from drawio2pptx.data.lines import (
-    map_dash_pattern,
-    map_arrow_type,
-    map_arrow_size_px_to_pptx,
-    map_arrow_type_with_size,
-)
+from drawio2pptx.data.lines import find_native_arrow, map_dash_pattern
+from drawio2pptx.model.intermediate import Arrow
 
 
 def test_map_dash_pattern_none():
@@ -34,100 +31,21 @@ def test_map_dash_pattern_invalid():
     assert result is None
 
 
-def test_map_arrow_type_none():
-    """Test map_arrow_type with None"""
-    result = map_arrow_type(None)
-    assert result is None
+@pytest.mark.parametrize("name, size, line_width, expected", [
+    ("classic", None, 1, ("stealth", "med", "med")),
+    ("CLASSIC", 12, 1, ("stealth", "lg", "lg")),
+    ("classicThin", None, 1, ("stealth", "sm", "med")),
+    ("oval", None, 5, ("oval", "sm", "sm")),
+    ("block", 30, 1, None),  # Larger than those of PowerPoint
+    ("diamond", None, 1, None),
+    ("ERmany", None, 1, None),
+])
+def test_native_arrow_has_the_closest_size(name, size, line_width, expected):
+    assert find_native_arrow(Arrow(name, size=size), line_width) == expected
 
 
-def test_map_arrow_type_none_string():
-    """Test map_arrow_type with 'none' string"""
-    result = map_arrow_type("none")
-    assert result is None
-
-
-def test_map_arrow_type_valid():
-    """Test map_arrow_type with valid arrow types"""
-    result = map_arrow_type("classic")
-    assert result == ("stealth", "med", "med")
-    
-    result = map_arrow_type("oval")
-    assert result == ("oval", "med", "med")
-    
-    result = map_arrow_type("diamond")
-    assert result == ("diamond", "med", "med")
-
-
-def test_map_arrow_type_case_insensitive():
-    """Test map_arrow_type is case insensitive"""
-    result = map_arrow_type("CLASSIC")
-    assert result == ("stealth", "med", "med")
-
-
-def test_map_arrow_type_invalid():
-    """Test map_arrow_type with invalid arrow type"""
-    result = map_arrow_type("invalid_arrow")
-    assert result is None
-
-
-def test_map_arrow_size_px_to_pptx_none():
-    """Test map_arrow_size_px_to_pptx with None"""
-    result = map_arrow_size_px_to_pptx(None)
-    assert result is None
-
-
-def test_map_arrow_size_px_to_pptx_small():
-    """Test map_arrow_size_px_to_pptx with small size"""
-    result = map_arrow_size_px_to_pptx(6.0)
-    assert result == "sm"
-    
-    result = map_arrow_size_px_to_pptx(6.5)
-    assert result == "sm"
-
-
-def test_map_arrow_size_px_to_pptx_medium():
-    """Test map_arrow_size_px_to_pptx with medium size"""
-    result = map_arrow_size_px_to_pptx(7.0)
-    assert result == "med"
-    
-    result = map_arrow_size_px_to_pptx(10.5)
-    assert result == "med"
-
-
-def test_map_arrow_size_px_to_pptx_large():
-    """Test map_arrow_size_px_to_pptx with large size"""
-    result = map_arrow_size_px_to_pptx(11.0)
-    assert result == "lg"
-    
-    result = map_arrow_size_px_to_pptx(20.0)
-    assert result == "lg"
-
-
-def test_map_arrow_size_px_to_pptx_invalid():
-    """Test map_arrow_size_px_to_pptx with invalid input"""
-    result = map_arrow_size_px_to_pptx("invalid")
-    assert result is None
-
-
-def test_map_arrow_type_with_size_none_arrow():
-    """Test map_arrow_type_with_size with None arrow"""
-    result = map_arrow_type_with_size(None, 6.0)
-    assert result is None
-
-
-def test_map_arrow_type_with_size_no_size():
-    """Test map_arrow_type_with_size without size override"""
-    result = map_arrow_type_with_size("classic", None)
-    assert result == ("stealth", "med", "med")
-
-
-def test_map_arrow_type_with_size_with_override():
-    """Test map_arrow_type_with_size with size override"""
-    result = map_arrow_type_with_size("classic", 6.0)
-    assert result == ("stealth", "sm", "sm")
-    
-    result = map_arrow_type_with_size("oval", 8.0)
-    assert result == ("oval", "med", "med")
-    
-    result = map_arrow_type_with_size("diamond", 15.0)
-    assert result == ("diamond", "lg", "lg")
+def test_hollow_and_colored_arrows_are_not_native():
+    assert find_native_arrow(None, 1) is None
+    assert find_native_arrow(Arrow("block", filled=False), 1) is None
+    assert find_native_arrow(Arrow("open", filled=False), 1) == ("arrow", "med", "med")
+    assert find_native_arrow(Arrow("block", fill="FF0000"), 1) is None

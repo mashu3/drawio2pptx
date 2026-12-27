@@ -1,4 +1,5 @@
 /** Arrowheads that PowerPoint does not have for lines. They are drawn as shapes. */
+import { DEFAULT_ARROW_SIZE } from "../data/lines";
 import { lookup } from "../data/lookup";
 import type { Point } from "../geom/polyline";
 import { pxToEmu } from "../geom/units";
@@ -7,9 +8,6 @@ import type { Slide } from "./slide";
 import { emptyText } from "./text";
 import { writeVectorPart } from "./vector_shape";
 import { shadowNode } from "./xml";
-
-/** Size (px) of arrowheads in draw.io if the style has none. */
-const DEFAULT_SIZE = 6;
 
 // How far a tip has to be moved back (in line widths) so that its outline ends where the connector ends
 const ARROW_TIP = 1.118;
@@ -76,7 +74,7 @@ function bowl(half: number, control: number): Command[] {
 
 /** Return the shape of an arrowhead, or null if draw.io has no such arrowhead. */
 export function findMarker(arrow: Arrow, strokeWidth: number, atStart: boolean): Marker | null {
-  const size = Math.max(arrow.size ?? DEFAULT_SIZE, 1);
+  const size = Math.max(arrow.size ?? DEFAULT_ARROW_SIZE, 1);
   const name = arrow.type.toLowerCase();
   const length = size + strokeWidth;
   const wide = length + 1;
