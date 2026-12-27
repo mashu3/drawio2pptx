@@ -64,6 +64,7 @@ class Label:
     vertical_align: Literal["top", "middle", "bottom"] = "middle"
     word_wrap: bool = True
     shrink: bool = False  # Make the text smaller if it does not fit
+    scale: float = 1.0  # How much smaller it has to be
     vertical: bool = False  # Turned counterclockwise by 90 degrees
     rotation: float = 0.0  # Of the box, in addition to the one of the shape (degrees, clockwise)
     background: Optional[str] = None

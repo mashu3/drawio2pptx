@@ -79,13 +79,15 @@ export function emptyText(): XmlNode {
 /** The text of a shape, which keeps some space free besides the insets of the label, or of a text box. */
 export function writeLabel(label: Label, slide: Slide, config: ConversionConfig, ownInsets: Insets | null): XmlNode {
   const [tIns, lIns, bIns, rIns] = label.insets.map((inset, index) => pxToEmu(inset - (ownInsets?.[index] ?? 0)));
+  // PowerPoint cannot clip text, so make it small enough. It only finds the size itself when the text is edited
+  const fontScale = label.scale < 1 ? Math.round(label.scale * 100) * 1000 : null;
   const body = el(
     "a:bodyPr",
     {
       rtlCol: ownInsets ? 0 : null, wrap: label.word_wrap ? "square" : "none", tIns, lIns, bIns, rIns,
       anchor: ANCHOR[label.vertical_align], vert: label.vertical ? "vert270" : lookup(VERTICAL, label.direction) ?? null,
     },
-    label.shrink ? el("a:normAutofit") : null, // PowerPoint cannot clip text, so make it small enough
+    label.shrink ? el("a:normAutofit", { fontScale }) : null,
   );
   return el("p:txBody", {}, body, el("a:lstStyle"), ...writeParagraphs(label, slide, config));
 }

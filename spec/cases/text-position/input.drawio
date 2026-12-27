@@ -127,6 +127,21 @@
         <mxCell id="neg3" value="&lt;h1&gt;Heading&lt;/h1&gt;&lt;p&gt;Text below it&lt;/p&gt;" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=#E6E6E6;verticalAlign=top;spacing=5;spacingTop=-20;fontSize=9;" vertex="1" parent="1">
           <mxGeometry x="280" y="770.0" width="150" height="70" as="geometry"/>
         </mxCell>
+        <mxCell id="cut0" value="Far too much text for a box that is this low" style="overflow=hidden;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="870" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="cut1" value="Far too much text for a box that is this low" style="overflow=hidden;html=1;whiteSpace=wrap;verticalAlign=top;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="190" y="870" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cut2" value="Far too much text for a box that is this low" style="overflow=hidden;html=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="340" y="870" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cut3" value="Far too much text for a box that is this low" style="overflow=hidden;html=1;whiteSpace=wrap;horizontal=0;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="490" y="870" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cut4" value="Almost fits here" style="overflow=hidden;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="640" y="870" width="120" height="20" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

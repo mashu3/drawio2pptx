@@ -64,6 +64,7 @@ export class Label {
   vertical_align: "top" | "middle" | "bottom" = "middle";
   word_wrap = true;
   shrink = false; // Make the text smaller if it does not fit
+  scale = 1; // How much smaller it has to be
   vertical = false; // Turned counterclockwise by 90 degrees
   rotation = 0; // Of the box, in addition to the one of the shape (degrees, clockwise)
   background: string | null = null;

@@ -2,13 +2,18 @@
 import { shapeSize, styleNumber, type StyleValues } from "../data/shapes";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
 import { create, Label, type Insets, type TextParagraph } from "../model/model";
-import { measureText, placeImages } from "./label_images";
+import { longestWord, measureText, placeImages } from "./label_images";
 import { labelInsets } from "../stencil/basic";
 
 /** Space (px) draw.io leaves around a label if the style has no "spacing", and what it adds at the top and bottom. */
 const SPACING = 2;
 const EXTRA_TOP = 5;
 const EXTRA_BOTTOM = 1;
+
+/** How small (%) text that does not fit gets at most. This is the limit of PowerPoint. */
+const LEAST_SCALE = 25;
+/** Which part of the width to use for it, as lines of PowerPoint may be a little longer. */
+const SURE_WIDTH = 0.95;
 
 /** Fonts whose width is known. */
 const MEASURED_FONTS = new Set(["helvetica", "arial", "courier new", "courier"]);
@@ -138,7 +143,7 @@ export function fitTableCell(label: Label, x: number, y: number, w: number, h: n
   if (free < 0 || (isUpright && thickness > w)) return null;
   const scale = top + bottom > 0 ? Math.min(free / (top + bottom), 1) : 1;
   return placeImages(create(Label, {
-    ...label, x: 0, y: 0, w, h, insets: [top * scale, left, bottom * scale, right],
+    ...label, x: 0, y: 0, w, h, scale: 1, insets: [top * scale, left, bottom * scale, right],
   }));
 }
 
@@ -191,9 +196,32 @@ function keepMargins(label: Label): void {
   label.insets = label.vertical ? [top, left + above, bottom, right + below] : [top + above, left, bottom + below, right];
 }
 
+/** Make a text so small that nothing of it sticks out of its shape. Text in one line gets more if that helps. */
+function shrink(label: Label): void {
+  const { paragraphs, word_wrap: canWrap, insets: [top, left, bottom, right] } = label;
+  let [w, h] = [label.w - left - right, label.h - top - bottom];
+  if (label.vertical || label.direction.startsWith("vertical")) [w, h] = [h, w];
+  if (Math.min(w, h) <= 0 || paragraphs.some(({ runs }) => runs.some(({ image }) => image))) return;
+  const word = canWrap ? 0 : longestWord(paragraphs);
+  for (let percent = 100; percent >= LEAST_SCALE; percent -= 5) {
+    label.scale = percent / 100;
+    const space = (percent === 100 ? w : w * SURE_WIDTH) / label.scale;
+    for (const wraps of canWrap ? [true] : [false, true]) {
+      const [width, height] = measureText(paragraphs, wraps ? space : Infinity);
+      // The space around the text may be used, too
+      const fits = wraps ? word <= space : width * label.scale <= w + 2 * SPACING;
+      if (fits && height * label.scale <= h + 2 * SPACING) {
+        label.word_wrap = wraps;
+        return;
+      }
+    }
+  }
+}
+
 /** Adjust a label whose format is complete to how PowerPoint aligns text. */
 export function fitLabel(label: Label, style: StyleValues): Label {
   keepMargins(label);
+  if (label.shrink) shrink(label);
   if (label.vertical || style.overflow === "fill" || style.overflow === "width") return placeImages(label);
   const given = (style.align ?? "").toLowerCase();
   const align = given === "left" || given === "right" ? given : "center";

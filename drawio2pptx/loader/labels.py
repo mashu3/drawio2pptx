@@ -9,12 +9,17 @@ from ..data.shapes import shape_size, style_number
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..model.intermediate import Label, TextParagraph
 from ..stencil.basic import label_insets
-from .label_images import measure_text, place_images
+from .label_images import longest_word, measure_text, place_images
 
 # Space (px) draw.io leaves around a label if the style has no "spacing", and what it adds at the top and bottom
 _SPACING = 2.0
 _EXTRA_TOP = 5.0
 _EXTRA_BOTTOM = 1.0
+
+# How small (%) text that does not fit gets at most. This is the limit of PowerPoint
+_LEAST_SCALE = 25
+# Which part of the width to use for it, as lines of PowerPoint may be a little longer
+_SURE_WIDTH = 0.95
 
 # Fonts whose width is known
 _MEASURED_FONTS = {"helvetica", "arial", "courier new", "courier"}
@@ -142,7 +147,8 @@ def fit_table_cell(label: Label, x: float, y: float, w: float, h: float) -> Opti
     if free < 0 or is_upright and thickness > w:
         return None
     scale = min(free / (top + bottom), 1.0) if top + bottom > 0 else 1.0
-    return place_images(replace(label, x=0.0, y=0.0, w=w, h=h, insets=(top * scale, left, bottom * scale, right)))
+    insets = (top * scale, left, bottom * scale, right)
+    return place_images(replace(label, x=0.0, y=0.0, w=w, h=h, scale=1.0, insets=insets))
 
 
 def build_label(
@@ -205,9 +211,32 @@ def _keep_margins(label: Label) -> None:
         label.insets = (top + above, left, bottom + below, right)
 
 
+def _shrink(label: Label) -> None:
+    """Make a text so small that nothing of it sticks out of its shape. Text in one line gets more if that helps."""
+    top, left, bottom, right = label.insets
+    w, h = label.w - left - right, label.h - top - bottom
+    if label.vertical or label.direction.startswith("vertical"):
+        w, h = h, w
+    if min(w, h) <= 0 or any(run.image for paragraph in label.paragraphs for run in paragraph.runs):
+        return
+    word = 0.0 if label.word_wrap else longest_word(label.paragraphs)
+    for percent in range(100, _LEAST_SCALE - 1, -5):
+        label.scale = percent / 100
+        space = (w if percent == 100 else w * _SURE_WIDTH) / label.scale
+        for wraps in (True,) if label.word_wrap else (False, True):
+            width, height = measure_text(label.paragraphs, space if wraps else math.inf)
+            # The space around the text may be used, too
+            fits = word <= space if wraps else width * label.scale <= w + 2 * _SPACING
+            if fits and height * label.scale <= h + 2 * _SPACING:
+                label.word_wrap = wraps
+                return
+
+
 def fit_label(label: Label, style: Mapping[str, str]) -> Label:
     """Adjust a label whose format is complete to how PowerPoint aligns text."""
     _keep_margins(label)
+    if label.shrink:
+        _shrink(label)
     if label.vertical or style.get("overflow") in ("fill", "width"):
         return place_images(label)
     align = style.get("align", "").lower()

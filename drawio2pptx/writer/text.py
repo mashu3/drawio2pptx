@@ -84,8 +84,10 @@ def write_label(text_frame, label: Label, config: ConversionConfig, own_insets: 
     elif label.direction in VERTICAL:
         body.set("vert", VERTICAL[label.direction])
     if label.shrink:
-        # PowerPoint cannot clip text, so make it small enough
-        ET.SubElement(body, a("normAutofit"))
+        # PowerPoint cannot clip text, so make it small enough. It only finds the size itself when the text is edited
+        autofit = ET.SubElement(body, a("normAutofit"))
+        if label.scale < 1:
+            autofit.set("fontScale", str(int(label.scale * 100 + 0.5) * 1000))
     write_paragraphs(text_frame, label, config)
 
 

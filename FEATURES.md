@@ -118,7 +118,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Hidden labels (`noLabel`) | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
 | `align`, `verticalAlign`, `spacing…` | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
 | `whiteSpace=wrap` | ✅ | ✅ | Lines are as long as in draw.io in all shapes | [text-position](spec/cases/text-position), [text-area-of-shapes](spec/cases/text-area-of-shapes) |
-| `overflow` | 🔶 | 🔶 | `hidden` makes the text smaller. **Limit of PowerPoint**: text cannot be cut off at the edge of its shape | [text-position](spec/cases/text-position) |
+| `overflow` | 🔶 | 🔶 | **Limit of PowerPoint**: text cannot be cut off at the edge of its shape, so `hidden` makes text that does not fit smaller, down to 25 %, and wraps it if necessary | [text-position](spec/cases/text-position) |
 | Vertical text (`horizontal=0`) | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
 | `textDirection` | ✅ | ✅ | **On purpose**: vertical text stays inside its shape where draw.io lets it stick out at the top | [text-effects](spec/cases/text-effects), [text-position](spec/cases/text-position) |
 | Labels beside a shape (`labelPosition`, `verticalLabelPosition`) | ✅ | ✅ | They turn with the shape | [text-beside-shape](spec/cases/text-beside-shape), [text-beside-turned-shapes](spec/cases/text-beside-turned-shapes) |

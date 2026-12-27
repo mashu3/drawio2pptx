@@ -128,6 +128,7 @@
         "vertical_align": {"enum": ["top", "middle", "bottom"], "default": "middle"},
         "word_wrap": {"type": "boolean", "default": true},
         "shrink": {"type": "boolean", "default": false},
+        "scale": {"type": "number", "default": 1.0},
         "vertical": {"type": "boolean", "default": false},
         "rotation": {"type": "number", "default": 0.0},
         "background": {"type": "string"},

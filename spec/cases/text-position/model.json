@@ -320,7 +320,8 @@
             "w": 120.0,
             "h": 60.0,
             "insets": [2.0, 0.0, 2.0, 0.0],
-            "shrink": true
+            "shrink": true,
+            "scale": 0.9
           }
         },
         {
@@ -767,6 +768,121 @@
             "h": 70.0,
             "insets": [2.06, 5.0, 5.0, 3.0],
             "vertical_align": "top",
+            "shrink": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "cut0",
+          "x": 40.0,
+          "y": 870.0,
+          "w": 120.0,
+          "h": 20.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Far too much text for a box that is this low", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 20.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "shrink": true,
+            "scale": 0.65
+          }
+        },
+        {
+          "type": "shape",
+          "id": "cut1",
+          "x": 190.0,
+          "y": 870.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Far too much text for a box that is this low",
+                    "font_family": "Helvetica",
+                    "font_size": 24.0
+                  }
+                ]
+              }
+            ],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "shrink": true,
+            "scale": 0.6
+          }
+        },
+        {
+          "type": "shape",
+          "id": "cut2",
+          "x": 340.0,
+          "y": 870.0,
+          "w": 120.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Far too much text for a box that is this low",
+                    "font_family": "Helvetica",
+                    "font_size": 18.0
+                  }
+                ]
+              }
+            ],
+            "w": 120.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "shrink": true,
+            "scale": 0.65
+          }
+        },
+        {
+          "type": "shape",
+          "id": "cut3",
+          "x": 490.0,
+          "y": 870.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Far too much text for a box that is this low",
+                    "font_family": "Helvetica",
+                    "font_size": 16.0
+                  }
+                ]
+              }
+            ],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [0.0, 2.0, 0.0, 2.0],
+            "shrink": true,
+            "vertical": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "cut4",
+          "x": 640.0,
+          "y": 870.0,
+          "w": 120.0,
+          "h": 20.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Almost fits here", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 20.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
             "shrink": true
           }
         }
