@@ -30,6 +30,9 @@ export function parseXml(text: string): Element | null {
 export function parseHtml(text: string): Element {
   const container = new DOMParser().parseFromString("", "text/html").createElement("div");
   container.innerHTML = text;
+  const comments = container.ownerDocument.createNodeIterator(container, NodeFilter.SHOW_COMMENT);
+  for (let node = comments.nextNode(); node; node = comments.nextNode()) (node as Comment).remove();
+  container.normalize(); // Joins the texts around comments and broken tags
   return container;
 }
 

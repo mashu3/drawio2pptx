@@ -315,9 +315,7 @@
           "h": 100.0,
           "style": {"fill": "FFFFFF", "stroke": "000000"},
           "label": {
-            "paragraphs": [
-              {"runs": [{"text": "a ", "font_family": "Helvetica"}, {"text": "b c", "font_family": "Helvetica"}]}
-            ],
+            "paragraphs": [{"runs": [{"text": "a b c", "font_family": "Helvetica"}]}],
             "w": 120.0,
             "h": 100.0,
             "insets": [2.0, 0.0, 2.0, 0.0],

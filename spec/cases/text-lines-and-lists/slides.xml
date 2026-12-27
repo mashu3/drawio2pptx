@@ -1332,16 +1332,7 @@
               </a:solidFill>
               <a:latin typeface="Helvetica"/>
             </a:rPr>
-            <a:t>a </a:t>
-          </a:r>
-          <a:r>
-            <a:rPr sz="900" b="0" i="0" u="none">
-              <a:solidFill>
-                <a:srgbClr val="000000"/>
-              </a:solidFill>
-              <a:latin typeface="Helvetica"/>
-            </a:rPr>
-            <a:t>b c</a:t>
+            <a:t>a b c</a:t>
           </a:r>
         </a:p>
       </p:txBody>

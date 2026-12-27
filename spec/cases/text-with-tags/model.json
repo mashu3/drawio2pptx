@@ -555,6 +555,29 @@
         },
         {
           "type": "shape",
+          "id": "t6",
+          "x": 440.0,
+          "y": 540.0,
+          "w": 160.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "onetwo ", "font_family": "Helvetica"},
+                  {"text": "three four", "font_family": "Helvetica", "italic": true},
+                  {"text": " five", "font_family": "Helvetica"}
+                ]
+              }
+            ],
+            "w": 160.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
           "id": "t7",
           "x": 640.0,
           "y": 540.0,
@@ -600,6 +623,21 @@
             }
           ],
           "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "t9",
+          "x": 240.0,
+          "y": 620.0,
+          "w": 160.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "one two", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
         }
       ]
     }

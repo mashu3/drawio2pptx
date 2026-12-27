@@ -105,7 +105,10 @@ _TABLE_PARTS = ("caption", "col", "colgroup", "tbody", "td", "tfoot", "th", "the
 
 
 # Tags that do not end match too, up to the end of the text, because trying again behind each "<" would be slow
-_TAG = re.compile(r"""</?([a-z][^\s/>]*)(?:"[^"]*(?:"|$)|'[^']*(?:'|$)|[^"'>])*(?:>|$)""", re.IGNORECASE)
+# The second kind, such as "</<b>", is a comment for browsers
+_TAG = re.compile(
+    r"""</?([a-z][^\s/>]*)(?:"[^"]*(?:"|$)|'[^']*(?:'|$)|[^"'>])*(?:>|$)|</[^a-z>][^>]*(?:>|$)""", re.IGNORECASE
+)
 _TABLE_ROWS = ("table", "tbody", "tfoot", "thead", "tr")
 
 
@@ -151,10 +154,12 @@ def _move_out_of_table(table) -> None:
 
 def parse_html(text: str):
     """Parse a label into a <div>, without what browsers do not show."""
-    if "<table" not in text.lower():
-        # They would end the format of the text before them
-        text = _TAG.sub(lambda tag: "" if tag.group(1).lower() in _TABLE_PARTS else tag.group(), text)
+    # Parts of tables without a table would end the format of the text before them
+    ignored = () if "<table" in text.lower() else _TABLE_PARTS
+    text = _TAG.sub(lambda tag: tag.group() if tag.group(1) and tag.group(1).lower() not in ignored else "", text)
     root = lxml_html.fromstring(f"<div>{text}</div>")
+    for comment in list(root.iter(ET.Comment)):
+        comment.drop_tree()
     for elem in [elem for elem in root.iter(*_TABLE_PARTS) if next(elem.iterancestors("table"), None) is None]:
         elem.drop_tag()  # Browsers only know them in tables
     for table in list(root.iter("table")):
