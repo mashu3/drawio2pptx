@@ -76,6 +76,14 @@ function getTitleInsets(shapeType: string, style: StyleValues, w: number, h: num
     return [0, 0, Math.min(Math.max(styleNumber(style, "footerSize", 0), 0), h), 0];
   }
   if (!["swimlane", "table", "tablerow"].includes(shapeType)) return labelInsets(shapeType, style, w, h);
+  const { flipH, flipV, ...upright } = style;
+  if (flipH === "1" || flipV === "1") {
+    // The header is mirrored, but not its text
+    let [top, left, bottom, right] = getTitleInsets(shapeType, upright, w, h);
+    if (flipH === "1") [left, right] = [right, left];
+    if (flipV === "1") [top, bottom] = [bottom, top];
+    return [top, left, bottom, right];
+  }
   if (shapeType !== "tablerow" && ["north", "south", "west"].includes(style.direction ?? "")) {
     // The header is turned, but not its text
     const { direction, ...inner } = style;

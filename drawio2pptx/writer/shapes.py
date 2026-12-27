@@ -238,13 +238,14 @@ class ShapeWriter:
     def _add_divider(shapes, shape: ShapeElement) -> None:
         """Draw the line between the header of a swimlane and its body."""
         header, style = shape.header, shape.style
+        transform, center = shape.transform, (shape.x + shape.w / 2, shape.y + shape.h / 2)
         if header.horizontal:
-            start = (shape.x, shape.y + header.size)
-            end = (shape.x + shape.w, start[1])
+            y = shape.y + (shape.h - header.size if transform.flip_v else header.size)
+            ends = ((shape.x, y), (shape.x + shape.w, y))
         else:
-            start = (shape.x + header.size, shape.y)
-            end = (start[0], shape.y + shape.h)
-        divider = add_line(shapes, start, end, Style(
+            x = shape.x + (shape.w - header.size if transform.flip_h else header.size)
+            ends = ((x, shape.y), (x, shape.y + shape.h))
+        divider = add_line(shapes, *(rotate(end, transform.rotation, center) for end in ends), Style(
             stroke=style.stroke, stroke_width=style.stroke_width, stroke_opacity=style.stroke_opacity,
             dash=style.dash, dash_pattern=style.dash_pattern, sketch=style.sketch,
         ))

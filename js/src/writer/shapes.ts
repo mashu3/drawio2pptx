@@ -272,9 +272,12 @@ function addParts(slide: Slide, { id, parts, style }: ShapeElement, frame: Frame
 }
 
 /** Draw the line between the header of a swimlane and its body. */
-function addDivider(slide: Slide, { id, header, style, x, y, w, h }: ShapeElement): void {
+function addDivider(slide: Slide, { id, header, style, x, y, w, h, transform }: ShapeElement): void {
   const { size, horizontal } = header!;
-  const [start, end]: Point[] = horizontal ? [[x, y + size], [x + w, y + size]] : [[x + size, y], [x + size, y + h]];
+  const lineX = x + (transform.flip_h ? w - size : size);
+  const lineY = y + (transform.flip_v ? h - size : size);
+  const ends: Point[] = horizontal ? [[x, lineY], [x + w, lineY]] : [[lineX, y], [lineX, y + h]];
+  const [start, end] = ends.map((point) => rotate(point, transform.rotation, [x + w / 2, y + h / 2]));
   addLine(slide, nameOf("swimlane-divider", id), start, end, create(Style, {
     stroke: style.stroke, stroke_width: style.stroke_width, stroke_opacity: style.stroke_opacity,
     dash: style.dash, dash_pattern: style.dash_pattern, sketch: style.sketch,
