@@ -11,7 +11,7 @@ import {
 } from "../model/model";
 import { findCell, getAbsolutePosition, parseGeometry } from "./geometry";
 import { parseColor } from "./color";
-import { glossyParts, headlessParts, needsParts, swimlaneParts } from "./frames";
+import { boxParts, headlessParts, needsParts, swimlaneParts } from "./frames";
 import { placeImages } from "./label_images";
 import { buildLabel, fitLabel } from "./labels";
 import type { ShapeResolver } from "./resolver";
@@ -84,6 +84,10 @@ export class ShapeReader {
         source: normalizeImagePath(`img/lib/sap/${values.SAPIcon}.svg`), x: 0.2 * w, y: 0.2 * h, w: 0.6 * w, h: 0.6 * h,
       });
     }
+    if (isImage) {
+      shape.transform.flip_h ||= values.imageFlipH === "1";
+      shape.transform.flip_v ||= values.imageFlipV === "1";
+    }
     let isEmpty = isImage;
     if (!isImage) {
       const parent = findCell(cell.getAttribute("parent"), page);
@@ -101,17 +105,14 @@ export class ShapeReader {
       shape.preset = "roundRect";
       shape.adjustments = [cornerRadius(values, w, h) / Math.min(w, h)];
     }
-    if (["rect", "roundRect", "ellipse"].includes(shape.preset ?? "") && !shape.parts.length) {
-      shape.style.line_cap = shape.style.line_join = null; // draw.io only uses them for other shapes
-    }
-
     const hasTitle = shapeType === "swimlane" || shapeType === "table";
     const { style: { fill, stroke_width: strokeWidth } } = shape;
-    if (
-      values.glass === "1" && !hasTitle && ["rect", "roundRect", "ellipse"].includes(shape.preset ?? "") &&
-      fill && !shape.parts.length
-    ) {
-      shape.parts = glossyParts(shape.preset, values, w, h, strokeWidth);
+    if (["rect", "roundRect", "ellipse"].includes(shape.preset ?? "") && !shape.parts.length) {
+      shape.style.line_cap = shape.style.line_join = null; // draw.io only uses them for other shapes
+      if (!hasTitle) {
+        const isBox = shapeType === "rectangle" || shapeType === "label";
+        shape.parts = boxParts(shape.preset, values, w, h, strokeWidth, Boolean(fill), isBox);
+      }
     }
     addLabel(cell, style, shape, shapeType, isImage);
     if (isImage) {

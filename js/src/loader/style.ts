@@ -86,6 +86,11 @@ function readColor(value: string | null, fallback: string | null = null): string
 }
 
 /** Reads a cell. Attributes of the cell have priority over its style. */
+/** Whether a shape is sketched with a pencil, which hatches its fill. The other style only bends its lines. */
+export function isRough(style: StyleValues): boolean {
+  return style.sketch === "1" && style.sketchStyle !== "comic";
+}
+
 export class CellStyle {
   readonly text: string;
   readonly values: StyleValues;
@@ -177,7 +182,7 @@ export class CellStyle {
   /** The hatching, which is the default of sketched shapes, or null for a plain fill. */
   getFillPattern(fill: string | null): string | null {
     const name = this.values.fillStyle || "auto";
-    const sketched = this.values.sketch === "1";
+    const sketched = isRough(this.values);
     if (!sketched && name === "hachure") return null; // draw.io only has it for sketched shapes
     if (name === "auto") return sketched && fill !== null && fill !== "FFFFFF" ? "hachure" : null;
     return lookup(FILL_PATTERNS, name) ? name : null;
@@ -186,12 +191,14 @@ export class CellStyle {
   /** How a shape or connector is painted. */
   build(page: Element): Style {
     const strokeWidth = this.number("strokeWidth", 1);
+    // The outlines of shapes without a width are invisible in draw.io, but PowerPoint would draw a thin line
+    const isInvisible = strokeWidth <= 0 && attribute(this.cell, "vertex") === "1";
     const { dash, fill, opacity } = this;
     const { linecap: cap, linejoin: join } = this.values;
     const pattern = dash ? this.getDashPattern(strokeWidth) : [];
     return create(Style, {
       fill, gradient_color: this.gradientColor, gradient_direction: this.values.gradientDirection || null,
-      fill_pattern: this.getFillPattern(fill), stroke: this.stroke, stroke_width: strokeWidth,
+      fill_pattern: this.getFillPattern(fill), stroke: isInvisible ? null : this.stroke, stroke_width: strokeWidth,
       dash: pattern && dash, dash_pattern: pattern ?? [],
       line_cap: cap === "round" || cap === "square" ? cap : null,
       line_join: join === "round" || join === "bevel" || join === "miter" ? join : null,

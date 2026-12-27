@@ -1,0 +1,943 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 880.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "s0-copy-2",
+          "x": 56.0,
+          "y": 24.0,
+          "w": 90.0,
+          "h": 65.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"}
+        },
+        {
+          "type": "shape",
+          "id": "s0-copy-1",
+          "x": 48.0,
+          "y": 32.0,
+          "w": 90.0,
+          "h": 65.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"}
+        },
+        {
+          "type": "shape",
+          "id": "s0",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 90.0,
+          "h": 65.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "copies", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s1-copy-3",
+          "x": 198.0,
+          "y": 58.0,
+          "w": 90.0,
+          "h": 65.0,
+          "preset": "ellipse",
+          "transform": {"rotation": 20.0},
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF", "shadow": {}}
+        },
+        {
+          "type": "shape",
+          "id": "s1-copy-2",
+          "x": 192.0,
+          "y": 52.0,
+          "w": 90.0,
+          "h": 65.0,
+          "preset": "ellipse",
+          "transform": {"rotation": 20.0},
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"}
+        },
+        {
+          "type": "shape",
+          "id": "s1-copy-1",
+          "x": 186.0,
+          "y": 46.0,
+          "w": 90.0,
+          "h": 65.0,
+          "preset": "ellipse",
+          "transform": {"rotation": 20.0},
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"}
+        },
+        {
+          "type": "shape",
+          "id": "s1",
+          "x": 180.0,
+          "y": 40.0,
+          "w": 90.0,
+          "h": 65.0,
+          "preset": "ellipse",
+          "transform": {"rotation": 20.0},
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"}
+        },
+        {
+          "type": "shape",
+          "id": "s2-copy-2",
+          "x": 308.0,
+          "y": 24.0,
+          "w": 90.0,
+          "h": 65.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "header": {"size": 23.0}
+        },
+        {
+          "type": "shape",
+          "id": "s2-copy-1",
+          "x": 314.0,
+          "y": 32.0,
+          "w": 90.0,
+          "h": 65.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "header": {"size": 23.0}
+        },
+        {
+          "type": "shape",
+          "id": "s2",
+          "x": 320.0,
+          "y": 40.0,
+          "w": 90.0,
+          "h": 65.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "lane", "font_family": "Helvetica", "bold": true}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 44.0, 0.0],
+            "word_wrap": false
+          },
+          "header": {"size": 23.0}
+        },
+        {
+          "type": "shape",
+          "id": "s3",
+          "x": 460.0,
+          "y": 40.0,
+          "w": 90.0,
+          "h": 65.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "7", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "text",
+          "x": 546.0,
+          "y": 23.6,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "A 1", "font_family": "Helvetica", "font_size": 12.0}]}],
+            "w": 25.19212,
+            "h": 20.4,
+            "inside": false,
+            "insets": [3.0, 3.0, 3.0, 3.0],
+            "word_wrap": false,
+            "fill": "FFFF00",
+            "border": "808080"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s4",
+          "x": 600.0,
+          "y": 40.0,
+          "w": 90.0,
+          "h": 65.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "first", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "text",
+          "x": 686.0,
+          "y": 23.6,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "1", "font_family": "Helvetica", "font_size": 12.0}]}],
+            "w": 13.73872,
+            "h": 20.4,
+            "inside": false,
+            "insets": [3.0, 3.0, 3.0, 3.0],
+            "word_wrap": false,
+            "fill": "FFFF00",
+            "border": "808080"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s5",
+          "x": 740.0,
+          "y": 40.0,
+          "w": 90.0,
+          "h": 65.0,
+          "preset": "roundRect",
+          "adjustments": [0.15],
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "second", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "text",
+          "x": 826.0,
+          "y": 23.6,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "2", "font_family": "Helvetica", "font_size": 12.0}]}],
+            "w": 13.73872,
+            "h": 20.4,
+            "inside": false,
+            "insets": [3.0, 3.0, 3.0, 3.0],
+            "word_wrap": false,
+            "fill": "FFFF00",
+            "border": "808080"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s6",
+          "x": 40.0,
+          "y": 150.0,
+          "w": 90.0,
+          "h": 65.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 90.0, 0.0], ["L", 90.0, 65.0], ["L", 0.0, 65.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [["M", 0.0, 45.0], ["L", 0.0, 65.0], ["L", 90.0, 65.0], ["L", 90.0, 45.0], ["Z"]],
+              "fill": "shape-stroke",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "footer", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 22.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s7",
+          "x": 180.0,
+          "y": 150.0,
+          "w": 90.0,
+          "h": 65.0,
+          "preset": "roundRect",
+          "adjustments": [0.3],
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 19.5],
+                ["C", 0.0, 8.730447, 8.730447, 0.0, 19.5, 0.0],
+                ["L", 70.5, 0.0],
+                ["C", 81.269553, 0.0, 90.0, 8.730447, 90.0, 19.5],
+                ["L", 90.0, 45.5],
+                ["C", 90.0, 56.269553, 81.269553, 65.0, 70.5, 65.0],
+                ["L", 19.5, 65.0],
+                ["C", 8.730447, 65.0, 0.0, 56.269553, 0.0, 45.5],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [
+                ["M", 0.0, 35.0],
+                ["L", 0.0, 45.5],
+                ["C", 0.0, 58.5, 6.5, 65.0, 19.5, 65.0],
+                ["L", 70.5, 65.0],
+                ["C", 83.5, 65.0, 90.0, 58.5, 90.0, 45.5],
+                ["L", 90.0, 35.0],
+                ["Z"]
+              ],
+              "fill": "F8CECC",
+              "stroke": "F8CECC"
+            }
+          ],
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "round", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 32.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s8",
+          "x": 320.0,
+          "y": 150.0,
+          "w": 90.0,
+          "h": 65.0,
+          "preset": "roundRect",
+          "adjustments": [0.5],
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 32.5],
+                ["C", 0.0, 14.550746, 14.550746, 0.0, 32.5, 0.0],
+                ["L", 57.5, 0.0],
+                ["C", 75.449254, 0.0, 90.0, 14.550746, 90.0, 32.5],
+                ["L", 90.0, 32.5],
+                ["C", 90.0, 50.449254, 75.449254, 65.0, 57.5, 65.0],
+                ["L", 32.5, 65.0],
+                ["C", 14.550746, 65.0, 0.0, 50.449254, 0.0, 32.5],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [
+                ["M", 6.444487, 55.0],
+                ["C", 11.796325, 61.666667, 20.481496, 65.0, 32.5, 65.0],
+                ["L", 57.5, 65.0],
+                ["C", 69.518504, 65.0, 78.203675, 61.666667, 83.555513, 55.0],
+                ["Z"]
+              ],
+              "fill": "F8CECC",
+              "stroke": "F8CECC"
+            }
+          ],
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "small", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 13.0, 0.0],
+            "vertical_align": "bottom",
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s9",
+          "x": 460.0,
+          "y": 150.0,
+          "w": 90.0,
+          "h": 65.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 23.0], ["L", 0.0, 0.0], ["L", 90.0, 0.0], ["L", 90.0, 23.0]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [["M", 0.0, 23.0], ["L", 0.0, 65.0], ["L", 90.0, 65.0], ["L", 90.0, 23.0]],
+              "stroke": "shape-stroke"
+            },
+            {"commands": [["M", 0.0, 23.0], ["L", 90.0, 23.0]], "stroke": "shape-stroke"},
+            {
+              "commands": [["M", 0.0, 45.0], ["L", 0.0, 65.0], ["L", 90.0, 65.0], ["L", 90.0, 45.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "lane", "font_family": "Helvetica", "bold": true}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 44.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s10",
+          "x": 600.0,
+          "y": 150.0,
+          "w": 90.0,
+          "h": 65.0,
+          "parts": [
+            {
+              "commands": [["M", 23.0, 0.0], ["L", 0.0, 0.0], ["L", 0.0, 65.0], ["L", 23.0, 65.0]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [["M", 23.0, 0.0], ["L", 90.0, 0.0], ["L", 90.0, 65.0], ["L", 23.0, 65.0]],
+              "fill": "FFF2CC",
+              "stroke": "shape-stroke"
+            },
+            {"commands": [["M", 23.0, 0.0], ["L", 23.0, 65.0]], "stroke": "shape-stroke"},
+            {
+              "commands": [["M", 70.0, 0.0], ["L", 90.0, 0.0], ["L", 90.0, 65.0], ["L", 70.0, 65.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "lane", "font_family": "Helvetica", "bold": true}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [0.0, 2.0, 0.0, 69.0],
+            "word_wrap": false,
+            "vertical": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s11",
+          "x": 740.0,
+          "y": 150.0,
+          "w": 90.0,
+          "h": 65.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 90.0, 0.0], ["L", 90.0, 65.0], ["L", 0.0, 65.0], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [["M", 0.0, 50.0], ["L", 0.0, 65.0], ["L", 90.0, 65.0], ["L", 90.0, 50.0], ["Z"]],
+              "fill": "shape-stroke",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [
+                ["M", 0.0, 26.0],
+                ["L", 0.0, 0.0],
+                ["L", 90.0, 0.0],
+                ["L", 90.0, 26.0],
+                ["C", 60.0, 39.0, 30.0, 39.0, 0.0, 26.0],
+                ["Z"]
+              ],
+              "fill": "glass"
+            }
+          ],
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "glass", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 17.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s12",
+          "x": 40.0,
+          "y": 260.0,
+          "w": 90.0,
+          "h": 65.0,
+          "preset": "ellipse",
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 32.5],
+                ["C", 0.0, 14.550746, 20.147186, 0.0, 45.0, 0.0],
+                ["C", 69.852814, 0.0, 90.0, 14.550746, 90.0, 32.5],
+                ["C", 90.0, 50.449254, 69.852814, 65.0, 45.0, 65.0],
+                ["C", 20.147186, 65.0, 0.0, 50.449254, 0.0, 32.5],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [
+                ["M", 35.0, 32.5],
+                ["C", 35.0, 26.977153, 39.477153, 22.5, 45.0, 22.5],
+                ["C", 50.522847, 22.5, 55.0, 26.977153, 55.0, 32.5],
+                ["C", 55.0, 38.022847, 50.522847, 42.5, 45.0, 42.5],
+                ["C", 39.477153, 42.5, 35.0, 38.022847, 35.0, 32.5],
+                ["Z"]
+              ],
+              "fill": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"}
+        },
+        {
+          "type": "shape",
+          "id": "s13",
+          "x": 180.0,
+          "y": 260.0,
+          "w": 90.0,
+          "h": 65.0,
+          "preset": "ellipse",
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 32.5],
+                ["C", 0.0, 14.550746, 20.147186, 0.0, 45.0, 0.0],
+                ["C", 69.852814, 0.0, 90.0, 14.550746, 90.0, 32.5],
+                ["C", 90.0, 50.449254, 69.852814, 65.0, 45.0, 65.0],
+                ["C", 20.147186, 65.0, 0.0, 50.449254, 0.0, 32.5],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [
+                ["M", 30.0, 32.5],
+                ["C", 30.0, 24.215729, 36.715729, 17.5, 45.0, 17.5],
+                ["C", 53.284271, 17.5, 60.0, 24.215729, 60.0, 32.5],
+                ["C", 60.0, 40.784271, 53.284271, 47.5, 45.0, 47.5],
+                ["C", 36.715729, 47.5, 30.0, 40.784271, 30.0, 32.5],
+                ["Z"]
+              ],
+              "fill": "FF0000",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"}
+        },
+        {
+          "type": "shape",
+          "id": "s14",
+          "x": 320.0,
+          "y": 260.0,
+          "w": 90.0,
+          "h": 65.0,
+          "transform": {"flip_h": true},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "mirrored", "font_family": "Helvetica"}]}],
+            "y": 65.0,
+            "w": 90.0,
+            "h": 65.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iNTAiPjxwYXRoIGQ9Ik0wIDBMMTAwIDEwTDAgNTB6IiBmaWxsPSJyZWQiLz48L3N2Zz4=",
+            "w": 90.0,
+            "h": 65.0,
+            "stretch": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s15",
+          "x": 460.0,
+          "y": 260.0,
+          "w": 90.0,
+          "h": 65.0,
+          "transform": {"flip_h": true, "flip_v": true},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "both", "font_family": "Helvetica"}]}],
+            "y": 65.0,
+            "w": 90.0,
+            "h": 65.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iNTAiPjxwYXRoIGQ9Ik0wIDBMMTAwIDEwTDAgNTB6IiBmaWxsPSJyZWQiLz48L3N2Zz4=",
+            "w": 90.0,
+            "h": 65.0,
+            "stretch": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s16",
+          "x": 600.0,
+          "y": 260.0,
+          "w": 90.0,
+          "h": 65.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "padding", "font_family": "Helvetica"}]}],
+            "x": 14.93852,
+            "y": 17.3,
+            "w": 60.12296,
+            "h": 30.4,
+            "inside": false,
+            "insets": [8.0, 8.0, 8.0, 8.0],
+            "word_wrap": false,
+            "fill": "FFF2CC"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s17",
+          "x": 740.0,
+          "y": 260.0,
+          "w": 90.0,
+          "h": 65.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "four", "font_family": "Helvetica"}], "align": "left"}],
+            "x": -2.0,
+            "y": 23.3,
+            "w": 39.88276,
+            "h": 24.4,
+            "inside": false,
+            "insets": [2.0, 4.0, 8.0, 14.0],
+            "word_wrap": false,
+            "fill": "FFF2CC",
+            "border": "D6B656"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s18",
+          "x": 40.0,
+          "y": 370.0,
+          "w": 90.0,
+          "h": 65.0,
+          "style": {"fill": "DAE8FC", "stroke_width": 0.0},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "no width", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s19",
+          "x": 180.0,
+          "y": 370.0,
+          "w": 90.0,
+          "h": 65.0,
+          "parts": [
+            {
+              "commands": [["M", 45.0, 0.0], ["L", 90.0, 32.5], ["L", 45.0, 65.0], ["L", 0.0, 32.5], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [["M", 45.0, 4.0], ["L", 86.0, 32.5], ["L", 45.0, 61.0], ["L", 4.0, 32.5], ["Z"]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "double", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [6.0, 4.0, 6.0, 4.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s20",
+          "x": 320.0,
+          "y": 370.0,
+          "w": 90.0,
+          "h": 65.0,
+          "parts": [
+            {
+              "commands": [
+                ["M", 36.893208, 5.854906],
+                ["C", 42.297736, 1.951635, 47.702264, 1.951635, 53.106792, 5.854906],
+                ["L", 81.893208, 26.645094],
+                ["C", 87.297736, 30.548365, 87.297736, 34.451635, 81.893208, 38.354906],
+                ["L", 53.106792, 59.145094],
+                ["C", 47.702264, 63.048365, 42.297736, 63.048365, 36.893208, 59.145094],
+                ["L", 8.106792, 38.354906],
+                ["C", 2.702264, 34.451635, 2.702264, 30.548365, 8.106792, 26.645094],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke",
+              "stroke_width": 2.0
+            },
+            {
+              "commands": [
+                ["M", 36.626208, 14.466225],
+                ["C", 42.208736, 10.822075, 47.791264, 10.822075, 53.373792, 14.466225],
+                ["L", 72.626208, 27.033775],
+                ["C", 78.208736, 30.677925, 78.208736, 34.322075, 72.626208, 37.966225],
+                ["L", 53.373792, 50.533775],
+                ["C", 47.791264, 54.177925, 42.208736, 54.177925, 36.626208, 50.533775],
+                ["L", 17.373792, 37.966225],
+                ["C", 11.791264, 34.322075, 11.791264, 30.677925, 17.373792, 27.033775],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke",
+              "stroke_width": 2.0
+            }
+          ],
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF", "stroke_width": 2.0},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "margin", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [11.0, 9.0, 11.0, 9.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s21",
+          "x": 460.0,
+          "y": 370.0,
+          "w": 90.0,
+          "h": 65.0,
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 12.0],
+                ["C", 0.0, 5.372583, 5.372583, 0.0, 12.0, 0.0],
+                ["L", 78.0, 0.0],
+                ["C", 84.627417, 0.0, 90.0, 5.372583, 90.0, 12.0],
+                ["L", 90.0, 53.0],
+                ["C", 90.0, 59.627417, 84.627417, 65.0, 78.0, 65.0],
+                ["L", 12.0, 65.0],
+                ["C", 5.372583, 65.0, 0.0, 59.627417, 0.0, 53.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [
+                ["M", 6.0, 12.0],
+                ["C", 6.0, 8.686292, 8.686292, 6.0, 12.0, 6.0],
+                ["L", 78.0, 6.0],
+                ["C", 81.313708, 6.0, 84.0, 8.686292, 84.0, 12.0],
+                ["L", 84.0, 53.0],
+                ["C", 84.0, 56.313708, 81.313708, 59.0, 78.0, 59.0],
+                ["L", 12.0, 59.0],
+                ["C", 8.686292, 59.0, 6.0, 56.313708, 6.0, 53.0],
+                ["Z"]
+              ],
+              "fill": "F8CECC"
+            }
+          ],
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "inside", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s22",
+          "x": 600.0,
+          "y": 370.0,
+          "w": 90.0,
+          "h": 65.0,
+          "parts": [
+            {
+              "commands": [
+                ["M", 0.0, 12.0],
+                ["L", 12.0, 0.0],
+                ["L", 90.0, 0.0],
+                ["L", 90.0, 0.0],
+                ["L", 90.0, 65.0],
+                ["L", 90.0, 65.0],
+                ["L", 0.0, 65.0],
+                ["L", 0.0, 65.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [
+                ["M", 5.0, 14.07],
+                ["L", 14.07, 5.0],
+                ["L", 85.0, 5.0],
+                ["L", 85.0, 5.0],
+                ["L", 85.0, 60.0],
+                ["L", 85.0, 60.0],
+                ["L", 5.0, 60.0],
+                ["L", 5.0, 60.0],
+                ["Z"]
+              ],
+              "fill": "F8CECC"
+            },
+            {
+              "commands": [
+                ["M", 5.0, 14.07],
+                ["L", 14.07, 5.0],
+                ["L", 85.0, 5.0],
+                ["L", 85.0, 5.0],
+                ["L", 85.0, 60.0],
+                ["L", 85.0, 60.0],
+                ["L", 5.0, 60.0],
+                ["L", 5.0, 60.0],
+                ["Z"]
+              ],
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "double", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "s23",
+          "x": 740.0,
+          "y": 370.0,
+          "w": 90.0,
+          "h": 65.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF", "sketch": true},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "comic", "font_family": "Helvetica"}]}],
+            "w": 90.0,
+            "h": 65.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "connector",
+          "id": "e0",
+          "points": [[40.0, 480.0], [200.0, 560.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "text",
+          "x": 119.60402,
+          "y": 519.80201,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "along the line", "font_family": "Helvetica", "font_size": 11.0}]}],
+            "x": -33.54114,
+            "y": -6.6,
+            "w": 67.08228,
+            "h": 13.2,
+            "inside": false,
+            "word_wrap": false,
+            "background": "FFFFFF"
+          },
+          "rotation": 26.565051
+        },
+        {
+          "type": "connector",
+          "id": "e1",
+          "points": [[380.0, 480.0], [240.0, 560.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "text",
+          "x": 309.672305,
+          "y": 520.187254,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "backwards", "font_family": "Helvetica", "font_size": 11.0}]}],
+            "x": -27.047345,
+            "y": -6.6,
+            "w": 54.09469,
+            "h": 13.2,
+            "inside": false,
+            "word_wrap": false,
+            "background": "FFFFFF"
+          },
+          "rotation": -29.744881
+        },
+        {
+          "type": "connector",
+          "id": "e2",
+          "points": [[420.0, 560.0], [440.0, 480.0], [600.0, 480.0]],
+          "curved": true,
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "text",
+          "x": 478.537887,
+          "y": 480.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "on a curve", "font_family": "Helvetica", "font_size": 11.0}]}],
+            "x": -26.436295,
+            "y": -6.6,
+            "w": 52.87259,
+            "h": 13.2,
+            "inside": false,
+            "word_wrap": false,
+            "background": "FFFFFF"
+          },
+          "rotation": 338.329552
+        },
+        {
+          "type": "connector",
+          "id": "e3",
+          "points": [[640.0, 500.0], [860.0, 500.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "text",
+          "x": 750.0,
+          "y": 500.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "padding", "font_family": "Helvetica", "font_size": 11.0}]}],
+            "x": -26.26469,
+            "y": -12.6,
+            "w": 52.52938,
+            "h": 25.2,
+            "inside": false,
+            "insets": [6.0, 6.0, 6.0, 6.0],
+            "word_wrap": false,
+            "fill": "FFF2CC"
+          }
+        },
+        {
+          "type": "text",
+          "x": 750.0,
+          "y": 479.6,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "3", "font_family": "Helvetica", "font_size": 12.0}]}],
+            "w": 13.73872,
+            "h": 20.4,
+            "inside": false,
+            "insets": [3.0, 3.0, 3.0, 3.0],
+            "word_wrap": false,
+            "fill": "FFFF00",
+            "border": "808080"
+          }
+        }
+      ]
+    }
+  ]
+}

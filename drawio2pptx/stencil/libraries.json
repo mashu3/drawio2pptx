@@ -1,7 +1,7 @@
 {
   "mxgraph.basic.rect": {
     "style": {
-      "size": 10, "indent": 2, "double": "rectOutline=double", "frame": "rectOutline=frame",
+      "size": 10, "indent": 2, "fill2": "fillColor2=?", "double": "rectOutline=double", "frame": "rectOutline=frame",
       "allr": "rectStyle=rounded", "alls": "rectStyle=snip", "alli": "rectStyle=invRound",
       "allf": "rectStyle=fold", "notop": "top=0", "noright": "right=0", "nobottom": "bottom=0", "noleft": "left=0",
       "tlr": "topLeftStyle=rounded", "tli": "topLeftStyle=invRound", "tlf": "topLeftStyle=fold",
@@ -54,6 +54,13 @@
       "if 1-noleft if nobottom M 0 h-bl else M bl h if blR A bl bl 0 1 0 h-bl else if blI A s s 0 0 0 h-bl else",
       "L 0 h-bl end end end L 0 tl S end",
       "else FS end",
+      "if fill2 save fillcolor fillColor2",
+      "M i i+tln if tlR A tln tln 0 1 i+tln i else if tlI A s+i s+i 0 0 i+tln i else L i+tln i end end L w-i-trn",
+      "i if trR A trn trn 0 1 w-i i+trn else if trI A s+i s+i 0 0 w-i i+trn else L w-i i+trn end end",
+      "L w-i h-i-brn if brR A brn brn 0 1 w-i-brn h-i else if brI A s+i s+i 0 0 w-i-brn h-i else L w-i-brn h-i",
+      "end end L i+bln h-i if blR A bln bln 0 1 i h-i-bln else if blI A s+i s+i 0 0 i h-i-bln else L i h-i-bln",
+      "end end Z",
+      "F restore end",
       "if double",
       "M i i+tln if tlR A tln tln 0 1 i+tln i else if tlI A s+i s+i 0 0 i+tln i else L i+tln i end end L w-i-trn",
       "i if trR A trn trn 0 1 w-i i+trn else if trI A s+i s+i 0 0 w-i i+trn else L w-i i+trn end end",

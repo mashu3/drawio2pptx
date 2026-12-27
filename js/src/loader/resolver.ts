@@ -52,6 +52,7 @@ function getAdjustments(preset: string, shapeType: string, style: StyleValues, w
 function fitsPreset(shapeType: string, style: StyleValues): boolean {
   if (!isDrawn(shapeType)) return true;
   if (["north", "south", "west"].includes(style.direction ?? "") && shapeType !== "rhombus") return false;
+  if (shapeType === "rhombus" && style.double === "1") return false;
   if (style.rounded === "1" && hasRoundCorners(shapeType)) return false;
   if (shapeType === "right_arrow" && ARROW_DETAILS.some((key) => styleNumber(style, key, 0))) return false;
   return style.lid !== "0";

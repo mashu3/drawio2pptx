@@ -2,6 +2,7 @@
 import { shapeSize, styleNumber, type StyleValues } from "../data/shapes";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
 import { create, Label, type Insets, type TextParagraph } from "../model/model";
+import { parseNumber } from "../numbers";
 import { longestWord, measureText, placeImages } from "./label_images";
 import { labelInsets } from "../stencil/basic";
 
@@ -71,6 +72,9 @@ function getUprightMargins(style: StyleValues, align: string, verticalAlign: Ver
  * The label of swimlanes and tables is in their header. shapes.json has the insets of other shapes.
  */
 function getTitleInsets(shapeType: string, style: StyleValues, w: number, h: number): Insets {
+  if (shapeType === "rectangle" || shapeType === "label") {
+    return [0, 0, Math.min(Math.max(styleNumber(style, "footerSize", 0), 0), h), 0];
+  }
   if (!["swimlane", "table", "tablerow"].includes(shapeType)) return labelInsets(shapeType, style, w, h);
   // Without a header, the label of a swimlane is on its edge, and the one of a table in the middle
   let header = shapeSize(shapeType, style, "startSize");
@@ -119,6 +123,24 @@ function detach(label: Label, align: string): void {
   label.insets = [0, 0, 0, 0];
   label.inside = false;
   [label.fill, label.background] = [label.background, null];
+}
+
+/** labelPadding, the space between a text and the edge of its background. One to four numbers, as in CSS. */
+function getPadding(style: StyleValues): Insets {
+  const texts = (style.labelPadding ?? "").split(/\s+/).filter(Boolean).slice(0, 4);
+  const [top = 0, right = top, bottom = top, left = right] = texts.map((text) => Math.max(parseNumber(text) ?? 0, 0));
+  return [top, left, bottom, right];
+}
+
+/** Make the background of a text that has a box of its own larger than the text, which stays at its place. */
+export function padLabel(label: Label, style: StyleValues): Label {
+  const insets = getPadding(style);
+  if (!insets.some(Boolean) || !(label.fill || label.background || label.border)) return label;
+  const [top, left, bottom, right] = insets;
+  return placeImages(create(Label, {
+    ...label, x: label.x - left, y: label.y - top, w: label.w + left + right, h: label.h + top + bottom, insets,
+    fill: label.fill || label.background, background: null,
+  }));
 }
 
 /**
@@ -236,8 +258,9 @@ export function fitLabel(label: Label, style: StyleValues): Label {
     const along = label.vertical_align === "top" ? "left" : label.vertical_align === "bottom" ? "right" : "center";
     for (const paragraph of label.paragraphs) if (paragraph.align === align) paragraph.align = along;
     label.vertical_align = align === "center" ? "middle" : align === starts ? "top" : "bottom";
-  } else if (label.border) {
+  } else if (label.border || (label.background && getPadding(style).some(Boolean))) {
     detach(label, align);
+    return padLabel(placeImages(label), style);
   } else if (label.paragraphs.some((paragraph) => paragraph.align !== align)) {
     narrow(label, align);
   }

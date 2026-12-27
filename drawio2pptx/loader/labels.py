@@ -8,6 +8,7 @@ from typing import List, Mapping, Optional, Tuple
 from ..data.shapes import shape_size, style_number
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..model.intermediate import Label, TextParagraph
+from ..numbers import parse_number
 from ..stencil.basic import label_insets
 from .label_images import longest_word, measure_text, place_images
 
@@ -82,6 +83,8 @@ def _get_title_insets(shape_type: str, style: Mapping[str, str], w: float, h: fl
             width = header
         else:
             height = header
+    elif shape_type in ("rectangle", "label"):
+        return (0.0, 0.0, min(max(style_number(style, "footerSize", 0.0), 0.0), h), 0.0)
     else:
         return label_insets(shape_type, style, w, h)
     return (0.0, 0.0, max(h - height, 0.0), max(w - width, 0.0))
@@ -123,6 +126,27 @@ def _detach(label: Label, align: str) -> None:
     label.w, label.h = max(label.w - left - right, 1.0), height
     label.insets, label.inside = (0.0, 0.0, 0.0, 0.0), False
     label.fill, label.background = label.background, None
+
+
+def _get_padding(style: Mapping[str, str]) -> Insets:
+    """labelPadding, the space between a text and the edge of its background. One to four numbers, as in CSS."""
+    values = [max(parse_number(text) or 0.0, 0.0) for text in style.get("labelPadding", "").split()[:4]] or [0.0]
+    top, right = values[0], values[1] if len(values) > 1 else values[0]
+    return (
+        top, values[3] if len(values) > 3 else right, values[2] if len(values) > 2 else top, right,
+    )
+
+
+def pad_label(label: Label, style: Mapping[str, str]) -> Label:
+    """Make the background of a text that has a box of its own larger than the text, which stays at its place."""
+    padding = _get_padding(style)
+    if not any(padding) or not (label.fill or label.background or label.border):
+        return label
+    top, left, bottom, right = padding
+    return place_images(replace(
+        label, x=label.x - left, y=label.y - top, w=label.w + left + right, h=label.h + top + bottom, insets=padding,
+        fill=label.fill or label.background, background=None,
+    ))
 
 
 def fit_table_cell(label: Label, x: float, y: float, w: float, h: float) -> Optional[Label]:
@@ -253,8 +277,9 @@ def fit_label(label: Label, style: Mapping[str, str]) -> Label:
         for paragraph in label.paragraphs:
             paragraph.align = along if paragraph.align == align else paragraph.align
         label.vertical_align = "middle" if align == "center" else "top" if align == starts else "bottom"
-    elif label.border:
+    elif label.border or label.background and any(_get_padding(style)):
         _detach(label, align)
+        return pad_label(place_images(label), style)
     elif any(paragraph.align != align for paragraph in label.paragraphs):
         _narrow(label, align)
     return place_images(label)

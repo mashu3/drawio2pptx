@@ -123,6 +123,15 @@ export function flattenPath(points: Point[], curved: boolean, bezier: boolean, c
   return result;
 }
 
+/** The direction of a path where it is closest to a position, in degrees, so that text along it stands upright. */
+export function slopeAt(points: Point[], position: Point): number {
+  const distances = points.slice(1).map((end, index) => distanceToSegment(position, points[index], end, true));
+  const index = distances.indexOf(Math.min(...distances));
+  const [[x1, y1], [x2, y2]] = points.slice(index, index + 2);
+  const angle = ((Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI + 360) % 360;
+  return angle > 90 && angle < 270 ? angle - 180 : angle;
+}
+
 /** Shorten a path at its start. Something of its last segment always remains. */
 export function cutStart(points: Point[], by: number): Point[] {
   const result = [...points];

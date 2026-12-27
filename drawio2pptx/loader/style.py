@@ -3,7 +3,7 @@ Reads the style of draw.io cells, such as "ellipse;fillColor=#FF0000;".
 """
 import re
 from functools import lru_cache
-from typing import Dict, List, Optional
+from typing import Dict, List, Mapping, Optional
 
 from lxml import etree as ET
 from lxml import html as lxml_html
@@ -58,6 +58,11 @@ def resolve_color_references(cells: List[ET._Element]) -> None:
             elif color is not None:
                 result.append(f"{key}={color}")
         cell.set("style", ";".join(result))
+
+
+def is_rough(style: Mapping[str, str]) -> bool:
+    """Whether a shape is sketched with a pencil, which hatches its fill. The other style only bends its lines."""
+    return style.get("sketch") == "1" and style.get("sketchStyle") != "comic"
 
 
 class StyleExtractor:
@@ -245,7 +250,7 @@ class StyleExtractor:
     def extract_fill_pattern(self, style_str: str, fill: Optional[str]) -> Optional[str]:
         """Return the hatching, which is the default of sketched shapes, or None for a plain fill."""
         name = self.extract_style_value(style_str, "fillStyle") or "auto"
-        sketched = self.extract_style_value(style_str, "sketch") == "1"
+        sketched = is_rough(self.extract_style_values(style_str))
         if not sketched and name == "hachure":
             return None  # draw.io only has it for sketched shapes
         if name == "auto":
@@ -256,6 +261,8 @@ class StyleExtractor:
         """How a shape or connector is painted."""
         style_str = cell.get("style", "")
         stroke_width = self.extract_style_float(style_str, "strokeWidth", 1.0)
+        # The outlines of shapes without a width are invisible in draw.io, but PowerPoint would draw a thin line
+        no_stroke = self.extract_no_stroke(cell) or stroke_width <= 0 and cell.get("vertex") == "1"
         dash = self.extract_dash(style_str)
         dash_pattern = self._extract_dash_pattern(style_str, stroke_width) if dash else []
         cap, join = self.extract_style_value(style_str, "linecap"), self.extract_style_value(style_str, "linejoin")
@@ -266,7 +273,7 @@ class StyleExtractor:
             gradient_color=self.extract_gradient_color(cell),
             gradient_direction=self.extract_gradient_direction(cell),
             fill_pattern=self.extract_fill_pattern(style_str, fill),
-            stroke=None if self.extract_no_stroke(cell) else self.extract_stroke_color(cell),
+            stroke=None if no_stroke else self.extract_stroke_color(cell),
             stroke_width=stroke_width,
             dash=None if dash_pattern is None else dash,
             dash_pattern=dash_pattern or [],

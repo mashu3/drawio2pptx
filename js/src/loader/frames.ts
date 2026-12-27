@@ -1,7 +1,8 @@
-/** Boxes that PowerPoint has no shape for: glossy ones, and swimlanes that lack a part of their frame. */
-import { cornerRadius, type StyleValues } from "../data/shapes";
+/** Boxes that PowerPoint has no shape for: glossy ones, those with a footer or a dot, and unusual swimlanes. */
+import { cornerRadius, styleNumber, type StyleValues } from "../data/shapes";
 import type { Point } from "../geom/polyline";
 import { create, GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, VectorPart, type Command } from "../model/model";
+import { parseColor } from "./color";
 
 /** A quadratic curve as a cubic one. */
 function quad(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number): Command {
@@ -49,21 +50,58 @@ function drawShine(preset: string | null, w: number, h: number, radius = 0): Vec
   return create(VectorPart, { commands, fill: GLASS_FILL });
 }
 
-/** The parts of a rectangle, rounded rectangle or ellipse with glass=1. */
-export function glossyParts(
-  preset: string | null, style: StyleValues, w: number, h: number, strokeWidth: number,
+/** The lowest part of a box with round corners. */
+function drawFooter(w: number, h: number, size: number, r: number): Command[] {
+  const [x, y] = [Math.min(w / 2, r), h - size];
+  if (r <= 0) return [["M", 0, y], ["L", 0, h], ["L", w, h], ["L", w, y], ["Z"]];
+  if (size >= r) {
+    return [
+      ["M", 0, y], ["L", 0, h - r], quad(0, h - r, 0, h, x, h), ["L", w - x, h], quad(w - x, h, w, h, w, h - r),
+      ["L", w, y], ["Z"],
+    ];
+  }
+  // It starts within the corners
+  const share = 1 - Math.sqrt(size / r);
+  const [start, bend] = [x * share * share, x * share];
+  return [
+    ["M", start, y], quad(start, y, bend, h, x, h), ["L", w - x, h], quad(w - x, h, w - bend, h, w - start, y), ["Z"],
+  ];
+}
+
+/**
+ * The parts of a rectangle, rounded rectangle or ellipse with glass=1, a footer or a dot in its center.
+ *
+ * The list is empty if it has nothing of that. Only boxes can have a footer.
+ */
+export function boxParts(
+  preset: string | null, style: StyleValues, w: number, h: number, strokeWidth: number, hasFill: boolean, isBox: boolean,
 ): VectorPart[] {
   const r = preset === "roundRect" ? cornerRadius(style, w, h) : 0;
-  const box = create(VectorPart, {
-    commands: drawOutline(preset, w, h, r), fill: SHAPE_FILL, stroke: SHAPE_STROKE, stroke_width: strokeWidth,
-  });
-  return [box, drawShine(preset, w, h, r)];
+  const parts: VectorPart[] = [];
+  const footer = isBox ? Math.min(styleNumber(style, "footerSize", 0), h) : 0;
+  if (footer > 0) {
+    const color = parseColor(style.footerColor) || SHAPE_STROKE;
+    const commands = drawFooter(w, h, footer, r);
+    parts.push(create(VectorPart, { commands, fill: color, stroke: color, stroke_width: strokeWidth }));
+  }
+  const radius = preset === "ellipse" ? Math.min(styleNumber(style, "centerRadius", 0), w / 2, h / 2) : 0;
+  if (radius > 0) {
+    const arcs = [180, 270, 0, 90].map((angle) => arc(w / 2, h / 2, radius, radius, angle, angle + 90));
+    parts.push(create(VectorPart, {
+      commands: [["M", w / 2 - radius, h / 2], ...arcs, ["Z"]], fill: parseColor(style.centerColor) || SHAPE_STROKE,
+      stroke: style.centerStroke === "1" ? SHAPE_STROKE : null, stroke_width: strokeWidth,
+    }));
+  }
+  if (style.glass === "1" && hasFill) parts.push(drawShine(preset, w, h, r));
+  const commands = drawOutline(preset, w, h, r);
+  const box = create(VectorPart, { commands, fill: SHAPE_FILL, stroke: SHAPE_STROKE, stroke_width: strokeWidth });
+  return parts.length ? [box, ...parts] : [];
 }
 
 /** Whether a swimlane has something that a rectangle with a colored header cannot show. */
 export function needsParts(style: StyleValues, hasFill: boolean): boolean {
   return style.swimlaneHead === "0" || style.swimlaneBody === "0" || style.isCollection === "1" ||
-    (style.separatorColor ?? "none") !== "none" || (style.glass === "1" && hasFill);
+    (style.separatorColor ?? "none") !== "none" || styleNumber(style, "footerSize", 0) > 0 || (style.glass === "1" && hasFill);
 }
 
 /** The parts of a swimlane without a header, of which the line at the top or all others can be hidden. */
@@ -93,6 +131,15 @@ export function swimlaneParts(
     draw([[0, header], [0, end], [width, end], [width, header]], { fill, stroke: border === "0" ? null : SHAPE_STROKE });
   const parts = [box(0, SHAPE_FILL, style.swimlaneHead), box(height, bodyFill, style.swimlaneBody)];
   if (style.swimlaneLine !== "0") parts.push(draw([[0, header], [width, header]], { stroke: SHAPE_STROKE }));
+  const footer = Math.min(styleNumber(style, "footerSize", 0), height - header);
+  if (footer > 0) {
+    const end = height - footer;
+    const part = draw([[0, end], [0, height], [width, height], [width, end]], {
+      fill: hasFill ? SHAPE_FILL : bodyFill, stroke: SHAPE_STROKE,
+    });
+    part.commands.push(["Z"]);
+    parts.push(part);
+  }
   if (separator) {
     const side = isUpright ? width : 0;
     parts.push(draw([[side, header], [side, height]], { stroke: separator, dashed: true }));

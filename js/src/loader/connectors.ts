@@ -4,7 +4,7 @@ import { lookup } from "../data/lookup";
 import { styleNumber, type StyleValues } from "../data/shapes";
 import { attribute, findChildren, findFirst } from "../dom";
 import { anchorPoint, perimeterPoint, turnedBounds, type Outline } from "../geom/perimeter";
-import { distance, labelPoint, type Point } from "../geom/polyline";
+import { distance, flattenPath, labelPoint, slopeAt, type Point } from "../geom/polyline";
 import { Rect } from "../geom/rect";
 import {
   elbowBends, End, isometricBends, loopBends, messageBends, orthogonalBends, relationBends, segmentBends, tidy,
@@ -16,8 +16,8 @@ import {
 import { parseNumber } from "../numbers";
 import { parseColor } from "./color";
 import { findCell, findCellsIn, getParentPosition, readPosition } from "./geometry";
-import { estimateSize, getLabelSide, getMargins, shrinkToText } from "./labels";
-import { CellStyle } from "./style";
+import { estimateSize, getLabelSide, getMargins, padLabel, shrinkToText } from "./labels";
+import { CellStyle, isRough } from "./style";
 import { formatLabel, placeHtml, readText } from "./text";
 import { widen } from "./wide_connectors";
 
@@ -276,7 +276,7 @@ function hatchArrows(connector: ConnectorElement, values: StyleValues): void {
   const { start_arrow, end_arrow, source_id, target_id, style } = connector;
   const name = values.fillStyle || "auto";
   const isKnown = name !== "hachure" && lookup(FILL_PATTERNS, name) !== undefined;
-  if (name === "solid" || (values.sketch !== "1" && !isKnown)) return;
+  if (name === "solid" || (!isRough(values) && !isKnown)) return;
   const width = style.stroke_width;
   for (const arrow of [start_arrow, end_arrow]) {
     if (!arrow?.filled || NEVER_HATCHED.test(arrow.type)) continue;
@@ -292,12 +292,14 @@ function readLabels(cell: Element, style: CellStyle, page: Element, connector: C
   const cells = connector.id === null || connector.id === "" ? [] : findCellsIn(connector.id, page)
     .filter((child) => attribute(child, "vertex") === "1" && isLabel(child));
   return [cell, ...cells]
-    .map((item) => buildLabelText(item, style.fontColor, getLabelArea(item, connector.points, origin)))
+    .map((item) => buildLabelText(item, style.fontColor, connector, origin))
     .filter((label) => label !== null);
 }
 
 /** The text of a cell. Without a size, the area is a point that the text is next to or around. */
-function buildLabelText(cell: Element, defaultColor: string | null, area: Rect): LabelElement | null {
+function buildLabelText(
+  cell: Element, defaultColor: string | null, connector: ConnectorElement, origin: Point,
+): LabelElement | null {
   const style = new CellStyle(cell);
   const { values } = style;
   const value = attribute(cell, "value");
@@ -306,7 +308,7 @@ function buildLabelText(cell: Element, defaultColor: string | null, area: Rect):
   if (!paragraphs.length) return null;
   const [align, verticalAlign] = [values.align, values.verticalAlign].map((name) => (name ?? "").toLowerCase());
   const [sideX, sideY] = getLabelSide(values, false);
-  const { x, y, w, h } = area;
+  const { x, y, w, h } = getLabelArea(cell, connector.points, origin);
   const label = create(Label, {
     paragraphs, x: sideX * w, y: sideY * h, w, h, inside: false, word_wrap: w > 0 && style.wordWrap,
     background: style.labelBackground, vertical: values.horizontal === "0",
@@ -317,10 +319,13 @@ function buildLabelText(cell: Element, defaultColor: string | null, area: Rect):
   let texts = placeHtml(formatted, value, style, color);
   if (!texts.length) {
     formatted.vertical = false;
-    texts = [shrinkToText(formatted, align, estimateSize(formatted.paragraphs))];
+    texts = [padLabel(shrinkToText(formatted, align, estimateSize(formatted.paragraphs)), values)];
   }
   // Labels turn around the center of their area. Only those that are cells of their own can be turned.
-  const rotation = attribute(cell, "vertex") === "1" ? styleNumber(values, "rotation", 0) : 0;
+  let rotation = attribute(cell, "vertex") === "1" ? styleNumber(values, "rotation", 0) : 0;
+  if (values.labelAutoRotate === "1") {
+    rotation = slopeAt(flattenPath(connector.points, connector.curved, connector.bezier, 0), [x + w / 2, y + h / 2]);
+  }
   const [centerX, centerY] = rotation ? [w / 2, h / 2] : [0, 0];
   const elements = texts.map((text) => create(TextElement, {
     x: x + centerX, y: y + centerY, rotation, label: create(Label, { ...text, x: text.x - centerX, y: text.y - centerY }),

@@ -553,9 +553,7 @@
           <a:srgbClr val="FFFFFF"/>
         </a:solidFill>
         <a:ln>
-          <a:solidFill>
-            <a:srgbClr val="000000"/>
-          </a:solidFill>
+          <a:noFill/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>

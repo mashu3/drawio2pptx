@@ -1,6 +1,11 @@
 {
   "triangle": {"draw": "P 0 0 w h/2 0 h FS"},
-  "rhombus": {"draw": "P w/2 0 w h/2 w/2 h 0 h/2 FS"},
+  "rhombus": {
+    "style": {"double": "double=1", "margin": 0},
+    "let": {"m": "if(double, 2*max(2, strokeWidth+1)+margin, 0)", "x": "w-m", "y": "h-m"},
+    "draw": "P w/2 0 w h/2 w/2 h 0 h/2 FS if double if (m<w/2)*(m<h/2) P w/2 m x h/2 w/2 y m h/2 FS end end",
+    "label": "m m m m"
+  },
   "box": {"draw": "RR 0 0 w h radius FS"},
   "doubleellipse": {
     "style": {"margin": "min(3+strokeWidth, w/5, h/5)"},

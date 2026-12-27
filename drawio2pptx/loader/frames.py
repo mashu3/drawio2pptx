@@ -1,10 +1,10 @@
 """
-Boxes that PowerPoint has no shape for: glossy ones, and swimlanes that lack a part of their frame.
+Boxes that PowerPoint has no shape for: glossy ones, those with a footer or a dot, and unusual swimlanes.
 """
 import math
-from typing import List, Mapping, Optional
+from typing import Callable, List, Mapping, Optional
 
-from ..data.shapes import corner_radius
+from ..data.shapes import corner_radius, style_number
 from ..model.intermediate import GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, VectorPart
 
 # Control points of a cubic curve that is the same as a quadratic one
@@ -55,19 +55,61 @@ def _shine(preset: str, w: float, h: float, r: float = 0.0) -> VectorPart:
     return VectorPart([("M", x, level), *top, _quad(w - x, level, w / 2, 0.7 * h, x, level), ("Z",)], fill=GLASS_FILL)
 
 
-def glossy_parts(preset: Optional[str], style: Mapping[str, str], w: float, h: float, stroke_width: float) -> List[VectorPart]:
-    """The parts of a rectangle, rounded rectangle or ellipse with glass=1."""
-    r = corner_radius(style, w, h) if preset == "roundRect" else 0.0
+def _footer(w: float, h: float, size: float, r: float) -> List[tuple]:
+    """The lowest part of a box with round corners."""
+    x, y = min(w / 2, r), h - size
+    if r <= 0:
+        return [("M", 0.0, y), ("L", 0.0, h), ("L", w, h), ("L", w, y), ("Z",)]
+    if size >= r:
+        return [
+            ("M", 0.0, y), ("L", 0.0, h - r), _quad(0.0, h - r, 0.0, h, x, h), ("L", w - x, h),
+            _quad(w - x, h, w, h, w, h - r), ("L", w, y), ("Z",),
+        ]
+    # It starts within the corners
+    share = 1 - math.sqrt(size / r)
+    start, bend = x * share * share, x * share
     return [
-        VectorPart(_outline(preset, w, h, r), SHAPE_FILL, SHAPE_STROKE, stroke_width), _shine(preset, w, h, r),
+        ("M", start, y), _quad(start, y, bend, h, x, h), ("L", w - x, h), _quad(w - x, h, w - bend, h, w - start, y),
+        ("Z",),
     ]
+
+
+def box_parts(
+    preset: str, style: Mapping[str, str], w: float, h: float, stroke_width: float, has_fill: bool,
+    parse_color: Callable[[Optional[str]], Optional[str]], is_box: bool,
+) -> List[VectorPart]:
+    """
+    The parts of a rectangle, rounded rectangle or ellipse with glass=1, a footer or a dot in its center.
+
+    The list is empty if it has nothing of that.
+
+    Args:
+        is_box: Whether it can have a footer
+    """
+    r = corner_radius(style, w, h) if preset == "roundRect" else 0.0
+    parts = []
+    footer = min(style_number(style, "footerSize", 0.0), h) if is_box else 0.0
+    if footer > 0:
+        color = parse_color(style.get("footerColor")) or SHAPE_STROKE
+        parts.append(VectorPart(_footer(w, h, footer, r), color, color, stroke_width))
+    radius = min(style_number(style, "centerRadius", 0.0), w / 2, h / 2) if preset == "ellipse" else 0.0
+    if radius > 0:
+        color = parse_color(style.get("centerColor")) or SHAPE_STROKE
+        arcs = [_arc(w / 2, h / 2, radius, radius, angle, angle + 90) for angle in (180, 270, 0, 90)]
+        parts.append(VectorPart(
+            [("M", w / 2 - radius, h / 2), *arcs, ("Z",)], color,
+            SHAPE_STROKE if style.get("centerStroke") == "1" else None, stroke_width,
+        ))
+    if style.get("glass") == "1" and has_fill:
+        parts.append(_shine(preset, w, h, r))
+    return [VectorPart(_outline(preset, w, h, r), SHAPE_FILL, SHAPE_STROKE, stroke_width), *parts] if parts else []
 
 
 def needs_parts(style: Mapping[str, str], has_fill: bool) -> bool:
     """Whether a swimlane has something that a rectangle with a colored header cannot show."""
     return (
         style.get("swimlaneHead") == "0" or style.get("swimlaneBody") == "0" or style.get("isCollection") == "1"
-        or style.get("separatorColor", "none") != "none" or (style.get("glass") == "1" and has_fill)
+        or style.get("separatorColor", "none") != "none" or style_number(style, "footerSize", 0.0) > 0 or (style.get("glass") == "1" and has_fill)
     )
 
 
@@ -112,6 +154,11 @@ def swimlane_parts(
     ]
     if style.get("swimlaneLine") != "0":
         parts.append(line((0.0, header), (width, header)))
+    footer = min(style_number(style, "footerSize", 0.0), height - header)
+    if footer > 0:
+        end = height - footer
+        box = path((0.0, end), (0.0, height), (width, height), (width, end))
+        parts.append(VectorPart([*box, ("Z",)], SHAPE_FILL if has_fill else body_fill, SHAPE_STROKE, stroke_width))
     if separator:
         side = width if upright else 0.0
         parts.append(line((side, header), (side, height), color=separator, dashed=True))

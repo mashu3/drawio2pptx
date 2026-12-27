@@ -15,6 +15,7 @@ from ..media.image_utils import normalize_image_path
 from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, Picture, ShapeElement
 from .bounds import fit_page
 from .connectors import ConnectorReader, is_label, sort_connectors
+from .decorations import decorate
 from .formulas import mark_formulas
 from .geometry import PageCells, extract_page_size, get_draw_order, repair_geometry
 from .groups import group_elements
@@ -129,7 +130,7 @@ class DrawIOLoader:
         for cell, (element, *_) in items:
             element.description = cell.get("tooltip")
         add_line_jumps(items, lines, cells)
-        return group_elements(items, cells)
+        return group_elements(decorate(items, self.style_extractor.extract_style_values, lines), cells)
 
     def extract_page(self, xml: ET.Element, background_xml: Optional[ET.Element] = None) -> Page:
         """Convert the <mxGraphModel> element of a page, and of the one that is drawn behind it."""

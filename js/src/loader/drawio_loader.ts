@@ -11,6 +11,7 @@ import { StencilLibrary } from "../stencil/library";
 import { fitPage } from "./bounds";
 import { parseColor } from "./color";
 import { isLabel, readConnector, sortConnectors } from "./connectors";
+import { decorate } from "./decorations";
 import { markFormulas } from "./formulas";
 import { extractPageSize, getDrawOrder, repairGeometry } from "./geometry";
 import { groupElements } from "./groups";
@@ -93,7 +94,7 @@ async function readElements(xml: Element, reader: ShapeReader, logger: Conversio
   items = convertTables(items, cells, outlines);
   for (const [cell, elements] of items) elements[0].description = attribute(cell, "tooltip") || null;
   addLineJumps(items, lines, cells);
-  return groupElements(items, cells);
+  return groupElements(decorate(items, lines), cells);
 }
 
 /** Make the ids of a page in the background different from those of the page in front of it. */

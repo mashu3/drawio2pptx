@@ -15,7 +15,7 @@ from ..model.intermediate import (
     Header, Label, Picture, ShapeElement, TextElement, TextParagraph, TextRun, Transform,
 )
 from .geometry import PageCells, get_absolute_position, parse_geometry
-from .frames import glossy_parts, headless_parts, needs_parts, swimlane_parts
+from .frames import box_parts, headless_parts, needs_parts, swimlane_parts
 from .label_images import place_images
 from .labels import build_label, fit_label
 from .resolver import ShapeResolver
@@ -88,6 +88,8 @@ class ShapeReader:
             )
         if is_image:
             shape.style.fill = shape.style.stroke = None
+            shape.transform.flip_h |= values.get("imageFlipH") == "1"
+            shape.transform.flip_v |= values.get("imageFlipV") == "1"
         else:
             parent = cells.find(cell.get("parent"))
             resolved = self.resolver.resolve(
@@ -105,12 +107,11 @@ class ShapeReader:
             shape.adjustments = [corner_radius(values, w, h) / min(w, h)]
         if shape.preset in ("rect", "roundRect", "ellipse") and not shape.parts:
             shape.style.line_cap = shape.style.line_join = None  # draw.io only uses them for other shapes
-
-        if (
-            values.get("glass") == "1" and shape_type not in ("swimlane", "table") and shape.preset in ("rect", "roundRect", "ellipse")
-            and shape.style.fill and not shape.parts
-        ):
-            shape.parts = glossy_parts(shape.preset, values, w, h, shape.style.stroke_width)
+            if shape_type not in ("swimlane", "table"):
+                shape.parts = box_parts(
+                    shape.preset, values, w, h, shape.style.stroke_width, bool(shape.style.fill),
+                    self.style_extractor.color_parser.parse, shape_type in ("rectangle", "label"),
+                )
         self._add_label(shape, cell, shape_type, values, is_image)
         if is_image:
             # Behind the image

@@ -47,7 +47,10 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Color, offset, blur and opacity of shadows (`shadowColor`, …) | ✅ | ✅ |  | [shadow](spec/cases/shadow) |
 | `glass` | ✅ | ✅ | Of rectangles, ellipses and swimlanes. Other shapes stay matte | [glass-and-patterns](spec/cases/glass-and-patterns) |
 | Hand-drawn look and hatchings (`sketch`, `comic`, `fillStyle`) | 🔶 | 🔶 | **Limit of PowerPoint**: it has a fixed set of hatchings, so the closest one on white is used. Lines are sketched outlines of PowerPoint, which older versions show as straight lines. Curved connectors and less common shapes keep their exact lines. Arrowheads are hollow or hatched as in draw.io. **On purpose**: those of connectors that are attached to a shape stay filled, because PowerPoint has no others that follow a shape that is moved | [sketched-lines](spec/cases/sketched-lines), [line-and-fill-styles](spec/cases/line-and-fill-styles) |
-| Double borders (`double`) | ✅ | ✅ |  | [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
+| Double borders (`double`) | ✅ | ✅ |  | [unusual-settings](spec/cases/unusual-settings), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
+| Copies behind a shape (`multiple`) | ✅ | ✅ | Connectors end at the shape itself, not at its copies | [unusual-settings](spec/cases/unusual-settings) |
+| Numbers beside shapes and connectors (`enumerate`) | ✅ | ✅ | As text boxes | [unusual-settings](spec/cases/unusual-settings) |
+| Footers of boxes and swimlanes (`footerSize`), dots in ellipses (`centerRadius`) | ✅ | ✅ | Swimlanes with a footer have sharp corners | [unusual-settings](spec/cases/unusual-settings) |
 | `linecap`, `linejoin` | ✅ | ✅ |  | [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 
 ## Position
@@ -126,6 +129,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Turned text (`horizontal=0`) | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
 | `textDirection` | ✅ | ✅ | **On purpose**: vertical text stays inside its shape where draw.io lets it stick out at the top, because it is easier to read and does not cover other shapes. **Limit of PowerPoint**: it sets the space around punctuation and brackets itself | [text-effects](spec/cases/text-effects), [text-position](spec/cases/text-position) |
 | Labels beside a shape (`labelPosition`, `verticalLabelPosition`) | ✅ | ✅ | They turn with the shape | [text-beside-shape](spec/cases/text-beside-shape), [text-beside-turned-shapes](spec/cases/text-beside-turned-shapes) |
+| Space around the background of labels (`labelPadding`), labels along a connector (`labelAutoRotate`) | ✅ | ✅ |  | [unusual-settings](spec/cases/unusual-settings) |
 | Labels of flipped shapes | ✅ | ✅ | In a text box of their own, so that they stay readable | [text-position](spec/cases/text-position), [text-beside-shape](spec/cases/text-beside-shape) |
 
 ## Images and links
@@ -136,7 +140,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Labels of images | ✅ | ✅ | **On purpose**: they are below the image even where draw.io puts them on top of it, because they would be hard to read there | [images](spec/cases/images) |
 | SVG images | ✅ | ✅ | Converted to PNG | [images](spec/cases/images) |
 | `imageAspect`, `opacity` and `rotation` of images | ✅ | ✅ |  | [images](spec/cases/images) |
-| `flipH`, `flipV`, `imageBorder` and `imageBackground` of images | ✅ | ✅ |  | [images](spec/cases/images) |
+| `flipH`, `flipV`, `imageFlipH`, `imageFlipV`, `imageBorder` and `imageBackground` of images | ✅ | ✅ |  | [images](spec/cases/images), [unusual-settings](spec/cases/unusual-settings) |
 | Icons in boxes (`imageAlign`, `imageWidth`, …) | ✅ | ✅ |  | [images](spec/cases/images), [icons-in-rotated-boxes](spec/cases/icons-in-rotated-boxes) |
 | Local image files | 🔶 | ❌ | **Limit of browsers**: pages cannot read files by their path. Python only reads those in the folder given with `--image-dir`. All others are left out with a warning. Their path is never sent to a server | [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
 | Links to web pages and mail addresses | ✅ | ✅ | On shapes and connectors, and in labels | [objects-and-links](spec/cases/objects-and-links) |

@@ -100,6 +100,13 @@ def flatten_path(points: Sequence[Point], curved: bool, bezier: bool, corner_rad
     return result
 
 
+def slope_at(points: Sequence[Point], position: Point) -> float:
+    """The direction of a path where it is closest to a position, in degrees, so that text along it stands upright."""
+    start, end = min(zip(points, points[1:]), key=lambda segment: distance_to_segment(position, *segment))
+    angle = math.degrees(math.atan2(end[1] - start[1], end[0] - start[0])) % 360
+    return angle - 180 if 90 < angle < 270 else angle
+
+
 def distance_to_segment(point: Point, start: Point, end: Point, clamp: bool = True) -> float:
     """The distance of a point from a segment or, if it is not clamped, from the whole line."""
     dx, dy = end[0] - start[0], end[1] - start[1]

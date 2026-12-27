@@ -61,6 +61,8 @@ def _fits_preset(shape_type: str, style: Mapping[str, str]) -> bool:
         return True
     if style.get("direction") in ("north", "south", "west") and shape_type != "rhombus":
         return False
+    if shape_type == "rhombus" and style.get("double") == "1":
+        return False
     if style.get("rounded") == "1" and has_round_corners(shape_type):
         return False
     if shape_type == "right_arrow" and any(style_number(style, key, 0.0) for key in _ARROW_DETAILS):

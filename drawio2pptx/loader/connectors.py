@@ -9,7 +9,7 @@ from lxml import etree as ET
 from ..data.lines import DEFAULT_ARROW_SIZE, FILL_PATTERNS, find_native_arrow
 from ..data.shapes import style_number
 from ..geom.perimeter import Outline, Rect, anchor_point, perimeter_point, turned_bounds
-from ..geom.polyline import label_point
+from ..geom.polyline import flatten_path, label_point, slope_at
 from ..geom.routing import (
     End, elbow_bends, isometric_bends, loop_bends, message_bends, orthogonal_bends, relation_bends, segment_bends, tidy,
     waypoint_bends,
@@ -17,8 +17,8 @@ from ..geom.routing import (
 from ..model.intermediate import Arrow, ConnectorElement, GroupElement, Label, TextElement
 from ..numbers import parse_number
 from .geometry import PageCells, get_parent_position
-from .labels import estimate_size, get_label_side, get_margins, shrink_to_text
-from .style import StyleExtractor
+from .labels import estimate_size, get_label_side, get_margins, pad_label, shrink_to_text
+from .style import StyleExtractor, is_rough
 from .text import TextReader
 
 Point = Tuple[float, float]
@@ -223,7 +223,7 @@ class ConnectorReader:
         Those that follow a shape together with their line stay as they are, because PowerPoint has no hatched ones.
         """
         name = values.get("fillStyle") or "auto"
-        sketched = values.get("sketch") == "1"
+        sketched = is_rough(values)
         if name == "solid" or not sketched and (name == "hachure" or name not in FILL_PATTERNS):
             return
         width = connector.style.stroke_width
@@ -344,12 +344,14 @@ class ConnectorReader:
             items += [
                 child for child in cells.find_children(connector.id) if child.get("vertex") == "1" and is_label(child)
             ]
-        labels = [self._build_label(item, color, _get_label_area(item, connector.points, origin)) for item in items]
+        labels = [self._build_label(item, color, connector, origin) for item in items]
         return [label for label in labels if label is not None]
 
-    def _build_label(self, cell: ET.Element, default_color: Optional[str], area: Rect) -> Optional[LabelElement]:
+    def _build_label(
+        self, cell: ET.Element, default_color: Optional[str], connector: ConnectorElement, origin: Point,
+    ) -> Optional[LabelElement]:
         """The text of a cell. Without a size, the area is a point that the text is next to or around."""
-        extractor = self.style_extractor
+        extractor, area = self.style_extractor, _get_label_area(cell, connector.points, origin)
         value, style_str = cell.get("value", ""), cell.get("style", "")
         color = extractor.extract_font_color(cell) or default_color
         paragraphs = self.text_reader.extract_text(value, color, style_str) if value.strip() else []
@@ -369,9 +371,12 @@ class ConnectorReader:
         texts = self.text_reader.place_html(label, cell, color)
         if not texts:
             label.vertical = False
-            texts = [shrink_to_text(label, align, estimate_size(label.paragraphs))]
+            texts = [pad_label(shrink_to_text(label, align, estimate_size(label.paragraphs)), values)]
         # Labels turn around the center of their area. Only those that are cells of their own can be turned.
         rotation = style_number(values, "rotation", 0.0) if cell.get("vertex") == "1" else 0.0
+        if values.get("labelAutoRotate") == "1":
+            path = flatten_path(connector.points, connector.curved, connector.bezier, 0.0)
+            rotation = slope_at(path, (area.x + area.w / 2, area.y + area.h / 2))
         if rotation:
             for text in texts:
                 text.x, text.y = text.x - area.w / 2, text.y - area.h / 2
