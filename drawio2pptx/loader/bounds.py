@@ -7,6 +7,7 @@ from typing import List, Optional, Tuple
 from ..config import DEFAULT_SLIDE_SIZE_PX, SLIDE_MARGIN_PX
 from ..geom.perimeter import rotate
 from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement, TableElement, TextElement
+from .labels import find_text
 from .text import estimate_text_size
 
 Bounds = Tuple[float, float, float, float]  # left, top, right, bottom
@@ -18,6 +19,19 @@ def _get_shape_bounds(shape: ShapeElement) -> Bounds:
         w, h = h, w
     x0, y0, x1, y1 = center_x - w / 2, center_y - h / 2, center_x + w / 2, center_y + h / 2
     label = shape.label
+
+    def include(x: float, y: float, width: float, height: float) -> Bounds:
+        """The bounds with a text of this size around a point. It turns with the shape."""
+        xs, ys = zip(*(
+            rotate(corner, shape.transform.rotation, (center_x, center_y))
+            for corner in ((x + i * width / 2, y + j * height / 2) for i in (-1, 1) for j in (-1, 1))
+        ))
+        return (min(x0, *xs), min(y0, *ys), max(x1, *xs), max(y1, *ys))
+
+    if label and label.inside and not label.word_wrap and not label.shrink:
+        # It can be longer than the shape
+        x, y, width, height = find_text(label)
+        return include(shape.x + x + width / 2, shape.y + y + height / 2, width, height)
     if label and not label.inside:
         # Include the label. It is next to the shape and can be larger than it.
         width, height = estimate_text_size(label.paragraphs)
@@ -32,11 +46,7 @@ def _get_shape_bounds(shape: ShapeElement) -> Bounds:
 
         label_x = center_x + place(shape.x + label.x + label.w / 2 - center_x, label.w, width)
         label_y = center_y + place(shape.y + label.y + label.h / 2 - center_y, label.h, height)
-        xs, ys = zip(*(
-            rotate((x, y), shape.transform.rotation, (center_x, center_y))
-            for x in (label_x - width / 2, label_x + width / 2) for y in (label_y - height / 2, label_y + height / 2)
-        ))
-        x0, y0, x1, y1 = min(x0, *xs), min(y0, *ys), max(x1, *xs), max(y1, *ys)
+        return include(label_x, label_y, width, height)
     return (x0, y0, x1, y1)
 
 

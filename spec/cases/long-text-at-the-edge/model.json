@@ -1,0 +1,92 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 1013.47972,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "a",
+          "x": 81.78784,
+          "y": 92.14232,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "A text that is longer than its shape", "font_family": "Helvetica"}]}],
+            "w": 60.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b",
+          "x": 301.78784,
+          "y": 42.14232,
+          "w": 60.0,
+          "h": 40.0,
+          "transform": {"rotation": 90.0},
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Turned text that is long", "font_family": "Helvetica"}]}],
+            "w": 60.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "c",
+          "x": 401.78784,
+          "y": 112.14232,
+          "w": 80.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Wrapped text stays within its shape", "font_family": "Helvetica"}]}],
+            "w": 80.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "d",
+          "x": 881.78784,
+          "y": 212.14232,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "A text that ends after the page", "font_family": "Helvetica"}]}],
+            "w": 60.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "e",
+          "x": 121.78784,
+          "y": 292.14232,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Aligned to the right side", "font_family": "Helvetica"}], "align": "right"}],
+            "w": 60.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 2.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    }
+  ]
+}

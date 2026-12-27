@@ -1,0 +1,25 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="a" value="A text that is longer than its shape" style="rounded=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-20" y="40" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b" value="Turned text that is long" style="rounded=0;html=1;rotation=90;" vertex="1" parent="1">
+          <mxGeometry x="200" y="-10" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c" value="Wrapped text stays within its shape" style="rounded=0;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="300" y="60" width="80" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="d" value="A text that ends after the page" style="rounded=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="160" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e" value="Aligned to the right side" style="rounded=0;html=1;align=right;" vertex="1" parent="1">
+          <mxGeometry x="20" y="240" width="60" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

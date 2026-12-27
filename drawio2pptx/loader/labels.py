@@ -238,8 +238,8 @@ def shrink_to_text(label: Label, align: str, size: Tuple[float, float]) -> Label
     ))
 
 
-def is_text_within(label: Label, x: float, y: float, w: float, h: float) -> bool:
-    """Whether an area of a shape has some of the text of its label. Measured with some reserve."""
+def find_text(label: Label) -> Tuple[float, float, float, float]:
+    """x, y, width and height of the text of a label, from the shape that it is in. Measured with some reserve."""
     top, left, bottom, right = label.insets
     space_x, space_y = label.w - left - right, label.h - top - bottom
     if label.direction.startswith("vertical"):
@@ -259,9 +259,15 @@ def is_text_within(label: Label, x: float, y: float, w: float, h: float) -> bool
         size, shares = (text_w, text_h * label.scale), (along, across)
         if label.vertical:
             size, shares = size[::-1], (across, 1.0 - along)  # Its lines start at the bottom
-    text_x = label.x + left + (space_x - size[0]) * shares[0]
-    text_y = label.y + top + (space_y - size[1]) * shares[1]
-    return text_x < x + w and x < text_x + size[0] and text_y < y + h and y < text_y + size[1]
+    return (
+        label.x + left + (space_x - size[0]) * shares[0], label.y + top + (space_y - size[1]) * shares[1], *size,
+    )
+
+
+def is_text_within(label: Label, x: float, y: float, w: float, h: float) -> bool:
+    """Whether an area of a shape has some of the text of its label."""
+    text_x, text_y, text_w, text_h = find_text(label)
+    return text_x < x + w and x < text_x + text_w and text_y < y + h and y < text_y + text_h
 
 
 def _keep_margins(label: Label) -> None:

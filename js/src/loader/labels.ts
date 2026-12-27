@@ -224,7 +224,7 @@ export function shrinkToText(label: Label, align: string, [textW, h]: [w: number
 }
 
 /** Whether an area of a shape has some of the text of its label. Measured with some reserve. */
-export function isTextWithin(label: Label, x: number, y: number, w: number, h: number): boolean {
+export function findText(label: Label): [x: number, y: number, w: number, h: number] {
   const { paragraphs, scale, vertical, word_wrap: canWrap, insets: [top, left, bottom, right] } = label;
   const [spaceX, spaceY] = [label.w - left - right, label.h - top - bottom];
   let [size, shares] = [[spaceX, spaceY], [0.5, 0.5]];
@@ -241,9 +241,15 @@ export function isTextWithin(label: Label, x: number, y: number, w: number, h: n
     // The lines of vertical text start at the bottom
     [size, shares] = vertical ? [[textH, textW], [across, 1 - along]] : [[textW, textH], [along, across]];
   }
-  const textX = label.x + left + (spaceX - size[0]) * shares[0];
-  const textY = label.y + top + (spaceY - size[1]) * shares[1];
-  return textX < x + w && x < textX + size[0] && textY < y + h && y < textY + size[1];
+  return [
+    label.x + left + (spaceX - size[0]) * shares[0], label.y + top + (spaceY - size[1]) * shares[1], size[0], size[1],
+  ];
+}
+
+/** Whether an area of a shape has some of the text of its label. */
+export function isTextWithin(label: Label, x: number, y: number, w: number, h: number): boolean {
+  const [textX, textY, textW, textH] = findText(label);
+  return textX < x + w && x < textX + textW && textY < y + h && y < textY + textH;
 }
 
 /** PowerPoint ignores the margins above the first line and below the last one, so add them to the insets. */
