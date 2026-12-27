@@ -6,7 +6,7 @@
  */
 import { charWidth } from "../fonts";
 import { measure } from "../formula/size";
-import { getDataUriSize, isBrokenDataUri } from "../media/image_utils";
+import { getDataUriSize } from "../media/image_utils";
 import { create, InlineImage, TextParagraph, TextRun, type Label } from "../model/model";
 
 /** The character that is as wide and high as an image, in a font that every computer has a counterpart for. */
@@ -36,7 +36,7 @@ export function readImage(
   if (!isKnown) {
     const size = getDataUriSize(source);
     isKnown = size !== null;
-    if (!size && isBrokenDataUri(source)) [width, height] = [width || BROKEN_SIZE, height || BROKEN_SIZE];
+    if (!size && /^data:/i.test(source)) [width, height] = [width || BROKEN_SIZE, height || BROKEN_SIZE];
     const [naturalWidth, naturalHeight] = size ?? [UNKNOWN_SIZE, UNKNOWN_SIZE];
     width ??= height === null ? naturalWidth : (height * naturalWidth) / naturalHeight;
     height ??= (width * naturalHeight) / naturalWidth;

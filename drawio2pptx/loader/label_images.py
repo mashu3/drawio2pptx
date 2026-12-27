@@ -10,7 +10,7 @@ from typing import Dict, List, Optional, Tuple
 
 from ..fonts import char_width
 from ..formula.size import measure
-from ..media.image_utils import get_data_uri_size, is_broken_data_uri
+from ..media.image_utils import get_data_uri_size
 from ..model.intermediate import InlineImage, Label, TextParagraph, TextRun
 
 # The character that is as wide and high as an image, in a font that every computer has a counterpart for
@@ -41,7 +41,7 @@ def read_image(
     if not is_known:
         size = get_data_uri_size(source)
         is_known = size is not None
-        if size is None and is_broken_data_uri(source):
+        if size is None and source.lower().startswith("data:"):
             width, height = width or _BROKEN_SIZE, height or _BROKEN_SIZE
         natural_width, natural_height = size or (_UNKNOWN_SIZE, _UNKNOWN_SIZE)
         if width is None:

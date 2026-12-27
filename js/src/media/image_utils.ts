@@ -3,15 +3,17 @@ import type { ConversionConfig } from "../config";
 import { round } from "../numbers";
 import { decodeBase64 } from "../stencil/library";
 
+type Size = [width: number, height: number];
+
 const MIN_SHORT_EDGE_PX = 100;
+/** As in browsers. */
+const DEFAULT_SVG_SIZE: Size = [300, 150];
 const PHOTO_QUALITY = 0.95;
 /** Of the setting in photos that tells how the camera was held. */
 const ORIENTATION_TAG = 0x0112;
 const PX_PER_UNIT: Record<string, number> = {
   "": 1, px: 1, pt: 96 / 72, pc: 16, in: 96, cm: 96 / 2.54, mm: 96 / 25.4,
 };
-
-type Size = [width: number, height: number];
 
 /** An image that PowerPoint can show. */
 export interface ImageFile {
@@ -20,8 +22,8 @@ export interface ImageFile {
   size: Size | null;
 }
 
-/** Return the size of an SVG image in px, or null if it has none. */
-function getSvgSize(root: Element): Size | null {
+/** Return the size of an SVG image in px. The default is for what it does not tell. */
+function getSvgSize(root: Element, fallback: Size = DEFAULT_SVG_SIZE): Size {
   const viewBox = (root.getAttribute("viewBox") ?? "").trim().split(/[\s,]+/).map(Number);
   const [, , boxWidth, boxHeight] = viewBox.length === 4 ? viewBox : [0, 0, 0, 0];
   const length = (name: string): number => {
@@ -33,7 +35,7 @@ function getSvgSize(root: Element): Size | null {
     if (!width && !height) [width, height] = [boxWidth, boxHeight];
     [width, height] = [width || (height * boxWidth) / boxHeight, height || (width * boxHeight) / boxWidth];
   }
-  return width > 0 && height > 0 ? [width, height] : null;
+  return [width || fallback[0], height || fallback[1]];
 }
 
 /**
@@ -45,9 +47,10 @@ function getSvgSize(root: Element): Size | null {
 async function svgToPng(svg: Uint8Array, area: Size, dpi: number): Promise<Uint8Array | null> {
   const root = parseSvg(svg);
   if (!root) return null;
-  const size = getSvgSize(root) ?? [100, 100];
+  const isSized = area[0] > 0 && area[1] > 0;
+  const size = getSvgSize(root, isSized ? area : undefined);
   if (!root.getAttribute("viewBox")) root.setAttribute("viewBox", `0 0 ${size[0]} ${size[1]}`);
-  const [areaW, areaH] = area[0] && area[1] ? area : size;
+  const [areaW, areaH] = isSized ? area : size;
   const scale = Math.max(dpi / 96, MIN_SHORT_EDGE_PX / Math.min(areaW, areaH));
   let [width, height] = [Math.max(round(areaW * scale), 1), Math.max(round(areaH * scale), 1)];
   // Rounded like in resvg, which the Python version uses
@@ -229,19 +232,7 @@ function readWebImageSize(content: Uint8Array): Size | null {
   return size[0] && size[1] ? size : null;
 }
 
-/** Whether an image in a data URI, whose size is not known, is broken. SVG images can be without a size. */
-export function isBrokenDataUri(uri: string): boolean {
-  if (!/^data:/i.test(uri)) return false;
-  try {
-    const content = readDataUri(uri);
-    if (!/^[^,]*svg/i.test(uri) && !isSvg(content)) return true;
-    return !parseSvg(content);
-  } catch {
-    return true; // broken images raise all kinds of errors
-  }
-}
-
-/** Return the size of an image in a data URI, or null if it is not known. */
+/** Return the size of an image in a data URI, or null if it is broken. */
 export function getDataUriSize(uri: string): Size | null {
   if (!uri.startsWith("data:")) return null;
   try {

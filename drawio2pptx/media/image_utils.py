@@ -23,6 +23,7 @@ from lxml import etree as ET
 from ..config import ConversionConfig, default_config
 
 _MIN_SHORT_EDGE_PX = 100
+_DEFAULT_SVG_SIZE = (300.0, 150.0)  # As in browsers
 _PX_PER_UNIT = {"": 1.0, "px": 1.0, "pt": 96 / 72, "pc": 16.0, "in": 96.0, "cm": 96 / 2.54, "mm": 96 / 25.4}
 # Of the setting in photos that tells how the camera was held
 _ORIENTATION_TAG = 0x0112
@@ -30,9 +31,12 @@ _PHOTO_QUALITY = 95
 _IMAGE_CACHE_STATS = {"hits": 0, "misses": 0, "writes": 0}
 
 
-def _get_svg_size(root: ET._Element) -> Optional[Tuple[float, float]]:
-    """Return the size of an SVG image in px, or None if it has none."""
-    view_box = [float(value) for value in re.split(r"[\s,]+", root.get("viewBox", "").strip()) if value]
+def _get_svg_size(root: ET._Element, default: Tuple[float, float] = _DEFAULT_SVG_SIZE) -> Tuple[float, float]:
+    """Return the size of an SVG image in px. The default is for what it does not tell."""
+    try:
+        view_box = [float(value) for value in re.split(r"[\s,]+", root.get("viewBox", "").strip()) if value]
+    except ValueError:
+        view_box = []
     box_width, box_height = view_box[2:] if len(view_box) == 4 else (0.0, 0.0)
 
     def length(name: str) -> float:
@@ -44,7 +48,7 @@ def _get_svg_size(root: ET._Element) -> Optional[Tuple[float, float]]:
         if not width and not height:
             width, height = box_width, box_height
         width, height = width or height * box_width / box_height, height or width * box_height / box_width
-    return (width, height) if width > 0 and height > 0 else None
+    return (width or default[0], height or default[1])
 
 
 def normalize_image_path(image_path: str) -> str:
@@ -93,14 +97,15 @@ def svg_to_png(
     try:
         root = ET.fromstring(svg, _svg_parser())
         _drop_file_references(root)
-        size = _get_svg_size(root) or (100.0, 100.0)
+        area = (width, height) if width and height else _DEFAULT_SVG_SIZE
+        size = _get_svg_size(root, area)
         # resvg-py rounds the size before it enlarges the image, which would cut off the edges of small ones
         if not root.get("viewBox"):
             root.set("viewBox", f"0 0 {size[0]} {size[1]}")
         root.set("width", str(size[0] * 100))
         root.set("height", str(size[1] * 100))
 
-        area = (width, height) if width and height else size
+        area = area if width and height else size
         scale = max(dpi / 96.0, _MIN_SHORT_EDGE_PX / min(area))
         return resvg_py.svg_to_bytes(
             svg_string=ET.tostring(root, encoding="unicode", with_tail=False),
@@ -182,21 +187,8 @@ def _get_web_image_size(content: bytes) -> Optional[Tuple[float, float]]:
     return size if all(size) else None
 
 
-def is_broken_data_uri(data_uri: str) -> bool:
-    """Whether an image in a data URI, whose size is not known, is broken. SVG images can be without a size."""
-    if not data_uri.lower().startswith("data:"):
-        return False
-    content = extract_data_uri_image(data_uri)
-    if not content or not is_svg_image(content, data_uri):
-        return True
-    try:
-        return ET.QName(ET.fromstring(content, _svg_parser())).localname != "svg"
-    except (ValueError, SyntaxError):
-        return True
-
-
 def get_data_uri_size(data_uri: str) -> Optional[Tuple[float, float]]:
-    """Return the size of an image in a data URI, or None if it is not known."""
+    """Return the size of an image in a data URI, or None if it is broken."""
     content = extract_data_uri_image(data_uri)
     if not content:
         return None
@@ -204,7 +196,8 @@ def get_data_uri_size(data_uri: str) -> Optional[Tuple[float, float]]:
         size = _get_web_image_size(content) or get_image_size(content)
         return size if size[0] and size[1] else None
     try:
-        return _get_svg_size(ET.fromstring(content, _svg_parser()))
+        root = ET.fromstring(content, _svg_parser())
+        return _get_svg_size(root) if ET.QName(root).localname == "svg" else None
     except (ValueError, SyntaxError):
         return None
 
