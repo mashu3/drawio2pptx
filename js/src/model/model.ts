@@ -120,6 +120,8 @@ export class Picture {
   h = 0;
   stretch = false; // Fill the area, instead of fitting into it with the same aspect ratio
   opacity = 1;
+  crop: Insets = [0, 0, 0, 0]; // Hidden at the left, top, right and bottom (0 to 1)
+  clip: Command[] = []; // Outline of the visible part, as in VectorPart. A box if empty
 }
 
 /** An image in a text. The position counts from the top left of the box of its label. */

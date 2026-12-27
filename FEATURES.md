@@ -34,7 +34,6 @@ The most important differences. The tables below have the details.
 
 **Not supported yet**
 
-- Images: cropping
 - Text: along a curve, and lines that follow the outline of their shape
 - Rarely used settings, which are in the tables below
 
@@ -176,7 +175,7 @@ The most important differences. The tables below have the details.
 | SVG images | ✅ | ✅ | Converted to PNG | [images](spec/cases/images) |
 | `imageAspect`, `opacity` and `rotation` of images | ✅ | ✅ |  | [images](spec/cases/images) |
 | `flipH`, `flipV`, `imageFlipH`, `imageFlipV`, `imageBorder` and `imageBackground` of images | ✅ | ✅ |  | [images](spec/cases/images), [unusual-settings](spec/cases/unusual-settings) |
-| Cropped images (`clipPath`) | ❌ | ❌ | The whole image is shown |  |
+| Cropped images (`clipPath`), and round corners of images (`rounded`) | ✅ | ✅ | Cropped in PowerPoint too, so that you can change what is visible | [images-cropped](spec/cases/images-cropped) |
 | Icons in boxes (`imageAlign`, `imageVerticalAlign`, `imageWidth`, `imageHeight`) | ✅ | ✅ |  | [images](spec/cases/images), [icons-in-rotated-boxes](spec/cases/icons-in-rotated-boxes) |
 | Local image files | 🔶 | 🚫 | **Limit of browsers**: pages cannot read files by their path. Python only reads those in the folder given with `--image-dir`. All others are left out with a warning. Their path is never sent to a server | [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
 | Links to web pages and mail addresses | ✅ | ✅ | On shapes and connectors, and in labels | [objects-and-links](spec/cases/objects-and-links) |

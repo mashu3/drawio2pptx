@@ -11,7 +11,10 @@ from ..config import ConversionConfig
 from ..geom.units import EMU_PER_PX, px_to_emu
 from ..media.image_utils import prepare_image_for_pptx
 from ..model.intermediate import ShapeElement
+from .vector_shape import clip_to
 from .xml import a
+
+_MAX_CUT_SIZE = 4096  # Of images that are drawn for a slide, of which only a part is visible (px)
 
 
 def rotate_with(x: float, y: float, w: float, h: float, area_w: float, area_h: float, angle: float) -> Tuple[float, float]:
@@ -34,18 +37,28 @@ def add_image(shapes, shape: ShapeElement, config: ConversionConfig):
         x, y = rotate_with(x, y, picture.w, picture.h, shape.w, shape.h, shape.transform.rotation)
     left, top = px_to_emu(shape.x + x), px_to_emu(shape.y + y)
     width, height = px_to_emu(picture.w), px_to_emu(picture.h)
+    is_cut = any(picture.crop) or bool(picture.clip)
+    # The size of the whole image, of which the shape shows a part
+    crop_left, crop_top, crop_right, crop_bottom = picture.crop
+    full_width, full_height = width / (1 - crop_left - crop_right), height / (1 - crop_top - crop_bottom)
+    detail = min(1.0, _MAX_CUT_SIZE * EMU_PER_PX / max(full_width, full_height, 1)) if is_cut else 1.0
     embedded = picture.source.startswith("data:")
     content, image_width, image_height, _ = prepare_image_for_pptx(
         data_uri=picture.source if embedded else None,
         file_path=None if embedded else picture.source,
-        target_width_px=_whole_px(width),
-        target_height_px=_whole_px(height),
+        target_width_px=_whole_px(full_width * detail),
+        target_height_px=_whole_px(full_height * detail),
         config=config,
     )
     if not content:
         return None
 
-    if image_width and image_height and not picture.stretch:
+    margins = 0.0, 0.0
+    if is_cut:
+        if image_width and image_height and not picture.stretch:
+            scale = min(full_width / image_width, full_height / image_height)
+            margins = (full_width - image_width * scale) / 2, (full_height - image_height * scale) / 2
+    elif image_width and image_height and not picture.stretch:
         scale = min(width / image_width, height / image_height)
         fitted_width, fitted_height = round(image_width * scale), round(image_height * scale)
         left += (width - fitted_width) // 2
@@ -53,6 +66,17 @@ def add_image(shapes, shape: ShapeElement, config: ConversionConfig):
         width, height = fitted_width, fitted_height
 
     result = shapes.add_picture(io.BytesIO(content), left, top, width, height)
+    if is_cut:
+        # What is cut off, as shares of the image without its margins. It is negative where they are visible
+        cuts = [
+            round((share * full - margin) / (full - 2 * margin) * 100000)
+            for share, full, margin in zip(picture.crop, (full_width, full_height) * 2, margins * 2)
+        ]
+        if any(cuts):
+            source = ET.Element(a("srcRect"), {side: str(cut) for side, cut in zip("ltrb", cuts) if cut})
+            result._element.find(f".//{a('blip')}").addnext(source)
+        if picture.clip:
+            clip_to(result._element.spPr, picture.clip, picture.w, picture.h)
     if picture.opacity < 1:
         ET.SubElement(result._element.find(f".//{a('blip')}"), a("alphaModFix"), amt=str(round(picture.opacity * 100000)))
     result.line.fill.background()
@@ -64,5 +88,5 @@ def add_image(shapes, shape: ShapeElement, config: ConversionConfig):
     return result
 
 
-def _whole_px(emu: int) -> Optional[int]:
+def _whole_px(emu: float) -> Optional[int]:
     return int(emu / EMU_PER_PX) if emu else None

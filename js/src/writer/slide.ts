@@ -129,18 +129,24 @@ export class Slide {
     return ends;
   }
 
-  addPicture(name: string | null, frame: Frame, image: ImageFile, opacity: number, link: string | null = null): Drawn {
+  /** Add an image. The cuts are what is hidden at the left, top, right and bottom, in 1/1000 percent. */
+  addPicture(
+    name: string | null, frame: Frame, image: ImageFile, opacity: number, link: string | null = null,
+    cuts: number[] = [], outline: XmlNode | null = null,
+  ): Drawn {
     const [id, description] = this.describe("Picture", name, { descr: `image.${image.type}` });
     if (link) description.children.push(el("a:hlinkClick", { "r:id": this.relate({ link }) }));
     const alpha = opacity < 1 ? el("a:alphaModFix", { amt: round(opacity * 100000) }) : null;
+    const sides = cuts.map((cut, index): [string, number] => ["ltrb"[index], cut]).filter(([, cut]) => cut);
     this.target.push(el(
       "p:pic", {},
       el("p:nvPicPr", {}, description, el("p:cNvPicPr", {}, el("a:picLocks", { noChangeAspect: 1 })), el("p:nvPr")),
       el(
         "p:blipFill", {}, el("a:blip", { "r:embed": this.relate({ image }) }, alpha),
+        cuts.some(Boolean) ? el("a:srcRect", Object.fromEntries(sides)) : null,
         el("a:stretch", {}, el("a:fillRect")),
       ),
-      el("p:spPr", {}, frameNode(frame), presetNode("rect"), el("a:ln", {}, el("a:noFill"))),
+      el("p:spPr", {}, frameNode(frame), outline ?? presetNode("rect"), el("a:ln", {}, el("a:noFill"))),
     ));
     return { id, frame, preset: "rect" };
   }

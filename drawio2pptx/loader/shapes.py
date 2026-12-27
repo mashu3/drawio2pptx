@@ -14,6 +14,7 @@ from ..media.image_utils import normalize_image_path
 from ..model.intermediate import (
     Header, Label, Picture, ShapeElement, TextElement, TextParagraph, TextRun, Transform,
 )
+from .clipping import clip_picture
 from .geometry import PageCells, get_absolute_position, parse_geometry
 from .frames import box_parts, headless_parts, needs_parts, swimlane_parts
 from .label_images import place_images
@@ -82,6 +83,7 @@ class ShapeReader:
                 stretch=not is_image or values.get("imageAspect") == "0",
                 opacity=self.style_extractor.extract_opacity(cell.get("style", ""))["all"],
             )
+            clip_picture(shape.picture, values, is_image)
         if shape_type == "mxgraph.sap.icon" and values.get("SAPIcon"):
             shape.picture = Picture(
                 normalize_image_path(f"img/lib/sap/{values['SAPIcon']}.svg"), 0.2 * w, 0.2 * h, 0.6 * w, 0.6 * h

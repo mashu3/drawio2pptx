@@ -9,6 +9,7 @@ import {
   create, Header, Label, Picture, ShapeElement, TextElement, TextParagraph, TextRun, Transform,
   type Insets,
 } from "../model/model";
+import { clipPicture } from "./clipping";
 import { findCell, getAbsolutePosition, parseGeometry } from "./geometry";
 import { parseColor } from "./color";
 import { boxParts, headlessParts, needsParts, swimlaneParts } from "./frames";
@@ -78,6 +79,7 @@ export class ShapeReader {
         source: normalizeImagePath(image), ...(isImage ? { w, h } : placeIcon(values, w, h)),
         stretch: !isImage || values.imageAspect === "0", opacity: style.opacity.all,
       });
+      clipPicture(shape.picture, values, isImage);
     }
     if (shapeType === "mxgraph.sap.icon" && values.SAPIcon) {
       shape.picture = create(Picture, {

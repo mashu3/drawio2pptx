@@ -41,6 +41,13 @@ def _add_geometry(parent: ET._Element, paths: Sequence[Tuple[List[tuple], Dict[s
                 ET.SubElement(command, a("pt"), x=str(int(px_to_emu(x))), y=str(int(px_to_emu(y))))
 
 
+def clip_to(properties: ET._Element, commands: List[tuple], w: float, h: float) -> None:
+    """Give a picture another outline than a box."""
+    preset = properties.find(a("prstGeom"))
+    _add_geometry(properties, ((commands, {}),), w, h)
+    properties.replace(preset, properties[-1])
+
+
 def _box_commands(x0: float, y0: float, x1: float, y1: float, radii: Sequence[float]) -> List[tuple]:
     """A box with a radius for each corner, clockwise from the top left."""
     commands: List[tuple] = []

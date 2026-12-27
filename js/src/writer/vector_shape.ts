@@ -16,7 +16,7 @@ function resolveColor(color: string | null, style: Style): string | null {
   return color === SHAPE_STROKE ? style.stroke : color;
 }
 
-function commandNode([op, ...values]: Command): XmlNode {
+export function commandNode([op, ...values]: Command): XmlNode {
   if (op === "Z") return el("a:close");
   const points: XmlNode[] = [];
   for (let index = 0; index < values.length; index += 2) {

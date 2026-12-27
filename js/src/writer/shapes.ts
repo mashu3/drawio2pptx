@@ -14,8 +14,11 @@ import { presetNode, type Drawn, type Frame, type Slide } from "./slide";
 import { sketchLine } from "./sketch";
 import { emptyText, isWebLink, writeLabel } from "./text";
 import { textAreaInsets } from "./text_area";
-import { partlyFilledBox, writeVectorPart } from "./vector_shape";
+import { commandNode, geometryNode, partlyFilledBox, writeVectorPart } from "./vector_shape";
 import { el, fillNode, lineNode, shadowNode, shapeFillNode, type XmlNode } from "./xml";
+
+/** Of images that are drawn for a slide, of which only a part is visible (px). */
+const MAX_CUT_SIZE = 4096;
 
 function nameOf(kind: string, id: string | null, suffix = ""): string | null {
   return id ? `drawio2pptx:${kind}:${id}${suffix}` : null;
@@ -157,21 +160,38 @@ export class ShapeWriter {
   private async addPicture(
     slide: Slide, shape: ShapeElement, kind = "shape-image", suffix = "", link: string | null = null,
   ): Promise<Drawn | null> {
-    const { source, w, h, stretch, opacity } = shape.picture!;
+    const { source, w, h, stretch, opacity, crop, clip } = shape.picture!;
     const { rotation, flip_h: flipH, flip_v: flipV } = shape.transform;
     let x = flipH ? shape.w - shape.picture!.x - w : shape.picture!.x;
     let y = flipV ? shape.h - shape.picture!.y - h : shape.picture!.y;
     if (rotation) [x, y] = rotateWith([x, y], [w, h], [shape.w, shape.h], rotation);
     const frame = { ...frameOf(shape.x + x, shape.y + y, w, h), rotation, flipH, flipV };
-    const image = await this.images.load(source, [Math.trunc(frame.w / EMU_PER_PX), Math.trunc(frame.h / EMU_PER_PX)]);
+    const isCut = crop.some(Boolean) || clip.length > 0;
+    // The size of the whole image, of which the shape shows a part
+    const full = [frame.w / (1 - crop[0] - crop[2]), frame.h / (1 - crop[1] - crop[3])];
+    const detail = isCut ? Math.min(1, (MAX_CUT_SIZE * EMU_PER_PX) / Math.max(...full, 1)) : 1;
+    const [fullW, fullH] = full.map((length) => Math.trunc((length * detail) / EMU_PER_PX));
+    const image = await this.images.load(source, [fullW, fullH]);
     if (!image) {
       const name = source.startsWith("data:") ? `${source.slice(0, 40)}...` : source;
       this.logger.warn(`Image could not be loaded and was left out: ${name}`);
       return null;
     }
-    if (image.size?.[0] && image.size[1] && !stretch) {
-      const scale = Math.min(frame.w / image.size[0], frame.h / image.size[1]);
-      const [width, height] = image.size.map((length) => round(length * scale));
+    const isFitted = Boolean(image.size?.[0] && image.size[1]) && !stretch;
+    if (isCut) {
+      const scale = isFitted ? Math.min(full[0] / image.size![0], full[1] / image.size![1]) : 0;
+      const margins = full.map((length, index) => (isFitted ? (length - image.size![index] * scale) / 2 : 0));
+      // What is cut off, as shares of the image without its margins. It is negative where they are visible
+      const cuts = crop.map((share, index) => {
+        const [length, margin] = [full[index % 2], margins[index % 2]];
+        return round(((share * length - margin) / (length - 2 * margin)) * 100000);
+      });
+      const outline = clip.length ? geometryNode(clip.map(commandNode), frame.w, frame.h, true) : null;
+      return slide.addPicture(nameOf(kind, shape.id, suffix), frame, image, opacity, link, cuts, outline);
+    }
+    if (isFitted) {
+      const scale = Math.min(frame.w / image.size![0], frame.h / image.size![1]);
+      const [width, height] = image.size!.map((length) => round(length * scale));
       frame.x += Math.floor((frame.w - width) / 2);
       frame.y += Math.floor((frame.h - height) / 2);
       [frame.w, frame.h] = [width, height];
