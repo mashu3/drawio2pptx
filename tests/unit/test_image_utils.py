@@ -7,7 +7,7 @@ import pytest
 from PIL import Image
 
 from drawio2pptx.media.image_utils import (
-    extract_data_uri_image, is_svg_image, load_image_bytes, prepare_image_for_pptx, svg_to_png,
+    extract_data_uri_image, get_data_uri_size, is_svg_image, load_image_bytes, prepare_image_for_pptx, svg_to_png,
 )
 
 
@@ -199,3 +199,25 @@ def test_avif_with_a_general_brand_becomes_png():
     assert prepare_image_for_pptx(
         data_uri=f"data:image/avif;base64,{base64.b64encode(data).decode()}"
     )[0].startswith(b"\x89PNG")
+
+
+@pytest.mark.parametrize("kind, orientation, size, top_left", [
+    ("JPEG", 1, (30, 20), "red"), ("JPEG", 3, (30, 20), "blue"), ("JPEG", 6, (20, 30), "red"),
+    ("JPEG", 8, (20, 30), "blue"), ("MPO", 1, (30, 20), "red"),
+])
+def test_photos_are_upright(kind, orientation, size, top_left):
+    """PowerPoint ignores how the camera was held, and python-pptx does not know files with several images"""
+    photo = Image.new("RGB", (30, 20), "red")
+    photo.paste("blue", (15, 0, 30, 20))
+    exif = Image.Exif()
+    exif[0x0112] = orientation
+    more = {"save_all": True, "append_images": [Image.new("RGB", (3, 2))]} if kind == "MPO" else {"exif": exif}
+    source = io.BytesIO()
+    photo.save(source, kind, **more)
+    data_uri = f"data:image/jpeg;base64,{base64.b64encode(source.getvalue()).decode()}"
+    assert get_data_uri_size(data_uri) == size
+    content, width, height, _ = prepare_image_for_pptx(data_uri=data_uri)
+    result = Image.open(io.BytesIO(content))
+    assert (width, height) == size and result.format == "JPEG"
+    red, _, blue = result.getpixel((3, 3))
+    assert (red > blue) == (top_left == "red")

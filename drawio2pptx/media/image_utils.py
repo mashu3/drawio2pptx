@@ -23,6 +23,9 @@ from ..config import ConversionConfig, default_config
 
 _MIN_SHORT_EDGE_PX = 100
 _PX_PER_UNIT = {"": 1.0, "px": 1.0, "pt": 96 / 72, "pc": 16.0, "in": 96.0, "cm": 96 / 2.54, "mm": 96 / 25.4}
+# Of the setting in photos that tells how the camera was held
+_ORIENTATION_TAG = 0x0112
+_PHOTO_QUALITY = 95
 _IMAGE_CACHE_STATS = {"hits": 0, "misses": 0, "writes": 0}
 
 
@@ -166,6 +169,9 @@ def _get_web_image_size(content: bytes) -> Optional[Tuple[float, float]]:
         # The parts of an image that consists of several ones have a size too, but a smaller one
         starts = [match.end() + 4 for match in re.finditer(b"ispe", content[:10000])]
         size = max(((number(start, 4, "big"), number(start + 4, 4, "big")) for start in starts), default=size)
+        turn = content.find(b"irot", 0, 10000)
+        if turn >= 0 and number(turn + 4, 1) % 2:
+            size = size[::-1]
     return size if all(size) else None
 
 
@@ -314,27 +320,52 @@ def is_svg_image(image_bytes: bytes, data_uri: Optional[str] = None, file_path: 
     return False
 
 
+def _get_photo_orientation(image) -> int:
+    """How the camera was held, as in Exif: 1 is upright. Browsers only turn photos."""
+    return image.getexif().get(_ORIENTATION_TAG, 1) if image.format in ("JPEG", "MPO") else 1
+
+
 def get_image_size(image_bytes: bytes) -> Tuple[Optional[int], Optional[int]]:
     """
-    Get raster image dimensions (width, height) in pixels.
+    Get raster image dimensions (width, height) in pixels, as browsers show the image.
     """
     try:
         from PIL import Image
 
-        img = Image.open(io.BytesIO(image_bytes))
-        return int(img.width), int(img.height)
+        with Image.open(io.BytesIO(image_bytes)) as image:
+            size = int(image.width), int(image.height)
+            return size[::-1] if 5 <= _get_photo_orientation(image) <= 8 else size
     except Exception:
         return None, None
 
 
+def _straighten_photo(content: bytes) -> bytes:
+    """
+    Turn a photo as the camera was held, because PowerPoint ignores this.
+
+    It also drops everything but the first image of files with several ones, as many phones write them.
+    """
+    from PIL import Image, ImageOps
+
+    with Image.open(io.BytesIO(content)) as image:
+        if image.format != "MPO" and not 2 <= _get_photo_orientation(image) <= 8:
+            return content
+        result = io.BytesIO()
+        profile = image.info.get("icc_profile")
+        ImageOps.exif_transpose(image).save(result, "JPEG", quality=_PHOTO_QUALITY, icc_profile=profile)
+        return result.getvalue()
+
+
 def _web_image_to_png(content: bytes) -> Optional[bytes]:
     """Convert a WebP or AVIF image, which PowerPoint cannot show, to PNG. Returns None if it is broken."""
-    from PIL import Image
+    from PIL import Image, ImageOps
 
     try:
         with Image.open(io.BytesIO(content)) as image:
             has_alpha = "A" in image.getbands() or "transparency" in image.info
             result = io.BytesIO()
+            if image.format == "AVIF":
+                image = ImageOps.exif_transpose(image)
             image.convert("RGBA" if has_alpha else "RGB").save(result, "PNG")
         return result.getvalue()
     except Exception:  # Broken images raise all kinds of errors
@@ -354,7 +385,7 @@ def prepare_image_for_pptx(
 
     Steps:
       1) Load bytes from data URI / URL / local file.
-      2) Convert SVG -> PNG with high-resolution settings, and WebP and AVIF -> PNG.
+      2) Convert SVG -> PNG with high-resolution settings, WebP and AVIF -> PNG, and turn photos.
       3) Return final bytes and pixel dimensions.
     """
     config = config or default_config
@@ -392,6 +423,11 @@ def prepare_image_for_pptx(
     elif _get_web_image_size(image_bytes):
         image_bytes = _web_image_to_png(image_bytes)
         if not image_bytes:
+            return None, None, None, False
+    elif image_bytes.startswith(b"\xff\xd8\xff"):
+        try:
+            image_bytes = _straighten_photo(image_bytes)
+        except Exception:  # Broken images raise all kinds of errors
             return None, None, None, False
 
     if cache_key and image_bytes:

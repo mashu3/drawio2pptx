@@ -98,6 +98,14 @@ test("WebP and AVIF images become PNG", async () => {
   }
 });
 
+test("photos are upright", async () => {
+  const { files, warnings } = await convert(await readText("spec/cases/images-photos/input.drawio"));
+  assert.deepEqual(warnings, []);
+  const photos = [...files].filter(([path]) => path.startsWith("ppt/media/")).map(([, content]) => content);
+  const sizes = await Promise.all(photos.map(async (photo) => (await look(photo)).slice(0, 2).join("x")));
+  assert.deepEqual(new Set(sizes), new Set(["48x32", "32x48"]));
+});
+
 test("fonts can be replaced", async () => {
   const { files } = await convert(file(diagram(box("x"))), { fontReplacements: { Helvetica: "Arial" } });
   assert.match(files.get("ppt/slides/slide1.xml").toString(), /<a:latin typeface="Arial"\/>/);

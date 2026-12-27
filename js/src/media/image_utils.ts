@@ -4,6 +4,9 @@ import { round } from "../numbers";
 import { decodeBase64 } from "../stencil/library";
 
 const MIN_SHORT_EDGE_PX = 100;
+const PHOTO_QUALITY = 0.95;
+/** Of the setting in photos that tells how the camera was held. */
+const ORIENTATION_TAG = 0x0112;
 const PX_PER_UNIT: Record<string, number> = {
   "": 1, px: 1, pt: 96 / 72, pc: 16, in: 96, cm: 96 / 2.54, mm: 96 / 25.4,
 };
@@ -58,21 +61,29 @@ async function svgToPng(svg: Uint8Array, area: Size, dpi: number): Promise<Uint8
   const image = new Image(width, height);
   image.src = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(root))}`;
   await image.decode();
-  return drawAsPng(image, width, height);
+  return drawAs("image/png", image, width, height);
 }
 
-async function drawAsPng(image: CanvasImageSource, width: number, height: number): Promise<Uint8Array | null> {
+async function drawAs(
+  type: "image/png" | "image/jpeg", image: CanvasImageSource, width: number, height: number,
+): Promise<Uint8Array | null> {
   const canvas = document.createElement("canvas");
   [canvas.width, canvas.height] = [width, height];
   canvas.getContext("2d")!.drawImage(image, 0, 0, width, height);
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, PHOTO_QUALITY));
   return blob && new Uint8Array(await blob.arrayBuffer());
 }
 
 /** Convert a WebP or AVIF image, which PowerPoint cannot show, to PNG. */
 async function webImageToPng(content: Uint8Array): Promise<Uint8Array | null> {
   const image = await createImageBitmap(new Blob([content as BlobPart]));
-  return drawAsPng(image, image.width, image.height);
+  return drawAs("image/png", image, image.width, image.height);
+}
+
+/** Turn a photo as the camera was held, because PowerPoint ignores this. */
+async function straightenPhoto(content: Uint8Array): Promise<Uint8Array | null> {
+  const image = await createImageBitmap(new Blob([content as BlobPart], { type: "image/jpeg" }));
+  return drawAs("image/jpeg", image, image.width, image.height);
 }
 
 /** Read a data URI. draw.io leaves out ";base64", because ";" separates style entries. */
@@ -108,24 +119,39 @@ function identify(content: Uint8Array): ImageFile | null {
   if (start.startsWith("BM")) {
     return { content, type: "bmp", size: [view.getInt32(18, true), Math.abs(view.getInt32(22, true))] };
   }
-  if (start.startsWith("\xff\xd8\xff")) return { content, type: "jpg", size: readJpegSize(view) };
+  if (start.startsWith("\xff\xd8\xff")) return { content, type: "jpg", size: readJpeg(view).size };
   if (/^(II\*\0|MM\0\*)/.test(start)) return { content, type: "tiff", size: readTiffSize(view, start[0] === "I") };
   return null;
 }
 
-function readJpegSize(view: DataView): Size | null {
-  let position = 2;
+/** The size of a photo, as browsers show it, and how the camera was held: 1 is upright. */
+function readJpeg(view: DataView): { size: Size | null; orientation: number } {
+  let [position, orientation] = [2, 1];
   while (position + 9 < view.byteLength) {
     const marker = view.getUint8(position + 1);
     if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
-      return [view.getUint16(position + 7), view.getUint16(position + 5)];
+      const [height, width] = [view.getUint16(position + 5), view.getUint16(position + 7)];
+      return { size: orientation >= 5 ? [height, width] : [width, height], orientation };
     }
+    const isExif = marker === 0xe1 && view.getUint32(position + 4) === 0x45786966;
+    if (isExif) orientation = readOrientation(view, position + 10);
     position += marker === 0xff ? 1 : 2 + view.getUint16(position + 2);
   }
-  return null;
+  return { size: null, orientation };
 }
 
-function readTiffSize(view: DataView, littleEndian: boolean): Size | null {
+function readOrientation(view: DataView, start: number): number {
+  try {
+    const data = new DataView(view.buffer, view.byteOffset + start);
+    const value = readDirectory(data, data.getUint8(0) === 0x49).get(ORIENTATION_TAG) ?? 1;
+    return value >= 1 && value <= 8 ? value : 1;
+  } catch {
+    return 1; // broken settings do not break the photo
+  }
+}
+
+/** The numbers in the first directory of a TIFF file, by their tags. */
+function readDirectory(view: DataView, littleEndian: boolean): Map<number, number> {
   const directory = view.getUint32(4, littleEndian);
   const values = new Map<number, number>();
   for (let index = 0; index < view.getUint16(directory, littleEndian); index++) {
@@ -134,6 +160,11 @@ function readTiffSize(view: DataView, littleEndian: boolean): Size | null {
     const value = isShort ? view.getUint16(entry + 8, littleEndian) : view.getUint32(entry + 8, littleEndian);
     values.set(view.getUint16(entry, littleEndian), value);
   }
+  return values;
+}
+
+function readTiffSize(view: DataView, littleEndian: boolean): Size | null {
+  const values = readDirectory(view, littleEndian);
   const [width, height] = [values.get(256), values.get(257)];
   return width && height ? [width, height] : null;
 }
@@ -167,6 +198,8 @@ function readWebImageSize(content: Uint8Array): Size | null {
       const [width, height] = [view.getUint32(match.index + 8), view.getUint32(match.index + 12)];
       if (width > size[0] || (width === size[0] && height > size[1])) size = [width, height];
     }
+    const turn = start.indexOf("irot");
+    if (turn >= 0 && start.charCodeAt(turn + 4) % 2) size.reverse();
   }
   return size[0] && size[1] ? size : null;
 }
@@ -222,6 +255,11 @@ export class ImageLoader {
     let image: Uint8Array | null = content;
     if (isNamedSvg || isSvg(content)) image = await svgToPng(content, area, this.config.dpi);
     else if (readWebImageSize(content)) image = await webImageToPng(content);
-    return image && identify(image);
+    const file = image && identify(image);
+    if (file?.type !== "jpg") return file;
+    const { buffer, byteOffset, byteLength } = file.content;
+    if (readJpeg(new DataView(buffer, byteOffset, byteLength)).orientation === 1) return file;
+    const turned = await straightenPhoto(file.content);
+    return turned && identify(turned);
   }
 }
