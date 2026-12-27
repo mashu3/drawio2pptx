@@ -74,9 +74,12 @@ class _Shape:
 
     def _read_style(self, key: str, default: Any) -> float:
         # "left": "tabPosition=left" asks whether the style has this value. "|" separates several values
-        question = re.fullmatch(r"(\w+)=([\w| ]+)", str(default))
-        if question:
-            return float(self.style.get(question[1]) in question[2].split("|"))
+        question = re.fullmatch(r"(\w+)([=~])([\w| ]+)", str(default))
+        if question and question[2] == "=":
+            return float(self.style.get(question[1]) in question[3].split("|"))
+        if question:  # "right": "dirs~right|x" asks whether it is in a list
+            words = re.split(r"[,|\s]+", self.style.get(question[1], "").lower())
+            return float(any(word in words for word in question[3].split("|")))
         if str(default).endswith("=?"):  # Whether the style has any value but "none"
             return float(self.style.get(default[:-2], "none") not in ("", "none"))
         # "y": "tabHeight|15" gives a value another name and default
@@ -294,8 +297,32 @@ def _draw_pattern_rect(style: Mapping[str, str], w: float, h: float) -> str:
     return f"{drawing}<path>{border}</path><stroke/>"
 
 
+def _draw_zigzag(style: Mapping[str, str], w: float, h: float) -> str:
+    """A line that goes up and down, in waves if it is rounded."""
+    rounded = style.get("rounded") == "1"
+    top = style_number(style, "strokeWidth", 1.0) / (2 if rounded else 1)
+    size = max(style_number(style, "size", 10.0), 5.0)
+    turns = min(max(math.floor(w / size + 0.5) - 1, 1), _MAX_LINES)
+    step = w / (turns + 1)
+    points = [(0.0, h / 2)]
+    points += [(step * (index + 0.5), h - top if index % 2 else top) for index in range(turns + 1)] + [(w, h / 2)]
+    path = _POINT_TAGS["M"].format(*points[0])
+    for index, ((x1, y1), (x2, y2)) in enumerate(zip(points, points[1:])):
+        if not rounded:
+            path += _POINT_TAGS["L"].format(x2, y2)
+            continue
+        dx, dy = (x2 - x1) * 0.4, (y2 - y1) * 0.4
+        # It only slants where it starts and ends
+        path += _POINT_TAGS["C"].format(
+            x1 + dx, y1 + (0 if index else dy), x2 - dx, y2 - (0 if index < turns + 1 else dy), x2, y2,
+        )
+    return f'<rect x="0" y="0" w="{w}" h="{h}"/><fill/><path>{path}</path><stroke/>'
+
+
 # Shapes that depend on their style in too many ways for shapes.json
-_CODED = {"mxgraph.basic.polygon": _draw_polygon, "mxgraph.basic.patternfillrect": _draw_pattern_rect}
+_CODED = {
+    "mxgraph.basic.polygon": _draw_polygon, "mxgraph.basic.patternfillrect": _draw_pattern_rect, "zigzag": _draw_zigzag,
+}
 
 
 def is_drawn(name: str) -> bool:

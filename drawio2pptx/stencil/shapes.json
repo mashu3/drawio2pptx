@@ -483,6 +483,70 @@
     "label": "h*.1 w*.1 h*.1 w*.1"
   },
   "ishikawahead": {"draw": "M 0 0 L 0 h Q 2*w h/2 0 0 Z FS"},
+  "tie": {
+    "let": {"t": "min(strokeWidth, 100)"},
+    "draw": "M w/2 h/2-6 L w/2 h/2+6 S fillcolor stroke R w/2-t h/2+6 2*t 1.5*t F"
+  },
+  "seqcontrol": {
+    "let": {"s": "min(44, w, h)", "x": "(w-s)/2"},
+    "draw": "M x+s*3/8 s*.1375 L x+s*5/8 0 S E x s/8 s s*7/8 FS M x+s*3/8 s*.1375 L x+s*5/8 s/4 S"
+  },
+  "seqentity": {
+    "let": {"s": "min(44, w, h)", "x": "(w-s)/2"},
+    "draw": "E x 0 s s FS M x+s/8 s L x+s*7/8 s S"
+  },
+  "mermaidperson": {
+    "let": {"r": "min(max(.23*w, 16), 56)", "y": "min(h, 1.73*r)", "b": "max(0, min(.177*w, .45*(h-y)))"},
+    "draw": "RR 0 y w h-y b FS E w/2-r 0 2*r 2*r FS",
+    "label": "y 0 0 0"
+  },
+  "mermaidusecaseactor": {
+    "style": {"hollow": "actorType=hollow", "awesome": "actorType=awesome", "business": "business=1"},
+    "let": {
+      "a": "w/56", "b": "h/72", "x": "w/2", "y": "h/2", "c": "if(hollow, -23, if(awesome, -21, -24))",
+      "r": "if(hollow, 9, if(awesome, 13, 12))"
+    },
+    "draw": [
+      "if hollow E x-r*a y+(c-r)*b 2*r*a 2*r*b S",
+      "M x-22*a y-10*b L x+22*a y-10*b L x+22*a y L x+6*a y L x+22*a y+17*b L x+13*a y+28*b L x y+13*b",
+      "L x-13*a y+28*b L x-22*a y+17*b L x-6*a y L x-22*a y Z S",
+      "else E x-r*a y+(c-r)*b 2*r*a 2*r*b FS",
+      "if awesome M x-24*a y+25*b C x-24*a y+7*b x-14*a y-3*b x y-3*b C x+14*a y-3*b x+24*a y+7*b x+24*a y+25*b",
+      "C x+24*a y+28*b x+21*a y+30*b x+18*a y+30*b L x-18*a y+30*b",
+      "C x-21*a y+30*b x-24*a y+28*b x-24*a y+25*b Z FS",
+      "else M x y-12*b L x y+8*b M x-17*a y-5*b L x+17*a y-5*b",
+      "M x y+8*b L x-15*a y+28*b M x y+8*b L x+15*a y+28*b S end end",
+      "if business M x+.12*r*a y+(c+.993*r)*b L x+.92*r*a y+(c-.393*r)*b S end"
+    ]
+  },
+  "mermaidblockarrow": {
+    "style": {"r": "dirs~right|x", "l": "dirs~left|x", "u": "dirs~up|y", "d": "dirs~down|y", "nodePadding": 8},
+    "let": {"r": "if(l+u+d, r, 1)", "m": "h/2", "p": "nodePadding/2", "n": "r+l+u+d", "e": "w-m", "a": "h-p"},
+    "draw": [
+      "if n==4 M 0 h L m h L w/2 h+2*p L e h L w h L w h*2/3 L w+2*p h/2 L w h/3 L w 0 L e 0 L w/2 -2*p",
+      "L m 0 L 0 0 L 0 h/3 L -2*p h/2 L 0 h*2/3 end",
+      "if n==3 if d==0 M m h L e h L w h/2 L e 0 L m 0 L 0 h/2 end if u==0 M 0 h L m 0 L e 0 L w h end",
+      "if l==0 M 0 h L w h-m L w m L 0 0 end if r==0 M w h L 0 h-m L 0 m L w 0 end end",
+      "if n==2 if r+l==2 M m h L m a L e a L e h L w h/2 L e 0 L e p L m p L m 0 L 0 h/2 end",
+      "if u+d==2 M w/2 h L 0 a L m a L m p L 0 p L w/2 0 L w p L e p L e a L w a end",
+      "if r+u==2 M 0 h L w h-m L 0 0 end if r+d==2 M 0 h L w h L 0 0 end",
+      "if l+u==2 M w h L 0 h-m L w 0 end if l+d==2 M w h L 0 h L w 0 end end",
+      "if n==1 if r M m a L e a L e h L w h/2 L e 0 L e p L m p end if l M m h L m a L e a L e p L m p L m 0 L 0 h/2 end",
+      "if u M m a L m p L 0 p L w/2 0 L w p L e p L e a end if d M w/2 h L 0 a L m a L m p L e p L e a L w a end end Z FS"
+    ]
+  },
+  "tableline": "transparent",
+  "mermaidsankeylink": "transparent",
+  "link": "transparent",
+  "flexarrow": "transparent",
+  "wire": "transparent",
+  "pipe": "transparent",
+  "fillededge": "transparent",
+  "taperedarrow": "transparent",
+  "mxgraph.arrows2.wedgearrow": "transparent",
+  "mxgraph.arrows2.wedgearrowdashed": "transparent",
+  "mxgraph.arrows2.wedgearrowdashed2": "transparent",
+  "mxgraph.networks.comm_link_edge": "transparent",
   "mermaidodd": {"draw": "M 0 0 L h/4 h/2 L 0 h L w h L w 0 Z FS", "label": "0 h/4 0 0"},
 
   "right_arrow": "mxgraph.arrows2.arrow",

@@ -89,8 +89,12 @@ class Shape {
 
   private readStyle(key: string, fallback: string): number {
     // "left": "tabPosition=left" asks whether the style has this value. "|" separates several values
-    const question = /^(\w+)=([\w| ]+)$/.exec(fallback);
-    if (question) return Number(question[2].split("|").includes(this.style[question[1]] ?? ""));
+    const question = /^(\w+)([=~])([\w| ]+)$/.exec(fallback);
+    if (question?.[2] === "=") return Number(question[3].split("|").includes(this.style[question[1]] ?? ""));
+    if (question) { // "right": "dirs~right|x" asks whether it is in a list
+      const words = (this.style[question[1]] ?? "").toLowerCase().split(/[,|\s]+/);
+      return Number(question[3].split("|").some((word) => words.includes(word)));
+    }
     if (fallback.endsWith("=?")) { // Whether the style has any value but "none"
       return Number(!["", "none"].includes(this.style[fallback.slice(0, -2)] ?? ""));
     }
@@ -336,9 +340,31 @@ function drawPatternRect(style: StyleValues, w: number, h: number): string {
   return `${drawing}<path>${border}</path><stroke/>`;
 }
 
+/** A line that goes up and down, in waves if it is rounded. */
+function drawZigzag(style: StyleValues, w: number, h: number): string {
+  const isRounded = style.rounded === "1";
+  const top = styleNumber(style, "strokeWidth", 1) / (isRounded ? 2 : 1);
+  const size = Math.max(styleNumber(style, "size", 10), 5);
+  const turns = Math.min(Math.max(Math.floor(w / size + 0.5) - 1, 1), MAX_LINES);
+  const step = w / (turns + 1);
+  const points = [[0, h / 2]];
+  for (let index = 0; index <= turns; index++) points.push([step * (index + 0.5), index % 2 ? h - top : top]);
+  points.push([w, h / 2]);
+  let path = pointTag("M", points[0]);
+  for (const [index, [x2, y2]] of points.slice(1).entries()) {
+    const [x1, y1] = points[index];
+    const [dx, dy] = [(x2 - x1) * 0.4, (y2 - y1) * 0.4];
+    // It only slants where it starts and ends
+    path += isRounded
+      ? pointTag("C", [x1 + dx, y1 + (index ? 0 : dy), x2 - dx, y2 - (index < turns + 1 ? 0 : dy), x2, y2])
+      : pointTag("L", [x2, y2]);
+  }
+  return `<rect x="0" y="0" w="${w}" h="${h}"/><fill/><path>${path}</path><stroke/>`;
+}
+
 /** Shapes that depend on their style in too many ways for shapes.json. */
 const CODED: Record<string, (style: StyleValues, w: number, h: number) => string> = {
-  "mxgraph.basic.polygon": drawPolygon, "mxgraph.basic.patternfillrect": drawPatternRect,
+  "mxgraph.basic.polygon": drawPolygon, "mxgraph.basic.patternfillrect": drawPatternRect, zigzag: drawZigzag,
 };
 
 /** Whether this shape is known here. */

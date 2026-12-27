@@ -52,7 +52,7 @@ It writes a page with the pictures side by side, on which the differences are ma
 
 | Property | Content |
 | --- | --- |
-| `style` | Numbers from the style of the cell, with their default. `"left": "tabPosition=left"` is 1 if the style has that value (or one of several, separated by `\|`), and otherwise 0. `"framed": "tileColor=?"` is 1 if it has any value but `none`. `"y": "tabHeight\|15"` gives a value another name |
+| `style` | Numbers from the style of the cell, with their default. `"left": "tabPosition=left"` is 1 if the style has that value (or one of several, separated by `\|`), and otherwise 0. `"right": "dirs~right\|x"` is 1 if it has one of them in a list. `"framed": "tileColor=?"` is 1 if it has any value but `none`. `"y": "tabHeight\|15"` gives a value another name |
 | `let` | Values that are calculated in this order |
 | `draw` | The drawing. Its parts are separated by spaces |
 | `label` | What the label keeps free at the top, left, bottom and right |
