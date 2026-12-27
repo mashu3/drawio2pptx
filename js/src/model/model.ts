@@ -177,7 +177,7 @@ export class ShapeElement {
   y = 0;
   w = 0;
   h = 0;
-  preset = "rect"; // Name of a PowerPoint shape (DrawingML), or "line"
+  preset = "rect"; // Name of a PowerPoint shape (DrawingML), "line" or "upright-line"
   adjustments: number[] = []; // Adjustments of the preset, as fractions
   parts: VectorPart[] = [];
   texts: Label[] = []; // Texts that the parts contain, besides the label

@@ -194,7 +194,7 @@ class ShapeElement(BaseElement):
     y: float = 0.0
     w: float = 0.0
     h: float = 0.0
-    preset: str = "rect"  # Name of a PowerPoint shape (DrawingML), or "line"
+    preset: str = "rect"  # Name of a PowerPoint shape (DrawingML), "line" or "upright-line"
     adjustments: List[float] = field(default_factory=list)  # Adjustments of the preset, as fractions
     parts: List[VectorPart] = field(default_factory=list)
     texts: List[Label] = field(default_factory=list)  # Texts that the parts contain, besides the label

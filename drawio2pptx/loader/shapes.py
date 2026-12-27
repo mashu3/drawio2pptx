@@ -98,6 +98,8 @@ class ShapeReader:
             shape.preset, shape.adjustments, shape.parts = resolved.preset, resolved.adjustments, resolved.parts
             if resolved.empty:
                 shape.style.fill = shape.style.stroke = None
+        if shape.preset == "line" and values.get("direction") in ("north", "south"):
+            shape.preset = "upright-line"
         if shape.preset == "rect" and not shape.parts and values.get("rounded") == "1":
             shape.preset = "roundRect"
             shape.adjustments = [corner_radius(values, w, h) / min(w, h)]

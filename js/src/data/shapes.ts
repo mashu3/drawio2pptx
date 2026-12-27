@@ -90,7 +90,34 @@ export const NAMED_STYLES: Record<string, Record<string, string>> = {
   label: {"align": "left", "verticalAlign": "middle", "spacingLeft": "52", "fontStyle": "1", "imageWidth": "42", "imageHeight": "42", "rounded": "1"},
   edgeLabel: {"align": "left", "verticalAlign": "top", "fontSize": "11", "labelBackgroundColor": "default"},
   swimlane: { fontStyle: "1" },
+  group: { verticalAlign: "top" },
+  line: { strokeWidth: "4", verticalAlign: "top", spacingTop: "8", labelBackgroundColor: "default" },
+  arrow: { shape: "arrow", edgeStyle: "none" },
+  fancy: { shadow: "1", glass: "1" },
 };
+NAMED_STYLES.icon = {
+  ...NAMED_STYLES.label, align: "center", imageAlign: "center", verticalLabelPosition: "bottom",
+  verticalAlign: "top", spacing: "0", spacingLeft: "0", spacingTop: "6", fontStyle: "0",
+  imageWidth: "48", imageHeight: "48", labelBackgroundColor: "default",
+};
+NAMED_STYLES.roundImage = { ...NAMED_STYLES.image, perimeter: "ellipsePerimeter" };
+NAMED_STYLES.rhombusImage = { ...NAMED_STYLES.image, perimeter: "rhombusPerimeter" };
+// Each name of a color stands for a gradient, fill and line, and a glass effect and shadow unless it starts with "plain-"
+for (const [name, gradientColor, fillColor, strokeColor] of [
+  ["gray", "#B3B3B3", "#F5F5F5", "#666666"],
+  ["blue", "#7EA6E0", "#DAE8FC", "#6C8EBF"],
+  ["green", "#97D077", "#D5E8D4", "#82B366"],
+  ["turquoise", "#67AB9F", "#D5E8D4", "#6A9153"],
+  ["yellow", "#FFD966", "#FFF2CC", "#D6B656"],
+  ["orange", "#FFA500", "#FFCD28", "#D79B00"],
+  ["red", "#EA6B66", "#F8CECC", "#B85450"],
+  ["pink", "#B5739D", "#E6D0DE", "#996185"],
+  ["purple", "#8C6C9C", "#E1D5E7", "#9673A6"],
+] as const) {
+  const colors = { gradientColor, fillColor, strokeColor };
+  NAMED_STYLES[`plain-${name}`] = colors;
+  NAMED_STYLES[name] = { ...NAMED_STYLES.fancy, ...colors };
+}
 
 /** What the style of a connector has if it does not say something else. */
 export const EDGE_DEFAULTS: Record<string, string> = {"fontSize": "11", "labelBackgroundColor": "default"};

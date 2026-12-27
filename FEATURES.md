@@ -55,13 +55,15 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
 | `rotation`, `flipH`, `flipV` | ✅ | ✅ |  | [rotation-and-flip](spec/cases/rotation-and-flip) |
+| Names of styles (`text`, `icon`, `arrow`, `fancy`, `blue`, `plain-blue`, …) | ✅ | ✅ | Those that draw.io has by default | [style-names](spec/cases/style-names) |
 | `direction` | ✅ | ✅ | Shapes that point elsewhere are freeforms | [rotation-and-flip](spec/cases/rotation-and-flip), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions), [shapes-arrows](spec/cases/shapes-arrows) |
 
 ## Shapes
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| Rectangle, ellipse, rhombus, triangle, hexagon, parallelogram, trapezoid, cloud, line | ✅ | ✅ |  | [shapes-basic](spec/cases/shapes-basic), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
+| Rectangle, ellipse, rhombus, triangle, hexagon, parallelogram, trapezoid, cloud | ✅ | ✅ |  | [shapes-basic](spec/cases/shapes-basic), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
+| Lines (`line`) | ✅ | ✅ | With their direction and rotation. Their text is in a box of its own | [shapes-lines](spec/cases/shapes-lines) |
 | `rounded`, `arcSize`, `absoluteArcSize` | ✅ | ✅ | Rounded rectangles are shapes of PowerPoint. Other shapes become freeforms | [shapes-basic](spec/cases/shapes-basic), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
 | Step, cylinder, cube, note, folder, actor | ✅ | ✅ | With their sizes (`size`, `fixedSize`, `tabWidth`, …) | [shapes-basic](spec/cases/shapes-basic), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
 | Flowchart: process, predefined process, decision, data, document, tape, stored data, internal storage, manual input, extract, merge, off-page connector | ✅ | ✅ |  | [shapes-flowchart](spec/cases/shapes-flowchart) |

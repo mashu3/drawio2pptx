@@ -97,6 +97,9 @@ export class ShapeReader {
       isEmpty = empty;
     }
     if (isEmpty) shape.style.fill = shape.style.stroke = null;
+    if (shape.preset === "line" && (values.direction === "north" || values.direction === "south")) {
+      shape.preset = "upright-line";
+    }
     if (shape.preset === "rect" && !shape.parts.length && values.rounded === "1") {
       shape.preset = "roundRect";
       shape.adjustments = [cornerRadius(values, w, h) / Math.min(w, h)];

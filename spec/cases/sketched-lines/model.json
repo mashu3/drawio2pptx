@@ -377,7 +377,7 @@
           "w": 110.0,
           "h": 60.0,
           "preset": "line",
-          "style": {"fill": "FFFFFF", "stroke": "000000", "sketch": true}
+          "style": {"fill": "FFFFFF", "stroke": "000000", "stroke_width": 4.0, "sketch": true}
         },
         {
           "type": "shape",

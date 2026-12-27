@@ -106,7 +106,33 @@ NAMED_STYLES: Dict[str, Dict[str, str]] = {
     },
     "edgeLabel": {"align": "left", "verticalAlign": "top", "fontSize": "11", "labelBackgroundColor": "default"},
     "swimlane": {"fontStyle": "1"},
+    "group": {"verticalAlign": "top"},
+    "line": {"strokeWidth": "4", "verticalAlign": "top", "spacingTop": "8", "labelBackgroundColor": "default"},
+    "arrow": {"shape": "arrow", "edgeStyle": "none"},
+    "fancy": {"shadow": "1", "glass": "1"},
 }
+NAMED_STYLES["icon"] = {
+    **NAMED_STYLES["label"], "align": "center", "imageAlign": "center", "verticalLabelPosition": "bottom",
+    "verticalAlign": "top", "spacing": "0", "spacingLeft": "0", "spacingTop": "6", "fontStyle": "0",
+    "imageWidth": "48", "imageHeight": "48", "labelBackgroundColor": "default",
+}
+NAMED_STYLES["roundImage"] = {**NAMED_STYLES["image"], "perimeter": "ellipsePerimeter"}
+NAMED_STYLES["rhombusImage"] = {**NAMED_STYLES["image"], "perimeter": "rhombusPerimeter"}
+# Each name of a color stands for a gradient, fill and line, and a glass effect and shadow unless it starts with "plain-"
+for _name, _gradient, _fill, _stroke in (
+    ("gray", "#B3B3B3", "#F5F5F5", "#666666"),
+    ("blue", "#7EA6E0", "#DAE8FC", "#6C8EBF"),
+    ("green", "#97D077", "#D5E8D4", "#82B366"),
+    ("turquoise", "#67AB9F", "#D5E8D4", "#6A9153"),
+    ("yellow", "#FFD966", "#FFF2CC", "#D6B656"),
+    ("orange", "#FFA500", "#FFCD28", "#D79B00"),
+    ("red", "#EA6B66", "#F8CECC", "#B85450"),
+    ("pink", "#B5739D", "#E6D0DE", "#996185"),
+    ("purple", "#8C6C9C", "#E1D5E7", "#9673A6"),
+):
+    _colors = {"gradientColor": _gradient, "fillColor": _fill, "strokeColor": _stroke}
+    NAMED_STYLES[f"plain-{_name}"] = _colors
+    NAMED_STYLES[_name] = {**NAMED_STYLES["fancy"], **_colors}
 # What the style of a connector has if it does not say something else
 EDGE_DEFAULTS: Dict[str, str] = {"fontSize": "11", "labelBackgroundColor": "default"}
 

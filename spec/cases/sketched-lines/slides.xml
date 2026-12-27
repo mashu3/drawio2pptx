@@ -3517,10 +3517,11 @@
         <a:prstGeom prst="line">
           <a:avLst/>
         </a:prstGeom>
-        <a:ln w="9525">
+        <a:ln w="38100">
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
+          <a:miter lim="800000"/>
           <a:extLst>
             <a:ext uri="{C807C97D-BFC1-408E-A445-0C87EB9F89A2}">
               <ask:lineSketchStyleProps xmlns:ask="http://schemas.microsoft.com/office/drawing/2018/sketchyshapes" sd="148209001">

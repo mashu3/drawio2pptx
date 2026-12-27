@@ -8,6 +8,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.shapes.autoshape import AutoShapeType
 
 from ..config import ConversionConfig
+from ..geom.perimeter import rotate
 from ..geom.units import px_to_emu
 from ..logger import ConversionLogger
 from ..model.intermediate import BaseElement, Label, ShapeElement, Style, Transform
@@ -70,7 +71,7 @@ class ShapeWriter:
         """Add a shape to a slide. Returns what connectors should be attached to."""
         if shape.w <= 0 or shape.h <= 0:
             return None
-        if shape.preset == "line":
+        if shape.preset in ("line", "upright-line"):
             return self._add_line(shapes, shape)
 
         if shape.parts:
@@ -134,15 +135,20 @@ class ShapeWriter:
             if picture is not None and run.link and is_web_link(run.link) and not element.link:
                 picture.click_action.hyperlink.address = run.link
 
-    @staticmethod
-    def _add_line(shapes, shape: ShapeElement):
-        if shape.w >= shape.h:
-            y = shape.y + shape.h / 2
-            line = add_line(shapes, (shape.x, y), (shape.x + shape.w, y), shape.style)
-        else:
-            x = shape.x + shape.w / 2
-            line = add_line(shapes, (x, shape.y), (x, shape.y + shape.h), shape.style)
+    def _add_line(self, shapes, shape: ShapeElement):
+        """Add a line through the middle of an area. Lines cannot have text in PowerPoint, so it gets its own box."""
+        x, y = center = (shape.x + shape.w / 2, shape.y + shape.h / 2)
+        ends = ((shape.x, y), (shape.x + shape.w, y))
+        if shape.preset == "upright-line":
+            ends = ((x, shape.y), (x, shape.y + shape.h))
+        line = add_line(shapes, *(rotate(end, shape.transform.rotation, center) for end in ends), shape.style)
         _set_name(line, "line", shape.id)
+        label = shape.label
+        if label and label.inside:
+            self._add_part_text(shapes, shape, label, 0)
+        elif label:
+            _set_name(add_text_box(shapes, label, shape.x, shape.y, self.config), "shape-label", shape.id)
+            self.add_label_images(shapes, label, shape)
         return line
 
     def _add_preset(self, shapes, shape: ShapeElement):

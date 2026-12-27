@@ -1,6 +1,7 @@
 /** Adds shapes to slides. */
 import type { ConversionConfig } from "../config";
 import type { Point } from "../geom/polyline";
+import { rotate } from "../geom/perimeter";
 import { EMU_PER_PX, pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
 import { ImageLoader } from "../media/image_utils";
@@ -76,8 +77,15 @@ export class ShapeWriter {
   async add(slide: Slide, shape: ShapeElement): Promise<Drawn | null> {
     const { id, label, picture, transform } = shape;
     if (shape.w <= 0 || shape.h <= 0) return null;
-    if (shape.preset === "line") {
+    if (shape.preset === "line" || shape.preset === "upright-line") {
       addMiddleLine(slide, shape);
+      // Lines cannot have text in PowerPoint, so it gets its own box
+      if (label?.inside) {
+        await this.addPartText(slide, shape, label, 0);
+      } else if (label) {
+        addTextBox(slide, nameOf("shape-label", id), label, shape.x, shape.y, this.config);
+        await this.addLabelImages(slide, label, shape, 0, [shape.w, shape.h]);
+      }
       return null;
     }
 
@@ -169,8 +177,11 @@ export class ShapeWriter {
   }
 }
 
-function addMiddleLine(slide: Slide, { id, x, y, w, h, style }: ShapeElement): void {
-  const [start, end]: Point[] = w >= h ? [[x, y + h / 2], [x + w, y + h / 2]] : [[x + w / 2, y], [x + w / 2, y + h]];
+/** Add a line through the middle of an area. */
+function addMiddleLine(slide: Slide, { id, x, y, w, h, style, preset, transform }: ShapeElement): void {
+  const center: Point = [x + w / 2, y + h / 2];
+  const ends: Point[] = preset === "line" ? [[x, center[1]], [x + w, center[1]]] : [[center[0], y], [center[0], y + h]];
+  const [start, end] = ends.map((point) => rotate(point, transform.rotation, center));
   addLine(slide, nameOf("line", id), start, end, style);
 }
 
