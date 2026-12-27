@@ -35,8 +35,14 @@ def add_image(shapes, shape: ShapeElement, config: ConversionConfig):
     y = shape.h - picture.y - picture.h if flip_v else picture.y
     if shape.transform.rotation:
         x, y = rotate_with(x, y, picture.w, picture.h, shape.w, shape.h, shape.transform.rotation)
+    picture_width, picture_height = picture.w, picture.h
+    if picture.rotation % 180:
+        # It is turned around its center, together with how it is mirrored
+        picture_width, picture_height = picture.h, picture.w
+        x, y = x + (picture.w - picture.h) / 2, y + (picture.h - picture.w) / 2
+        flip_h, flip_v = flip_v, flip_h
     left, top = px_to_emu(shape.x + x), px_to_emu(shape.y + y)
-    width, height = px_to_emu(picture.w), px_to_emu(picture.h)
+    width, height = px_to_emu(picture_width), px_to_emu(picture_height)
     is_cut = any(picture.crop) or bool(picture.clip)
     # The size of the whole image, of which the shape shows a part
     crop_left, crop_top, crop_right, crop_bottom = picture.crop
@@ -76,15 +82,15 @@ def add_image(shapes, shape: ShapeElement, config: ConversionConfig):
             source = ET.Element(a("srcRect"), {side: str(cut) for side, cut in zip("ltrb", cuts) if cut})
             result._element.find(f".//{a('blip')}").addnext(source)
         if picture.clip:
-            clip_to(result._element.spPr, picture.clip, picture.w, picture.h)
+            clip_to(result._element.spPr, picture.clip, picture_width, picture_height)
     if picture.opacity < 1:
         ET.SubElement(result._element.find(f".//{a('blip')}"), a("alphaModFix"), amt=str(round(picture.opacity * 100000)))
     result.line.fill.background()
     for name, is_set in (("flipH", flip_h), ("flipV", flip_v)):
         if is_set:
             result._element.spPr.find(a("xfrm")).set(name, "1")
-    if shape.transform.rotation:
-        result.rotation = shape.transform.rotation
+    if shape.transform.rotation or picture.rotation:
+        result.rotation = shape.transform.rotation + picture.rotation
     if shape.style.shadow and not shape.style.fill:
         # The shadow of draw.io is the one of everything that a shape shows
         add_shadow(ET.SubElement(result._element.spPr, a("effectLst")), shape.style.shadow)

@@ -106,6 +106,7 @@
         "h": {"type": "number", "default": 0.0},
         "stretch": {"type": "boolean", "default": false},
         "opacity": {"type": "number", "default": 1.0},
+        "rotation": {"type": "integer", "default": 0},
         "crop": {
           "type": "array",
           "items": {"type": "number"},
@@ -204,6 +205,7 @@
         "h": {"type": "number", "default": 0.0},
         "stretch": {"type": "boolean", "default": false},
         "opacity": {"type": "number", "default": 1.0},
+        "rotation": {"type": "integer", "default": 0},
         "crop": {
           "type": "array",
           "items": {"type": "number"},

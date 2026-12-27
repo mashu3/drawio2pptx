@@ -16,7 +16,9 @@ from ..model.intermediate import (
 )
 from .clipping import clip_picture
 from .geometry import PageCells, get_absolute_position, parse_geometry
-from .frames import box_parts, headless_parts, needs_parts, swimlane_parts
+from .frames import (
+    DIRECTION_ANGLES, box_parts, headless_parts, needs_parts, swimlane_parts, turn_box, turned_size,
+)
 from .label_images import place_images
 from .labels import build_label, fit_label
 from .resolver import ShapeResolver
@@ -49,7 +51,7 @@ _TITLE_ICON = 16.0  # Size of the image in the title of a swimlane
 def _get_icon_area(
     shape_type: str, style: Mapping[str, str], w: float, h: float,
 ) -> Optional[Tuple[float, float, float, float]]:
-    """Where a shape shows its image. None if it shows none, like most shapes."""
+    """Where a shape shows its image, before it is turned by its direction. None if it shows none, like most shapes."""
     if shape_type == "image":
         return (0.0, 0.0, w, h)
     if shape_type in ("swimlane", "table"):
@@ -95,13 +97,17 @@ class ShapeReader:
         image = values.get("image")
         # Only shape=image is an image. Boxes and swimlanes keep their look and show a small icon
         is_image = bool(image) and shape_type == "image"
-        area = _get_icon_area(shape_type, values, w, h) if image else None
+        size = turned_size(values, w, h)
+        area = _get_icon_area(shape_type, values, *size) if image else None
         if area:
             shape.picture = Picture(
                 normalize_image_path(image), *area, stretch=not is_image or values.get("imageAspect") == "0",
                 opacity=self.style_extractor.extract_opacity(cell.get("style", ""))["fill"],
+                rotation=DIRECTION_ANGLES.get(values.get("direction", ""), 0),
             )
             clip_picture(shape.picture, values, is_image)
+            picture = shape.picture
+            picture.x, picture.y, picture.w, picture.h = turn_box(values, area, w, h)
         if shape_type == "mxgraph.sap.icon" and values.get("SAPIcon"):
             shape.picture = Picture(
                 normalize_image_path(f"img/lib/sap/{values['SAPIcon']}.svg"), 0.2 * w, 0.2 * h, 0.6 * w, 0.6 * h

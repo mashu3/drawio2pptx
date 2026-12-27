@@ -12,7 +12,9 @@ import {
 import { clipPicture } from "./clipping";
 import { findCell, getAbsolutePosition, parseGeometry } from "./geometry";
 import { parseColor } from "./color";
-import { boxParts, headlessParts, needsParts, swimlaneParts } from "./frames";
+import {
+  boxParts, directionAngle, headlessParts, needsParts, swimlaneParts, turnBox, turnedSize,
+} from "./frames";
 import { placeImages } from "./label_images";
 import { buildLabel, fitLabel } from "./labels";
 import type { ShapeResolver } from "./resolver";
@@ -44,7 +46,7 @@ function placeIcon(style: StyleValues, boxW: number, boxH: number): Area {
 /** Size of the image in the title of a swimlane. */
 const TITLE_ICON = 16;
 
-/** Where a shape shows its image. Null if it shows none, like most shapes. */
+/** Where a shape shows its image, before it is turned by its direction. Null if it shows none, like most shapes. */
 function getIconArea(shapeType: string, style: StyleValues, w: number, h: number): Area | null {
   if (shapeType === "image") return [0, 0, w, h];
   if (shapeType === "swimlane" || (shapeType === "table" && shapeSize(shapeType, style, "startSize") > 0)) {
@@ -91,13 +93,16 @@ export class ShapeReader {
     const { image } = values;
     // Only shape=image is an image. Boxes and swimlanes keep their look and show a small icon
     const isImage = Boolean(image) && shapeType === "image";
-    const area = image ? getIconArea(shapeType, values, w, h) : null;
+    const size = turnedSize(values, w, h);
+    const area = image ? getIconArea(shapeType, values, ...size) : null;
     if (area) {
-      shape.picture = create(Picture, {
+      const picture = create(Picture, {
         source: normalizeImagePath(image!), x: area[0], y: area[1], w: area[2], h: area[3],
-        stretch: !isImage || values.imageAspect === "0", opacity: style.opacity.fill,
+        stretch: !isImage || values.imageAspect === "0", opacity: style.opacity.fill, rotation: directionAngle(values),
       });
-      clipPicture(shape.picture, values, isImage);
+      clipPicture(picture, values, isImage);
+      [picture.x, picture.y, picture.w, picture.h] = turnBox(values, area, w, h);
+      shape.picture = picture;
     }
     if (shapeType === "mxgraph.sap.icon" && values.SAPIcon) {
       shape.picture = create(Picture, {

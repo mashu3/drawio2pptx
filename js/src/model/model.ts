@@ -120,7 +120,8 @@ export class Picture {
   h = 0;
   stretch = false; // Fill the area, instead of fitting into it with the same aspect ratio
   opacity = 1;
-  crop: Insets = [0, 0, 0, 0]; // Hidden at the left, top, right and bottom (0 to 1)
+  rotation = 0; // Quarter turns of the image within its area (degrees, clockwise)
+  crop: Insets = [0, 0, 0, 0]; // Hidden at the left, top, right and bottom (0 to 1), before it is turned
   clip: Command[] = []; // Outline of the visible part, as in VectorPart. A box if empty
 }
 

@@ -106,7 +106,7 @@ export class ShapeWriter {
 
     if (picture) {
       const added = await this.addPicture(slide, shape);
-      if (added && isCovered) result = added;
+      if (added && isCovered && !picture.rotation) result = added;
     }
     if (hasBorder) {
       // The border is in front of the image
@@ -168,11 +168,18 @@ export class ShapeWriter {
   private async addPicture(
     slide: Slide, shape: ShapeElement, kind = "shape-image", suffix = "", link: string | null = null,
   ): Promise<Drawn | null> {
-    const { source, w, h, stretch, opacity, crop, clip } = shape.picture!;
-    const { rotation, flip_h: flipH, flip_v: flipV } = shape.transform;
+    const { source, stretch, opacity, crop, clip, rotation: turn } = shape.picture!;
+    let { w, h } = shape.picture!;
+    let { rotation, flip_h: flipH, flip_v: flipV } = shape.transform;
     let x = flipH ? shape.w - shape.picture!.x - w : shape.picture!.x;
     let y = flipV ? shape.h - shape.picture!.y - h : shape.picture!.y;
     if (rotation) [x, y] = rotateWith([x, y], [w, h], [shape.w, shape.h], rotation);
+    if (turn % 180) {
+      // It is turned around its center, together with how it is mirrored
+      [x, y] = [x + (w - h) / 2, y + (h - w) / 2];
+      [w, h, flipH, flipV] = [h, w, flipV, flipH];
+    }
+    rotation += turn;
     // The shadow of draw.io is the one of everything that a shape shows
     const shadow = shape.style.fill ? null : shape.style.shadow;
     const frame = { ...frameOf(shape.x + x, shape.y + y, w, h), rotation, flipH, flipV };

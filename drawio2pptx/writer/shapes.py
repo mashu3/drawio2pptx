@@ -105,7 +105,7 @@ class ShapeWriter:
 
         if picture:
             image = self._add_picture(shapes, shape)
-            if image is not None and is_covered:
+            if image is not None and is_covered and not picture.rotation:
                 result = image
         if is_covered and style.stroke:
             # The border is in front of the image

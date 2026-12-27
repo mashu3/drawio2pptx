@@ -176,3 +176,28 @@ export function swimlaneParts(
   }
   return parts;
 }
+
+const DIRECTIONS = ["east", "south", "west", "north"]; // Clockwise
+
+/** How far a shape is turned by its direction (degrees, clockwise). */
+export function directionAngle(style: StyleValues): number {
+  return Math.max(DIRECTIONS.indexOf(style.direction ?? ""), 0) * 90;
+}
+
+/** The size of a shape before it is turned by its direction. */
+export function turnedSize(style: StyleValues, w: number, h: number): [w: number, h: number] {
+  return directionAngle(style) % 180 ? [h, w] : [w, h];
+}
+
+type Box = [x: number, y: number, w: number, h: number];
+
+/** The place of a box within a shape of this size after it is turned by the direction of the shape. */
+export function turnBox(style: StyleValues, box: Box, w: number, h: number): Box {
+  const [x, y, width, height] = box;
+  switch (directionAngle(style)) {
+    case 90: return [w - y - height, x, height, width];
+    case 180: return [w - x - width, h - y - height, width, height];
+    case 270: return [y, h - x - width, height, width];
+    default: return box;
+  }
+}

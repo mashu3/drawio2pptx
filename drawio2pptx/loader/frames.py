@@ -2,7 +2,7 @@
 Boxes that PowerPoint has no shape for: glossy ones, those with a footer or a dot, and unusual swimlanes.
 """
 import math
-from typing import Callable, List, Mapping, Optional
+from typing import Callable, List, Mapping, Optional, Tuple
 
 from ..data.shapes import corner_radius, style_number
 from ..model.intermediate import GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, VectorPart
@@ -194,3 +194,23 @@ def swimlane_parts(
     if style.get("glass") == "1" and has_fill:
         parts.append(_shine("rect", w, header) if upright else _shine("rect", header, h))
     return parts
+
+
+DIRECTION_ANGLES = {"south": 90, "west": 180, "north": 270}
+
+
+def turned_size(style: Mapping[str, str], w: float, h: float) -> Tuple[float, float]:
+    """The size of a shape before it is turned by its direction."""
+    return (h, w) if style.get("direction") in ("north", "south") else (w, h)
+
+
+def turn_box(
+    style: Mapping[str, str], box: Tuple[float, float, float, float], w: float, h: float,
+) -> Tuple[float, float, float, float]:
+    """The place of a box within a shape of this size after it is turned by the direction of the shape."""
+    x, y, width, height = box
+    return {
+        "south": (w - y - height, x, height, width),
+        "west": (w - x - width, h - y - height, width, height),
+        "north": (y, h - x - width, height, width),
+    }.get(style.get("direction", ""), box)
