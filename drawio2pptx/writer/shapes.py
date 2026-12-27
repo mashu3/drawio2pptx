@@ -84,10 +84,8 @@ class ShapeWriter:
             return self._add_line(shapes, shape)
 
         picture, style = shape.picture, shape.style
-        is_covered = (
-            picture is not None and not shape.parts and (picture.w, picture.h) == (shape.w, shape.h)
-        )
-        if is_covered and style.stroke:
+        is_framed = picture is not None and picture.framed
+        if is_framed:
             shape = replace(shape, style=replace(style, stroke=None))
         if shape.parts:
             result, text_shape = self._add_parts(shapes, shape)
@@ -103,9 +101,9 @@ class ShapeWriter:
 
         if picture:
             image = self._add_picture(shapes, shape)
-            if image is not None and is_covered and not picture.rotation:
+            if image is not None and (picture.w, picture.h) == (shape.w, shape.h) and not picture.rotation:
                 result = image
-        if is_covered and style.stroke:
+        if is_framed:
             # The border is in front of the image
             border = self._add_preset(shapes, replace(shape, header=None, style=replace(
                 style, fill=None, gradient_color=None, fill_pattern=None, shadow=None,

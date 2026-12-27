@@ -125,6 +125,7 @@ class Picture:
     stretch: bool = False  # Fill the area, instead of fitting into it with the same aspect ratio
     opacity: float = 1.0
     rotation: int = 0  # Quarter turns of the image within its area (degrees, clockwise)
+    framed: bool = False  # The line of the shape is in front of the image
     # Hidden at the left, top, right and bottom (0 to 1), before it is turned
     crop: Tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
     clip: List[tuple] = field(default_factory=list)  # Outline of the visible part, as in VectorPart. A box if empty

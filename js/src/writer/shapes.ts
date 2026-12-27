@@ -82,9 +82,8 @@ export class ShapeWriter {
   /** Add a shape to a slide. Returns what connectors should be attached to. */
   async add(slide: Slide, item: ShapeElement): Promise<Drawn | null> {
     const { label, picture, transform, style } = item;
-    const isCovered = picture !== null && !item.parts.length && picture.w === item.w && picture.h === item.h;
-    const hasBorder = isCovered && Boolean(style.stroke);
-    const shape = hasBorder ? create(ShapeElement, { ...item, style: create(Style, { ...style, stroke: null }) }) : item;
+    const isFramed = Boolean(picture?.framed);
+    const shape = isFramed ? create(ShapeElement, { ...item, style: create(Style, { ...style, stroke: null }) }) : item;
     if (shape.w <= 0 || shape.h <= 0) return null;
     if (shape.preset === "line" || shape.preset === "upright-line") {
       addMiddleLine(slide, shape);
@@ -105,9 +104,9 @@ export class ShapeWriter {
 
     if (picture) {
       const added = await this.addPicture(slide, shape);
-      if (added && isCovered && !picture.rotation) result = added;
+      if (added && picture.w === shape.w && picture.h === shape.h && !picture.rotation) result = added;
     }
-    if (hasBorder) {
+    if (isFramed) {
       // The border is in front of the image
       const look = create(Style, { ...style, fill: null, gradient_color: null, fill_pattern: null, shadow: null });
       addPreset(slide, create(ShapeElement, { ...shape, header: null, style: look }), frame, emptyText(), "image-border");
