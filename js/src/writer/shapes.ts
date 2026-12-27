@@ -80,8 +80,11 @@ export class ShapeWriter {
   }
 
   /** Add a shape to a slide. Returns what connectors should be attached to. */
-  async add(slide: Slide, shape: ShapeElement): Promise<Drawn | null> {
-    const { label, picture, transform } = shape;
+  async add(slide: Slide, item: ShapeElement): Promise<Drawn | null> {
+    const { label, picture, transform, style } = item;
+    const isCovered = picture !== null && !item.parts.length && picture.w === item.w && picture.h === item.h;
+    const hasBorder = isCovered && Boolean(style.stroke);
+    const shape = hasBorder ? create(ShapeElement, { ...item, style: create(Style, { ...style, stroke: null }) }) : item;
     if (shape.w <= 0 || shape.h <= 0) return null;
     if (shape.preset === "line" || shape.preset === "upright-line") {
       addMiddleLine(slide, shape);
@@ -103,7 +106,12 @@ export class ShapeWriter {
 
     if (picture) {
       const added = await this.addPicture(slide, shape);
-      if (added && picture.w === shape.w && picture.h === shape.h) result = added;
+      if (added && isCovered) result = added;
+    }
+    if (hasBorder) {
+      // The border is in front of the image
+      const look = create(Style, { ...style, fill: null, gradient_color: null, fill_pattern: null, shadow: null });
+      addPreset(slide, create(ShapeElement, { ...shape, header: null, style: look }), frame, emptyText(), "image-border");
     }
     if (label && (isFlipped || !label.inside)) {
       await this.addLabelBox(slide, shape, label, label.inside ? "shape-text-overlay" : "shape-label");
@@ -211,7 +219,7 @@ function addMiddleLine(slide: Slide, { id, x, y, w, h, style, preset, transform 
 }
 
 /** Add one of PowerPoint's own shapes. */
-function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNode): Drawn {
+function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNode, kind = "shape"): Drawn {
   const { preset, style, header } = shape;
   const isNumbered = shape.adjustments.length > 1; // adj1, adj2 and so on, or a single adj
   const guides = Object.fromEntries(shape.adjustments.map((value, index) => [
@@ -229,7 +237,7 @@ function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNod
     }
     look = partlyFilledBox(shape, frame, !bodyFill);
   }
-  return slide.addShape(nameOf("shape", shape.id), frame, preset, sketchLine([
+  return slide.addShape(nameOf(kind, shape.id), frame, preset, sketchLine([
     ...look,
     lineNode(style),
     shadowNode(style.shadow),

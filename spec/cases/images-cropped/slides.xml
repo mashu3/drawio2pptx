@@ -1918,12 +1918,8 @@
             <a:alpha val="60000"/>
           </a:srgbClr>
         </a:solidFill>
-        <a:ln w="9525">
-          <a:solidFill>
-            <a:srgbClr val="B85450">
-              <a:alpha val="60000"/>
-            </a:srgbClr>
-          </a:solidFill>
+        <a:ln>
+          <a:noFill/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -2034,7 +2030,55 @@
     </p:pic>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="43" name="drawio2pptx:shape-label:i13"/>
+        <p:cNvPr id="43" name="drawio2pptx:image-border:i13"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="2190750" y="4381500"/>
+          <a:ext cx="1143000" cy="762000"/>
+        </a:xfrm>
+        <a:prstGeom prst="roundRect">
+          <a:avLst>
+            <a:gd name="adj" fmla="val 15000"/>
+          </a:avLst>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="B85450">
+              <a:alpha val="60000"/>
+            </a:srgbClr>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="44" name="drawio2pptx:shape-label:i13"/>
         <p:cNvSpPr txBox="1"/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -2080,7 +2124,7 @@
     </p:sp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="44" name="drawio2pptx:shape:i14"/>
+        <p:cNvPr id="45" name="drawio2pptx:shape:i14"/>
         <p:cNvSpPr/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -2122,7 +2166,7 @@
     </p:sp>
     <p:pic>
       <p:nvPicPr>
-        <p:cNvPr id="45" name="drawio2pptx:shape-image:i14" descr="image.png"/>
+        <p:cNvPr id="46" name="drawio2pptx:shape-image:i14" descr="image.png"/>
         <p:cNvPicPr>
           <a:picLocks noChangeAspect="1"/>
         </p:cNvPicPr>
@@ -2149,7 +2193,7 @@
     </p:pic>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="46" name="drawio2pptx:shape-label:i14"/>
+        <p:cNvPr id="47" name="drawio2pptx:shape-label:i14"/>
         <p:cNvSpPr txBox="1"/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -2195,7 +2239,7 @@
     </p:sp>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="47" name="drawio2pptx:shape:icon"/>
+        <p:cNvPr id="48" name="drawio2pptx:shape:icon"/>
         <p:cNvSpPr/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -2260,7 +2304,7 @@
     </p:sp>
     <p:pic>
       <p:nvPicPr>
-        <p:cNvPr id="48" name="drawio2pptx:shape-image:icon" descr="image.png"/>
+        <p:cNvPr id="49" name="drawio2pptx:shape-image:icon" descr="image.png"/>
         <p:cNvPicPr>
           <a:picLocks noChangeAspect="1"/>
         </p:cNvPicPr>

@@ -83,6 +83,12 @@ class ShapeWriter:
         if shape.preset in ("line", "upright-line"):
             return self._add_line(shapes, shape)
 
+        picture, style = shape.picture, shape.style
+        is_covered = (
+            picture is not None and not shape.parts and (picture.w, picture.h) == (shape.w, shape.h)
+        )
+        if is_covered and style.stroke:
+            shape = replace(shape, style=replace(style, stroke=None))
         if shape.parts:
             result, text_shape = self._add_parts(shapes, shape)
         else:
@@ -97,10 +103,16 @@ class ShapeWriter:
         if shape.header and shape.header.line and shape.style.stroke:
             self._add_divider(shapes, shape)
 
-        if shape.picture:
-            picture = self._add_picture(shapes, shape)
-            if picture is not None and (shape.picture.w, shape.picture.h) == (shape.w, shape.h):
-                result = picture
+        if picture:
+            image = self._add_picture(shapes, shape)
+            if image is not None and is_covered:
+                result = image
+        if is_covered and style.stroke:
+            # The border is in front of the image
+            border = self._add_preset(shapes, replace(shape, header=None, style=replace(
+                style, fill=None, gradient_color=None, fill_pattern=None, shadow=None,
+            )))
+            _set_name(border, "image-border", shape.id)
         if label and (flipped or not label.inside):
             self._add_label_box(shapes, shape, label, "shape-text-overlay" if label.inside else "shape-label")
         elif label:
