@@ -1,0 +1,61 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v0-0" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Name&lt;/b&gt;" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v0-1" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Name&lt;/b&gt;" style="whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v0-2" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Name&lt;/b&gt;" style="labelBorderColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v1-0" value="+ items: List&amp;lt;String&amp;gt;" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v1-1" value="+ items: List&amp;lt;String&amp;gt;" style="whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="300" y="110" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v1-2" value="+ items: List&amp;lt;String&amp;gt;" style="labelBorderColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="560" y="110" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2-0" value="a &amp;amp;lt;b&amp;amp;gt; &amp;amp;amp; c" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2-1" value="a &amp;amp;lt;b&amp;amp;gt; &amp;amp;amp; c" style="whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="300" y="180" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2-2" value="a &amp;amp;lt;b&amp;amp;gt; &amp;amp;amp; c" style="labelBorderColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="560" y="180" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3-0" value="&lt;b&gt;bold&lt;/b&gt; &amp;lt;b&amp;gt; x" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3-1" value="&lt;b&gt;bold&lt;/b&gt; &amp;lt;b&amp;gt; x" style="whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="300" y="250" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3-2" value="&lt;b&gt;bold&lt;/b&gt; &amp;lt;b&amp;gt; x" style="labelBorderColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="560" y="250" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4-0" value='List&lt;String&gt; &amp; &lt;font color="#ff0000"&gt;x&lt;/font&gt;&#10;a &amp;lt; b' style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4-1" value='List&lt;String&gt; &amp; &lt;font color="#ff0000"&gt;x&lt;/font&gt;&#10;a &amp;lt; b' style="whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="300" y="320" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4-2" value='List&lt;String&gt; &amp; &lt;font color="#ff0000"&gt;x&lt;/font&gt;&#10;a &amp;lt; b' style="labelBorderColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="560" y="320" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="e0" value="List&amp;lt;String&amp;gt; &lt;i&gt;x&lt;/i&gt;" style="html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="420" as="sourcePoint"/><mxPoint x="380" y="420" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="e1" value="List&amp;lt;String&amp;gt; &lt;i&gt;x&lt;/i&gt;" style="" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="420" as="sourcePoint"/><mxPoint x="760" y="420" as="targetPoint"/></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

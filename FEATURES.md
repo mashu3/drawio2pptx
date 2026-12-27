@@ -105,7 +105,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Bold, italic, underline, strikethrough, superscript, subscript, fonts and colors in HTML | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
 | Letter spacing, case and background color in HTML | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-format](spec/cases/text-format) |
 | `labelBackgroundColor` | ✅ | ✅ | As highlighted text | [text-format](spec/cases/text-format), [connector-labels](spec/cases/connector-labels) |
-| Line breaks, paragraphs and HTML entities | ✅ | ✅ |  | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
+| Line breaks, paragraphs and HTML entities | ✅ | ✅ |  | [text-lines-and-lists](spec/cases/text-lines-and-lists), [text-with-tags](spec/cases/text-with-tags) |
 | Bulleted and numbered lists | ✅ | ✅ |  | [text-lines-and-lists](spec/cases/text-lines-and-lists) |
 | Headings | ✅ | ✅ |  | [text-paragraphs](spec/cases/text-paragraphs), [text-lines-and-lists](spec/cases/text-lines-and-lists) |
 | Tables and rules in HTML | ✅ | ✅ | Cells become text boxes at the same place, in a group. The tables cannot be edited as tables. Rules are struck out tabs | [text-tables-in-html](spec/cases/text-tables-in-html), [text-tables-in-html-turned](spec/cases/text-tables-in-html-turned), [text-paragraphs](spec/cases/text-paragraphs), [text-lines-and-lists](spec/cases/text-lines-and-lists) |

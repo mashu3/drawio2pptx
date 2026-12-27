@@ -141,7 +141,7 @@ export class CellStyle {
   get fontColor(): string | null {
     const color = parseColor(this.get("fontColor"));
     const value = attribute(this.cell, "value");
-    if (color || !value.includes("<font")) return color;
+    if (color || !value.includes("<font") || this.get("html") !== "1") return color;
     for (const font of findAll(parseHtml(value), "font")) {
       const inner = cssColor(attribute(font, "style"));
       if (inner) return inner;

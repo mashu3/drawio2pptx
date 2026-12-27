@@ -97,7 +97,7 @@ class TextReader:
         """Convert the label of a cell to paragraphs."""
         base, text, align = self._read_label(text_raw, font_color, style_str)
         paragraphs: List[TextParagraph] = []
-        if "<" in text and ">" in text:
+        if self._is_html(style_str) and re.search("[<&]", text):
             try:
                 paragraphs = self._extract_text_from_html(self._parse_html(text, style_str), base, align)
                 if not paragraphs:
@@ -129,18 +129,21 @@ class TextReader:
 
         if extractor.extract_style_value(style_str, "noLabel") == "1":
             text_raw = ""
-        # Decode HTML entities. Labels without html=1 are plain text, where "&nbsp;" stays as typed.
-        is_html = extractor.extract_style_value(style_str, "html") == "1"
-        if is_html or "&lt;" in text_raw or "&gt;" in text_raw or "&amp;" in text_raw:
-            text_raw = html_module.unescape(text_raw)
         text = text_raw.replace("\r\n", "\n")
 
         align = (extractor.extract_style_value(style_str, "align") or "").lower()
         return base, text, align if align in ("left", "right") else "center"
 
+    def _is_html(self, style_str: str) -> bool:
+        """Labels without html=1 are plain text, in which tags and entities stay as typed."""
+        return self.style_extractor.extract_style_value(style_str, "html") == "1"
+
     def _parse_html(self, text: str, style_str: str) -> ET.Element:
+        is_html = self._is_html(style_str)
+        if not is_html:
+            text = html_module.escape(text, quote=False)
         # draw.io shows new lines in HTML labels as line breaks unless nl2Br=0
-        if self.style_extractor.extract_style_value(style_str, "nl2Br") != "0":
+        if not is_html or self.style_extractor.extract_style_value(style_str, "nl2Br") != "0":
             text = text.replace("\n", "<br>")
         return lxml_html.fromstring(f"<div>{text}</div>")
 
@@ -157,7 +160,7 @@ class TextReader:
         is_vertical = label.direction.startswith("vertical")
         # Other text gets a box of its size only if its lines run from left to right
         needs_box = (label.border or not label.w) and (label.vertical or is_vertical)
-        if not _NEEDS_LAYOUT.search(text) and not needs_box:
+        if not (self._is_html(style_str) and _NEEDS_LAYOUT.search(text)) and not needs_box:
             return []
         overflow = values.get("overflow")
         top, left, bottom, right = label.insets

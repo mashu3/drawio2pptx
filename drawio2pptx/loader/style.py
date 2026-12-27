@@ -198,7 +198,7 @@ class StyleExtractor:
                 return parsed
         # Get from style attribute in HTML tags (for Square/Circle support)
         value = cell.attrib.get("value", "")
-        if value and "<font" in value:
+        if "<font" in value and self.extract_style_value(cell.get("style", ""), "html") == "1":
             try:
                 wrapped = f"<div>{value}</div>"
                 parsed = lxml_html.fromstring(wrapped)

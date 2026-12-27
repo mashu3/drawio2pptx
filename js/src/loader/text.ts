@@ -1,5 +1,5 @@
 /** Reads the labels of draw.io cells, which are plain text or HTML. */
-import { parseHtml, unescapeHtml } from "../dom";
+import { parseHtml } from "../dom";
 import { measure } from "../formula/size";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
 import { create, Label, TextParagraph, TextRun } from "../model/model";
@@ -57,17 +57,19 @@ function readSource(
   });
 
   if (style.noLabel === "1") text = "";
-  // Decode HTML entities. Labels without html=1 are plain text, where "&nbsp;" stays as typed.
-  if (style.html === "1" || /&(lt|gt|amp);/.test(text)) text = unescapeHtml(text);
   text = text.replaceAll("\r\n", "\n");
 
   const given = (style.align ?? "").toLowerCase();
   return [base, text, given === "left" || given === "right" ? given : "center"];
 }
 
-/** draw.io shows new lines in HTML labels as line breaks unless nl2Br=0. */
+/** Labels without html=1 are plain text, in which tags and entities stay as typed. */
+const isHtml = (style: StyleValues) => style.html === "1";
+
 function parseLabel(text: string, style: StyleValues): Element {
-  return parseHtml(style.nl2Br === "0" ? text : text.replaceAll("\n", "<br>"));
+  if (!isHtml(style)) text = text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+  // draw.io shows new lines in HTML labels as line breaks unless nl2Br=0
+  return parseHtml(isHtml(style) && style.nl2Br === "0" ? text : text.replaceAll("\n", "<br>"));
 }
 
 /** Convert the label of a cell to paragraphs. */
@@ -76,7 +78,7 @@ export function readText(source: string, fontColor: string | null, styleText: st
   const [base, content, align] = readSource(source, fontColor, style);
   let text = content;
   let paragraphs: TextParagraph[] = [];
-  if (text.includes("<") && text.includes(">")) {
+  if (isHtml(style) && /[<&]/.test(text)) {
     paragraphs = htmlToParagraphs(parseLabel(text, style), base, align);
     if (!paragraphs.length) text = parseHtml(text).textContent ?? "";
   }
@@ -101,7 +103,7 @@ export function placeHtml(
   const isVertical = label.direction.startsWith("vertical");
   // Other text gets a box of its size only if its lines run from left to right
   const needsBox = (label.border !== null || !label.w) && (label.vertical || isVertical);
-  if (!NEEDS_LAYOUT.test(text) && !needsBox) return [];
+  if (!(isHtml(values) && NEEDS_LAYOUT.test(text)) && !needsBox) return [];
   const [top, left, bottom, right] = label.insets;
   const [w, h] = [label.w - left - right, label.h - top - bottom];
   const { background, border, border_width, opacity, shadow } = label;

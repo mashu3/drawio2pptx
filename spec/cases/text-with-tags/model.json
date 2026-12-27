@@ -1,0 +1,340 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "v0-0",
+          "x": 40.0,
+          "y": 40.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {"runs": [{"text": "<<Interface>>", "font_family": "Helvetica"}]},
+              {"runs": [{"text": "Name", "font_family": "Helvetica", "bold": true}]}
+            ],
+            "w": 240.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v0-1",
+          "x": 300.0,
+          "y": 40.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "&lt;&lt;Interface&gt;&gt;<br><b>Name</b>", "font_family": "Helvetica"}]}],
+            "w": 240.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v0-2",
+          "x": 560.0,
+          "y": 40.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "&lt;&lt;Interface&gt;&gt;<br><b>Name</b>", "font_family": "Helvetica"}]}],
+            "x": 5.63866,
+            "y": 17.8,
+            "w": 228.72268,
+            "h": 14.4,
+            "inside": false,
+            "word_wrap": false,
+            "border": "FF0000"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v1-0",
+          "x": 40.0,
+          "y": 110.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "+ items: List<String>", "font_family": "Helvetica"}]}],
+            "w": 240.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v1-1",
+          "x": 300.0,
+          "y": 110.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "+ items: List&lt;String&gt;", "font_family": "Helvetica"}]}],
+            "w": 240.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v1-2",
+          "x": 560.0,
+          "y": 110.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "+ items: List&lt;String&gt;", "font_family": "Helvetica"}]}],
+            "x": 51.63406,
+            "y": 17.8,
+            "w": 136.73188,
+            "h": 14.4,
+            "inside": false,
+            "word_wrap": false,
+            "border": "FF0000"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v2-0",
+          "x": 40.0,
+          "y": 180.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "a &lt;b&gt; &amp; c", "font_family": "Helvetica"}]}],
+            "w": 240.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v2-1",
+          "x": 300.0,
+          "y": 180.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "a &amp;lt;b&amp;gt; &amp;amp; c", "font_family": "Helvetica"}]}],
+            "w": 240.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v2-2",
+          "x": 560.0,
+          "y": 180.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "a &amp;lt;b&amp;gt; &amp;amp; c", "font_family": "Helvetica"}]}],
+            "x": 27.21226,
+            "y": 17.8,
+            "w": 185.57548,
+            "h": 14.4,
+            "inside": false,
+            "word_wrap": false,
+            "border": "FF0000"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v3-0",
+          "x": 40.0,
+          "y": 250.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "bold", "font_family": "Helvetica", "bold": true},
+                  {"text": " <b> x", "font_family": "Helvetica"}
+                ]
+              }
+            ],
+            "w": 240.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v3-1",
+          "x": 300.0,
+          "y": 250.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "<b>bold</b> &lt;b&gt; x", "font_family": "Helvetica"}]}],
+            "w": 240.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v3-2",
+          "x": 560.0,
+          "y": 250.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "<b>bold</b> &lt;b&gt; x", "font_family": "Helvetica"}]}],
+            "x": 56.16088,
+            "y": 17.8,
+            "w": 127.67824,
+            "h": 14.4,
+            "inside": false,
+            "word_wrap": false,
+            "border": "FF0000"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v4-0",
+          "x": 40.0,
+          "y": 320.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "List", "font_family": "Helvetica"},
+                  {"text": " & ", "font_family": "Helvetica"},
+                  {"text": "x", "font_family": "Helvetica", "font_color": "FF0000"}
+                ]
+              },
+              {"runs": [{"text": "a < b", "font_family": "Helvetica"}]}
+            ],
+            "w": 240.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v4-1",
+          "x": 300.0,
+          "y": 320.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {"runs": [{"text": "List<String> & <font color=\"#ff0000\">x</font>", "font_family": "Helvetica"}]},
+              {"runs": [{"text": "a &lt; b", "font_family": "Helvetica"}]}
+            ],
+            "w": 240.0,
+            "h": 50.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v4-2",
+          "x": 560.0,
+          "y": 320.0,
+          "w": 240.0,
+          "h": 50.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {"runs": [{"text": "List<String> & <font color=\"#ff0000\">x</font>", "font_family": "Helvetica"}]},
+              {"runs": [{"text": "a &lt; b", "font_family": "Helvetica"}]}
+            ],
+            "y": 10.6,
+            "w": 240.0,
+            "h": 28.8,
+            "inside": false,
+            "word_wrap": false,
+            "border": "FF0000"
+          }
+        },
+        {
+          "type": "connector",
+          "id": "e0",
+          "points": [[40.0, 420.0], [380.0, 420.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "text",
+          "x": 210.0,
+          "y": 420.0,
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "List<String> ", "font_family": "Helvetica", "font_size": 11.0},
+                  {"text": "x", "font_family": "Helvetica", "font_size": 11.0, "italic": true}
+                ]
+              }
+            ],
+            "x": -34.46327,
+            "y": -6.6,
+            "w": 68.92654,
+            "h": 13.2,
+            "inside": false,
+            "word_wrap": false,
+            "background": "FFFFFF"
+          }
+        },
+        {
+          "type": "connector",
+          "id": "e1",
+          "points": [[420.0, 420.0], [760.0, 420.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "text",
+          "x": 590.0,
+          "y": 420.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "List&lt;String&gt; <i>x</i>", "font_family": "Helvetica", "font_size": 11.0}]}],
+            "x": -62.87154,
+            "y": -6.6,
+            "w": 125.74308,
+            "h": 13.2,
+            "inside": false,
+            "word_wrap": false,
+            "background": "FFFFFF"
+          }
+        }
+      ]
+    }
+  ]
+}
