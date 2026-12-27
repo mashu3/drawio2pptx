@@ -254,7 +254,6 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
-          <a:prstDash val="dot"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>
@@ -301,7 +300,6 @@
           <a:solidFill>
             <a:srgbClr val="000000"/>
           </a:solidFill>
-          <a:prstDash val="dashDot"/>
         </a:ln>
         <a:effectLst/>
       </p:spPr>

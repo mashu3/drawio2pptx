@@ -332,8 +332,7 @@ class StyleExtractor:
 
     def extract_dash(self, style_str: str) -> Optional[str]:
         """Return the name of the dash pattern, or None for a solid line."""
-        dashed = self.extract_style_value(style_str, "dashed")
-        return "dashed" if dashed in ("1", "true") else dashed or None
+        return "dashed" if self.extract_style_value(style_str, "dashed") == "1" else None
 
     def extract_word_wrap(self, style_str: str) -> bool:
         """Whether lines wrap. draw.io does this only for whiteSpace=wrap."""

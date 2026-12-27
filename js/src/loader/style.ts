@@ -231,8 +231,7 @@ export class CellStyle {
 
   /** The name of the dash pattern, or null for a solid line. */
   get dash(): string | null {
-    const { dashed } = this.values;
-    return dashed === "1" || dashed === "true" ? "dashed" : dashed || null;
+    return this.values.dashed === "1" ? "dashed" : null;
   }
 
   /** Whether lines wrap. draw.io does this only for whiteSpace=wrap. */
