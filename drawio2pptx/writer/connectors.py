@@ -63,7 +63,11 @@ def add_connector(shapes, connector: ConnectorElement):
         _add_jumping_line(shapes, path, connector)
     else:
         line = native = shapes.add_connector(MSO_CONNECTOR.STRAIGHT, *map(px_to_emu, (*path[0], *path[-1])))
-        if len(points) > 2 and (connector.bezier or not set_elbow_geometry(line, path, connector.curved)):
+        # Elbow connectors have sharp corners, so they are only for lines that can follow a shape
+        is_rounded = connector.corner_radius > 0 and not connector.curved
+        is_loose = not connector.source_id and not connector.target_id
+        needs_freeform = connector.bezier or (is_rounded and is_loose)
+        if len(points) > 2 and (needs_freeform or not set_elbow_geometry(line, path, connector.curved)):
             shapes._spTree.remove(line._element)
             line, native = _add_freeform(shapes, path, connector), None
         if connector.id:

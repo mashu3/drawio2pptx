@@ -2378,22 +2378,49 @@
         </a:p>
       </p:txBody>
     </p:sp>
-    <p:cxnSp>
-      <p:nvCxnSpPr>
+    <p:sp>
+      <p:nvSpPr>
         <p:cNvPr id="11" name="drawio2pptx:connector:pipe"/>
-        <p:cNvCxnSpPr/>
+        <p:cNvSpPr/>
         <p:nvPr/>
-      </p:nvCxnSpPr>
+      </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
           <a:off x="381000" y="3810000"/>
           <a:ext cx="1905000" cy="666750"/>
         </a:xfrm>
-        <a:prstGeom prst="bentConnector3">
-          <a:avLst>
-            <a:gd name="adj1" fmla="val 50000"/>
-          </a:avLst>
-        </a:prstGeom>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst/>
+          <a:rect l="l" t="t" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1905000" h="666750">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="857250" y="0"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="0"/>
+                <a:pt x="952500" y="95250"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="952500" y="571500"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="666750"/>
+                <a:pt x="1047750" y="666750"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="1905000" y="666750"/>
+              </a:lnTo>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:noFill/>
         <a:ln w="57150">
           <a:solidFill>
             <a:srgbClr val="6C8EBF"/>
@@ -2403,36 +2430,70 @@
         <a:effectLst/>
       </p:spPr>
       <p:style>
-        <a:lnRef idx="2">
+        <a:lnRef idx="1">
           <a:schemeClr val="accent1"/>
         </a:lnRef>
-        <a:fillRef idx="0">
+        <a:fillRef idx="3">
           <a:schemeClr val="accent1"/>
         </a:fillRef>
-        <a:effectRef idx="1">
+        <a:effectRef idx="2">
           <a:schemeClr val="accent1"/>
         </a:effectRef>
         <a:fontRef idx="minor">
-          <a:schemeClr val="tx1"/>
+          <a:schemeClr val="lt1"/>
         </a:fontRef>
       </p:style>
-    </p:cxnSp>
-    <p:cxnSp>
-      <p:nvCxnSpPr>
-        <p:cNvPr id="12" name="Connector 11"/>
-        <p:cNvCxnSpPr/>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="12" name="Freeform 11"/>
+        <p:cNvSpPr/>
         <p:nvPr/>
-      </p:nvCxnSpPr>
+      </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
           <a:off x="381000" y="3810000"/>
           <a:ext cx="1905000" cy="666750"/>
         </a:xfrm>
-        <a:prstGeom prst="bentConnector3">
-          <a:avLst>
-            <a:gd name="adj1" fmla="val 50000"/>
-          </a:avLst>
-        </a:prstGeom>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst/>
+          <a:rect l="l" t="t" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1905000" h="666750">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="857250" y="0"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="0"/>
+                <a:pt x="952500" y="95250"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="952500" y="571500"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="666750"/>
+                <a:pt x="1047750" y="666750"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="1905000" y="666750"/>
+              </a:lnTo>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:noFill/>
         <a:ln w="38100">
           <a:solidFill>
             <a:srgbClr val="DAE8FC"/>
@@ -2442,36 +2503,70 @@
         <a:effectLst/>
       </p:spPr>
       <p:style>
-        <a:lnRef idx="2">
+        <a:lnRef idx="1">
           <a:schemeClr val="accent1"/>
         </a:lnRef>
-        <a:fillRef idx="0">
+        <a:fillRef idx="3">
           <a:schemeClr val="accent1"/>
         </a:fillRef>
-        <a:effectRef idx="1">
+        <a:effectRef idx="2">
           <a:schemeClr val="accent1"/>
         </a:effectRef>
         <a:fontRef idx="minor">
-          <a:schemeClr val="tx1"/>
+          <a:schemeClr val="lt1"/>
         </a:fontRef>
       </p:style>
-    </p:cxnSp>
-    <p:cxnSp>
-      <p:nvCxnSpPr>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
         <p:cNvPr id="13" name="drawio2pptx:connector:pipe-wide"/>
-        <p:cNvCxnSpPr/>
+        <p:cNvSpPr/>
         <p:nvPr/>
-      </p:nvCxnSpPr>
+      </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
           <a:off x="2857500" y="3810000"/>
           <a:ext cx="1905000" cy="666750"/>
         </a:xfrm>
-        <a:prstGeom prst="bentConnector3">
-          <a:avLst>
-            <a:gd name="adj1" fmla="val 50000"/>
-          </a:avLst>
-        </a:prstGeom>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst/>
+          <a:rect l="l" t="t" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1905000" h="666750">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="857250" y="0"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="0"/>
+                <a:pt x="952500" y="95250"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="952500" y="571500"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="666750"/>
+                <a:pt x="1047750" y="666750"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="1905000" y="666750"/>
+              </a:lnTo>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:noFill/>
         <a:ln w="133350">
           <a:solidFill>
             <a:srgbClr val="6C8EBF"/>
@@ -2481,36 +2576,70 @@
         <a:effectLst/>
       </p:spPr>
       <p:style>
-        <a:lnRef idx="2">
+        <a:lnRef idx="1">
           <a:schemeClr val="accent1"/>
         </a:lnRef>
-        <a:fillRef idx="0">
+        <a:fillRef idx="3">
           <a:schemeClr val="accent1"/>
         </a:fillRef>
-        <a:effectRef idx="1">
+        <a:effectRef idx="2">
           <a:schemeClr val="accent1"/>
         </a:effectRef>
         <a:fontRef idx="minor">
-          <a:schemeClr val="tx1"/>
+          <a:schemeClr val="lt1"/>
         </a:fontRef>
       </p:style>
-    </p:cxnSp>
-    <p:cxnSp>
-      <p:nvCxnSpPr>
-        <p:cNvPr id="14" name="Connector 13"/>
-        <p:cNvCxnSpPr/>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="14" name="Freeform 13"/>
+        <p:cNvSpPr/>
         <p:nvPr/>
-      </p:nvCxnSpPr>
+      </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
           <a:off x="2857500" y="3810000"/>
           <a:ext cx="1905000" cy="666750"/>
         </a:xfrm>
-        <a:prstGeom prst="bentConnector3">
-          <a:avLst>
-            <a:gd name="adj1" fmla="val 50000"/>
-          </a:avLst>
-        </a:prstGeom>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst/>
+          <a:rect l="l" t="t" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1905000" h="666750">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="857250" y="0"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="0"/>
+                <a:pt x="952500" y="95250"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="952500" y="571500"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="666750"/>
+                <a:pt x="1047750" y="666750"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="1905000" y="666750"/>
+              </a:lnTo>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:noFill/>
         <a:ln w="95250">
           <a:solidFill>
             <a:srgbClr val="DAE8FC"/>
@@ -2521,36 +2650,70 @@
         <a:effectLst/>
       </p:spPr>
       <p:style>
-        <a:lnRef idx="2">
+        <a:lnRef idx="1">
           <a:schemeClr val="accent1"/>
         </a:lnRef>
-        <a:fillRef idx="0">
+        <a:fillRef idx="3">
           <a:schemeClr val="accent1"/>
         </a:fillRef>
-        <a:effectRef idx="1">
+        <a:effectRef idx="2">
           <a:schemeClr val="accent1"/>
         </a:effectRef>
         <a:fontRef idx="minor">
-          <a:schemeClr val="tx1"/>
+          <a:schemeClr val="lt1"/>
         </a:fontRef>
       </p:style>
-    </p:cxnSp>
-    <p:cxnSp>
-      <p:nvCxnSpPr>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
         <p:cNvPr id="15" name="drawio2pptx:connector:wire"/>
-        <p:cNvCxnSpPr/>
+        <p:cNvSpPr/>
         <p:nvPr/>
-      </p:nvCxnSpPr>
+      </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
           <a:off x="5334000" y="3810000"/>
           <a:ext cx="1905000" cy="666750"/>
         </a:xfrm>
-        <a:prstGeom prst="bentConnector3">
-          <a:avLst>
-            <a:gd name="adj1" fmla="val 50000"/>
-          </a:avLst>
-        </a:prstGeom>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst/>
+          <a:rect l="l" t="t" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1905000" h="666750">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="857250" y="0"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="0"/>
+                <a:pt x="952500" y="95250"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="952500" y="571500"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="666750"/>
+                <a:pt x="1047750" y="666750"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="1905000" y="666750"/>
+              </a:lnTo>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:noFill/>
         <a:ln w="38100">
           <a:solidFill>
             <a:srgbClr val="B85450"/>
@@ -2560,36 +2723,70 @@
         <a:effectLst/>
       </p:spPr>
       <p:style>
-        <a:lnRef idx="2">
+        <a:lnRef idx="1">
           <a:schemeClr val="accent1"/>
         </a:lnRef>
-        <a:fillRef idx="0">
+        <a:fillRef idx="3">
           <a:schemeClr val="accent1"/>
         </a:fillRef>
-        <a:effectRef idx="1">
+        <a:effectRef idx="2">
           <a:schemeClr val="accent1"/>
         </a:effectRef>
         <a:fontRef idx="minor">
-          <a:schemeClr val="tx1"/>
+          <a:schemeClr val="lt1"/>
         </a:fontRef>
       </p:style>
-    </p:cxnSp>
-    <p:cxnSp>
-      <p:nvCxnSpPr>
-        <p:cNvPr id="16" name="Connector 15"/>
-        <p:cNvCxnSpPr/>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="16" name="Freeform 15"/>
+        <p:cNvSpPr/>
         <p:nvPr/>
-      </p:nvCxnSpPr>
+      </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
           <a:off x="5334000" y="3810000"/>
           <a:ext cx="1905000" cy="666750"/>
         </a:xfrm>
-        <a:prstGeom prst="bentConnector3">
-          <a:avLst>
-            <a:gd name="adj1" fmla="val 50000"/>
-          </a:avLst>
-        </a:prstGeom>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst/>
+          <a:rect l="l" t="t" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1905000" h="666750">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="857250" y="0"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="0"/>
+                <a:pt x="952500" y="95250"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="952500" y="571500"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="666750"/>
+                <a:pt x="1047750" y="666750"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="1905000" y="666750"/>
+              </a:lnTo>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:noFill/>
         <a:ln w="38100">
           <a:solidFill>
             <a:srgbClr val="FFFFFF"/>
@@ -2600,36 +2797,70 @@
         <a:effectLst/>
       </p:spPr>
       <p:style>
-        <a:lnRef idx="2">
+        <a:lnRef idx="1">
           <a:schemeClr val="accent1"/>
         </a:lnRef>
-        <a:fillRef idx="0">
+        <a:fillRef idx="3">
           <a:schemeClr val="accent1"/>
         </a:fillRef>
-        <a:effectRef idx="1">
+        <a:effectRef idx="2">
           <a:schemeClr val="accent1"/>
         </a:effectRef>
         <a:fontRef idx="minor">
-          <a:schemeClr val="tx1"/>
+          <a:schemeClr val="lt1"/>
         </a:fontRef>
       </p:style>
-    </p:cxnSp>
-    <p:cxnSp>
-      <p:nvCxnSpPr>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
         <p:cNvPr id="17" name="drawio2pptx:connector:filled"/>
-        <p:cNvCxnSpPr/>
+        <p:cNvSpPr/>
         <p:nvPr/>
-      </p:nvCxnSpPr>
+      </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
           <a:off x="381000" y="4953000"/>
           <a:ext cx="1905000" cy="666750"/>
         </a:xfrm>
-        <a:prstGeom prst="bentConnector3">
-          <a:avLst>
-            <a:gd name="adj1" fmla="val 50000"/>
-          </a:avLst>
-        </a:prstGeom>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst/>
+          <a:rect l="l" t="t" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1905000" h="666750">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="857250" y="0"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="0"/>
+                <a:pt x="952500" y="95250"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="952500" y="571500"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="666750"/>
+                <a:pt x="1047750" y="666750"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="1905000" y="666750"/>
+              </a:lnTo>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:noFill/>
         <a:ln w="95250">
           <a:solidFill>
             <a:srgbClr val="6C8EBF"/>
@@ -2639,36 +2870,70 @@
         <a:effectLst/>
       </p:spPr>
       <p:style>
-        <a:lnRef idx="2">
+        <a:lnRef idx="1">
           <a:schemeClr val="accent1"/>
         </a:lnRef>
-        <a:fillRef idx="0">
+        <a:fillRef idx="3">
           <a:schemeClr val="accent1"/>
         </a:fillRef>
-        <a:effectRef idx="1">
+        <a:effectRef idx="2">
           <a:schemeClr val="accent1"/>
         </a:effectRef>
         <a:fontRef idx="minor">
-          <a:schemeClr val="tx1"/>
+          <a:schemeClr val="lt1"/>
         </a:fontRef>
       </p:style>
-    </p:cxnSp>
-    <p:cxnSp>
-      <p:nvCxnSpPr>
-        <p:cNvPr id="18" name="Connector 17"/>
-        <p:cNvCxnSpPr/>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="18" name="Freeform 17"/>
+        <p:cNvSpPr/>
         <p:nvPr/>
-      </p:nvCxnSpPr>
+      </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
           <a:off x="381000" y="4953000"/>
           <a:ext cx="1905000" cy="666750"/>
         </a:xfrm>
-        <a:prstGeom prst="bentConnector3">
-          <a:avLst>
-            <a:gd name="adj1" fmla="val 50000"/>
-          </a:avLst>
-        </a:prstGeom>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst/>
+          <a:rect l="l" t="t" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1905000" h="666750">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="857250" y="0"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="0"/>
+                <a:pt x="952500" y="95250"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="952500" y="571500"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="666750"/>
+                <a:pt x="1047750" y="666750"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="1905000" y="666750"/>
+              </a:lnTo>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:noFill/>
         <a:ln w="76200">
           <a:solidFill>
             <a:srgbClr val="DAE8FC"/>
@@ -2678,36 +2943,70 @@
         <a:effectLst/>
       </p:spPr>
       <p:style>
-        <a:lnRef idx="2">
+        <a:lnRef idx="1">
           <a:schemeClr val="accent1"/>
         </a:lnRef>
-        <a:fillRef idx="0">
+        <a:fillRef idx="3">
           <a:schemeClr val="accent1"/>
         </a:fillRef>
-        <a:effectRef idx="1">
+        <a:effectRef idx="2">
           <a:schemeClr val="accent1"/>
         </a:effectRef>
         <a:fontRef idx="minor">
-          <a:schemeClr val="tx1"/>
+          <a:schemeClr val="lt1"/>
         </a:fontRef>
       </p:style>
-    </p:cxnSp>
-    <p:cxnSp>
-      <p:nvCxnSpPr>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
         <p:cNvPr id="19" name="drawio2pptx:connector:filled-thin"/>
-        <p:cNvCxnSpPr/>
+        <p:cNvSpPr/>
         <p:nvPr/>
-      </p:nvCxnSpPr>
+      </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
           <a:off x="2857500" y="4953000"/>
           <a:ext cx="1905000" cy="666750"/>
         </a:xfrm>
-        <a:prstGeom prst="bentConnector3">
-          <a:avLst>
-            <a:gd name="adj1" fmla="val 50000"/>
-          </a:avLst>
-        </a:prstGeom>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst/>
+          <a:rect l="l" t="t" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1905000" h="666750">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="857250" y="0"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="0"/>
+                <a:pt x="952500" y="95250"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="952500" y="571500"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="666750"/>
+                <a:pt x="1047750" y="666750"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="1905000" y="666750"/>
+              </a:lnTo>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:noFill/>
         <a:ln w="19050">
           <a:solidFill>
             <a:srgbClr val="6C8EBF"/>
@@ -2718,36 +3017,70 @@
         <a:effectLst/>
       </p:spPr>
       <p:style>
-        <a:lnRef idx="2">
+        <a:lnRef idx="1">
           <a:schemeClr val="accent1"/>
         </a:lnRef>
-        <a:fillRef idx="0">
+        <a:fillRef idx="3">
           <a:schemeClr val="accent1"/>
         </a:fillRef>
-        <a:effectRef idx="1">
+        <a:effectRef idx="2">
           <a:schemeClr val="accent1"/>
         </a:effectRef>
         <a:fontRef idx="minor">
-          <a:schemeClr val="tx1"/>
+          <a:schemeClr val="lt1"/>
         </a:fontRef>
       </p:style>
-    </p:cxnSp>
-    <p:cxnSp>
-      <p:nvCxnSpPr>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
         <p:cNvPr id="20" name="drawio2pptx:connector:rounded"/>
-        <p:cNvCxnSpPr/>
+        <p:cNvSpPr/>
         <p:nvPr/>
-      </p:nvCxnSpPr>
+      </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
           <a:off x="5334000" y="4953000"/>
           <a:ext cx="1905000" cy="666750"/>
         </a:xfrm>
-        <a:prstGeom prst="bentConnector3">
-          <a:avLst>
-            <a:gd name="adj1" fmla="val 50000"/>
-          </a:avLst>
-        </a:prstGeom>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst/>
+          <a:rect l="l" t="t" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1905000" h="666750">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="857250" y="0"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="0"/>
+                <a:pt x="952500" y="95250"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="952500" y="571500"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="666750"/>
+                <a:pt x="1047750" y="666750"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="1905000" y="666750"/>
+              </a:lnTo>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:noFill/>
         <a:ln w="9525">
           <a:solidFill>
             <a:srgbClr val="000000"/>
@@ -2757,36 +3090,70 @@
         <a:effectLst/>
       </p:spPr>
       <p:style>
-        <a:lnRef idx="2">
+        <a:lnRef idx="1">
           <a:schemeClr val="accent1"/>
         </a:lnRef>
-        <a:fillRef idx="0">
+        <a:fillRef idx="3">
           <a:schemeClr val="accent1"/>
         </a:fillRef>
-        <a:effectRef idx="1">
+        <a:effectRef idx="2">
           <a:schemeClr val="accent1"/>
         </a:effectRef>
         <a:fontRef idx="minor">
-          <a:schemeClr val="tx1"/>
+          <a:schemeClr val="lt1"/>
         </a:fontRef>
       </p:style>
-    </p:cxnSp>
-    <p:cxnSp>
-      <p:nvCxnSpPr>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
         <p:cNvPr id="21" name="drawio2pptx:connector:rounded-large"/>
-        <p:cNvCxnSpPr/>
+        <p:cNvSpPr/>
         <p:nvPr/>
-      </p:nvCxnSpPr>
+      </p:nvSpPr>
       <p:spPr>
         <a:xfrm>
           <a:off x="381000" y="6096000"/>
           <a:ext cx="1905000" cy="666750"/>
         </a:xfrm>
-        <a:prstGeom prst="bentConnector3">
-          <a:avLst>
-            <a:gd name="adj1" fmla="val 50000"/>
-          </a:avLst>
-        </a:prstGeom>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst/>
+          <a:ahLst/>
+          <a:cxnLst/>
+          <a:rect l="l" t="t" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="1905000" h="666750">
+              <a:moveTo>
+                <a:pt x="0" y="0"/>
+              </a:moveTo>
+              <a:lnTo>
+                <a:pt x="666750" y="0"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="0"/>
+                <a:pt x="952500" y="285750"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="952500" y="476250"/>
+              </a:lnTo>
+              <a:quadBezTo>
+                <a:pt x="952500" y="666750"/>
+                <a:pt x="1238250" y="666750"/>
+              </a:quadBezTo>
+              <a:lnTo>
+                <a:pt x="1905000" y="666750"/>
+              </a:lnTo>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+        <a:noFill/>
         <a:ln w="19050">
           <a:solidFill>
             <a:srgbClr val="000000"/>
@@ -2797,20 +3164,27 @@
         <a:effectLst/>
       </p:spPr>
       <p:style>
-        <a:lnRef idx="2">
+        <a:lnRef idx="1">
           <a:schemeClr val="accent1"/>
         </a:lnRef>
-        <a:fillRef idx="0">
+        <a:fillRef idx="3">
           <a:schemeClr val="accent1"/>
         </a:fillRef>
-        <a:effectRef idx="1">
+        <a:effectRef idx="2">
           <a:schemeClr val="accent1"/>
         </a:effectRef>
         <a:fontRef idx="minor">
-          <a:schemeClr val="tx1"/>
+          <a:schemeClr val="lt1"/>
         </a:fontRef>
       </p:style>
-    </p:cxnSp>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
     <p:sp>
       <p:nvSpPr>
         <p:cNvPr id="22" name="drawio2pptx:connector:bezier"/>

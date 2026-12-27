@@ -59,7 +59,10 @@ export function addConnector(slide: Slide, connector: ConnectorElement): XmlNode
 
   const name = connector.id ? `drawio2pptx:connector:${connector.id}` : null;
   const look = paint(style, start, end);
-  const elbow = connector.bezier ? null : elbowGeometry(path, curved);
+  // Elbow connectors have sharp corners, so they are only for lines that can follow a shape
+  const isRounded = connector.corner_radius > 0 && !curved;
+  const isLoose = !connector.source_id && !connector.target_id;
+  const elbow = connector.bezier || (isRounded && isLoose) ? null : elbowGeometry(path, curved);
   let ends: XmlNode | null = null;
   if (connector.jumps) {
     addJumpingLine(slide, name, path, connector, connector.jumps);
