@@ -29,14 +29,31 @@ function buildTransform(style: StyleValues): Transform {
   });
 }
 
+type Area = [x: number, y: number, w: number, h: number];
+
 /** Position and size of the image inside a box. */
-function placeIcon(style: StyleValues, boxW: number, boxH: number): Partial<Picture> {
+function placeIcon(style: StyleValues, boxW: number, boxH: number): Area {
   const [w, h] = [styleNumber(style, "imageWidth", 24), styleNumber(style, "imageHeight", 24)];
   const gap = styleNumber(style, "spacing", 2) + 5;
   const x = style.imageAlign === "center" ? (boxW - w) / 2 : style.imageAlign === "right" ? boxW - w - gap : gap;
   const align = style.imageVerticalAlign;
   const y = align === "top" ? gap : align === "bottom" ? boxH - h - gap : (boxH - h) / 2;
-  return { x, y, w, h };
+  return [x, y, w, h];
+}
+
+/** Size of the image in the title of a swimlane. */
+const TITLE_ICON = 16;
+
+/** Where a shape shows its image. Null if it shows none, like most shapes. */
+function getIconArea(shapeType: string, style: StyleValues, w: number, h: number): Area | null {
+  if (shapeType === "image") return [0, 0, w, h];
+  if (shapeType === "swimlane" || (shapeType === "table" && shapeSize(shapeType, style, "startSize") > 0)) {
+    return [style.horizontal === "0" ? 0 : w - TITLE_ICON, 0, TITLE_ICON, TITLE_ICON];
+  }
+  if (shapeType === "label" || (shapeType === "rectangle" && (style.shape ?? "label") === "label")) {
+    return placeIcon(style, w, h);
+  }
+  return null;
 }
 
 /** Reads vertices. */
@@ -72,11 +89,12 @@ export class ShapeReader {
       style: style.build(page),
     });
     const { image } = values;
-    // Only shape=image is an image. Any other box keeps its look and shows a small icon
-    const isImage = Boolean(image) && shapeType !== "rectangle" && shapeType !== "label";
-    if (image) {
+    // Only shape=image is an image. Boxes and swimlanes keep their look and show a small icon
+    const isImage = Boolean(image) && shapeType === "image";
+    const area = image ? getIconArea(shapeType, values, w, h) : null;
+    if (area) {
       shape.picture = create(Picture, {
-        source: normalizeImagePath(image), ...(isImage ? { w, h } : placeIcon(values, w, h)),
+        source: normalizeImagePath(image!), x: area[0], y: area[1], w: area[2], h: area[3],
         stretch: !isImage || values.imageAspect === "0", opacity: style.opacity.all,
       });
       clipPicture(shape.picture, values, isImage);

@@ -43,6 +43,24 @@ def _place_icon(style: Mapping[str, str], w: float, h: float) -> Tuple[float, fl
     return (x, y, width, height)
 
 
+_TITLE_ICON = 16.0  # Size of the image in the title of a swimlane
+
+
+def _get_icon_area(
+    shape_type: str, style: Mapping[str, str], w: float, h: float,
+) -> Optional[Tuple[float, float, float, float]]:
+    """Where a shape shows its image. None if it shows none, like most shapes."""
+    if shape_type == "image":
+        return (0.0, 0.0, w, h)
+    if shape_type in ("swimlane", "table"):
+        if shape_type == "table" and shape_size(shape_type, style, "startSize") <= 0:
+            return None
+        return (0.0 if style.get("horizontal", "1") == "0" else w - _TITLE_ICON, 0.0, _TITLE_ICON, _TITLE_ICON)
+    if shape_type == "label" or (shape_type == "rectangle" and style.get("shape", "label") == "label"):
+        return _place_icon(style, w, h)
+    return None
+
+
 class ShapeReader:
     """Reads vertices."""
 
@@ -75,12 +93,12 @@ class ShapeReader:
             transform=build_transform(values), style=self.style_extractor.build_style(cell, cells.page),
         )
         image = values.get("image")
-        # Only shape=image is an image. Any other box keeps its look and shows a small icon
-        is_image = bool(image) and shape_type not in ("rectangle", "label")
-        if image:
+        # Only shape=image is an image. Boxes and swimlanes keep their look and show a small icon
+        is_image = bool(image) and shape_type == "image"
+        area = _get_icon_area(shape_type, values, w, h) if image else None
+        if area:
             shape.picture = Picture(
-                normalize_image_path(image), *((0.0, 0.0, w, h) if is_image else _place_icon(values, w, h)),
-                stretch=not is_image or values.get("imageAspect") == "0",
+                normalize_image_path(image), *area, stretch=not is_image or values.get("imageAspect") == "0",
                 opacity=self.style_extractor.extract_opacity(cell.get("style", ""))["all"],
             )
             clip_picture(shape.picture, values, is_image)
