@@ -203,7 +203,7 @@
             "paragraphs": [
               {
                 "runs": [
-                  {"text": "font", "font_family": "Courier New", "font_size": 18, "font_color": "FF0000"},
+                  {"text": "font", "font_family": "Courier New", "font_size": 24.0, "font_color": "FF0000"},
                   {"text": " ", "font_family": "Helvetica"},
                   {"text": "span", "font_family": "Georgia", "font_size": 18.0, "font_color": "0000FF"}
                 ]

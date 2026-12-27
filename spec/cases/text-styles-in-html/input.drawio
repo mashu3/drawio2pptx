@@ -1,0 +1,46 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t0" value='&lt;b&gt;bold &lt;span style="font-weight:normal"&gt;normal&lt;/span&gt;&lt;/b&gt; &lt;span style="font-weight: 600"&gt;600&lt;/span&gt; &lt;span style="font-weight:500"&gt;500&lt;/span&gt;' style="html=1;rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t1" value='&lt;font size="1"&gt;1&lt;/font&gt; &lt;font size="4"&gt;4&lt;/font&gt; &lt;font size="7"&gt;7&lt;/font&gt; &lt;font size="+1"&gt;+1&lt;/font&gt; &lt;font size="-2"&gt;-2&lt;/font&gt;' style="html=1;rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="280" y="20" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t2" value='&lt;span style="font-size:large"&gt;large&lt;/span&gt; &lt;span style="font-size:x-small"&gt;x-small&lt;/span&gt; &lt;span style="font-size:larger"&gt;larger&lt;/span&gt; &lt;span style="font-size:150%"&gt;150%&lt;/span&gt; &lt;span style="font-size:1.5rem"&gt;rem&lt;/span&gt;' style="html=1;rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="540" y="20" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t3" value='shown&lt;span style="display:none"&gt;not shown&lt;/span&gt; &lt;span style="visibility:hidden"&gt;space&lt;/span&gt; &lt;span style="font-size:0"&gt;0&lt;/span&gt;after&lt;style&gt;p {color: red}&lt;/style&gt;' style="html=1;rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="140" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t4" value='&lt;u&gt;line &lt;span style="text-decoration:none"&gt;goes on&lt;/span&gt;&lt;/u&gt; &lt;u style="text-decoration:none"&gt;none&lt;/u&gt; &lt;s&gt;struck &lt;span style="text-decoration:none"&gt;too&lt;/span&gt;&lt;/s&gt;' style="html=1;rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="280" y="140" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t5" value='&lt;ul style="padding-left:16px"&gt;&lt;li&gt;16 px&lt;/li&gt;&lt;li&gt;second&lt;/li&gt;&lt;/ul&gt;&lt;ol style="margin-left:20px;padding:0 0 0 20px"&gt;&lt;li&gt;40 px&lt;/li&gt;&lt;/ol&gt;' style="html=1;align=left;rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="540" y="140" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t6" value="a   b    c" style="html=1;rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t7" value="  a   b&#10;   c  " style="html=0;rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="280" y="260" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t8" value="one&#10;line" style="html=1;nl2Br=0;rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="540" y="260" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t9" value="&lt;br&gt;&lt;br&gt;third line" style="html=1;verticalAlign=top;rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="380" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t10" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;second&lt;/div&gt;" style="html=1;verticalAlign=top;fontSize=8;rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="280" y="380" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t11" value="&#10;second" style="verticalAlign=top;fontSize=20;rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="540" y="380" width="240" height="100" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

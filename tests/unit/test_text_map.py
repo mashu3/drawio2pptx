@@ -216,13 +216,13 @@ def test_html_to_paragraphs_exception_fallback_to_plain_text() -> None:
 
 # ---- _create_run_from_element: font tag, style attr ----
 def test_html_to_paragraphs_font_tag_face_and_size() -> None:
-    """<font face="Arial" size="4"> uses face and size (4 -> 14pt)."""
+    """<font face="Arial" size="4"> uses face and size (4 -> 18px)."""
     html = '<font face="Arial" size="4">Sized</font>'
     result = html_to_paragraphs(html)
     assert len(result) == 1
     r = result[0].runs[0]
     assert r.font_family == "Arial"
-    assert r.font_size == 14
+    assert r.font_size == 18
 
 
 def test_html_to_paragraphs_font_tag_size_invalid_keeps_default() -> None:
@@ -374,10 +374,10 @@ def test_html_to_paragraphs_font_tag_size_map_1_and_7() -> None:
     """<font size="1"> and size="7"> use size_map (348-351)."""
     html1 = '<font size="1">S1</font>'
     result1 = html_to_paragraphs(html1)
-    assert result1[0].runs[0].font_size == 8
+    assert result1[0].runs[0].font_size == 10
     html7 = '<font size="7">S7</font>'
     result7 = html_to_paragraphs(html7)
-    assert result7[0].runs[0].font_size == 36
+    assert result7[0].runs[0].font_size == 48
 
 
 # ---- lines of a label ----

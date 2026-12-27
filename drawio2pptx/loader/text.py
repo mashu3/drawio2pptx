@@ -17,7 +17,7 @@ from ..logger import ConversionLogger
 from ..model.intermediate import Label, TextParagraph, TextRun
 from .formulas import read_formulas
 from .html_tables import Area, lay_out_html
-from .html_text import html_to_paragraphs
+from .html_text import collapse_space, drop_hidden, html_to_paragraphs
 from .label_images import place_images, reserve_space
 from .style import StyleExtractor
 
@@ -106,13 +106,16 @@ class TextReader:
             try:
                 paragraphs = self._extract_text_from_html(self._parse_html(text, style_str), base, align)
                 if not paragraphs:
-                    text = lxml_html.fromstring(f"<div>{text}</div>").text_content()
+                    text = self._parse_html(text, style_str).text_content().strip()
             except Exception as e:
                 if self.logger:
                     self.logger.debug(f"Failed to parse HTML text: {e}")
         if not paragraphs and text:
             # One paragraph per line: PowerPoint ignores new line characters inside a run
-            paragraphs = [TextParagraph(runs=[replace(base, text=line)], align=align) for line in text.split("\n")]
+            lines = text.split("\n") if self._breaks_lines(style_str) else [text]
+            paragraphs = [
+                TextParagraph(runs=[replace(base, text=collapse_space(line).strip(" "))], align=align) for line in lines
+            ]
         return self._finish(paragraphs)
 
     def _finish(self, paragraphs: List[TextParagraph]) -> List[TextParagraph]:
@@ -143,14 +146,18 @@ class TextReader:
         """Labels without html=1 are plain text, in which tags and entities stay as typed."""
         return self.style_extractor.extract_style_value(style_str, "html") == "1"
 
+    def _breaks_lines(self, style_str: str) -> bool:
+        """draw.io shows new lines in HTML labels as line breaks unless nl2Br=0."""
+        return not self._is_html(style_str) or self.style_extractor.extract_style_value(style_str, "nl2Br") != "0"
+
     def _parse_html(self, text: str, style_str: str) -> ET.Element:
-        is_html = self._is_html(style_str)
-        if not is_html:
+        if not self._is_html(style_str):
             text = html_module.escape(text, quote=False)
-        # draw.io shows new lines in HTML labels as line breaks unless nl2Br=0
-        if not is_html or self.style_extractor.extract_style_value(style_str, "nl2Br") != "0":
+        if self._breaks_lines(style_str):
             text = text.replace("\n", "<br>")
-        return lxml_html.fromstring(f"<div>{text}</div>")
+        root = lxml_html.fromstring(f"<div>{text}</div>")
+        drop_hidden(root)
+        return root
 
     def place_html(self, label: Label, cell: ET.Element, font_color: Optional[str]) -> List[Label]:
         """

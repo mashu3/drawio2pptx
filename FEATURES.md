@@ -102,7 +102,8 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
 | `fontFamily`, `fontSize`, `fontColor`, `fontStyle` | ✅ | ✅ | Japanese, Chinese and Korean text gets its language, so that PowerPoint shows it in a sans-serif font. **Limit of PowerPoint**: the Japanese version for Mac shows a backslash as `¥` in any font. The text itself still has the backslash | [text-format](spec/cases/text-format) |
-| Bold, italic, underline, strikethrough, superscript, subscript, fonts and colors in HTML | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
+| Bold, italic, underline, strikethrough, superscript, subscript, fonts, sizes and colors in HTML | ✅ | ✅ |  | [text-format](spec/cases/text-format), [text-styles-in-html](spec/cases/text-styles-in-html) |
+| Hidden parts and whitespace in HTML | ✅ | ✅ | As in browsers | [text-styles-in-html](spec/cases/text-styles-in-html) |
 | Letter spacing, case and background color in HTML | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-format](spec/cases/text-format) |
 | `labelBackgroundColor` | ✅ | ✅ | As highlighted text | [text-format](spec/cases/text-format), [connector-labels](spec/cases/connector-labels) |
 | Line breaks, paragraphs and HTML entities | ✅ | ✅ |  | [text-lines-and-lists](spec/cases/text-lines-and-lists), [text-with-tags](spec/cases/text-with-tags) |

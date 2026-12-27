@@ -125,6 +125,9 @@ def write_paragraphs(text_frame, label: Label, config: ConversionConfig) -> None
             margin = int(paragraph._p.get_or_add_pPr().attrib.pop("marL", 0)) / px_to_emu(1)
         for run_data in data.runs:
             _add_run(paragraph, run_data, data.align, label, config, margin)
+        if not any(run.text for run in data.runs):
+            # The height of an empty line does not depend on its run
+            ET.SubElement(paragraph._p, a("endParaRPr"), sz=str(_get_size(data.runs[0]).centipoints))
     if not label.paragraphs:
         text_frame.add_paragraph()  # PowerPoint needs one
 
@@ -156,6 +159,10 @@ def _set_bullet(paragraph, data: TextParagraph, start: int) -> None:
         ET.SubElement(properties, a("buChar"), char=char)
 
 
+def _get_size(run: TextRun) -> Pt:
+    return Pt(min(max(scale_font_size_for_pptx(run.font_size or _DEFAULT_FONT_SIZE), 1.0), _MAX_FONT_SIZE_PT))
+
+
 def _add_run(
     paragraph, data: TextRun, align: str, label: Label, config: ConversionConfig, margin: float = 0.0,
 ) -> None:
@@ -169,8 +176,7 @@ def _add_run(
         east_asian = east_asian_font(font.name, data.language)
         if east_asian:
             font._element.find(a("latin")).addnext(ET.Element(a("ea"), typeface=east_asian))
-    size = scale_font_size_for_pptx(data.font_size or _DEFAULT_FONT_SIZE)
-    font.size = Pt(min(max(size, 1.0), _MAX_FONT_SIZE_PT))
+    font.size = _get_size(data)
     font.bold, font.italic, font.underline = data.bold, data.italic, data.underline
     font.fill.solid()
     font.color.rgb = RGBColor.from_string(data.font_color or "000000")

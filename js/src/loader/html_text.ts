@@ -4,10 +4,8 @@ import { attribute } from "../dom";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
 import { normalizeImagePath } from "../media/image_utils";
 import { create, TextParagraph, TextRun, type BulletStyle } from "../model/model";
-import { parseNumber } from "../numbers";
 import { parseColor } from "./color";
 import { readImage, SPACE } from "./label_images";
-import { cssColor } from "./style";
 
 /** Elements that start and end a line, as in a browser. */
 export const BLOCK_TAGS = new Set([
@@ -17,12 +15,15 @@ export const BLOCK_TAGS = new Set([
 ]);
 
 /** What browsers do with the text of some elements. */
-const [ITALIC, MONOSPACED] = [{ italic: true }, { font_family: "Courier New" }];
+const [BOLD, ITALIC, MONOSPACED] = [{ bold: true }, { italic: true }, { font_family: "Courier New" }];
 const TAG_FORMATS: Record<string, Partial<TextRun>> = {
-  th: { bold: true }, ins: { underline: true }, mark: { background: "FFFF00", font_color: "000000" },
+  th: BOLD, b: BOLD, strong: BOLD, i: ITALIC, em: ITALIC, mark: { background: "FFFF00", font_color: "000000" },
   cite: ITALIC, dfn: ITALIC, var: ITALIC, address: ITALIC,
   code: MONOSPACED, kbd: MONOSPACED, samp: MONOSPACED, tt: MONOSPACED, pre: MONOSPACED,
 };
+
+/** Lines that also run through the elements in these. */
+const [UNDERLINED, STRUCK] = [["u", "ins"], ["s", "strike", "del"]];
 
 /** Relative to the text around them. */
 const TAG_SCALES: Record<string, number> = { small: 1 / 1.2, big: 1.2 };
@@ -39,12 +40,24 @@ const MARGINS: Record<string, number> = {
 /** Position of superscript and subscript in percent of the font size (PowerPoint defaults). */
 const BASELINES: Record<string, number> = { sup: 30, sub: -25 };
 
-/** Sizes of <font size="1"> to <font size="7">. */
-const FONT_SIZES = [8, 10, 12, 14, 18, 24, 36];
+/** Sizes of <font size="1"> to <font size="7">, and CSS names of sizes (px). */
+const FONT_SIZES = [10, 13, 16, 18, 24, 32, 48];
+const NAMED_SIZES: Record<string, number> = {
+  "xx-small": 9, "x-small": 10, small: 13, medium: 16, large: 18, "x-large": 24, "xx-large": 32, "xxx-large": 48,
+};
+const RELATIVE_SIZES: Record<string, number> = { smaller: 1 / 1.2, larger: 1.2 };
+
+/** Letters are about twice as wide as spaces. */
+const BLANK = "\u00a0\u00a0";
+
+/** Elements that browsers do not show. */
+const HIDDEN_TAGS = ["style", "script", "title", "head", "template", "noscript"];
 
 /** Font size of labels without one, line height of draw.io relative to the font size, and indent of some blocks (px). */
 const DEFAULT_FONT_SIZE = 12;
 const LINE_HEIGHT = 1.2;
+/** Of each level of a list, unless it has a padding. */
+const LIST_INDENT = 40;
 const INDENTS: Record<string, number> = { blockquote: 40, figure: 40, dd: 40 };
 
 export const ALIGNMENTS: Record<string, TextParagraph["align"]> = {
@@ -85,13 +98,15 @@ export function parseLength(text: string | undefined, fontSize: number): number 
   return Number(match[1]) * (lookup({ pt: 4 / 3, em: fontSize, rem: 16 }, match[2] ?? "") ?? 1);
 }
 
-/** The margin at a side, or null if it is not set. */
-export function getMargin(css: Css, side: "top" | "right" | "bottom" | "left", fontSize: number): number | null {
-  const values = (css.margin ?? "").split(/\s+/).filter(Boolean);
+/** The margin or padding at a side, or null if it is not set. */
+export function getMargin(
+  css: Css, side: "top" | "right" | "bottom" | "left", fontSize: number, name = "margin",
+): number | null {
+  const values = (css[name] ?? "").split(/\s+/).filter(Boolean);
   const index = ["top", "right", "bottom", "left"].indexOf(side);
   // Browsers use the opposite side, or the first one, for what is left out
   const value = values[index] ?? values[index - 2] ?? values[0];
-  return parseLength(css[`margin-${side}`], fontSize) ?? parseLength(value, fontSize);
+  return parseLength(css[`${name}-${side}`], fontSize) ?? parseLength(value, fontSize);
 }
 
 /** The margin above or below a block, which some of them have without CSS (px). */
@@ -115,20 +130,37 @@ function parseCount(text: string): number | null {
   return /^\d+$/.test(text) ? Number(text) : null;
 }
 
-function cssValue(css: string, name: string): string | null {
-  return new RegExp(`${name}:\\s*([^;]+)`).exec(css)?.[1].trim() ?? null;
+/** Convert a CSS font size to px. The size of the parent is for em, % and some names. Null if it is unknown. */
+function parseFontSize(value: string | undefined, parentSize: number): number | null {
+  const text = (value ?? "").trim().toLowerCase();
+  const scale = lookup(RELATIVE_SIZES, text);
+  const known = lookup(NAMED_SIZES, text) ?? (scale && parentSize * scale);
+  if (known) return known;
+  const match = /^(\d*\.?\d+)\s*(px|pt|em|rem|%)?$/.exec(text);
+  if (!match) return null;
+  return Number(match[1]) * (lookup({ pt: 4 / 3, em: parentSize, "%": parentSize / 100, rem: 16 }, match[2] ?? "") ?? 1);
 }
 
-/** Convert a CSS font size to px. "em" counts from the size of the parent. Returns null if it is unknown. */
-function parseFontSize(text: string, parentSize: number | null): number | null {
-  const match = /^(\d+(?:\.\d+)?)\s*(pt|px|em)$/i.exec(text);
-  if (!match) return parseNumber(text);
-  const size = Number(match[1]);
-  switch (match[2].toLowerCase()) {
-    case "pt": return size / 0.75;
-    case "em": return size * (parentSize ?? 12);
-    default: return size;
+/** Replace each piece of whitespace by a single space, as browsers do. A non-breaking space stays. */
+export function collapseSpace(text: string): string {
+  return text.replace(/[ \t\r\n\f]+/g, " ");
+}
+
+/** Remove what browsers do not show, and leave space where they do. */
+export function dropHidden(root: Element): void {
+  for (const element of Array.from(root.querySelectorAll("*"))) {
+    const css = parseCss(attribute(element, "style"));
+    if (
+      HIDDEN_TAGS.includes(element.localName) || css.display === "none" ||
+      parseFontSize(css["font-size"], DEFAULT_FONT_SIZE) === 0
+    ) {
+      element.remove();
+    } else if (css.visibility === "hidden") {
+      const texts = root.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      while (texts.nextNode()) texts.currentNode.nodeValue = texts.currentNode.nodeValue!.replace(/\S/gu, BLANK);
+    }
   }
+  root.normalize();
 }
 
 /** Collects the text of an HTML fragment line by line, in document order. */
@@ -149,7 +181,7 @@ export class ParagraphBuilder {
 
   private addText(text: string, style: TextRun): void {
     if (!this.keepsSpace) {
-      text = text.replace(/[ \t\r\n\f]+/g, " "); // a non-breaking space stays
+      text = collapseSpace(text);
       if (!this.runs.length || this.runs[this.runs.length - 1].text.endsWith(" ")) text = text.replace(/^ +/, "");
     }
     if (this.letterCase === "uppercase") text = text.toUpperCase();
@@ -162,7 +194,7 @@ export class ParagraphBuilder {
 
   private addImage(element: Element, css: Css, style: TextRun, fontSize: number): void {
     const source = attribute(element, "src").trim();
-    if (!source || css.display === "none") return;
+    if (!source) return;
     const [width, height] = ["width", "height"].map((name) =>
       parseLength(css[name], fontSize) || parseLength(attribute(element, name), fontSize) || null);
     if (css.display === "block") this.endLine();
@@ -206,11 +238,15 @@ export class ParagraphBuilder {
     const align = css["text-align"] || attribute(element, "align") || (tag === "center" ? "center" : "");
     block.align = lookup(ALIGNMENTS, align.toLowerCase()) ?? block.align;
     block.line_spacing = getLineSpacing(css["line-height"], fontSize) ?? block.line_spacing;
-    if (!["ul", "ol", "li"].includes(tag)) {
+    if (tag === "ul" || tag === "ol") {
+      const padding = getMargin(css, "left", fontSize, "padding") ?? LIST_INDENT;
+      block.indent += (getMargin(css, "left", fontSize) ?? 0) + padding - LIST_INDENT;
+    } else if (tag !== "li") {
       // Except for definitions, there is as much space on the right
       const usual = block.align === "center" && tag !== "dd" ? 0 : lookup(INDENTS, tag) ?? 0;
       const margin = getMargin(css, "left", fontSize) ?? usual;
-      block.indent = Math.max(block.indent + margin + (parseLength(css["padding-left"], fontSize) ?? 0), 0);
+      const padding = parseLength(css["padding-left"], fontSize) ?? 0;
+      block.indent = Math.max(block.indent + margin + padding, -LIST_INDENT * this.lists.length);
     }
     return block;
   }
@@ -232,48 +268,42 @@ export class ParagraphBuilder {
   /** The format of an element, which inherits the one of its parent, with its CSS and font size (px). */
   readStyle(element: Element, parent: TextRun): [style: TextRun, css: Css, fontSize: number] {
     const tag = element.localName;
-    const css = attribute(element, "style");
-    parent = create(TextRun, { ...parent, ...lookup(TAG_FORMATS, tag) });
-    const ownScale = lookup(TAG_SCALES, tag);
-    if (ownScale) parent.font_size = (parent.font_size || this.base.font_size || DEFAULT_FONT_SIZE) * ownScale;
-    const style = create(TextRun, parent);
-    const inherited = parent.font_family || this.base.font_family || DEFAULT_FONT_FAMILY;
-    style.font_family = inherited;
-    if (tag === "font") {
-      style.font_family = attribute(element, "face") || inherited;
-      const size = attribute(element, "size").trim();
-      if (/^[+-]?\d+$/.test(size)) style.font_size = FONT_SIZES[Number(size) - 1] ?? 12;
+    const css = parseCss(attribute(element, "style"));
+    const style = create(TextRun, { ...parent, ...lookup(TAG_FORMATS, tag) });
+    style.font_family ||= this.base.font_family || DEFAULT_FONT_FAMILY;
+    const outerSize = parent.font_size || this.base.font_size || DEFAULT_FONT_SIZE;
+    const [scale, headingScale] = [lookup(TAG_SCALES, tag), lookup(HEADING_SCALE, tag)];
+    if (scale) {
+      style.font_size = outerSize * scale;
+    } else if (headingScale) {
+      style.bold = true;
+      style.font_size = (this.base.font_size || DEFAULT_FONT_SIZE) * headingScale;
+    } else if (tag === "font") {
+      style.font_family = attribute(element, "face") || style.font_family;
+      const size = /^\s*([+-]?)(\d+)/.exec(attribute(element, "size"));
+      if (size) {
+        const number = size[1] ? 3 + Number(size[1] + size[2]) : Number(size[2]);
+        style.font_size = FONT_SIZES[Math.min(Math.max(number, 1), 7) - 1];
+      }
       if (attribute(element, "color")) style.font_color = parseColor(attribute(element, "color"));
     }
-    const family = cssValue(css, "font-family");
-    if (family !== null) style.font_family = family.replace(/^["']+|["']+$/g, "") || inherited;
-    const size = cssValue(css, "font-size");
-    if (size !== null) style.font_size = parseFontSize(size, parent.font_size);
-    style.font_color = cssColor(css) ?? style.font_color;
-    const weight = cssValue(css, "font-weight")?.toLowerCase();
-    if (weight !== undefined) style.bold = ["bold", "bolder", "700", "800", "900"].includes(weight);
-    const slant = cssValue(css, "font-style")?.toLowerCase();
-    if (slant !== undefined) style.italic = slant === "italic" || slant === "oblique";
-    const decoration = cssValue(css, "text-decoration")?.toLowerCase();
-    if (decoration !== undefined) style.underline = decoration.includes("underline");
-
-    if (tag === "b" || tag === "strong") style.bold = true;
-    if (tag === "i" || tag === "em") style.italic = true;
-    if (tag === "u") style.underline = true;
-    style.strike ||= ["s", "strike", "del"].includes(tag) || css.toLowerCase().replaceAll(" ", "").includes("line-through");
+    style.font_family = (css["font-family"] ?? "").replace(/^["']+|["']+$/g, "") || style.font_family;
+    style.font_size = parseFontSize(css["font-size"], outerSize) || style.font_size;
+    style.font_color = parseColor(css.color) ?? style.font_color;
+    const weight = (css["font-weight"] ?? "").toLowerCase();
+    if (/^(bold|bolder|normal|lighter|\d+)$/.test(weight)) style.bold = weight.startsWith("bold") || Number(weight) >= 600;
+    const slant = (css["font-style"] ?? "").toLowerCase();
+    if (/^(italic|normal|oblique.*)$/.test(slant)) style.italic = slant !== "normal";
+    const lines = (css["text-decoration"] || css["text-decoration-line"] || "").toLowerCase();
+    style.underline = parent.underline || (lines ? lines.includes("underline") : UNDERLINED.includes(tag));
+    style.strike = parent.strike || (lines ? lines.includes("line-through") : STRUCK.includes(tag));
     if (tag === "a") style.link = element.getAttribute("href");
     style.baseline = lookup(BASELINES, tag) ?? parent.baseline;
-    const properties = parseCss(css);
-    style.background = parseColor(properties["background-color"] || properties.background) ?? parent.background;
-    const scale = lookup(HEADING_SCALE, tag);
-    if (scale !== undefined) {
-      style.bold = true;
-      if (!("font-size" in properties)) style.font_size = (this.base.font_size || DEFAULT_FONT_SIZE) * scale;
-    }
+    style.background = parseColor(css["background-color"] || css.background) ?? style.background;
     const fontSize = style.font_size || this.base.font_size || DEFAULT_FONT_SIZE;
-    const spacing = properties["letter-spacing"];
+    const spacing = css["letter-spacing"];
     style.letter_spacing = spacing === "normal" ? 0 : parseLength(spacing, fontSize) ?? parent.letter_spacing;
-    return [style, properties, fontSize];
+    return [style, css, fontSize];
   }
 
   /** Add the content of an element, which inherits the style of its parent. */

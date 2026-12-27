@@ -25,10 +25,13 @@ BLOCK_TAGS = {
 # What browsers do with the text of some elements
 _ITALIC, _MONOSPACED = {"italic": True}, {"font_family": "Courier New"}
 _TAG_FORMATS: Dict[str, dict] = {
-    "th": {"bold": True}, "ins": {"underline": True}, "mark": {"background": "FFFF00", "font_color": "000000"},
+    "th": {"bold": True}, "b": {"bold": True}, "strong": {"bold": True}, "i": _ITALIC, "em": _ITALIC,
+    "mark": {"background": "FFFF00", "font_color": "000000"},
     "cite": _ITALIC, "dfn": _ITALIC, "var": _ITALIC, "address": _ITALIC,
     "code": _MONOSPACED, "kbd": _MONOSPACED, "samp": _MONOSPACED, "tt": _MONOSPACED, "pre": _MONOSPACED,
 }
+# Lines that also run through the elements in these
+_DECORATIONS = {"underline": ("u", "ins"), "line-through": ("s", "strike", "del")}
 # Relative to the text around them
 _TAG_SCALES = {"small": 1 / 1.2, "big": 1.2}
 
@@ -47,7 +50,20 @@ _BASELINES = {"sup": 30, "sub": -25}
 # Font size of labels without one, line height of draw.io relative to the font size, and indent of some blocks (px)
 _DEFAULT_FONT_SIZE = 12.0
 _LINE_HEIGHT = 1.2
+_LIST_INDENT = 40.0  # Of each level of a list, unless it has a padding
 _INDENTS = {"blockquote": 40.0, "figure": 40.0, "dd": 40.0}
+
+# Sizes of <font size="1"> to <font size="7">, and CSS names of sizes (px)
+_FONT_SIZES = (10.0, 13.0, 16.0, 18.0, 24.0, 32.0, 48.0)
+_NAMED_SIZES = {
+    "xx-small": 9.0, "x-small": 10.0, "small": 13.0, "medium": 16.0, "large": 18.0, "x-large": 24.0, "xx-large": 32.0,
+    "xxx-large": 48.0,
+}
+_RELATIVE_SIZES = {"smaller": 1 / 1.2, "larger": 1.2}
+_FONT_SIZE = re.compile(r"(\d*\.?\d+)\s*(px|pt|em|rem|%)?")
+
+# Elements that browsers do not show
+_HIDDEN_TAGS = ("style", "script", "title", "head", "template", "noscript")
 
 # Whitespace that HTML collapses. A non-breaking space is not part of it.
 _COLLAPSIBLE_SPACE = re.compile(r"[ \t\r\n\f]+")
@@ -65,12 +81,37 @@ _LIST_STYLES = {
 # Color of a rule in browsers
 _RULE_COLOR = "808080"
 
+_FONT_TAG_SIZE = re.compile(r"\s*([+-]?)(\d+)")
 _LENGTH = re.compile(r"(-?\d*\.?\d+)(px|pt|em|rem|%)?")
 
 
 def parse_css(text: str) -> Dict[str, str]:
     entries = (part.split(":", 1) for part in text.split(";") if ":" in part)
     return {name.strip().lower(): value.replace("!important", "").strip() for name, value in entries}
+
+
+def collapse_space(text: str) -> str:
+    """Replace each piece of whitespace by a single space, as browsers do."""
+    return _COLLAPSIBLE_SPACE.sub(" ", text)
+
+
+def _blank(text: Optional[str]) -> Optional[str]:
+    """Spaces instead of letters, which are about twice as wide."""
+    return text and re.sub(r"\S", "\u00a0\u00a0", text)
+
+
+def drop_hidden(root) -> None:
+    """Remove what browsers do not show, and leave space where they do."""
+    for elem in [elem for elem in root.iter() if isinstance(elem.tag, str)]:
+        css = parse_css(elem.get("style", ""))
+        if elem is not root and (
+            elem.tag in _HIDDEN_TAGS or css.get("display") == "none" or _parse_font_size(css.get("font-size")) == 0
+        ):
+            elem.drop_tree()
+        elif css.get("visibility") == "hidden":
+            elem.text = _blank(elem.text)
+            for child in elem.iterdescendants():
+                child.text, child.tail = _blank(child.text), _blank(child.tail)
 
 
 def parse_length(text: Optional[str], font_size: float) -> Optional[float]:
@@ -81,14 +122,14 @@ def parse_length(text: Optional[str], font_size: float) -> Optional[float]:
     return float(match.group(1)) * {"pt": 4 / 3, "em": font_size, "rem": 16.0}.get(match.group(2), 1.0)
 
 
-def get_margin(css: Dict[str, str], side: str, font_size: float) -> Optional[float]:
-    """The margin at a side (top, right, bottom or left), or None if it is not set."""
-    values = css.get("margin", "").split()
+def get_margin(css: Dict[str, str], side: str, font_size: float, name: str = "margin") -> Optional[float]:
+    """The margin or padding at a side (top, right, bottom or left), or None if it is not set."""
+    values = css.get(name, "").split()
     if values:
         index = ("top", "right", "bottom", "left").index(side)
         # Browsers use the opposite side, or the first one, for what is left out
         values = values[index] if index < len(values) else values[index - 2 if index - 2 in range(len(values)) else 0]
-    own = parse_length(css.get(f"margin-{side}"), font_size)
+    own = parse_length(css.get(f"{name}-{side}"), font_size)
     return own if own is not None else parse_length(values or None, font_size)
 
 
@@ -128,7 +169,7 @@ class ParagraphBuilder:
     def add_text(self, text: Optional[str], style: TextRun) -> None:
         text = text or ""
         if not self._keeps_space:
-            text = _COLLAPSIBLE_SPACE.sub(" ", text)
+            text = collapse_space(text)
             if not self._runs or self._runs[-1].text.endswith(" "):
                 text = text.lstrip(" ")
         if self._case == "uppercase":
@@ -143,7 +184,7 @@ class ParagraphBuilder:
     def add_image(self, elem, css: Dict[str, str], style: TextRun, font_size: float) -> None:
         source = (elem.get("src") or "").strip()
         display = css.get("display")
-        if not source or display == "none":
+        if not source:
             return
         width, height = (
             parse_length(css.get(name), font_size) or parse_length(elem.get(name), font_size) or None
@@ -187,13 +228,19 @@ class ParagraphBuilder:
         align = (css.get("text-align") or elem.get("align") or ("center" if tag == "center" else "")).lower()
         block.align = ALIGNMENTS.get(align, block.align)
         block.line_spacing = get_line_spacing(css.get("line-height"), font_size) or block.line_spacing
-        if tag not in ("ul", "ol", "li"):
+        if tag in ("ul", "ol"):
+            padding = get_margin(css, "left", font_size, "padding")
+            block.indent += (get_margin(css, "left", font_size) or 0.0) + (
+                0.0 if padding is None else padding - _LIST_INDENT
+            )
+        elif tag != "li":
             margin = get_margin(css, "left", font_size)
             if margin is None:
                 margin = _INDENTS.get(tag, 0.0)
                 if block.align == "center" and tag != "dd":
                     margin = 0.0  # There is as much space on the right
-            block.indent = max(block.indent + margin + (parse_length(css.get("padding-left"), font_size) or 0.0), 0.0)
+            padding = parse_length(css.get("padding-left"), font_size) or 0.0
+            block.indent = max(block.indent + margin + padding, -_LIST_INDENT * len(self._lists))
         return block
 
     def _start_item(self, elem, css: Dict[str, str]) -> None:
@@ -217,29 +264,47 @@ class ParagraphBuilder:
     def read_style(self, elem, parent: TextRun) -> Tuple[TextRun, Dict[str, str], float]:
         """The format of an element, which inherits the one of its parent, with its CSS and font size (px)."""
         tag = elem.tag
-        parent = replace(parent, **_TAG_FORMATS.get(tag, {}))
+        css = parse_css(elem.get("style", ""))
+        style = replace(parent, text="", **_TAG_FORMATS.get(tag, {}))
+        style.font_family = style.font_family or self.base.font_family or DRAWIO_DEFAULT_FONT_FAMILY
+        outer_size = parent.font_size or self.base.font_size or _DEFAULT_FONT_SIZE
         if tag in _TAG_SCALES:
-            parent.font_size = (parent.font_size or self.base.font_size or _DEFAULT_FONT_SIZE) * _TAG_SCALES[tag]
-        style = _create_run_from_element(
-            elem, "", parent.font_color, parent.font_family, parent.font_size, parent.font_color,
-            parent.bold, parent.italic, parent.underline, self.base.font_family,
+            style.font_size = outer_size * _TAG_SCALES[tag]
+        elif tag in _HEADING_SCALE:
+            style.bold = True
+            style.font_size = float(self.base.font_size or _DEFAULT_FONT_SIZE) * _HEADING_SCALE[tag]
+        elif tag == "font":
+            style.font_family = elem.get("face") or style.font_family
+            size = _FONT_TAG_SIZE.match(elem.get("size") or "")
+            if size:
+                number = int(size.group(2))
+                number = {"+": 3 + number, "-": 3 - number}.get(size.group(1), number)
+                style.font_size = _FONT_SIZES[min(max(number, 1), 7) - 1]
+            if elem.get("color"):
+                style.font_color = ColorParser.parse(elem.get("color"))
+        style.font_family = css.get("font-family", "").strip("\"'") or style.font_family
+        style.font_size = _parse_font_size(css.get("font-size"), outer_size) or style.font_size
+        style.font_color = ColorParser.parse(css.get("color")) or style.font_color
+        weight = css.get("font-weight", "").lower()
+        if weight in ("bold", "bolder", "normal", "lighter") or weight.isdecimal():
+            style.bold = weight.startswith("bold") or weight.isdecimal() and int(weight) >= 600
+        slant = css.get("font-style", "").lower()
+        if slant in ("italic", "normal") or slant.startswith("oblique"):
+            style.italic = slant != "normal"
+        lines = (css.get("text-decoration") or css.get("text-decoration-line") or "").lower()
+        underline, strike = (
+            name in lines if lines else tag in tags for name, tags in _DECORATIONS.items()
         )
-        decoration = elem.get("style", "").lower().replace(" ", "")
-        style.strike = parent.strike or tag in ("s", "strike", "del") or "line-through" in decoration
+        style.underline, style.strike = parent.underline or underline, parent.strike or strike
         style.link = elem.get("href") if tag == "a" else parent.link
         style.baseline = _BASELINES.get(tag, parent.baseline)
-        css = parse_css(elem.get("style", ""))
-        if tag in _HEADING_SCALE:
-            style.bold = True
-            if "font-size" not in css:
-                style.font_size = float(self.base.font_size or _DEFAULT_FONT_SIZE) * _HEADING_SCALE[tag]
         font_size = style.font_size or self.base.font_size or _DEFAULT_FONT_SIZE
         spacing = parse_length(css.get("letter-spacing"), font_size)
         style.letter_spacing = 0.0 if css.get("letter-spacing") == "normal" else (
             parent.letter_spacing if spacing is None else spacing
         )
         style.background = (
-            ColorParser.parse(css.get("background-color") or css.get("background")) or parent.background
+            ColorParser.parse(css.get("background-color") or css.get("background")) or style.background
         )
         return style, css, font_size
 
@@ -321,7 +386,9 @@ def html_to_paragraphs(html_text: str, default_font_color: str = None,
                    font_family=default_font_family, font_size=default_font_size)
     try:
         builder = ParagraphBuilder(base, TextParagraph(align=align))
-        builder.walk(lxml_html.fromstring(f"<div>{html_text}</div>"), base)
+        root = lxml_html.fromstring(f"<div>{html_text}</div>")
+        drop_hidden(root)
+        builder.walk(root, base)
         return builder.paragraphs
     except Exception as e:
         # Process as plain text if parsing fails
@@ -329,159 +396,19 @@ def html_to_paragraphs(html_text: str, default_font_color: str = None,
         return [TextParagraph(runs=[base], align=align)]
 
 
-def _create_run_from_element(elem, text: str, default_font_color: str = None,
-                             parent_font_family: Optional[str] = None,
-                             parent_font_size: Optional[float] = None,
-                             parent_font_color: Optional[str] = None,
-                             parent_bold: bool = False,
-                             parent_italic: bool = False,
-                             parent_underline: bool = False,
-                             default_font_family: Optional[str] = None) -> TextRun:
-    """Create TextRun from element (extract font information, inherit parent element's style)"""
-    # Use parent element's style as default (use default if parent is None or empty string)
-    # Treat empty string as None
-    effective_parent_font_family = parent_font_family if parent_font_family else None
-    effective_default_font_family = default_font_family if default_font_family else None
-    font_family = effective_parent_font_family or effective_default_font_family
-    font_size = parent_font_size
-    font_color = parent_font_color or default_font_color
-    bold = parent_bold
-    italic = parent_italic
-    underline = parent_underline
-    
-    # Extract font information from <font> tag
-    if elem.tag == 'font':
-        # face attribute (font family)
-        face_value = elem.get('face')
-        font_family = face_value if face_value else None
-        # size attribute (font size, relative value 1-7)
-        size_attr = elem.get('size')
-        if size_attr:
-            try:
-                size_int = int(size_attr)
-                # Convert relative size to pt (1=8pt, 2=10pt, 3=12pt, 4=14pt, 5=18pt, 6=24pt, 7=36pt)
-                size_map = {1: 8, 2: 10, 3: 12, 4: 14, 5: 18, 6: 24, 7: 36}
-                font_size = size_map.get(size_int, 12)
-            except ValueError:
-                # Invalid size attribute, keep default
-                pass
-        # color attribute
-        color_attr = elem.get('color')
-        if color_attr:
-            font_color = ColorParser.parse(color_attr)
-    
-    # Extract font information from style attribute
-    style_attr = elem.get('style', '')
-    if style_attr:
-        # font-family
-        font_family_match = re.search(r'font-family:\s*([^;]+)', style_attr)
-        if font_family_match:
-            extracted_font = font_family_match.group(1).strip().strip('"\'')
-            font_family = extracted_font if extracted_font else None
-        
-        # font-size
-        font_size_match = re.search(r'font-size:\s*([^;]+)', style_attr)
-        if font_size_match:
-            size_str = font_size_match.group(1).strip()
-            # Base size for relative units (em): prefer current inherited size.
-            font_size = _parse_font_size(size_str, base_size=parent_font_size)
-        
-        # color
-        color_match = re.search(r'(?<![\w-])color:\s*([^;]+)', style_attr)
-        if color_match:
-            color_value = color_match.group(1).strip()
-            parsed_color = ColorParser.parse(color_value)
-            if parsed_color:
-                font_color = parsed_color
-        
-        # font-weight (bold)
-        font_weight_match = re.search(r'font-weight:\s*([^;]+)', style_attr)
-        if font_weight_match:
-            weight = font_weight_match.group(1).strip().lower()
-            bold = weight in ['bold', 'bolder', '700', '800', '900']
-        
-        # font-style (italic)
-        font_style_match = re.search(r'font-style:\s*([^;]+)', style_attr)
-        if font_style_match:
-            style = font_style_match.group(1).strip().lower()
-            italic = style == 'italic' or style == 'oblique'
-        
-        # text-decoration (underline)
-        text_decoration_match = re.search(r'text-decoration:\s*([^;]+)', style_attr)
-        if text_decoration_match:
-            decoration = text_decoration_match.group(1).strip().lower()
-            underline = 'underline' in decoration
-    
-    # <b>, <strong> tags
-    if elem.tag in ['b', 'strong']:
-        bold = True
-    
-    # <i>, <em> tags
-    if elem.tag in ['i', 'em']:
-        italic = True
-    
-    # <u> tag
-    if elem.tag == 'u':
-        underline = True
-    
-    # If font family is not set (None or empty string), inherit parent's font family
-    if not font_family:
-        font_family = effective_parent_font_family or effective_default_font_family
-    
-    # If still None, use draw.io's default font (final fallback)
-    if not font_family:
-        font_family = DRAWIO_DEFAULT_FONT_FAMILY
-    
-    return TextRun(
-        text=text,
-        font_family=font_family,
-        font_size=font_size,
-        font_color=font_color,
-        bold=bold,
-        italic=italic,
-        underline=underline
-    )
-
-
-def _parse_font_size(size_str: str, base_size: Optional[float] = None) -> Optional[float]:
+def _parse_font_size(size_str: Optional[str], base_size: Optional[float] = None) -> Optional[float]:
     """
-    Convert CSS font-size into the converter's internal font-size unit.
+    Convert a CSS font size to px, the unit of fontSize in draw.io styles, or return None if it is unknown.
 
-    Important:
-        This project stores TextRun.font_size in the same unit as draw.io's style 'fontSize'
-        (best-effort treated as "draw.io units"), and later converts it to PowerPoint points
-        via scale_font_size_for_pptx(). Therefore, this function must NOT convert px->pt here,
-        otherwise font sizes get scaled twice.
+    base_size is the size of the text around it, which em, % and some names count from.
     """
-    if not size_str:
+    text = (size_str or "").strip().lower()
+    base = _DEFAULT_FONT_SIZE if base_size is None else base_size
+    if text in _NAMED_SIZES:
+        return _NAMED_SIZES[text]
+    if text in _RELATIVE_SIZES:
+        return base * _RELATIVE_SIZES[text]
+    match = _FONT_SIZE.fullmatch(text)
+    if not match:
         return None
-    
-    size_str = size_str.strip()
-    
-    # pt unit -> convert to draw.io units (assume 96 DPI: 1px = 0.75pt)
-    pt_match = re.match(r'^(\d+(?:\.\d+)?)\s*pt$', size_str, re.IGNORECASE)
-    if pt_match:
-        pt_value = float(pt_match.group(1))
-        # pt -> px-equivalent
-        return pt_value / 0.75
-    
-    # px unit
-    px_match = re.match(r'^(\d+(?:\.\d+)?)\s*px$', size_str, re.IGNORECASE)
-    if px_match:
-        return float(px_match.group(1))
-    
-    # em unit (relative to current font size)
-    em_match = re.match(r'^(\d+(?:\.\d+)?)\s*em$', size_str, re.IGNORECASE)
-    if em_match:
-        em_value = float(em_match.group(1))
-        effective_base = base_size if base_size is not None else 12.0
-        return float(effective_base) * em_value
-    
-    # Numeric only (treat as draw.io units)
-    try:
-        return float(size_str)
-    except ValueError:
-        # Invalid numeric format, return None
-        pass
-    
-    return None
+    return float(match.group(1)) * {"pt": 4 / 3, "em": base, "%": base / 100, "rem": 16.0}.get(match.group(2), 1.0)

@@ -116,7 +116,10 @@ export function writeParagraphs(label: Label, slide: Slide, config: ConversionCo
       const relate = (link: string) => (isWebLink(link) ? slide.relate({ link }) : null);
       return run.formula ? writeFormula(node, run.formula, data.align, relate, space) : node;
     });
-    paragraphs.push(el("a:p", {}, writeFormat(data, isMoved ? 0 : margin, start, label), ...runs));
+    // The height of an empty line does not depend on its run
+    const isEmpty = !data.rule && !data.runs.some(({ text }) => text);
+    const end = isEmpty ? el("a:endParaRPr", { sz: getSize(data.runs[0]) }) : null;
+    paragraphs.push(el("a:p", {}, writeFormat(data, isMoved ? 0 : margin, start, label), ...runs, end));
   }
   return paragraphs.length ? paragraphs : [el("a:p")]; // PowerPoint needs one
 }
@@ -158,6 +161,11 @@ function writeFormat(data: TextParagraph, margin: number, start: number, label: 
   );
 }
 
+/** The size of a text in hundredths of a point. */
+function getSize({ font_size: size }: TextRun): number {
+  return ptToHundredths(Math.min(Math.max((size || DEFAULT_FONT_SIZE) * PT_PER_PX, 1), MAX_FONT_SIZE_PT));
+}
+
 function writeRun(data: TextRun, label: Label, slide: Slide, config: ConversionConfig): XmlNode {
   const family = data.font_family || DEFAULT_FONT_FAMILY;
   const typeface = lookup(config.fontReplacements, family) || family;
@@ -167,7 +175,7 @@ function writeRun(data: TextRun, label: Label, slide: Slide, config: ConversionC
     "a:rPr",
     {
       lang: data.language, altLang: data.language && "en-US",
-      sz: ptToHundredths(Math.min(Math.max((data.font_size || DEFAULT_FONT_SIZE) * PT_PER_PX, 1), MAX_FONT_SIZE_PT)),
+      sz: getSize(data),
       b: Number(data.bold), i: Number(data.italic),
       u: data.underline ? "sng" : "none", strike: data.strike ? "sngStrike" : null,
       baseline: data.baseline ? data.baseline * 1000 : null,

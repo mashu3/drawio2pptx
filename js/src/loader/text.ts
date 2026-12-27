@@ -6,7 +6,7 @@ import { create, Label, TextParagraph, TextRun } from "../model/model";
 import { parseNumber } from "../numbers";
 import { readFormulas } from "./formulas";
 import { layOutHtml } from "./html_tables";
-import { applyDefaults, htmlToParagraphs, withoutFlags } from "./html_text";
+import { applyDefaults, collapseSpace, dropHidden, htmlToParagraphs, withoutFlags } from "./html_text";
 import { parseColor } from "./color";
 import { placeImages, reserveSpace } from "./label_images";
 import { parseStyle, type CellStyle } from "./style";
@@ -71,10 +71,14 @@ function readSource(
 /** Labels without html=1 are plain text, in which tags and entities stay as typed. */
 const isHtml = (style: StyleValues) => style.html === "1";
 
+/** draw.io shows new lines in HTML labels as line breaks unless nl2Br=0. */
+const breaksLines = (style: StyleValues) => !isHtml(style) || style.nl2Br !== "0";
+
 function parseLabel(text: string, style: StyleValues): Element {
   if (!isHtml(style)) text = text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
-  // draw.io shows new lines in HTML labels as line breaks unless nl2Br=0
-  return parseHtml(isHtml(style) && style.nl2Br === "0" ? text : text.replaceAll("\n", "<br>"));
+  const root = parseHtml(breaksLines(style) ? text.replaceAll("\n", "<br>") : text);
+  dropHidden(root);
+  return root;
 }
 
 /** Convert the label of a cell to paragraphs. */
@@ -85,12 +89,14 @@ export function readText(source: string, fontColor: string | null, styleText: st
   let paragraphs: TextParagraph[] = [];
   if (isHtml(style) && /[<&]/.test(text)) {
     paragraphs = htmlToParagraphs(parseLabel(text, style), base, align);
-    if (!paragraphs.length) text = parseHtml(text).textContent ?? "";
+    if (!paragraphs.length) text = parseLabel(text, style).textContent!.trim();
   }
   if (!paragraphs.length && text) {
     // One paragraph per line: PowerPoint ignores new line characters inside a run
-    paragraphs = text.split("\n").map((line) =>
-      create(TextParagraph, { align, runs: [create(TextRun, { ...base, text: line })] }),
+    paragraphs = (breaksLines(style) ? text.split("\n") : [text]).map((line) =>
+      create(TextParagraph, {
+        align, runs: [create(TextRun, { ...base, text: collapseSpace(line).replace(/^ | $/g, "") })],
+      }),
     );
   }
   return reserveSpace(readFormulas(paragraphs));
