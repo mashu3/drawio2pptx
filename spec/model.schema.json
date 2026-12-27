@@ -13,6 +13,7 @@
       "properties": {
         "type": {"type": "string"},
         "filled": {"type": "boolean", "default": true},
+        "pattern": {"type": "string"},
         "size": {"type": "number"},
         "fill": {"type": "string"},
         "stroke": {"type": "string"}

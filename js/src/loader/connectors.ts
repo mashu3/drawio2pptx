@@ -1,4 +1,6 @@
 /** Turns the edges of draw.io into connectors of the intermediate model, and their labels into texts. */
+import { DEFAULT_ARROW_SIZE, FILL_PATTERNS, findNativeArrow } from "../data/lines";
+import { lookup } from "../data/lookup";
 import { styleNumber, type StyleValues } from "../data/shapes";
 import { attribute, findChildren, findFirst } from "../dom";
 import { anchorPoint, perimeterPoint, type Outline } from "../geom/perimeter";
@@ -21,6 +23,10 @@ import { widen } from "./wide_connectors";
 
 /** How far (px) a loose end may be from a shape and still be attached to it. */
 const ATTACH_DISTANCE = 30;
+
+/** Size of the smallest arrowheads that show their hatching, in line widths, and those with other fills or none. */
+const HATCHED_SIZE = 12;
+const NEVER_HATCHED = /^(er|many|open|sysml)/i;
 
 type Outlines = Map<string | null, Outline>;
 /** Cells of tables are a group. */
@@ -250,8 +256,28 @@ export function readConnector(
     end_arrow: readArrow(values, "end", style.stroke, "classic"),
     style: style.build(page, style.fill),
   });
+  hatchArrows(connector, values);
   const labels = readLabels(cell, style, page, connector);
   return { points, elements: [...widen(connector, values.shape ?? "", values), ...labels] };
+}
+
+/**
+ * Give arrowheads the hatching of draw.io, or make them hollow if they are too small for it.
+ *
+ * Those that follow a shape together with their line stay as they are, because PowerPoint has no hatched ones.
+ */
+function hatchArrows(connector: ConnectorElement, values: StyleValues): void {
+  const { start_arrow, end_arrow, source_id, target_id, style } = connector;
+  const name = values.fillStyle || "auto";
+  const isKnown = name !== "hachure" && lookup(FILL_PATTERNS, name) !== undefined;
+  if (name === "solid" || (values.sketch !== "1" && !isKnown)) return;
+  const width = style.stroke_width;
+  for (const arrow of [start_arrow, end_arrow]) {
+    if (!arrow?.filled || NEVER_HATCHED.test(arrow.type)) continue;
+    if ((source_id || target_id) && findNativeArrow(arrow, width)) continue;
+    if ((arrow.size ?? DEFAULT_ARROW_SIZE) < HATCHED_SIZE * Math.max(width, 1)) arrow.filled = false;
+    else arrow.pattern = name === "cross-hatch" ? "cross-hatch" : "hachure";
+  }
 }
 
 /** The label of the connector itself, and the ones that are cells of their own. */

@@ -4,7 +4,7 @@
       "id": "page-1",
       "name": "Page-1",
       "width": 800.0,
-      "height": 700.0,
+      "height": 820.0,
       "elements": [
         {
           "type": "shape",
@@ -393,7 +393,7 @@
           "id": "straight",
           "points": [[40.0, 460.0], [340.0, 460.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classic"},
+          "end_arrow": {"type": "classic", "filled": false},
           "style": {"stroke": "000000", "sketch": true}
         },
         {
@@ -401,22 +401,22 @@
           "id": "up",
           "points": [[340.0, 560.0], [40.0, 490.0]],
           "corner_radius": 10.0,
-          "start_arrow": {"type": "oval"},
-          "end_arrow": {"type": "block"},
+          "start_arrow": {"type": "oval", "filled": false},
+          "end_arrow": {"type": "block", "filled": false},
           "style": {"stroke": "000000", "sketch": true}
         },
         {
           "type": "connector",
           "id": "elbow",
           "points": [[400.0, 460.0], [480.0, 460.0], [480.0, 560.0], [560.0, 560.0]],
-          "end_arrow": {"type": "classic"},
+          "end_arrow": {"type": "classic", "filled": false},
           "style": {"stroke": "000000", "sketch": true}
         },
         {
           "type": "connector",
           "id": "back",
           "points": [[760.0, 560.0], [760.0, 500.0], [600.0, 500.0], [600.0, 460.0]],
-          "end_arrow": {"type": "classic"},
+          "end_arrow": {"type": "classic", "filled": false},
           "style": {"stroke": "000000", "sketch": true}
         },
         {
@@ -424,7 +424,7 @@
           "id": "round",
           "points": [[40.0, 600.0], [120.0, 660.0], [240.0, 600.0], [340.0, 600.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classic"},
+          "end_arrow": {"type": "classic", "filled": false},
           "style": {"stroke": "000000", "sketch": true}
         },
         {
@@ -433,7 +433,7 @@
           "points": [[400.0, 600.0], [480.0, 600.0], [480.0, 660.0], [560.0, 660.0]],
           "curved": true,
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classic"},
+          "end_arrow": {"type": "classic", "filled": false},
           "style": {"stroke": "000000", "sketch": true}
         },
         {
@@ -441,7 +441,7 @@
           "id": "across",
           "points": [[600.0, 630.0], [760.0, 630.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classic"},
+          "end_arrow": {"type": "classic", "filled": false},
           "style": {"stroke": "000000", "sketch": true}
         },
         {
@@ -449,8 +449,85 @@
           "id": "jumping",
           "points": [[680.0, 600.0], [680.0, 660.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classic"},
+          "end_arrow": {"type": "classic", "filled": false},
           "jumps": {"kind": "arc", "size": 3.0, "points": [[680.0, 630.0]]},
+          "style": {"stroke": "000000", "sketch": true}
+        },
+        {
+          "type": "connector",
+          "id": "h1",
+          "points": [[40.0, 720.0], [200.0, 720.0]],
+          "corner_radius": 10.0,
+          "start_arrow": {"type": "diamond", "pattern": "hachure", "size": 20.0},
+          "end_arrow": {"type": "block", "pattern": "hachure", "size": 24.0},
+          "style": {"stroke": "000000", "sketch": true}
+        },
+        {
+          "type": "connector",
+          "id": "h2",
+          "points": [[240.0, 720.0], [400.0, 720.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic", "pattern": "cross-hatch", "size": 24.0, "fill": "FF0000"},
+          "style": {"stroke": "0000FF", "sketch": true}
+        },
+        {
+          "type": "connector",
+          "id": "h3",
+          "points": [[440.0, 720.0], [600.0, 720.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic", "size": 24.0},
+          "style": {"stroke": "000000", "sketch": true}
+        },
+        {
+          "type": "connector",
+          "id": "h4",
+          "points": [[640.0, 720.0], [800.0, 720.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic", "size": 24.0},
+          "style": {"stroke": "000000", "sketch": true}
+        },
+        {
+          "type": "connector",
+          "id": "h5",
+          "points": [[40.0, 770.0], [200.0, 770.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "oval", "pattern": "hachure", "size": 24.0},
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "h6",
+          "points": [[240.0, 770.0], [400.0, 770.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "ERzeroToMany", "size": 14.0},
+          "style": {"stroke": "000000", "sketch": true}
+        },
+        {
+          "type": "shape",
+          "id": "ha",
+          "x": 440.0,
+          "y": 760.0,
+          "w": 40.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000", "sketch": true}
+        },
+        {
+          "type": "shape",
+          "id": "hb",
+          "x": 560.0,
+          "y": 760.0,
+          "w": 40.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000", "sketch": true}
+        },
+        {
+          "type": "connector",
+          "id": "h7",
+          "points": [[480.0, 780.0], [560.0, 780.0]],
+          "corner_radius": 10.0,
+          "source_id": "ha",
+          "target_id": "hb",
+          "end_arrow": {"type": "classic"},
           "style": {"stroke": "000000", "sketch": true}
         }
       ]

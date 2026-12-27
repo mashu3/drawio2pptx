@@ -46,7 +46,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | `shadow` | ✅ | ✅ | On cells and on the page. If a shape has several parts, only the first one has a shadow | [shadow](spec/cases/shadow), [connector-styles](spec/cases/connector-styles) |
 | Color, offset, blur and opacity of shadows (`shadowColor`, …) | ✅ | ✅ |  | [shadow](spec/cases/shadow) |
 | `glass` | ✅ | ✅ | Of rectangles, ellipses and swimlanes. Other shapes stay matte | [glass-and-patterns](spec/cases/glass-and-patterns) |
-| Hand-drawn look and hatchings (`sketch`, `comic`, `fillStyle`) | 🔶 | 🔶 | Hatchings become patterns of PowerPoint on white. Lines are sketched outlines of PowerPoint, which older versions show as straight lines. Curved connectors and less common shapes keep their exact lines | [sketched-lines](spec/cases/sketched-lines), [line-and-fill-styles](spec/cases/line-and-fill-styles) |
+| Hand-drawn look and hatchings (`sketch`, `comic`, `fillStyle`) | 🔶 | 🔶 | Hatchings become patterns of PowerPoint on white. Lines are sketched outlines of PowerPoint, which older versions show as straight lines. Curved connectors and less common shapes keep their exact lines. Arrowheads are hollow or hatched as in draw.io. **On purpose**: those of connectors that are attached to a shape stay filled, because PowerPoint has no others that follow a shape that is moved | [sketched-lines](spec/cases/sketched-lines), [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 | Double borders (`double`) | ✅ | ✅ |  | [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
 | `linecap`, `linejoin` | ✅ | ✅ |  | [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 

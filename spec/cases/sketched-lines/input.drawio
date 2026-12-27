@@ -128,6 +128,33 @@
             <mxPoint x="680" y="660" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
+        <mxCell id="h1" value="" style="sketch=1;endSize=24;endArrow=block;startArrow=diamond;startSize=20;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="720" as="sourcePoint"/><mxPoint x="200" y="720" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="h2" value="" style="sketch=1;endSize=24;fillStyle=cross-hatch;strokeColor=#0000FF;endFillColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="240" y="720" as="sourcePoint"/><mxPoint x="400" y="720" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="h3" value="" style="sketch=1;endSize=24;fillStyle=solid;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="440" y="720" as="sourcePoint"/><mxPoint x="600" y="720" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="h4" value="" style="comic=1;endSize=24;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="640" y="720" as="sourcePoint"/><mxPoint x="800" y="720" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="h5" value="" style="fillStyle=hatch;endSize=24;endArrow=oval;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="770" as="sourcePoint"/><mxPoint x="200" y="770" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="h6" value="" style="sketch=1;endArrow=ERzeroToMany;endSize=14;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="240" y="770" as="sourcePoint"/><mxPoint x="400" y="770" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="ha" value="" style="sketch=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="760" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="hb" value="" style="sketch=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="760" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="h7" value="" style="sketch=1;" source="ha" target="hb" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

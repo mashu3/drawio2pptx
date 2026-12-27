@@ -163,6 +163,7 @@ export class VectorPart {
 export class Arrow {
   type = ""; // Named as in draw.io
   filled = true;
+  pattern: string | null = null; // Hatching instead of a plain fill, named as in draw.io
   size: number | null = null;
   fill: string | null = null; // The color of the line if null
   stroke: string | null = null; // The color of the line if null

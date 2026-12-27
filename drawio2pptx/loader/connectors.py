@@ -6,6 +6,7 @@ from typing import Dict, List, Mapping, Optional, Tuple, Union
 
 from lxml import etree as ET
 
+from ..data.lines import DEFAULT_ARROW_SIZE, FILL_PATTERNS, find_native_arrow
 from ..data.shapes import style_number
 from ..geom.perimeter import Outline, Rect, anchor_point, perimeter_point
 from ..geom.polyline import label_point
@@ -28,6 +29,10 @@ _ORTHOGONAL_STYLES = ("elbow", "orthogonal", "segment", "entityrelation", "sidet
 
 # How far (px) a loose end may be from a shape and still be attached to it
 _ATTACH_DISTANCE = 30.0
+
+# Size of the smallest arrowheads that show their hatching, in line widths, and those that have other fills or none
+_HATCHED_SIZE = 12.0
+_NEVER_HATCHED = ("er", "many", "open", "sysml")
 
 
 def read_connector_points(cell: ET.Element, cells: PageCells) -> Tuple[List[Point], Optional[Point], Optional[Point]]:
@@ -196,6 +201,7 @@ class ConnectorReader:
             end_arrow=self._read_arrow(values, "end", style.stroke, "classic"),
             style=style,
         )
+        self._hatch_arrows(connector, values)
         return connector, self._read_labels(cell, cells, connector)
 
     def _read_arrow(
@@ -208,6 +214,29 @@ class ConnectorReader:
         colors = [self.style_extractor.color_parser.parse(values.get(f"{end}{part}Color")) for part in ("Fill", "Stroke")]
         fill, stroke = (None if color == line_color else color for color in colors)
         return Arrow(name, filled=values.get(f"{end}Fill") != "0", size=size, fill=fill, stroke=stroke)
+
+    @staticmethod
+    def _hatch_arrows(connector: ConnectorElement, values: Mapping[str, str]) -> None:
+        """
+        Give arrowheads the hatching of draw.io, or make them hollow if they are too small for it.
+
+        Those that follow a shape together with their line stay as they are, because PowerPoint has no hatched ones.
+        """
+        name = values.get("fillStyle") or "auto"
+        sketched = values.get("sketch") == "1"
+        if name == "solid" or not sketched and (name == "hachure" or name not in FILL_PATTERNS):
+            return
+        width = connector.style.stroke_width
+        for arrow in (connector.start_arrow, connector.end_arrow):
+            if arrow is None or not arrow.filled or arrow.type.lower().startswith(_NEVER_HATCHED):
+                continue
+            if (connector.source_id or connector.target_id) and find_native_arrow(arrow, width):
+                continue
+            size = DEFAULT_ARROW_SIZE if arrow.size is None else arrow.size
+            if size < _HATCHED_SIZE * max(width, 1.0):
+                arrow.filled = False
+            else:
+                arrow.pattern = "cross-hatch" if name == "cross-hatch" else "hachure"
 
     @staticmethod
     def _resolve_points(

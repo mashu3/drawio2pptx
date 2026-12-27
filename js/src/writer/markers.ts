@@ -182,7 +182,8 @@ export function addMarker(
 
   const { stroke, stroke_width, stroke_opacity } = style;
   const painted = create(Style, {
-    fill: arrow.fill ?? stroke, stroke: arrow.stroke ?? stroke, fill_opacity: stroke_opacity, stroke_opacity,
+    fill: arrow.fill ?? stroke, fill_pattern: arrow.pattern, stroke: arrow.stroke ?? stroke,
+    fill_opacity: stroke_opacity, stroke_opacity,
   });
   const add = () => paths.forEach(({ commands, fill }, index) => {
     const moved = mapPoints(commands, (point) => [point[0] - left, point[1] - top]);
