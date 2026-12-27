@@ -213,6 +213,10 @@
                     "word_wrap": false
                   }
                 },
+                {"type": "connector", "points": [[120.0, 80.0], [200.0, 80.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[120.0, 120.0], [200.0, 120.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[120.0, 80.0], [120.0, 120.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[200.0, 80.0], [200.0, 120.0]], "style": {"stroke": "000000"}},
                 {
                   "type": "shape",
                   "id": "t1r1c2",
@@ -533,6 +537,10 @@
                     "word_wrap": false
                   }
                 },
+                {"type": "connector", "points": [[400.0, 80.0], [480.0, 80.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[400.0, 120.0], [480.0, 120.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[400.0, 80.0], [400.0, 120.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[480.0, 80.0], [480.0, 120.0]], "style": {"stroke": "000000"}},
                 {
                   "type": "shape",
                   "id": "t2r1c2",
@@ -853,6 +861,10 @@
                     "word_wrap": false
                   }
                 },
+                {"type": "connector", "points": [[120.0, 270.0], [200.0, 270.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[120.0, 310.0], [200.0, 310.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[120.0, 270.0], [120.0, 310.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[200.0, 270.0], [200.0, 310.0]], "style": {"stroke": "000000"}},
                 {
                   "type": "shape",
                   "id": "t3r1c2",
@@ -1161,6 +1173,10 @@
                     "word_wrap": false
                   }
                 },
+                {"type": "connector", "points": [[400.0, 270.0], [480.0, 270.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[400.0, 310.0], [480.0, 310.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[400.0, 270.0], [400.0, 310.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[480.0, 270.0], [480.0, 310.0]], "style": {"stroke": "000000"}},
                 {
                   "type": "shape",
                   "id": "t4r1c2",
@@ -1308,7 +1324,7 @@
               },
               "top": {"stroke": "000000", "stroke_opacity": 0.5},
               "left": {"stroke": "000000", "stroke_opacity": 0.5},
-              "bottom": {"stroke": "000000", "stroke_opacity": 0.5},
+              "bottom": {"stroke": "000000"},
               "right": {"stroke": "000000", "stroke_opacity": 0.5}
             },
             {
@@ -1339,7 +1355,7 @@
               "top": {"stroke": "000000", "stroke_opacity": 0.5},
               "left": {"stroke": "000000", "stroke_opacity": 0.5},
               "bottom": {"stroke": "000000", "stroke_opacity": 0.5},
-              "right": {"stroke": "000000", "stroke_opacity": 0.5}
+              "right": {"stroke": "000000"}
             },
             {
               "row": 1,
@@ -1352,10 +1368,10 @@
                 "insets": [2.0, 0.0, 2.0, 0.0],
                 "word_wrap": false
               },
-              "top": {"stroke": "000000", "stroke_opacity": 0.5},
-              "left": {"stroke": "000000", "stroke_opacity": 0.5},
-              "bottom": {"stroke": "000000", "stroke_opacity": 0.5},
-              "right": {"stroke": "000000", "stroke_opacity": 0.5}
+              "top": {"stroke": "000000"},
+              "left": {"stroke": "000000"},
+              "bottom": {"stroke": "000000"},
+              "right": {"stroke": "000000"}
             },
             {
               "row": 1,
@@ -1369,7 +1385,7 @@
                 "word_wrap": false
               },
               "top": {"stroke": "000000", "stroke_opacity": 0.5},
-              "left": {"stroke": "000000", "stroke_opacity": 0.5},
+              "left": {"stroke": "000000"},
               "bottom": {"stroke": "000000", "stroke_opacity": 0.5},
               "right": {"stroke": "000000", "stroke_opacity": 0.5}
             },
@@ -1399,7 +1415,7 @@
                 "insets": [2.0, 0.0, 2.0, 0.0],
                 "word_wrap": false
               },
-              "top": {"stroke": "000000", "stroke_opacity": 0.5},
+              "top": {"stroke": "000000"},
               "left": {"stroke": "000000", "stroke_opacity": 0.5},
               "bottom": {"stroke": "000000", "stroke_opacity": 0.5},
               "right": {"stroke": "000000", "stroke_opacity": 0.5}
@@ -1782,6 +1798,10 @@
                     "word_wrap": false
                   }
                 },
+                {"type": "connector", "points": [[120.0, 590.0], [200.0, 590.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[120.0, 630.0], [200.0, 630.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[120.0, 590.0], [120.0, 630.0]], "style": {"stroke": "000000"}},
+                {"type": "connector", "points": [[200.0, 590.0], [200.0, 630.0]], "style": {"stroke": "000000"}},
                 {
                   "type": "shape",
                   "id": "t7r1c2",

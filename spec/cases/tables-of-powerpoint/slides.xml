@@ -1434,8 +1434,10 @@
                     </a:solidFill>
                     <a:miter lim="800000"/>
                   </a:lnL>
-                  <a:lnR>
-                    <a:noFill/>
+                  <a:lnR w="9525">
+                    <a:solidFill>
+                      <a:srgbClr val="B85450"/>
+                    </a:solidFill>
                   </a:lnR>
                   <a:lnT w="19050">
                     <a:solidFill>
@@ -1443,11 +1445,10 @@
                     </a:solidFill>
                     <a:miter lim="800000"/>
                   </a:lnT>
-                  <a:lnB w="19050">
+                  <a:lnB w="9525">
                     <a:solidFill>
                       <a:srgbClr val="B85450"/>
                     </a:solidFill>
-                    <a:miter lim="800000"/>
                   </a:lnB>
                   <a:solidFill>
                     <a:srgbClr val="D5E8D4"/>
@@ -1482,8 +1483,10 @@
                   </a:p>
                 </a:txBody>
                 <a:tcPr marT="66675" marL="0" marB="19050" marR="0" anchor="t">
-                  <a:lnL>
-                    <a:noFill/>
+                  <a:lnL w="9525">
+                    <a:solidFill>
+                      <a:srgbClr val="B85450"/>
+                    </a:solidFill>
                   </a:lnL>
                   <a:lnR w="19050">
                     <a:solidFill>
@@ -1497,11 +1500,10 @@
                     </a:solidFill>
                     <a:miter lim="800000"/>
                   </a:lnT>
-                  <a:lnB w="19050">
+                  <a:lnB w="9525">
                     <a:solidFill>
                       <a:srgbClr val="B85450"/>
                     </a:solidFill>
-                    <a:miter lim="800000"/>
                   </a:lnB>
                   <a:solidFill>
                     <a:srgbClr val="D5E8D4"/>
@@ -1550,11 +1552,10 @@
                     </a:solidFill>
                     <a:miter lim="800000"/>
                   </a:lnR>
-                  <a:lnT w="19050">
+                  <a:lnT w="9525">
                     <a:solidFill>
                       <a:srgbClr val="B85450"/>
                     </a:solidFill>
-                    <a:miter lim="800000"/>
                   </a:lnT>
                   <a:lnB w="19050">
                     <a:solidFill>
@@ -1607,11 +1608,10 @@
                     </a:solidFill>
                     <a:miter lim="800000"/>
                   </a:lnR>
-                  <a:lnT w="19050">
+                  <a:lnT w="9525">
                     <a:solidFill>
                       <a:srgbClr val="B85450"/>
                     </a:solidFill>
-                    <a:miter lim="800000"/>
                   </a:lnT>
                   <a:lnB w="9525">
                     <a:solidFill>
@@ -1659,11 +1659,10 @@
                     </a:solidFill>
                     <a:miter lim="800000"/>
                   </a:lnL>
-                  <a:lnR w="19050">
+                  <a:lnR w="9525">
                     <a:solidFill>
-                      <a:srgbClr val="B85450"/>
+                      <a:srgbClr val="0000FF"/>
                     </a:solidFill>
-                    <a:miter lim="800000"/>
                   </a:lnR>
                   <a:lnT w="19050">
                     <a:solidFill>
@@ -1710,11 +1709,10 @@
                   </a:p>
                 </a:txBody>
                 <a:tcPr marT="19050" marL="0" marB="19050" marR="0" anchor="ctr">
-                  <a:lnL w="19050">
+                  <a:lnL w="9525">
                     <a:solidFill>
-                      <a:srgbClr val="B85450"/>
+                      <a:srgbClr val="0000FF"/>
                     </a:solidFill>
-                    <a:miter lim="800000"/>
                   </a:lnL>
                   <a:lnR w="19050">
                     <a:solidFill>

@@ -10,7 +10,8 @@ import { shapeSize, type StyleValues } from "../data/shapes";
 import { attribute } from "../dom";
 import type { Outline } from "../geom/perimeter";
 import {
-  ConnectorElement, create, ShapeElement, Style, TableCell, TableElement, VectorPart, type Element as ModelElement,
+  ConnectorElement, create, SHAPE_FILL, SHAPE_STROKE, ShapeElement, Style, TableCell, TableElement, VectorPart,
+  type Element as ModelElement,
 } from "../model/model";
 import { parseColor } from "./color";
 import { cornerBox } from "./frames";
@@ -27,8 +28,10 @@ const TOLERANCE = 0.5;
 interface Row {
   shape: ShapeElement;
   style: StyleValues;
-  /** Hides the lines of the table behind it. */
-  isFilled: boolean;
+  /** Has the fill of the row, whose cells then have another one. */
+  title: Area | null;
+  /** Behind the cells. */
+  fill: Style;
 }
 
 /** The title of a table or row, or a cell. The position is relative to the table. */
@@ -41,7 +44,12 @@ interface Area {
   shape: ShapeElement;
   style: StyleValues;
   row: number;
+  /** Draws the lines between it and the others itself if it has a fill. */
+  hasGridLines: boolean;
 }
+
+/** A line of a row or cell, with its start and end. */
+type GridLine = [line: Style, x0: number, y0: number, x1: number, y1: number];
 
 interface Table {
   shape: ShapeElement;
@@ -79,8 +87,8 @@ function lineOf(style: Style): Line {
   });
 }
 
-function isOpaque({ style }: ShapeElement): boolean {
-  return style.fill !== null && style.fill_opacity >= 1;
+function isOpaque({ fill, fill_opacity }: Style): boolean {
+  return fill !== null && fill_opacity >= 1;
 }
 
 function titleArea(
@@ -89,7 +97,7 @@ function titleArea(
   const isLeft = style.horizontal === "0";
   return {
     kind, x, y, w: isLeft ? Math.min(size, shape.w) : shape.w, h: isLeft ? shape.h : Math.min(size, shape.h),
-    shape, style, row,
+    shape, style, row, hasGridLines: false,
   };
 }
 
@@ -100,15 +108,21 @@ function readTable(shape: ShapeElement, { style }: Outline, childrenOf: (id: str
   const size = shapeSize("table", style, "startSize");
   if (size > 0) table.areas.push(titleArea("title", shape, style, size, 0, 0, -1));
   childrenOf(shape.id).forEach(([row, outline], index) => {
-    table.rows.push({ shape: row, style: outline.style, isFilled: isOpaque(row) });
     const width = outline.shapeType === "tablerow" ? shapeSize("tablerow", outline.style, "startSize") : 0;
+    let title: Area | null = null;
+    let fill = fillOf(row.style);
     if (width > 0) {
-      table.areas.push(titleArea("row-title", row, outline.style, width, row.x - shape.x, row.y - shape.y, index));
+      title = titleArea("row-title", row, outline.style, width, row.x - shape.x, row.y - shape.y, index);
+      table.areas.push(title);
+      const { fill_opacity } = row.style;
+      fill = create(Style, { fill: parseColor(outline.style.swimlaneFillColor), fill_opacity });
     }
-    for (const [cell, { style: cellStyle }] of childrenOf(row.id)) {
+    table.rows.push({ shape: row, style: outline.style, title, fill });
+    for (const [cell, { style: cellStyle, shapeType }] of childrenOf(row.id)) {
       const { w, h } = cell;
       table.areas.push({
         kind: "cell", x: cell.x - shape.x, y: cell.y - shape.y, w, h, shape: cell, style: cellStyle, row: index,
+        hasGridLines: shapeType === "partialrectangle",
       });
     }
   });
@@ -166,9 +180,9 @@ function addTableLines(table: Table, { slots, across, down }: Grid): void {
     if (key === "columnLines" && title) {
       return title.style.swimlaneLine === "0" ? null : lineOf(title.shape.style);
     }
-    if (areas.length === 2 && areas.every(({ shape, row }) => isOpaque(shape) || table.rows[row].isFilled)) {
-      return null; // Hidden behind the fill
-    }
+    const isHidden = ({ shape, row, kind }: Area) =>
+      isOpaque(shape.style) || (kind === "cell" && isOpaque(table.rows[row].fill));
+    if (areas.length === 2 && areas.every(isHidden)) return null; // Behind the fill
     return table.style[key] === "0" ? null : line;
   };
 
@@ -186,6 +200,39 @@ function addTableLines(table: Table, { slots, across, down }: Grid): void {
   }
 }
 
+/**
+ * The lines that a row or cell with a fill draws between it and the others, in its own color. They hide the ones
+ * of the table. The area of a row is only its title if it has one.
+ */
+function findGridLines(table: Table, area: Area, isRow: boolean): GridLine[] {
+  const { shape: { style }, row, x: x0, y: y0 } = area;
+  const line = lineOf(style);
+  const hasFill = style.fill !== null || (isRow && table.rows[row].fill.fill !== null);
+  if (!line || !hasFill) return [];
+  Object.assign(line, { dash: null, dash_pattern: [] });
+  const [x1, y1] = [x0 + area.w, y0 + area.h];
+  const result: GridLine[] = [];
+  if (table.style.rowLines !== "0") {
+    if (row > 0) result.push([line, x0, y0, x1, y0]);
+    if (row < table.rows.length - 1) result.push([line, x0, y1, x1, y1]);
+  }
+  if (!isRow && table.style.columnLines !== "0") {
+    const cells = table.areas.filter((other) => other.kind === "cell" && other.row === row);
+    if (area !== cells[0]) result.push([line, x0, y0, x0, y1]);
+    if (area !== cells[cells.length - 1]) result.push([line, x1, y0, x1, y1]);
+  }
+  return result;
+}
+
+function gridLinesOfRow(table: Table, index: number): GridLine[] {
+  const { shape, style, title } = table.rows[index];
+  const { x, y, w, h } = shape;
+  const area = title ?? {
+    kind: "cell", x: x - table.shape.x, y: y - table.shape.y, w, h, shape, style, row: index, hasGridLines: true,
+  };
+  return findGridLines(table, area, true);
+}
+
 /** Add the lines that rows and boxes in cells have themselves. They are in front of the ones of the table. */
 function addOwnLines(table: Table, { xs, ys, across, down }: Grid, boxes: Ids): void {
   const surround = (x: number, y: number, shape: ShapeElement, style: StyleValues) => {
@@ -201,11 +248,22 @@ function addOwnLines(table: Table, { xs, ys, across, down }: Grid, boxes: Ids): 
     }
   };
 
+  const draw = (lines: GridLine[]) => {
+    for (const [line, x0, y0, x1, y1] of lines) {
+      const [left, right, top, bottom] = [find(xs, x0), find(xs, x1), find(ys, y0), find(ys, y1)];
+      const isClear = line.stroke_opacity < 1; // The one behind it stays visible
+      for (const column of range(left, right)) across[top][column] = (isClear && across[top][column]) || line;
+      for (const row of range(top, bottom)) down[row][left] = (isClear && down[row][left]) || line;
+    }
+  };
+
   table.rows.forEach(({ shape, style }, index) => {
     surround(shape.x - table.shape.x, shape.y - table.shape.y, shape, style);
+    draw(gridLinesOfRow(table, index));
     for (const area of table.areas) {
       if (area.kind === "cell" && area.row === index && boxes.has(area.shape.id)) {
         surround(area.x, area.y, area.shape, area.style);
+        if (area.hasGridLines) draw(findGridLines(table, area, false));
       }
     }
   });
@@ -266,8 +324,9 @@ function findFill(table: Table, area: Area, boxes: Ids): Style {
 /** The fills behind the text of an area, from the front. */
 function findFills(table: Table, area: Area, boxes: Ids): Style[] {
   const { style, header } = table.shape;
-  const owners = [...(boxes.has(area.shape.id) ? [area.shape] : []), table.rows[area.row].shape];
-  const fills = owners.filter((owner) => owner.style.fill).map((owner) => fillOf(owner.style));
+  const owners = area.kind === "row-title" || boxes.has(area.shape.id) ? [fillOf(area.shape.style)] : [];
+  if (area.kind === "cell") owners.push(table.rows[area.row].fill);
+  const fills = owners.filter((owner) => owner.fill);
   const { fill_opacity } = style;
   const stripes = [stripeColor(table, "Row", area.row)];
   if (area.kind === "cell") {
@@ -341,6 +400,25 @@ function buildTable(table: Table, grid: Grid, boxes: Ids, plain: Ids): [element:
     id: shape.id, x: shape.x, y: shape.y, columns: sizes(grid.xs), rows: sizes(grid.ys), cells,
     shadow: shape.style.shadow,
   }), done];
+}
+
+/** Give the title and the cells of a row their own fills, for tables that stay shapes. */
+function splitRow({ title, shape, fill: { fill: bodyFill } }: Row): void {
+  const { w, h, style: { fill, stroke_width } } = shape;
+  if (!title || (fill === null && bodyFill === null)) return;
+  const box = (x: number, y: number, width: number, height: number) => cornerBox(x, y, width, height, 0, 0, 0);
+  const lines = shape.parts.length
+    ? shape.parts.filter((part) => part.stroke).map((part) => create(VectorPart, { ...part, fill: null }))
+    : [create(VectorPart, { commands: box(0, 0, w, h), stroke: SHAPE_STROKE, stroke_width })];
+  const [x, y] = title.h < h ? [0, title.h] : [title.w, 0];
+  const boxes = [
+    [0, 0, title.w, title.h, fill && SHAPE_FILL], [x, y, w - x, h - y, bodyFill],
+  ] as const;
+  shape.parts = [
+    ...boxes.filter(([, , width, height, color]) => color && width > 0 && height > 0)
+      .map(([left, top, width, height, color]) => create(VectorPart, { commands: box(left, top, width, height), fill: color })),
+    ...lines,
+  ];
 }
 
 /** The lines between cells, for tables that stay shapes. All others belong to one of the shapes. */
@@ -463,6 +541,23 @@ export function convertTables(items: Item[], cells: Element[], outlines: Map<str
       }
     } else {
       drawn.push(...stripes, ...lines);
+      const { x, y } = table.shape;
+      // The last one at the same place hides the others, unless it is clear
+      const front = new Map<string, [name: string | null, line: GridLine]>();
+      const draw = (name: string | null, own: GridLine[]) => {
+        for (const line of own) front.set(JSON.stringify([line.slice(1), line[0].stroke_opacity < 1]), [name, line]);
+      };
+      table.rows.forEach((row, index) => {
+        splitRow(row);
+        draw(row.shape.id, gridLinesOfRow(table, index));
+        for (const area of table.areas) {
+          if (area.hasGridLines && area.row === index) draw(area.shape.id, findGridLines(table, area, false));
+        }
+      });
+      for (const [name, [style, x0, y0, x1, y1]] of front.values()) {
+        const points: ConnectorElement["points"] = [[x + x0, y + y0], [x + x1, y + y1]];
+        shapes.get(name)!.push(create(ConnectorElement, { points, style }));
+      }
     }
   }
   return items

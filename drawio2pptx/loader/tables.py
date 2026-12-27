@@ -14,7 +14,8 @@ from lxml import etree as ET
 from ..data.shapes import shape_size
 from ..geom.perimeter import Outline
 from ..model.intermediate import (
-    ConnectorElement, Element, ShapeElement, Style, TableCell, TableElement, Transform, VectorPart,
+    SHAPE_FILL, SHAPE_STROKE, ConnectorElement, Element, ShapeElement, Style, TableCell, TableElement, Transform,
+    VectorPart,
 )
 from .color import ColorParser
 from .frames import corner_box
@@ -30,7 +31,13 @@ _SIDES = ("top", "left", "bottom", "right")
 class _Row:
     shape: ShapeElement
     style: Mapping[str, str]
-    is_filled: bool = False  # Hides the lines of the table behind it
+    title: Optional["_Area"] = None  # Has the fill of the row, whose cells then have another one
+    fill: Style = field(default_factory=Style)  # Behind the cells
+
+    @property
+    def is_filled(self) -> bool:
+        """Whether it hides the lines of the table behind its cells."""
+        return self.fill.fill is not None and self.fill.fill_opacity >= 1
 
 
 @dataclass
@@ -44,6 +51,7 @@ class _Area:
     shape: ShapeElement
     style: Mapping[str, str]
     row: int = -1
+    has_grid_lines: bool = False  # Draws the lines between it and the others itself if it has a fill
 
 
 @dataclass
@@ -90,13 +98,19 @@ def _read(shape: ShapeElement, outline: Outline, children: Dict[str, List[Tuple[
     if size > 0:
         table.areas.append(_title_area("title", shape, outline.style, size, 0.0, 0.0))
     for index, (row, row_outline) in enumerate(children.get(shape.id, [])):
-        table.rows.append(_Row(row, row_outline.style, _is_opaque(row)))
         size = shape_size("tablerow", row_outline.style, "startSize") if row_outline.shape_type == "tablerow" else 0.0
         areas = []
+        fill = _fill(row.style)
         if size > 0:
             areas.append(_title_area("row-title", row, row_outline.style, size, row.x - shape.x, row.y - shape.y))
+            color = ColorParser().parse(row_outline.style.get("swimlaneFillColor"))
+            fill = Style(fill=color, fill_opacity=row.style.fill_opacity)
+        table.rows.append(_Row(row, row_outline.style, replace(areas[0], row=index) if areas else None, fill))
         for cell, cell_outline in children.get(row.id, []):
-            areas.append(_Area("cell", cell.x - shape.x, cell.y - shape.y, cell.w, cell.h, cell, cell_outline.style))
+            areas.append(_Area(
+                "cell", cell.x - shape.x, cell.y - shape.y, cell.w, cell.h, cell, cell_outline.style,
+                has_grid_lines=cell_outline.shape_type == "partialrectangle",
+            ))
         table.areas += [replace(area, row=index) for area in areas]
     return table
 
@@ -151,7 +165,9 @@ def _add_table_lines(table: _Table, grid: _Grid) -> None:
         if key == "columnLines" and "row-title" in kinds:
             title = next(area for area in areas if area.kind == "row-title")
             return None if title.style.get("swimlaneLine") == "0" else _line(title.shape.style)
-        if len(areas) == 2 and all(_is_opaque(area.shape) or table.rows[area.row].is_filled for area in areas):
+        if len(areas) == 2 and all(
+            _is_opaque(area.shape) or area.kind == "cell" and table.rows[area.row].is_filled for area in areas
+        ):
             return None  # Hidden behind the fill
         return None if table.style.get(key) == "0" else line
 
@@ -165,6 +181,42 @@ def _add_table_lines(table: _Table, grid: _Grid) -> None:
             grid.down[row][column] = line if column in (0, columns) else between(
                 grid.slots[row][column - 1], grid.slots[row][column], "columnLines"
             )
+
+
+def _find_grid_lines(
+    table: _Table, area: _Area, is_row: bool,
+) -> List[Tuple[Style, float, float, float, float]]:
+    """
+    The lines that a row or cell with a fill draws between it and the others, in its own color. They hide the ones
+    of the table. Each is a style with the start and end. The area of a row is only its title if it has one.
+    """
+    style = area.shape.style
+    line = _line(style)
+    has_fill = style.fill is not None or is_row and table.rows[area.row].fill.fill is not None
+    if line is None or not has_fill:
+        return []
+    line = replace(line, dash=None, dash_pattern=[])
+    x0, y0, x1, y1 = area.x, area.y, area.x + area.w, area.y + area.h
+    result = []
+    if table.style.get("rowLines") != "0":
+        if area.row > 0:
+            result.append((line, x0, y0, x1, y0))
+        if area.row < len(table.rows) - 1:
+            result.append((line, x0, y1, x1, y1))
+    if not is_row and table.style.get("columnLines") != "0":
+        cells = [other for other in table.areas if other.kind == "cell" and other.row == area.row]
+        if area is not cells[0]:
+            result.append((line, x0, y0, x0, y1))
+        if area is not cells[-1]:
+            result.append((line, x1, y0, x1, y1))
+    return result
+
+
+def _grid_lines_of_row(table: _Table, index: int) -> List[Tuple[Style, float, float, float, float]]:
+    row = table.rows[index]
+    shape = row.shape
+    x, y = shape.x - table.shape.x, shape.y - table.shape.y
+    return _find_grid_lines(table, row.title or _Area("cell", x, y, shape.w, shape.h, shape, row.style, index), True)
 
 
 def _add_own_lines(table: _Table, grid: _Grid, boxes: Set[Optional[str]]) -> None:
@@ -183,11 +235,23 @@ def _add_own_lines(table: _Table, grid: _Grid, boxes: Set[Optional[str]]) -> Non
                 for row in range(top, bottom):
                     grid.down[row][column] = line
 
+    def draw(lines: List[Tuple[Style, float, float, float, float]]) -> None:
+        for line, x0, y0, x1, y1 in lines:
+            left, right, top, bottom = _find(grid.xs, x0), _find(grid.xs, x1), _find(grid.ys, y0), _find(grid.ys, y1)
+            is_clear = line.stroke_opacity < 1  # The one behind it stays visible
+            for column in range(left, right):
+                grid.across[top][column] = is_clear and grid.across[top][column] or line
+            for row in range(top, bottom):
+                grid.down[row][left] = is_clear and grid.down[row][left] or line
+
     for index, row in enumerate(table.rows):
         surround(row.shape.x - table.shape.x, row.shape.y - table.shape.y, row.shape, row.style)
+        draw(_grid_lines_of_row(table, index))
         for area in table.areas:
             if area.kind == "cell" and area.row == index and area.shape.id in boxes:
                 surround(area.x, area.y, area.shape, area.style)
+                if area.has_grid_lines:
+                    draw(_find_grid_lines(table, area, False))
 
 
 def _is_box(shape: ShapeElement, outline: Outline, shape_types: Tuple[str, ...]) -> bool:
@@ -249,10 +313,10 @@ def _find_fill(table: _Table, area: _Area, boxes: Set[Optional[str]]) -> Style:
 def _find_fills(table: _Table, area: _Area, boxes: Set[Optional[str]]) -> List[Style]:
     """The fills behind the text of an area, from the front."""
     shape = table.shape
-    owners = [table.rows[area.row].shape]
-    if area.shape.id in boxes:
-        owners.insert(0, area.shape)
-    fills = [_fill(owner.style) for owner in owners if owner.style.fill]
+    owners = [_fill(area.shape.style)] if area.kind == "row-title" or area.shape.id in boxes else []
+    if area.kind == "cell":
+        owners.append(table.rows[area.row].fill)
+    fills = [fill for fill in owners if fill.fill]
     stripes = [_stripe_color(table, "Row", area.row)]
     if area.kind == "cell":
         columns = [other.x for other in table.areas if other.kind == "cell" and other.row == 0]
@@ -337,6 +401,24 @@ def _build(
             bottom=grid.across[bottom + 1][left], right=grid.down[top][right + 1],
         ))
     return result, done
+
+
+def _split_row(row: _Row) -> None:
+    """Give the title and the cells of a row their own fills, for tables that stay shapes."""
+    title, shape = row.title, row.shape
+    if title is None or shape.style.fill is None and row.fill.fill is None:
+        return
+    lines = [replace(part, fill=None) for part in shape.parts if part.stroke]
+    if not shape.parts:
+        outline = corner_box(0.0, 0.0, shape.w, shape.h, 0.0, 0.0, 0.0)
+        lines = [VectorPart(outline, None, SHAPE_STROKE, shape.style.stroke_width)]
+    is_upright = title.h < shape.h
+    x, y = (0.0, title.h) if is_upright else (title.w, 0.0)
+    boxes = ((0.0, 0.0, title.w, title.h, SHAPE_FILL), (x, y, shape.w - x, shape.h - y, row.fill.fill))
+    shape.parts = [
+        VectorPart(corner_box(left, top, w, h, 0.0, 0.0, 0.0), fill)
+        for left, top, w, h, fill in boxes if fill and w > 0 and h > 0 and (fill != SHAPE_FILL or shape.style.fill)
+    ] + lines
 
 
 def _join_lines(grid: _Grid, table: _Table) -> List[ConnectorElement]:
@@ -459,6 +541,18 @@ def convert_tables(items: List[Item], cells: List[ET._Element], outlines: Dict[s
                 shapes[name][0].style, shapes[name][0].parts = Style(), []
         else:
             shapes[table_id] += [*stripes, *lines]
+            own_lines = []
+            for index, row in enumerate(table.rows):
+                _split_row(row)
+                own_lines += [(row.shape.id, line) for line in _grid_lines_of_row(table, index)]
+                for area in table.areas:
+                    if area.has_grid_lines and area.row == index:
+                        own_lines += [(area.shape.id, line) for line in _find_grid_lines(table, area, False)]
+            # The last one at the same place hides the others, unless it is clear
+            front = {(line[1:], line[0].stroke_opacity < 1): (name, line) for name, line in own_lines}
+            for name, (style, x0, y0, x1, y1) in front.values():
+                points = [(shape.x + x0, shape.y + y0), (shape.x + x1, shape.y + y1)]
+                shapes[name].append(ConnectorElement(points=points, style=style))
     return [
         (cell, [replaced[cell.get("id")]] if cell.get("id") in replaced else elements)
         for cell, elements in items if cell.get("id") not in removed
