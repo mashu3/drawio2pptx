@@ -10,9 +10,10 @@ import os
 import re
 import hashlib
 import shutil
+import string
 import urllib.request
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from urllib.request import url2pathname
 
 import resvg_py
@@ -107,6 +108,14 @@ def svg_to_png(
         return None
 
 
+def _decode_base64(text: str) -> bytes:
+    """Decode base64 as browsers do: without padding too, but not with other characters."""
+    text = re.sub(r"[\t\n\f\r ]", "", text)
+    if "=" not in text:
+        text += "=" * (-len(text) % 4)
+    return base64.b64decode(text, validate=True)
+
+
 def extract_data_uri_image(data_uri: str) -> Optional[bytes]:
     """
     Extract image data from data URI
@@ -124,7 +133,7 @@ def extract_data_uri_image(data_uri: str) -> Optional[bytes]:
         # data URI format: data:[<mediatype>][;base64],<data>
         header, data = data_uri.split(',', 1)
         if 'base64' in header:
-            return base64.b64decode(data)
+            return _decode_base64(unquote(data))
         
         # draw.io leaves out ";base64", because ";" separates style entries
         text = unquote(data)
@@ -250,7 +259,8 @@ def load_image_bytes(
     if not file_path.startswith(("http://", "https://")):
         return _read_local_image(file_path, image_dir) if image_dir else None
     try:
-        request = urllib.request.Request(file_path, headers={"User-Agent": "drawio2pptx/1.0"})
+        url = quote(file_path, safe=string.punctuation)  # Such as spaces and Japanese names
+        request = urllib.request.Request(url, headers={"User-Agent": "drawio2pptx/1.0"})
         with urllib.request.urlopen(request, timeout=10) as response:
             return response.read()
     except Exception:

@@ -104,6 +104,79 @@
             "word_wrap": false
           },
           "picture": {"source": "data:image/png,broken", "w": 120.0, "h": 60.0}
+        },
+        {
+          "type": "shape",
+          "id": "v6",
+          "x": 200.0,
+          "y": 140.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "a ", "font_family": "Helvetica"},
+                  {
+                    "text": " ",
+                    "font_family": "Arial",
+                    "font_size": 20.0,
+                    "letter_spacing": 14.44,
+                    "image": {
+                      "source": "/home/me/画像 1&2.png",
+                      "x": 50.0,
+                      "y": 18.0,
+                      "w": 20.0,
+                      "h": 20.0,
+                      "stretch": true,
+                      "rise": 20.0
+                    }
+                  },
+                  {"text": " b", "font_family": "Helvetica"}
+                ]
+              }
+            ],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "v7",
+          "x": 360.0,
+          "y": 140.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "a ", "font_family": "Helvetica"},
+                  {
+                    "text": " ",
+                    "font_family": "Arial",
+                    "font_size": 100.0,
+                    "letter_spacing": 72.2,
+                    "image": {
+                      "source": "data:image/png;base64,iVBORw0KGgo$AAAANSUhEUgAAABQAAAAoCAIAAABxU02M",
+                      "x": 15.004,
+                      "y": -37.2,
+                      "w": 100.0,
+                      "h": 100.0,
+                      "rise": 100.0
+                    }
+                  },
+                  {"text": " b", "font_family": "Helvetica"}
+                ]
+              }
+            ],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
         }
       ]
     }

@@ -19,6 +19,12 @@
         <mxCell id="v5" value="broken" style="shape=image;image=data:image/png,broken;" vertex="1" parent="1">
           <mxGeometry x="40" y="140" width="120" height="60" as="geometry"/>
         </mxCell>
+        <mxCell id="v6" value='a &lt;img src="/home/me/画像 1&amp;amp;2.png" width="20" height="20"&gt; b' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="200" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value='a &lt;img src="data:image/png;base64,iVBORw0KGgo$AAAANSUhEUgAAABQAAAAoCAIAAABxU02M"&gt; b' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="360" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
