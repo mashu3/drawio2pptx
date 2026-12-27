@@ -165,6 +165,8 @@ export class ShapeWriter {
     let x = flipH ? shape.w - shape.picture!.x - w : shape.picture!.x;
     let y = flipV ? shape.h - shape.picture!.y - h : shape.picture!.y;
     if (rotation) [x, y] = rotateWith([x, y], [w, h], [shape.w, shape.h], rotation);
+    // The shadow of draw.io is the one of everything that a shape shows
+    const shadow = shape.style.fill ? null : shape.style.shadow;
     const frame = { ...frameOf(shape.x + x, shape.y + y, w, h), rotation, flipH, flipV };
     const isCut = crop.some(Boolean) || clip.length > 0;
     // The size of the whole image, of which the shape shows a part
@@ -187,7 +189,7 @@ export class ShapeWriter {
         return round(((share * length - margin) / (length - 2 * margin)) * 100000);
       });
       const outline = clip.length ? geometryNode(clip.map(commandNode), frame.w, frame.h, true) : null;
-      return slide.addPicture(nameOf(kind, shape.id, suffix), frame, image, opacity, link, cuts, outline);
+      return slide.addPicture(nameOf(kind, shape.id, suffix), frame, image, opacity, link, cuts, outline, shadow);
     }
     if (isFitted) {
       const scale = Math.min(frame.w / image.size![0], frame.h / image.size![1]);
@@ -196,7 +198,7 @@ export class ShapeWriter {
       frame.y += Math.floor((frame.h - height) / 2);
       [frame.w, frame.h] = [width, height];
     }
-    return slide.addPicture(nameOf(kind, shape.id, suffix), frame, image, opacity, link);
+    return slide.addPicture(nameOf(kind, shape.id, suffix), frame, image, opacity, link, [], null, shadow);
   }
 }
 

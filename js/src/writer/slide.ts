@@ -1,7 +1,8 @@
 /** Collects the shapes of a slide, and what they refer to. */
 import { modulo, round } from "../numbers";
 import type { ImageFile } from "../media/image_utils";
-import { descendants, el, type XmlNode } from "./xml";
+import type { Shadow } from "../model/model";
+import { descendants, el, shadowNode, type XmlNode } from "./xml";
 
 /** Position and size in EMU, and the rotation in degrees. */
 export interface Frame {
@@ -132,7 +133,7 @@ export class Slide {
   /** Add an image. The cuts are what is hidden at the left, top, right and bottom, in 1/1000 percent. */
   addPicture(
     name: string | null, frame: Frame, image: ImageFile, opacity: number, link: string | null = null,
-    cuts: number[] = [], outline: XmlNode | null = null,
+    cuts: number[] = [], outline: XmlNode | null = null, shadow: Shadow | null = null,
   ): Drawn {
     const [id, description] = this.describe("Picture", name, { descr: `image.${image.type}` });
     if (link) description.children.push(el("a:hlinkClick", { "r:id": this.relate({ link }) }));
@@ -146,7 +147,10 @@ export class Slide {
         cuts.some(Boolean) ? el("a:srcRect", Object.fromEntries(sides)) : null,
         el("a:stretch", {}, el("a:fillRect")),
       ),
-      el("p:spPr", {}, frameNode(frame), outline ?? presetNode("rect"), el("a:ln", {}, el("a:noFill"))),
+      el(
+        "p:spPr", {}, frameNode(frame), outline ?? presetNode("rect"), el("a:ln", {}, el("a:noFill")),
+        shadow && shadowNode(shadow),
+      ),
     ));
     return { id, frame, preset: "rect" };
   }

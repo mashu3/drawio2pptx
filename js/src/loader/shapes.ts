@@ -95,7 +95,7 @@ export class ShapeReader {
     if (area) {
       shape.picture = create(Picture, {
         source: normalizeImagePath(image!), x: area[0], y: area[1], w: area[2], h: area[3],
-        stretch: !isImage || values.imageAspect === "0", opacity: style.opacity.all,
+        stretch: !isImage || values.imageAspect === "0", opacity: style.opacity.fill,
       });
       clipPicture(shape.picture, values, isImage);
     }

@@ -99,7 +99,7 @@ class ShapeReader:
         if area:
             shape.picture = Picture(
                 normalize_image_path(image), *area, stretch=not is_image or values.get("imageAspect") == "0",
-                opacity=self.style_extractor.extract_opacity(cell.get("style", ""))["all"],
+                opacity=self.style_extractor.extract_opacity(cell.get("style", ""))["fill"],
             )
             clip_picture(shape.picture, values, is_image)
         if shape_type == "mxgraph.sap.icon" and values.get("SAPIcon"):

@@ -12,7 +12,7 @@ from ..geom.units import EMU_PER_PX, px_to_emu
 from ..media.image_utils import prepare_image_for_pptx
 from ..model.intermediate import ShapeElement
 from .vector_shape import clip_to
-from .xml import a
+from .xml import a, add_shadow
 
 _MAX_CUT_SIZE = 4096  # Of images that are drawn for a slide, of which only a part is visible (px)
 
@@ -85,6 +85,9 @@ def add_image(shapes, shape: ShapeElement, config: ConversionConfig):
             result._element.spPr.find(a("xfrm")).set(name, "1")
     if shape.transform.rotation:
         result.rotation = shape.transform.rotation
+    if shape.style.shadow and not shape.style.fill:
+        # The shadow of draw.io is the one of everything that a shape shows
+        add_shadow(ET.SubElement(result._element.spPr, a("effectLst")), shape.style.shadow)
     return result
 
 
