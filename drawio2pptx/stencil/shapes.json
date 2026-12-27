@@ -703,7 +703,7 @@
     "draw": "M 0 h L w 0 L w min(100*d/w,h) L min(100*d/h,w) h Z FS"
   },
   "mxgraph.basic.donut": {
-    "style": {"dx": 25},
+    "style": {"dx": 0.5},
     "let": {"d": "min(w/2, h/2, max(dx, 0))"},
     "draw": [
       "M 0 h/2 A w/2 h/2 0 1 w/2 0 A w/2 h/2 0 1 w h/2 A w/2 h/2 0 1 w/2 h A w/2 h/2 0 1 0 h/2 Z",
