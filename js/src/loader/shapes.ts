@@ -45,6 +45,8 @@ function placeIcon(style: StyleValues, boxW: number, boxH: number): Area {
 
 /** Size of the image in the title of a swimlane. */
 const TITLE_ICON = 16;
+/** Smaller images (px) are left out. */
+const SMALLEST_ICON = 0.01;
 
 /** Where a shape shows its image, before it is turned by its direction. Null if it shows none, like most shapes. */
 function getIconArea(shapeType: string, style: StyleValues, w: number, h: number): Area | null {
@@ -106,7 +108,7 @@ export class ShapeReader {
     const isImage = Boolean(image) && shapeType === "image";
     const size = turnedSize(values, w, h);
     const area = image ? getIconArea(shapeType, values, ...size) : null;
-    if (area && area[2] > 0 && area[3] > 0) {
+    if (area && Math.min(area[2], area[3]) >= SMALLEST_ICON) {
       const picture = create(Picture, {
         source: normalizeImagePath(image!), x: area[0], y: area[1], w: area[2], h: area[3],
         stretch: !isImage || values.imageAspect === "0", opacity: style.opacity.fill, rotation: directionAngle(values),

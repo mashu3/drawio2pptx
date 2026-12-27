@@ -47,6 +47,7 @@ def _place_icon(style: Mapping[str, str], w: float, h: float) -> Tuple[float, fl
 
 
 _TITLE_ICON = 16.0  # Size of the image in the title of a swimlane
+_SMALLEST_ICON = 0.01  # Smaller images (px) are left out
 
 
 def _get_icon_area(
@@ -100,7 +101,7 @@ class ShapeReader:
         is_image = bool(image) and shape_type == "image"
         size = turned_size(values, w, h)
         area = _get_icon_area(shape_type, values, *size) if image else None
-        if area and min(area[2:]) > 0:
+        if area and min(area[2:]) >= _SMALLEST_ICON:
             shape.picture = Picture(
                 normalize_image_path(image), *area, stretch=not is_image or values.get("imageAspect") == "0",
                 opacity=self.style_extractor.extract_opacity(cell.get("style", ""))["fill"],
