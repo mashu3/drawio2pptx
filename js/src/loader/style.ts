@@ -165,7 +165,7 @@ export class CellStyle {
       color: parseColor(this.values.shadowColor) ?? color,
       dx: this.number("shadowOffsetX", dx), dy: this.number("shadowOffsetY", dy),
       blur: Math.max(this.number("shadowBlur", blur), 0),
-      opacity: Math.min(Math.max(this.number("shadowOpacity", 100) / 100, 0), 1),
+      opacity: Math.min(Math.max(this.number("shadowOpacity", 25) / 100, 0), 1),
     });
   }
 

@@ -4174,8 +4174,10 @@
                           </a:srgbClr>
                         </a:solidFill>
                         <a:effectLst>
-                          <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
-                            <a:srgbClr val="808080"/>
+                          <a:outerShdw blurRad="53340" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+                            <a:srgbClr val="000000">
+                              <a:alpha val="25000"/>
+                            </a:srgbClr>
                           </a:outerShdw>
                         </a:effectLst>
                         <a:latin typeface="Cambria Math"/>
@@ -4193,8 +4195,10 @@
                           </a:srgbClr>
                         </a:solidFill>
                         <a:effectLst>
-                          <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
-                            <a:srgbClr val="808080"/>
+                          <a:outerShdw blurRad="53340" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+                            <a:srgbClr val="000000">
+                              <a:alpha val="25000"/>
+                            </a:srgbClr>
                           </a:outerShdw>
                         </a:effectLst>
                         <a:latin typeface="Cambria Math"/>
@@ -4209,8 +4213,10 @@
                           </a:srgbClr>
                         </a:solidFill>
                         <a:effectLst>
-                          <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
-                            <a:srgbClr val="808080"/>
+                          <a:outerShdw blurRad="53340" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+                            <a:srgbClr val="000000">
+                              <a:alpha val="25000"/>
+                            </a:srgbClr>
                           </a:outerShdw>
                         </a:effectLst>
                         <a:latin typeface="Cambria Math"/>
@@ -4228,8 +4234,10 @@
                           </a:srgbClr>
                         </a:solidFill>
                         <a:effectLst>
-                          <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
-                            <a:srgbClr val="808080"/>
+                          <a:outerShdw blurRad="53340" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+                            <a:srgbClr val="000000">
+                              <a:alpha val="25000"/>
+                            </a:srgbClr>
                           </a:outerShdw>
                         </a:effectLst>
                         <a:latin typeface="Cambria Math"/>
@@ -4249,8 +4257,10 @@
                     </a:srgbClr>
                   </a:solidFill>
                   <a:effectLst>
-                    <a:outerShdw blurRad="19050" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
-                      <a:srgbClr val="808080"/>
+                    <a:outerShdw blurRad="53340" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
+                      <a:srgbClr val="000000">
+                        <a:alpha val="25000"/>
+                      </a:srgbClr>
                     </a:outerShdw>
                   </a:effectLst>
                   <a:latin typeface="Helvetica"/>

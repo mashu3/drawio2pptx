@@ -178,11 +178,15 @@ def add_line_details(line: ET._Element, style: Style, width: float, dash: Option
         ET.SubElement(line, a(join), **({"lim": "800000"} if join == "miter" else {}))
 
 
+# How much larger the blur of PowerPoint has to be to spread as far as the one of draw.io
+_BLUR_SCALE = 2.8
+
+
 def add_shadow(effects: ET._Element, shadow: Shadow) -> None:
     """Add a shadow to a list of effects."""
     effect = ET.SubElement(
         effects, a("outerShdw"),
-        blurRad=str(int(px_to_emu(shadow.blur))), dist=str(int(px_to_emu(math.hypot(shadow.dx, shadow.dy)))),
+        blurRad=str(int(px_to_emu(shadow.blur * _BLUR_SCALE))), dist=str(int(px_to_emu(math.hypot(shadow.dx, shadow.dy)))),
         dir=str(round(math.degrees(math.atan2(shadow.dy, shadow.dx)) * 60000) % (360 * 60000)),
         algn="ctr", rotWithShape="0",
     )

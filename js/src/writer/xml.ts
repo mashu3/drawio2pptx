@@ -187,6 +187,9 @@ export function lineDetails(
   return { cap: cap && { round: "rnd", square: "sq" }[cap], nodes };
 }
 
+/** How much larger the blur of PowerPoint has to be to spread as far as the one of draw.io. */
+const BLUR_SCALE = 2.8;
+
 /** The shadow. Without one, the empty list keeps away the shadow of the theme. */
 export function shadowNode(shadow: Shadow | null): XmlNode {
   if (!shadow) return el("a:effectLst");
@@ -194,7 +197,7 @@ export function shadowNode(shadow: Shadow | null): XmlNode {
   const angle = modulo(round(((Math.atan2(dy, dx) * 180) / Math.PI) * 60000), 360 * 60000);
   return el("a:effectLst", {}, el(
     "a:outerShdw",
-    { blurRad: pxToEmu(blur), dist: pxToEmu(Math.hypot(dx, dy)), dir: angle, algn: "ctr", rotWithShape: 0 },
+    { blurRad: pxToEmu(blur * BLUR_SCALE), dist: pxToEmu(Math.hypot(dx, dy)), dir: angle, algn: "ctr", rotWithShape: 0 },
     colorNode(color, opacity),
   ));
 }

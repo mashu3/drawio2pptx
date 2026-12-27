@@ -84,11 +84,11 @@ export class Transform {
 
 /** Shadow behind a shape or connector. */
 export class Shadow {
-  color = "808080";
+  color = "000000";
   dx = 2;
   dy = 3;
   blur = 2;
-  opacity = 1;
+  opacity = 0.25;
 }
 
 /** How shapes and connectors are painted. */

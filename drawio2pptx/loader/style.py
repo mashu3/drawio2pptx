@@ -236,7 +236,7 @@ class StyleExtractor:
             dx=self.extract_style_float(style_str, "shadowOffsetX", default.dx),
             dy=self.extract_style_float(style_str, "shadowOffsetY", default.dy),
             blur=max(self.extract_style_float(style_str, "shadowBlur", default.blur), 0.0),
-            opacity=min(max(self.extract_style_float(style_str, "shadowOpacity", 100.0) / 100, 0.0), 1.0),
+            opacity=min(max(self.extract_style_float(style_str, "shadowOpacity", default.opacity * 100) / 100, 0.0), 1.0),
         )
 
     def _extract_dash_pattern(self, style_str: str, stroke_width: float) -> Optional[List[float]]:

@@ -86,11 +86,11 @@ class Transform:
 @dataclass
 class Shadow:
     """Shadow behind a shape or connector."""
-    color: str = "808080"
+    color: str = "000000"
     dx: float = 2.0
     dy: float = 3.0
     blur: float = 2.0
-    opacity: float = 1.0
+    opacity: float = 0.25
 
 
 @dataclass

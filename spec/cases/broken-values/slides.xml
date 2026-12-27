@@ -1253,7 +1253,9 @@
         </a:ln>
         <a:effectLst>
           <a:outerShdw blurRad="2147483647" dist="2147483647" dir="0" algn="ctr" rotWithShape="0">
-            <a:srgbClr val="808080"/>
+            <a:srgbClr val="000000">
+              <a:alpha val="25000"/>
+            </a:srgbClr>
           </a:outerShdw>
         </a:effectLst>
       </p:spPr>

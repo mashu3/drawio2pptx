@@ -196,11 +196,11 @@
       "type": "object",
       "description": "Shadow behind a shape or connector.",
       "properties": {
-        "color": {"type": "string", "default": "808080"},
+        "color": {"type": "string", "default": "000000"},
         "dx": {"type": "number", "default": 2.0},
         "dy": {"type": "number", "default": 3.0},
         "blur": {"type": "number", "default": 2.0},
-        "opacity": {"type": "number", "default": 1.0}
+        "opacity": {"type": "number", "default": 0.25}
       },
       "additionalProperties": false
     },
