@@ -166,8 +166,6 @@ def build_label(
         label.insets = tuple(margin + space for margin, space in zip(margins, free))
         label.vertical = style.get("horizontal") == "0"
         label.shrink = style.get("overflow", "").lower() == "hidden"
-        if label.shrink:
-            label.insets = tuple(max(value, 0.0) for value in label.insets)
     label.vertical_align = vertical_align if vertical_align in ("top", "bottom") else "middle"
     return label
 

@@ -118,6 +118,15 @@
         <mxCell id="t8" value="one two&lt;br&gt;three" style="html=1;textDirection=vertical-lr;spacingTop=10;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="880" y="640" width="80" height="80" as="geometry"/>
         </mxCell>
+        <mxCell id="neg1" value="Above" style="html=1;whiteSpace=wrap;overflow=hidden;fillColor=#E6E6E6;verticalAlign=top;spacingTop=-20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="770.0" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="neg2" value="Higher" style="html=1;whiteSpace=wrap;overflow=hidden;fillColor=#E6E6E6;spacingTop=-20;" vertex="1" parent="1">
+          <mxGeometry x="150" y="770.0" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="neg3" value="&lt;h1&gt;Heading&lt;/h1&gt;&lt;p&gt;Text below it&lt;/p&gt;" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=#E6E6E6;verticalAlign=top;spacing=5;spacingTop=-20;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="280" y="770.0" width="150" height="70" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

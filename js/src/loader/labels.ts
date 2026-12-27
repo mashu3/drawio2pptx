@@ -215,5 +215,4 @@ function placeInside(label: Label, shapeType: string, style: StyleValues, align:
   label.insets = margins.map((margin, index) => margin + free[index]) as Insets;
   label.vertical = style.horizontal === "0";
   label.shrink = (style.overflow ?? "").toLowerCase() === "hidden";
-  if (label.shrink) label.insets = label.insets.map((value) => Math.max(value, 0)) as Insets;
 }

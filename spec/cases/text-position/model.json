@@ -705,6 +705,70 @@
             "word_wrap": false,
             "direction": "vertical-lr"
           }
+        },
+        {
+          "type": "shape",
+          "id": "neg1",
+          "x": 20.0,
+          "y": 770.0,
+          "w": 110.0,
+          "h": 60.0,
+          "style": {"fill": "E6E6E6", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Above", "font_family": "Helvetica"}]}],
+            "w": 110.0,
+            "h": 60.0,
+            "insets": [-13.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false,
+            "shrink": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "neg2",
+          "x": 150.0,
+          "y": 770.0,
+          "w": 110.0,
+          "h": 60.0,
+          "style": {"fill": "E6E6E6", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "Higher", "font_family": "Helvetica"}]}],
+            "w": 110.0,
+            "h": 60.0,
+            "insets": [-18.0, 0.0, 2.0, 0.0],
+            "word_wrap": false,
+            "shrink": true
+          }
+        },
+        {
+          "type": "shape",
+          "id": "neg3",
+          "x": 280.0,
+          "y": 770.0,
+          "w": 150.0,
+          "h": 70.0,
+          "style": {"fill": "E6E6E6"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "Heading", "font_family": "Helvetica", "font_size": 18.0, "bold": true}],
+                "align": "left",
+                "space_after_pt": 9.045,
+                "space_before_pt": 9.045
+              },
+              {
+                "runs": [{"text": "Text below it", "font_family": "Helvetica", "font_size": 9.0}],
+                "align": "left",
+                "space_after_pt": 6.75
+              }
+            ],
+            "w": 150.0,
+            "h": 70.0,
+            "insets": [2.06, 5.0, 5.0, 3.0],
+            "vertical_align": "top",
+            "shrink": true
+          }
         }
       ]
     }
