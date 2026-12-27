@@ -4,6 +4,8 @@ A port of the converter to TypeScript. It runs in the browser: diagrams are not 
 
 The npm package `@mashu3/drawio2pptx` contains this file as well, so web pages can load it from a CDN. It only works in browsers, not in Node.js. For the command line, use the [Python version](https://pypi.org/project/drawio2pptx/). The npm package `drawio2pptx` (without `@mashu3/`) is a different project by someone else.
 
+**Note**: drawio2pptx is an unofficial, independent project. It is not made or endorsed by draw.io Ltd. draw.io is a registered trademark of draw.io Ltd.
+
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@mashu3/drawio2pptx@0.1"></script>
 <script>

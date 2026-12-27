@@ -25,7 +25,7 @@ There are two versions, which pass the [same tests](https://github.com/mashu3/dr
 | [Python](#-python-and-command-line) | The command line, scripts and servers |
 | [JavaScript](#-javascript) | Web pages. It runs in the browser, without a server |
 
-**Note**: drawio2pptx is an unofficial tool and is not affiliated with draw.io. For draw.io itself, see the [official website](https://www.drawio.com/) and the [official repository](https://github.com/jgraph/drawio).
+**Note**: drawio2pptx is an unofficial, independent project. It is not made or endorsed by draw.io Ltd. draw.io is a registered trademark of draw.io Ltd. For draw.io itself, see the [official website](https://www.drawio.com/) and the [official repository](https://github.com/jgraph/drawio).
 
 ## ✨ Features
 
