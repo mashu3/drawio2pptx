@@ -809,6 +809,42 @@
             "h": 80.0,
             "insets": [2.0, 0.0, 2.0, 0.0]
           }
+        },
+        {
+          "type": "shape",
+          "id": "old1",
+          "x": 40.0,
+          "y": 690.0,
+          "w": 120.0,
+          "h": 70.0,
+          "preset": "can",
+          "adjustments": [0.4],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "cylinder", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 70.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "old2",
+          "x": 200.0,
+          "y": 690.0,
+          "w": 120.0,
+          "h": 70.0,
+          "preset": "can",
+          "adjustments": [0.4],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "bounded", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 70.0,
+            "insets": [30.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
         }
       ]
     }

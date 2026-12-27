@@ -33,5 +33,5 @@ def test_every_shape_can_be_drawn_in_any_size(name, w, h) -> None:
 ])
 def test_the_insets_of_labels_turn_with_the_shape(direction, expected) -> None:
     # The space for the lid of a cylinder. shapes.json has it at the top
-    insets = basic.label_insets("cylinder", {"direction": direction}, 50, 50)
+    insets = basic.label_insets("cylinder", {"direction": direction, "boundedLbl": "1"}, 50, 50)
     assert tuple(int(inset > 0) for inset in insets) == expected

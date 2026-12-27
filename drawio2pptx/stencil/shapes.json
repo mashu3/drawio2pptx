@@ -105,7 +105,7 @@
   "cylinder": {
     "let": {"s": "min(40, round(h/5))"},
     "draw": "M 0 s C 0 -s/3 w -s/3 w s L w h-s C w h+s/3 0 h+s/3 0 h-s Z FS M 0 s C 0 2*s w 2*s w s S",
-    "label": "2*s 0 0 0"
+    "bounded": "2*s 0 0 0"
   },
   "cylinder2": "cylinder3",
   "cylinder3": {
