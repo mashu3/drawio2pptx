@@ -449,6 +449,24 @@
             "h": 60.0,
             "stretch": true
           }
+        },
+        {
+          "type": "shape",
+          "id": "30",
+          "x": 200.0,
+          "y": 370.0,
+          "w": 120.0,
+          "h": 60.0,
+          "preset": "roundRect",
+          "adjustments": [0.15],
+          "style": {"fill": "CCE5FF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "no icon", "font_family": "Helvetica", "bold": true}], "align": "left"}],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 54.0, 2.0, 0.0],
+            "word_wrap": false
+          }
         }
       ]
     }

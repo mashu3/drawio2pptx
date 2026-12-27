@@ -106,7 +106,7 @@ export class ShapeReader {
     const isImage = Boolean(image) && shapeType === "image";
     const size = turnedSize(values, w, h);
     const area = image ? getIconArea(shapeType, values, ...size) : null;
-    if (area) {
+    if (area && area[2] > 0 && area[3] > 0) {
       const picture = create(Picture, {
         source: normalizeImagePath(image!), x: area[0], y: area[1], w: area[2], h: area[3],
         stretch: !isImage || values.imageAspect === "0", opacity: style.opacity.fill, rotation: directionAngle(values),
