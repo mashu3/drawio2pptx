@@ -43,6 +43,21 @@
         <mxCell id="v13" value="" style="shape=image;imageBorder=#FF0000;imageBackground=#FFFF00;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAOklEQVR4nO3QIRIAIBDDwCP//zPY2oBipvFrsvbcx4OdYhkWZMUyLMiKZViQFcuwICuWYUFWLPt02AEE5gFPND/IPwAAAABJRU5ErkJggg==;" vertex="1" parent="1">
           <mxGeometry x="40" y="340" width="120" height="60" as="geometry"/>
         </mxCell>
+        <mxCell id="webp" value="WebP" style="shape=image;html=1;verticalLabelPosition=bottom;verticalAlign=top;image=data:image/webp,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoeABQAPm00lkekIyIhKAgAgA2JZQDMSoAAQFBQAP7vKUf43m81s4//7B3/6Dv/0Hf7Jtvb2AAAAA==;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="webp-lossless" value="lossless" style="shape=image;html=1;verticalLabelPosition=bottom;verticalAlign=top;image=data:image/webp,UklGRh4AAABXRUJQVlA4TBEAAAAvHcAEAAdQlCIXpf+BiOh/AAA=;" vertex="1" parent="1">
+          <mxGeometry x="180" y="440" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="webp-alpha" value="transparent" style="shape=image;html=1;verticalLabelPosition=bottom;verticalAlign=top;image=data:image/webp,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoeABQAPm00lkekIyIhKAgAgA2JZQDMSoAAQFBQAP7vKUf43m81s4//7B3/6Dv/0Hf7Jtvb2AAAAA==;" vertex="1" parent="1">
+          <mxGeometry x="320" y="440" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="avif" value="AVIF" style="shape=image;html=1;verticalLabelPosition=bottom;verticalAlign=top;image=data:image/avif,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAHgAAABQAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJm1kYXQSAAoGGBE7NgQgMhIUAAMMMMQAAS2SMsIb4JDjQ6w=;" vertex="1" parent="1">
+          <mxGeometry x="460" y="440" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="web-in-text" value='a &lt;img src="data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoeABQAPm00lkekIyIhKAgAgA2JZQDMSoAAQFBQAP7vKUf43m81s4//7B3/6Dv/0Hf7Jtvb2AAAAA=="&gt; b &lt;img src="data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAHgAAABQAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJm1kYXQSAAoGGBE7NgQgMhIUAAMMMMQAAS2SMsIb4JDjQ6w="&gt; c' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="600" y="440" width="160" height="60" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

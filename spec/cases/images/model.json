@@ -229,6 +229,151 @@
             "h": 60.0,
             "framed": true
           }
+        },
+        {
+          "type": "shape",
+          "id": "webp",
+          "x": 40.0,
+          "y": 440.0,
+          "w": 90.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "WebP", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 90.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/webp,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoeABQAPm00lkekIyIhKAgAgA2JZQDMSoAAQFBQAP7vKUf43m81s4//7B3/6Dv/0Hf7Jtvb2AAAAA==",
+            "w": 90.0,
+            "h": 60.0
+          }
+        },
+        {
+          "type": "shape",
+          "id": "webp-lossless",
+          "x": 180.0,
+          "y": 440.0,
+          "w": 90.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "lossless", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 90.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/webp,UklGRh4AAABXRUJQVlA4TBEAAAAvHcAEAAdQlCIXpf+BiOh/AAA=",
+            "w": 90.0,
+            "h": 60.0
+          }
+        },
+        {
+          "type": "shape",
+          "id": "webp-alpha",
+          "x": 320.0,
+          "y": 440.0,
+          "w": 90.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "transparent", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 90.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/webp,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoeABQAPm00lkekIyIhKAgAgA2JZQDMSoAAQFBQAP7vKUf43m81s4//7B3/6Dv/0Hf7Jtvb2AAAAA==",
+            "w": 90.0,
+            "h": 60.0
+          }
+        },
+        {
+          "type": "shape",
+          "id": "avif",
+          "x": 460.0,
+          "y": 440.0,
+          "w": 90.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "AVIF", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 90.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/avif,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAHgAAABQAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJm1kYXQSAAoGGBE7NgQgMhIUAAMMMMQAAS2SMsIb4JDjQ6w=",
+            "w": 90.0,
+            "h": 60.0
+          }
+        },
+        {
+          "type": "shape",
+          "id": "web-in-text",
+          "x": 600.0,
+          "y": 440.0,
+          "w": 160.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "a ", "font_family": "Helvetica"},
+                  {
+                    "text": " ",
+                    "font_family": "Arial",
+                    "font_size": 20.0,
+                    "letter_spacing": 24.44,
+                    "image": {
+                      "source": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoeABQAPm00lkekIyIhKAgAgA2JZQDMSoAAQFBQAP7vKUf43m81s4//7B3/6Dv/0Hf7Jtvb2AAAAA==",
+                      "x": 43.664,
+                      "y": 18.0,
+                      "w": 30,
+                      "h": 20.0,
+                      "stretch": true,
+                      "rise": 20.0
+                    }
+                  },
+                  {"text": " b ", "font_family": "Helvetica"},
+                  {
+                    "text": " ",
+                    "font_family": "Arial",
+                    "font_size": 20.0,
+                    "letter_spacing": 24.44,
+                    "image": {
+                      "source": "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAHgAAABQAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJm1kYXQSAAoGGBE7NgQgMhIUAAMMMMQAAS2SMsIb4JDjQ6w=",
+                      "x": 87.008,
+                      "y": 18.0,
+                      "w": 30,
+                      "h": 20.0,
+                      "stretch": true,
+                      "rise": 20.0
+                    }
+                  },
+                  {"text": " c", "font_family": "Helvetica"}
+                ]
+              }
+            ],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
         }
       ]
     }

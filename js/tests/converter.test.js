@@ -38,6 +38,13 @@ const box = (value, style = "", attributes = "") =>
 const file = (...diagrams) => `<mxfile>${diagrams.join("")}</mxfile>`;
 
 const SVG = "data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSIyMCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjIwIiBmaWxsPSJyZWQiLz48L3N2Zz4=";
+const WEBP = "data:image/webp,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoeABQAPm00lkekIyIhKAgAgA2JZQDMSoAAQFBQAP7vKUf43m81"
+  + "s4//7B3/6Dv/0Hf7Jtvb2AAAAA==";
+const AVIF = "data:image/avif,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGlj"
+  + "dAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHgAAAChpaW5mAAAAAAABAAAA"
+  + "GmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAHgAAABQAAAAQcGl4aQAAAAADCAgI"
+  + "AAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJm1kYXQSAAoGGBE7NgQgMhIU"
+  + "AAMMMMQAAS2SMsIb4JDjQ6w=";
 
 test("every relation leads to a file, and every file is valid XML", async () => {
   const { files } = await convert(await readText("sample/sample.drawio"));
@@ -63,11 +70,9 @@ test("every relation leads to a file, and every file is valid XML", async () => 
   assert.ok(second.files.has("ppt/slides/slide2.xml"));
 });
 
-test("SVG images are drawn as PNG", async () => {
-  const { files, warnings } = await convert(file(diagram(box("", `shape=image;image=${SVG}`))));
-  assert.deepEqual(warnings, []);
-  const png = files.get("ppt/media/image1.png");
-  const color = await page.evaluate(async (base64) => {
+/** The size of an image and the color in its middle. */
+function look(png) {
+  return page.evaluate(async (base64) => {
     const image = new Image();
     image.src = `data:image/png;base64,${base64}`;
     await image.decode();
@@ -75,7 +80,22 @@ test("SVG images are drawn as PNG", async () => {
     context.drawImage(image, 0, 0);
     return [image.width, image.height, ...context.getImageData(image.width / 2, image.height / 2, 1, 1).data];
   }, png.toString("base64"));
-  assert.deepEqual(color, [200, 100, 255, 0, 0, 255]);
+}
+
+test("SVG images are drawn as PNG", async () => {
+  const { files, warnings } = await convert(file(diagram(box("", `shape=image;image=${SVG}`))));
+  assert.deepEqual(warnings, []);
+  assert.deepEqual(await look(files.get("ppt/media/image1.png")), [200, 100, 255, 0, 0, 255]);
+});
+
+test("WebP and AVIF images become PNG", async () => {
+  for (const source of [WEBP, AVIF]) {
+    const { files, warnings } = await convert(file(diagram(box("", `shape=image;image=${source}`))));
+    assert.deepEqual(warnings, []);
+    const [width, height, red, green, blue, alpha] = await look(files.get("ppt/media/image1.png"));
+    assert.deepEqual([width, height, alpha], [30, 20, 255]);
+    assert.ok(Math.abs(red - 200) < 5 && Math.abs(green - 40) < 5 && Math.abs(blue - 40) < 5);
+  }
 });
 
 test("fonts can be replaced", async () => {

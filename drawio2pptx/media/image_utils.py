@@ -162,7 +162,7 @@ def _get_web_image_size(content: bytes) -> Optional[Tuple[float, float]]:
             size = ((number(21, 4) & 0x3FFF) + 1, (number(21, 4) >> 14 & 0x3FFF) + 1)
         elif kind == b"VP8X":
             size = (number(24, 3) + 1, number(27, 3) + 1)
-    elif content[4:12] in (b"ftypavif", b"ftypavis"):
+    elif content[4:8] == b"ftyp" and re.search(b"avi[fs]", content[8:40]):
         # The parts of an image that consists of several ones have a size too, but a smaller one
         starts = [match.end() + 4 for match in re.finditer(b"ispe", content[:10000])]
         size = max(((number(start, 4, "big"), number(start + 4, 4, "big")) for start in starts), default=size)
@@ -327,6 +327,20 @@ def get_image_size(image_bytes: bytes) -> Tuple[Optional[int], Optional[int]]:
         return None, None
 
 
+def _web_image_to_png(content: bytes) -> Optional[bytes]:
+    """Convert a WebP or AVIF image, which PowerPoint cannot show, to PNG. Returns None if it is broken."""
+    from PIL import Image
+
+    try:
+        with Image.open(io.BytesIO(content)) as image:
+            has_alpha = "A" in image.getbands() or "transparency" in image.info
+            result = io.BytesIO()
+            image.convert("RGBA" if has_alpha else "RGB").save(result, "PNG")
+        return result.getvalue()
+    except Exception:  # Broken images raise all kinds of errors
+        return None
+
+
 def prepare_image_for_pptx(
     *,
     data_uri: Optional[str] = None,
@@ -340,7 +354,7 @@ def prepare_image_for_pptx(
 
     Steps:
       1) Load bytes from data URI / URL / local file.
-      2) Convert SVG -> PNG with high-resolution settings.
+      2) Convert SVG -> PNG with high-resolution settings, and WebP and AVIF -> PNG.
       3) Return final bytes and pixel dimensions.
     """
     config = config or default_config
@@ -375,6 +389,10 @@ def prepare_image_for_pptx(
         image_bytes = svg_to_png(image_bytes, target_width_px, target_height_px, config.dpi)
         if not image_bytes:
             return None, None, None, True
+    elif _get_web_image_size(image_bytes):
+        image_bytes = _web_image_to_png(image_bytes)
+        if not image_bytes:
+            return None, None, None, False
 
     if cache_key and image_bytes:
         _write_cached_png(cache_key, image_bytes, config)

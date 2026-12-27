@@ -29,6 +29,7 @@ dependencies = [
     "python-pptx>=0.6.21",
     "lxml>=4.6.0",
     "resvg-py>=0.6.0",
+    "pillow>=11.3.0",
 ]
 
 [project.optional-dependencies]

@@ -172,6 +172,7 @@ The most important differences. The tables below have the details.
 | --- | :-: | :-: | --- | --- |
 | PNG, JPEG and GIF images, embedded or from the web | ✅ | 🔶 | **Limit of browsers**: they only load images from sites that allow it (CORS), such as the ones of draw.io. **On purpose**: images that cannot be loaded are left out with a warning, without the picture of a broken image that draw.io shows. The label stays | [images](spec/cases/images), [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
 | Labels of images | ✅ | ✅ | **On purpose**: they are below the image even where draw.io puts them on top of it, because they would be hard to read there | [images](spec/cases/images) |
+| WebP and AVIF images | ✅ | ✅ | PowerPoint cannot show them, so they become PNG images | [images](spec/cases/images) |
 | SVG images | ✅ | ✅ | Converted to PNG | [images](spec/cases/images) |
 | `imageAspect`, `opacity` and `rotation` of images | ✅ | ✅ |  | [images](spec/cases/images) |
 | `flipH`, `flipV`, `imageFlipH`, `imageFlipV`, `imageBorder` and `imageBackground` of images | ✅ | ✅ |  | [images](spec/cases/images), [unusual-settings](spec/cases/unusual-settings) |

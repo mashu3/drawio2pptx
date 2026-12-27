@@ -6,7 +6,9 @@ from urllib.parse import quote
 import pytest
 from PIL import Image
 
-from drawio2pptx.media.image_utils import extract_data_uri_image, is_svg_image, load_image_bytes, svg_to_png
+from drawio2pptx.media.image_utils import (
+    extract_data_uri_image, is_svg_image, load_image_bytes, prepare_image_for_pptx, svg_to_png,
+)
 
 
 def test_extract_data_uri_image_base64():
@@ -171,3 +173,29 @@ def test_links_out_of_the_folder_are_not_followed(images):
     except OSError:
         pytest.skip("Links cannot be created here")
     assert load_image_bytes(file_path="link.png", image_dir=str(images)) is None
+
+
+@pytest.mark.parametrize("kind", ["webp", "avif"])
+def test_web_images_become_png(kind):
+    """PowerPoint cannot show WebP and AVIF images"""
+    source = io.BytesIO()
+    Image.new("RGBA", (30, 20), (200, 40, 40, 0)).save(source, kind, lossless=True, quality=100)
+    data = source.getvalue()
+    content, width, height, is_svg = prepare_image_for_pptx(
+        data_uri=f"data:image/{kind};base64,{base64.b64encode(data).decode()}"
+    )
+    assert content.startswith(b"\x89PNG") and (width, height, is_svg) == (30, 20, False)
+    assert Image.open(io.BytesIO(content)).getpixel((15, 10))[3] == 0
+    broken = base64.b64encode(data[:-1]).decode()
+    assert prepare_image_for_pptx(data_uri=f"data:image/{kind};base64,{broken}")[0] is None
+
+
+def test_avif_with_a_general_brand_becomes_png():
+    """Some programs name AVIF only as one of the compatible formats"""
+    source = io.BytesIO()
+    Image.new("RGB", (30, 20), "red").save(source, "avif")
+    data = source.getvalue()
+    data = data[:8] + b"mif1" + data[12:]
+    assert prepare_image_for_pptx(
+        data_uri=f"data:image/avif;base64,{base64.b64encode(data).decode()}"
+    )[0].startswith(b"\x89PNG")

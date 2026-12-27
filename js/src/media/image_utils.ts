@@ -58,11 +58,21 @@ async function svgToPng(svg: Uint8Array, area: Size, dpi: number): Promise<Uint8
   const image = new Image(width, height);
   image.src = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(root))}`;
   await image.decode();
+  return drawAsPng(image, width, height);
+}
+
+async function drawAsPng(image: CanvasImageSource, width: number, height: number): Promise<Uint8Array | null> {
   const canvas = document.createElement("canvas");
   [canvas.width, canvas.height] = [width, height];
   canvas.getContext("2d")!.drawImage(image, 0, 0, width, height);
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
   return blob && new Uint8Array(await blob.arrayBuffer());
+}
+
+/** Convert a WebP or AVIF image, which PowerPoint cannot show, to PNG. */
+async function webImageToPng(content: Uint8Array): Promise<Uint8Array | null> {
+  const image = await createImageBitmap(new Blob([content as BlobPart]));
+  return drawAsPng(image, image.width, image.height);
 }
 
 /** Read a data URI. draw.io leaves out ";base64", because ";" separates style entries. */
@@ -150,7 +160,7 @@ function readWebImageSize(content: Uint8Array): Size | null {
     if (kind === "VP8 ") size = [view.getUint16(26, true) & 0x3fff, view.getUint16(28, true) & 0x3fff];
     if (kind === "VP8L") size = [(bits & 0x3fff) + 1, ((bits >>> 14) & 0x3fff) + 1];
     if (kind === "VP8X") size = [(view.getUint32(23, true) >>> 8) + 1, (view.getUint32(26, true) >>> 8) + 1];
-  } else if (/^[^]{4}ftypavi[fs]/.test(start)) {
+  } else if (/^[^]{4}ftyp[^]{0,28}avi[fs]/.test(start)) {
     // The parts of an image that consists of several ones have a size too, but a smaller one
     for (const match of start.matchAll(/ispe/g)) {
       if (match.index + 16 > content.length) break;
@@ -209,7 +219,9 @@ export class ImageLoader {
     if (!isData && !/^https?:\/\//.test(source)) return null;
     const content = isData ? readDataUri(source) : await this.config.download(source);
     const isNamedSvg = isData ? /^[^,]*svg/i.test(source) : source.toLowerCase().endsWith(".svg");
-    const image = isNamedSvg || isSvg(content) ? await svgToPng(content, area, this.config.dpi) : content;
+    let image: Uint8Array | null = content;
+    if (isNamedSvg || isSvg(content)) image = await svgToPng(content, area, this.config.dpi);
+    else if (readWebImageSize(content)) image = await webImageToPng(content);
     return image && identify(image);
   }
 }
