@@ -46,6 +46,8 @@ def _get_adjustments(preset: str, shape_type: str, style: Mapping[str, str], w: 
     if preset == "rightArrow":
         head = max(0.0, min(w, style_number(style, "dx", 20.0)))
         return [1 - max(0.0, min(1.0, style_number(style, "dy", 0.6))), head / side]
+    if preset == "roundRect":
+        return [0.06]
     if preset == "octagon":
         return [min(w / 2, h / 2, 2 * max(0.0, style_number(style, "dx", 15.0))) / side]
     if preset == "triangle":

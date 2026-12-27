@@ -27,14 +27,7 @@ SHAPE_NAMES: Dict[str, str] = {
     "mxgraph.basic.smiley": "smiley",
     # mxgraph.flowchart shapes
     "mxgraph.flowchart.decision": "decision",
-    "mxgraph.flowchart.data": "data",
-    "mxgraph.flowchart.document": "flowchart_document",
     "mxgraph.flowchart.process": "process",
-    "mxgraph.flowchart.predefined_process": "predefined_process",
-    "mxgraph.flowchart.paper_tape": "flowchart_tape",
-    "mxgraph.flowchart.manual_input": "manual_input",
-    "mxgraph.flowchart.extract": "extract",
-    "mxgraph.flowchart.merge_or_storage": "merge",
     # Arrows (as vertex shapes)
     "mxgraph.arrows2.arrow": "right_arrow",
 }
@@ -62,21 +55,8 @@ _PRESETS: Dict[str, str] = {
     "cylinder3": "can",
     "cylinder": "can",
     # Flowchart shapes
-    "flowchart_document": "flowChartDocument",
-    "flowchart_tape": "flowChartPunchedTape",
-    "data": "flowChartInputOutput",
-    "data_storage": "flowChartOnlineStorage",
-    "data-storage": "flowChartOnlineStorage",
-    "internal_storage": "flowChartInternalStorage",
-    "internal-storage": "flowChartInternalStorage",
-    "process": "flowChartProcess",
-    "predefined_process": "flowChartPredefinedProcess",
-    "predefined-process": "flowChartPredefinedProcess",
+    "process": "roundRect",
     "decision": "flowChartDecision",
-    "manual_input": "flowChartManualInput",
-    "extract": "flowChartExtract",
-    "merge": "flowChartMerge",
-    "merge_or_storage": "flowChartMerge",
     # Polygon shapes
     "hexagon": "hexagon",
     "pentagon": "pentagon",

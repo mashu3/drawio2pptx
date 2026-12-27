@@ -14,19 +14,10 @@ _FIXED: Dict[str, Insets] = {
     "ellipse": (_CORNER / 2, _CORNER / 2, _CORNER / 2, _CORNER / 2),
     "diamond": (0.25, 0.25, 0.25, 0.25),
     "flowChartDecision": (0.25, 0.25, 0.25, 0.25),
-    "flowChartExtract": (0.5, 0.25, 0.0, 0.25),
-    "flowChartMerge": (0.0, 0.25, 0.5, 0.25),
     "rtTriangle": (7 / 12, 1 / 12, 1 / 12, 5 / 12),
     "pentagon": (0.23607, 0.19098, 0.0, 0.19098),
     "star4": (0.41161, 0.41161, 0.41161, 0.41161),
     "star5": (0.38197, 0.30902, 0.23606, 0.30902),
-    "flowChartDocument": (0.0, 0.0, 4278 / 21600, 0.0),
-    "flowChartPunchedTape": (0.2, 0.0, 0.2, 0.0),
-    "flowChartInputOutput": (0.0, 0.2, 0.0, 0.2),
-    "flowChartManualInput": (0.2, 0.0, 0.0, 0.0),
-    "flowChartOnlineStorage": (0.0, 1 / 6, 0.0, 1 / 6),
-    "flowChartPredefinedProcess": (0.0, 0.125, 0.0, 0.125),
-    "flowChartInternalStorage": (0.125, 0.125, 0.0, 0.0),
 }
 
 

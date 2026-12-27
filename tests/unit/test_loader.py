@@ -214,8 +214,8 @@ def test_style_extractor_extract_shape_type_map() -> None:
     ext = StyleExtractor()
     cell = _cell({"style": "shape=ellipse"})
     assert ext.extract_shape_type(cell) == "ellipse"
-    cell = _cell({"style": "shape=mxgraph.flowchart.document"})
-    assert ext.extract_shape_type(cell) == "flowchart_document"
+    cell = _cell({"style": "shape=mxgraph.flowchart.decision"})
+    assert ext.extract_shape_type(cell) == "decision"
 
 
 def test_style_extractor_extract_shape_type_first_part() -> None:

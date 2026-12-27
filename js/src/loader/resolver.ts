@@ -42,6 +42,7 @@ function getAdjustments(preset: string, shapeType: string, style: StyleValues, w
     const head = Math.max(0, Math.min(w, styleNumber(style, "dx", 20)));
     return [1 - Math.max(0, Math.min(1, styleNumber(style, "dy", 0.6))), head / side];
   }
+  if (preset === "roundRect") return [0.06];
   if (preset === "octagon") return [Math.min(w / 2, h / 2, 2 * Math.max(0, styleNumber(style, "dx", 15))) / side];
   if (preset === "triangle") return [Math.max(0, Math.min(1, styleNumber(style, "dx", 0.5)))];
   return [];

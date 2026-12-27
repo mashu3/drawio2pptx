@@ -151,8 +151,39 @@
     "draw": "M 0 0 L w 0 L w h-d/2 Q w*3/4 h-1.4*d w/2 h-d/2 Q w/4 h+.4*d 0 h-d/2 Z FS",
     "bounded": "0 0 h*size 0"
   },
-  "flowchart_document": "document",
-  "flowchart_tape": "tape",
+  "mxgraph.flowchart.document": {
+    "draw": [
+      "M 0 h/12 A w/20 h/12 0 1 w/20 0 L w*.95 0 A w/20 h/12 0 1 w h/12 L w h*.903",
+      "Q w*3/4 h*.757 w/2 h*.903 Q w/4 h*1.049 0 h*.903 Z FS"
+    ]
+  },
+  "mxgraph.flowchart.paper_tape": {
+    "draw": [
+      "M 0 h*.095 Q w/4 h*.239 w/2 h*.095 Q w*3/4 h*-.048 w h*.095 L w h*.904",
+      "Q w*3/4 h*.761 w/2 h*.904 Q w/4 h*1.048 0 h*.904 Z FS"
+    ]
+  },
+  "mxgraph.flowchart.manual_input": {
+    "draw": [
+      "M 0 h*.48 A w/20 h/12 0 1 w*.04 h*.4 L w*.935 0 A w/20 h/12 0 1 w h/12 L w h*11/12",
+      "A w/20 h/12 0 1 w*.95 h L w/20 h A w/20 h/12 0 1 0 h*11/12 Z FS"
+    ]
+  },
+  "mxgraph.flowchart.data": {
+    "draw": [
+      "M w*.196 h/12 A w*.06 h/5 0 1 w*.247 0 L w*.945 0 A w/20 h/15 0 1 w*.996 h/12",
+      "L w*.804 h*11/12 A w*.06 h/5 0 1 w*.753 h L w*.044 h A w/20 h/15 0 1 w*.004 h*11/12 Z FS"
+    ]
+  },
+  "mxgraph.flowchart.predefined_process": {
+    "draw": "RR 0 0 w h min(w,h)*.067 FS M w/7 0 L w/7 h S M w*6/7 0 L w*6/7 h S"
+  },
+  "mxgraph.flowchart.merge_or_storage": {
+    "draw": [
+      "M w*.037 0 L w*.963 0 A w*.037 h*.058 0 1 w*.995 h/12 L w*.521 h*.986",
+      "A w*.037 h*.058 0 1 w*.479 h*.986 L w*.005 h/12 A w*.037 h*.058 0 1 w*.037 0 Z FS"
+    ]
+  },
   "mxgraph.flowchart.document2": {
     "style": {"size": 0.5},
     "let": {"d": "h*clamp(size, 1)"},
