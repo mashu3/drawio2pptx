@@ -6,7 +6,7 @@ What the converter keeps of a draw.io diagram.
 - 🔶 partly supported, or with a difference that the notes describe
 - ❌ not supported, and not necessarily planned
 
-**Limit of PowerPoint** and **Limit of browsers** mark differences that they cause, and that drawio2pptx cannot avoid.
+**Limit of PowerPoint** and **Limit of browsers** mark differences that they cause, and that drawio2pptx cannot avoid. **On purpose** marks differences that are better for a slide than doing the same as draw.io.
 
 The tests link to diagrams that both versions have to convert in the same way. You can open their `input.drawio` in draw.io. [spec/README.md](spec/README.md) describes them.
 
@@ -110,7 +110,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Alignment, indentation, margins and line height of single paragraphs in HTML | ✅ | ✅ | Margins only if they are set | [text-paragraphs](spec/cases/text-paragraphs) |
 | First number and style of HTML lists | ✅ | ✅ |  | [text-paragraphs](spec/cases/text-paragraphs) |
 | Images in labels | 🔶 | 🔶 | **Limit of PowerPoint**: text cannot contain images, so they are placed on top of a space in the text. They are in a group with the shape, except in tables. If you edit the text, move them yourself. In lines with text, the position is estimated and can be off by a few pixels. Images from the web without a size are shown at 100 px. Images in vertical text (`textDirection`) are left out, with a warning | [images-in-labels](spec/cases/images-in-labels), [text-images-and-formulas](spec/cases/text-images-and-formulas) |
-| Formulas (LaTeX, AsciiMath) | 🔶 | 🔶 | As equations of PowerPoint. **Limit of PowerPoint**: they are in Cambria Math, as the font that draw.io uses is not installed on most computers, so that characters and widths differ a little. Those with other commands, such as `\cline`, are shown as their source, with a warning. `\raise` and `\lower` only move characters, not fractions or roots, and negative spaces have no effect right after fractions, integrals and the like | [formulas-latex](spec/cases/formulas-latex), [formulas-chemistry](spec/cases/formulas-chemistry), [formulas-more-commands](spec/cases/formulas-more-commands), [formulas-asciimath](spec/cases/formulas-asciimath), [formulas-in-labels](spec/cases/formulas-in-labels), [text-images-and-formulas](spec/cases/text-images-and-formulas) |
+| Formulas (LaTeX, AsciiMath) | 🔶 | 🔶 | As equations of PowerPoint. **Limit of PowerPoint**: they are in Cambria Math, as the font that draw.io uses is not installed on most computers, so that characters and widths differ a little. Those with other commands, such as `\cline`, are shown as their source, with a warning. **On purpose**: the error messages that draw.io shows for formulas it cannot read are left out. You get their source, or the equation if drawio2pptx can read it, as with `rcases`. `\raise` and `\lower` only move characters, not fractions or roots, and negative spaces have no effect right after fractions, integrals and the like | [formulas-latex](spec/cases/formulas-latex), [formulas-chemistry](spec/cases/formulas-chemistry), [formulas-more-commands](spec/cases/formulas-more-commands), [formulas-asciimath](spec/cases/formulas-asciimath), [formulas-in-labels](spec/cases/formulas-in-labels), [text-images-and-formulas](spec/cases/text-images-and-formulas) |
 | Placeholders (`%name%`, `%date%`, `%page%`) | ✅ | ✅ | Data of the shape and its containers, variables of the file, size, date and page number | [placeholders](spec/cases/placeholders), [shapes-c4](spec/cases/shapes-c4) |
 | `labelBorderColor`, `textShadow` | ✅ | ✅ | The box with the border has an estimated size | [text-effects](spec/cases/text-effects) |
 | Hidden labels (`noLabel`) | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
@@ -118,7 +118,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | `whiteSpace=wrap` | ✅ | ✅ | Lines are as long as in draw.io in all shapes | [text-position](spec/cases/text-position), [text-area-of-shapes](spec/cases/text-area-of-shapes) |
 | `overflow` | 🔶 | 🔶 | `hidden` makes the text smaller. **Limit of PowerPoint**: text cannot be cut off at the edge of its shape | [text-position](spec/cases/text-position) |
 | Vertical text (`horizontal=0`) | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
-| `textDirection` | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-position](spec/cases/text-position) |
+| `textDirection` | ✅ | ✅ | **On purpose**: vertical text stays inside its shape where draw.io lets it stick out at the top | [text-effects](spec/cases/text-effects), [text-position](spec/cases/text-position) |
 | Labels beside a shape (`labelPosition`, `verticalLabelPosition`) | ✅ | ✅ |  | [text-beside-shape](spec/cases/text-beside-shape) |
 | Labels of flipped shapes | ✅ | ✅ | In a text box of their own, so that they stay readable | [text-position](spec/cases/text-position), [text-beside-shape](spec/cases/text-beside-shape) |
 
@@ -126,7 +126,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| PNG, JPEG and GIF images, embedded or from the web | ✅ | 🔶 | **Limit of browsers**: they only load images from sites that allow it (CORS), such as the ones of draw.io | [images](spec/cases/images), [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
+| PNG, JPEG and GIF images, embedded or from the web | ✅ | 🔶 | **Limit of browsers**: they only load images from sites that allow it (CORS), such as the ones of draw.io. **On purpose**: images that cannot be loaded are left out with a warning, without the picture of a broken image that draw.io shows. The label stays | [images](spec/cases/images), [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
 | SVG images | ✅ | ✅ | Converted to PNG | [images](spec/cases/images) |
 | `imageAspect`, `opacity` and `rotation` of images | ✅ | ✅ |  | [images](spec/cases/images) |
 | `flipH`, `flipV`, `imageBorder` and `imageBackground` of images | ✅ | ✅ |  | [images](spec/cases/images) |
