@@ -236,7 +236,7 @@ class ShapeWriter:
             end = (start[0], shape.y + shape.h)
         divider = add_line(shapes, start, end, Style(
             stroke=style.stroke, stroke_width=style.stroke_width, stroke_opacity=style.stroke_opacity,
-            sketch=style.sketch,
+            dash=style.dash, dash_pattern=style.dash_pattern, sketch=style.sketch,
         ))
         _set_name(divider, "swimlane-divider", shape.id)
 

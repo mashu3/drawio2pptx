@@ -89,7 +89,8 @@
         "size": {"type": "number"},
         "horizontal": {"type": "boolean", "default": true},
         "line": {"type": "boolean", "default": true},
-        "body_fill": {"type": "string"}
+        "body_fill": {"type": "string"},
+        "body_pattern": {"type": "string"}
       },
       "required": ["size"],
       "additionalProperties": false

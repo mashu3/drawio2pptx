@@ -71,6 +71,21 @@ def needs_parts(style: Mapping[str, str], has_fill: bool) -> bool:
     )
 
 
+def headless_parts(style: Mapping[str, str], w: float, h: float, stroke_width: float) -> List[VectorPart]:
+    """The parts of a swimlane without a header, of which the line at the top or all others can be hidden."""
+    upright = style.get("horizontal", "1") != "0"
+    corners = [(0.0, 0.0), (0.0, h), (w, h), (w, 0.0)] if upright else [(0.0, 0.0), (w, 0.0), (w, h), (0.0, h)]
+    body, line = (
+        [("L" if index else "M", *point) for index, point in enumerate(points)]
+        for points in (corners, (corners[0], corners[-1]))
+    )
+    has_body = style.get("swimlaneBody") != "0"
+    parts = [VectorPart(body, SHAPE_FILL, SHAPE_STROKE if has_body else None, stroke_width)]
+    if style.get("swimlaneHead") != "0":
+        parts.append(VectorPart(line, None, SHAPE_STROKE, stroke_width))
+    return parts
+
+
 def swimlane_parts(
     style: Mapping[str, str], w: float, h: float, header: float, body_fill: Optional[str],
     separator: Optional[str], stroke_width: float, has_fill: bool,

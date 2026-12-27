@@ -43,6 +43,30 @@
         <mxCell id="rounded-none" value="l" style="swimlane;rounded=1;fillColor=none;swimlaneFillColor=#FFF2CC;" vertex="1" parent="1">
           <mxGeometry x="490" y="280" width="130" height="100" as="geometry"/>
         </mxCell>
+        <mxCell id="w0" value="Text" style="swimlane;startSize=0;swimlaneFillColor=#dae8fc;sketch=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="w1" value="Text" style="swimlane;startSize=0;swimlaneFillColor=#dae8fc;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="480" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="w2" value="Text" style="swimlane;startSize=0;swimlaneFillColor=#dae8fc;swimlaneHead=0;" vertex="1" parent="1">
+          <mxGeometry x="360" y="480" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="w3" value="Text" style="swimlane;startSize=0;swimlaneFillColor=#dae8fc;swimlaneBody=0;" vertex="1" parent="1">
+          <mxGeometry x="520" y="480" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="w4" value="Text" style="swimlane;startSize=0;swimlaneFillColor=#dae8fc;swimlaneHead=0;swimlaneBody=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="580" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="w5" value="Text" style="swimlane;startSize=0;swimlaneFillColor=#dae8fc;swimlaneHead=0;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="580" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="w6" value="Text" style="swimlane;sketch=1;swimlaneFillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="360" y="580" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="w7" value="Text" style="swimlane;dashed=1;swimlaneFillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="520" y="580" width="130" height="70" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

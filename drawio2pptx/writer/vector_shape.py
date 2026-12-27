@@ -1,6 +1,7 @@
 """
 Writes vector parts as native PowerPoint freeform shapes (DrawingML custGeom).
 """
+from dataclasses import replace
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from lxml import etree as ET
@@ -78,7 +79,9 @@ def set_partly_filled_box(
     if is_header:
         add_shape_fill(properties, shape.style, size=(w, size) if header.horizontal else (size, h))
     else:
-        add_fill(properties, header.body_fill, shape.style.fill_opacity)
+        add_shape_fill(properties, replace(
+            shape.style, fill=header.body_fill, fill_pattern=header.body_pattern, gradient_color=None,
+        ))
 
 
 def add_vector_part(shapes, part: VectorPart, style: Style, x: float, y: float, w: float, h: float):

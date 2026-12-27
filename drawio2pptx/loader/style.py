@@ -242,7 +242,7 @@ class StyleExtractor:
             scale = 1 / stroke_width if stroke_width > 0 else 1.0
         return [value * scale for value in pattern * (1 + len(pattern) % 2)]
 
-    def _extract_fill_pattern(self, style_str: str, fill: Optional[str]) -> Optional[str]:
+    def extract_fill_pattern(self, style_str: str, fill: Optional[str]) -> Optional[str]:
         """Return the hatching, which is the default of sketched shapes, or None for a plain fill."""
         name = self.extract_style_value(style_str, "fillStyle") or "auto"
         sketched = self.extract_style_value(style_str, "sketch") == "1"
@@ -262,7 +262,7 @@ class StyleExtractor:
         opacity = self.extract_opacity(style_str)
         return Style(
             fill=fill,
-            fill_pattern=self._extract_fill_pattern(style_str, fill),
+            fill_pattern=self.extract_fill_pattern(style_str, fill),
             stroke=None if self.extract_no_stroke(cell) else self.extract_stroke_color(cell),
             stroke_width=stroke_width,
             dash=None if dash_pattern is None else dash,

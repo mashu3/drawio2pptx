@@ -11,7 +11,7 @@ import {
 } from "../model/model";
 import { findCell, getAbsolutePosition, parseGeometry } from "./geometry";
 import { parseColor } from "./color";
-import { glossyParts, needsParts, swimlaneParts } from "./frames";
+import { glossyParts, headlessParts, needsParts, swimlaneParts } from "./frames";
 import { placeImages } from "./label_images";
 import { buildLabel, fitLabel } from "./labels";
 import type { ShapeResolver } from "./resolver";
@@ -122,17 +122,24 @@ export class ShapeReader {
       shape.style.fill = parseColor(values.imageBackground);
       shape.style.stroke = parseColor(values.imageBorder);
     }
+    const bodyFill = style.swimlaneFill;
     const headerSize = hasTitle ? shapeSize(shapeType, values, "startSize") : 0;
     if (headerSize > 0 && needsParts(values, fill !== null)) {
       const separator = parseColor(values.separatorColor);
-      shape.parts = swimlaneParts(values, w, h, headerSize, style.swimlaneFill, separator, strokeWidth, fill !== null);
+      shape.parts = swimlaneParts(values, w, h, headerSize, bodyFill, separator, strokeWidth, fill !== null);
     } else if (headerSize > 0) {
       shape.header = create(Header, {
         size: headerSize, horizontal: (values.horizontal ?? "1") === "1",
-        line: values.swimlaneLine !== "0", body_fill: style.swimlaneFill,
+        line: values.swimlaneLine !== "0", body_fill: bodyFill, body_pattern: style.getFillPattern(bodyFill),
       });
     } else if (shapeType === "swimlane") {
-      Object.assign(shape.style, { fill: style.swimlaneFill, gradient_color: null, fill_pattern: null });
+      Object.assign(shape.style, {
+        fill: bodyFill, fill_pattern: style.getFillPattern(bodyFill), gradient_color: null,
+      });
+      Object.assign(shape, { preset: "rect", adjustments: [] });
+      if (values.swimlaneHead === "0" || values.swimlaneBody === "0") {
+        shape.parts = headlessParts(values, w, h, strokeWidth);
+      }
     }
     return shape;
   }

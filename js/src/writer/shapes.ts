@@ -241,6 +241,6 @@ function addDivider(slide: Slide, { id, header, style, x, y, w, h }: ShapeElemen
   const [start, end]: Point[] = horizontal ? [[x, y + size], [x + w, y + size]] : [[x + size, y], [x + size, y + h]];
   addLine(slide, nameOf("swimlane-divider", id), start, end, create(Style, {
     stroke: style.stroke, stroke_width: style.stroke_width, stroke_opacity: style.stroke_opacity,
-    sketch: style.sketch,
+    dash: style.dash, dash_pattern: style.dash_pattern, sketch: style.sketch,
   }));
 }

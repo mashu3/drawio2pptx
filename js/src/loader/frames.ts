@@ -66,6 +66,17 @@ export function needsParts(style: StyleValues, hasFill: boolean): boolean {
     (style.separatorColor ?? "none") !== "none" || (style.glass === "1" && hasFill);
 }
 
+/** The parts of a swimlane without a header, of which the line at the top or all others can be hidden. */
+export function headlessParts(style: StyleValues, w: number, h: number, strokeWidth: number): VectorPart[] {
+  const corners: Point[] = style.horizontal !== "0" ? [[0, 0], [0, h], [w, h], [w, 0]] : [[0, 0], [w, 0], [w, h], [0, h]];
+  const draw = (points: Point[], look: Partial<VectorPart>): VectorPart => create(VectorPart, {
+    commands: points.map(([x, y], index): Command => [index ? "L" : "M", x, y]), stroke_width: strokeWidth, ...look,
+  });
+  const parts = [draw(corners, { fill: SHAPE_FILL, stroke: style.swimlaneBody === "0" ? null : SHAPE_STROKE })];
+  if (style.swimlaneHead !== "0") parts.push(draw([corners[0], corners[3]], { stroke: SHAPE_STROKE }));
+  return parts;
+}
+
 /** The header, body and additional lines of a swimlane. */
 export function swimlaneParts(
   style: StyleValues, w: number, h: number, size: number, bodyFill: string | null, separator: string | null,

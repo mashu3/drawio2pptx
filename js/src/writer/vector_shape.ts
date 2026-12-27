@@ -1,7 +1,7 @@
 /** Writes vector parts as native PowerPoint freeform shapes (DrawingML custGeom). */
 import { MAX_LINE_WIDTH, pxToEmu } from "../geom/units";
 import {
-  GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, type Command, type ShapeElement, type Style, type VectorPart,
+  create, GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, Style, type Command, type ShapeElement, type VectorPart,
 } from "../model/model";
 import type { Frame } from "./slide";
 import { el, fillNode, glassFillNode, lineDetails, partGradientNode, shapeFillNode, type XmlNode } from "./xml";
@@ -75,9 +75,9 @@ export function partlyFilledBox(
       ? [el("a:path", { ...bounds, fill: "none" }, ...boxCommands(0, 0, w, h, [r, r, r, r]).map(commandNode))]
       : []),
   ], true);
-  return [
-    geometry, isHeader ? shapeFillNode(style, 1, horizontal ? [w, size] : [size, h]) : fillNode(header!.body_fill, style.fill_opacity),
-  ];
+  const { body_fill: fill, body_pattern: pattern } = header!;
+  const look = isHeader ? style : create(Style, { ...style, fill, fill_pattern: pattern, gradient_color: null });
+  return [geometry, shapeFillNode(look, 1, horizontal ? [w, size] : [size, h])];
 }
 
 function partFillNode(part: VectorPart, style: Style, size: [number, number]): XmlNode {

@@ -15,7 +15,7 @@ from ..model.intermediate import (
     Header, Label, Picture, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
 )
 from .geometry import PageCells, get_absolute_position, parse_geometry
-from .frames import glossy_parts, needs_parts, swimlane_parts
+from .frames import glossy_parts, headless_parts, needs_parts, swimlane_parts
 from .label_images import place_images
 from .labels import build_label, fit_label
 from .resolver import ShapeResolver
@@ -119,9 +119,11 @@ class ShapeReader:
         if shape_type in ("swimlane", "table"):
             size = shape_size(shape_type, values, "startSize")
             has_fill = shape.style.fill is not None
+            body_fill = self.style_extractor.extract_swimlane_fill_color(cell)
+            body_pattern = self.style_extractor.extract_fill_pattern(cell.get("style", ""), body_fill)
             if size > 0 and needs_parts(values, has_fill):
                 shape.parts = swimlane_parts(
-                    values, w, h, size, self.style_extractor.extract_swimlane_fill_color(cell),
+                    values, w, h, size, body_fill,
                     self.style_extractor.color_parser.parse(values.get("separatorColor")),
                     shape.style.stroke_width, has_fill,
                 )
@@ -130,11 +132,14 @@ class ShapeReader:
                     size=size,
                     horizontal=values.get("horizontal", "1") == "1",
                     line=values.get("swimlaneLine") != "0",
-                    body_fill=self.style_extractor.extract_swimlane_fill_color(cell),
+                    body_fill=body_fill,
+                    body_pattern=body_pattern,
                 )
             elif shape_type == "swimlane":
-                shape.style.fill = self.style_extractor.extract_swimlane_fill_color(cell)
-                shape.style.gradient_color = shape.style.fill_pattern = None
+                shape.style.fill, shape.style.fill_pattern, shape.style.gradient_color = body_fill, body_pattern, None
+                shape.preset, shape.adjustments = "rect", []
+                if "0" in (values.get("swimlaneHead"), values.get("swimlaneBody")):
+                    shape.parts = headless_parts(values, w, h, shape.style.stroke_width)
         return shape
 
     def _build_style(self, cell: ET.Element, page: ET.Element) -> Style:

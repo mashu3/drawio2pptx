@@ -133,6 +133,7 @@ export class Header {
   horizontal = true; // At the top. Otherwise it is on the left
   line = true; // Draw a line below the header
   body_fill: string | null = null;
+  body_pattern: string | null = null; // Hatching (draw.io name)
 }
 
 export type Command = ["M" | "L", number, number] | ["C", number, number, number, number, number, number] | ["Z"];

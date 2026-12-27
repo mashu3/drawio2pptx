@@ -139,6 +139,7 @@ class Header:
     horizontal: bool = True  # At the top. Otherwise it is on the left
     line: bool = True  # Draw a line below the header
     body_fill: Optional[str] = None
+    body_pattern: Optional[str] = None  # Hatching (draw.io name)
 
 
 @dataclass

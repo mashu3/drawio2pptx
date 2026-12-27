@@ -175,7 +175,7 @@ export class CellStyle {
   }
 
   /** The hatching, which is the default of sketched shapes, or null for a plain fill. */
-  private getFillPattern(fill: string | null): string | null {
+  getFillPattern(fill: string | null): string | null {
     const name = this.values.fillStyle || "auto";
     const sketched = this.values.sketch === "1";
     if (!sketched && name === "hachure") return null; // draw.io only has it for sketched shapes
