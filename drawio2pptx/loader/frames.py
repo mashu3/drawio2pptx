@@ -2,10 +2,11 @@
 Boxes that PowerPoint has no shape for: glossy ones, those with a footer or a dot, and unusual swimlanes.
 """
 import math
+from dataclasses import replace
 from typing import Callable, List, Mapping, Optional, Tuple
 
 from ..data.shapes import corner_radius, style_number
-from ..model.intermediate import GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, VectorPart
+from ..model.intermediate import GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, Gradient, VectorPart
 
 # Control points of a cubic curve that is the same as a quadratic one
 _TWO_THIRDS = 2 / 3
@@ -134,7 +135,7 @@ def needs_parts(style: Mapping[str, str], has_fill: bool, title: float, r: float
     return (
         style.get("swimlaneHead") == "0" or style.get("swimlaneBody") == "0" or style.get("isCollection") == "1"
         or style.get("separatorColor", "none") != "none" or style_number(style, "footerSize", 0.0) > 0
-        or (style.get("glass") == "1" and has_fill) or r > title
+        or (style.get("glass") == "1" and has_fill) or style.get("direction") in DIRECTION_ANGLES or r > title
     )
 
 
@@ -220,12 +221,17 @@ def swimlane_parts(
                 [("M", w / 2 + offset, h - 12), ("L", w / 2 + offset, h)], None, SHAPE_STROKE, stroke_width
             ))
     if style.get("glass") == "1" and has_fill:
-        # The one of a header at the left also goes from the top to the bottom
-        parts.append(_shine("rect", width, header, r) if upright else _shine("rect", header, h, r))
+        shine = _shine("rect", width, header, r)
+        parts.append(shine if upright else _turn_shine(orient(shine.commands), "east"))
     return parts
 
 
 DIRECTION_ANGLES = {"south": 90, "west": 180, "north": 270}
+_DIRECTIONS = ("east", "south", "west", "north")  # Clockwise
+
+
+def _turn_shine(commands: List[tuple], direction: str) -> VectorPart:
+    return VectorPart(commands, "FFFFFF", gradient=Gradient("FFFFFF", direction, 0.9, 0.1))
 
 
 def turned_size(style: Mapping[str, str], w: float, h: float) -> Tuple[float, float]:
@@ -243,3 +249,26 @@ def turn_box(
         "west": (w - x - width, h - y - height, width, height),
         "north": (y, h - x - width, height, width),
     }.get(style.get("direction", ""), box)
+
+
+def turn_parts(parts: List[VectorPart], style: Mapping[str, str], w: float, h: float) -> List[VectorPart]:
+    """Turn the parts of a shape by its direction. The size is the one that it has then."""
+    angle = DIRECTION_ANGLES.get(style.get("direction", ""))
+    if angle is None:
+        return parts
+
+    def turn(op: str, *values: float) -> tuple:
+        points = (turn_box(style, (x, y, 0.0, 0.0), w, h)[:2] for x, y in zip(values[::2], values[1::2]))
+        return (op, *(value for point in points for value in point))
+
+    result = []
+    for part in parts:
+        commands = [turn(*command) for command in part.commands]
+        if part.fill == GLASS_FILL:
+            part = _turn_shine(commands, "south")
+        gradient = part.gradient
+        if gradient:
+            direction = _DIRECTIONS[(_DIRECTIONS.index(gradient.direction) + angle // 90) % 4]
+            gradient = replace(gradient, direction=direction)
+        result.append(replace(part, commands=commands, gradient=gradient))
+    return result

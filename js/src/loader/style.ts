@@ -91,6 +91,8 @@ export function isRough(style: StyleValues): boolean {
   return style.sketch === "1" && style.sketchStyle !== "comic";
 }
 
+const DIRECTIONS = ["east", "south", "west", "north"]; // Clockwise
+
 export class CellStyle {
   readonly text: string;
   readonly values: StyleValues;
@@ -120,6 +122,17 @@ export class CellStyle {
 
   get gradientColor(): string | null {
     return readColor(this.get("gradientColor"), "E0E0E0");
+  }
+
+  /** north, south, east, west or radial. It turns with the direction of a shape. */
+  private get gradientDirection(): string | null {
+    const name = this.values.gradientDirection || null;
+    const turn = DIRECTIONS.indexOf(this.values.direction ?? "");
+    const start = (name ?? "").toLowerCase();
+    if (attribute(this.cell, "vertex") !== "1" || turn < 0 || this.gradientColor === null || start === "radial") {
+      return name;
+    }
+    return DIRECTIONS[(DIRECTIONS.indexOf(DIRECTIONS.includes(start) ? start : "south") + turn) % 4];
   }
 
   /** The color below the header of a swimlane. It has none by default. */
@@ -197,7 +210,7 @@ export class CellStyle {
     const { linecap: cap, linejoin: join } = this.values;
     const pattern = dash ? this.getDashPattern(strokeWidth) : [];
     return create(Style, {
-      fill, gradient_color: this.gradientColor, gradient_direction: this.values.gradientDirection || null,
+      fill, gradient_color: this.gradientColor, gradient_direction: this.gradientDirection,
       fill_pattern: this.getFillPattern(fill), stroke: isInvisible ? null : this.stroke, stroke_width: strokeWidth,
       dash: pattern && dash, dash_pattern: pattern ?? [],
       line_cap: cap === "round" || cap === "square" ? cap : null,

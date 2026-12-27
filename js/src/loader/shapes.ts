@@ -13,7 +13,7 @@ import { clipPicture } from "./clipping";
 import { findCell, getAbsolutePosition, parseGeometry } from "./geometry";
 import { parseColor } from "./color";
 import {
-  boxParts, directionAngle, headlessParts, needsParts, swimlaneParts, turnBox, turnedSize,
+  boxParts, directionAngle, headlessParts, needsParts, swimlaneParts, turnBox, turnedSize, turnParts,
 } from "./frames";
 import { placeImages } from "./label_images";
 import { buildLabel, fitLabel } from "./labels";
@@ -130,7 +130,7 @@ export class ShapeReader {
     const title = hasTitle ? shapeSize(shapeType, values, "startSize") : 0;
     let radius = 0;
     if (shape.preset === "rect" && !shape.parts.length && values.rounded === "1") {
-      radius = title > 0 ? swimlaneRadius(values, w, h, title) : cornerRadius(values, w, h);
+      radius = title > 0 ? swimlaneRadius(values, ...size, title) : cornerRadius(values, w, h);
       if (radius > 0 || !hasTitle) {
         shape.preset = "roundRect";
         shape.adjustments = [Math.min(radius / Math.min(w, h), 0.5)];
@@ -141,7 +141,9 @@ export class ShapeReader {
       shape.style.line_cap = shape.style.line_join = null; // draw.io only uses them for other shapes
       if (!hasTitle) {
         const isBox = shapeType === "rectangle" || shapeType === "label";
-        shape.parts = boxParts(shape.preset, values, w, h, strokeWidth, Boolean(fill), isBox);
+        shape.parts = turnParts(
+          boxParts(shape.preset, values, ...size, strokeWidth, Boolean(fill), isBox), values, w, h,
+        );
       }
     }
     addLabel(cell, style, shape, shapeType, isImage);
@@ -153,7 +155,9 @@ export class ShapeReader {
     const bodyFill = style.swimlaneFill;
     if (title > 0 && needsParts(values, fill !== null, title, radius)) {
       const separator = parseColor(values.separatorColor);
-      shape.parts = swimlaneParts(values, w, h, title, bodyFill, separator, strokeWidth, fill !== null, radius);
+      shape.parts = turnParts(
+        swimlaneParts(values, ...size, title, bodyFill, separator, strokeWidth, fill !== null, radius), values, w, h,
+      );
     } else if (title > 0) {
       shape.header = create(Header, {
         size: title, horizontal: (values.horizontal ?? "1") === "1",
@@ -165,7 +169,7 @@ export class ShapeReader {
       });
       Object.assign(shape, { preset: "rect", adjustments: [] });
       if (values.swimlaneHead === "0" || values.swimlaneBody === "0") {
-        shape.parts = headlessParts(values, w, h, strokeWidth);
+        shape.parts = turnParts(headlessParts(values, ...size, strokeWidth), values, w, h);
       }
     }
     return shape;

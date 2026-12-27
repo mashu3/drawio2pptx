@@ -1,7 +1,9 @@
 /** Boxes that PowerPoint has no shape for: glossy ones, those with a footer or a dot, and unusual swimlanes. */
 import { cornerRadius, styleNumber, type StyleValues } from "../data/shapes";
 import type { Point } from "../geom/polyline";
-import { create, GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, VectorPart, type Command } from "../model/model";
+import {
+  create, GLASS_FILL, Gradient, SHAPE_FILL, SHAPE_STROKE, VectorPart, type Command,
+} from "../model/model";
 import { parseColor } from "./color";
 
 /** A quadratic curve as a cubic one. */
@@ -123,7 +125,7 @@ export function boxParts(
 export function needsParts(style: StyleValues, hasFill: boolean, title: number, r: number): boolean {
   return style.swimlaneHead === "0" || style.swimlaneBody === "0" || style.isCollection === "1" ||
     (style.separatorColor ?? "none") !== "none" || styleNumber(style, "footerSize", 0) > 0 ||
-    (style.glass === "1" && hasFill) || r > title;
+    (style.glass === "1" && hasFill) || directionAngle(style) !== 0 || r > title;
 }
 
 /** The parts of a swimlane without a header, of which the line at the top or all others can be hidden. */
@@ -207,8 +209,8 @@ export function swimlaneParts(
     }));
   }
   if (style.glass === "1" && hasFill) {
-    // The one of a header at the left also goes from the top to the bottom
-    parts.push(isUpright ? drawShine("rect", width, header, r) : drawShine("rect", header, h, r));
+    const shine = drawShine("rect", width, header, r);
+    parts.push(isUpright ? shine : turnShine(orient(shine.commands), "east"));
   }
   return parts;
 }
@@ -218,6 +220,16 @@ const DIRECTIONS = ["east", "south", "west", "north"]; // Clockwise
 /** How far a shape is turned by its direction (degrees, clockwise). */
 export function directionAngle(style: StyleValues): number {
   return Math.max(DIRECTIONS.indexOf(style.direction ?? ""), 0) * 90;
+}
+
+/** The direction of a gradient in a shape that is turned by an angle. */
+export function turnDirection(direction: string, angle: number): string {
+  return DIRECTIONS[(DIRECTIONS.indexOf(direction) + angle / 90) % 4];
+}
+
+function turnShine(commands: Command[], direction: string): VectorPart {
+  const gradient = create(Gradient, { color: "FFFFFF", direction, start_opacity: 0.9, end_opacity: 0.1 });
+  return create(VectorPart, { commands, fill: "FFFFFF", gradient });
 }
 
 /** The size of a shape before it is turned by its direction. */
@@ -236,4 +248,24 @@ export function turnBox(style: StyleValues, box: Box, w: number, h: number): Box
     case 270: return [y, h - x - width, height, width];
     default: return box;
   }
+}
+
+/** Turn the parts of a shape by its direction. The size is the one that it has then. */
+export function turnParts(parts: VectorPart[], style: StyleValues, w: number, h: number): VectorPart[] {
+  const angle = directionAngle(style);
+  if (!angle) return parts;
+  return parts.map((part) => {
+    const commands = part.commands.map(([op, ...values]) => {
+      const points: number[] = [];
+      for (let index = 0; index < values.length; index += 2) {
+        points.push(...turnBox(style, [values[index]!, values[index + 1]!, 0, 0], w, h).slice(0, 2));
+      }
+      return [op, ...points] as Command;
+    });
+    const turned = part.fill === GLASS_FILL ? turnShine(commands, "south") : part;
+    const gradient = turned.gradient && create(Gradient, {
+      ...turned.gradient, direction: turnDirection(turned.gradient.direction, angle),
+    });
+    return create(VectorPart, { ...turned, commands, gradient });
+  });
 }

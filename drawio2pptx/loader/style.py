@@ -65,6 +65,9 @@ def is_rough(style: Mapping[str, str]) -> bool:
     return style.get("sketch") == "1" and style.get("sketchStyle") != "comic"
 
 
+_DIRECTIONS = ("east", "south", "west", "north")  # Clockwise
+
+
 class StyleExtractor:
     """Extract style properties from mxCell elements"""
     
@@ -163,8 +166,17 @@ class StyleExtractor:
         return self._parse_color_value(self._get_attr_or_style_value(cell, "gradientColor"), default="E0E0E0")
 
     def extract_gradient_direction(self, cell: ET.Element) -> Optional[str]:
-        """Extract gradientDirection (north, south, east or west)."""
-        return self.extract_style_value(cell.get("style", ""), "gradientDirection") or None
+        """Extract gradientDirection (north, south, east, west or radial), which turns with the direction of a shape."""
+        values = self.extract_style_values(cell.get("style", ""))
+        name = values.get("gradientDirection") or None
+        direction = values.get("direction")
+        if cell.get("vertex") != "1" or direction not in _DIRECTIONS or self.extract_gradient_color(cell) is None:
+            return name
+        if (name or "").lower() == "radial":
+            return name
+        start = (name or "").lower()
+        index = _DIRECTIONS.index(start if start in _DIRECTIONS else "south")
+        return _DIRECTIONS[(index + _DIRECTIONS.index(direction)) % 4]
 
     def extract_swimlane_fill_color(self, cell: ET.Element) -> Optional[str]:
         """Extract swimlaneFillColor (below the header). It has no fill by default."""

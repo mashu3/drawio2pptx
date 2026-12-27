@@ -73,6 +73,15 @@ def _get_title_insets(shape_type: str, style: Mapping[str, str], w: float, h: fl
 
     The label of swimlanes and tables is in their header. shapes.json has the insets of other shapes.
     """
+    if shape_type in ("swimlane", "table") and style.get("direction") in ("north", "south", "west"):
+        # The header is turned, but not its text
+        direction = style["direction"]
+        inner = {key: value for key, value in style.items() if key != "direction"}
+        size = (w, h) if direction == "west" else (h, w)
+        top, left, bottom, right = _get_title_insets(shape_type, inner, *size)
+        return {
+            "south": (left, bottom, right, top), "west": (bottom, right, top, left), "north": (right, top, left, bottom),
+        }[direction]
     width, height = w, h
     if shape_type in ("swimlane", "table", "tablerow"):
         header = shape_size(shape_type, style, "startSize")

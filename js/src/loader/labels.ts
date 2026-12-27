@@ -76,6 +76,14 @@ function getTitleInsets(shapeType: string, style: StyleValues, w: number, h: num
     return [0, 0, Math.min(Math.max(styleNumber(style, "footerSize", 0), 0), h), 0];
   }
   if (!["swimlane", "table", "tablerow"].includes(shapeType)) return labelInsets(shapeType, style, w, h);
+  if (shapeType !== "tablerow" && ["north", "south", "west"].includes(style.direction ?? "")) {
+    // The header is turned, but not its text
+    const { direction, ...inner } = style;
+    const [width, height] = direction === "west" ? [w, h] : [h, w];
+    const [top, left, bottom, right] = getTitleInsets(shapeType, inner, width, height);
+    if (direction === "south") return [left, bottom, right, top];
+    return direction === "west" ? [bottom, right, top, left] : [right, top, left, bottom];
+  }
   // Without a header, the label of a swimlane is on its edge, and the one of a table in the middle
   let header = shapeSize(shapeType, style, "startSize");
   if (header <= 0) header = shapeType === "swimlane" ? 0 : Infinity;

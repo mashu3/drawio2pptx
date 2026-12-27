@@ -17,7 +17,7 @@ from ..model.intermediate import (
 from .clipping import clip_picture
 from .geometry import PageCells, get_absolute_position, parse_geometry
 from .frames import (
-    DIRECTION_ANGLES, box_parts, headless_parts, needs_parts, swimlane_parts, turn_box, turned_size,
+    DIRECTION_ANGLES, box_parts, headless_parts, needs_parts, swimlane_parts, turn_box, turn_parts, turned_size,
 )
 from .label_images import place_images
 from .labels import build_label, fit_label
@@ -132,17 +132,17 @@ class ShapeReader:
         title = shape_size(shape_type, values, "startSize") if has_title else 0.0
         radius = 0.0
         if shape.preset == "rect" and not shape.parts and values.get("rounded") == "1":
-            radius = swimlane_radius(values, w, h, title) if title > 0 else corner_radius(values, w, h)
+            radius = swimlane_radius(values, *size, title) if title > 0 else corner_radius(values, w, h)
             if radius > 0 or not has_title:
                 shape.preset = "roundRect"
                 shape.adjustments = [min(radius / min(w, h), 0.5)]
         if shape.preset in ("rect", "roundRect", "ellipse") and not shape.parts:
             shape.style.line_cap = shape.style.line_join = None  # draw.io only uses them for other shapes
             if not has_title:
-                shape.parts = box_parts(
-                    shape.preset, values, w, h, shape.style.stroke_width, bool(shape.style.fill),
+                shape.parts = turn_parts(box_parts(
+                    shape.preset, values, *size, shape.style.stroke_width, bool(shape.style.fill),
                     self.style_extractor.color_parser.parse, shape_type in ("rectangle", "label"),
-                )
+                ), values, w, h)
         self._add_label(shape, cell, shape_type, values, is_image)
         if is_image:
             # Behind the image
@@ -153,11 +153,11 @@ class ShapeReader:
             body_fill = self.style_extractor.extract_swimlane_fill_color(cell)
             body_pattern = self.style_extractor.extract_fill_pattern(cell.get("style", ""), body_fill)
             if title > 0 and needs_parts(values, has_fill, title, radius):
-                shape.parts = swimlane_parts(
-                    values, w, h, title, body_fill,
+                shape.parts = turn_parts(swimlane_parts(
+                    values, *size, title, body_fill,
                     self.style_extractor.color_parser.parse(values.get("separatorColor")),
                     shape.style.stroke_width, has_fill, radius,
-                )
+                ), values, w, h)
             elif title > 0:
                 shape.header = Header(
                     size=title,
@@ -170,7 +170,7 @@ class ShapeReader:
                 shape.style.fill, shape.style.fill_pattern, shape.style.gradient_color = body_fill, body_pattern, None
                 shape.preset, shape.adjustments = "rect", []
                 if "0" in (values.get("swimlaneHead"), values.get("swimlaneBody")):
-                    shape.parts = headless_parts(values, w, h, shape.style.stroke_width)
+                    shape.parts = turn_parts(headless_parts(values, *size, shape.style.stroke_width), values, w, h)
         return shape
 
     def _add_label(

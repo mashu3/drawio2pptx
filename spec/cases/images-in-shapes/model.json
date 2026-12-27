@@ -108,12 +108,24 @@
           "y": 40.0,
           "w": 120.0,
           "h": 80.0,
+          "parts": [
+            {
+              "commands": [["M", 90.0, 0.0], ["L", 120.0, 0.0], ["L", 120.0, 80.0], ["L", 90.0, 80.0]],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            },
+            {
+              "commands": [["M", 90.0, 0.0], ["L", 0.0, 0.0], ["L", 0.0, 80.0], ["L", 90.0, 80.0]],
+              "stroke": "shape-stroke"
+            },
+            {"commands": [["M", 90.0, 0.0], ["L", 90.0, 80.0]], "stroke": "shape-stroke"}
+          ],
           "style": {"fill": "DAE8FC", "stroke": "000000"},
           "label": {
             "paragraphs": [{"runs": [{"text": "turned", "font_family": "Helvetica", "bold": true}]}],
             "w": 120.0,
             "h": 80.0,
-            "insets": [2.0, 0.0, 52.0, 0.0],
+            "insets": [2.0, 90.0, 2.0, 0.0],
             "word_wrap": false
           },
           "picture": {
@@ -124,8 +136,7 @@
             "h": 16.0,
             "stretch": true,
             "rotation": 90
-          },
-          "header": {"size": 30.0}
+          }
         },
         {
           "type": "shape",
