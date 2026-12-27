@@ -101,7 +101,6 @@ export class ShapeWriter {
       rotation: transform.rotation, flipH: transform.flip_h, flipV: transform.flip_v,
     };
     let result = shape.parts.length ? addParts(slide, shape, frame, text) : addPreset(slide, shape, frame, text);
-    for (const [index, part] of shape.texts.entries()) await this.addPartText(slide, shape, part, index);
     if (shape.header?.line && shape.style.stroke) addDivider(slide, shape);
 
     if (picture) {
@@ -113,6 +112,7 @@ export class ShapeWriter {
       const look = create(Style, { ...style, fill: null, gradient_color: null, fill_pattern: null, shadow: null });
       addPreset(slide, create(ShapeElement, { ...shape, header: null, style: look }), frame, emptyText(), "image-border");
     }
+    for (const [index, part] of shape.texts.entries()) await this.addPartText(slide, shape, part, index);
     if (label && (isFlipped || !label.inside)) {
       await this.addLabelBox(slide, shape, label, label.inside ? "shape-text-overlay" : "shape-label");
     } else if (label) {

@@ -21,7 +21,7 @@ from .frames import (
     DIRECTION_ANGLES, box_parts, headless_parts, needs_parts, swimlane_parts, turn_box, turn_parts, turned_size,
 )
 from .label_images import place_images
-from .labels import build_label, fit_label
+from .labels import build_label, fit_label, is_text_within
 from .resolver import ShapeResolver
 from .style import StyleExtractor
 from .text import TextReader, estimate_text_size
@@ -146,6 +146,9 @@ class ShapeReader:
                 ), values, w, h)
                 self._finish_parts(shape, cell)
         self._add_label(shape, cell, shape_type, values, is_image)
+        picture = shape.picture
+        if picture and shape.label and is_text_within(shape.label, picture.x, picture.y, picture.w, picture.h):
+            shape.label.inside = False  # Its own box is in front of the image
         if is_image:
             # Behind the image
             shape.style.fill = self.style_extractor.color_parser.parse(values.get("imageBackground"))

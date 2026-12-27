@@ -93,8 +93,6 @@ class ShapeWriter:
             result, text_shape = self._add_parts(shapes, shape)
         else:
             result = text_shape = self._add_preset(shapes, shape)
-        for index, text in enumerate(shape.texts):
-            self._add_part_text(shapes, shape, text, index)
         label = shape.label
         # Mirroring a shape in PowerPoint mirrors its text too, so the label needs its own box
         flipped = shape.transform.flip_h or shape.transform.flip_v
@@ -113,6 +111,8 @@ class ShapeWriter:
                 style, fill=None, gradient_color=None, fill_pattern=None, shadow=None,
             )))
             _set_name(border, "image-border", shape.id)
+        for index, text in enumerate(shape.texts):
+            self._add_part_text(shapes, shape, text, index)
         if label and (flipped or not label.inside):
             self._add_label_box(shapes, shape, label, "shape-text-overlay" if label.inside else "shape-label")
         elif label:

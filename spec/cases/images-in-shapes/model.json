@@ -267,6 +267,7 @@
             "paragraphs": [{"runs": [{"text": "text", "font_family": "Helvetica"}], "align": "left"}],
             "w": 110.0,
             "h": 60.0,
+            "inside": false,
             "insets": [7.0, 2.0, 2.0, 0.0],
             "vertical_align": "top",
             "word_wrap": false

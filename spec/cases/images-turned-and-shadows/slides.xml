@@ -2092,29 +2092,10 @@
         </a:fontRef>
       </p:style>
       <p:txBody>
-        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="285750" bIns="19050" rIns="0"/>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
         <a:lstStyle/>
         <a:p>
-          <a:pPr algn="ctr">
-            <a:lnSpc>
-              <a:spcPct val="100000"/>
-            </a:lnSpc>
-            <a:spcBef>
-              <a:spcPts val="0"/>
-            </a:spcBef>
-            <a:spcAft>
-              <a:spcPts val="0"/>
-            </a:spcAft>
-          </a:pPr>
-          <a:r>
-            <a:rPr sz="900" b="0" i="0" u="none">
-              <a:solidFill>
-                <a:srgbClr val="000000"/>
-              </a:solidFill>
-              <a:latin typeface="Helvetica"/>
-            </a:rPr>
-            <a:t>icon south</a:t>
-          </a:r>
+          <a:pPr algn="ctr"/>
         </a:p>
       </p:txBody>
     </p:sp>
@@ -2147,7 +2128,53 @@
     </p:pic>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="53" name="drawio2pptx:shape:18"/>
+        <p:cNvPr id="53" name="drawio2pptx:shape-label:17"/>
+        <p:cNvSpPr txBox="1"/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="381000" y="3524250"/>
+          <a:ext cx="1047750" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+      <p:txBody>
+        <a:bodyPr wrap="none" tIns="19050" lIns="285750" bIns="19050" rIns="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>icon south</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="54" name="drawio2pptx:shape:18"/>
         <p:cNvSpPr/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -2184,35 +2211,16 @@
         </a:fontRef>
       </p:style>
       <p:txBody>
-        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
         <a:lstStyle/>
         <a:p>
-          <a:pPr algn="ctr">
-            <a:lnSpc>
-              <a:spcPct val="100000"/>
-            </a:lnSpc>
-            <a:spcBef>
-              <a:spcPts val="0"/>
-            </a:spcBef>
-            <a:spcAft>
-              <a:spcPts val="0"/>
-            </a:spcAft>
-          </a:pPr>
-          <a:r>
-            <a:rPr sz="900" b="0" i="0" u="none">
-              <a:solidFill>
-                <a:srgbClr val="000000"/>
-              </a:solidFill>
-              <a:latin typeface="Helvetica"/>
-            </a:rPr>
-            <a:t>icon north</a:t>
-          </a:r>
+          <a:pPr algn="ctr"/>
         </a:p>
       </p:txBody>
     </p:sp>
     <p:pic>
       <p:nvPicPr>
-        <p:cNvPr id="54" name="drawio2pptx:shape-image:18" descr="image.png"/>
+        <p:cNvPr id="55" name="drawio2pptx:shape-image:18" descr="image.png"/>
         <p:cNvPicPr>
           <a:picLocks noChangeAspect="1"/>
         </p:cNvPicPr>
@@ -2239,7 +2247,53 @@
     </p:pic>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="55" name="drawio2pptx:shape:19"/>
+        <p:cNvPr id="56" name="drawio2pptx:shape-label:18"/>
+        <p:cNvSpPr txBox="1"/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1905000" y="3524250"/>
+          <a:ext cx="1047750" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+      <p:txBody>
+        <a:bodyPr wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>icon north</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="57" name="drawio2pptx:shape:19"/>
         <p:cNvSpPr/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -2276,35 +2330,16 @@
         </a:fontRef>
       </p:style>
       <p:txBody>
-        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
         <a:lstStyle/>
         <a:p>
-          <a:pPr algn="ctr">
-            <a:lnSpc>
-              <a:spcPct val="100000"/>
-            </a:lnSpc>
-            <a:spcBef>
-              <a:spcPts val="0"/>
-            </a:spcBef>
-            <a:spcAft>
-              <a:spcPts val="0"/>
-            </a:spcAft>
-          </a:pPr>
-          <a:r>
-            <a:rPr sz="900" b="0" i="0" u="none">
-              <a:solidFill>
-                <a:srgbClr val="000000"/>
-              </a:solidFill>
-              <a:latin typeface="Helvetica"/>
-            </a:rPr>
-            <a:t>icon west</a:t>
-          </a:r>
+          <a:pPr algn="ctr"/>
         </a:p>
       </p:txBody>
     </p:sp>
     <p:pic>
       <p:nvPicPr>
-        <p:cNvPr id="56" name="drawio2pptx:shape-image:19" descr="image.png"/>
+        <p:cNvPr id="58" name="drawio2pptx:shape-image:19" descr="image.png"/>
         <p:cNvPicPr>
           <a:picLocks noChangeAspect="1"/>
         </p:cNvPicPr>
@@ -2331,7 +2366,53 @@
     </p:pic>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="57" name="drawio2pptx:shape:20"/>
+        <p:cNvPr id="59" name="drawio2pptx:shape-label:19"/>
+        <p:cNvSpPr txBox="1"/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="3429000" y="3524250"/>
+          <a:ext cx="1047750" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+      <p:txBody>
+        <a:bodyPr wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>icon west</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="60" name="drawio2pptx:shape:20"/>
         <p:cNvSpPr/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -2398,7 +2479,7 @@
     </p:sp>
     <p:pic>
       <p:nvPicPr>
-        <p:cNvPr id="58" name="drawio2pptx:shape-image:20" descr="image.png"/>
+        <p:cNvPr id="61" name="drawio2pptx:shape-image:20" descr="image.png"/>
         <p:cNvPicPr>
           <a:picLocks noChangeAspect="1"/>
         </p:cNvPicPr>
@@ -2427,7 +2508,7 @@
     </p:pic>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="59" name="drawio2pptx:shape:21"/>
+        <p:cNvPr id="62" name="drawio2pptx:shape:21"/>
         <p:cNvSpPr/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -2496,7 +2577,7 @@
     </p:sp>
     <p:pic>
       <p:nvPicPr>
-        <p:cNvPr id="60" name="drawio2pptx:shape-image:21" descr="image.png"/>
+        <p:cNvPr id="63" name="drawio2pptx:shape-image:21" descr="image.png"/>
         <p:cNvPicPr>
           <a:picLocks noChangeAspect="1"/>
         </p:cNvPicPr>

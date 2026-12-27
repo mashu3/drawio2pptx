@@ -228,6 +228,32 @@ def shrink_to_text(label: Label, align: str, size: Tuple[float, float]) -> Label
     ))
 
 
+def is_text_within(label: Label, x: float, y: float, w: float, h: float) -> bool:
+    """Whether an area of a shape has some of the text of its label. Measured with some reserve."""
+    top, left, bottom, right = label.insets
+    space_x, space_y = label.w - left - right, label.h - top - bottom
+    if label.direction.startswith("vertical"):
+        shares, size = (0.5, 0.5), (space_x, space_y)
+    else:
+        aligns = {paragraph.align for paragraph in label.paragraphs}
+        is_mixed = len(aligns) > 1
+        along = 0.5 if is_mixed else {"left": 0.0, "right": 1.0}.get(aligns.pop(), 0.5)
+        across = {"top": 0.0, "bottom": 1.0}.get(label.vertical_align, 0.5)
+        length = space_y if label.vertical else space_x
+        text_w = estimate_size(label.paragraphs)[0] * label.scale
+        if label.word_wrap:
+            text_w = min(text_w, max(length, 1.0))
+        elif is_mixed:
+            text_w = max(text_w, length)
+        text_h = measure_text(label.paragraphs, max(length, 1.0) / label.scale if label.word_wrap else math.inf)[1]
+        size, shares = (text_w, text_h * label.scale), (along, across)
+        if label.vertical:
+            size, shares = size[::-1], (across, 1.0 - along)  # Its lines start at the bottom
+    text_x = label.x + left + (space_x - size[0]) * shares[0]
+    text_y = label.y + top + (space_y - size[1]) * shares[1]
+    return text_x < x + w and x < text_x + size[0] and text_y < y + h and y < text_y + size[1]
+
+
 def _keep_margins(label: Label) -> None:
     """PowerPoint ignores the margins above the first line and below the last one, so add them to the insets."""
     if not label.paragraphs or label.direction.startswith("vertical"):

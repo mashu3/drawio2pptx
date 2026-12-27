@@ -421,6 +421,7 @@
             "paragraphs": [{"runs": [{"text": "icon south", "font_family": "Helvetica"}]}],
             "w": 110.0,
             "h": 60.0,
+            "inside": false,
             "insets": [2.0, 30.0, 2.0, 0.0],
             "word_wrap": false
           },
@@ -446,6 +447,7 @@
             "paragraphs": [{"runs": [{"text": "icon north", "font_family": "Helvetica"}]}],
             "w": 110.0,
             "h": 60.0,
+            "inside": false,
             "insets": [2.0, 0.0, 2.0, 0.0],
             "word_wrap": false
           },
@@ -471,6 +473,7 @@
             "paragraphs": [{"runs": [{"text": "icon west", "font_family": "Helvetica"}]}],
             "w": 110.0,
             "h": 60.0,
+            "inside": false,
             "insets": [2.0, 0.0, 2.0, 0.0],
             "word_wrap": false
           },

@@ -215,6 +215,29 @@ export function shrinkToText(label: Label, align: string, [textW, h]: [w: number
   }));
 }
 
+/** Whether an area of a shape has some of the text of its label. Measured with some reserve. */
+export function isTextWithin(label: Label, x: number, y: number, w: number, h: number): boolean {
+  const { paragraphs, scale, vertical, word_wrap: canWrap, insets: [top, left, bottom, right] } = label;
+  const [spaceX, spaceY] = [label.w - left - right, label.h - top - bottom];
+  let [size, shares] = [[spaceX, spaceY], [0.5, 0.5]];
+  if (!label.direction.startsWith("vertical")) {
+    const { align } = paragraphs[0];
+    const isMixed = paragraphs.some((paragraph) => paragraph.align !== align);
+    const along = isMixed ? 0.5 : align === "left" ? 0 : align === "right" ? 1 : 0.5;
+    const across = label.vertical_align === "top" ? 0 : label.vertical_align === "bottom" ? 1 : 0.5;
+    const length = vertical ? spaceY : spaceX;
+    let textW = estimateSize(paragraphs)[0] * scale;
+    if (canWrap) textW = Math.min(textW, Math.max(length, 1));
+    else if (isMixed) textW = Math.max(textW, length);
+    const textH = measureText(paragraphs, canWrap ? Math.max(length, 1) / scale : Infinity)[1] * scale;
+    // The lines of vertical text start at the bottom
+    [size, shares] = vertical ? [[textH, textW], [across, 1 - along]] : [[textW, textH], [along, across]];
+  }
+  const textX = label.x + left + (spaceX - size[0]) * shares[0];
+  const textY = label.y + top + (spaceY - size[1]) * shares[1];
+  return textX < x + w && x < textX + size[0] && textY < y + h && y < textY + size[1];
+}
+
 /** PowerPoint ignores the margins above the first line and below the last one, so add them to the insets. */
 function keepMargins(label: Label): void {
   const { paragraphs, vertical_align: align, insets: [top, left, bottom, right] } = label;

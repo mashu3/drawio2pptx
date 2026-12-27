@@ -1492,29 +1492,10 @@
         </a:fontRef>
       </p:style>
       <p:txBody>
-        <a:bodyPr rtlCol="0" anchor="t" wrap="none" tIns="66675" lIns="19050" bIns="19050" rIns="0"/>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
         <a:lstStyle/>
         <a:p>
-          <a:pPr algn="l">
-            <a:lnSpc>
-              <a:spcPct val="100000"/>
-            </a:lnSpc>
-            <a:spcBef>
-              <a:spcPts val="0"/>
-            </a:spcBef>
-            <a:spcAft>
-              <a:spcPts val="0"/>
-            </a:spcAft>
-          </a:pPr>
-          <a:r>
-            <a:rPr sz="900" b="0" i="0" u="none">
-              <a:solidFill>
-                <a:srgbClr val="000000"/>
-              </a:solidFill>
-              <a:latin typeface="Helvetica"/>
-            </a:rPr>
-            <a:t>text</a:t>
-          </a:r>
+          <a:pPr algn="ctr"/>
         </a:p>
       </p:txBody>
     </p:sp>
@@ -1547,7 +1528,53 @@
     </p:pic>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="29" name="drawio2pptx:shape:14"/>
+        <p:cNvPr id="29" name="drawio2pptx:shape-label:13"/>
+        <p:cNvSpPr txBox="1"/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1905000" y="2476500"/>
+          <a:ext cx="1047750" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+      <p:txBody>
+        <a:bodyPr wrap="none" tIns="66675" lIns="19050" bIns="19050" rIns="0" anchor="t"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="l">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>text</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="30" name="drawio2pptx:shape:14"/>
         <p:cNvSpPr/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -1614,7 +1641,7 @@
     </p:sp>
     <p:pic>
       <p:nvPicPr>
-        <p:cNvPr id="30" name="drawio2pptx:shape-image:14" descr="image.png"/>
+        <p:cNvPr id="31" name="drawio2pptx:shape-image:14" descr="image.png"/>
         <p:cNvPicPr>
           <a:picLocks noChangeAspect="1"/>
         </p:cNvPicPr>
@@ -1641,7 +1668,7 @@
     </p:pic>
     <p:sp>
       <p:nvSpPr>
-        <p:cNvPr id="31" name="drawio2pptx:shape:15"/>
+        <p:cNvPr id="32" name="drawio2pptx:shape:15"/>
         <p:cNvSpPr/>
         <p:nvPr/>
       </p:nvSpPr>
@@ -1755,7 +1782,7 @@
     </p:sp>
     <p:cxnSp>
       <p:nvCxnSpPr>
-        <p:cNvPr id="32" name="drawio2pptx:swimlane-divider:15"/>
+        <p:cNvPr id="33" name="drawio2pptx:swimlane-divider:15"/>
         <p:cNvCxnSpPr/>
         <p:nvPr/>
       </p:nvCxnSpPr>
@@ -1791,7 +1818,7 @@
     </p:cxnSp>
     <p:pic>
       <p:nvPicPr>
-        <p:cNvPr id="33" name="drawio2pptx:shape-image:15" descr="image.png"/>
+        <p:cNvPr id="34" name="drawio2pptx:shape-image:15" descr="image.png"/>
         <p:cNvPicPr>
           <a:picLocks noChangeAspect="1"/>
         </p:cNvPicPr>
@@ -1873,7 +1900,7 @@
     </p:pic>
     <p:grpSp>
       <p:nvGrpSpPr>
-        <p:cNvPr id="34" name="drawio2pptx:shape-group:16"/>
+        <p:cNvPr id="35" name="drawio2pptx:shape-group:16"/>
         <p:cNvGrpSpPr/>
         <p:nvPr/>
       </p:nvGrpSpPr>
@@ -1887,7 +1914,7 @@
       </p:grpSpPr>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="35" name="drawio2pptx:shape:16"/>
+          <p:cNvPr id="36" name="drawio2pptx:shape:16"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
@@ -1967,7 +1994,7 @@
       </p:sp>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="36" name="drawio2pptx:shape-part:16:1"/>
+          <p:cNvPr id="37" name="drawio2pptx:shape-part:16:1"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>

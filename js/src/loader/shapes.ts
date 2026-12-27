@@ -16,7 +16,7 @@ import {
   boxParts, directionAngle, headlessParts, needsParts, swimlaneParts, turnBox, turnedSize, turnParts,
 } from "./frames";
 import { placeImages } from "./label_images";
-import { buildLabel, fitLabel } from "./labels";
+import { buildLabel, fitLabel, isTextWithin } from "./labels";
 import type { ShapeResolver } from "./resolver";
 import { CellStyle, parseStyle } from "./style";
 import { estimateTextSize, formatLabel, placeHtml, readText } from "./text";
@@ -159,6 +159,10 @@ export class ShapeReader {
       }
     }
     addLabel(cell, style, shape, shapeType, isImage);
+    const { label, picture } = shape;
+    if (picture && label && isTextWithin(label, picture.x, picture.y, picture.w, picture.h)) {
+      label.inside = false; // Its own box is in front of the image
+    }
     if (isImage) {
       // Behind the image
       shape.style.fill = parseColor(values.imageBackground);
