@@ -92,7 +92,7 @@ def test_ends_are_attached_to_the_nearest_site(slide, shape_type, rotation, end,
     shape = slide.shapes.add_shape(shape_type, 0, 0, Emu(px_to_emu(200)), Emu(px_to_emu(100)))
     shape.rotation = rotation
     line = add_line(slide)
-    attach_connector(line, [(500, 500), end], None, shape)
+    attach_connector(line, [(500, 500), end], None, shape, {})
     assert line._element.xpath("p:nvCxnSpPr/p:cNvCxnSpPr/a:stCxn") == []
     (attached,) = line._element.xpath("p:nvCxnSpPr/p:cNvCxnSpPr/a:endCxn")
     assert (attached.get("id"), attached.get("idx")) == (str(shape.shape_id), str(site))

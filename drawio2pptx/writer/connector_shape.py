@@ -3,7 +3,7 @@ Turns connector paths into native PowerPoint connectors and attaches them to sha
 so that connectors follow when a shape is moved in PowerPoint.
 """
 import math
-from typing import List, Tuple
+from typing import Dict, List, Tuple
 
 from lxml import etree as ET
 
@@ -116,15 +116,21 @@ def _connection_sites(shape) -> List[Point]:
     return positions
 
 
-def attach_connector(connector, points: List[Point], source, target) -> None:
+def attach_connector(connector, points: List[Point], source, target, sites: Dict[int, List[Point]]) -> None:
     """
     Attach the ends of a python-pptx connector to the nearest connection sites of two shapes
     (None leaves an end free). The path does not change until a shape is moved.
+
+    Args:
+        sites: The sites of the shapes of the slide that are known already, by the id of the shape
     """
     properties = connector._element.find(f"{p('nvCxnSpPr')}/{p('cNvCxnSpPr')}")
     for tag, shape, (x, y) in (("stCxn", source, points[0]), ("endCxn", target, points[-1])):
         if shape is None:
             continue
         end = (px_to_emu(x), px_to_emu(y))
-        distances = [math.dist(end, site) for site in _connection_sites(shape)]
-        ET.SubElement(properties, a(tag), id=str(shape.shape_id), idx=str(distances.index(min(distances))))
+        shape_id = shape.shape_id
+        if shape_id not in sites:
+            sites[shape_id] = _connection_sites(shape)
+        distances = [math.dist(end, site) for site in sites[shape_id]]
+        ET.SubElement(properties, a(tag), id=str(shape_id), idx=str(distances.index(min(distances))))

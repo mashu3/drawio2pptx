@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 
 from ..model.intermediate import SHAPE_FILL, SHAPE_STROKE, Arrow, Style, VectorPart
+from .shape_ids import add_group
 from .vector_shape import add_vector_part
 from .xml import set_shadow
 
@@ -177,9 +178,8 @@ def add_marker(
     w, h = max(xs) - left, max(ys) - top
 
     if len(paths) > 1:
-        group = shapes.add_group_shape()
+        group, shapes = add_group(shapes)
         group.name = name
-        shapes = group.shapes
     for index, (commands, fill) in enumerate(paths):
         moved = [
             (op, *(value - (top if position % 2 else left) for position, value in enumerate(values)))

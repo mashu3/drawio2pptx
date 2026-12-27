@@ -14,6 +14,7 @@ from ..model.intermediate import Arrow, ConnectorElement, Style
 from .connector_shape import set_elbow_geometry
 from .line_jumps import jump_paths
 from .markers import add_marker, find_marker
+from .shape_ids import add_freeform
 from .sketch import sketch_line
 from .xml import a, add_fill, set_line, set_shadow
 
@@ -69,7 +70,7 @@ def add_connector(shapes, connector: ConnectorElement):
         needs_freeform = connector.bezier or (is_rounded and is_loose)
         if len(points) > 2 and (needs_freeform or not set_elbow_geometry(line, path, connector.curved)):
             shapes._spTree.remove(line._element)
-            line, native = _add_freeform(shapes, path, connector), None
+            line, native = _add_freeform(shapes, path, connector, line.shape_id), None
         if connector.id:
             line.name = f"drawio2pptx:connector:{connector.id}"
         _paint(line, style, start, end)
@@ -99,16 +100,13 @@ def _paint(line, style: Style, start: Optional[Arrow] = None, end: Optional[Arro
     set_shadow(line, style.shadow)
 
 
-def _add_paths(shapes, paths: Sequence[Path]):
+def _add_paths(shapes, paths: Sequence[Path], shape_id: Optional[int] = None):
     """Add a freeform with open paths. Their positions are in EMU."""
     xs, ys = zip(*(point for path in paths for segment in path for point in segment))
     left, top = min(xs), min(ys)
-    builder = shapes.build_freeform(left, top)
-    builder.add_line_segments([(max(xs), max(ys))], close=False)
-    line = builder.convert_to_shape()
+    line = add_freeform(shapes, left, top, max(xs) - left, max(ys) - top, shape_id)
     add_fill(line._element.spPr, None)
     node = line._element.spPr.find(f".//{a('path')}")
-    del node[:]
     for start, *segments in paths:
         for name, segment in [("moveTo", start), *((_COMMANDS[len(segment) - 1], segment) for segment in segments)]:
             command = ET.SubElement(node, a(name))
@@ -117,11 +115,12 @@ def _add_paths(shapes, paths: Sequence[Path]):
     return line
 
 
-def _add_freeform(shapes, points: List[Point], connector: ConnectorElement):
+def _add_freeform(shapes, points: List[Point], connector: ConnectorElement, shape_id: int):
     """Add an open path through the points."""
     corners = [_to_emu(point) for point in points]
     radius = px_to_emu(connector.corner_radius)
-    return _add_paths(shapes, [((corners[0],), *path_segments(corners, connector.curved, connector.bezier, radius))])
+    path = ((corners[0],), *path_segments(corners, connector.curved, connector.bezier, radius))
+    return _add_paths(shapes, [path], shape_id)
 
 
 def _add_jumping_line(shapes, points: List[Point], connector: ConnectorElement) -> None:

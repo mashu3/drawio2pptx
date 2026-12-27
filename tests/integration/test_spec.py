@@ -33,6 +33,9 @@ def test_from_the_model_to_slides(name, tmp_path):
     expected = ET.parse(SPEC / "cases" / name / "slides.xml").getroot()
     assert find_xml_differences(expected, slides) == []
     assert warnings == read_json(name, "warnings.json", {"slides": []})["slides"]
+    for slide in slides.iter("slide"):
+        ids = [node.get("id") for node in slide.iter("{*}cNvPr")]
+        assert len(ids) == len(set(ids)), "PowerPoint repairs slides whose shapes share an id"
 
 
 @pytest.mark.parametrize("name", CASES)

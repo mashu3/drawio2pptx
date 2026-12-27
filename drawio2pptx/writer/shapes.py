@@ -13,6 +13,7 @@ from ..logger import ConversionLogger
 from ..model.intermediate import BaseElement, Label, ShapeElement, Style, Transform
 from .connectors import add_line
 from .images import add_image, rotate_with
+from .shape_ids import add_group
 from .sketch import sketch_line
 from .text import is_web_link, write_label
 from .text_area import Insets, text_area_insets
@@ -173,9 +174,8 @@ class ShapeWriter:
         Returns the first one, and the last one, which is for the text because it is in front of the others.
         """
         if len(shape.parts) > 1:
-            group = shapes.add_group_shape()
+            group, shapes = add_group(shapes)
             _set_name(group, "shape-group", shape.id)
-            shapes = group.shapes
         first = None
         for index, part in enumerate(shape.parts):
             result = add_vector_part(shapes, part, shape.style, shape.x, shape.y, shape.w, shape.h)
