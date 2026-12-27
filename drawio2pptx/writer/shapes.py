@@ -22,9 +22,12 @@ from .vector_shape import add_vector_part, set_partly_filled_box
 from .xml import a, add_fill, add_shape_fill, set_line, set_shadow
 
 
-def _set_name(shape, kind: str, element_id: Optional[str], suffix: str = "") -> None:
+def _set_name(shape, kind: str, element_id: Optional[str], suffix: str = "", default: str = "") -> None:
+    """Name a shape after its cell. Without an id, it gets the default with a number, or keeps its name."""
     if element_id:
         shape.name = f"drawio2pptx:{kind}:{element_id}{suffix}"
+    elif default:
+        shape.name = f"{default} {shape.shape_id - 1}"
 
 
 def _border_style(label: Label) -> Style:
@@ -183,7 +186,7 @@ class ShapeWriter:
         result = shapes.add_shape(
             AutoShapeType.id_from_prst(shape.preset), *map(px_to_emu, (shape.x, shape.y, shape.w, shape.h))
         )
-        _set_name(result, "shape", shape.id)
+        _set_name(result, "shape", shape.id, default="Shape")
         for index, value in enumerate(shape.adjustments):
             result.adjustments[index] = value
         self._transform(result, shape.transform)
@@ -218,7 +221,8 @@ class ShapeWriter:
                 sketch_line(result, shape.style)
             set_shadow(result, shape.style.shadow if index == 0 else None)
             first = first or result
-            _set_name(result, "shape-part" if index else "shape", shape.id, f":{index}" if index else "")
+            kind, suffix = ("shape-part", f":{index}") if index else ("shape", "")
+            _set_name(result, kind, shape.id, suffix, "Freeform")
         return first, result
 
     @staticmethod
@@ -234,7 +238,7 @@ class ShapeWriter:
     def _add_header(self, shapes, shape: ShapeElement) -> None:
         """Draw the background of the header of a swimlane whose body has another color."""
         result = shapes.add_shape(MSO_SHAPE.RECTANGLE, *map(px_to_emu, (shape.x, shape.y, shape.w, shape.h)))
-        _set_name(result, "swimlane-header", shape.id)
+        _set_name(result, "swimlane-header", shape.id, default="Freeform")
         self._transform(result, shape.transform)
         set_partly_filled_box(result._element.spPr, shape, is_header=True, has_outline=False)
         set_line(result, Style())

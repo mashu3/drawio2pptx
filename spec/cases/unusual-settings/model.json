@@ -42,6 +42,93 @@
         },
         {
           "type": "shape",
+          "x": 40.0,
+          "y": 640.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "no id", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "x": 180.0,
+          "y": 640.0,
+          "w": 100.0,
+          "h": 60.0,
+          "parts": [
+            {
+              "commands": [
+                ["M", 10.0, 60.0],
+                ["C", 3.333333, 60.0, 1.054093, 56.837722, 3.162278, 50.513167],
+                ["L", 16.837722, 9.486833],
+                ["C", 18.945907, 3.162278, 23.333333, 0.0, 30.0, 0.0],
+                ["L", 90.0, 0.0],
+                ["C", 96.666667, 0.0, 98.945907, 3.162278, 96.837722, 9.486833],
+                ["L", 83.162278, 50.513167],
+                ["C", 81.054093, 56.837722, 76.666667, 60.0, 70.0, 60.0],
+                ["Z"]
+              ],
+              "fill": "shape-fill",
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "no id", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "x": 320.0,
+          "y": 640.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {"fill": "DAE8FC", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "no id", "font_family": "Helvetica", "bold": true}]}],
+            "w": 100.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 39.0, 0.0],
+            "word_wrap": false
+          },
+          "header": {"size": 23.0, "body_fill": "FFF2CC"}
+        },
+        {
+          "type": "shape",
+          "x": 580.0,
+          "y": 640.0,
+          "w": 100.0,
+          "h": 60.0,
+          "parts": [
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 100.0, 0.0], ["L", 100.0, 60.0], ["L", 0.0, 60.0], ["Z"]],
+              "fill": "shape-fill"
+            },
+            {
+              "commands": [["M", 0.0, 0.0], ["L", 100.0, 0.0], ["L", 100.0, 60.0], ["L", 0.0, 60.0], ["Z"]],
+              "stroke": "shape-stroke"
+            }
+          ],
+          "style": {"stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "no id", "font_family": "Helvetica"}]}],
+            "w": 100.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
           "id": "s1-copy-3",
           "x": 198.0,
           "y": 58.0,
@@ -935,6 +1022,49 @@
             "word_wrap": false,
             "fill": "FFFF00",
             "border": "808080"
+          }
+        },
+        {
+          "type": "table",
+          "id": "nt",
+          "x": 480.0,
+          "y": 640.0,
+          "columns": [100.0, 100.0],
+          "rows": [60.0],
+          "cells": [
+            {
+              "style": {"fill": "FFFFFF"},
+              "label": {
+                "paragraphs": [{"runs": [{"text": "a", "font_family": "Helvetica"}]}],
+                "w": 100.0,
+                "h": 60.0,
+                "insets": [2.0, 0.0, 2.0, 0.0],
+                "word_wrap": false
+              },
+              "top": {"stroke": "000000"},
+              "left": {"stroke": "000000"},
+              "bottom": {"stroke": "000000"},
+              "right": {"stroke": "000000"}
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "id": "ti",
+          "x": 720.0,
+          "y": 640.0,
+          "w": 0.005,
+          "h": 60.0,
+          "style": {"stroke": "FF0000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "thin", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 0.005,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
           }
         }
       ]

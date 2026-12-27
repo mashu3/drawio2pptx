@@ -88,6 +88,30 @@
         <mxCell id="e3" value="padding" style="html=1;labelBackgroundColor=#FFFFFF;labelPadding=6;labelBackgroundColor=#FFF2CC;enumerate=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry"><mxPoint x="640" y="500" as="sourcePoint"/><mxPoint x="860" y="500" as="targetPoint"/></mxGeometry>
         </mxCell>
+        <mxCell value="no id" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell value="no id" style="shape=parallelogram;html=1;glass=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="180" y="640" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell value="no id" style="swimlane;html=1;fillColor=#DAE8FC;swimlaneFillColor=#FFF2CC;" vertex="1" parent="1">
+          <mxGeometry x="320" y="640" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="nt" value="" style="shape=table;html=1;startSize=0;container=1;collapsible=0;childLayout=tableLayout;" vertex="1" parent="1">
+          <mxGeometry x="480" y="640" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="nr" value="" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="nt">
+          <mxGeometry x="0" y="0" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="na" value="a" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;" vertex="1" parent="nr">
+          <mxGeometry x="0" y="0" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell value="no id" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;" vertex="1" parent="nr">
+          <mxGeometry x="100" y="0" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ti" value="thin" style="shape=image;image=img/lib/clip_art/computers/Server_128x128.png;imageBorder=#FF0000;" vertex="1" parent="1">
+          <mxGeometry x="720" y="640" width="0.005" height="60" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
