@@ -75,17 +75,12 @@ export class ShapeWriter {
 
   /** Add a shape to a slide. Returns what connectors should be attached to. */
   async add(slide: Slide, shape: ShapeElement): Promise<Drawn | null> {
-    const { id, label, picture, transform } = shape;
+    const { label, picture, transform } = shape;
     if (shape.w <= 0 || shape.h <= 0) return null;
     if (shape.preset === "line" || shape.preset === "upright-line") {
       addMiddleLine(slide, shape);
       // Lines cannot have text in PowerPoint, so it gets its own box
-      if (label?.inside) {
-        await this.addPartText(slide, shape, label, 0);
-      } else if (label) {
-        addTextBox(slide, nameOf("shape-label", id), label, shape.x, shape.y, this.config);
-        await this.addLabelImages(slide, label, shape, 0, [shape.w, shape.h]);
-      }
+      if (label) await this.addLabelBox(slide, shape, label, "shape-label");
       return null;
     }
 
@@ -104,27 +99,32 @@ export class ShapeWriter {
       const added = await this.addPicture(slide, shape);
       if (added && picture.w === shape.w && picture.h === shape.h) result = added;
     }
-    if (label && (!label.inside || isFlipped)) {
-      const name = nameOf(label.inside ? "shape-text-overlay" : "shape-label", id);
-      addTextBox(slide, name, label, shape.x, shape.y, this.config);
+    if (label && (isFlipped || !label.inside)) {
+      await this.addLabelBox(slide, shape, label, label.inside ? "shape-text-overlay" : "shape-label");
+    } else if (label) {
+      await this.addLabelImages(slide, label, shape, transform.rotation, [shape.w, shape.h]);
     }
-    const isTurned = label?.inside && !isFlipped;
-    if (label) await this.addLabelImages(slide, label, shape, isTurned ? transform.rotation : 0, [shape.w, shape.h]);
     return result;
   }
 
-  /** Add a text that is part of the drawing of a shape. It turns with the shape, but is never mirrored. */
+  /** Add a text that is part of the drawing of a shape. Its place is mirrored with the shape. */
   private async addPartText(slide: Slide, shape: ShapeElement, text: Label, index: number): Promise<void> {
-    const { rotation, flip_h: flipH, flip_v: flipV } = shape.transform;
-    const position: Point = [
-      flipH ? shape.w - text.x - text.w : text.x, flipV ? shape.h - text.y - text.h : text.y,
-    ];
-    const [x, y] = rotateWith(position, [text.w, text.h], [shape.w, shape.h], rotation);
-    const frame = { ...frameOf(shape.x + x, shape.y + y, text.w, text.h), rotation: rotation + text.rotation };
-    const name = nameOf("shape-text", shape.id, index ? `:${index}` : "");
-    slide.addTextBox(name, frame, ...textBoxLook(slide, text, this.config));
-    const moved = create(Label, { ...text, x: position[0], y: position[1] });
-    await this.addLabelImages(slide, moved, shape, rotation, [shape.w, shape.h]);
+    const { flip_h: flipH, flip_v: flipV } = shape.transform;
+    const x = flipH ? shape.w - text.x - text.w : text.x;
+    const y = flipV ? shape.h - text.y - text.h : text.y;
+    await this.addLabelBox(slide, shape, create(Label, { ...text, x, y }), "shape-text", index ? `:${index}` : "");
+  }
+
+  /** Add a text of a shape in a box of its own. It turns with the shape, but is never mirrored. */
+  private async addLabelBox(
+    slide: Slide, shape: ShapeElement, label: Label, kind: string, suffix = "",
+  ): Promise<void> {
+    const { rotation } = shape.transform;
+    const area: [number, number] = [shape.w, shape.h];
+    const [x, y] = rotation % 360 ? rotateWith([label.x, label.y], [label.w, label.h], area, rotation) : [label.x, label.y];
+    const frame = { ...frameOf(shape.x + x, shape.y + y, label.w, label.h), rotation: rotation + label.rotation };
+    slide.addTextBox(nameOf(kind, shape.id, suffix), frame, ...textBoxLook(slide, label, this.config));
+    await this.addLabelImages(slide, label, shape, rotation, area);
   }
 
   /**

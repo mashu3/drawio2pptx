@@ -5,6 +5,7 @@ import math
 from typing import List, Optional, Tuple
 
 from ..config import DEFAULT_SLIDE_SIZE_PX, SLIDE_MARGIN_PX
+from ..geom.perimeter import rotate
 from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement, TableElement, TextElement
 from .text import estimate_text_size
 
@@ -21,7 +22,9 @@ def _get_shape_bounds(shape: ShapeElement) -> Bounds:
         # Include the label. It is next to the shape and can be larger than it.
         width, height = estimate_text_size(label.paragraphs)
         if label.word_wrap:
-            width = label.w
+            width = label.h if label.vertical else label.w
+        if label.vertical:
+            width, height = height, width
 
         def place(distance: float, box: float, text: float) -> float:
             """How far the center of the text is from the center of the shape."""
@@ -29,8 +32,11 @@ def _get_shape_bounds(shape: ShapeElement) -> Bounds:
 
         label_x = center_x + place(shape.x + label.x + label.w / 2 - center_x, label.w, width)
         label_y = center_y + place(shape.y + label.y + label.h / 2 - center_y, label.h, height)
-        x0, x1 = min(x0, label_x - width / 2), max(x1, label_x + width / 2)
-        y0, y1 = min(y0, label_y - height / 2), max(y1, label_y + height / 2)
+        xs, ys = zip(*(
+            rotate((x, y), shape.transform.rotation, (center_x, center_y))
+            for x in (label_x - width / 2, label_x + width / 2) for y in (label_y - height / 2, label_y + height / 2)
+        ))
+        x0, y0, x1, y1 = min(x0, *xs), min(y0, *ys), max(x1, *xs), max(y1, *ys)
     return (x0, y0, x1, y1)
 
 

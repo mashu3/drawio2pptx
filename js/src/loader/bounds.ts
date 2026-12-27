@@ -1,5 +1,6 @@
 /** Fits the elements of a page on its slide. */
 import { DEFAULT_SLIDE_SIZE_PX, SLIDE_MARGIN_PX } from "../config";
+import { rotate } from "../geom/perimeter";
 import type { Point } from "../geom/polyline";
 import type { Element, Page, ShapeElement, TextElement } from "../model/model";
 import { modulo } from "../numbers";
@@ -24,14 +25,20 @@ function getShapeBounds(shape: ShapeElement): Bounds {
   const box = around(centerX, centerY, isTurned ? h : w, isTurned ? w : h);
   if (!label || label.inside) return box;
   // Include the label. It is next to the shape and can be larger than it.
-  const [textWidth, height] = estimateTextSize(label.paragraphs);
-  const width = label.word_wrap ? label.w : textWidth;
+  let [width, height] = estimateTextSize(label.paragraphs);
+  if (label.word_wrap) width = label.vertical ? label.h : label.w;
+  if (label.vertical) [width, height] = [height, width];
   /** How far the center of the text is from the center of the shape. */
   const place = (away: number, size: number, text: number) =>
     Math.abs(away) < 1e-6 ? 0 : ((size + text) / 2) * Math.sign(away);
   const labelX = centerX + place(x + label.x + label.w / 2 - centerX, label.w, width);
   const labelY = centerY + place(y + label.y + label.h / 2 - centerY, label.h, height);
-  return join([box, around(labelX, labelY, width, height)]);
+  const [left, top, right, bottom] = around(labelX, labelY, width, height);
+  const corners = [left, right].flatMap((cornerX) => [top, bottom].map((cornerY): Bounds => {
+    const [turnedX, turnedY] = rotate([cornerX, cornerY], shape.transform.rotation, [centerX, centerY]);
+    return [turnedX, turnedY, turnedX, turnedY];
+  }));
+  return join([box, ...corners]);
 }
 
 function getTextBounds({ x, y, label, rotation }: TextElement): Bounds {

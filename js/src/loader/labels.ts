@@ -150,13 +150,14 @@ export function buildLabel(
   const [sideX, sideY] = getLabelSide(style, isImage);
   const label = create(Label, {
     paragraphs, x: sideX * w, y: sideY * h, w, h, word_wrap: wordWrap, background,
-    vertical_align: readVerticalAlign(style),
+    vertical_align: readVerticalAlign(style), vertical: style.horizontal === "0",
   });
   if (sideX || sideY) {
     // The label of an image goes right below it, even if the style centers it on the image
     if (sideY > 0 && (style.verticalLabelPosition ?? "").toLowerCase() !== "bottom") label.vertical_align = "top";
     label.inside = false;
     label.insets = getMargins(style, align, label.vertical_align);
+    if (label.vertical && sideY) label.y = -label.y; // draw.io turns the text around the shape, but only up and down
   } else {
     placeInside(label, shapeType, style, align);
   }
@@ -213,6 +214,5 @@ function placeInside(label: Label, shapeType: string, style: StyleValues, align:
   const margins = getMargins(style, align, label.vertical_align);
   const free = getTitleInsets(shapeType, style, w, h);
   label.insets = margins.map((margin, index) => margin + free[index]) as Insets;
-  label.vertical = style.horizontal === "0";
   label.shrink = (style.overflow ?? "").toLowerCase() === "hidden";
 }

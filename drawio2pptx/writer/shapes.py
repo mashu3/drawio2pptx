@@ -92,25 +92,29 @@ class ShapeWriter:
             picture = self._add_picture(shapes, shape)
             if picture is not None and (shape.picture.w, shape.picture.h) == (shape.w, shape.h):
                 result = picture
-        if label and not label.inside:
-            _set_name(add_text_box(shapes, label, shape.x, shape.y, self.config), "shape-label", shape.id)
-        elif label and flipped:
-            _set_name(add_text_box(shapes, label, shape.x, shape.y, self.config), "shape-text-overlay", shape.id)
-        if label:
-            is_turned = label.inside and not flipped
-            self.add_label_images(shapes, label, shape, shape.transform.rotation if is_turned else 0.0)
+        if label and (flipped or not label.inside):
+            self._add_label_box(shapes, shape, label, "shape-text-overlay" if label.inside else "shape-label")
+        elif label:
+            self.add_label_images(shapes, label, shape, shape.transform.rotation)
         return result
 
     def _add_part_text(self, shapes, shape: ShapeElement, text: Label, index: int) -> None:
-        """Add a text that is part of the drawing of a shape. It turns with the shape, but is never mirrored."""
+        """Add a text that is part of the drawing of a shape. Its place is mirrored with the shape."""
         transform = shape.transform
-        mirrored_x = shape.w - text.x - text.w if transform.flip_h else text.x
-        mirrored_y = shape.h - text.y - text.h if transform.flip_v else text.y
-        x, y = rotate_with(mirrored_x, mirrored_y, text.w, text.h, shape.w, shape.h, transform.rotation)
-        box = add_text_box(shapes, replace(text, x=x, y=y), shape.x, shape.y, self.config)
-        box.rotation = (transform.rotation + text.rotation) % 360
-        self.add_label_images(shapes, replace(text, x=mirrored_x, y=mirrored_y), shape, transform.rotation)
-        _set_name(box, "shape-text", shape.id, f":{index}" if index else "")
+        x = shape.w - text.x - text.w if transform.flip_h else text.x
+        y = shape.h - text.y - text.h if transform.flip_v else text.y
+        self._add_label_box(shapes, shape, replace(text, x=x, y=y), "shape-text", f":{index}" if index else "")
+
+    def _add_label_box(self, shapes, shape: ShapeElement, label: Label, kind: str, suffix: str = "") -> None:
+        """Add a text of a shape in a box of its own. It turns with the shape, but is never mirrored."""
+        rotation = shape.transform.rotation
+        x, y = label.x, label.y
+        if rotation % 360:
+            x, y = rotate_with(x, y, label.w, label.h, shape.w, shape.h, rotation)
+        box = add_text_box(shapes, replace(label, x=x, y=y), shape.x, shape.y, self.config)
+        box.rotation = (rotation + label.rotation) % 360
+        self.add_label_images(shapes, label, shape, rotation)
+        _set_name(box, kind, shape.id, suffix)
 
     def add_label_images(self, shapes, label: Label, element: BaseElement, rotation: float = 0.0) -> None:
         """
@@ -143,12 +147,8 @@ class ShapeWriter:
             ends = ((x, shape.y), (x, shape.y + shape.h))
         line = add_line(shapes, *(rotate(end, shape.transform.rotation, center) for end in ends), shape.style)
         _set_name(line, "line", shape.id)
-        label = shape.label
-        if label and label.inside:
-            self._add_part_text(shapes, shape, label, 0)
-        elif label:
-            _set_name(add_text_box(shapes, label, shape.x, shape.y, self.config), "shape-label", shape.id)
-            self.add_label_images(shapes, label, shape)
+        if shape.label:
+            self._add_label_box(shapes, shape, shape.label, "shape-label")
         return line
 
     def _add_preset(self, shapes, shape: ShapeElement):

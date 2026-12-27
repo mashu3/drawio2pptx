@@ -154,17 +154,19 @@ def build_label(
         vertical_align = "top"  # HTML that fills the shape starts at its top
     side_x, side_y = get_label_side(style, is_image)
     label = Label(paragraphs, side_x * w, side_y * h, w, h, word_wrap=word_wrap, background=background)
+    label.vertical = style.get("horizontal") == "0"
     if (side_x, side_y) != (0, 0):
         # The label of an image goes right below it, even if the style centers it on the image
         if side_y > 0 and style.get("verticalLabelPosition", "").lower() != "bottom":
             vertical_align = "top"
         label.inside = False
-        label.insets = _get_margins(style, align, vertical_align)
+        label.insets = get_margins(style, align, vertical_align)
+        if label.vertical and side_y:
+            label.y = -label.y  # draw.io turns the text around the shape, but only up and down
     else:
         margins = get_margins(style, align, vertical_align)
         free = _get_title_insets(shape_type, style, w, h)
         label.insets = tuple(margin + space for margin, space in zip(margins, free))
-        label.vertical = style.get("horizontal") == "0"
         label.shrink = style.get("overflow", "").lower() == "hidden"
     label.vertical_align = vertical_align if vertical_align in ("top", "bottom") else "middle"
     return label

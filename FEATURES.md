@@ -121,7 +121,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | `overflow` | 🔶 | 🔶 | `hidden` makes the text smaller. **Limit of PowerPoint**: text cannot be cut off at the edge of its shape | [text-position](spec/cases/text-position) |
 | Vertical text (`horizontal=0`) | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
 | `textDirection` | ✅ | ✅ | **On purpose**: vertical text stays inside its shape where draw.io lets it stick out at the top | [text-effects](spec/cases/text-effects), [text-position](spec/cases/text-position) |
-| Labels beside a shape (`labelPosition`, `verticalLabelPosition`) | ✅ | ✅ |  | [text-beside-shape](spec/cases/text-beside-shape) |
+| Labels beside a shape (`labelPosition`, `verticalLabelPosition`) | ✅ | ✅ | They turn with the shape | [text-beside-shape](spec/cases/text-beside-shape), [text-beside-turned-shapes](spec/cases/text-beside-turned-shapes) |
 | Labels of flipped shapes | ✅ | ✅ | In a text box of their own, so that they stay readable | [text-position](spec/cases/text-position), [text-beside-shape](spec/cases/text-beside-shape) |
 
 ## Images and links
