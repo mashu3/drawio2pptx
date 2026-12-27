@@ -416,7 +416,7 @@ class ScriptCanvas(Object):
     ) -> None:
         self._canvas.text(
             to_text(text) if text is not None else "", *self._point(x, y), align or "left", valign or "top",
-            vertical=to_number(rotation) % 360 == 270,
+            turn if math.isfinite(turn := to_number(rotation)) else 0.0,
         )
 
     # ---- the state ----

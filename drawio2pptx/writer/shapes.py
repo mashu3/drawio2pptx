@@ -106,7 +106,7 @@ class ShapeWriter:
         mirrored_y = shape.h - text.y - text.h if transform.flip_v else text.y
         x, y = rotate_with(mirrored_x, mirrored_y, text.w, text.h, shape.w, shape.h, transform.rotation)
         box = add_text_box(shapes, replace(text, x=x, y=y), shape.x, shape.y, self.config)
-        box.rotation = transform.rotation
+        box.rotation = (transform.rotation + text.rotation) % 360
         self.add_label_images(shapes, replace(text, x=mirrored_x, y=mirrored_y), shape, transform.rotation)
         _set_name(box, "shape-text", shape.id, f":{index}" if index else "")
 

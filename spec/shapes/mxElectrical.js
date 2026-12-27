@@ -116,7 +116,7 @@ TestLanguage.prototype.foreground = function(c, w, h, size)
 
   const add = (a, b) => a + b;
   let area = [w, h].concat([1]).length > 2 ? add(parseInt('1F', 16), parseInt('12px')) : NaN;
-  words.push(total, area, (0.1 + 0.2).toFixed(2), isNaN('x'), late === undefined, Math.round(Math.random() * 1000));
+  words.push(total, area, (0.1 + 0.2).toFixed(2), isNaN('x'), late === undefined, Math.random() < 1);
   var late = 'defined later';
   c.setFontSize(8);
   c.setFontColor('#003366');
@@ -184,7 +184,7 @@ TestSymbols.prototype.paintVertexShape = function(c, x, y, w, h)
       var shape = new type();
       shape.style = mxUtils.clone(this.style);
       shape.direction = this.style['symbol' + n + 'Direction'];
-      shape.updateTransform(c, x, y, 30, 20);
+      shape.updateTransform(c, x + w * 0.4 + n * 30, y + 10, 30, 20);
       c.setFillColor('#99ccff');
       shape.paintVertexShape(c, x + w * 0.4 + n * 30, y + 10, 30, 20);
       c.restore();

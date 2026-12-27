@@ -121,10 +121,12 @@ class _StencilPainter(Canvas):
         self.ellipse(*self._bounds(element))
 
     def _do_text(self, element: ET._Element) -> None:
-        rotation = 0.0 if element.get("vertical") != "1" else -90.0
+        rotation = -_number(element, "rotation") - (90 if element.get("vertical") == "1" else 0)
+        if element.get("align-shape") == "0":  # The text stays level if the shape is rotated
+            rotation -= style_number(self.style, "rotation", 0.0)
         self.text(
             element.get("str") or "", *self.point(element), element.get("align") or "left",
-            element.get("valign") or "top", vertical=(rotation + _number(element, "rotation")) % 360 == 270,
+            element.get("valign") or "top", rotation,
         )
 
     def _do_fontsize(self, element: ET._Element) -> None:

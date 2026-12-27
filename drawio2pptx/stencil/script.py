@@ -709,7 +709,7 @@ class _Reader:
                 result = body(scope)
             except ScriptError as e:
                 if name:
-                    scope.values[name] = str(e)
+                    scope.values[name] = Object({"message": str(e)})
                 result = handler(scope) if handler else None
             return (final(scope) if final else None) or result
 

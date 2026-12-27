@@ -129,6 +129,7 @@
         "word_wrap": {"type": "boolean", "default": true},
         "shrink": {"type": "boolean", "default": false},
         "vertical": {"type": "boolean", "default": false},
+        "rotation": {"type": "number", "default": 0.0},
         "background": {"type": "string"},
         "fill": {"type": "string"},
         "border": {"type": "string"},

@@ -10,7 +10,7 @@ import { styleNumber, type StyleValues } from "../data/shapes";
 import { attribute, findChildren } from "../dom";
 import type { Point } from "../geom/polyline";
 import { create, Gradient, SHAPE_FILL, SHAPE_STROKE, VectorPart, type Label } from "../model/model";
-import { modulo, parseNumber } from "../numbers";
+import { parseNumber } from "../numbers";
 import { Canvas, merge, rectCommands, type Bounds, type Color } from "./canvas";
 
 type FindStencil = (name: string | null | undefined) => Promise<Element | null>;
@@ -106,10 +106,12 @@ class StencilPainter extends Canvas {
       }
       case "ellipse": this.ellipse(...this.boundsOf(element)); break;
       case "text": {
-        const rotation = numberOf(element, "rotation") - (element.getAttribute("vertical") === "1" ? 90 : 0);
+        let rotation = -numberOf(element, "rotation") - (element.getAttribute("vertical") === "1" ? 90 : 0);
+        // The text stays level if the shape is rotated
+        if (element.getAttribute("align-shape") === "0") rotation -= styleNumber(this.style, "rotation", 0);
         this.text(
           attribute(element, "str"), ...this.pointOf(element), element.getAttribute("align") || "left",
-          element.getAttribute("valign") || "top", modulo(rotation, 360) === 270,
+          element.getAttribute("valign") || "top", rotation,
         );
         break;
       }

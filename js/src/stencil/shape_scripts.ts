@@ -10,7 +10,6 @@ import { textWidth } from "../fonts";
 import { parseColor } from "../loader/color";
 import type { Point } from "../geom/polyline";
 import { create, Gradient, SHAPE_FILL, SHAPE_STROKE } from "../model/model";
-import { modulo } from "../numbers";
 import { basicShape, isDrawn } from "./basic";
 import { Canvas, merge, type Color, type PaintState } from "./canvas";
 import { includeStencil, type Drawing } from "./drawing";
@@ -392,7 +391,7 @@ class ScriptCanvas extends ScriptObject {
       text: (x, y, _w, _h, text = "", align = null, valign = null, _wrap, _form, _overflow, _clip, rotation = 0) =>
         canvas.text(
           text === null ? "" : toText(text), ...this.point(x, y), toText(align || "left"), toText(valign || "top"),
-          modulo(toNumber(rotation), 360) === 270,
+          Number.isFinite(toNumber(rotation)) ? toNumber(rotation) : 0,
         ),
 
       save: () => canvas.save(),

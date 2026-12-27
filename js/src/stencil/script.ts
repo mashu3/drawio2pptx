@@ -609,7 +609,7 @@ class Reader {
         exit = body(scope);
       } catch (error) {
         if (!(error instanceof ScriptError)) throw error;
-        if (name) scope.values.set(name, error.message);
+        if (name) scope.values.set(name, new ScriptObject({ message: error.message }));
         exit = handler?.(scope);
       }
       return final?.(scope) ?? exit;

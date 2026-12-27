@@ -1591,10 +1591,10 @@
       </p:nvGrpSpPr>
       <p:grpSpPr>
         <a:xfrm>
-          <a:off x="279082" y="1714500"/>
-          <a:ext cx="1346835" cy="762000"/>
-          <a:chOff x="279082" y="1714500"/>
-          <a:chExt cx="1346835" cy="762000"/>
+          <a:off x="226123" y="1714500"/>
+          <a:ext cx="1452753" cy="762000"/>
+          <a:chOff x="226123" y="1714500"/>
+          <a:chExt cx="1452753" cy="762000"/>
         </a:xfrm>
       </p:grpSpPr>
       <p:grpSp>
@@ -1992,8 +1992,8 @@
         </p:nvSpPr>
         <p:spPr>
           <a:xfrm>
-            <a:off x="279082" y="2049780"/>
-            <a:ext cx="1346835" cy="91440"/>
+            <a:off x="226123" y="2049780"/>
+            <a:ext cx="1452753" cy="91440"/>
           </a:xfrm>
           <a:prstGeom prst="rect">
             <a:avLst/>
@@ -2025,7 +2025,7 @@
                 </a:solidFill>
                 <a:latin typeface="Helvetica"/>
               </a:rPr>
-              <a:t>Fir Sec Thi  string 30 43 0.30 true true 0</a:t>
+              <a:t>Fir Sec Thi  object 30 43 0.30 true true true</a:t>
             </a:r>
           </a:p>
         </p:txBody>
@@ -2039,10 +2039,10 @@
       </p:nvGrpSpPr>
       <p:grpSpPr>
         <a:xfrm>
-          <a:off x="1781898" y="1714500"/>
-          <a:ext cx="1389202" cy="762000"/>
-          <a:chOff x="1781898" y="1714500"/>
-          <a:chExt cx="1389202" cy="762000"/>
+          <a:off x="1728939" y="1714500"/>
+          <a:ext cx="1495120" cy="762000"/>
+          <a:chOff x="1728939" y="1714500"/>
+          <a:chExt cx="1495120" cy="762000"/>
         </a:xfrm>
       </p:grpSpPr>
       <p:grpSp>
@@ -2440,8 +2440,8 @@
         </p:nvSpPr>
         <p:spPr>
           <a:xfrm rot="1800000">
-            <a:off x="1781898" y="2049780"/>
-            <a:ext cx="1389202" cy="91440"/>
+            <a:off x="1728939" y="2049780"/>
+            <a:ext cx="1495120" cy="91440"/>
           </a:xfrm>
           <a:prstGeom prst="rect">
             <a:avLst/>
@@ -2473,7 +2473,7 @@
                 </a:solidFill>
                 <a:latin typeface="Helvetica"/>
               </a:rPr>
-              <a:t>Fir Sec Thi  string 101 43 0.30 true true 0</a:t>
+              <a:t>Fir Sec Thi  object 101 43 0.30 true true true</a:t>
             </a:r>
           </a:p>
         </p:txBody>
@@ -3017,10 +3017,10 @@
       </p:nvGrpSpPr>
       <p:grpSpPr>
         <a:xfrm>
-          <a:off x="4953000" y="1614735"/>
-          <a:ext cx="1143000" cy="861765"/>
-          <a:chOff x="4953000" y="1614735"/>
-          <a:chExt cx="1143000" cy="861765"/>
+          <a:off x="4953000" y="1714500"/>
+          <a:ext cx="1143000" cy="762000"/>
+          <a:chOff x="4953000" y="1714500"/>
+          <a:chExt cx="1143000" cy="762000"/>
         </a:xfrm>
       </p:grpSpPr>
       <p:grpSp>
@@ -3430,8 +3430,8 @@
         </p:nvSpPr>
         <p:spPr>
           <a:xfrm>
-            <a:off x="5019958" y="1742791"/>
-            <a:ext cx="235652" cy="274320"/>
+            <a:off x="5000625" y="1762125"/>
+            <a:ext cx="274320" cy="235652"/>
           </a:xfrm>
           <a:prstGeom prst="rect">
             <a:avLst/>
@@ -3442,7 +3442,7 @@
           </a:ln>
         </p:spPr>
         <p:txBody>
-          <a:bodyPr wrap="none" tIns="0" lIns="0" bIns="0" rIns="0" anchor="ctr"/>
+          <a:bodyPr wrap="none" tIns="0" lIns="0" bIns="0" rIns="0" anchor="ctr" vert="vert270"/>
           <a:lstStyle/>
           <a:p>
             <a:pPr algn="r">
@@ -3497,9 +3497,9 @@
           <p:nvPr/>
         </p:nvSpPr>
         <p:spPr>
-          <a:xfrm>
-            <a:off x="5763825" y="1614735"/>
-            <a:ext cx="137160" cy="431939"/>
+          <a:xfrm rot="10800000">
+            <a:off x="5616435" y="1762125"/>
+            <a:ext cx="431939" cy="137160"/>
           </a:xfrm>
           <a:prstGeom prst="rect">
             <a:avLst/>
@@ -3510,7 +3510,7 @@
           </a:ln>
         </p:spPr>
         <p:txBody>
-          <a:bodyPr wrap="none" tIns="0" lIns="0" bIns="0" rIns="0" anchor="ctr" vert="vert270"/>
+          <a:bodyPr wrap="none" tIns="0" lIns="0" bIns="0" rIns="0" anchor="ctr"/>
           <a:lstStyle/>
           <a:p>
             <a:pPr algn="l">

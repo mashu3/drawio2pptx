@@ -6,6 +6,7 @@ import type { Point } from "../geom/polyline";
 import {
   create, Gradient, Label, SHAPE_FILL, SHAPE_STROKE, TextParagraph, TextRun, VectorPart, type Command,
 } from "../model/model";
+import { modulo } from "../numbers";
 import { edgesOf, flatten, splitForEvenOdd } from "./winding";
 
 export type Color = string | null;
@@ -86,6 +87,16 @@ function ellipseCommands(x: number, y: number, w: number, h: number): Command[] 
     ["C", x + w, cy + ky, cx + kx, y + h, cx, y + h],
     ["C", cx - kx, y + h, x, cy + ky, x, cy], ["Z"],
   ];
+}
+
+/** Cosine and sine of quarter turns, which Math.cos and Math.sin only get almost right. */
+const QUARTERS: Record<number, Point> = { 0: [1, 0], 90: [0, 1], 180: [-1, 0], 270: [0, -1] };
+
+/** Turn a vector clockwise (degrees). */
+function turnVector([x, y]: Point, angle: number): Point {
+  const radians = (angle * Math.PI) / 180;
+  const [cos, sin] = QUARTERS[modulo(angle, 360)] ?? [Math.cos(radians), Math.sin(radians)];
+  return [x * cos - y * sin, x * sin + y * cos];
 }
 
 /** How the next path or text is painted. */
@@ -200,24 +211,19 @@ export class Canvas {
     this.commands = ellipseCommands(x, y, w, h);
   }
 
-  /** Write text. The position is the one of its left or right end or its middle. */
-  text(text: string, x: number, y: number, align = "left", verticalAlign = "top", vertical = false): void {
+  /** Write text. The position is the one of its left or right end or its middle, which it is turned around. */
+  text(text: string, x: number, y: number, align = "left", verticalAlign = "top", rotation = 0): void {
     text = text.replace(NOT_IN_XML, "");
     const { fontSize: size, fontStyle, fontFamily, fontColor, alpha } = this.state;
     if (!text.trim() || !(size > 0)) return;
     const hasFlag = (flag: number) => (fontStyle & flag) !== 0;
     const lines = text.split("\n");
-    let w = Math.max(...lines.map((line) => textWidth(line, size, hasFlag(1))));
-    let h = lines.length * size * LINE_HEIGHT;
+    const w = Math.max(...lines.map((line) => textWidth(line, size, hasFlag(1))));
+    const h = lines.length * size * LINE_HEIGHT;
     const dx = lookup({ center: w / 2, right: w }, align) ?? 0;
     const dy = lookup({ middle: h / 2, bottom: h }, verticalAlign) ?? 0;
-    let [cx, cy] = [x - dx + w / 2, y - dy + h / 2];
-    if (vertical) { // Turned counterclockwise around the position
-      [cx, cy] = [x + (h / 2 - dy), y - (w / 2 - dx)];
-      [w, h] = [h, w];
-    }
-    [cx, cy] = this.turn([cx, cy]);
-    this.texts.push(create(Label, {
+    const [offsetX, offsetY] = turnVector([w / 2 - dx, h / 2 - dy], rotation);
+    this.addText(create(Label, {
       paragraphs: lines.map((line) => create(TextParagraph, {
         runs: [create(TextRun, {
           text: line, font_family: fontFamily ?? DEFAULT_FONT_FAMILY, font_size: size, font_color: fontColor,
@@ -225,7 +231,18 @@ export class Canvas {
         })],
         align: align === "left" || align === "right" ? align : "center",
       })),
-      x: cx - w / 2, y: cy - h / 2, w, h, inside: false, word_wrap: false, vertical, opacity: alpha,
+      w, h, inside: false, word_wrap: false, opacity: alpha,
+    }), [x + offsetX, y + offsetY], rotation);
+  }
+
+  /** Add a text with this center. Its size is the one before it is turned. */
+  private addText(text: Label, center: Point, rotation: number): void {
+    const [cx, cy] = this.turn(center);
+    const angle = modulo(rotation + this.angle, 360);
+    const vertical = angle === 270;
+    const [w, h] = vertical ? [text.h, text.w] : [text.w, text.h];
+    this.texts.push(Object.assign(text, {
+      x: cx - w / 2, y: cy - h / 2, w, h, vertical, rotation: vertical ? 0 : angle,
     }));
   }
 
@@ -237,8 +254,9 @@ export class Canvas {
       this.parts.push(part);
     }
     for (const text of other.texts) {
-      const [x, y] = this.turn([text.x + text.w / 2, text.y + text.h / 2]);
-      this.texts.push(Object.assign(text, { x: x - text.w / 2, y: y - text.h / 2 }));
+      const center: Point = [text.x + text.w / 2, text.y + text.h / 2];
+      if (text.vertical) [text.w, text.h] = [text.h, text.w];
+      this.addText(text, center, text.vertical ? 270 : text.rotation);
     }
   }
 

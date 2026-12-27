@@ -331,7 +331,7 @@
                 {
                   "runs": [
                     {
-                      "text": "Fir Sec Thi  string 30 43 0.30 true true 0",
+                      "text": "Fir Sec Thi  object 30 43 0.30 true true true",
                       "font_family": "Helvetica",
                       "font_size": 8.0,
                       "font_color": "003366"
@@ -339,9 +339,9 @@
                   ]
                 }
               ],
-              "x": -10.7,
+              "x": -16.26,
               "y": 35.2,
-              "w": 141.4,
+              "w": 152.52,
               "h": 9.6,
               "inside": false,
               "word_wrap": false
@@ -414,7 +414,7 @@
                 {
                   "runs": [
                     {
-                      "text": "Fir Sec Thi  string 101 43 0.30 true true 0",
+                      "text": "Fir Sec Thi  object 101 43 0.30 true true true",
                       "font_family": "Helvetica",
                       "font_size": 8.0,
                       "font_color": "003366"
@@ -422,9 +422,9 @@
                   ]
                 }
               ],
-              "x": -12.924,
+              "x": -18.484,
               "y": 35.2,
-              "w": 145.848,
+              "w": 156.968,
               "h": 9.6,
               "inside": false,
               "word_wrap": false
@@ -563,22 +563,23 @@
                   "align": "right"
                 }
               ],
-              "x": 7.0298,
-              "y": 2.9702,
-              "w": 24.7404,
-              "h": 28.8,
-              "inside": false,
-              "word_wrap": false
-            },
-            {
-              "paragraphs": [{"runs": [{"text": "upwards", "font_family": "Verdana", "font_size": 12.0}], "align": "left"}],
-              "x": 85.126,
-              "y": -10.474,
-              "w": 14.4,
-              "h": 45.348,
+              "x": 5.0,
+              "y": 5.0,
+              "w": 28.8,
+              "h": 24.7404,
               "inside": false,
               "word_wrap": false,
               "vertical": true
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "upwards", "font_family": "Verdana", "font_size": 12.0}], "align": "left"}],
+              "x": 69.652,
+              "y": 5.0,
+              "w": 45.348,
+              "h": 14.4,
+              "inside": false,
+              "word_wrap": false,
+              "rotation": 180.0
             }
           ],
           "style": {"fill": "FFFFFF"}

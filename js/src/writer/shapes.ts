@@ -112,7 +112,7 @@ export class ShapeWriter {
       flipH ? shape.w - text.x - text.w : text.x, flipV ? shape.h - text.y - text.h : text.y,
     ];
     const [x, y] = rotateWith(position, [text.w, text.h], [shape.w, shape.h], rotation);
-    const frame = { ...frameOf(shape.x + x, shape.y + y, text.w, text.h), rotation };
+    const frame = { ...frameOf(shape.x + x, shape.y + y, text.w, text.h), rotation: rotation + text.rotation };
     const name = nameOf("shape-text", shape.id, index ? `:${index}` : "");
     slide.addTextBox(name, frame, ...textBoxLook(slide, text, this.config));
     const moved = create(Label, { ...text, x: position[0], y: position[1] });

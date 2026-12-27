@@ -15,10 +15,18 @@ from .winding import flatten, split_for_even_odd
 
 _DIRECTION_ANGLE = {"south": 90, "west": 180, "north": 270}
 _DIRECTIONS = ("east", "south", "west", "north")  # Clockwise
+_QUARTERS = {0: (1, 0), 90: (0, 1), 180: (-1, 0), 270: (0, -1)}  # Exact cosine and sine
 _KAPPA = 0.5522847498
 _MASK_SIZE = 256
 _LINE_HEIGHT = 1.2
 BOLD, ITALIC, UNDERLINE, STRIKE = 1, 2, 4, 8
+
+
+def _turn(x: float, y: float, angle: float) -> Tuple[float, float]:
+    """Turn a vector clockwise (degrees)."""
+    radians = math.radians(angle)
+    cos, sin = _QUARTERS.get(angle % 360) or (math.cos(radians), math.sin(radians))
+    return x * cos - y * sin, x * sin + y * cos
 
 
 def hex_color(value: Optional[str]) -> Optional[str]:
@@ -205,9 +213,9 @@ class Canvas:
 
     def text(
         self, text: str, x: float, y: float, align: str = "left", vertical_align: str = "top",
-        vertical: bool = False,
+        rotation: float = 0.0,
     ) -> None:
-        """Write text. The position is the one of its left or right end or its middle."""
+        """Write text. The position is the one of its left or right end or its middle, which it is turned around."""
         state, size = self.state, self.state.font_size
         text = _clean(text)
         if not text.strip() or not size > 0:
@@ -218,23 +226,30 @@ class Canvas:
         h = len(lines) * size * _LINE_HEIGHT
         dx = {"center": w / 2, "right": w}.get(align, 0.0)
         dy = {"middle": h / 2, "bottom": h}.get(vertical_align, 0.0)
-        cx, cy = x - dx + w / 2, y - dy + h / 2
-        if vertical:  # Turned counterclockwise around the position
-            cx, cy = x + (h / 2 - dy), y - (w / 2 - dx)
-            w, h = h, w
-        cx, cy = self._rotate([("M", cx, cy)])[0][1:]
+        offset_x, offset_y = _turn(w / 2 - dx, h / 2 - dy, rotation)
         run = dict(
             font_family=state.font_family or DRAWIO_DEFAULT_FONT_FAMILY, font_size=size, font_color=state.font_color,
             bold=bool(flags & BOLD), italic=bool(flags & ITALIC), underline=bool(flags & UNDERLINE),
             strike=bool(flags & STRIKE),
         )
-        self.texts.append(Label(
+        self._add_text(Label(
             [
                 TextParagraph([TextRun(line, **run)], align if align in ("left", "right") else "center")
                 for line in lines
             ],
-            cx - w / 2, cy - h / 2, w, h, inside=False, word_wrap=False, vertical=vertical, opacity=state.alpha,
-        ))
+            w=w, h=h, inside=False, word_wrap=False, opacity=state.alpha,
+        ), x + offset_x, y + offset_y, rotation)
+
+    def _add_text(self, text: Label, cx: float, cy: float, rotation: float) -> None:
+        """Add a text with this center. Its size is the one before it is turned."""
+        _, cx, cy = self._rotate([("M", cx, cy)])[0]
+        rotation = (rotation + self.angle) % 360
+        text.vertical = rotation == 270
+        text.rotation = 0.0 if text.vertical else rotation
+        if text.vertical:
+            text.w, text.h = text.h, text.w
+        text.x, text.y = cx - text.w / 2, cy - text.h / 2
+        self.texts.append(text)
 
     def include(self, other: "Canvas", stroke_width: Optional[float] = None) -> None:
         """Add what was drawn on another canvas."""
@@ -244,9 +259,10 @@ class Canvas:
                 part.stroke_width = stroke_width
             self.parts.append(part)
         for text in other.texts:
-            _, x, y = self._rotate([("M", text.x + text.w / 2, text.y + text.h / 2)])[0]
-            text.x, text.y = x - text.w / 2, y - text.h / 2
-            self.texts.append(text)
+            center = text.x + text.w / 2, text.y + text.h / 2
+            if text.vertical:
+                text.w, text.h = text.h, text.w
+            self._add_text(text, *center, 270.0 if text.vertical else text.rotation)
 
     def save(self) -> None:
         self.saved.append(replace(self.state))
