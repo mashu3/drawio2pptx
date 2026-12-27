@@ -10,6 +10,7 @@ import {
 import { round } from "../numbers";
 import { addLine } from "./connectors";
 import { presetNode, type Drawn, type Frame, type Slide } from "./slide";
+import { sketchLine } from "./sketch";
 import { emptyText, isWebLink, writeLabel } from "./text";
 import { textAreaInsets } from "./text_area";
 import { partlyFilledBox, writeVectorPart } from "./vector_shape";
@@ -192,11 +193,11 @@ function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNod
     }
     look = partlyFilledBox(shape, frame, !bodyFill);
   }
-  return slide.addShape(nameOf("shape", shape.id), frame, preset, [
+  return slide.addShape(nameOf("shape", shape.id), frame, preset, sketchLine([
     ...look,
     lineNode(style),
     shadowNode(style.shadow),
-  ], text);
+  ], frame, style), text);
 }
 
 /**
@@ -213,7 +214,8 @@ function addParts(slide: Slide, { id, parts, style }: ShapeElement, frame: Frame
       const properties = [
         ...writeVectorPart(part, style, frame.w, frame.h), shadowNode(index ? null : style.shadow),
       ];
-      return slide.addShape(name, frame, null, properties, index === textIndex ? text : emptyText());
+      const look = part.stroke ? sketchLine(properties, frame, style) : properties;
+      return slide.addShape(name, frame, null, look, index === textIndex ? text : emptyText());
     });
     return drawn[0];
   };
@@ -226,5 +228,6 @@ function addDivider(slide: Slide, { id, header, style, x, y, w, h }: ShapeElemen
   const [start, end]: Point[] = horizontal ? [[x, y + size], [x + w, y + size]] : [[x + size, y], [x + size, y + h]];
   addLine(slide, nameOf("swimlane-divider", id), start, end, create(Style, {
     stroke: style.stroke, stroke_width: style.stroke_width, stroke_opacity: style.stroke_opacity,
+    sketch: style.sketch,
   }));
 }

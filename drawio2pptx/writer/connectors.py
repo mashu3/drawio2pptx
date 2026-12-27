@@ -14,6 +14,7 @@ from ..model.intermediate import Arrow, ConnectorElement, Style
 from .connector_shape import set_elbow_geometry
 from .line_jumps import jump_paths
 from .markers import add_marker, find_marker
+from .sketch import sketch_line
 from .xml import a, add_fill, set_line, set_shadow
 
 Point = Tuple[float, float]
@@ -90,6 +91,7 @@ def _paint(line, style: Style, start: Optional[Arrow] = None, end: Optional[Arro
             size = _LARGE_ARROW
         look = map_arrow_type_with_size(arrow.type, size)
         ET.SubElement(element, a(tag), type=look[0], w=look[1], len=look[2])
+    sketch_line(line, style, is_line=True)
     set_shadow(line, style.shadow)
 
 

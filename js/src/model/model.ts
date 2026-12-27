@@ -102,6 +102,7 @@ export class Style {
   dash_pattern: number[] = []; // Its dashes and gaps in turn, in line widths
   line_cap: "round" | "square" | null = null;
   line_join: "round" | "bevel" | "miter" | null = null;
+  sketch = false; // Whether lines look as if drawn by hand
   fill_opacity = 1; // 0 to 1
   stroke_opacity = 1;
   shadow: Shadow | null = null;

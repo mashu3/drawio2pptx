@@ -203,6 +203,7 @@ export class CellStyle {
       dash: pattern && dash, dash_pattern: pattern ?? [],
       line_cap: cap === "round" || cap === "square" ? cap : null,
       line_join: join === "round" || join === "bevel" || join === "miter" ? join : null,
+      sketch: this.values.sketch === "1" || this.values.comic === "1",
       fill_opacity: opacity.fill * parseAlpha(this.get("fillColor")),
       stroke_opacity: opacity.stroke * parseAlpha(this.get("strokeColor")),
       shadow: this.getShadow(page),

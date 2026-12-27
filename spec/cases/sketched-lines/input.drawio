@@ -1,0 +1,134 @@
+<mxfile host="drawio2pptx">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="800" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="rect" value="rect" style="sketch=1;fillColor=#DAE8FC;fillStyle=solid;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="comic" value="comic" style="comic=1;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="190" y="40" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="rounded" value="rounded" style="rounded=1;sketch=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="40" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ellipse" value="ellipse" style="ellipse;sketch=1;fillColor=#D5E8D4;fillStyle=solid;" vertex="1" parent="1">
+          <mxGeometry x="490" y="40" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="rhombus" value="rhombus" style="rhombus;sketch=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="40" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="triangle" value="triangle" style="triangle;sketch=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="parallelogram" value="parallelogram" style="shape=parallelogram;sketch=1;perimeter=parallelogramPerimeter;" vertex="1" parent="1">
+          <mxGeometry x="190" y="140" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="trapezoid" value="trapezoid" style="shape=trapezoid;sketch=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="140" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="hexagon" value="hexagon" style="shape=hexagon;sketch=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="140" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cylinder" value="cylinder" style="shape=cylinder3;sketch=1;size=10;" vertex="1" parent="1">
+          <mxGeometry x="640" y="140" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cloud" value="cloud" style="ellipse;shape=cloud;sketch=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor" value="actor" style="shape=umlActor;sketch=1;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="190" y="240" width="30" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane" value="lane" style="swimlane;sketch=1;fillColor=#FFE6CC;fillStyle=solid;" vertex="1" parent="1">
+          <mxGeometry x="340" y="240" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="turned" value="turned" style="sketch=1;rotation=30;" vertex="1" parent="1">
+          <mxGeometry x="490" y="240" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="flipped" value="flipped" style="triangle;sketch=1;flipH=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="240" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="thick" value="thick" style="sketch=1;strokeWidth=4;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="dashed" value="dashed" style="sketch=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="190" y="340" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="no line" value="no line" style="sketch=1;strokeColor=none;fillColor=#F8CECC;" vertex="1" parent="1">
+          <mxGeometry x="340" y="340" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="line" value="" style="line;sketch=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="340" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="small" value="" style="sketch=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="340" width="12" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="straight" value="" style="sketch=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="460" as="sourcePoint"/>
+            <mxPoint x="340" y="460" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="up" value="" style="sketch=1;endArrow=block;startArrow=oval;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="340" y="560" as="sourcePoint"/>
+            <mxPoint x="40" y="490" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="elbow" value="" style="sketch=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="460" as="sourcePoint"/>
+            <mxPoint x="560" y="560" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="480" y="460"/>
+              <mxPoint x="480" y="560"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="back" value="" style="sketch=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="760" y="560" as="sourcePoint"/>
+            <mxPoint x="600" y="460" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="760" y="500"/>
+              <mxPoint x="600" y="500"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="round" value="" style="sketch=1;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="600" as="sourcePoint"/>
+            <mxPoint x="340" y="600" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="120" y="660"/>
+              <mxPoint x="240" y="600"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="curved" value="" style="sketch=1;curved=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="600" as="sourcePoint"/>
+            <mxPoint x="560" y="660" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="480" y="600"/>
+              <mxPoint x="480" y="660"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="across" value="" style="sketch=1;jumpStyle=gap;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="630" as="sourcePoint"/>
+            <mxPoint x="760" y="630" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jumping" value="" style="sketch=1;jumpStyle=arc;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="680" y="600" as="sourcePoint"/>
+            <mxPoint x="680" y="660" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

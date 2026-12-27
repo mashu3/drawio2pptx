@@ -13,6 +13,7 @@ from ..logger import ConversionLogger
 from ..model.intermediate import GLASS_FILL, BaseElement, Label, ShapeElement, Style, Transform
 from .connectors import add_line
 from .images import add_image, rotate_with
+from .sketch import sketch_line
 from .text import is_web_link, write_label
 from .text_area import Insets, text_area_insets
 from .vector_shape import add_vector_part, set_partly_filled_box
@@ -161,6 +162,7 @@ class ShapeWriter:
         else:
             add_shape_fill(properties, style)
         set_line(result, style)
+        sketch_line(result, style)
         set_shadow(result, style.shadow)
         return result
 
@@ -178,6 +180,8 @@ class ShapeWriter:
         for index, part in enumerate(shape.parts):
             result = add_vector_part(shapes, part, shape.style, shape.x, shape.y, shape.w, shape.h)
             self._transform(result, shape.transform)
+            if part.stroke:
+                sketch_line(result, shape.style)
             set_shadow(result, shape.style.shadow if index == 0 else None)
             if first is None:
                 first = result
@@ -217,6 +221,7 @@ class ShapeWriter:
             end = (start[0], shape.y + shape.h)
         divider = add_line(shapes, start, end, Style(
             stroke=style.stroke, stroke_width=style.stroke_width, stroke_opacity=style.stroke_opacity,
+            sketch=style.sketch,
         ))
         _set_name(divider, "swimlane-divider", shape.id)
 

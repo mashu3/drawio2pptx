@@ -105,6 +105,7 @@ class Style:
     dash_pattern: List[float] = field(default_factory=list)  # Its dashes and gaps in turn, in line widths
     line_cap: Optional[Literal["round", "square"]] = None
     line_join: Optional[Literal["round", "bevel", "miter"]] = None
+    sketch: bool = False  # Whether lines look as if drawn by hand
     fill_opacity: float = 1.0  # 0 to 1
     stroke_opacity: float = 1.0
     shadow: Optional[Shadow] = None

@@ -229,7 +229,7 @@
           "y": 220.0,
           "w": 100.0,
           "h": 60.0,
-          "style": {"fill": "DAE8FC", "fill_pattern": "hachure", "stroke": "6C8EBF"},
+          "style": {"fill": "DAE8FC", "fill_pattern": "hachure", "stroke": "6C8EBF", "sketch": true},
           "label": {
             "paragraphs": [{"runs": [{"text": "sketch", "font_family": "Helvetica"}]}],
             "w": 100.0,
@@ -245,7 +245,7 @@
           "y": 220.0,
           "w": 100.0,
           "h": 60.0,
-          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "style": {"fill": "FFFFFF", "stroke": "000000", "sketch": true},
           "label": {
             "paragraphs": [{"runs": [{"text": "sketch-white", "font_family": "Helvetica"}]}],
             "w": 100.0,
@@ -261,7 +261,7 @@
           "y": 220.0,
           "w": 100.0,
           "h": 60.0,
-          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF", "sketch": true},
           "label": {
             "paragraphs": [{"runs": [{"text": "sketch-solid", "font_family": "Helvetica"}]}],
             "w": 100.0,

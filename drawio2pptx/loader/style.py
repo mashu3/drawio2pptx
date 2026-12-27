@@ -284,6 +284,7 @@ class StyleExtractor:
             dash_pattern=dash_pattern or [],
             line_cap=cap if cap in ("round", "square") else None,
             line_join=join if join in ("round", "bevel", "miter") else None,
+            sketch="1" in (self.extract_style_value(style_str, key) for key in ("sketch", "comic")),
             fill_opacity=opacity["fill"] * self._extract_alpha(cell, "fillColor"),
             stroke_opacity=opacity["stroke"] * self._extract_alpha(cell, "strokeColor"),
             shadow=self.extract_shadow(cell, page),

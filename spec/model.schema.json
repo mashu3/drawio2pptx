@@ -242,6 +242,7 @@
         "dash_pattern": {"type": "array", "items": {"type": "number"}},
         "line_cap": {"enum": ["round", "square"]},
         "line_join": {"enum": ["round", "bevel", "miter"]},
+        "sketch": {"type": "boolean", "default": false},
         "fill_opacity": {"type": "number", "default": 1.0},
         "stroke_opacity": {"type": "number", "default": 1.0},
         "shadow": {"$ref": "#/$defs/Shadow"}
