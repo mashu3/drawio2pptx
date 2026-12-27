@@ -34,7 +34,6 @@ The most important differences. The tables below have the details.
 
 **Not supported yet**
 
-- Tables: colors that alternate between rows or columns
 - Images: cropping
 - Text: along a curve, and lines that follow the outline of their shape
 - Rarely used settings, which are in the tables below
@@ -104,7 +103,7 @@ The most important differences. The tables below have the details.
 | Swimlanes, UML classes and lists | ✅ | ✅ | Including `swimlaneHead`, `swimlaneBody`, `swimlaneLine`, `swimlaneFillColor`, `separatorColor` and those without a header (`startSize=0`) | [swimlanes](spec/cases/swimlanes), [swimlane-styles](spec/cases/swimlane-styles) |
 | `swimlaneCorners` | ❌ | ❌ | The corners of rounded swimlanes with a small header are smaller than in draw.io |  |
 | Tables | 🔶 | 🔶 | Tables of PowerPoint, with merged cells, lines and fills. What does not fit into a cell, such as icons or too much text, is a shape in front of it. Tables stay groups of shapes if they have connectors to single rows or round corners, or are lanes for other shapes. **Limit of PowerPoint**: tables cannot be in groups, so they do not move with their container or with the shapes in front. Each border between two cells is one line, so only the front one is left where draw.io draws lines on top of each other | [tables-of-powerpoint](spec/cases/tables-of-powerpoint), [tables-with-shapes](spec/cases/tables-with-shapes), [tables](spec/cases/tables) |
-| Alternating colors of tables (`evenRowColor`, `oddRowColor`, `evenColumnColor`, `oddColumnColor`) | ❌ | ❌ | Set the color of the cells instead |  |
+| Alternating colors of tables (`evenRowColor`, `oddRowColor`, `evenColumnColor`, `oddColumnColor`) | ✅ | ✅ |  | [tables-with-stripes](spec/cases/tables-with-stripes), [tables-of-powerpoint](spec/cases/tables-of-powerpoint) |
 | Callout, card, cross, corner, tee, arrows, double ellipse, or, xor, delay, display, collate, sort, curly bracket, component, module, message, dimension, UML state, provided and required interface, … | ✅ | ✅ |  | [shapes-general](spec/cases/shapes-general), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions), [unsupported-shapes](spec/cases/unsupported-shapes) |
 | Mermaid person, use case actor and block arrow, zigzag, tie, control and entity of sequence diagrams | ✅ | ✅ | Shapes that are only for lines, such as `link`, draw nothing but their text, as in draw.io | [shapes-mermaid-and-lines](spec/cases/shapes-mermaid-and-lines) |
 | Indicators (`indicatorShape`, `indicatorImage`, `indicatorColor`, …) | ❌ | ❌ | The small shape inside the label is left out |  |

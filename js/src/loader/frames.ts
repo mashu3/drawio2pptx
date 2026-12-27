@@ -11,7 +11,7 @@ function quad(x0: number, y0: number, x1: number, y1: number, x2: number, y2: nu
 }
 
 /** A part of an ellipse around (x, y), at most a quarter. Angles in degrees, clockwise from the right. */
-function arc(x: number, y: number, rx: number, ry: number, start: number, end: number): Command {
+export function arc(x: number, y: number, rx: number, ry: number, start: number, end: number): Command {
   const [a, b] = [(start * Math.PI) / 180, (end * Math.PI) / 180];
   const k = (4 / 3) * Math.tan((b - a) / 4);
   return [
@@ -31,6 +31,27 @@ function drawOutline(preset: string | null, w: number, h: number, r: number): Co
     ["M", 0, r], arc(r, r, r, r, 180, 270), ["L", w - r, 0], arc(w - r, r, r, r, 270, 360),
     ["L", w, h - r], arc(w - r, h - r, r, r, 0, 90), ["L", r, h], arc(r, h - r, r, r, 90, 180), ["Z"],
   ];
+}
+
+/** A box within another one that has round corners. It is round where it fills one of them. */
+export function cornerBox(
+  x: number, y: number, w: number, h: number, outerW: number, outerH: number, radius: number,
+): Command[] {
+  const [x1, y1] = [x + w, y + h];
+  const [atLeft, atTop, atRight, atBottom] = [x, y, outerW - x1, outerH - y1].map((gap) => Math.abs(gap) < 0.01);
+  // Only sides with two round corners share their length
+  const r = Math.max(Math.min(radius, atLeft && atRight ? w / 2 : w, atTop && atBottom ? h / 2 : h), 0);
+  const corners: [corner: Point, isRound: boolean, start: Point, center: Point, angle: number][] = [
+    [[x, y], atLeft && atTop, [x, y + r], [x + r, y + r], 180],
+    [[x1, y], atRight && atTop, [x1 - r, y], [x1 - r, y + r], 270],
+    [[x1, y1], atRight && atBottom, [x1, y1 - r], [x1 - r, y1 - r], 0],
+    [[x, y1], atLeft && atBottom, [x + r, y1], [x + r, y1 - r], 90],
+  ];
+  const commands = corners.flatMap(([corner, isRound, start, center, angle], index): Command[] => {
+    const op = index ? "L" : "M";
+    return isRound && r ? [[op, ...start], arc(...center, r, r, angle, angle + 90)] : [[op, ...corner]];
+  });
+  return [...commands, ["Z"]];
 }
 
 /** The bright upper half of a glossy box. Its first point is at 40 % of the height. */

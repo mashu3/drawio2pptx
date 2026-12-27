@@ -10,9 +10,10 @@ import { shapeSize, type StyleValues } from "../data/shapes";
 import { attribute } from "../dom";
 import type { Outline } from "../geom/perimeter";
 import {
-  ConnectorElement, create, Style, TableCell, TableElement, type Element as ModelElement, type ShapeElement,
+  ConnectorElement, create, ShapeElement, Style, TableCell, TableElement, VectorPart, type Element as ModelElement,
 } from "../model/model";
 import { parseColor } from "./color";
+import { cornerBox } from "./frames";
 import { fitTableCell } from "./labels";
 
 type Item = [cell: Element, elements: ModelElement[]];
@@ -268,19 +269,42 @@ function findFills(table: Table, area: Area, boxes: Ids): Style[] {
   const owners = [...(boxes.has(area.shape.id) ? [area.shape] : []), table.rows[area.row].shape];
   const fills = owners.filter((owner) => owner.style.fill).map((owner) => fillOf(owner.style));
   const { fill_opacity } = style;
+  const stripes = [stripeColor(table, "Row", area.row)];
   if (area.kind === "cell") {
-    const siblings = table.areas.filter(({ kind, row }) => kind === "cell" && row === area.row);
-    for (const [name, index] of [["Row", area.row], ["Column", siblings.indexOf(area)]] as const) {
-      const fill = parseColor(lookup(table.style, `${index % 2 ? "even" : "odd"}${name}Color`));
-      if (fill) {
-        fills.push(create(Style, { fill, fill_opacity }));
-        break;
-      }
-    }
+    const columns = table.areas.filter(({ kind, row }) => kind === "cell" && row === 0);
+    const column = Math.max(columns.filter(({ x }) => x <= area.x + TOLERANCE).length - 1, 0);
+    stripes.push(stripeColor(table, "Column", column));
   }
+  for (const color of stripes) if (color) fills.push(create(Style, { fill: color, fill_opacity }));
   const fill = header ? header.body_fill : style.fill;
   if (fill || !fills.length) fills.push(create(Style, { fill, fill_opacity }));
   return fills;
+}
+
+/** The color of all rows or columns with an even or odd number. The first one is odd. */
+function stripeColor(table: Table, name: "Row" | "Column", index: number): string | null {
+  return parseColor(lookup(table.style, `${index % 2 ? "even" : "odd"}${name}Color`));
+}
+
+/** The colors of rows and columns, for tables that stay shapes. */
+function makeStripes(table: Table): ShapeElement[] {
+  const { id, x: tableX, y: tableY, w: width, h: height, preset, adjustments, style: { fill_opacity } } = table.shape;
+  const title = table.areas.find(({ kind }) => kind === "title");
+  const isLeft = table.style.horizontal === "0";
+  const [left, top] = [title && isLeft ? title.w : 0, title && !isLeft ? title.h : 0];
+  const columns = table.areas.filter(({ kind, row }) => kind === "cell" && row === 0);
+  const boxes = [
+    ...columns.map(({ x, w }, index) => [stripeColor(table, "Column", index), x, top, w, height - top] as const),
+    ...table.rows.map(({ shape: { y, h } }, index) =>
+      [stripeColor(table, "Row", index), left, y - tableY, width - left, h] as const),
+  ];
+  const r = preset === "roundRect" ? adjustments[0] * Math.min(width, height) : 0;
+  const parts = boxes.filter(([color, , , w, h]) => color && w > 0 && h > 0).map(([fill, x, y, w, h]) =>
+    create(VectorPart, { commands: cornerBox(x, y, w, h, width, height, r), fill }));
+  if (!parts.length) return [];
+  return [create(ShapeElement, {
+    id: `${id}-stripes`, x: tableX, y: tableY, w: width, h: height, parts, style: create(Style, { fill_opacity }),
+  })];
 }
 
 /**
@@ -408,7 +432,11 @@ export function convertTables(items: Item[], cells: Element[], outlines: Map<str
     const table = readTable(shapeOf(id), outline, (parent) =>
       shapesIn(parent).map((child): Child => [shapeOf(child), outlines.get(child)!]));
     const grid = makeGrid(table);
-    if (!grid) continue;
+    const stripes = makeStripes(table);
+    if (!grid) {
+      drawn.push(...stripes);
+      continue;
+    }
     const lines = joinLines(grid, table);
     const isBoxOf = (name: string | null, types: string[]) =>
       shapes.get(name)!.length === 1 && isBox(shapeOf(name), outlines.get(name)!, types);
@@ -434,7 +462,7 @@ export function convertTables(items: Item[], cells: Element[], outlines: Map<str
         if (!done.has(name)) Object.assign(shapeOf(name), { style: new Style(), parts: [] });
       }
     } else {
-      drawn.push(...lines);
+      drawn.push(...stripes, ...lines);
     }
   }
   return items

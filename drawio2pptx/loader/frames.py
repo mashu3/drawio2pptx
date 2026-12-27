@@ -18,7 +18,7 @@ def _quad(x0: float, y0: float, x1: float, y1: float, x2: float, y2: float) -> t
     )
 
 
-def _arc(x: float, y: float, rx: float, ry: float, start: float, end: float) -> tuple:
+def arc(x: float, y: float, rx: float, ry: float, start: float, end: float) -> tuple:
     """A part of an ellipse around (x, y), at most a quarter. Angles in degrees, clockwise from the right."""
     a, b = math.radians(start), math.radians(end)
     k = 4 / 3 * math.tan((b - a) / 4)
@@ -31,14 +31,38 @@ def _arc(x: float, y: float, rx: float, ry: float, start: float, end: float) -> 
 
 def _outline(preset: str, w: float, h: float, r: float) -> List[tuple]:
     if preset == "ellipse":
-        arcs = [_arc(w / 2, h / 2, w / 2, h / 2, angle, angle + 90) for angle in (180, 270, 0, 90)]
+        arcs = [arc(w / 2, h / 2, w / 2, h / 2, angle, angle + 90) for angle in (180, 270, 0, 90)]
         return [("M", 0.0, h / 2), *arcs, ("Z",)]
     if r <= 0:
         return [("M", 0.0, 0.0), ("L", w, 0.0), ("L", w, h), ("L", 0.0, h), ("Z",)]
     return [
-        ("M", 0.0, r), _arc(r, r, r, r, 180, 270), ("L", w - r, 0.0), _arc(w - r, r, r, r, 270, 360),
-        ("L", w, h - r), _arc(w - r, h - r, r, r, 0, 90), ("L", r, h), _arc(r, h - r, r, r, 90, 180), ("Z",),
+        ("M", 0.0, r), arc(r, r, r, r, 180, 270), ("L", w - r, 0.0), arc(w - r, r, r, r, 270, 360),
+        ("L", w, h - r), arc(w - r, h - r, r, r, 0, 90), ("L", r, h), arc(r, h - r, r, r, 90, 180), ("Z",),
     ]
+
+
+def corner_box(
+    x: float, y: float, w: float, h: float, outer_w: float, outer_h: float, r: float,
+) -> List[tuple]:
+    """A box within another one that has round corners. It is round where it fills one of them."""
+    x1, y1 = x + w, y + h
+    at_left, at_top, at_right, at_bottom = (abs(gap) < 0.01 for gap in (x, y, outer_w - x1, outer_h - y1))
+    # Only sides with two round corners share their length
+    r = max(min(r, w / 2 if at_left and at_right else w, h / 2 if at_top and at_bottom else h), 0.0)
+    corners = [
+        ((x, y), at_left and at_top, (x, y + r), (x + r, y + r), 180),
+        ((x1, y), at_right and at_top, (x1 - r, y), (x1 - r, y + r), 270),
+        ((x1, y1), at_right and at_bottom, (x1, y1 - r), (x1 - r, y1 - r), 0),
+        ((x, y1), at_left and at_bottom, (x + r, y1), (x + r, y1 - r), 90),
+    ]
+    commands: List[tuple] = []
+    for corner, is_round, start, center, angle in corners:
+        op = "L" if commands else "M"
+        if is_round and r:
+            commands += [(op, *start), arc(*center, r, r, angle, angle + 90)]
+        else:
+            commands.append((op, *corner))
+    return [*commands, ("Z",)]
 
 
 def _shine(preset: str, w: float, h: float, r: float = 0.0) -> VectorPart:
@@ -46,7 +70,7 @@ def _shine(preset: str, w: float, h: float, r: float = 0.0) -> VectorPart:
     level, x = 0.4 * h, 0.0
     if preset == "ellipse":
         angle = math.degrees(math.asin(0.2))
-        top = [_arc(w / 2, h / 2, w / 2, h / 2, 180 + angle, 270), _arc(w / 2, h / 2, w / 2, h / 2, 270, 360 - angle)]
+        top = [arc(w / 2, h / 2, w / 2, h / 2, 180 + angle, 270), arc(w / 2, h / 2, w / 2, h / 2, 270, 360 - angle)]
         x = w / 2 * (1 - math.cos(math.radians(angle)))
     else:
         r = min(r, level)
@@ -95,7 +119,7 @@ def box_parts(
     radius = min(style_number(style, "centerRadius", 0.0), w / 2, h / 2) if preset == "ellipse" else 0.0
     if radius > 0:
         color = parse_color(style.get("centerColor")) or SHAPE_STROKE
-        arcs = [_arc(w / 2, h / 2, radius, radius, angle, angle + 90) for angle in (180, 270, 0, 90)]
+        arcs = [arc(w / 2, h / 2, radius, radius, angle, angle + 90) for angle in (180, 270, 0, 90)]
         parts.append(VectorPart(
             [("M", w / 2 - radius, h / 2), *arcs, ("Z",)], color,
             SHAPE_STROKE if style.get("centerStroke") == "1" else None, stroke_width,

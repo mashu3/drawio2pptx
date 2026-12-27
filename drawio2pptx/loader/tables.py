@@ -14,9 +14,10 @@ from lxml import etree as ET
 from ..data.shapes import shape_size
 from ..geom.perimeter import Outline
 from ..model.intermediate import (
-    ConnectorElement, Element, ShapeElement, Style, TableCell, TableElement, Transform,
+    ConnectorElement, Element, ShapeElement, Style, TableCell, TableElement, Transform, VectorPart,
 )
 from .color import ColorParser
+from .frames import corner_box
 from .labels import fit_table_cell
 
 Item = Tuple[ET._Element, List[Element]]
@@ -252,19 +253,49 @@ def _find_fills(table: _Table, area: _Area, boxes: Set[Optional[str]]) -> List[S
     if area.shape.id in boxes:
         owners.insert(0, area.shape)
     fills = [_fill(owner.style) for owner in owners if owner.style.fill]
+    stripes = [_stripe_color(table, "Row", area.row)]
     if area.kind == "cell":
-        stripes = [("Row", area.row)]
-        siblings = [other for other in table.areas if other.kind == "cell" and other.row == area.row]
-        stripes.append(("Column", siblings.index(area)))
-        for name, index in stripes:
-            color = ColorParser().parse(table.style.get(f"{'even' if index % 2 else 'odd'}{name}Color"))
-            if color:
-                fills.append(Style(fill=color, fill_opacity=shape.style.fill_opacity))
-                break
+        columns = [other.x for other in table.areas if other.kind == "cell" and other.row == 0]
+        column = max(sum(x <= area.x + _TOLERANCE for x in columns) - 1, 0)
+        stripes.append(_stripe_color(table, "Column", column))
+    fills += [Style(fill=color, fill_opacity=shape.style.fill_opacity) for color in stripes if color]
     fill = shape.header.body_fill if shape.header else shape.style.fill
     if fill or not fills:
         fills.append(Style(fill=fill, fill_opacity=shape.style.fill_opacity))
     return fills
+
+
+def _stripe_color(table: _Table, name: str, index: int) -> Optional[str]:
+    """The color of all rows or columns with an even or odd number. The first one is odd."""
+    return ColorParser().parse(table.style.get(f"{'even' if index % 2 else 'odd'}{name}Color"))
+
+
+def _make_stripes(table: _Table) -> List[ShapeElement]:
+    """The colors of rows and columns, for tables that stay shapes."""
+    shape = table.shape
+    left = top = 0.0
+    if table.areas and table.areas[0].kind == "title":
+        title = table.areas[0]
+        left, top = (title.w, 0.0) if table.style.get("horizontal", "1") == "0" else (0.0, title.h)
+    boxes = [
+        (_stripe_color(table, "Column", index), area.x, top, area.w, shape.h - top)
+        for index, area in enumerate(area for area in table.areas if area.kind == "cell" and area.row == 0)
+    ]
+    boxes += [
+        (_stripe_color(table, "Row", index), left, row.shape.y - shape.y, shape.w - left, row.shape.h)
+        for index, row in enumerate(table.rows)
+    ]
+    r = shape.adjustments[0] * min(shape.w, shape.h) if shape.preset == "roundRect" else 0.0
+    parts = [
+        VectorPart(corner_box(x, y, w, h, shape.w, shape.h, r), color)
+        for color, x, y, w, h in boxes if color and w > 0 and h > 0
+    ]
+    if not parts:
+        return []
+    return [ShapeElement(
+        id=f"{shape.id}-stripes", x=shape.x, y=shape.y, w=shape.w, h=shape.h, parts=parts,
+        style=Style(fill_opacity=shape.style.fill_opacity),
+    )]
 
 
 def _build(
@@ -396,8 +427,10 @@ def convert_tables(items: List[Item], cells: List[ET._Element], outlines: Dict[s
             parent: [(shapes[child][0], outlines[child]) for child in contents.get(parent, []) if child in shapes]
             for parent in (table_id, *rows)
         })
+        stripes = _make_stripes(table)
         grid = _make_grid(table)
         if grid is None:
+            shapes[table_id] += stripes
             continue
         lines = _join_lines(grid, table)
         members = {*rows, *inner}
@@ -425,7 +458,7 @@ def convert_tables(items: List[Item], cells: List[ET._Element], outlines: Dict[s
                 # The table draws the box, and the shape has the text
                 shapes[name][0].style, shapes[name][0].parts = Style(), []
         else:
-            shapes[table_id] += lines
+            shapes[table_id] += [*stripes, *lines]
     return [
         (cell, [replaced[cell.get("id")]] if cell.get("id") in replaced else elements)
         for cell, elements in items if cell.get("id") not in removed
