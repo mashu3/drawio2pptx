@@ -12,6 +12,7 @@ import { colorNode, el, fillNode, shadowNode, type XmlNode } from "./xml";
 
 /** PowerPoint cannot open files with larger ones. */
 const MAX_FONT_SIZE_PT = 4000;
+const MAX_SPACING = 400000; // Hundredths of a point, the most that the file format allows
 const DEFAULT_FONT_SIZE = 12;
 const ALIGN = { left: "l", center: "ctr", right: "r", justify: "just" };
 export const ANCHOR = { top: "t", middle: "ctr", bottom: "b" };
@@ -168,7 +169,7 @@ function writeRun(data: TextRun, label: Label, slide: Slide, config: ConversionC
       b: Number(data.bold), i: Number(data.italic),
       u: data.underline ? "sng" : "none", strike: data.strike ? "sngStrike" : null,
       baseline: data.baseline ? data.baseline * 1000 : null,
-      spc: data.letter_spacing ? round(data.letter_spacing * 75) : null,
+      spc: data.letter_spacing ? Math.max(-MAX_SPACING, Math.min(MAX_SPACING, round(data.letter_spacing * 75))) : null,
     },
     fillNode(data.font_color || "000000", label.opacity),
     label.shadow ? shadowNode(label.shadow) : null,

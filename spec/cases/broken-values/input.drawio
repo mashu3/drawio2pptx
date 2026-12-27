@@ -36,6 +36,36 @@
             <mxPoint x="180" y="inf" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
+        <mxCell id="big0" value="font" style="fontSize=1e9;" vertex="1" parent="1">
+          <mxGeometry x="40" y="700" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="big1" value="spacing" style="spacing=1e9;" vertex="1" parent="1">
+          <mxGeometry x="190" y="700" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="big2" value="left" style="spacingLeft=-1e9;html=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="700" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="big3" value="line" style="strokeWidth=1e9;opacity=10;" vertex="1" parent="1">
+          <mxGeometry x="490" y="700" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="big4" value="part" style="shape=cube;strokeWidth=1e9;opacity=10;" vertex="1" parent="1">
+          <mxGeometry x="640" y="700" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="big5" value="arc" style="rounded=1;arcSize=1e9;" vertex="1" parent="1">
+          <mxGeometry x="40" y="790" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="big6" value="shadow" style="shadow=1;shadowOffsetX=1e9;shadowBlur=1e9;" vertex="1" parent="1">
+          <mxGeometry x="190" y="790" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="big7" value='&lt;span style="letter-spacing:1e9px;font-size:99999999px"&gt;css&lt;/span&gt;' style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="790" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="big8" value="turn" style="rotation=1e9;" vertex="1" parent="1">
+          <mxGeometry x="490" y="790" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="big9" value="beside" style="labelPosition=right;fontSize=1e9;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="640" y="790" width="100" height="50" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

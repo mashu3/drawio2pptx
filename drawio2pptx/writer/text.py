@@ -20,6 +20,7 @@ from .text_area import Insets
 from .xml import a, add_color, add_shadow
 
 _MAX_FONT_SIZE_PT = 4000.0  # PowerPoint cannot open files with larger ones
+_MAX_SPACING = 400000  # Hundredths of a point, the most that the file format allows
 _DEFAULT_FONT_SIZE = 12.0
 _ALIGN = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "justify": PP_ALIGN.JUSTIFY}
 ANCHOR = {"top": "t", "middle": "ctr", "bottom": "b"}
@@ -176,7 +177,7 @@ def _add_run(
             ET.Element(a("alpha"), val=str(round(label.opacity * 100000)))
         )
     if data.letter_spacing:
-        font._element.set("spc", str(round(data.letter_spacing * 75)))
+        font._element.set("spc", str(max(-_MAX_SPACING, min(_MAX_SPACING, round(data.letter_spacing * 75)))))
     if data.strike:
         font._element.set("strike", "sngStrike")
     if data.baseline:

@@ -16,6 +16,7 @@ def test_px_to_emu():
     result = px_to_emu(100.0)
     assert isinstance(result, Emu)
     assert result == Emu(100 * EMU_PER_PX)
+    assert px_to_emu(1e12) == -px_to_emu(-1e12) == 2 ** 31 - 1
 
 
 def test_px_to_pt():

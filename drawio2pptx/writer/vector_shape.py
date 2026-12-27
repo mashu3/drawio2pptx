@@ -8,7 +8,7 @@ from pptx.enum.shapes import MSO_SHAPE
 
 from ..geom.units import px_to_emu
 from ..model.intermediate import GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, ShapeElement, Style, VectorPart
-from .xml import a, add_fill, add_glass_fill, add_line_details, add_part_gradient, add_shape_fill
+from .xml import MAX_LINE_WIDTH, a, add_fill, add_glass_fill, add_line_details, add_part_gradient, add_shape_fill
 
 _COMMAND_TAGS = {"M": "moveTo", "L": "lnTo", "C": "cubicBezTo"}
 
@@ -105,7 +105,7 @@ def add_vector_part(shapes, part: VectorPart, style: Style, x: float, y: float, 
     else:
         add_fill(properties, color, part.fill_alpha * style.fill_opacity)
 
-    line = ET.SubElement(properties, a("ln"), w=str(int(px_to_emu(part.stroke_width))))
+    line = ET.SubElement(properties, a("ln"), w=str(min(px_to_emu(part.stroke_width), MAX_LINE_WIDTH)))
     add_fill(line, _resolve_color(part.stroke, style), part.stroke_alpha * style.stroke_opacity)
     add_line_details(line, style, part.stroke_width, "dash" if part.dashed else None)
     return shp

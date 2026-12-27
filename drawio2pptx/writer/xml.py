@@ -146,13 +146,13 @@ def set_line(shape, style: Style) -> ET._Element:
 
 
 _DASHES = (3.0, 3.0)  # The dashes of draw.io, in line widths
-_MAX_LINE_WIDTH = 20116800  # PowerPoint cannot open files with wider lines
+MAX_LINE_WIDTH = 20116800  # PowerPoint cannot open files with wider lines
 
 
 def write_line(line: ET._Element, style: Style) -> None:
     """Fill in the empty element of a line."""
     if style.stroke is not None and style.stroke_width > 0:
-        line.set("w", str(min(int(px_to_pt(style.stroke_width)), _MAX_LINE_WIDTH)))
+        line.set("w", str(min(int(px_to_pt(style.stroke_width)), MAX_LINE_WIDTH)))
     add_fill(line, style.stroke, style.stroke_opacity)
     if style.stroke is not None:
         add_line_details(line, style, style.stroke_width, map_dash_pattern(style.dash))

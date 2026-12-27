@@ -1,5 +1,5 @@
 /** Writes vector parts as native PowerPoint freeform shapes (DrawingML custGeom). */
-import { pxToEmu } from "../geom/units";
+import { MAX_LINE_WIDTH, pxToEmu } from "../geom/units";
 import {
   GLASS_FILL, SHAPE_FILL, SHAPE_STROKE, type Command, type ShapeElement, type Style, type VectorPart,
 } from "../model/model";
@@ -96,7 +96,7 @@ export function writeVectorPart(part: VectorPart, style: Style, w: number, h: nu
     geometryNode(part.commands.map(commandNode), w, h, true),
     partFillNode(part, style, [w, h]),
     el(
-      "a:ln", { w: pxToEmu(part.stroke_width), cap },
+      "a:ln", { w: Math.min(pxToEmu(part.stroke_width), MAX_LINE_WIDTH), cap },
       fillNode(resolveColor(part.stroke, style), part.stroke_alpha * style.stroke_opacity),
       ...nodes,
     ),
