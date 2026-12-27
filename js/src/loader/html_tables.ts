@@ -84,6 +84,9 @@ function readPadding(css: Css, fontSize: number, fallback = 0): Sides {
   ) as Sides;
 }
 
+/** Browsers ignore a border with such a color, for example "1px solid #12345". */
+const WRONG_COLOR = /#(?!(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})(?:[\s,)]|$))/i;
+
 function readBorders(css: Css, fontSize: number, fallback: Border | null = null): (Border | null)[] {
   return SIDES.map((side) => {
     let [width, color] = fallback ?? [BORDER_WIDTHS.medium, "000000"];
@@ -91,7 +94,7 @@ function readBorders(css: Css, fontSize: number, fallback: Border | null = null)
     const names = ["border", `border-${side}`];
     for (const name of names) {
       const text = css[name];
-      if (text === undefined) continue;
+      if (text === undefined || WRONG_COLOR.test(text)) continue;
       [width, color, style] = [BORDER_WIDTHS.medium, "000000", "none"];
       // Colors such as "rgb(0, 0, 0)" contain spaces
       for (const part of text.replaceAll(", ", ",").split(/\s+/).filter(Boolean)) {

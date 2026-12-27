@@ -73,6 +73,12 @@
         <mxCell id="t5" value='&lt;p style="border-bottom:1px solid #&lt;td&gt;ff0000"&gt;x &lt;i&gt;y&lt;/i&gt;&lt;/p&gt;' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="240" y="540" width="160" height="40" as="geometry"/>
         </mxCell>
+        <mxCell id="t7" value='&lt;div style="border:2px solid #ff0000;border-bottom:1px solid #12345"&gt;red&lt;/div&gt;' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="640" y="540" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="t8" value='&lt;div style="border:2px solid light-dark(#0000ff, #ffffff)"&gt;blue&lt;/div&gt;' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="620" width="160" height="40" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

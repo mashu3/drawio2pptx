@@ -534,26 +534,70 @@
           "y": 540.0,
           "w": 160.0,
           "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "x ", "font_family": "Helvetica"},
+                  {"text": "y", "font_family": "Helvetica", "italic": true}
+                ],
+                "space_after_pt": 9.0,
+                "space_before_pt": 9.0
+              }
+            ],
+            "w": 160.0,
+            "h": 40.0,
+            "insets": [12.8, 72.332, 12.8, 72.332],
+            "vertical_align": "top",
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "t7",
+          "x": 640.0,
+          "y": 540.0,
+          "w": 160.0,
+          "h": 40.0,
           "texts": [
             {
-              "paragraphs": [
-                {
-                  "runs": [
-                    {"text": "x ", "font_family": "Helvetica"},
-                    {"text": "y", "font_family": "Helvetica", "italic": true}
-                  ]
-                }
-              ],
-              "x": 72.332,
-              "y": 12.3,
-              "w": 15.336,
-              "h": 15.4,
+              "paragraphs": [{"runs": [{"text": "red", "font_family": "Helvetica"}]}],
+              "x": 70.33,
+              "y": 11.8,
+              "w": 19.34,
+              "h": 16.4,
               "inside": false,
-              "insets": [0.0, 0.0, 1.0, 0.0],
+              "insets": [1.0, 1.0, 1.0, 1.0],
               "vertical_align": "top",
-              "word_wrap": false
-            },
-            {"x": 72.332, "y": 26.7, "w": 15.336, "h": 1.0, "inside": false, "fill": "000000"}
+              "word_wrap": false,
+              "border": "FF0000",
+              "border_width": 2.0
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "t8",
+          "x": 40.0,
+          "y": 620.0,
+          "w": 160.0,
+          "h": 40.0,
+          "texts": [
+            {
+              "paragraphs": [{"runs": [{"text": "blue", "font_family": "Helvetica"}]}],
+              "x": 67.66,
+              "y": 11.8,
+              "w": 24.68,
+              "h": 16.4,
+              "inside": false,
+              "insets": [1.0, 1.0, 1.0, 1.0],
+              "vertical_align": "top",
+              "word_wrap": false,
+              "border": "0000FF",
+              "border_width": 2.0
+            }
           ],
           "style": {"fill": "FFFFFF", "stroke": "000000"}
         }

@@ -5,6 +5,7 @@ A text of PowerPoint cannot contain a table, so each cell gets a text box of its
 large as in a browser, as far as the size of the text can be estimated.
 """
 import copy
+import re
 from dataclasses import dataclass, replace
 from typing import Callable, Dict, List, Optional, Sequence, Tuple, Union
 
@@ -79,13 +80,17 @@ def _read_padding(css: Dict[str, str], font_size: float, default: float = 0.0) -
     return tuple(max(side, 0.0) for side in sides)
 
 
+# Browsers ignore a border with such a color, for example "1px solid #12345"
+_WRONG_COLOR = re.compile(r"#(?!(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})(?:[\s,)]|$))", re.IGNORECASE)
+
+
 def _read_borders(css: Dict[str, str], font_size: float, default: Optional[Border] = None) -> List[Optional[Border]]:
     """The borders of an element at the top, right, bottom and left."""
     borders: List[Optional[Border]] = []
     for name in _NAMES:
         width, color, style = (*default[:2], "solid") if default else (_BORDER_WIDTHS["medium"], "000000", "none")
         for key in ("border", f"border-{name}"):
-            if key not in css:
+            if key not in css or _WRONG_COLOR.search(css[key]):
                 continue
             width, color, style = _BORDER_WIDTHS["medium"], "000000", "none"
             # Colors such as "rgb(0, 0, 0)" contain spaces

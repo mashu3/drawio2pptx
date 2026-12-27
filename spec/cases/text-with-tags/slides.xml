@@ -2331,29 +2331,103 @@
         </p:txBody>
       </p:sp>
     </p:grpSp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="47" name="drawio2pptx:shape:t5"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="2286000" y="5143500"/>
+          <a:ext cx="1524000" cy="381000"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:solidFill>
+          <a:srgbClr val="FFFFFF"/>
+        </a:solidFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="t" wrap="none" tIns="121920" lIns="688962" bIns="121920" rIns="688962"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="900"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="900"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>x </a:t>
+          </a:r>
+          <a:r>
+            <a:rPr sz="900" b="0" i="1" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>y</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
     <p:grpSp>
       <p:nvGrpSpPr>
-        <p:cNvPr id="50" name="drawio2pptx:label-group:t5"/>
+        <p:cNvPr id="50" name="drawio2pptx:label-group:t7"/>
         <p:cNvGrpSpPr/>
         <p:nvPr/>
       </p:nvGrpSpPr>
       <p:grpSpPr>
         <a:xfrm>
-          <a:off x="2286000" y="5143500"/>
+          <a:off x="6096000" y="5143500"/>
           <a:ext cx="1524000" cy="381000"/>
-          <a:chOff x="2286000" y="5143500"/>
+          <a:chOff x="6096000" y="5143500"/>
           <a:chExt cx="1524000" cy="381000"/>
         </a:xfrm>
       </p:grpSpPr>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="47" name="drawio2pptx:shape:t5"/>
+          <p:cNvPr id="48" name="drawio2pptx:shape:t7"/>
           <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
         <p:spPr>
           <a:xfrm>
-            <a:off x="2286000" y="5143500"/>
+            <a:off x="6096000" y="5143500"/>
             <a:ext cx="1524000" cy="381000"/>
           </a:xfrm>
           <a:prstGeom prst="rect">
@@ -2393,25 +2467,28 @@
       </p:sp>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="48" name="drawio2pptx:shape-text:t5"/>
+          <p:cNvPr id="49" name="drawio2pptx:shape-text:t7"/>
           <p:cNvSpPr txBox="1"/>
           <p:nvPr/>
         </p:nvSpPr>
         <p:spPr>
           <a:xfrm>
-            <a:off x="2974962" y="5260657"/>
-            <a:ext cx="146075" cy="146685"/>
+            <a:off x="6765893" y="5255895"/>
+            <a:ext cx="184213" cy="156210"/>
           </a:xfrm>
           <a:prstGeom prst="rect">
             <a:avLst/>
           </a:prstGeom>
           <a:noFill/>
-          <a:ln>
-            <a:noFill/>
+          <a:ln w="19050">
+            <a:solidFill>
+              <a:srgbClr val="FF0000"/>
+            </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
         </p:spPr>
         <p:txBody>
-          <a:bodyPr wrap="none" tIns="0" lIns="0" bIns="9525" rIns="0" anchor="t"/>
+          <a:bodyPr wrap="none" tIns="9525" lIns="9525" bIns="9525" rIns="9525" anchor="t"/>
           <a:lstStyle/>
           <a:p>
             <a:pPr algn="ctr">
@@ -2432,45 +2509,119 @@
                 </a:solidFill>
                 <a:latin typeface="Helvetica"/>
               </a:rPr>
-              <a:t>x </a:t>
-            </a:r>
-            <a:r>
-              <a:rPr sz="900" b="0" i="1" u="none">
-                <a:solidFill>
-                  <a:srgbClr val="000000"/>
-                </a:solidFill>
-                <a:latin typeface="Helvetica"/>
-              </a:rPr>
-              <a:t>y</a:t>
+              <a:t>red</a:t>
             </a:r>
           </a:p>
         </p:txBody>
       </p:sp>
+    </p:grpSp>
+    <p:grpSp>
+      <p:nvGrpSpPr>
+        <p:cNvPr id="53" name="drawio2pptx:label-group:t8"/>
+        <p:cNvGrpSpPr/>
+        <p:nvPr/>
+      </p:nvGrpSpPr>
+      <p:grpSpPr>
+        <a:xfrm>
+          <a:off x="381000" y="5905500"/>
+          <a:ext cx="1524000" cy="381000"/>
+          <a:chOff x="381000" y="5905500"/>
+          <a:chExt cx="1524000" cy="381000"/>
+        </a:xfrm>
+      </p:grpSpPr>
       <p:sp>
         <p:nvSpPr>
-          <p:cNvPr id="49" name="drawio2pptx:shape-text:t5:1"/>
-          <p:cNvSpPr txBox="1"/>
+          <p:cNvPr id="51" name="drawio2pptx:shape:t8"/>
+          <p:cNvSpPr/>
           <p:nvPr/>
         </p:nvSpPr>
         <p:spPr>
           <a:xfrm>
-            <a:off x="2974962" y="5397817"/>
-            <a:ext cx="146075" cy="9525"/>
+            <a:off x="381000" y="5905500"/>
+            <a:ext cx="1524000" cy="381000"/>
           </a:xfrm>
           <a:prstGeom prst="rect">
             <a:avLst/>
           </a:prstGeom>
           <a:solidFill>
-            <a:srgbClr val="000000"/>
+            <a:srgbClr val="FFFFFF"/>
           </a:solidFill>
-          <a:ln>
-            <a:noFill/>
+          <a:ln w="9525">
+            <a:solidFill>
+              <a:srgbClr val="000000"/>
+            </a:solidFill>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:lnRef>
+          <a:fillRef idx="3">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="2">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="52" name="drawio2pptx:shape-text:t8"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="1025461" y="6017895"/>
+            <a:ext cx="235077" cy="156210"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+          <a:ln w="19050">
+            <a:solidFill>
+              <a:srgbClr val="0000FF"/>
+            </a:solidFill>
+            <a:miter lim="800000"/>
           </a:ln>
         </p:spPr>
         <p:txBody>
-          <a:bodyPr wrap="square" tIns="0" lIns="0" bIns="0" rIns="0" anchor="ctr"/>
+          <a:bodyPr wrap="none" tIns="9525" lIns="9525" bIns="9525" rIns="9525" anchor="t"/>
           <a:lstStyle/>
-          <a:p/>
+          <a:p>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="100000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t>blue</a:t>
+            </a:r>
+          </a:p>
         </p:txBody>
       </p:sp>
     </p:grpSp>
