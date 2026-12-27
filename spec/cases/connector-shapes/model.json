@@ -1045,6 +1045,26 @@
             "word_wrap": false,
             "background": "FFFFFF"
           }
+        },
+        {
+          "type": "connector",
+          "id": "bezier-only",
+          "points": [[700.0, 900.0], [700.0, 840.0], [830.0, 840.0], [830.0, 900.0]],
+          "curved": true,
+          "bezier": true,
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "bezier-only-corner",
+          "points": [[700.0, 980.0], [765.0, 920.0], [830.0, 980.0]],
+          "curved": true,
+          "bezier": true,
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
         }
       ]
     }

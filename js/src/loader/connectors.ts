@@ -252,10 +252,11 @@ export function readConnector(
 
   const edgeStyle = (values.edgeStyle ?? "").toLowerCase();
   const orthogonal = edgeStyle.includes("orthogonal") || edgeStyle.includes("elbow");
+  const bezier = values.bezier === "1";
   const connector = create(ConnectorElement, {
     id: cell.getAttribute("id"), link: cell.getAttribute("link"), points,
-    curved: values.curved === "1" || (!orthogonal && edgeStyle.includes("curved")),
-    bezier: values.bezier === "1" && values.curved === "1",
+    curved: bezier || values.curved === "1" || (!orthogonal && edgeStyle.includes("curved")),
+    bezier,
     corner_radius: (values.rounded ?? "1") === "1" ? style.number("arcSize", 20) / 2 : 0,
     source_id: sourceId, target_id: targetId,
     start_arrow: readArrow(values, "start", style.stroke, "none"),

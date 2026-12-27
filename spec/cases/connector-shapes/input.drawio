@@ -205,6 +205,12 @@
         <mxCell id="no-length" value="label" style="html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.75;exitY=0;entryX=0.75;entryY=0;" source="no-length-box" target="no-length-box" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry"></mxGeometry>
         </mxCell>
+        <mxCell id="bezier-only" value="" style="html=1;bezier=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="700" y="900" as="sourcePoint"/><mxPoint x="830" y="900" as="targetPoint"/><Array as="points"><mxPoint x="700" y="840"/><mxPoint x="830" y="840"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="bezier-only-corner" value="" style="html=1;bezier=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="700" y="980" as="sourcePoint"/><mxPoint x="830" y="980" as="targetPoint"/><Array as="points"><mxPoint x="765" y="920"/></Array></mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
