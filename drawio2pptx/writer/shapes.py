@@ -160,7 +160,7 @@ class ShapeWriter:
         if _has_two_fills(shape):
             set_partly_filled_box(properties, shape, is_header=not shape.header.body_fill)
         else:
-            add_shape_fill(properties, style)
+            add_shape_fill(properties, style, size=(shape.w, shape.h), preset=shape.preset)
         set_line(result, style)
         sketch_line(result, style)
         set_shadow(result, style.shadow)

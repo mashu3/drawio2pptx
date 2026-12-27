@@ -76,7 +76,7 @@ def set_partly_filled_box(
     properties.remove(properties.find(a("prstGeom")))
     _add_geometry(properties, paths, w, h)
     if is_header:
-        add_shape_fill(properties, shape.style)
+        add_shape_fill(properties, shape.style, size=(w, size) if header.horizontal else (size, h))
     else:
         add_fill(properties, header.body_fill, shape.style.fill_opacity)
 
@@ -99,7 +99,7 @@ def add_vector_part(shapes, part: VectorPart, style: Style, x: float, y: float, 
     if part.gradient and color:
         add_part_gradient(properties, color, part.gradient, part.fill_alpha * style.fill_opacity)
     elif part.fill == SHAPE_FILL:
-        add_shape_fill(properties, style, part.fill_alpha)
+        add_shape_fill(properties, style, part.fill_alpha, (w, h))
     elif part.fill == GLASS_FILL:
         add_glass_fill(properties, style.fill_opacity)
     else:

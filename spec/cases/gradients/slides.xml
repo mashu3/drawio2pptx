@@ -627,16 +627,16 @@
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
             </a:gs>
-            <a:gs pos="25000">
+            <a:gs pos="15811">
               <a:srgbClr val="BF0040"/>
             </a:gs>
-            <a:gs pos="50000">
+            <a:gs pos="31623">
               <a:srgbClr val="800080"/>
             </a:gs>
-            <a:gs pos="75000">
+            <a:gs pos="47434">
               <a:srgbClr val="4000BF"/>
             </a:gs>
-            <a:gs pos="100000">
+            <a:gs pos="63246">
               <a:srgbClr val="0000FF"/>
             </a:gs>
           </a:gsLst>
@@ -738,16 +738,16 @@
             <a:gs pos="0">
               <a:srgbClr val="FF0000"/>
             </a:gs>
-            <a:gs pos="25000">
+            <a:gs pos="16605">
               <a:srgbClr val="BF0040"/>
             </a:gs>
-            <a:gs pos="50000">
+            <a:gs pos="33211">
               <a:srgbClr val="800080"/>
             </a:gs>
-            <a:gs pos="75000">
+            <a:gs pos="49816">
               <a:srgbClr val="4000BF"/>
             </a:gs>
-            <a:gs pos="100000">
+            <a:gs pos="66421">
               <a:srgbClr val="0000FF"/>
             </a:gs>
           </a:gsLst>
@@ -816,7 +816,7 @@
               <a:srgbClr val="0000FF"/>
             </a:gs>
           </a:gsLst>
-          <a:path path="circle">
+          <a:path path="shape">
             <a:fillToRect l="50000" t="50000" r="50000" b="50000"/>
           </a:path>
         </a:gradFill>
@@ -1332,5 +1332,137 @@
         </a:fontRef>
       </p:style>
     </p:cxnSp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="20" name="drawio2pptx:shape:tall"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="1905000" y="4953000"/>
+          <a:ext cx="381000" cy="762000"/>
+        </a:xfrm>
+        <a:prstGeom prst="ellipse">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:gradFill rotWithShape="1">
+          <a:gsLst>
+            <a:gs pos="0">
+              <a:srgbClr val="FF0000"/>
+            </a:gs>
+            <a:gs pos="25000">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="50000">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="75000">
+              <a:srgbClr val="4000BF"/>
+            </a:gs>
+            <a:gs pos="100000">
+              <a:srgbClr val="0000FF"/>
+            </a:gs>
+          </a:gsLst>
+          <a:path path="shape">
+            <a:fillToRect l="50000" t="50000" r="50000" b="50000"/>
+          </a:path>
+        </a:gradFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="21" name="drawio2pptx:shape:square"/>
+        <p:cNvSpPr/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="2667000" y="4953000"/>
+          <a:ext cx="762000" cy="762000"/>
+        </a:xfrm>
+        <a:prstGeom prst="roundRect">
+          <a:avLst>
+            <a:gd name="adj" fmla="val 15000"/>
+          </a:avLst>
+        </a:prstGeom>
+        <a:gradFill rotWithShape="1">
+          <a:gsLst>
+            <a:gs pos="0">
+              <a:srgbClr val="FF0000"/>
+            </a:gs>
+            <a:gs pos="17678">
+              <a:srgbClr val="BF0040"/>
+            </a:gs>
+            <a:gs pos="35355">
+              <a:srgbClr val="800080"/>
+            </a:gs>
+            <a:gs pos="53033">
+              <a:srgbClr val="4000BF"/>
+            </a:gs>
+            <a:gs pos="70711">
+              <a:srgbClr val="0000FF"/>
+            </a:gs>
+          </a:gsLst>
+          <a:path path="circle">
+            <a:fillToRect l="50000" t="50000" r="50000" b="50000"/>
+          </a:path>
+        </a:gradFill>
+        <a:ln w="9525">
+          <a:solidFill>
+            <a:srgbClr val="000000"/>
+          </a:solidFill>
+        </a:ln>
+        <a:effectLst/>
+      </p:spPr>
+      <p:style>
+        <a:lnRef idx="1">
+          <a:schemeClr val="accent1"/>
+        </a:lnRef>
+        <a:fillRef idx="3">
+          <a:schemeClr val="accent1"/>
+        </a:fillRef>
+        <a:effectRef idx="2">
+          <a:schemeClr val="accent1"/>
+        </a:effectRef>
+        <a:fontRef idx="minor">
+          <a:schemeClr val="lt1"/>
+        </a:fontRef>
+      </p:style>
+      <p:txBody>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr"/>
+        </a:p>
+      </p:txBody>
+    </p:sp>
   </slide>
 </slides>

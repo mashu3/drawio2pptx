@@ -76,15 +76,15 @@ export function partlyFilledBox(
       : []),
   ], true);
   return [
-    geometry, isHeader ? shapeFillNode(style) : fillNode(header!.body_fill, style.fill_opacity),
+    geometry, isHeader ? shapeFillNode(style, 1, horizontal ? [w, size] : [size, h]) : fillNode(header!.body_fill, style.fill_opacity),
   ];
 }
 
-function partFillNode(part: VectorPart, style: Style): XmlNode {
+function partFillNode(part: VectorPart, style: Style, size: [number, number]): XmlNode {
   const color = resolveColor(part.fill, style);
   const opacity = part.fill_alpha * style.fill_opacity;
   if (part.gradient && color) return partGradientNode(color, part.gradient, opacity);
-  if (part.fill === SHAPE_FILL) return shapeFillNode(style, part.fill_alpha);
+  if (part.fill === SHAPE_FILL) return shapeFillNode(style, part.fill_alpha, size);
   if (part.fill === GLASS_FILL) return glassFillNode(style.fill_opacity);
   return fillNode(color, opacity);
 }
@@ -94,7 +94,7 @@ export function writeVectorPart(part: VectorPart, style: Style, w: number, h: nu
   const { cap, nodes } = lineDetails(style, part.stroke_width, part.dashed ? "dash" : null);
   return [
     geometryNode(part.commands.map(commandNode), w, h, true),
-    partFillNode(part, style),
+    partFillNode(part, style, [w, h]),
     el(
       "a:ln", { w: pxToEmu(part.stroke_width), cap },
       fillNode(resolveColor(part.stroke, style), part.stroke_alpha * style.stroke_opacity),

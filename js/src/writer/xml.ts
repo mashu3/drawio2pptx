@@ -123,20 +123,27 @@ export function partGradientNode(color: string, gradient: Gradient, opacity: num
   );
 }
 
-function gradientNode(style: Style, opacity: number): XmlNode {
+function gradientNode(style: Style, opacity: number, [w, h]: [number, number], isEllipse: boolean): XmlNode {
   const direction = (style.gradient_direction ?? "").toLowerCase();
+  // In draw.io, the last color starts at an ellipse that touches the sides. PowerPoint only has circles, up to
+  // the corners. This one has the same area as the ellipse
+  const end = direction === "radial" && !isEllipse ? Math.sqrt(w * h) / Math.hypot(w, h) : 1;
   return el(
-    "a:gradFill", { rotWithShape: 1 }, stopsNode([0, style.fill!, opacity], [1, style.gradient_color!, opacity]),
+    "a:gradFill", { rotWithShape: 1 }, stopsNode([0, style.fill!, opacity], [end, style.gradient_color!, opacity]),
     direction === "radial"
-      ? el("a:path", { path: "circle" }, el("a:fillToRect", { l: 50000, t: 50000, r: 50000, b: 50000 }))
+      ? el("a:path", { path: isEllipse ? "shape" : "circle" }, el("a:fillToRect", { l: 50000, t: 50000, r: 50000, b: 50000 }))
       : el("a:lin", { ang: (lookup(GRADIENT_ANGLES, direction) ?? 90) * 60000, scaled: 0 }),
   );
 }
 
-/** The fill of a shape: a plain color, a gradient or a hatching. */
-export function shapeFillNode(style: Style, opacity = 1): XmlNode {
+/**
+ * The fill of a shape: a plain color, a gradient or a hatching.
+ *
+ * Radial gradients depend on the size of the shape, and on which of PowerPoint's own shapes it is.
+ */
+export function shapeFillNode(style: Style, opacity = 1, size: [number, number] = [1, 1], preset = ""): XmlNode {
   opacity *= style.fill_opacity;
-  if (style.fill && style.gradient_color) return gradientNode(style, opacity);
+  if (style.fill && style.gradient_color) return gradientNode(style, opacity, size, preset === "ellipse");
   if (!style.fill || !style.fill_pattern) return fillNode(style.fill, opacity);
   return el(
     "a:pattFill", { prst: lookup(FILL_PATTERNS, style.fill_pattern) ?? "wdUpDiag" },

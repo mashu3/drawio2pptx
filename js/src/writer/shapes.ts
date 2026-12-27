@@ -182,7 +182,7 @@ function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNod
     isNumbered ? `adj${index + 1}` : "adj", Math.trunc(value * 100000),
   ]));
   if (preset === "hexagon") guides.vf = 115470; // The height, which python-pptx also writes
-  let look = [presetNode(preset, guides), shapeFillNode(style)];
+  let look = [presetNode(preset, guides), shapeFillNode(style, 1, [shape.w, shape.h], preset)];
   if (hasTwoFills(shape)) {
     const bodyFill = header!.body_fill;
     if (style.fill && bodyFill) {

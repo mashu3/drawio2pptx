@@ -42,7 +42,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | `dashed`, `dashPattern`, `fixDash` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [line-and-fill-styles](spec/cases/line-and-fill-styles), [connector-styles](spec/cases/connector-styles) |
 | `opacity`, `fillOpacity`, `strokeOpacity` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles) |
 | `textOpacity` | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-format](spec/cases/text-format) |
-| `gradientColor`, `gradientDirection` | ✅ | ✅ | Including radial gradients | [gradients](spec/cases/gradients) |
+| `gradientColor`, `gradientDirection` | ✅ | ✅ | Radial gradients of ellipses are the same. In other shapes they are circles, a **Limit of PowerPoint**, instead of ellipses | [gradients](spec/cases/gradients) |
 | `shadow` | ✅ | ✅ | On cells and on the page. If a shape has several parts, only the first one has a shadow | [shadow](spec/cases/shadow), [connector-styles](spec/cases/connector-styles) |
 | Color, offset, blur and opacity of shadows (`shadowColor`, …) | ✅ | ✅ |  | [shadow](spec/cases/shadow) |
 | `glass` | ✅ | ✅ | Of rectangles, ellipses and swimlanes. Other shapes stay matte | [glass-and-patterns](spec/cases/glass-and-patterns) |

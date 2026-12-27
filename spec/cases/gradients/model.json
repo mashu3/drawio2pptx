@@ -188,6 +188,27 @@
           "h": 60.0,
           "style": {"fill": "FF0000", "gradient_color": "0000FF", "gradient_direction": "east", "stroke": "000000"},
           "header": {"size": 30.0, "horizontal": false, "body_fill": "FFFFCC"}
+        },
+        {
+          "type": "shape",
+          "id": "tall",
+          "x": 200.0,
+          "y": 520.0,
+          "w": 40.0,
+          "h": 80.0,
+          "preset": "ellipse",
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "gradient_direction": "radial", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "square",
+          "x": 280.0,
+          "y": 520.0,
+          "w": 80.0,
+          "h": 80.0,
+          "preset": "roundRect",
+          "adjustments": [0.15],
+          "style": {"fill": "FF0000", "gradient_color": "0000FF", "gradient_direction": "radial", "stroke": "000000"}
         }
       ]
     }

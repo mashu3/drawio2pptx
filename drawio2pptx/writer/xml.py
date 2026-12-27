@@ -46,11 +46,17 @@ def add_fill(parent: ET._Element, color: Optional[str], opacity: float = 1.0) ->
         add_color(ET.SubElement(parent, a("solidFill")), color, opacity)
 
 
-def add_shape_fill(parent: ET._Element, style: Style, opacity: float = 1.0) -> None:
-    """Add the fill of a shape: a plain color, a gradient or a hatching."""
+def add_shape_fill(
+    parent: ET._Element, style: Style, opacity: float = 1.0, size: Tuple[float, float] = (1.0, 1.0), preset: str = "",
+) -> None:
+    """
+    Add the fill of a shape: a plain color, a gradient or a hatching.
+
+    Radial gradients depend on the size of the shape, and on which of PowerPoint's own shapes it is.
+    """
     opacity *= style.fill_opacity
     if style.fill and style.gradient_color:
-        _add_gradient(parent, style, opacity)
+        _add_gradient(parent, style, opacity, size, preset == "ellipse")
     elif style.fill and style.fill_pattern:
         pattern = ET.SubElement(parent, a("pattFill"), prst=FILL_PATTERNS.get(style.fill_pattern, "wdUpDiag"))
         add_color(ET.SubElement(pattern, a("fgClr")), style.fill, opacity)
@@ -112,12 +118,19 @@ def add_part_gradient(parent: ET._Element, color: str, gradient: Gradient, opaci
     ET.SubElement(element, a("lin"), ang=angle, scaled="0")
 
 
-def _add_gradient(parent: ET._Element, style: Style, opacity: float) -> None:
+def _add_gradient(
+    parent: ET._Element, style: Style, opacity: float, size: Tuple[float, float], is_ellipse: bool,
+) -> None:
     gradient = ET.SubElement(parent, a("gradFill"), rotWithShape="1")
-    _add_stops(gradient, (0.0, style.fill, opacity), (1.0, style.gradient_color, opacity))
     direction = (style.gradient_direction or "").lower()
+    end = 1.0
+    if direction == "radial" and not is_ellipse:
+        # In draw.io, the last color starts at an ellipse that touches the sides. PowerPoint only has circles, up to
+        # the corners. This one has the same area as the ellipse
+        end = math.sqrt(size[0] * size[1]) / math.hypot(*size)
+    _add_stops(gradient, (0.0, style.fill, opacity), (end, style.gradient_color, opacity))
     if direction == "radial":
-        path = ET.SubElement(gradient, a("path"), path="circle")
+        path = ET.SubElement(gradient, a("path"), path="shape" if is_ellipse else "circle")
         ET.SubElement(path, a("fillToRect"), l="50000", t="50000", r="50000", b="50000")
     else:
         ET.SubElement(gradient, a("lin"), ang=str(_GRADIENT_ANGLES.get(direction, 90) * 60000), scaled="0")
