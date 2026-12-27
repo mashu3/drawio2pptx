@@ -4,13 +4,40 @@ What the converter keeps of a draw.io diagram.
 
 - ✅ supported
 - 🔶 partly supported, or with a difference that the notes describe
-- ❌ not supported, and not necessarily planned
+- ❌ not supported yet, although it would be possible
+- 🚫 not possible
 
-**Limit of PowerPoint** and **Limit of browsers** mark differences that they cause, and that drawio2pptx cannot avoid. **On purpose** marks differences that are better for a slide than doing the same as draw.io.
+The notes give the reason for a difference:
+
+- **Limit of PowerPoint** or **Limit of browsers**: they cause it, and drawio2pptx cannot avoid it
+- **On purpose**: it is better for a slide than doing the same as draw.io
 
 The tests link to diagrams that both versions have to convert in the same way. You can open their `input.drawio` in draw.io. [spec/README.md](spec/README.md) describes them.
 
-The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Settings that only matter for editing, such as `movable`, `resizable` or `portConstraint`, have no effect on a slide and are not listed.
+The list follows the code of draw.io 32.8.2: its style settings, shapes, shape libraries, edge styles, perimeters and arrowheads. Settings that only one shape has, such as `tabWidth` of folders, belong to the row of that shape.
+
+## What is different
+
+The most important differences. The tables below have the details.
+
+**Not possible**
+
+- In PowerPoint: animated lines, named layers, text that is cut off at the edge of its shape, images within text, tables in groups, connectors that are attached to other connectors, slides of different sizes in one file, and where dashes start
+- In PowerPoint, for connectors that follow a shape when you move it: round corners, line jumps, block arrows, and most arrowheads. They look right, but as shapes that stay where they are
+- In browsers: local image files, and images from sites that do not allow it
+
+**On purpose**
+
+- Connectors that are attached to a shape keep sharp corners and the curves of PowerPoint, so that they follow the shape
+- Labels of images are below them, and vertical text stays inside its shape, so that you can read them
+- Images that cannot be loaded and formulas with errors do not leave a picture or message of an error on the slide
+
+**Not supported yet**
+
+- Tables: colors that alternate between rows or columns
+- Images: cropping
+- Text: along a curve, and lines that follow the outline of their shape
+- Rarely used settings, which are in the tables below
 
 ## Files and pages
 
@@ -44,22 +71,25 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | `textOpacity` | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-format](spec/cases/text-format) |
 | `gradientColor`, `gradientDirection` | 🔶 | 🔶 | **Limit of PowerPoint**: radial gradients are circles in shapes other than ellipses, also if the shape is not a square | [gradients](spec/cases/gradients) |
 | `shadow` | ✅ | ✅ | On cells and on the page. If a shape has several parts, only the first one has a shadow | [shadow](spec/cases/shadow), [connector-styles](spec/cases/connector-styles) |
-| Color, offset, blur and opacity of shadows (`shadowColor`, …) | ✅ | ✅ |  | [shadow](spec/cases/shadow) |
+| `shadowColor`, `shadowOffsetX`, `shadowOffsetY`, `shadowBlur`, `shadowOpacity` | ✅ | ✅ |  | [shadow](spec/cases/shadow) |
 | `glass` | ✅ | ✅ | Of rectangles, ellipses and swimlanes. Other shapes stay matte | [glass-and-patterns](spec/cases/glass-and-patterns) |
 | Hand-drawn look and hatchings (`sketch`, `comic`, `fillStyle`) | 🔶 | 🔶 | **Limit of PowerPoint**: it has a fixed set of hatchings, so the closest one on white is used. Lines are sketched outlines of PowerPoint, which older versions show as straight lines. Curved connectors and less common shapes keep their exact lines. Arrowheads are hollow or hatched as in draw.io. **On purpose**: those of connectors that are attached to a shape stay filled, because PowerPoint has no others that follow a shape that is moved | [sketched-lines](spec/cases/sketched-lines), [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 | Double borders (`double`) | ✅ | ✅ |  | [unusual-settings](spec/cases/unusual-settings), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
 | Copies behind a shape (`multiple`) | ✅ | ✅ | Connectors end at the shape itself, not at its copies | [unusual-settings](spec/cases/unusual-settings) |
 | Numbers beside shapes and connectors (`enumerate`) | ✅ | ✅ | As text boxes | [unusual-settings](spec/cases/unusual-settings) |
-| Footers of boxes and swimlanes (`footerSize`), dots in ellipses (`centerRadius`) | ✅ | ✅ | Swimlanes with a footer have sharp corners | [unusual-settings](spec/cases/unusual-settings) |
+| Footers of boxes and swimlanes (`footerSize`, `footerColor`), dots in ellipses (`centerRadius`, `centerColor`) | ✅ | ✅ | Swimlanes with a footer have sharp corners | [unusual-settings](spec/cases/unusual-settings) |
 | `linecap`, `linejoin` | ✅ | ✅ |  | [line-and-fill-styles](spec/cases/line-and-fill-styles) |
+| `miterlimit` | ❌ | ❌ | Pointed corners are never cut off |  |
+| Distance, angle and width of the lines of hatchings (`hachureGap`, `hachureAngle`, `fillWeight`, …) | 🚫 | 🚫 | **Limit of PowerPoint**: it has a fixed set of hatchings |  |
+| `opacityGroup` | ❌ | ❌ | Where the line of a half transparent shape covers its fill, both are visible |  |
 
-## Position
+## Position and names of styles
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
 | `rotation`, `flipH`, `flipV` | ✅ | ✅ |  | [rotation-and-flip](spec/cases/rotation-and-flip) |
 | Names of styles (`text`, `icon`, `arrow`, `fancy`, `blue`, `plain-blue`, …) | ✅ | ✅ | Those that draw.io has by default, at any place in the style | [style-names](spec/cases/style-names) |
-| `direction` | ✅ | ✅ | Shapes that point elsewhere are freeforms | [rotation-and-flip](spec/cases/rotation-and-flip), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions), [shapes-arrows](spec/cases/shapes-arrows) |
+| `direction`, `anchorPointDirection` | ✅ | ✅ | Shapes that point elsewhere are freeforms | [rotation-and-flip](spec/cases/rotation-and-flip), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions), [shapes-arrows](spec/cases/shapes-arrows) |
 
 ## Shapes
 
@@ -71,24 +101,27 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Step, cylinder, cube, note, folder, actor | ✅ | ✅ | With their sizes (`size`, `fixedSize`, `tabWidth`, …) | [shapes-basic](spec/cases/shapes-basic), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
 | Flowchart: process, predefined process, decision, data, document, tape, stored data, internal storage, manual input, merge, off-page connector | ✅ | ✅ |  | [shapes-flowchart](spec/cases/shapes-flowchart) |
 | UML: actor, boundary, entity, control, lifeline, frame, package, start and end state | ✅ | ✅ |  | [shapes-uml](spec/cases/shapes-uml) |
-| Swimlanes, UML classes and lists | ✅ | ✅ | Including `swimlaneHead`, `swimlaneBody`, `separatorColor` and those without a header (`startSize=0`) | [swimlanes](spec/cases/swimlanes), [swimlane-styles](spec/cases/swimlane-styles) |
+| Swimlanes, UML classes and lists | ✅ | ✅ | Including `swimlaneHead`, `swimlaneBody`, `swimlaneLine`, `swimlaneFillColor`, `separatorColor` and those without a header (`startSize=0`) | [swimlanes](spec/cases/swimlanes), [swimlane-styles](spec/cases/swimlane-styles) |
+| `swimlaneCorners` | ❌ | ❌ | The corners of rounded swimlanes with a small header are smaller than in draw.io |  |
 | Tables | 🔶 | 🔶 | Tables of PowerPoint, with merged cells, lines and fills. What does not fit into a cell, such as icons or too much text, is a shape in front of it. Tables stay groups of shapes if they have connectors to single rows or round corners, or are lanes for other shapes. **Limit of PowerPoint**: tables cannot be in groups, so they do not move with their container or with the shapes in front. Each border between two cells is one line, so only the front one is left where draw.io draws lines on top of each other | [tables-of-powerpoint](spec/cases/tables-of-powerpoint), [tables-with-shapes](spec/cases/tables-with-shapes), [tables](spec/cases/tables) |
+| Alternating colors of tables (`evenRowColor`, `oddRowColor`, `evenColumnColor`, `oddColumnColor`) | ❌ | ❌ | Set the color of the cells instead |  |
 | Callout, card, cross, corner, tee, arrows, double ellipse, or, xor, delay, display, collate, sort, curly bracket, component, module, message, dimension, UML state, provided and required interface, … | ✅ | ✅ |  | [shapes-general](spec/cases/shapes-general), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions), [unsupported-shapes](spec/cases/unsupported-shapes) |
 | Mermaid person, use case actor and block arrow, zigzag, tie, control and entity of sequence diagrams | ✅ | ✅ | Shapes that are only for lines, such as `link`, draw nothing but their text, as in draw.io | [shapes-mermaid-and-lines](spec/cases/shapes-mermaid-and-lines) |
+| Indicators (`indicatorShape`, `indicatorImage`, `indicatorColor`, …) | ❌ | ❌ | The small shape inside the label is left out |  |
 | Freehand drawings, polygons and shapes with edited geometry (`shape=stencil(…)`) | ✅ | ✅ |  | [shapes-free-forms](spec/cases/shapes-free-forms), [glass-and-patterns](spec/cases/glass-and-patterns) |
 
 ## Shape libraries
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| Shapes stored as stencils | ✅ | ✅ | Drawn as freeforms that keep their colors, with their texts. The stencils are downloaded from draw.io once | [stencils](spec/cases/stencils) |
+| Shapes stored as stencils | ✅ | ✅ | Drawn as freeforms that keep their colors, with their texts and `aspect`. The stencils are downloaded from draw.io once | [stencils](spec/cases/stencils) |
 | AWS, Azure, Office, Cisco (old), Citrix, Dynamics 365, Active Directory, Alibaba Cloud, Allied Telesis, Cumulus, IBM Cloud, OpenStack, Veeam, VMware, Cloud & Enterprise, Signs, Sitemap, Fluid Power | ✅ | ✅ | Including AWS icons in a box and AWS groups | [stencils](spec/cases/stencils) |
 | Shapes that draw.io draws in code | ✅ | ✅ | Drawn as freeforms with their gradients and texts. The code is downloaded from draw.io once, like the stencils | [shapes-from-scripts](spec/cases/shapes-from-scripts) |
 | AWS 3D | ✅ | ✅ |  | [shapes-from-scripts](spec/cases/shapes-from-scripts), [stencils](spec/cases/stencils) |
 | Google Cloud, IBM, Network, Networks 2025, Cisco 19, SAP, Cloudflare, Atlassian, Salesforce, Web Icons, Cabinets, Flowchart | ✅ | ✅ | Including icons in a box | [stencils](spec/cases/stencils), [shapes-icons-in-boxes](spec/cases/shapes-icons-in-boxes), [shapes-flowchart](spec/cases/shapes-flowchart) |
 | Rack, Cisco Safe, Electrical, Floorplan, Material Design, iOS 6, iOS 7 | ✅ | ✅ |  | [shapes-from-scripts](spec/cases/shapes-from-scripts), [stencils](spec/cases/stencils) |
 | P&ID | ✅ | ✅ | Including the labels of instruments, which are tables in HTML | [shapes-from-scripts](spec/cases/shapes-from-scripts), [stencils](spec/cases/stencils), [text-tables-in-html](spec/cases/text-tables-in-html) |
-| Basic | ✅ | ✅ |  | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic), [shapes-basic-library](spec/cases/shapes-basic-library), [shapes-basic-rectangle](spec/cases/shapes-basic-rectangle), [shapes-free-forms](spec/cases/shapes-free-forms) |
+| Basic | ✅ | ✅ | Including `fillColor2`, without its gradient | [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic), [shapes-basic-library](spec/cases/shapes-basic-library), [shapes-basic-rectangle](spec/cases/shapes-basic-rectangle), [shapes-free-forms](spec/cases/shapes-free-forms) |
 | Arrows | ✅ | ✅ |  | [shapes-arrows](spec/cases/shapes-arrows), [shapes-arrows-library](spec/cases/shapes-arrows-library) |
 | Infographic | ✅ | ✅ |  | [shapes-infographic](spec/cases/shapes-infographic), [shapes-mxgraph-basic](spec/cases/shapes-mxgraph-basic) |
 | Entity Relation | ✅ | ✅ | Including older shapes that draw.io no longer offers | [shapes-from-scripts](spec/cases/shapes-from-scripts), [tables](spec/cases/tables), [swimlanes](spec/cases/swimlanes), [shapes-general](spec/cases/shapes-general), [shapes-other-libraries](spec/cases/shapes-other-libraries) |
@@ -121,9 +154,9 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Images in labels | 🔶 | 🔶 | **Limit of PowerPoint**: text cannot contain images, so they are placed on top of a space in the text. They are in a group with the shape, except in tables. If you edit the text, move them yourself. In lines with text, the position is estimated and can be off by a few pixels. Images from the web without a size are shown at 100 px. Images in vertical text (`textDirection`) are left out, with a warning | [images-in-labels](spec/cases/images-in-labels), [text-images-and-formulas](spec/cases/text-images-and-formulas) |
 | Formulas (LaTeX, AsciiMath) | 🔶 | 🔶 | As equations of PowerPoint. **Limit of PowerPoint**: they are in Cambria Math, as the font that draw.io uses is not installed on most computers, so that characters and widths differ a little. Those with other commands, such as `\cline`, are shown as their source, with a warning. **On purpose**: the error messages that draw.io shows for formulas it cannot read are left out. You get their source, or the equation if drawio2pptx can read it, as with `rcases`. `\raise` and `\lower` only move characters, not fractions or roots, and negative spaces have no effect right after fractions, integrals and the like | [formulas-latex](spec/cases/formulas-latex), [formulas-chemistry](spec/cases/formulas-chemistry), [formulas-more-commands](spec/cases/formulas-more-commands), [formulas-asciimath](spec/cases/formulas-asciimath), [formulas-in-labels](spec/cases/formulas-in-labels), [text-images-and-formulas](spec/cases/text-images-and-formulas) |
 | Placeholders (`%name%`, `%date%`, `%page%`) | ✅ | ✅ | Data of the shape and its containers, variables of the file, size, date and page number | [placeholders](spec/cases/placeholders), [shapes-c4](spec/cases/shapes-c4) |
-| `labelBorderColor`, `textShadow` | ✅ | ✅ | The box with the border has an estimated size | [text-effects](spec/cases/text-effects) |
+| `labelBorderColor`, `labelBorderWidth`, `textShadow` | ✅ | ✅ | The box with the border has an estimated size | [text-effects](spec/cases/text-effects) |
 | Hidden labels (`noLabel`) | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
-| `align`, `verticalAlign`, `spacing…` | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
+| `align`, `verticalAlign`, `spacing`, `spacingTop`, `spacingLeft`, `spacingBottom`, `spacingRight` | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
 | `whiteSpace=wrap` | ✅ | ✅ | Lines are as long as in draw.io in all shapes. **Limit of PowerPoint**: it draws fonts a little wider or narrower than browsers, so a word or character can move to the next line | [text-position](spec/cases/text-position), [text-area-of-shapes](spec/cases/text-area-of-shapes) |
 | `overflow` | 🔶 | 🔶 | **Limit of PowerPoint**: text cannot be cut off at the edge of its shape, so `hidden` makes text that does not fit smaller, down to 25 %, and wraps it if necessary. Tables in HTML keep their size | [text-position](spec/cases/text-position) |
 | Turned text (`horizontal=0`) | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
@@ -131,6 +164,9 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Labels beside a shape (`labelPosition`, `verticalLabelPosition`) | ✅ | ✅ | They turn with the shape | [text-beside-shape](spec/cases/text-beside-shape), [text-beside-turned-shapes](spec/cases/text-beside-turned-shapes) |
 | Space around the background of labels (`labelPadding`), labels along a connector (`labelAutoRotate`) | ✅ | ✅ |  | [unusual-settings](spec/cases/unusual-settings) |
 | Labels of flipped shapes | ✅ | ✅ | In a text box of their own, so that they stay readable | [text-position](spec/cases/text-position), [text-beside-shape](spec/cases/text-beside-shape) |
+| Text along a curve (`shape=curvedText`) | ❌ | ❌ | The text is straight |  |
+| Lines that follow the outline of their shape (`shapeInside`) | ❌ | ❌ | They are as long as the shape is wide, so a word can be on another line |  |
+| `labelWidth`, `blockSpacing`, `blockOverflow` | ❌ | ❌ | Lines of text wrap at the width of the shape |  |
 
 ## Images and links
 
@@ -141,8 +177,9 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | SVG images | ✅ | ✅ | Converted to PNG | [images](spec/cases/images) |
 | `imageAspect`, `opacity` and `rotation` of images | ✅ | ✅ |  | [images](spec/cases/images) |
 | `flipH`, `flipV`, `imageFlipH`, `imageFlipV`, `imageBorder` and `imageBackground` of images | ✅ | ✅ |  | [images](spec/cases/images), [unusual-settings](spec/cases/unusual-settings) |
-| Icons in boxes (`imageAlign`, `imageWidth`, …) | ✅ | ✅ |  | [images](spec/cases/images), [icons-in-rotated-boxes](spec/cases/icons-in-rotated-boxes) |
-| Local image files | 🔶 | ❌ | **Limit of browsers**: pages cannot read files by their path. Python only reads those in the folder given with `--image-dir`. All others are left out with a warning. Their path is never sent to a server | [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
+| Cropped images (`clipPath`) | ❌ | ❌ | The whole image is shown |  |
+| Icons in boxes (`imageAlign`, `imageVerticalAlign`, `imageWidth`, `imageHeight`) | ✅ | ✅ |  | [images](spec/cases/images), [icons-in-rotated-boxes](spec/cases/icons-in-rotated-boxes) |
+| Local image files | 🔶 | 🚫 | **Limit of browsers**: pages cannot read files by their path. Python only reads those in the folder given with `--image-dir`. All others are left out with a warning. Their path is never sent to a server | [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
 | Links to web pages and mail addresses | ✅ | ✅ | On shapes and connectors, and in labels | [objects-and-links](spec/cases/objects-and-links) |
 | Links to pages | ✅ | ✅ | On shapes and connectors. Links in labels and actions of draw.io are left out | [page-names-and-links](spec/cases/page-names-and-links), [objects-and-links](spec/cases/objects-and-links) |
 | Shapes with custom data (`object`, `UserObject`) | 🔶 | 🔶 | Drawn like other shapes. The tooltip becomes the alternative text, and the data is left out | [objects-and-links](spec/cases/objects-and-links), [page-names-and-links](spec/cases/page-names-and-links) |
@@ -151,7 +188,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
-| Straight, orthogonal, elbow and entity relation connectors | ✅ | ✅ | Native PowerPoint connectors if there is one with the same path, otherwise freeforms | [connector-routes](spec/cases/connector-routes) |
+| Straight, orthogonal, elbow and entity relation connectors (`edgeStyle`, `elbow`) | ✅ | ✅ | Native PowerPoint connectors if there is one with the same path, otherwise freeforms | [connector-routes](spec/cases/connector-routes) |
 | Segment, isometric, `sideToSide…`, `topToBottom…`, `loop…` and `sequenceEdgeStyle` connectors | ✅ | ✅ |  | [connector-more-routes](spec/cases/connector-more-routes), [connector-routes](spec/cases/connector-routes) |
 | Rounded corners (`rounded`, `arcSize`) | 🔶 | 🔶 | **Limit of PowerPoint**: its elbow connectors, which follow a shape that is moved, have sharp corners. **On purpose**: lines that are attached to a shape keep these sharp corners, because rounded ones would be freeforms, which stay behind when you move the shape. Lines that are not attached, and other freeforms, are rounded | [connector-shapes](spec/cases/connector-shapes), [connector-routes](spec/cases/connector-routes) |
 | Line jumps (`jumpStyle`, `jumpSize`, `noJump`, `jumpLayers`) | 🔶 | 🔶 | **Limit of PowerPoint**: connectors cannot have a path of their own, so lines with jumps are freeforms, which do not follow a shape that is moved. Curves have no jumps, also with `curveGeometry` | [connector-jumps](spec/cases/connector-jumps) |
@@ -159,16 +196,21 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Connectors from a shape to itself | ✅ | ✅ |  | [connector-loops](spec/cases/connector-loops) |
 | Connectors that end at another connector | ✅ | ✅ | They end at its middle. **Limit of PowerPoint**: connectors cannot be attached to other connectors, so they do not follow it | [connector-to-connector](spec/cases/connector-to-connector) |
 | Attached to shapes | ✅ | ✅ | Connectors follow when a shape is moved in PowerPoint | [connector-routes](spec/cases/connector-routes), [connector-ends](spec/cases/connector-ends) |
-| Fixed connection points (`exitX`, `entryX`, …) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends), [connector-routes](spec/cases/connector-routes) |
-| Ends on the outline of a shape (`perimeter…`) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends), [connector-outlines](spec/cases/connector-outlines) |
-| `noEdgeStyle`, `orthogonal`, `portConstraint` | ✅ | ✅ |  | [connector-outlines](spec/cases/connector-outlines) |
+| Fixed connection points (`exitX`, `exitY`, `exitDx`, `exitDy`, `exitPerimeter`, `entryX`, `entryY`, `entryDx`, `entryDy`, `entryPerimeter`) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends), [connector-routes](spec/cases/connector-routes) |
+| Ends on the outline of a shape (`perimeter`, `perimeterSpacing`, `sourcePerimeterSpacing`, `targetPerimeterSpacing`) | ✅ | ✅ |  | [connector-ends](spec/cases/connector-ends), [connector-outlines](spec/cases/connector-outlines) |
+| Rules for the route: `noEdgeStyle`, `orthogonal`, `orthogonalLoop`, `segment`, `jettySize`, `sourceJettySize`, `targetJettySize`, `portConstraint`, `sourcePortConstraint`, `targetPortConstraint` | ✅ | ✅ | Where shapes nearly touch each other, orthogonal connectors can take another way than in draw.io | [connector-outlines](spec/cases/connector-outlines), [connector-routes](spec/cases/connector-routes) |
+| `loopStyle`, `routingCenterX`, `routingCenterY`, `portConstraintRotation`, `sourcePort`, `targetPort`, `fixedPointSpacing`, `labelPerimeter`, `trimCurve` | ❌ | ❌ | Connectors take the way that they have without these settings |  |
 | Loose ends | ✅ | ✅ | Lines are left out if draw.io does not know where they end | [connector-ends](spec/cases/connector-ends) |
 | Color, width and dashes | ✅ | ✅ |  | [connector-styles](spec/cases/connector-styles), [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 | Double lines, block arrows, wires, pipes, tapered lines, wedges and lightning flashes (`shape=link`, `flexArrow`, `arrow`, `wire`, `pipe`, `filledEdge`, `taperedArrow`, `wedgeArrow…`, `comm_link_edge`) | ✅ | ✅ | **Limit of PowerPoint**: all of them but wires and pipes are freeforms, which do not follow a shape that is moved | [connector-shapes](spec/cases/connector-shapes), [connector-styles](spec/cases/connector-styles) |
-| `flowAnimation` | ❌ | ❌ | Lines do not move |  |
-| Arrowheads: classic, block, open, oval, diamond | ✅ | ✅ | **Limit of PowerPoint**: it has no hollow ones, and its diamonds are at another place. Those are drawn as shapes, which stay where they are when you move the line | [connector-arrows](spec/cases/connector-arrows), [connector-markers](spec/cases/connector-markers) |
+| Animated lines (`flowAnimation`, …) | 🚫 | 🚫 | **Limit of PowerPoint**: lines cannot move along their path |  |
+| Arrowheads (`startArrow`, `endArrow`, `startFill`, `endFill`): classic, block, open, oval, diamond | ✅ | ✅ | **Limit of PowerPoint**: it has no hollow ones, and its diamonds are at another place. Those are drawn as shapes, which stay where they are when you move the line | [connector-arrows](spec/cases/connector-arrows), [connector-markers](spec/cases/connector-markers) |
 | Arrowheads: entity relation (`ERone`, `ERmany`, …), cross, dash, async, circle, box, half circle, double block, Mermaid and SysML | ✅ | ✅ | **Limit of PowerPoint**: it has none of them, so they are drawn as shapes. They stay where they are when you move the line | [connector-markers](spec/cases/connector-markers) |
-| Colors of arrowheads (`startFillColor`, `endStrokeColor`, …) | ✅ | ✅ | **Limit of PowerPoint**: arrowheads have the color of the line. Those with a color of their own are drawn as shapes | [connector-marker-colors](spec/cases/connector-marker-colors) |
+| Colors of arrowheads (`startFillColor`, `startStrokeColor`, `endFillColor`, `endStrokeColor`) | ✅ | ✅ | **Limit of PowerPoint**: arrowheads have the color of the line. Those with a color of their own are drawn as shapes | [connector-marker-colors](spec/cases/connector-marker-colors) |
 | Size of arrowheads (`startSize`, `endSize`) | ✅ | ✅ | **Limit of PowerPoint**: it has three sizes, which grow with the line. The closest one is used, or a shape of the exact size if none is close | [connector-arrow-sizes](spec/cases/connector-arrow-sizes), [connector-arrows](spec/cases/connector-arrows), [connector-markers](spec/cases/connector-markers) |
 | Default arrow | ✅ | ✅ | Connectors end with a classic arrowhead if their style names none | [connector-default-arrow](spec/cases/connector-default-arrow) |
 | Labels | ✅ | ✅ | At the start, middle and end, with offsets and `rotation` | [connector-labels](spec/cases/connector-labels) |
+
+## Settings without an effect on slides
+
+These settings of draw.io only matter for editing, or draw.io has already applied them to the diagram: `allowArrows`, `autosize`, `autosizeGrid`, `backgroundOutline`, `bendable`, `childLayout`, `cloneable`, `collapsedPoints`, `collapsible`, `connectable`, `container`, `deletable`, `dropTarget`, `editable`, `fixedWidth`, `foldable`, `groupPadding`, `movable`, `outlineConnect`, `pointerEvents`, `recursiveResize`, `resizable`, `resizeHeight`, `resizeWidth`, `rotatable`, `snapToPoint`.

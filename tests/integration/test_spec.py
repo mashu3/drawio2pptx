@@ -79,9 +79,9 @@ def test_features_have_a_status_and_a_test():
     rows = read_features()
     assert rows and all(len(row) == 5 for row in rows)
     for feature, python, javascript, notes, tests in rows:
-        assert python in ("✅", "🔶", "❌") and javascript in ("✅", "🔶", "❌", "–"), feature
-        assert python == "❌" or tests, feature
-        assert python != "🔶" or notes, feature
+        assert {python, javascript} <= {"✅", "🔶", "❌", "🚫"}, feature
+        assert python in ("❌", "🚫") or tests, feature
+        assert {python, javascript} == {"✅"} or notes, feature
 
 
 def test_every_case_belongs_to_a_feature():
