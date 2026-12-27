@@ -74,7 +74,7 @@ async function drawAs(
   return blob && new Uint8Array(await blob.arrayBuffer());
 }
 
-/** Convert a WebP or AVIF image, which PowerPoint cannot show, to PNG. */
+/** Convert a WebP, AVIF or ICO image, which PowerPoint cannot show, to PNG. */
 async function webImageToPng(content: Uint8Array): Promise<Uint8Array | null> {
   const image = await createImageBitmap(new Blob([content as BlobPart]));
   return drawAs("image/png", image, image.width, image.height);
@@ -180,7 +180,7 @@ export function normalizeImagePath(path: string): string {
   return relative.startsWith("img/") && !path.startsWith("//") ? `https://app.diagrams.net/${relative}` : path;
 }
 
-/** Return the size of a WebP or AVIF image, or null if it is something else or broken. */
+/** Return the size of a WebP, AVIF or ICO image, or null if it is something else or broken. */
 function readWebImageSize(content: Uint8Array): Size | null {
   const start = String.fromCharCode(...content.subarray(0, 10000));
   const view = new DataView(content.buffer, content.byteOffset, content.byteLength);
@@ -200,6 +200,12 @@ function readWebImageSize(content: Uint8Array): Size | null {
     }
     const turn = start.indexOf("irot");
     if (turn >= 0 && start.charCodeAt(turn + 4) % 2) size.reverse();
+  } else if (start.startsWith("\0\0\x01\0")) {
+    // It has the same picture in several sizes. 0 stands for 256
+    for (let index = 0; index < view.getUint16(4, true) && 22 + 16 * index <= content.length; index++) {
+      const [width, height] = [content[6 + 16 * index] || 256, content[7 + 16 * index] || 256];
+      if (width * height > size[0] * size[1]) size = [width, height];
+    }
   }
   return size[0] && size[1] ? size : null;
 }

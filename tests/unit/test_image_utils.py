@@ -221,3 +221,13 @@ def test_photos_are_upright(kind, orientation, size, top_left):
     assert (width, height) == size and result.format == "JPEG"
     red, _, blue = result.getpixel((3, 3))
     assert (red > blue) == (top_left == "red")
+
+
+def test_icons_become_png():
+    """The largest picture of an ICO file"""
+    source = io.BytesIO()
+    Image.new("RGBA", (48, 48), "red").save(source, "ico", sizes=[(16, 16), (48, 48), (32, 32)])
+    data_uri = f"data:image/x-icon;base64,{base64.b64encode(source.getvalue()).decode()}"
+    assert get_data_uri_size(data_uri) == (48, 48)
+    content, *size = prepare_image_for_pptx(data_uri=data_uri)
+    assert content.startswith(b"\x89PNG") and size == [48, 48, False]

@@ -374,6 +374,67 @@
             "h": 60.0,
             "insets": [2.0, 0.0, 2.0, 0.0]
           }
+        },
+        {
+          "type": "shape",
+          "id": "ico",
+          "x": 40.0,
+          "y": 560.0,
+          "w": 90.0,
+          "h": 60.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "ICO", "font_family": "Helvetica"}]}],
+            "y": 60.0,
+            "w": 90.0,
+            "h": 60.0,
+            "inside": false,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "word_wrap": false
+          },
+          "picture": {
+            "source": "data:image/x-icon,AAABAAMAEBAAAAAAIABeAAAANgAAACAgAAAAACAAcAAAAJQAAAAwMAAAAAAgAKEAAAAEAQAAiVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAJUlEQVR4nGMsWOv+n4ECwESJ5lEDIICJgULANGoAw2gYMFAeBgDxLAKDDFRw4gAAAABJRU5ErkJggolQTkcNChoKAAAADUlIRFIAAAAgAAAAIAgGAAAAc3p69AAAADdJREFUeJzt0EERADAIA0GKOexgrBrLVAWfjYHL7OlbLxaXm3EHCBAgQIAAAQIECBAgQIAAgU8wjD0Co6kl6rkAAAAASUVORK5CYIKJUE5HDQoaCgAAAA1JSERSAAAAMAAAADAIBgAAAFcC+YcAAABoSURBVHic1c5RFQAQAMDAWTl1FJORED68XYIba89DmMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnL8Dry5KmALDJxY9HQAAAABJRU5ErkJggg==",
+            "w": 90.0,
+            "h": 60.0
+          }
+        },
+        {
+          "type": "shape",
+          "id": "ico-in-text",
+          "x": 180.0,
+          "y": 560.0,
+          "w": 120.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "a ", "font_family": "Helvetica"},
+                  {
+                    "text": " ",
+                    "font_family": "Arial",
+                    "font_size": 48.0,
+                    "letter_spacing": 34.656,
+                    "image": {
+                      "source": "data:image/x-icon;base64,AAABAAMAEBAAAAAAIABeAAAANgAAACAgAAAAACAAcAAAAJQAAAAwMAAAAAAgAKEAAAAEAQAAiVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAJUlEQVR4nGMsWOv+n4ECwESJ5lEDIICJgULANGoAw2gYMFAeBgDxLAKDDFRw4gAAAABJRU5ErkJggolQTkcNChoKAAAADUlIRFIAAAAgAAAAIAgGAAAAc3p69AAAADdJREFUeJzt0EERADAIA0GKOexgrBrLVAWfjYHL7OlbLxaXm3EHCBAgQIAAAQIECBAgQIAAgU8wjD0Co6kl6rkAAAAASUVORK5CYIKJUE5HDQoaCgAAAA1JSERSAAAAMAAAADAIBgAAAFcC+YcAAABoSURBVHic1c5RFQAQAMDAWTl1FJORED68XYIba89DmMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnL8Dry5KmALDJxY9HQAAAABJRU5ErkJggg==",
+                      "x": 36.0,
+                      "y": 1.2,
+                      "w": 48,
+                      "h": 48.0,
+                      "stretch": true,
+                      "rise": 48.0
+                    }
+                  },
+                  {"text": " b", "font_family": "Helvetica"}
+                ]
+              }
+            ],
+            "w": 120.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
         }
       ]
     }

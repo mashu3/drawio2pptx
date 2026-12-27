@@ -6,6 +6,7 @@ Loads images, draws SVG images as PNG with resvg, and caches the results.
 from typing import Optional, Tuple
 import base64
 import io
+import math
 import os
 import re
 import hashlib
@@ -152,7 +153,7 @@ def extract_data_uri_image(data_uri: str) -> Optional[bytes]:
 
 
 def _get_web_image_size(content: bytes) -> Optional[Tuple[float, float]]:
-    """Return the size of a WebP or AVIF image, or None if it is something else or broken."""
+    """Return the size of a WebP, AVIF or ICO image, or None if it is something else or broken."""
     def number(start: int, length: int, order: str = "little") -> int:
         return int.from_bytes(content[start:start + length], order)
 
@@ -172,6 +173,12 @@ def _get_web_image_size(content: bytes) -> Optional[Tuple[float, float]]:
         turn = content.find(b"irot", 0, 10000)
         if turn >= 0 and number(turn + 4, 1) % 2:
             size = size[::-1]
+    elif content[:4] == b"\0\0\1\0":
+        # It has the same picture in several sizes. 0 stands for 256
+        starts = range(6, min(6 + 16 * number(4, 2), len(content) - 15), 16)
+        size = max(
+            ((content[start] or 256, content[start + 1] or 256) for start in starts), key=math.prod, default=size,
+        )
     return size if all(size) else None
 
 
@@ -357,7 +364,7 @@ def _straighten_photo(content: bytes) -> bytes:
 
 
 def _web_image_to_png(content: bytes) -> Optional[bytes]:
-    """Convert a WebP or AVIF image, which PowerPoint cannot show, to PNG. Returns None if it is broken."""
+    """Convert a WebP, AVIF or ICO image, which PowerPoint cannot show, to PNG. Returns None if it is broken."""
     from PIL import Image, ImageOps
 
     try:
@@ -385,7 +392,7 @@ def prepare_image_for_pptx(
 
     Steps:
       1) Load bytes from data URI / URL / local file.
-      2) Convert SVG -> PNG with high-resolution settings, WebP and AVIF -> PNG, and turn photos.
+      2) Convert SVG -> PNG with high-resolution settings, WebP, AVIF and ICO -> PNG, and turn photos.
       3) Return final bytes and pixel dimensions.
     """
     config = config or default_config
