@@ -131,7 +131,7 @@ export class ShapeResolver {
     }
     const { participant, symbol = "general" } = style;
     if (name === "umllifeline" && participant && !isDrawn(participant.toLowerCase())) {
-      this.warn(participant, `The '${participant}' of a lifeline was drawn as a box`);
+      this.warn(participant, `The '${participant}' of a lifeline was left out`);
     }
     if (BPMN_SHAPES.includes(name) && !hasBpmnSymbol(symbol)) {
       this.warn(symbol, `Unknown BPMN symbol '${symbol}' was left out`);

@@ -133,7 +133,7 @@ class ShapeResolver:
             return compose(self.library.find, style, w, h), []
         participant = style.get("participant")
         if name == "umllifeline" and participant and not is_drawn(participant.lower()):
-            self._warn(shape_id, participant, f"The '{participant}' of a lifeline was drawn as a box")
+            self._warn(shape_id, participant, f"The '{participant}' of a lifeline was left out")
         symbol = style.get("symbol", "general")
         if name in BPMN_SHAPES and not has_bpmn_symbol(symbol):
             self._warn(shape_id, symbol, f"Unknown BPMN symbol '{symbol}' was left out")

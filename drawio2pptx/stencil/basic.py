@@ -163,8 +163,10 @@ class _Shape:
                     add(f"<include-shape name={quoteattr(name)} {size}{line}/>")
             elif command == "USE":
                 x, y, w, h = map(self.value, values[1:])
-                used = self.style.get(values[0], values[0]).lower()
-                add(_Shape(_find(used) or _find("box"), self.style, w, h).draw(dx + x, dy + y))
+                used = self.style.get(values[0])
+                definition = _find(used.lower()) if used else _find(values[0]) or _find("box")
+                if definition is not None:
+                    add(_Shape(definition, self.style, w, h).draw(dx + x, dy + y))
             elif command in ("P", "PL"):
                 points = []
                 while index < len(tokens) and tokens[index] not in _VALUES:

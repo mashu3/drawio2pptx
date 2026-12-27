@@ -203,8 +203,9 @@ class Shape {
         }
         case "USE": {
           const [x, y, w, h] = read(1);
-          const used = (this.style[texts[0]] ?? texts[0]).toLowerCase();
-          drawing += new Shape(find(used) ?? find("box")!, this.style, w, h).draw(dx + x, dy + y);
+          const used = this.style[texts[0]];
+          const definition = used ? find(used.toLowerCase()) : find(texts[0]) ?? find("box");
+          if (definition) drawing += new Shape(definition, this.style, w, h).draw(dx + x, dy + y);
           break;
         }
         case "P":
