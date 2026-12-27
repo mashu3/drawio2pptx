@@ -187,7 +187,7 @@ class _StencilPainter(Canvas):
         self.state.dashed = _number(element, "dashed") == 1
 
     def _do_alpha(self, element: ET._Element) -> None:
-        self.state.alpha = _number(element, "alpha", 1)
+        self.set_alpha(_number(element, "alpha", 1))
 
     def _do_fillalpha(self, element: ET._Element) -> None:
         self.state.fill_alpha = _number(element, "alpha", 1)

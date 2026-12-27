@@ -2563,11 +2563,15 @@
             </a:pathLst>
           </a:custGeom>
           <a:solidFill>
-            <a:srgbClr val="FFFFFF"/>
+            <a:srgbClr val="FFFFFF">
+              <a:alpha val="50000"/>
+            </a:srgbClr>
           </a:solidFill>
           <a:ln w="9525">
             <a:solidFill>
-              <a:srgbClr val="000000"/>
+              <a:srgbClr val="000000">
+                <a:alpha val="50000"/>
+              </a:srgbClr>
             </a:solidFill>
           </a:ln>
           <a:effectLst/>
@@ -2631,7 +2635,9 @@
             <a:r>
               <a:rPr sz="750" b="0" i="0" u="none">
                 <a:solidFill>
-                  <a:srgbClr val="000000"/>
+                  <a:srgbClr val="000000">
+                    <a:alpha val="50000"/>
+                  </a:srgbClr>
                 </a:solidFill>
                 <a:latin typeface="Helvetica"/>
               </a:rPr>
@@ -2677,7 +2683,9 @@
             <a:r>
               <a:rPr sz="750" b="0" i="0" u="none">
                 <a:solidFill>
-                  <a:srgbClr val="000000"/>
+                  <a:srgbClr val="000000">
+                    <a:alpha val="50000"/>
+                  </a:srgbClr>
                 </a:solidFill>
                 <a:latin typeface="Helvetica"/>
               </a:rPr>
@@ -2723,7 +2731,9 @@
             <a:r>
               <a:rPr sz="750" b="0" i="0" u="none">
                 <a:solidFill>
-                  <a:srgbClr val="000000"/>
+                  <a:srgbClr val="000000">
+                    <a:alpha val="50000"/>
+                  </a:srgbClr>
                 </a:solidFill>
                 <a:latin typeface="Helvetica"/>
               </a:rPr>
@@ -2769,7 +2779,9 @@
             <a:r>
               <a:rPr sz="750" b="0" i="0" u="none">
                 <a:solidFill>
-                  <a:srgbClr val="000000"/>
+                  <a:srgbClr val="000000">
+                    <a:alpha val="50000"/>
+                  </a:srgbClr>
                 </a:solidFill>
                 <a:latin typeface="Helvetica"/>
               </a:rPr>

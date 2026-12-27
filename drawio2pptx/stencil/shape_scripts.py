@@ -466,7 +466,7 @@ class ScriptCanvas(Object):
         self._canvas.state.dashed = is_true(value) and value != "0"
 
     def _js_setAlpha(self, value: Any = 1.0, *_: Any) -> None:
-        self._canvas.state.alpha = _limit(value)
+        self._canvas.set_alpha(_limit(value))
 
     def _js_setFillAlpha(self, value: Any = 1.0, *_: Any) -> None:
         self._canvas.state.fill_alpha = _limit(value)

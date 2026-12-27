@@ -159,6 +159,11 @@ class Canvas:
             SHAPE_FILL, SHAPE_STROKE, style_number(style, "strokeWidth", 1.0), style.get("dashed") == "1",
         )
         self.saved: List[PaintState] = []
+        self._opacity = min(max(style_number(style, "opacity", 100.0) / 100, 0.0), 1.0)
+
+    def set_alpha(self, alpha: float) -> None:
+        """Set the opacity. As in draw.io, it replaces the one of the shape, which parts are multiplied with later."""
+        self.state.alpha = alpha / self._opacity if self._opacity else 0.0
 
     def begin(self) -> None:
         self.commands = []
@@ -237,7 +242,7 @@ class Canvas:
                 TextParagraph([TextRun(line, **run)], align if align in ("left", "right") else "center")
                 for line in lines
             ],
-            w=w, h=h, inside=False, word_wrap=False, opacity=state.alpha,
+            w=w, h=h, inside=False, word_wrap=False, opacity=state.alpha * self._opacity,
         ), x + offset_x, y + offset_y, rotation)
 
     def _add_text(self, text: Label, cx: float, cy: float, rotation: float) -> None:

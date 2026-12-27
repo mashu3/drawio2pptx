@@ -136,7 +136,7 @@ class StencilPainter extends Canvas {
         state.strokeWidth = numberOf(element, "width", 1) * (element.getAttribute("fixed") === "1" ? 1 : this.scale);
         break;
       case "dashed": state.dashed = numberOf(element, "dashed") === 1; break;
-      case "alpha": state.alpha = numberOf(element, "alpha", 1); break;
+      case "alpha": this.setAlpha(numberOf(element, "alpha", 1)); break;
       case "fillalpha": state.fillAlpha = numberOf(element, "alpha", 1); break;
       case "strokealpha": state.strokeAlpha = numberOf(element, "alpha", 1); break;
       case "fontsize": state.fontSize = numberOf(element, "size", 11) * this.scale; break;

@@ -417,7 +417,7 @@ class ScriptCanvas extends ScriptObject {
         setState({ strokeWidth: Number.isFinite(width) ? width : 1 });
       },
       setDashed: (value) => setState({ dashed: isTrue(value) && value !== "0" }),
-      setAlpha: (value) => setState({ alpha: limit(value) }),
+      setAlpha: (value) => canvas.setAlpha(limit(value)),
       setFillAlpha: (value) => setState({ fillAlpha: limit(value) }),
       setStrokeAlpha: (value) => setState({ strokeAlpha: limit(value) }),
       setFontColor: (value) => setState({ fontColor: parseColor(toText(value)) }),

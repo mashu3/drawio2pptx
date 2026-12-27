@@ -134,10 +134,12 @@ export class Canvas {
   private isOpen = false;
   private readonly angle: number;
   private readonly center: Point;
+  private readonly opacity: number;
   private readonly saved: PaintState[] = [];
 
   constructor(readonly style: StyleValues, [x, y, w, h]: Bounds) {
     this.angle = lookup({ south: 90, west: 180, north: 270 }, style.direction ?? "") ?? 0;
+    this.opacity = Math.min(Math.max(styleNumber(style, "opacity", 100) / 100, 0), 1);
     this.center = [x + w / 2, y + h / 2];
     this.bounds = this.angle % 180 === 90 ? [x + (w - h) / 2, y + (h - w) / 2, h, w] : [x, y, w, h];
     this.state = {
@@ -145,6 +147,11 @@ export class Canvas {
       dashed: style.dashed === "1", alpha: 1, fillAlpha: 1, strokeAlpha: 1, gradient: null, fontColor: null,
       fontFamily: null, fontSize: 11, fontStyle: 0, dx: 0, dy: 0, direction: "",
     };
+  }
+
+  /** Set the opacity. As in draw.io, it replaces the one of the shape, which parts are multiplied with later. */
+  setAlpha(alpha: number): void {
+    this.state.alpha = this.opacity ? alpha / this.opacity : 0;
   }
 
   begin(): void {
@@ -231,7 +238,7 @@ export class Canvas {
         })],
         align: align === "left" || align === "right" ? align : "center",
       })),
-      w, h, inside: false, word_wrap: false, opacity: alpha,
+      w, h, inside: false, word_wrap: false, opacity: alpha * this.opacity,
     }), [x + offsetX, y + offsetY], rotation);
   }
 

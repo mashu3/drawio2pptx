@@ -484,7 +484,8 @@
               "h": 12.0,
               "inside": false,
               "word_wrap": false,
-              "rotation": 180.0
+              "rotation": 180.0,
+              "opacity": 0.5
             },
             {
               "paragraphs": [{"runs": [{"text": "Up", "font_family": "Helvetica", "font_size": 10.0}], "align": "left"}],
@@ -494,7 +495,8 @@
               "h": 12.0,
               "inside": false,
               "word_wrap": false,
-              "rotation": 90.0
+              "rotation": 90.0,
+              "opacity": 0.5
             },
             {
               "paragraphs": [{"runs": [{"text": "Level", "font_family": "Helvetica", "font_size": 10.0}]}],
@@ -504,7 +506,8 @@
               "h": 12.0,
               "inside": false,
               "word_wrap": false,
-              "rotation": 180.0
+              "rotation": 180.0,
+              "opacity": 0.5
             },
             {
               "paragraphs": [{"runs": [{"text": "Slant", "font_family": "Helvetica", "font_size": 10.0}]}],
@@ -514,10 +517,11 @@
               "h": 12.0,
               "inside": false,
               "word_wrap": false,
-              "rotation": 150.0
+              "rotation": 150.0,
+              "opacity": 0.5
             }
           ],
-          "style": {"fill": "FFFFFF", "stroke": "000000"}
+          "style": {"fill": "FFFFFF", "stroke": "000000", "fill_opacity": 0.5, "stroke_opacity": 0.5}
         },
         {
           "type": "shape",

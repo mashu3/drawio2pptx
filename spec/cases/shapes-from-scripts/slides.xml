@@ -673,13 +673,13 @@
           </a:custGeom>
           <a:solidFill>
             <a:srgbClr val="99CC00">
-              <a:alpha val="25000"/>
+              <a:alpha val="50000"/>
             </a:srgbClr>
           </a:solidFill>
           <a:ln w="19050">
             <a:solidFill>
               <a:srgbClr val="CC0000">
-                <a:alpha val="25000"/>
+                <a:alpha val="50000"/>
               </a:srgbClr>
             </a:solidFill>
             <a:prstDash val="dash"/>
