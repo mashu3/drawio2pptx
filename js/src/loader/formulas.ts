@@ -103,7 +103,8 @@ export function markFormulas(label: string, isHtml: boolean, logger: ConversionL
 /** Return the parts of a run, in which marked formulas have become real ones. */
 function splitRun(run: TextRun): TextRun[] {
   return run.text.split(MARKED).flatMap((part, index) => {
-    if (index % 2 === 0) return part ? [create(TextRun, { ...run, text: part })] : [];
+    // Empty lines and rules have no text
+    if (index % 2 === 0) return part || !run.text ? [create(TextRun, { ...run, text: part })] : [];
     const text = Array.from(part, (char) => String.fromCharCode(char.codePointAt(0)! - OFFSET)).join("");
     const runs: TextRun[] = [];
     for (let position = 0; position < text.length;) {

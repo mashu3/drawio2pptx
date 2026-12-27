@@ -109,7 +109,7 @@ def _split_run(run: TextRun, parse_color: ColorParser) -> List[TextRun]:
     runs = []
     for index, part in enumerate(_MARKED.split(run.text)):
         if index % 2 == 0:
-            if part:
+            if part or not run.text:  # Empty lines and rules have no text
                 runs.append(replace(run, text=part))
             continue
         text, position = _unmark(part), 0

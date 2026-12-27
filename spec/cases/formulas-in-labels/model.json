@@ -123,7 +123,7 @@
                 ],
                 "space_after_pt": 9.0
               },
-              {},
+              {"runs": [{"text": "", "font_family": "Helvetica"}]},
               {"runs": [{"text": "end", "font_family": "Helvetica"}]}
             ],
             "w": 150.0,
@@ -1197,6 +1197,99 @@
             "inside": false,
             "word_wrap": false,
             "background": "FFFF00"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "r1",
+          "x": 20.0,
+          "y": 760.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "$$x^2$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><msup><mi>x</mi><mn>2</mn></msup></math>"
+                  }
+                ],
+                "space_after_pt": 9.0
+              },
+              {
+                "runs": [{"text": "", "font_family": "Helvetica", "font_color": "808080"}],
+                "align": "left",
+                "rule": true
+              },
+              {"runs": [{"text": "below", "font_family": "Helvetica"}]}
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 58.67128, 2.0, 58.67128],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "r2",
+          "x": 180.0,
+          "y": 760.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {"runs": [{"text": "above", "font_family": "Helvetica"}]},
+              {
+                "runs": [{"text": "", "font_family": "Helvetica", "font_color": "808080"}],
+                "align": "left",
+                "rule": true
+              },
+              {
+                "runs": [
+                  {
+                    "text": "\\(a_1\\)",
+                    "font_family": "Helvetica",
+                    "formula": "<math><msub><mi>a</mi><mn>1</mn></msub></math>"
+                  },
+                  {"text": " in a line", "font_family": "Helvetica"}
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 45.586528, 2.0, 45.586528]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "r3",
+          "x": 340.0,
+          "y": 760.0,
+          "w": 150.0,
+          "h": 90.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {"runs": [{"text": "above", "font_family": "Helvetica"}]},
+              {"runs": [{"text": "", "font_family": "Helvetica"}], "space_after_pt": 9.0},
+              {
+                "runs": [
+                  {
+                    "text": "$$x$$",
+                    "font_family": "Helvetica",
+                    "formula": "<math display=\"block\"><mi>x</mi></math>"
+                  }
+                ]
+              }
+            ],
+            "w": 150.0,
+            "h": 90.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
           }
         }
       ]

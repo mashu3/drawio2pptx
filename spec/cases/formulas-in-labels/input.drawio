@@ -145,6 +145,15 @@
             <mxPoint x="780" y="700" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
+        <mxCell id="r1" value="$$x^2$$&lt;hr&gt;below" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="760" width="150" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="above&lt;hr&gt;\(a_1\) in a line" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="180" y="760" width="150" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="above&lt;br&gt;&lt;br&gt;$$x$$" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="340" y="760" width="150" height="90" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
