@@ -26,6 +26,9 @@
  "connector-jumps": [
   148
  ],
+ "connector-label-off-page": [
+  0
+ ],
  "connector-labels": [
   37
  ],
@@ -96,7 +99,7 @@
   0
  ],
  "images": [
-  488
+  832
  ],
  "images-cropped": [
   0
@@ -106,6 +109,15 @@
  ],
  "images-in-shapes": [
   0
+ ],
+ "images-photos": [
+  315
+ ],
+ "images-svg-encodings": [
+  25569
+ ],
+ "images-svg-without-size": [
+  20336
  ],
  "images-that-cannot-be-loaded": [
   26064
@@ -229,6 +241,9 @@
   0
  ],
  "stencils-kubernetes": [
+  0
+ ],
+ "stencils-turned": [
   0
  ],
  "style-names": [
