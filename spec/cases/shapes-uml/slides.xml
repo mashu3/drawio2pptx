@@ -98,29 +98,10 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr">
-              <a:lnSpc>
-                <a:spcPct val="100000"/>
-              </a:lnSpc>
-              <a:spcBef>
-                <a:spcPts val="0"/>
-              </a:spcBef>
-              <a:spcAft>
-                <a:spcPts val="0"/>
-              </a:spcAft>
-            </a:pPr>
-            <a:r>
-              <a:rPr sz="900" b="0" i="0" u="none">
-                <a:solidFill>
-                  <a:srgbClr val="000000"/>
-                </a:solidFill>
-                <a:latin typeface="Helvetica"/>
-              </a:rPr>
-              <a:t>Actor</a:t>
-            </a:r>
+            <a:pPr algn="ctr"/>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -206,10 +187,29 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr"/>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="100000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t>Actor</a:t>
+            </a:r>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -298,29 +298,10 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="190500" bIns="19050" rIns="0"/>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr">
-              <a:lnSpc>
-                <a:spcPct val="100000"/>
-              </a:lnSpc>
-              <a:spcBef>
-                <a:spcPts val="0"/>
-              </a:spcBef>
-              <a:spcAft>
-                <a:spcPts val="0"/>
-              </a:spcAft>
-            </a:pPr>
-            <a:r>
-              <a:rPr sz="900" b="0" i="0" u="none">
-                <a:solidFill>
-                  <a:srgbClr val="000000"/>
-                </a:solidFill>
-                <a:latin typeface="Helvetica"/>
-              </a:rPr>
-              <a:t>Boundary</a:t>
-            </a:r>
+            <a:pPr algn="ctr"/>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -408,10 +389,29 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="190500" bIns="19050" rIns="0"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr"/>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="100000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t>Boundary</a:t>
+            </a:r>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -514,29 +514,10 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr">
-              <a:lnSpc>
-                <a:spcPct val="100000"/>
-              </a:lnSpc>
-              <a:spcBef>
-                <a:spcPts val="0"/>
-              </a:spcBef>
-              <a:spcAft>
-                <a:spcPts val="0"/>
-              </a:spcAft>
-            </a:pPr>
-            <a:r>
-              <a:rPr sz="900" b="0" i="0" u="none">
-                <a:solidFill>
-                  <a:srgbClr val="000000"/>
-                </a:solidFill>
-                <a:latin typeface="Helvetica"/>
-              </a:rPr>
-              <a:t>Entity</a:t>
-            </a:r>
+            <a:pPr algn="ctr"/>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -604,10 +585,29 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="19050" rIns="0"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr"/>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="100000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t>Entity</a:t>
+            </a:r>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -690,29 +690,10 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="114300" lIns="0" bIns="19050" rIns="0"/>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr">
-              <a:lnSpc>
-                <a:spcPct val="100000"/>
-              </a:lnSpc>
-              <a:spcBef>
-                <a:spcPts val="0"/>
-              </a:spcBef>
-              <a:spcAft>
-                <a:spcPts val="0"/>
-              </a:spcAft>
-            </a:pPr>
-            <a:r>
-              <a:rPr sz="900" b="0" i="0" u="none">
-                <a:solidFill>
-                  <a:srgbClr val="000000"/>
-                </a:solidFill>
-                <a:latin typeface="Helvetica"/>
-              </a:rPr>
-              <a:t>Control</a:t>
-            </a:r>
+            <a:pPr algn="ctr"/>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -871,10 +852,29 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="114300" lIns="0" bIns="19050" rIns="0"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr"/>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="100000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t>Control</a:t>
+            </a:r>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -1255,29 +1255,10 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="495300" rIns="571500"/>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr">
-              <a:lnSpc>
-                <a:spcPct val="100000"/>
-              </a:lnSpc>
-              <a:spcBef>
-                <a:spcPts val="0"/>
-              </a:spcBef>
-              <a:spcAft>
-                <a:spcPts val="0"/>
-              </a:spcAft>
-            </a:pPr>
-            <a:r>
-              <a:rPr sz="900" b="0" i="0" u="none">
-                <a:solidFill>
-                  <a:srgbClr val="000000"/>
-                </a:solidFill>
-                <a:latin typeface="Helvetica"/>
-              </a:rPr>
-              <a:t>Frame</a:t>
-            </a:r>
+            <a:pPr algn="ctr"/>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -1354,10 +1335,29 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="495300" rIns="571500"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr"/>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="100000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t>Frame</a:t>
+            </a:r>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -1447,29 +1447,10 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="542925" rIns="381000"/>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr">
-              <a:lnSpc>
-                <a:spcPct val="100000"/>
-              </a:lnSpc>
-              <a:spcBef>
-                <a:spcPts val="0"/>
-              </a:spcBef>
-              <a:spcAft>
-                <a:spcPts val="0"/>
-              </a:spcAft>
-            </a:pPr>
-            <a:r>
-              <a:rPr sz="900" b="0" i="0" u="none">
-                <a:solidFill>
-                  <a:srgbClr val="000000"/>
-                </a:solidFill>
-                <a:latin typeface="Helvetica"/>
-              </a:rPr>
-              <a:t>Frame</a:t>
-            </a:r>
+            <a:pPr algn="ctr"/>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -1629,10 +1610,29 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="542925" rIns="381000"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr"/>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="100000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t>Frame</a:t>
+            </a:r>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -1946,29 +1946,10 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="1543050" rIns="0"/>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr">
-              <a:lnSpc>
-                <a:spcPct val="100000"/>
-              </a:lnSpc>
-              <a:spcBef>
-                <a:spcPts val="0"/>
-              </a:spcBef>
-              <a:spcAft>
-                <a:spcPts val="0"/>
-              </a:spcAft>
-            </a:pPr>
-            <a:r>
-              <a:rPr sz="900" b="0" i="0" u="none">
-                <a:solidFill>
-                  <a:srgbClr val="000000"/>
-                </a:solidFill>
-                <a:latin typeface="Helvetica"/>
-              </a:rPr>
-              <a:t>:Object</a:t>
-            </a:r>
+            <a:pPr algn="ctr"/>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -2037,10 +2018,29 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="1543050" rIns="0"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr"/>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="100000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t>:Object</a:t>
+            </a:r>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -2143,29 +2143,10 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="1352550" rIns="0"/>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr">
-              <a:lnSpc>
-                <a:spcPct val="100000"/>
-              </a:lnSpc>
-              <a:spcBef>
-                <a:spcPts val="0"/>
-              </a:spcBef>
-              <a:spcAft>
-                <a:spcPts val="0"/>
-              </a:spcAft>
-            </a:pPr>
-            <a:r>
-              <a:rPr sz="900" b="0" i="0" u="none">
-                <a:solidFill>
-                  <a:srgbClr val="000000"/>
-                </a:solidFill>
-                <a:latin typeface="Helvetica"/>
-              </a:rPr>
-              <a:t>:User</a:t>
-            </a:r>
+            <a:pPr algn="ctr"/>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -2323,10 +2304,29 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="1352550" rIns="0"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr"/>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="100000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t>:User</a:t>
+            </a:r>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -2441,29 +2441,10 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="1543050" rIns="0"/>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr">
-              <a:lnSpc>
-                <a:spcPct val="100000"/>
-              </a:lnSpc>
-              <a:spcBef>
-                <a:spcPts val="0"/>
-              </a:spcBef>
-              <a:spcAft>
-                <a:spcPts val="0"/>
-              </a:spcAft>
-            </a:pPr>
-            <a:r>
-              <a:rPr sz="900" b="0" i="0" u="none">
-                <a:solidFill>
-                  <a:srgbClr val="000000"/>
-                </a:solidFill>
-                <a:latin typeface="Helvetica"/>
-              </a:rPr>
-              <a:t>:Other</a:t>
-            </a:r>
+            <a:pPr algn="ctr"/>
           </a:p>
         </p:txBody>
       </p:sp>
@@ -2531,10 +2512,29 @@
           </a:fontRef>
         </p:style>
         <p:txBody>
-          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="0" bIns="1543050" rIns="0"/>
           <a:lstStyle/>
           <a:p>
-            <a:pPr algn="ctr"/>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="100000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0" u="none">
+                <a:solidFill>
+                  <a:srgbClr val="000000"/>
+                </a:solidFill>
+                <a:latin typeface="Helvetica"/>
+              </a:rPr>
+              <a:t>:Other</a:t>
+            </a:r>
           </a:p>
         </p:txBody>
       </p:sp>

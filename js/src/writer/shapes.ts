@@ -5,7 +5,7 @@ import { EMU_PER_PX, pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
 import { ImageLoader } from "../media/image_utils";
 import {
-  create, GLASS_FILL, Picture, ShapeElement, Style, Label, Transform, type Insets,
+  create, Picture, ShapeElement, Style, Label, Transform, type Insets,
 } from "../model/model";
 import { round } from "../numbers";
 import { addLine } from "./connectors";
@@ -201,12 +201,11 @@ function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNod
 }
 
 /**
- * Draw the parts of a shape as freeforms, grouped if there is more than one. The first one has the
- * text, but it has to be in front of the shine of glass.
+ * Draw the parts of a shape as freeforms, grouped if there is more than one. The last one has the
+ * text, because it is in front of the others.
  */
 function addParts(slide: Slide, { id, parts, style }: ShapeElement, frame: Frame, text: XmlNode): Drawn {
   const last = parts.length - 1;
-  const textIndex = parts[last].fill === GLASS_FILL ? last : 0;
   const add = (): Drawn => {
     const drawn = parts.map((part, index) => {
       const name = index ? nameOf("shape-part", id, `:${index}`) : nameOf("shape", id);
@@ -215,7 +214,7 @@ function addParts(slide: Slide, { id, parts, style }: ShapeElement, frame: Frame
         ...writeVectorPart(part, style, frame.w, frame.h), shadowNode(index ? null : style.shadow),
       ];
       const look = part.stroke ? sketchLine(properties, frame, style) : properties;
-      return slide.addShape(name, frame, null, look, index === textIndex ? text : emptyText());
+      return slide.addShape(name, frame, null, look, index === last ? text : emptyText());
     });
     return drawn[0];
   };

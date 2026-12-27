@@ -10,7 +10,7 @@ from pptx.shapes.autoshape import AutoShapeType
 from ..config import ConversionConfig
 from ..geom.units import px_to_emu
 from ..logger import ConversionLogger
-from ..model.intermediate import GLASS_FILL, BaseElement, Label, ShapeElement, Style, Transform
+from ..model.intermediate import BaseElement, Label, ShapeElement, Style, Transform
 from .connectors import add_line
 from .images import add_image, rotate_with
 from .sketch import sketch_line
@@ -170,7 +170,7 @@ class ShapeWriter:
         """
         Draw the parts of a shape as freeforms, grouped if there is more than one.
 
-        Returns the first one, and the one for the text, which has to be in front of the shine of glass.
+        Returns the first one, and the last one, which is for the text because it is in front of the others.
         """
         if len(shape.parts) > 1:
             group = shapes.add_group_shape()
@@ -188,7 +188,7 @@ class ShapeWriter:
                 _set_name(result, "shape", shape.id)
             else:
                 _set_name(result, "shape-part", shape.id, f":{index}")
-        return first, result if shape.parts[-1].fill == GLASS_FILL else first
+        return first, result
 
     @staticmethod
     def _transform(result, transform: Transform) -> None:
