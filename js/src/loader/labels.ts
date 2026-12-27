@@ -202,6 +202,8 @@ function shrink(label: Label): void {
   let [w, h] = [label.w - left - right, label.h - top - bottom];
   if (label.vertical || label.direction.startsWith("vertical")) [w, h] = [h, w];
   if (Math.min(w, h) <= 0 || paragraphs.some(({ runs }) => runs.some(({ image }) => image))) return;
+  // draw.io shows most of a line of which less than half is cut off
+  const [, line] = measureText(paragraphs.slice(-1));
   const word = canWrap ? 0 : longestWord(paragraphs);
   for (let percent = 100; percent >= LEAST_SCALE; percent -= 5) {
     label.scale = percent / 100;
@@ -210,7 +212,8 @@ function shrink(label: Label): void {
       const [width, height] = measureText(paragraphs, wraps ? space : Infinity);
       // The space around the text may be used, too
       const fits = wraps ? word <= space : width * label.scale <= w + 2 * SPACING;
-      if (fits && height * label.scale <= h + 2 * SPACING) {
+      const rest = percent === 100 && wraps === canWrap ? line / 2 : 0;
+      if (fits && height * label.scale <= h + 2 * SPACING + rest) {
         label.word_wrap = wraps;
         return;
       }

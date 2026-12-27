@@ -219,6 +219,8 @@ def _shrink(label: Label) -> None:
         w, h = h, w
     if min(w, h) <= 0 or any(run.image for paragraph in label.paragraphs for run in paragraph.runs):
         return
+    # draw.io shows most of a line of which less than half is cut off
+    line = measure_text(label.paragraphs[-1:])[1]
     word = 0.0 if label.word_wrap else longest_word(label.paragraphs)
     for percent in range(100, _LEAST_SCALE - 1, -5):
         label.scale = percent / 100
@@ -227,7 +229,8 @@ def _shrink(label: Label) -> None:
             width, height = measure_text(label.paragraphs, space if wraps else math.inf)
             # The space around the text may be used, too
             fits = word <= space if wraps else width * label.scale <= w + 2 * _SPACING
-            if fits and height * label.scale <= h + 2 * _SPACING:
+            rest = line / 2 if percent == 100 and wraps == label.word_wrap else 0.0
+            if fits and height * label.scale <= h + 2 * _SPACING + rest:
                 label.word_wrap = wraps
                 return
 

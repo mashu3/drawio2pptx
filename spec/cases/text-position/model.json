@@ -885,6 +885,27 @@
             "insets": [2.0, 0.0, 2.0, 0.0],
             "shrink": true
           }
+        },
+        {
+          "type": "shape",
+          "id": "cut5",
+          "x": 790.0,
+          "y": 870.0,
+          "w": 100.0,
+          "h": 46.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "Three lines that are cut off a little at the bottom", "font_family": "Helvetica"}]
+              }
+            ],
+            "w": 100.0,
+            "h": 46.0,
+            "insets": [7.0, 0.0, 2.0, 0.0],
+            "vertical_align": "top",
+            "shrink": true
+          }
         }
       ]
     }
