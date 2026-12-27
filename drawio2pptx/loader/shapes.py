@@ -14,7 +14,7 @@ from ..media.image_utils import normalize_image_path
 from ..model.intermediate import (
     Header, Label, Picture, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
 )
-from .geometry import find_cell, get_absolute_position, parse_geometry
+from .geometry import PageCells, get_absolute_position, parse_geometry
 from .frames import glossy_parts, needs_parts, swimlane_parts
 from .label_images import place_images
 from .labels import build_label, fit_label
@@ -50,7 +50,7 @@ class ShapeReader:
         self.text_reader = text_reader
         self.resolver = resolver
 
-    def read(self, cell: ET.Element, page: ET.Element) -> Optional[Tuple[Optional[ShapeElement], Outline]]:
+    def read(self, cell: ET.Element, cells: PageCells) -> Optional[Tuple[Optional[ShapeElement], Outline]]:
         """
         Return the shape of a cell, and its outline for the connectors.
 
@@ -60,18 +60,18 @@ class ShapeReader:
         if geometry is None:
             return None
         _, _, w, h = geometry
-        x, y = get_absolute_position(cell, geometry[0], geometry[1], page)
+        x, y = get_absolute_position(cell, geometry[0], geometry[1], cells)
         shape_type = self.style_extractor.extract_shape_type(cell)
         values = self.style_extractor.extract_style_values(cell.get("style", ""))
         outline = Outline(Rect(x, y, w, h), shape_type, values)
-        shape = self._build_shape(cell, page, outline) if w > 0 and h > 0 else None
+        shape = self._build_shape(cell, cells, outline) if w > 0 and h > 0 else None
         return shape, outline
 
-    def _build_shape(self, cell: ET.Element, page: ET.Element, outline: Outline) -> ShapeElement:
+    def _build_shape(self, cell: ET.Element, cells: PageCells, outline: Outline) -> ShapeElement:
         (x, y, w, h), shape_type, values = outline.area, outline.shape_type, outline.style
         shape = ShapeElement(
             id=cell.get("id"), link=cell.get("link"), x=x, y=y, w=w, h=h,
-            transform=build_transform(values), style=self._build_style(cell, page),
+            transform=build_transform(values), style=self._build_style(cell, cells.page),
         )
         image = values.get("image")
         # Only shape=image is an image. Any other box keeps its look and shows a small icon
@@ -89,7 +89,7 @@ class ShapeReader:
         if is_image:
             shape.style.fill = shape.style.stroke = None
         else:
-            parent = find_cell(cell.get("parent"), page)
+            parent = cells.find(cell.get("parent"))
             resolved = self.resolver.resolve(
                 shape.id, shape_type, values, w, h, cell.get("value", ""),
                 self.style_extractor.extract_style_values(parent.get("style", "")) if parent is not None else None,

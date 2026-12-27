@@ -53,22 +53,37 @@ def parse_geometry(cell: ET.Element) -> Optional[tuple[float, float, float, floa
         return None
 
 
-def find_cell(cell_id: Optional[str], mgm_root: ET.Element) -> Optional[ET.Element]:
-    return next((cell for cell in mgm_root.iter("mxCell") if cell.get("id") == cell_id), None)
+class PageCells:
+    """Finds the cells of a page by their id, or by the id of their parent."""
+
+    def __init__(self, page: ET.Element):
+        self.page = page
+        self._by_id: Dict[Optional[str], ET.Element] = {}
+        self._by_parent: Dict[Optional[str], List[ET.Element]] = {}
+        for cell in page.iter("mxCell"):
+            # The first one counts if an id is repeated
+            self._by_id.setdefault(cell.get("id"), cell)
+            self._by_parent.setdefault(cell.get("parent"), []).append(cell)
+
+    def find(self, cell_id: Optional[str]) -> Optional[ET.Element]:
+        return self._by_id.get(cell_id)
+
+    def find_children(self, parent_id: str) -> List[ET.Element]:
+        return self._by_parent.get(parent_id, [])
 
 
-def get_parent_position(parent_id: Optional[str], mgm_root: ET.Element) -> tuple[float, float]:
+def get_parent_position(parent_id: Optional[str], cells: PageCells) -> tuple[float, float]:
     """Absolute position of the parent of a cell. The layers ("0" and "1") are at the origin."""
     if not parent_id or parent_id in ("0", "1"):
         return (0.0, 0.0)
-    parent_cell = find_cell(parent_id, mgm_root)
+    parent_cell = cells.find(parent_id)
     rect = parse_geometry(parent_cell) if parent_cell is not None else None
     if rect is None:
         return (0.0, 0.0)
-    return get_absolute_position(parent_cell, rect[0], rect[1], mgm_root)
+    return get_absolute_position(parent_cell, rect[0], rect[1], cells)
 
 
-def get_absolute_position(cell: ET.Element, x: float, y: float, mgm_root: ET.Element) -> tuple[float, float]:
+def get_absolute_position(cell: ET.Element, x: float, y: float, cells: PageCells) -> tuple[float, float]:
     """
     Absolute position of a cell from the x and y of its geometry.
 
@@ -76,9 +91,9 @@ def get_absolute_position(cell: ET.Element, x: float, y: float, mgm_root: ET.Ele
     parent's size plus an offset in px. (Labels of connectors are placed along the line instead.)
     """
     parent_id = cell.get("parent")
-    parent_x, parent_y = get_parent_position(parent_id, mgm_root)
+    parent_x, parent_y = get_parent_position(parent_id, cells)
     geometry = cell.find("mxGeometry")
-    parent = find_cell(parent_id, mgm_root)
+    parent = cells.find(parent_id)
     if geometry is not None and geometry.get("relative") == "1" and parent is not None and parent.get("edge") != "1":
         _, _, width, height = parse_geometry(parent) or (0.0, 0.0, 0.0, 0.0)
         offset = geometry.find('mxPoint[@as="offset"]')

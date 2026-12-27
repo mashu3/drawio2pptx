@@ -56,16 +56,33 @@ export function parseGeometry(cell: Element): Geometry | null {
   return values.includes(null) ? null : (values as Geometry);
 }
 
-const cellsOfPages = new WeakMap<Element, Map<string, Element>>();
+type CellIndex = { byId: Map<string, Element>; byParent: Map<string, Element[]> };
+
+const cellsOfPages = new WeakMap<Element, CellIndex>();
+
+function indexCells(page: Element): CellIndex {
+  const known = cellsOfPages.get(page);
+  if (known) return known;
+  const index: CellIndex = { byId: new Map(), byParent: new Map() };
+  for (const cell of findAll(page, "mxCell")) {
+    const [id, parent] = [attribute(cell, "id"), attribute(cell, "parent")];
+    // The first one counts if an id is repeated
+    if (!index.byId.has(id)) index.byId.set(id, cell);
+    const siblings = index.byParent.get(parent);
+    if (siblings) siblings.push(cell);
+    else index.byParent.set(parent, [cell]);
+  }
+  cellsOfPages.set(page, index);
+  return index;
+}
 
 export function findCell(id: string | null, page: Element): Element | null {
-  let cells = cellsOfPages.get(page);
-  if (!cells) {
-    // The first one counts if an id is repeated
-    cells = new Map([...findAll(page, "mxCell")].reverse().map((cell) => [attribute(cell, "id"), cell]));
-    cellsOfPages.set(page, cells);
-  }
-  return (id !== null && cells.get(id)) || null;
+  return (id !== null && indexCells(page).byId.get(id)) || null;
+}
+
+/** Return the cells whose parent has an id. */
+export function findCellsIn(parentId: string, page: Element): Element[] {
+  return indexCells(page).byParent.get(parentId) ?? [];
 }
 
 /** Absolute position of the parent of a cell. The layers ("0" and "1") are at the origin. */
@@ -106,7 +123,10 @@ export function getDrawOrder(page: Element): [cells: Element[], order: Map<strin
     if (id === null) continue;
     if (!byId.has(id)) byId.set(id, cell);
     const parent = cell.getAttribute("parent");
-    if (parent) children.set(parent, [...(children.get(parent) ?? []), id]);
+    if (!parent) continue;
+    const siblings = children.get(parent);
+    if (siblings) siblings.push(id);
+    else children.set(parent, [id]);
   }
   const order = new Map<string, number>();
   const visited = new Set<string>();

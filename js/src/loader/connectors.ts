@@ -1,6 +1,6 @@
 /** Turns the edges of draw.io into connectors of the intermediate model, and their labels into texts. */
 import { styleNumber, type StyleValues } from "../data/shapes";
-import { attribute, findAll, findChildren, findFirst } from "../dom";
+import { attribute, findChildren, findFirst } from "../dom";
 import { anchorPoint, perimeterPoint, type Outline } from "../geom/perimeter";
 import { distance, labelPoint, type Point } from "../geom/polyline";
 import { Rect } from "../geom/rect";
@@ -13,7 +13,7 @@ import {
 } from "../model/model";
 import { parseNumber } from "../numbers";
 import { parseColor } from "./color";
-import { getParentPosition, readPosition } from "./geometry";
+import { findCell, findCellsIn, getParentPosition, readPosition } from "./geometry";
 import { estimateSize, getLabelSide, getMargins, shrinkToText } from "./labels";
 import { CellStyle } from "./style";
 import { formatLabel, placeHtml, readText } from "./text";
@@ -58,9 +58,9 @@ function findShapeAt(point: Point, outlines: Outlines): string | null {
 
 /** The lifeline of a sequence diagram that a bar belongs to, or the shape itself. */
 function getLifeline(id: string | null, page: Element): string | null {
-  const cells = new Map(findAll(page, "mxCell").map((cell) => [cell.getAttribute("id"), cell]));
-  const isLifeline = (key: string | null) => (cells.get(key)?.getAttribute("style") ?? "").includes("shape=umlLifeline");
-  const parent = cells.get(id)?.getAttribute("parent") ?? null;
+  const isLifeline = (key: string | null) =>
+    (findCell(key, page)?.getAttribute("style") ?? "").includes("shape=umlLifeline");
+  const parent = findCell(id, page)?.getAttribute("parent") ?? null;
   return !isLifeline(id) && isLifeline(parent) ? parent : id;
 }
 
@@ -253,8 +253,8 @@ export function readConnector(
 /** The label of the connector itself, and the ones that are cells of their own. */
 function readLabels(cell: Element, style: CellStyle, page: Element, connector: ConnectorElement): LabelElement[] {
   const origin = getParentPosition(cell.getAttribute("parent"), page);
-  const cells = connector.id === null || connector.id === "" ? [] : findAll(page, "mxCell").filter((child) =>
-    child.getAttribute("parent") === connector.id && attribute(child, "vertex") === "1" && isLabel(child));
+  const cells = connector.id === null || connector.id === "" ? [] : findCellsIn(connector.id, page)
+    .filter((child) => attribute(child, "vertex") === "1" && isLabel(child));
   return [cell, ...cells]
     .map((item) => buildLabelText(item, style.fontColor, getLabelArea(item, connector.points, origin)))
     .filter((label) => label !== null);

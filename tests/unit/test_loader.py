@@ -17,7 +17,7 @@ from drawio2pptx.geom.polyline import label_point, point_along
 from drawio2pptx.loader import DrawIOLoader
 from drawio2pptx.loader.color import ColorParser
 from drawio2pptx.loader.connectors import read_connector_points
-from drawio2pptx.loader.geometry import extract_page_size, get_draw_order, parse_geometry
+from drawio2pptx.loader.geometry import PageCells, extract_page_size, get_draw_order, parse_geometry
 from drawio2pptx.loader.pages import read_pages
 from drawio2pptx.loader.shapes import build_transform
 from drawio2pptx.loader.style import StyleExtractor
@@ -354,7 +354,7 @@ def test_position_of_a_shape_in_its_parent(parent, geometry, expected) -> None:
     child = ET.SubElement(cell, "mxGeometry", {**geometry, "width": "20", "height": "20"})
     if geometry.get("relative"):
         ET.SubElement(child, "mxPoint", {"x": "-10", "y": "-7", "as": "offset"})
-    shape, _ = DrawIOLoader().shape_reader.read(cell, root)
+    shape, _ = DrawIOLoader().shape_reader.read(cell, PageCells(root))
     assert (shape.x, shape.y) == pytest.approx(expected)
 
 
@@ -394,7 +394,7 @@ def test_read_shape_returns_none_when_no_geometry() -> None:
     cell.set("id", "c1")
     cell.set("parent", "1")
     root = ET.Element("root")
-    assert loader.shape_reader.read(cell, root) is None
+    assert loader.shape_reader.read(cell, PageCells(root)) is None
 
 
 def test_read_shape_returns_shape_with_minimal_cell() -> None:
@@ -402,7 +402,7 @@ def test_read_shape_returns_shape_with_minimal_cell() -> None:
     loader = DrawIOLoader()
     cell = _mx_cell_with_geometry(20, 30, 100, 60, value="Hello", style="rounded=1;fillColor=#ffffff")
     root = ET.Element("root")
-    shape, _ = loader.shape_reader.read(cell, root)
+    shape, _ = loader.shape_reader.read(cell, PageCells(root))
     assert shape is not None
     assert shape.x == 20.0 and shape.y == 30.0 and shape.w == 100.0 and shape.h == 60.0
     assert shape.preset == "roundRect"
@@ -415,7 +415,7 @@ def read_edge(style: str, model: str = "<mxGraphModel/>"):
         f'<mxCell id="e" edge="1" style="{style}"><mxGeometry relative="1" as="geometry">'
         '<mxPoint as="sourcePoint"/><mxPoint x="50" y="50" as="targetPoint"/></mxGeometry></mxCell>'
     )
-    return DrawIOLoader().connector_reader.read(cell, ET.fromstring(model), {})[0]
+    return DrawIOLoader().connector_reader.read(cell, PageCells(ET.fromstring(model)), {})[0]
 
 
 @pytest.mark.parametrize("style, curved", [
@@ -447,7 +447,7 @@ def testread_connector_points_empty() -> None:
     cell = ET.Element("mxCell")
     cell.set("id", "e1")
     root = ET.Element("root")
-    points_raw, source_pt, target_pt = read_connector_points(cell, root)
+    points_raw, source_pt, target_pt = read_connector_points(cell, PageCells(root))
     assert points_raw == [] and source_pt is None and target_pt is None
 
 
@@ -464,7 +464,7 @@ def testread_connector_points_with_array_points() -> None:
       </mxCell>
     </root>""")
     cell = root.find(".//mxCell")
-    points_raw, source_pt, target_pt = read_connector_points(cell, root)
+    points_raw, source_pt, target_pt = read_connector_points(cell, PageCells(root))
     assert len(points_raw) == 2
     assert points_raw[0] == (50.0, 20.0) and points_raw[1] == (100.0, 80.0)
     assert source_pt is None and target_pt is None
@@ -486,7 +486,7 @@ def test_extract_connector_keeps_floating_source_target_points() -> None:
         "t1": Outline(Rect(90.0, 40.0, 20.0, 20.0)),
     }
 
-    connector, labels = DrawIOLoader().connector_reader.read(cell, root, shapes_dict)
+    connector, labels = DrawIOLoader().connector_reader.read(cell, PageCells(root), shapes_dict)
 
     assert labels == []
     assert connector is not None

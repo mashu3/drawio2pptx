@@ -16,7 +16,7 @@ from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, 
 from .bounds import fit_page
 from .connectors import ConnectorReader, is_label, sort_connectors
 from .formulas import mark_formulas
-from .geometry import extract_page_size, get_draw_order, repair_geometry
+from .geometry import PageCells, extract_page_size, get_draw_order, repair_geometry
 from .groups import group_elements
 from .languages import set_languages
 from .line_jumps import add_line_jumps
@@ -97,12 +97,13 @@ class DrawIOLoader:
 
         resolve_color_references(cells)
 
+        page_cells = PageCells(xml)
         # Shapes come first, because connectors depend on them
         items: List[Tuple[ET.Element, List[Element]]] = []
         outlines: Dict[str, Outline] = {}
         edges = {cell.get("id") for cell in cells if cell.get("edge") == "1"}
         for cell in cells:
-            result = self.shape_reader.read(cell, xml) if cell.get("vertex") == "1" else None
+            result = self.shape_reader.read(cell, page_cells) if cell.get("vertex") == "1" else None
             if result:
                 shape, outline = result
                 if shape and not (cell.get("parent") in edges and is_label(cell)):
@@ -112,7 +113,7 @@ class DrawIOLoader:
                     outlines[cell.get("id")] = outline
         lines: Dict[ET.Element, Tuple[Dict[str, str], List[Tuple[float, float]]]] = {}
         for cell in sort_connectors([cell for cell in cells if cell.get("edge") == "1"]):
-            connector, labels = self.connector_reader.read(cell, xml, outlines)
+            connector, labels = self.connector_reader.read(cell, page_cells, outlines)
             if connector:
                 values = self.style_extractor.extract_style_values(cell.get("style", ""))
                 lines[cell] = (values, connector.points)

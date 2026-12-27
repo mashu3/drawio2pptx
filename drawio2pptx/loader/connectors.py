@@ -15,7 +15,7 @@ from ..geom.routing import (
 )
 from ..model.intermediate import Arrow, ConnectorElement, GroupElement, Label, TextElement
 from ..numbers import parse_number
-from .geometry import get_parent_position
+from .geometry import PageCells, get_parent_position
 from .labels import estimate_size, get_label_side, get_margins, shrink_to_text
 from .style import StyleExtractor
 from .text import TextReader
@@ -30,12 +30,12 @@ _ORTHOGONAL_STYLES = ("elbow", "orthogonal", "segment", "entityrelation", "sidet
 _ATTACH_DISTANCE = 30.0
 
 
-def read_connector_points(cell: ET.Element, page: ET.Element) -> Tuple[List[Point], Optional[Point], Optional[Point]]:
+def read_connector_points(cell: ET.Element, cells: PageCells) -> Tuple[List[Point], Optional[Point], Optional[Point]]:
     """Return the waypoints of an edge and the points where its loose ends are, in page coordinates."""
     geometry = cell.find(".//mxGeometry")
     if geometry is None:
         return [], None, None
-    parent_x, parent_y = get_parent_position(cell.get("parent"), page)
+    parent_x, parent_y = get_parent_position(cell.get("parent"), cells)
 
     def position(point: ET.Element) -> Point:
         return (_number(point, "x") + parent_x, _number(point, "y") + parent_y)
@@ -65,12 +65,14 @@ def _find_shape_at(point: Point, outlines: Mapping[str, Outline]) -> Optional[st
     return min(distances, key=distances.get) if distances else None
 
 
-def _get_lifeline(cell_id: Optional[str], page: ET.Element) -> Optional[str]:
+def _get_lifeline(cell_id: Optional[str], cells: PageCells) -> Optional[str]:
     """The lifeline of a sequence diagram that a bar belongs to, or the shape itself."""
-    cells = {cell.get("id"): cell for cell in page.iter("mxCell")}
-    parent = cells[cell_id].get("parent") if cell_id in cells else None
-    is_bar = parent in cells and "shape=umlLifeline" in cells[parent].get("style", "")
-    return parent if is_bar and "shape=umlLifeline" not in cells[cell_id].get("style", "") else cell_id
+    def is_lifeline(cell: Optional[ET.Element]) -> bool:
+        return cell is not None and "shape=umlLifeline" in cell.get("style", "")
+
+    cell = cells.find(cell_id)
+    parent_id = cell.get("parent") if cell is not None else None
+    return parent_id if is_lifeline(cells.find(parent_id)) and not is_lifeline(cell) else cell_id
 
 
 def _get_jetty_size(values: Mapping[str, str], end: str, marker: str) -> float:
@@ -144,17 +146,17 @@ class ConnectorReader:
         self.text_reader = text_reader
 
     def read(
-        self, cell: ET.Element, page: ET.Element, outlines: Mapping[str, Outline]
+        self, cell: ET.Element, cells: PageCells, outlines: Mapping[str, Outline]
     ) -> Tuple[Optional[ConnectorElement], List[LabelElement]]:
         """Return the connector of a cell and its labels."""
         style_str = cell.get("style", "")
         values = self.style_extractor.extract_style_values(style_str)
         source_id, target_id = cell.get("source"), cell.get("target")
-        waypoints, source_point, target_point = read_connector_points(cell, page)
+        waypoints, source_point, target_point = read_connector_points(cell, cells)
         source, target = outlines.get(source_id), outlines.get(target_id)
         if (source or source_point) and (target or target_point):
             is_self_call = "sequence" in values.get("edgeStyle", "").lower() and (
-                _get_lifeline(source_id, page) == _get_lifeline(target_id, page)
+                _get_lifeline(source_id, cells) == _get_lifeline(target_id, cells)
             )
             points = self._resolve_points(
                 source, target, waypoints, source_point, target_point, values, is_self_call
@@ -174,7 +176,7 @@ class ConnectorReader:
 
         edge_style = values.get("edgeStyle", "").lower()
         orthogonal = "orthogonal" in edge_style or "elbow" in edge_style
-        style = self.style_extractor.build_style(cell, page, self.style_extractor.extract_fill_color(cell))
+        style = self.style_extractor.build_style(cell, cells.page, self.style_extractor.extract_fill_color(cell))
         bezier = values.get("bezier") == "1" and values.get("curved") == "1"
         radius = self.style_extractor.extract_style_float(style_str, "arcSize", 20.0) / 2
         connector = ConnectorElement(
@@ -190,7 +192,7 @@ class ConnectorReader:
             end_arrow=self._read_arrow(values, "end", style.stroke, "classic"),
             style=style,
         )
-        return connector, self._read_labels(cell, page, connector)
+        return connector, self._read_labels(cell, cells, connector)
 
     def _read_arrow(
         self, values: Mapping[str, str], end: str, line_color: Optional[str], default: Optional[str] = None
@@ -287,17 +289,16 @@ class ConnectorReader:
                 path[index] = perimeter_point(shape, towards, orthogonal, spacing)
         return tidy(path)
 
-    def _read_labels(self, cell: ET.Element, page: ET.Element, connector: ConnectorElement) -> List[LabelElement]:
+    def _read_labels(self, cell: ET.Element, cells: PageCells, connector: ConnectorElement) -> List[LabelElement]:
         """The label of the edge itself, and those that are cells of their own."""
         color = self.style_extractor.extract_font_color(cell)
-        origin = get_parent_position(cell.get("parent"), page)
-        cells = [cell]
+        origin = get_parent_position(cell.get("parent"), cells)
+        items = [cell]
         if connector.id:
-            cells += [
-                child for child in page.iter("mxCell")
-                if child.get("parent") == connector.id and child.get("vertex") == "1" and is_label(child)
+            items += [
+                child for child in cells.find_children(connector.id) if child.get("vertex") == "1" and is_label(child)
             ]
-        labels = [self._build_label(item, color, _get_label_area(item, connector.points, origin)) for item in cells]
+        labels = [self._build_label(item, color, _get_label_area(item, connector.points, origin)) for item in items]
         return [label for label in labels if label is not None]
 
     def _build_label(self, cell: ET.Element, default_color: Optional[str], area: Rect) -> Optional[LabelElement]:
