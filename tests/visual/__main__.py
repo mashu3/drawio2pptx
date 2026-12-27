@@ -82,7 +82,9 @@ def draw_with_powerpoint(sources: Dict[str, Path], offline: bool) -> Dict[str, P
     SHARED.mkdir(parents=True, exist_ok=True)
     targets, new = {}, []
     # The cache could hold the real stencils, which the cases do not use
-    config = ConversionConfig(image_cache_enabled=not offline, image_cache_dir=str(SHARED) if offline else None)
+    config = ConversionConfig()
+    if offline:
+        config.image_cache_enabled, config.image_cache_dir = False, str(SHARED)
     try:
         for name, path in sources.items():
             file = SHARED / "slides.pptx"
