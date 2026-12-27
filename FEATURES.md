@@ -68,7 +68,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Step, cylinder, cube, note, folder, actor | ✅ | ✅ | With their sizes (`size`, `fixedSize`, `tabWidth`, …) | [shapes-basic](spec/cases/shapes-basic), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
 | Flowchart: process, predefined process, decision, data, document, tape, stored data, internal storage, manual input, merge, off-page connector | ✅ | ✅ |  | [shapes-flowchart](spec/cases/shapes-flowchart) |
 | UML: actor, boundary, entity, control, lifeline, frame, package, start and end state | ✅ | ✅ |  | [shapes-uml](spec/cases/shapes-uml) |
-| Swimlanes, UML classes and lists | ✅ | ✅ | Including `swimlaneHead`, `swimlaneBody` and `separatorColor` | [swimlanes](spec/cases/swimlanes), [swimlane-styles](spec/cases/swimlane-styles) |
+| Swimlanes, UML classes and lists | ✅ | ✅ | Including `swimlaneHead`, `swimlaneBody`, `separatorColor` and those without a header (`startSize=0`) | [swimlanes](spec/cases/swimlanes), [swimlane-styles](spec/cases/swimlane-styles) |
 | Tables | 🔶 | 🔶 | Tables of PowerPoint, with merged cells, lines and fills. What does not fit into a cell, such as icons or too much text, is a shape in front of it. Tables stay groups of shapes if they have connectors to single rows or round corners, or are lanes for other shapes. **Limit of PowerPoint**: tables cannot be in groups, so they do not move with their container or with the shapes in front. Each border between two cells is one line, so only the front one is left where draw.io draws lines on top of each other | [tables-of-powerpoint](spec/cases/tables-of-powerpoint), [tables-with-shapes](spec/cases/tables-with-shapes), [tables](spec/cases/tables) |
 | Callout, card, cross, corner, tee, arrows, double ellipse, or, xor, delay, display, collate, sort, curly bracket, component, module, message, dimension, UML state, provided and required interface, … | ✅ | ✅ |  | [shapes-general](spec/cases/shapes-general), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions), [unsupported-shapes](spec/cases/unsupported-shapes) |
 | Freehand drawings, polygons and shapes with edited geometry (`shape=stencil(…)`) | ✅ | ✅ |  | [shapes-free-forms](spec/cases/shapes-free-forms), [glass-and-patterns](spec/cases/glass-and-patterns) |
@@ -120,7 +120,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Hidden labels (`noLabel`) | ✅ | ✅ |  | [text-format](spec/cases/text-format) |
 | `align`, `verticalAlign`, `spacing…` | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
 | `whiteSpace=wrap` | ✅ | ✅ | Lines are as long as in draw.io in all shapes. **Limit of PowerPoint**: it draws fonts a little wider or narrower than browsers, so a word or character can move to the next line | [text-position](spec/cases/text-position), [text-area-of-shapes](spec/cases/text-area-of-shapes) |
-| `overflow` | 🔶 | 🔶 | **Limit of PowerPoint**: text cannot be cut off at the edge of its shape, so `hidden` makes text that does not fit smaller, down to 25 %, and wraps it if necessary | [text-position](spec/cases/text-position) |
+| `overflow` | 🔶 | 🔶 | **Limit of PowerPoint**: text cannot be cut off at the edge of its shape, so `hidden` makes text that does not fit smaller, down to 25 %, and wraps it if necessary. Tables in HTML keep their size | [text-position](spec/cases/text-position) |
 | Turned text (`horizontal=0`) | ✅ | ✅ |  | [text-position](spec/cases/text-position) |
 | `textDirection` | ✅ | ✅ | **On purpose**: vertical text stays inside its shape where draw.io lets it stick out at the top, because it is easier to read and does not cover other shapes. **Limit of PowerPoint**: it sets the space around punctuation and brackets itself | [text-effects](spec/cases/text-effects), [text-position](spec/cases/text-position) |
 | Labels beside a shape (`labelPosition`, `verticalLabelPosition`) | ✅ | ✅ | They turn with the shape | [text-beside-shape](spec/cases/text-beside-shape), [text-beside-turned-shapes](spec/cases/text-beside-turned-shapes) |
@@ -131,6 +131,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
 | PNG, JPEG and GIF images, embedded or from the web | ✅ | 🔶 | **Limit of browsers**: they only load images from sites that allow it (CORS), such as the ones of draw.io. **On purpose**: images that cannot be loaded are left out with a warning, without the picture of a broken image that draw.io shows. The label stays | [images](spec/cases/images), [images-that-cannot-be-loaded](spec/cases/images-that-cannot-be-loaded) |
+| Labels of images | ✅ | ✅ | **On purpose**: they are below the image even where draw.io puts them on top of it, because they would be hard to read there | [images](spec/cases/images) |
 | SVG images | ✅ | ✅ | Converted to PNG | [images](spec/cases/images) |
 | `imageAspect`, `opacity` and `rotation` of images | ✅ | ✅ |  | [images](spec/cases/images) |
 | `flipH`, `flipV`, `imageBorder` and `imageBackground` of images | ✅ | ✅ |  | [images](spec/cases/images) |
