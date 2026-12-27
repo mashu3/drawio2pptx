@@ -27,11 +27,6 @@ export const SHAPE_NAMES: Record<string, string> = {
   "mxgraph.arrows2.arrow": "right_arrow",
 };
 
-/** Shapes that draw.io can also name without "shape=". */
-export const UNPREFIXED_SHAPES = new Set([
-  "actor", "cloud", "cylinder", "doubleellipse", "hexagon", "process", "rhombus", "swimlane", "triangle",
-]);
-
 /** PowerPoint shapes (names of DrawingML) for the shapes of draw.io. */
 const PRESETS: Record<string, string> = {
   ellipse: "ellipse",
@@ -63,15 +58,20 @@ export const RECTANGULAR_SHAPES = new Set([
   "", "group", "icon", "image", "label", "swimlane", "table", "tablerow", "text",
 ]);
 
-/** What the named styles of draw.io mean, e.g. in "text;html=1", unless the style says otherwise. */
+const NO_COLORS = { fillColor: "none", strokeColor: "none", gradientColor: "none" };
+
+/** What the named styles of draw.io mean, e.g. in "text;html=1", unless something after them says otherwise. */
 export const NAMED_STYLES: Record<string, Record<string, string>> = {
-  text: {"align": "left", "verticalAlign": "top"},
+  ellipse: { shape: "ellipse", perimeter: "ellipsePerimeter" },
+  rhombus: { shape: "rhombus", perimeter: "rhombusPerimeter" },
+  triangle: { shape: "triangle", perimeter: "trianglePerimeter" },
+  text: {...NO_COLORS, "align": "left", "verticalAlign": "top"},
   image: {"shape": "image", "verticalAlign": "top", "verticalLabelPosition": "bottom", "labelBackgroundColor": "default"},
   label: {"align": "left", "verticalAlign": "middle", "spacingLeft": "52", "fontStyle": "1", "imageWidth": "42", "imageHeight": "42", "rounded": "1"},
-  edgeLabel: {"align": "left", "verticalAlign": "top", "fontSize": "11", "labelBackgroundColor": "default"},
-  swimlane: { fontStyle: "1" },
-  group: { verticalAlign: "top" },
-  line: { strokeWidth: "4", verticalAlign: "top", spacingTop: "8", labelBackgroundColor: "default" },
+  edgeLabel: {...NO_COLORS, "align": "left", "verticalAlign": "top", "fontSize": "11", "labelBackgroundColor": "default"},
+  swimlane: { shape: "swimlane", fontStyle: "1" },
+  group: { ...NO_COLORS, verticalAlign: "top" },
+  line: { shape: "line", strokeWidth: "4", verticalAlign: "top", spacingTop: "8", labelBackgroundColor: "default" },
   arrow: { shape: "arrow", edgeStyle: "none" },
   fancy: { shadow: "1", glass: "1" },
 };
@@ -101,6 +101,9 @@ for (const [name, gradientColor, fillColor, strokeColor] of [
 
 /** What the style of a connector has if it does not say something else. */
 export const EDGE_DEFAULTS: Record<string, string> = {"fontSize": "11", "labelBackgroundColor": "default"};
+
+/** A style that starts with ";" does without any defaults. */
+export const WITHOUT_DEFAULTS: Record<string, string> = { fillColor: "none", strokeColor: "none", endArrow: "none" };
 
 /** Sizes (px, or a fraction of the height for documents) that draw.io uses if the style has none. */
 const SIZES: Record<string, Record<string, number>> = {

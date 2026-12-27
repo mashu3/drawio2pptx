@@ -1,6 +1,6 @@
 <mxfile>
   <diagram id="p1" name="Page-1">
-    <mxGraphModel pageWidth="850" pageHeight="1100">
+    <mxGraphModel pageWidth="850" pageHeight="1300">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
@@ -110,6 +110,57 @@
           <mxGeometry relative="1" as="geometry"></mxGeometry>
         </mxCell>
         <mxCell id="a6" value="" style="" source="n2" target="n6" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="s0" value="Name" style="html=1;ellipse;" vertex="1" parent="1">
+          <mxGeometry x="40" y="930" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="Name" style="html=1;rounded=1;rhombus;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="190" y="930" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="Name" style="ellipse;triangle;" vertex="1" parent="1">
+          <mxGeometry x="340" y="930" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="Name" style="shape=hexagon;ellipse;" vertex="1" parent="1">
+          <mxGeometry x="490" y="930" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="Name" style="ellipse;shape=hexagon;" vertex="1" parent="1">
+          <mxGeometry x="640" y="930" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s5" value="Name" style="text;strokeColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1020" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s6" value="Name" style="html=1;swimlane;" vertex="1" parent="1">
+          <mxGeometry x="190" y="1020" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s7" value="Name" style="strokeWidth=1;line;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1020" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s8" value="Name" style="fillColor=#ffff00;group;" vertex="1" parent="1">
+          <mxGeometry x="490" y="1020" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s9" value="Name" style="hexagon;" vertex="1" parent="1">
+          <mxGeometry x="640" y="1020" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s10" value="Name" style="Ellipse;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1110" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s11" value="Name" style=";fillColor=#ffff00;" vertex="1" parent="1">
+          <mxGeometry x="190" y="1110" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s12" value="Name" style="rounded=0;label;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1110" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s13" value="Name" style="text;ellipse;strokeColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="490" y="1110" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s14" value="Name" style="shape=text;fillColor=#ffff00;" vertex="1" parent="1">
+          <mxGeometry x="640" y="1110" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="t0" value="" style=";strokeColor=#ff0000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="1210" as="sourcePoint"/><mxPoint x="240" y="1210" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="t1" value="" style="html=1;" source="s0" target="s6" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry"></mxGeometry>
         </mxCell>
       </root>

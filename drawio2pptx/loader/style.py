@@ -9,7 +9,7 @@ from lxml import etree as ET
 from lxml import html as lxml_html
 
 from ..data.lines import FILL_PATTERNS
-from ..data.shapes import EDGE_DEFAULTS, NAMED_STYLES, SHAPE_NAMES, UNPREFIXED_SHAPES
+from ..data.shapes import EDGE_DEFAULTS, NAMED_STYLES, SHAPE_NAMES, WITHOUT_DEFAULTS
 from ..logger import ConversionLogger
 from ..model.intermediate import Shadow, Style
 from ..numbers import parse_number
@@ -89,27 +89,18 @@ class StyleExtractor:
         return dict(_parse_style(style_str or ""))
 
     def expand_named_style(self, style_str: str, is_edge: bool = False) -> str:
-        """Add what the named styles in a style string (text, image, label) stand for, and the defaults of connectors."""
-        given = self.extract_style_values(style_str)
-        defaults: Dict[str, str] = dict(EDGE_DEFAULTS) if is_edge else {}
-        for name in style_str.split(";"):
-            defaults.update(NAMED_STYLES.get(name.strip(), {}))
-        extra = [f"{key}={value}" for key, value in defaults.items() if key not in given]
-        return ";".join([style_str.rstrip(";"), *extra]) if extra else style_str
-
-    def is_text_style(self, style_str: str) -> bool:
-        """Return True when the cell is a draw.io text shape."""
-        if not style_str:
-            return False
-        parts = [p.strip().lower() for p in style_str.split(";") if p.strip()]
-        if parts and parts[0] == "text":
-            return True
-        shape_type = self.extract_style_value(style_str, "shape")
-        return bool(shape_type and shape_type.strip().lower() == "text")
-    
-    def is_group_style(self, style_str: str) -> bool:
-        """Return True for draw.io's "group" style, which has no fill and no border by default."""
-        return "group" in (part.strip() for part in (style_str or "").split(";"))
+        """
+        Replace the named styles in a style string (text, image, label) by what they stand for, and add the defaults
+        of connectors. Names count at any place: what comes later replaces what comes earlier.
+        """
+        values: Dict[str, str] = {}
+        if style_str.startswith(";"):
+            values.update(WITHOUT_DEFAULTS)
+        elif is_edge:
+            values.update(EDGE_DEFAULTS)
+        for part in style_str.split(";"):
+            values.update(_parse_style(part) if "=" in part else NAMED_STYLES.get(part, {}))
+        return ";".join(f"{key}={value}" for key, value in values.items())
 
     def extract_style_float(self, style_str: str, key: str, default: Optional[float] = None) -> Optional[float]:
         """Extract float value from style string"""
@@ -160,10 +151,7 @@ class StyleExtractor:
         color = self._parse_color_value(raw, default="FFFFFF")
         if color or (raw or "").strip().lower() == "none":
             return color
-        style = cell.get("style", "")
-        if cell.get("vertex") != "1" or self.is_text_style(style) or self.is_group_style(style):
-            return None
-        return "FFFFFF"
+        return "FFFFFF" if cell.get("vertex") == "1" else None
 
     def extract_gradient_color(self, cell: ET.Element) -> Optional[str]:
         """Extract gradientColor."""
@@ -183,10 +171,8 @@ class StyleExtractor:
         return self._parse_color_value(self._get_attr_or_style_value(cell, "strokeColor")) or "000000"
 
     def extract_no_stroke(self, cell: ET.Element) -> bool:
-        """Detect strokeColor=none, set on the cell or implied by the group style."""
+        """Detect strokeColor=none."""
         raw = self._get_attr_or_style_value(cell, "strokeColor")
-        if not raw and self.is_group_style(cell.attrib.get("style", "")):
-            return True
         return raw is not None and raw.strip().lower() == "none"
 
     def extract_font_color(self, cell: ET.Element) -> Optional[str]:
@@ -274,11 +260,10 @@ class StyleExtractor:
         dash_pattern = self._extract_dash_pattern(style_str, stroke_width) if dash else []
         cap, join = self.extract_style_value(style_str, "linecap"), self.extract_style_value(style_str, "linejoin")
         opacity = self.extract_opacity(style_str)
-        no_stroke = self.is_text_style(style_str) or self.extract_no_stroke(cell)
         return Style(
             fill=fill,
             fill_pattern=self._extract_fill_pattern(style_str, fill),
-            stroke=None if no_stroke else self.extract_stroke_color(cell),
+            stroke=None if self.extract_no_stroke(cell) else self.extract_stroke_color(cell),
             stroke_width=stroke_width,
             dash=None if dash_pattern is None else dash,
             dash_pattern=dash_pattern or [],
@@ -295,11 +280,7 @@ class StyleExtractor:
     
     def extract_shape_type(self, cell: ET.Element) -> str:
         """Extract and normalize shape type"""
-        style = cell.attrib.get("style", "")
-
-        # Prefer explicit "shape=..." when present.
-        # draw.io sometimes emits e.g. "ellipse;shape=cloud;..." where the first token is generic.
-        shape_type = self.extract_style_value(style, "shape")
+        shape_type = self.extract_style_value(cell.get("style", ""), "shape")
         if shape_type:
             shape_type = shape_type.lower()
             if shape_type == "swimlane":
@@ -312,13 +293,6 @@ class StyleExtractor:
                 return normalized
             # Keep rhombus/parallelogram/cloud/trapezoid/etc. as-is.
             return shape_type
-
-        if style:
-            first_part = style.split(";")[0].strip().lower()
-            if first_part in SHAPE_NAMES:
-                return SHAPE_NAMES[first_part]
-            if first_part in UNPREFIXED_SHAPES:
-                return first_part
 
         return "rectangle"
 

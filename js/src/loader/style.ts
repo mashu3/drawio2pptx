@@ -1,7 +1,7 @@
 /** Reads the style of draw.io cells, such as "ellipse;fillColor=#FF0000;". */
 import { FILL_PATTERNS } from "../data/lines";
 import { lookup } from "../data/lookup";
-import { EDGE_DEFAULTS, NAMED_STYLES, SHAPE_NAMES, UNPREFIXED_SHAPES, type StyleValues } from "../data/shapes";
+import { EDGE_DEFAULTS, NAMED_STYLES, SHAPE_NAMES, WITHOUT_DEFAULTS, type StyleValues } from "../data/shapes";
 import { attribute, findAll, parseHtml } from "../dom";
 import { create, Shadow, Style } from "../model/model";
 import { parseNumber } from "../numbers";
@@ -24,13 +24,17 @@ export function cssColor(css: string): string | null {
   return parseColor(CSS_COLOR.exec(css)?.[1]);
 }
 
-/** Add what the named styles in a style (text, image, label) stand for, and the defaults of connectors. */
+/**
+ * Replace the named styles in a style (text, image, label) by what they stand for, and add the defaults of
+ * connectors. Names count at any place: what comes later replaces what comes earlier.
+ */
 export function expandNamedStyle(style: string, isEdge = false): string {
-  const given = parseStyle(style);
-  const defaults: Record<string, string> = isEdge ? { ...EDGE_DEFAULTS } : {};
-  for (const name of style.split(";")) Object.assign(defaults, lookup(NAMED_STYLES, name.trim()));
-  const extra = Object.entries(defaults).filter(([key]) => !(key in given)).map(([key, value]) => `${key}=${value}`);
-  return extra.length ? [style.replace(/;+$/, ""), ...extra].join(";") : style;
+  const values = parseStyle("");
+  Object.assign(values, style.startsWith(";") ? WITHOUT_DEFAULTS : isEdge ? EDGE_DEFAULTS : {});
+  for (const part of style.split(";")) {
+    Object.assign(values, part.includes("=") ? parseStyle(part) : lookup(NAMED_STYLES, part));
+  }
+  return Object.entries(values).map(([key, value]) => `${key}=${value}`).join(";");
 }
 
 interface ColorReference {
@@ -75,17 +79,6 @@ export function resolveColorReferences(cells: Element[]): void {
   }
 }
 
-/** Return true if the style is the one of a text. */
-function isTextStyle(style: string): boolean {
-  const first = style.split(";").map((part) => part.trim().toLowerCase()).find(Boolean);
-  return first === "text" || (parseStyle(style).shape ?? "").toLowerCase() === "text";
-}
-
-/** Return true for draw.io's "group" style, which has no fill and no border by default. */
-function isGroupStyle(style: string): boolean {
-  return style.split(";").some((part) => part.trim() === "group");
-}
-
 /** Return a color as RRGGBB, or null if there is none. "default" stands for the given color. */
 function readColor(value: string | null, fallback: string | null = null): string | null {
   const low = (value ?? "").trim().toLowerCase();
@@ -116,7 +109,7 @@ export class CellStyle {
     if (raw?.trim() === "") return "000000";
     const color = readColor(raw, "FFFFFF");
     if (color || (raw ?? "").trim().toLowerCase() === "none") return color;
-    if (attribute(this.cell, "vertex") !== "1" || isTextStyle(this.text) || isGroupStyle(this.text)) return null;
+    if (attribute(this.cell, "vertex") !== "1") return null;
     return "FFFFFF";
   }
 
@@ -131,9 +124,7 @@ export class CellStyle {
 
   /** The line, which is black by default. */
   get stroke(): string | null {
-    if (isTextStyle(this.text)) return null;
     const raw = this.get("strokeColor");
-    if (!raw && isGroupStyle(this.text)) return null;
     return raw?.trim().toLowerCase() === "none" ? null : readColor(raw) ?? "000000";
   }
 
@@ -213,12 +204,9 @@ export class CellStyle {
   /** The type of a shape, with one name for all its spellings. */
   get shapeType(): string {
     const shape = this.values.shape?.toLowerCase();
-    if (shape) {
-      if (shape === "process") return "predefinedprocess"; // Not the same as mxgraph.flowchart.process, a plain box
-      return lookup(SHAPE_NAMES, shape) ?? shape;
-    }
-    const first = this.text.split(";")[0].trim().toLowerCase();
-    return lookup(SHAPE_NAMES, first) ?? (UNPREFIXED_SHAPES.has(first) ? first : "rectangle");
+    if (!shape) return "rectangle";
+    if (shape === "process") return "predefinedprocess"; // Not the same as mxgraph.flowchart.process, a plain box
+    return lookup(SHAPE_NAMES, shape) ?? shape;
   }
 
   /** The opacity (0 to 1) of the whole shape, its fill and its stroke. draw.io uses percent. */

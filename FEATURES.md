@@ -55,7 +55,7 @@ The list covers the settings, shapes and shape libraries of draw.io 32.8.2. Sett
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
 | `rotation`, `flipH`, `flipV` | ✅ | ✅ |  | [rotation-and-flip](spec/cases/rotation-and-flip) |
-| Names of styles (`text`, `icon`, `arrow`, `fancy`, `blue`, `plain-blue`, …) | ✅ | ✅ | Those that draw.io has by default | [style-names](spec/cases/style-names) |
+| Names of styles (`text`, `icon`, `arrow`, `fancy`, `blue`, `plain-blue`, …) | ✅ | ✅ | Those that draw.io has by default, at any place in the style | [style-names](spec/cases/style-names) |
 | `direction` | ✅ | ✅ | Shapes that point elsewhere are freeforms | [rotation-and-flip](spec/cases/rotation-and-flip), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions), [shapes-arrows](spec/cases/shapes-arrows) |
 
 ## Shapes

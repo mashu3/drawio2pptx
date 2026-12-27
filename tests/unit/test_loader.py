@@ -97,13 +97,6 @@ def test_style_extractor_parse_font_style() -> None:
     assert r["bold"] is False and r["italic"] is False
 
 
-def test_style_extractor_is_text_style() -> None:
-    ext = StyleExtractor()
-    assert ext.is_text_style("text;html=1") is True
-    assert ext.is_text_style("shape=text;fillColor=#fff") is True
-    assert ext.is_text_style("ellipse;fillColor=#fff") is False
-
-
 def test_style_extractor_extract_fill_color_attr() -> None:
     ext = StyleExtractor()
     cell = _cell({"fillColor": "#ff0000"})
@@ -218,12 +211,13 @@ def test_style_extractor_extract_shape_type_map() -> None:
     assert ext.extract_shape_type(cell) == "decision"
 
 
-def test_style_extractor_extract_shape_type_first_part() -> None:
+@pytest.mark.parametrize("style, shape", [
+    ("ellipse;fillColor=#fff", "ellipse"), ("html=1;rhombus;", "rhombus"), ("ellipse;triangle", "triangle"),
+    ("ellipse;shape=cloud", "cloud"), ("shape=cloud;ellipse", "ellipse"), ("hexagon;", "rectangle"),
+])
+def test_style_extractor_extract_shape_type_of_names(style: str, shape: str) -> None:
     ext = StyleExtractor()
-    cell = _cell({"style": "ellipse;fillColor=#fff"})
-    assert ext.extract_shape_type(cell) == "ellipse"
-    cell = _cell({"style": "rhombus;fillColor=#fff"})
-    assert ext.extract_shape_type(cell) == "rhombus"
+    assert ext.extract_shape_type(_cell({"style": ext.expand_named_style(style)})) == shape
 
 
 def test_style_extractor_extract_shape_type_default_rectangle() -> None:

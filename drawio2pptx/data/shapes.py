@@ -32,11 +32,6 @@ SHAPE_NAMES: Dict[str, str] = {
     "mxgraph.arrows2.arrow": "right_arrow",
 }
 
-# Shapes that draw.io can also name without "shape="
-UNPREFIXED_SHAPES = frozenset({
-    "rhombus", "process", "triangle", "hexagon", "cloud", "cylinder", "actor", "doubleellipse", "swimlane",
-})
-
 # PowerPoint shapes (names of DrawingML) for the shapes of draw.io
 _PRESETS: Dict[str, str] = {
     # Basic shapes
@@ -74,9 +69,13 @@ _PRESETS: Dict[str, str] = {
 # Shapes without a PowerPoint counterpart that do look like a rectangle
 RECTANGULAR_SHAPES = frozenset({"", "label", "text", "swimlane", "group", "image", "icon", "table", "tablerow"})
 
-# What the named styles of draw.io mean, e.g. in "text;html=1", unless the style says otherwise
+_NO_COLORS = {"fillColor": "none", "strokeColor": "none", "gradientColor": "none"}
+# What the named styles of draw.io mean, e.g. in "text;html=1", unless something after them says otherwise
 NAMED_STYLES: Dict[str, Dict[str, str]] = {
-    "text": {"align": "left", "verticalAlign": "top"},
+    "ellipse": {"shape": "ellipse", "perimeter": "ellipsePerimeter"},
+    "rhombus": {"shape": "rhombus", "perimeter": "rhombusPerimeter"},
+    "triangle": {"shape": "triangle", "perimeter": "trianglePerimeter"},
+    "text": {**_NO_COLORS, "align": "left", "verticalAlign": "top"},
     "image": {
         "shape": "image", "verticalAlign": "top", "verticalLabelPosition": "bottom", "labelBackgroundColor": "default",
     },
@@ -84,10 +83,12 @@ NAMED_STYLES: Dict[str, Dict[str, str]] = {
         "align": "left", "verticalAlign": "middle", "spacingLeft": "52", "fontStyle": "1",
         "imageWidth": "42", "imageHeight": "42", "rounded": "1",
     },
-    "edgeLabel": {"align": "left", "verticalAlign": "top", "fontSize": "11", "labelBackgroundColor": "default"},
-    "swimlane": {"fontStyle": "1"},
-    "group": {"verticalAlign": "top"},
-    "line": {"strokeWidth": "4", "verticalAlign": "top", "spacingTop": "8", "labelBackgroundColor": "default"},
+    "edgeLabel": {
+        **_NO_COLORS, "align": "left", "verticalAlign": "top", "fontSize": "11", "labelBackgroundColor": "default",
+    },
+    "swimlane": {"shape": "swimlane", "fontStyle": "1"},
+    "group": {**_NO_COLORS, "verticalAlign": "top"},
+    "line": {"shape": "line", "strokeWidth": "4", "verticalAlign": "top", "spacingTop": "8", "labelBackgroundColor": "default"},
     "arrow": {"shape": "arrow", "edgeStyle": "none"},
     "fancy": {"shadow": "1", "glass": "1"},
 }
@@ -115,6 +116,8 @@ for _name, _gradient, _fill, _stroke in (
     NAMED_STYLES[_name] = {**NAMED_STYLES["fancy"], **_colors}
 # What the style of a connector has if it does not say something else
 EDGE_DEFAULTS: Dict[str, str] = {"fontSize": "11", "labelBackgroundColor": "default"}
+# A style that starts with ";" does without any defaults
+WITHOUT_DEFAULTS: Dict[str, str] = {"fillColor": "none", "strokeColor": "none", "endArrow": "none"}
 
 # Sizes (px, or a fraction of the height for documents) that draw.io uses if the style has none
 _SIZES: Dict[str, Dict[str, float]] = {
