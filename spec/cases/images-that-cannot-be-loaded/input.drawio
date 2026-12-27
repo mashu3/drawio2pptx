@@ -25,6 +25,30 @@
         <mxCell id="v7" value='a &lt;img src="data:image/png;base64,iVBORw0KGgo$AAAANSUhEUgAAABQAAAAoCAIAAABxU02M"&gt; b' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="360" y="140" width="120" height="60" as="geometry"/>
         </mxCell>
+        <mxCell id="w0" value='WebP &lt;img src="data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoeABQAPm00lkekIyIhKAgAgA2JZQDMSoAAQFBQAP7vKUf43m81s4//7B3/6Dv/0Hf7Jtvb2AAAAA=="&gt; b' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="140" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="w1" value='lossless &lt;img src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvHcAEAAdQlCIXpf+BiOh/AAA="&gt; b' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="200" y="240" width="140" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="w2" value='alpha &lt;img src="data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoeABQAPm00lkekIyIhKAgAgA2JZQDMSoAAQFBQAP7vKUf43m81s4//7B3/6Dv/0Hf7Jtvb2AAAAA=="&gt; b' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="360" y="240" width="140" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="w3" value='AVIF &lt;img src="data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAHgAAABQAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJm1kYXQSAAoGGBE7NgQgMhIUAAMMMMQAAS2SMsIb4JDjQ6w="&gt; b' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="520" y="240" width="140" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="w4" value='no WebP &lt;img src="data:image/webp;base64,bm90aGluZyBhdCBhbGw="&gt; b' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="140" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="w5" value='no AVIF &lt;img src="data:image/avif;base64,bm90aGluZyBhdCBhbGw="&gt; b' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="200" y="340" width="140" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="w6" value='no SVG &lt;img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI1MCI+PHJlY3Q="&gt; b' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="360" y="340" width="140" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="w7" value='no size &lt;img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIvPjwvc3ZnPg=="&gt; b' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="520" y="340" width="140" height="80" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

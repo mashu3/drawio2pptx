@@ -148,13 +148,47 @@ def extract_data_uri_image(data_uri: str) -> Optional[bytes]:
         return None
 
 
+def _get_web_image_size(content: bytes) -> Optional[Tuple[float, float]]:
+    """Return the size of a WebP or AVIF image, or None if it is something else or broken."""
+    def number(start: int, length: int, order: str = "little") -> int:
+        return int.from_bytes(content[start:start + length], order)
+
+    size = (0, 0)
+    if content[:4] == b"RIFF" and content[8:12] == b"WEBP" and len(content) >= 30:
+        kind = content[12:16]
+        if kind == b"VP8 ":
+            size = (number(26, 2) & 0x3FFF, number(28, 2) & 0x3FFF)
+        elif kind == b"VP8L":
+            size = ((number(21, 4) & 0x3FFF) + 1, (number(21, 4) >> 14 & 0x3FFF) + 1)
+        elif kind == b"VP8X":
+            size = (number(24, 3) + 1, number(27, 3) + 1)
+    elif content[4:12] in (b"ftypavif", b"ftypavis"):
+        # The parts of an image that consists of several ones have a size too, but a smaller one
+        starts = [match.end() + 4 for match in re.finditer(b"ispe", content[:10000])]
+        size = max(((number(start, 4, "big"), number(start + 4, 4, "big")) for start in starts), default=size)
+    return size if all(size) else None
+
+
+def is_broken_data_uri(data_uri: str) -> bool:
+    """Whether an image in a data URI, whose size is not known, is broken. SVG images can be without a size."""
+    if not data_uri.lower().startswith("data:"):
+        return False
+    content = extract_data_uri_image(data_uri)
+    if not content or not is_svg_image(content, data_uri):
+        return True
+    try:
+        return ET.QName(ET.fromstring(content, _svg_parser())).localname != "svg"
+    except (ValueError, SyntaxError):
+        return True
+
+
 def get_data_uri_size(data_uri: str) -> Optional[Tuple[float, float]]:
     """Return the size of an image in a data URI, or None if it is not known."""
     content = extract_data_uri_image(data_uri)
     if not content:
         return None
     if not is_svg_image(content, data_uri):
-        size = get_image_size(content)
+        size = _get_web_image_size(content) or get_image_size(content)
         return size if size[0] and size[1] else None
     try:
         return _get_svg_size(ET.fromstring(content, _svg_parser()))

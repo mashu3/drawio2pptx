@@ -139,12 +139,47 @@ export function normalizeImagePath(path: string): string {
   return relative.startsWith("img/") && !path.startsWith("//") ? `https://app.diagrams.net/${relative}` : path;
 }
 
+/** Return the size of a WebP or AVIF image, or null if it is something else or broken. */
+function readWebImageSize(content: Uint8Array): Size | null {
+  const start = String.fromCharCode(...content.subarray(0, 10000));
+  const view = new DataView(content.buffer, content.byteOffset, content.byteLength);
+  let size: Size = [0, 0];
+  if (/^RIFF[^]{4}WEBP/.test(start) && content.length >= 30) {
+    const kind = start.slice(12, 16);
+    const bits = view.getUint32(21, true);
+    if (kind === "VP8 ") size = [view.getUint16(26, true) & 0x3fff, view.getUint16(28, true) & 0x3fff];
+    if (kind === "VP8L") size = [(bits & 0x3fff) + 1, ((bits >>> 14) & 0x3fff) + 1];
+    if (kind === "VP8X") size = [(view.getUint32(23, true) >>> 8) + 1, (view.getUint32(26, true) >>> 8) + 1];
+  } else if (/^[^]{4}ftypavi[fs]/.test(start)) {
+    // The parts of an image that consists of several ones have a size too, but a smaller one
+    for (const match of start.matchAll(/ispe/g)) {
+      if (match.index + 16 > content.length) break;
+      const [width, height] = [view.getUint32(match.index + 8), view.getUint32(match.index + 12)];
+      if (width > size[0] || (width === size[0] && height > size[1])) size = [width, height];
+    }
+  }
+  return size[0] && size[1] ? size : null;
+}
+
+/** Whether an image in a data URI, whose size is not known, is broken. SVG images can be without a size. */
+export function isBrokenDataUri(uri: string): boolean {
+  if (!/^data:/i.test(uri)) return false;
+  try {
+    const content = readDataUri(uri);
+    if (!/^[^,]*svg/i.test(uri) && !isSvg(content)) return true;
+    const root = new DOMParser().parseFromString(new TextDecoder().decode(content), "image/svg+xml").documentElement;
+    return root.localName !== "svg" || root.getElementsByTagName("parsererror").length > 0;
+  } catch {
+    return true; // broken images raise all kinds of errors
+  }
+}
+
 /** Return the size of an image in a data URI, or null if it is not known. */
 export function getDataUriSize(uri: string): Size | null {
   if (!uri.startsWith("data:")) return null;
   try {
     const content = readDataUri(uri);
-    if (!/^[^,]*svg/i.test(uri) && !isSvg(content)) return identify(content)?.size ?? null;
+    if (!/^[^,]*svg/i.test(uri) && !isSvg(content)) return readWebImageSize(content) ?? identify(content)?.size ?? null;
     return getSvgSize(new DOMParser().parseFromString(new TextDecoder().decode(content), "image/svg+xml").documentElement);
   } catch {
     return null; // broken images raise all kinds of errors
