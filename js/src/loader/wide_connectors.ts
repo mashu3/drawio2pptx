@@ -9,6 +9,15 @@ import {
 const ARROW_WIDTH = 10;
 const ARROW_HEAD = 30;
 
+/** Drawn as a shape instead of a line. */
+const SHAPES = [
+  "link", "flexarrow", "arrow", "taperedarrow", "mxgraph.networks.comm_link_edge",
+  "mxgraph.arrows2.wedgearrow", "mxgraph.arrows2.wedgearrowdashed", "mxgraph.arrows2.wedgearrowdashed2",
+];
+const NOT_FILLED = ["link", "mxgraph.arrows2.wedgearrowdashed", "mxgraph.arrows2.wedgearrowdashed2"];
+/** Of a dashed wedge. */
+const MOST_STEPS = 1000;
+
 /** An arrowhead of a band. */
 interface Head {
   length: number;
@@ -79,6 +88,30 @@ function drawBand(points: Point[], halfWidth: HalfWidth, [startHead, endHead]: [
   ], true);
 }
 
+/** A lightning flash between two points. */
+function drawFlash(start: Point, end: Point): Command[] {
+  const [dx, dy] = [end[0] - start[0], end[1] - start[1]];
+  // How far its corners are along and beside the line, as parts of its length
+  const corners = [[0.05, 0], [0.59, -0.09], [0.53, 0.03], [0.95, 0], [0.41, 0.09], [0.47, -0.03]];
+  return toCommands(corners.map(([along, beside]): Point =>
+    [start[0] + dx * along - dy * beside, start[1] + dy * along + dx * beside]), true);
+}
+
+/** A wedge that ends in a point, or the lines across it if there are steps. */
+function drawWedge(start: Point, end: Point, halfWidth: number, steps: number): Command[] {
+  const [nx, ny] = normal(start, end);
+  if (!steps) {
+    const sides = [-halfWidth, halfWidth].map((by): Point => [start[0] + nx * by, start[1] + ny * by]);
+    return toCommands([...sides, end], true);
+  }
+  return Array.from({ length: steps + 1 }, (_, step) => {
+    const [x, y] = towards(start, end, (distance(start, end) * step) / steps);
+    // draw.io draws a short line at the end, too
+    const half = halfWidth * (1 - (step < steps ? step : 0.98 * step) / steps);
+    return toCommands([[x - nx * half, y - ny * half], [x + nx * half, y + ny * half]], false);
+  }).flat();
+}
+
 function drawOutline(connector: ConnectorElement, shape: string, values: StyleValues): Command[] {
   const line = Math.max(connector.style.stroke_width, 0);
   const number = (key: string, fallback: number) => styleNumber(values, key, fallback);
@@ -87,8 +120,18 @@ function drawOutline(connector: ConnectorElement, shape: string, values: StyleVa
     connector.start_arrow && measure(connector.start_arrow.size ?? 6, connector.start_arrow, "startWidth"),
     connector.end_arrow && measure(connector.end_arrow.size ?? 6, connector.end_arrow, "endWidth"),
   ];
+  const ends: [Point, Point] = [connector.points[0], connector.points[connector.points.length - 1]];
+  if (shape.endsWith("comm_link_edge")) return drawFlash(...ends);
+  if (shape.includes("wedgearrow")) {
+    let steps = shape.endsWith("dashed") ? 8 : 0;
+    if (shape.endsWith("dashed2")) {
+      const size = number("stepSize", 10);
+      steps = size > 0 ? Math.min(Math.trunc(distance(...ends) / size), MOST_STEPS) : 0;
+      if (!steps) return toCommands([ends[0], ends[0]], false);
+    }
+    return drawWedge(...ends, Math.max(number("startWidth", 20), 0), steps);
+  }
   if (shape === "arrow") {
-    const ends = [connector.points[0], connector.points[connector.points.length - 1]];
     return drawBand(ends, () => ARROW_WIDTH / 2, [null, { length: ARROW_HEAD, halfWidth: ARROW_HEAD / 2, notch: 0 }]);
   }
   if (shape === "taperedarrow") {
@@ -115,12 +158,15 @@ function drawOutline(connector: ConnectorElement, shape: string, values: StyleVa
 /**
  * Return what is drawn for a connector: itself, a shape instead of it, or two lines on top of each other.
  *
+ * Nothing is drawn if it has no length.
+ *
  * The fill of its style is the one of the wide part.
  */
 export function widen(connector: ConnectorElement, name: string, values: StyleValues): (ConnectorElement | ShapeElement)[] {
   const { style, id, link } = connector;
   const shape = name.toLowerCase();
-  if (["link", "flexarrow", "arrow", "taperedarrow"].includes(shape)) {
+  if (connector.points.every((point) => distance(connector.points[0], point) < 1)) return [];
+  if (SHAPES.includes(shape)) {
     const commands = drawOutline(connector, shape, values);
     const points = commands.filter((command): command is ["M" | "L", number, number] => command.length > 1);
     const [xs, ys] = [points.map((point) => point[1]), points.map((point) => point[2])];
@@ -128,7 +174,7 @@ export function widen(connector: ConnectorElement, name: string, values: StyleVa
     const part = create(VectorPart, {
       commands: commands.map((command) =>
         command.length > 1 ? [command[0], command[1]! - x, command[2]! - y] as Command : command),
-      fill: shape === "link" ? null : SHAPE_FILL, stroke: SHAPE_STROKE,
+      fill: NOT_FILLED.includes(shape) ? null : SHAPE_FILL, stroke: SHAPE_STROKE,
       stroke_width: style.stroke_width, dashed: Boolean(style.dash),
     });
     return [create(ShapeElement, {

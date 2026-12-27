@@ -6,7 +6,7 @@ import type { Outline } from "../geom/perimeter";
 import { Rect } from "../geom/rect";
 import { normalizeImagePath } from "../media/image_utils";
 import {
-  create, Header, Label, Picture, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
+  create, Header, Label, Picture, ShapeElement, TextElement, TextParagraph, TextRun, Transform,
   type Insets,
 } from "../model/model";
 import { findCell, getAbsolutePosition, parseGeometry } from "./geometry";
@@ -68,10 +68,7 @@ export class ShapeReader {
     const shape = create(ShapeElement, {
       id: cell.getAttribute("id"), link: cell.getAttribute("link"), x, y, w, h,
       transform: buildTransform(values),
-      style: create(Style, {
-        ...style.build(page, style.fill), gradient_color: style.gradientColor,
-        gradient_direction: values.gradientDirection || null,
-      }),
+      style: style.build(page),
     });
     const { image } = values;
     // Only shape=image is an image. Any other box keeps its look and shows a small icon

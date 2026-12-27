@@ -1,5 +1,5 @@
 """
-Connectors that draw.io draws wider than a line: links, block arrows, tapered lines, pipes and wires.
+Connectors that draw.io draws wider than a line: links, block arrows, tapered lines, wedges, flashes, pipes and wires.
 """
 import math
 from dataclasses import replace
@@ -14,6 +14,14 @@ Point = Tuple[float, float]
 # Of the plain arrow: width of the line, and width and length of the head
 _ARROW_WIDTH = 10.0
 _ARROW_HEAD = 30.0
+
+# Drawn as a shape instead of a line
+_SHAPES = (
+    "link", "flexarrow", "arrow", "taperedarrow", "mxgraph.networks.comm_link_edge",
+    "mxgraph.arrows2.wedgearrow", "mxgraph.arrows2.wedgearrowdashed", "mxgraph.arrows2.wedgearrowdashed2",
+)
+_NOT_FILLED = ("link", "mxgraph.arrows2.wedgearrowdashed", "mxgraph.arrows2.wedgearrowdashed2")
+_MOST_STEPS = 1000  # of a dashed wedge
 
 
 class Head(NamedTuple):
@@ -93,6 +101,32 @@ def _draw_band(
     return _path(outline, close=True)
 
 
+def _draw_flash(start: Point, end: Point) -> List[tuple]:
+    """A lightning flash between two points."""
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    # How far its corners are along and beside the line, as parts of its length
+    corners = [(0.05, 0.0), (0.59, -0.09), (0.53, 0.03), (0.95, 0.0), (0.41, 0.09), (0.47, -0.03)]
+    return _path(
+        [(start[0] + dx * along - dy * beside, start[1] + dy * along + dx * beside) for along, beside in corners],
+        close=True,
+    )
+
+
+def _draw_wedge(start: Point, end: Point, half_width: float, steps: int) -> List[tuple]:
+    """A wedge that ends in a point, or the lines across it if there are steps."""
+    nx, ny = _normal(start, end)
+    if not steps:
+        sides = [(start[0] + nx * by, start[1] + ny * by) for by in (-half_width, half_width)]
+        return _path([*sides, end], close=True)
+    commands = []
+    for step in range(steps + 1):
+        x, y = _towards(start, end, math.dist(start, end) * step / steps)
+        # draw.io draws a short line at the end, too
+        half = half_width * (1 - (step if step < steps else 0.98 * step) / steps)
+        commands += _path([(x - nx * half, y - ny * half), (x + nx * half, y + ny * half)], close=False)
+    return commands
+
+
 def _draw_outline(connector: ConnectorElement, shape: str, values: Mapping[str, str]) -> List[tuple]:
     line = max(connector.style.stroke_width, 0.0)
     arrows = (connector.start_arrow, connector.end_arrow)
@@ -104,6 +138,17 @@ def _draw_outline(connector: ConnectorElement, shape: str, values: Mapping[str, 
     if shape == "arrow":
         head = Head(_ARROW_HEAD, _ARROW_HEAD / 2)
         return _draw_band([connector.points[0], connector.points[-1]], lambda _: _ARROW_WIDTH / 2, (None, head))
+    ends = connector.points[0], connector.points[-1]
+    if shape.endswith("comm_link_edge"):
+        return _draw_flash(*ends)
+    if "wedgearrow" in shape:
+        steps = 8 if shape.endswith("dashed") else 0
+        if shape.endswith("dashed2"):
+            size = style_number(values, "stepSize", 10.0)
+            steps = min(int(math.dist(*ends) / size), _MOST_STEPS) if size > 0 else 0
+            if not steps:
+                return _path([ends[0], ends[0]], close=False)
+        return _draw_wedge(*ends, max(style_number(values, "startWidth", 20.0), 0.0), steps)
     if shape == "taperedarrow":
         widths = [max(style_number(values, name, size), 0) for name, size in (("startWidth", 12.0), ("endWidth", 2.0))]
         heads = []
@@ -131,17 +176,21 @@ def widen(connector: ConnectorElement, shape: str, values: Mapping[str, str]) ->
     """
     Return what is drawn for a connector: itself, a shape instead of it, or two lines on top of each other.
 
+    Nothing is drawn if it has no length.
+
     The fill of its style is the one of the wide part.
     """
     style, shape = connector.style, shape.lower()
-    if shape in ("link", "flexarrow", "arrow", "taperedarrow"):
+    if all(math.dist(connector.points[0], point) < 1 for point in connector.points):
+        return []
+    if shape in _SHAPES:
         commands = _draw_outline(connector, shape, values)
         xs = [command[1] for command in commands if len(command) > 1]
         ys = [command[2] for command in commands if len(command) > 1]
         x, y = min(xs), min(ys)
         commands = [(command[0], command[1] - x, command[2] - y) if len(command) > 1 else command for command in commands]
         part = VectorPart(
-            commands, fill=None if shape == "link" else SHAPE_FILL, stroke=SHAPE_STROKE,
+            commands, fill=None if shape in _NOT_FILLED else SHAPE_FILL, stroke=SHAPE_STROKE,
             stroke_width=style.stroke_width, dashed=bool(style.dash),
         )
         return [ShapeElement(

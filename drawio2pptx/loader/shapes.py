@@ -12,7 +12,7 @@ from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..geom.perimeter import Outline, Rect
 from ..media.image_utils import normalize_image_path
 from ..model.intermediate import (
-    Header, Label, Picture, ShapeElement, Style, TextElement, TextParagraph, TextRun, Transform,
+    Header, Label, Picture, ShapeElement, TextElement, TextParagraph, TextRun, Transform,
 )
 from .geometry import PageCells, get_absolute_position, parse_geometry
 from .frames import glossy_parts, headless_parts, needs_parts, swimlane_parts
@@ -71,7 +71,7 @@ class ShapeReader:
         (x, y, w, h), shape_type, values = outline.area, outline.shape_type, outline.style
         shape = ShapeElement(
             id=cell.get("id"), link=cell.get("link"), x=x, y=y, w=w, h=h,
-            transform=build_transform(values), style=self._build_style(cell, cells.page),
+            transform=build_transform(values), style=self.style_extractor.build_style(cell, cells.page),
         )
         image = values.get("image")
         # Only shape=image is an image. Any other box keeps its look and shows a small icon
@@ -141,13 +141,6 @@ class ShapeReader:
                 if "0" in (values.get("swimlaneHead"), values.get("swimlaneBody")):
                     shape.parts = headless_parts(values, w, h, shape.style.stroke_width)
         return shape
-
-    def _build_style(self, cell: ET.Element, page: ET.Element) -> Style:
-        extractor = self.style_extractor
-        style = extractor.build_style(cell, page, extractor.extract_fill_color(cell))
-        style.gradient_color = extractor.extract_gradient_color(cell)
-        style.gradient_direction = extractor.extract_gradient_direction(cell)
-        return style
 
     def _add_label(
         self, shape: ShapeElement, cell: ET.Element, shape_type: str, values: Mapping[str, str], is_image: bool

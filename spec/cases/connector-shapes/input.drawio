@@ -184,6 +184,27 @@
             </Array>
           </mxGeometry>
         </mxCell>
+        <mxCell id="flash" value="" style="html=1;shape=mxgraph.networks.comm_link_edge;strokeWidth=2;endArrow=none;fillColor=#CCCCCC;strokeColor=#6881B3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="760" as="sourcePoint"/><mxPoint x="200" y="820" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="wedge" value="" style="html=1;shape=mxgraph.arrows2.wedgeArrow;startWidth=12;fillColor=#CCCCCC;strokeColor=#6881B3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="300" y="760" as="sourcePoint"/><mxPoint x="460" y="820" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="wedge-dashed" value="" style="html=1;shape=mxgraph.arrows2.wedgeArrowDashed;fillColor=#CCCCCC;strokeColor=#6881B3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="560" y="820" as="sourcePoint"/><mxPoint x="720" y="760" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="wedge-steps" value="" style="html=1;shape=mxgraph.arrows2.wedgeArrowDashed2;stepSize=6;startWidth=8;fillColor=#CCCCCC;strokeColor=#6881B3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="880" as="sourcePoint"/><mxPoint x="200" y="900" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="flex-gradient" value="" style="html=1;shape=flexArrow;fillColor=#0066CC;gradientColor=#D4E1F5;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="300" y="880" as="sourcePoint"/><mxPoint x="460" y="920" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="no-length-box" value="" style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="880" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="no-length" value="label" style="html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.75;exitY=0;entryX=0.75;entryY=0;" source="no-length-box" target="no-length-box" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

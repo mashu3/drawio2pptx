@@ -185,7 +185,7 @@ class ConnectorReader:
 
         edge_style = values.get("edgeStyle", "").lower()
         orthogonal = "orthogonal" in edge_style or "elbow" in edge_style
-        style = self.style_extractor.build_style(cell, cells.page, self.style_extractor.extract_fill_color(cell))
+        style = self.style_extractor.build_style(cell, cells.page)
         bezier = values.get("bezier") == "1" and values.get("curved") == "1"
         radius = self.style_extractor.extract_style_float(style_str, "arcSize", 20.0) / 2
         connector = ConnectorElement(

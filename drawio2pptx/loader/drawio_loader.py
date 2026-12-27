@@ -118,7 +118,9 @@ class DrawIOLoader:
                 values = self.style_extractor.extract_style_values(cell.get("style", ""))
                 lines[cell] = (values, connector.points)
                 # The labels are in front of the line
-                items.append((cell, [*widen(connector, values.get("shape", ""), values), *labels]))
+                drawn = [*widen(connector, values.get("shape", ""), values), *labels]
+                if drawn:
+                    items.append((cell, drawn))
                 if connector.id:
                     outlines[connector.id] = outline_of_line(connector.points)
 

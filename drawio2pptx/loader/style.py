@@ -252,16 +252,19 @@ class StyleExtractor:
             return "hachure" if sketched and fill not in (None, "FFFFFF") else None
         return name if name in FILL_PATTERNS else None
 
-    def build_style(self, cell: ET.Element, page: ET.Element, fill: Optional[str] = None) -> Style:
-        """How a shape or connector is painted, except for the gradient."""
+    def build_style(self, cell: ET.Element, page: ET.Element) -> Style:
+        """How a shape or connector is painted."""
         style_str = cell.get("style", "")
         stroke_width = self.extract_style_float(style_str, "strokeWidth", 1.0)
         dash = self.extract_dash(style_str)
         dash_pattern = self._extract_dash_pattern(style_str, stroke_width) if dash else []
         cap, join = self.extract_style_value(style_str, "linecap"), self.extract_style_value(style_str, "linejoin")
         opacity = self.extract_opacity(style_str)
+        fill = self.extract_fill_color(cell)
         return Style(
             fill=fill,
+            gradient_color=self.extract_gradient_color(cell),
+            gradient_direction=self.extract_gradient_direction(cell),
             fill_pattern=self.extract_fill_pattern(style_str, fill),
             stroke=None if self.extract_no_stroke(cell) else self.extract_stroke_color(cell),
             stroke_width=stroke_width,

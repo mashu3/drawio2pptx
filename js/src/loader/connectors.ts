@@ -260,7 +260,7 @@ export function readConnector(
     source_id: sourceId, target_id: targetId,
     start_arrow: readArrow(values, "start", style.stroke, "none"),
     end_arrow: readArrow(values, "end", style.stroke, "classic"),
-    style: style.build(page, style.fill),
+    style: style.build(page),
   });
   hatchArrows(connector, values);
   const labels = readLabels(cell, style, page, connector);

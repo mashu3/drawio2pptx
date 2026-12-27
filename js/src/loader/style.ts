@@ -183,14 +183,15 @@ export class CellStyle {
     return lookup(FILL_PATTERNS, name) ? name : null;
   }
 
-  /** How a shape or connector is painted, except for the gradient. */
-  build(page: Element, fill: string | null = null): Style {
+  /** How a shape or connector is painted. */
+  build(page: Element): Style {
     const strokeWidth = this.number("strokeWidth", 1);
-    const { dash, opacity } = this;
+    const { dash, fill, opacity } = this;
     const { linecap: cap, linejoin: join } = this.values;
     const pattern = dash ? this.getDashPattern(strokeWidth) : [];
     return create(Style, {
-      fill, fill_pattern: this.getFillPattern(fill), stroke: this.stroke, stroke_width: strokeWidth,
+      fill, gradient_color: this.gradientColor, gradient_direction: this.values.gradientDirection || null,
+      fill_pattern: this.getFillPattern(fill), stroke: this.stroke, stroke_width: strokeWidth,
       dash: pattern && dash, dash_pattern: pattern ?? [],
       line_cap: cap === "round" || cap === "square" ? cap : null,
       line_join: join === "round" || join === "bevel" || join === "miter" ? join : null,
