@@ -1,0 +1,100 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="small title" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="large title" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=40;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="arcSize" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=30;arcSize=30;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="absolute" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=30;absoluteArcSize=1;arcSize=30;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="no title" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=0;" vertex="1" parent="1">
+          <mxGeometry x="680" y="40" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="corners" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=20;swimlaneCorners=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="small, corners" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=6;arcSize=30;swimlaneCorners=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="160" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="absolute, corners" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=8;absoluteArcSize=1;arcSize=40;swimlaneCorners=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="160" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="left" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;horizontal=0;startSize=25;" vertex="1" parent="1">
+          <mxGeometry x="520" y="160" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="left, small" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;horizontal=0;startSize=6;arcSize=30;swimlaneCorners=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="160" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="glass" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=30;glass=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="footer" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=30;footerSize=20;" vertex="1" parent="1">
+          <mxGeometry x="200" y="280" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="small footer" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=30;arcSize=30;footerSize=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="280" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="no line at the title" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=30;swimlaneHead=0;" vertex="1" parent="1">
+          <mxGeometry x="520" y="280" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="separator" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=30;separatorColor=#FF0000;" vertex="1" parent="1">
+          <mxGeometry x="680" y="280" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="separator, small" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=8;arcSize=30;swimlaneCorners=1;separatorColor=#FF0000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="shadow" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=20;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="400" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="gradient" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=20;gradientColor=#FF0000;" vertex="1" parent="1">
+          <mxGeometry x="360" y="400" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="body" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=20;swimlaneFillColor=#FFF2CC;glass=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="520" y="400" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="left, footer" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=20;footerSize=15;horizontal=0;separatorColor=#FF0000;" vertex="1" parent="1">
+          <mxGeometry x="680" y="400" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="south" style="swimlane;html=1;fillColor=#DAE8FC;startSize=20;direction=south;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="west" style="swimlane;html=1;fillColor=#DAE8FC;startSize=20;direction=west;" vertex="1" parent="1">
+          <mxGeometry x="200" y="520" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="north" style="swimlane;html=1;fillColor=#DAE8FC;startSize=20;direction=north;" vertex="1" parent="1">
+          <mxGeometry x="360" y="520" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="south, left" style="swimlane;html=1;fillColor=#DAE8FC;horizontal=0;startSize=20;rounded=1;direction=south;" vertex="1" parent="1">
+          <mxGeometry x="520" y="520" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="west, left" style="swimlane;html=1;fillColor=#DAE8FC;horizontal=0;startSize=20;rounded=1;direction=west;" vertex="1" parent="1">
+          <mxGeometry x="680" y="520" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="north, left" style="swimlane;html=1;fillColor=#DAE8FC;horizontal=0;startSize=20;rounded=1;direction=north;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value="south, footer" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=25;direction=south;glass=1;footerSize=15;" vertex="1" parent="1">
+          <mxGeometry x="200" y="640" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="west, gradient" style="swimlane;html=1;rounded=1;fillColor=#DAE8FC;startSize=25;direction=west;gradientColor=#FF0000;" vertex="1" parent="1">
+          <mxGeometry x="360" y="640" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" value="north, open" style="swimlane;html=1;startSize=0;swimlaneHead=0;direction=north;" vertex="1" parent="1">
+          <mxGeometry x="520" y="640" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="table, south" style="shape=table;html=1;startSize=25;container=1;collapsible=0;childLayout=tableLayout;direction=south;rounded=1;fillColor=#DAE8FC;" vertex="1" parent="1">
+          <mxGeometry x="680" y="640" width="120" height="80" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

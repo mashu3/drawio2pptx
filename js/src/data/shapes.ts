@@ -155,3 +155,18 @@ export function cornerRadius(style: StyleValues, w: number, h: number): number {
     : (Math.min(w, h) * styleNumber(style, "arcSize", 15)) / 100;
   return Math.max(0, Math.min(radius, w / 2, h / 2));
 }
+
+/** The size of a title that swimlaneCorners=1 goes by if it is smaller. */
+const LEAST_ROUND_TITLE = 20;
+
+/** Radius (px) of the corners of a rounded swimlane, which depends on the size of its title. */
+export function swimlaneRadius(style: StyleValues, w: number, h: number, titleSize: number): number {
+  const length = style.horizontal === "0" ? w : h;
+  const title = Math.min(titleSize, length);
+  const hasCorners = style.swimlaneCorners === "1";
+  const size = hasCorners ? Math.max(title, Math.min(LEAST_ROUND_TITLE, w / 3, h / 3)) : title;
+  const radius = style.absoluteArcSize === "1"
+    ? Math.min(styleNumber(style, "arcSize", 20) / 2, w / 2, h / 2)
+    : (size * styleNumber(style, "arcSize", 15)) / 100 * 3;
+  return Math.max(0, Math.min(radius, length - title, hasCorners ? length / 2 : title));
+}

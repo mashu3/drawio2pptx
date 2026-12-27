@@ -173,3 +173,20 @@ def corner_radius(style: Mapping[str, str], w: float, h: float) -> float:
     else:
         radius = min(w, h) * style_number(style, "arcSize", 15.0) / 100
     return max(0.0, min(radius, w / 2, h / 2))
+
+
+_LEAST_ROUND_TITLE = 20.0  # The size of a title that swimlaneCorners=1 goes by if it is smaller
+
+
+def swimlane_radius(style: Mapping[str, str], w: float, h: float, title: float) -> float:
+    """Radius (px) of the corners of a rounded swimlane, which depends on the size of its title."""
+    length = w if style.get("horizontal", "1") == "0" else h
+    title = min(title, length)
+    is_absolute = style.get("absoluteArcSize") == "1"
+    has_corners = style.get("swimlaneCorners") == "1"
+    if is_absolute:
+        radius = min(style_number(style, "arcSize", 20.0) / 2, w / 2, h / 2)
+    else:
+        size = max(title, min(_LEAST_ROUND_TITLE, w / 3, h / 3)) if has_corners else title
+        radius = size * style_number(style, "arcSize", 15.0) / 100 * 3
+    return max(0.0, min(radius, length - title, length / 2 if has_corners else title))

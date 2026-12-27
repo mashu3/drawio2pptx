@@ -1,5 +1,5 @@
 /** Turns the vertices of draw.io into shapes of the intermediate model. */
-import { cornerRadius, shapeSize, styleNumber, type StyleValues } from "../data/shapes";
+import { cornerRadius, shapeSize, styleNumber, swimlaneRadius, type StyleValues } from "../data/shapes";
 import { attribute } from "../dom";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
 import type { Outline } from "../geom/perimeter";
@@ -126,11 +126,16 @@ export class ShapeReader {
     if (shape.preset === "line" && (values.direction === "north" || values.direction === "south")) {
       shape.preset = "upright-line";
     }
-    if (shape.preset === "rect" && !shape.parts.length && values.rounded === "1") {
-      shape.preset = "roundRect";
-      shape.adjustments = [cornerRadius(values, w, h) / Math.min(w, h)];
-    }
     const hasTitle = shapeType === "swimlane" || shapeType === "table";
+    const title = hasTitle ? shapeSize(shapeType, values, "startSize") : 0;
+    let radius = 0;
+    if (shape.preset === "rect" && !shape.parts.length && values.rounded === "1") {
+      radius = title > 0 ? swimlaneRadius(values, w, h, title) : cornerRadius(values, w, h);
+      if (radius > 0 || !hasTitle) {
+        shape.preset = "roundRect";
+        shape.adjustments = [Math.min(radius / Math.min(w, h), 0.5)];
+      }
+    }
     const { style: { fill, stroke_width: strokeWidth } } = shape;
     if (["rect", "roundRect", "ellipse"].includes(shape.preset ?? "") && !shape.parts.length) {
       shape.style.line_cap = shape.style.line_join = null; // draw.io only uses them for other shapes
@@ -146,13 +151,12 @@ export class ShapeReader {
       shape.style.stroke = parseColor(values.imageBorder);
     }
     const bodyFill = style.swimlaneFill;
-    const headerSize = hasTitle ? shapeSize(shapeType, values, "startSize") : 0;
-    if (headerSize > 0 && needsParts(values, fill !== null)) {
+    if (title > 0 && needsParts(values, fill !== null, title, radius)) {
       const separator = parseColor(values.separatorColor);
-      shape.parts = swimlaneParts(values, w, h, headerSize, bodyFill, separator, strokeWidth, fill !== null);
-    } else if (headerSize > 0) {
+      shape.parts = swimlaneParts(values, w, h, title, bodyFill, separator, strokeWidth, fill !== null, radius);
+    } else if (title > 0) {
       shape.header = create(Header, {
-        size: headerSize, horizontal: (values.horizontal ?? "1") === "1",
+        size: title, horizontal: (values.horizontal ?? "1") === "1",
         line: values.swimlaneLine !== "0", body_fill: bodyFill, body_pattern: style.getFillPattern(bodyFill),
       });
     } else if (shapeType === "swimlane") {

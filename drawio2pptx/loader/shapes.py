@@ -7,7 +7,7 @@ from typing import Mapping, Optional, Tuple
 
 from lxml import etree as ET
 
-from ..data.shapes import corner_radius, shape_size, style_number
+from ..data.shapes import corner_radius, shape_size, style_number, swimlane_radius
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..geom.perimeter import Outline, Rect
 from ..media.image_utils import normalize_image_path
@@ -128,12 +128,17 @@ class ShapeReader:
                 shape.style.fill = shape.style.stroke = None
         if shape.preset == "line" and values.get("direction") in ("north", "south"):
             shape.preset = "upright-line"
+        has_title = shape_type in ("swimlane", "table")
+        title = shape_size(shape_type, values, "startSize") if has_title else 0.0
+        radius = 0.0
         if shape.preset == "rect" and not shape.parts and values.get("rounded") == "1":
-            shape.preset = "roundRect"
-            shape.adjustments = [corner_radius(values, w, h) / min(w, h)]
+            radius = swimlane_radius(values, w, h, title) if title > 0 else corner_radius(values, w, h)
+            if radius > 0 or not has_title:
+                shape.preset = "roundRect"
+                shape.adjustments = [min(radius / min(w, h), 0.5)]
         if shape.preset in ("rect", "roundRect", "ellipse") and not shape.parts:
             shape.style.line_cap = shape.style.line_join = None  # draw.io only uses them for other shapes
-            if shape_type not in ("swimlane", "table"):
+            if not has_title:
                 shape.parts = box_parts(
                     shape.preset, values, w, h, shape.style.stroke_width, bool(shape.style.fill),
                     self.style_extractor.color_parser.parse, shape_type in ("rectangle", "label"),
@@ -143,20 +148,19 @@ class ShapeReader:
             # Behind the image
             shape.style.fill = self.style_extractor.color_parser.parse(values.get("imageBackground"))
             shape.style.stroke = self.style_extractor.color_parser.parse(values.get("imageBorder"))
-        if shape_type in ("swimlane", "table"):
-            size = shape_size(shape_type, values, "startSize")
+        if has_title:
             has_fill = shape.style.fill is not None
             body_fill = self.style_extractor.extract_swimlane_fill_color(cell)
             body_pattern = self.style_extractor.extract_fill_pattern(cell.get("style", ""), body_fill)
-            if size > 0 and needs_parts(values, has_fill):
+            if title > 0 and needs_parts(values, has_fill, title, radius):
                 shape.parts = swimlane_parts(
-                    values, w, h, size, body_fill,
+                    values, w, h, title, body_fill,
                     self.style_extractor.color_parser.parse(values.get("separatorColor")),
-                    shape.style.stroke_width, has_fill,
+                    shape.style.stroke_width, has_fill, radius,
                 )
-            elif size > 0:
+            elif title > 0:
                 shape.header = Header(
-                    size=size,
+                    size=title,
                     horizontal=values.get("horizontal", "1") == "1",
                     line=values.get("swimlaneLine") != "0",
                     body_fill=body_fill,

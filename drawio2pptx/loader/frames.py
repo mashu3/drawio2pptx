@@ -129,11 +129,12 @@ def box_parts(
     return [VectorPart(_outline(preset, w, h, r), SHAPE_FILL, SHAPE_STROKE, stroke_width), *parts] if parts else []
 
 
-def needs_parts(style: Mapping[str, str], has_fill: bool) -> bool:
+def needs_parts(style: Mapping[str, str], has_fill: bool, title: float, r: float) -> bool:
     """Whether a swimlane has something that a rectangle with a colored header cannot show."""
     return (
         style.get("swimlaneHead") == "0" or style.get("swimlaneBody") == "0" or style.get("isCollection") == "1"
-        or style.get("separatorColor", "none") != "none" or style_number(style, "footerSize", 0.0) > 0 or (style.get("glass") == "1" and has_fill)
+        or style.get("separatorColor", "none") != "none" or style_number(style, "footerSize", 0.0) > 0
+        or (style.get("glass") == "1" and has_fill) or r > title
     )
 
 
@@ -154,45 +155,73 @@ def headless_parts(style: Mapping[str, str], w: float, h: float, stroke_width: f
 
 def swimlane_parts(
     style: Mapping[str, str], w: float, h: float, header: float, body_fill: Optional[str],
-    separator: Optional[str], stroke_width: float, has_fill: bool,
+    separator: Optional[str], stroke_width: float, has_fill: bool, r: float,
 ) -> List[VectorPart]:
-    """The header, body and additional lines of a swimlane."""
+    """The header, body and additional lines of a swimlane whose corners have a radius."""
     upright = style.get("horizontal", "1") != "0"  # The header is at the top
     width, height = (w, h) if upright else (h, w)
     header = min(header, height)
+    bend = min(width / 2, r)
+    # Where the end of the header meets the outline, if it is within the corners
+    is_within = header < r
+    share = 1 - math.sqrt(header / r) if is_within else 0.0
+    inset, middle = bend * share * share, math.sqrt(header * r)
 
-    def path(*points) -> List[tuple]:
-        return [
-            ("L" if index else "M", *(point if upright else point[::-1])) for index, point in enumerate(points)
-        ]
+    def orient(commands: List[tuple]) -> List[tuple]:
+        if upright:
+            return commands
+        return [(op, *(values[index ^ 1] for index in range(len(values)))) for op, *values in commands]
 
     def line(*points, color: str = SHAPE_STROKE, dashed: bool = False) -> VectorPart:
-        return VectorPart(path(*points), None, color, stroke_width, dashed)
+        commands = [("L" if index else "M", *point) for index, point in enumerate(points)]
+        return VectorPart(orient(commands), None, color, stroke_width, dashed)
 
+    if is_within:
+        first, control = (inset, header), bend * share
+        head = [
+            ("M", *first), _quad(*first, control, 0.0, bend, 0.0), ("L", width - bend, 0.0),
+            _quad(width - bend, 0.0, width - control, 0.0, width - inset, header),
+        ]
+        start = [("M", *first), _quad(*first, 0.0, middle, 0.0, r)]
+        end = [("L", width, r), _quad(width, r, width, middle, width - inset, header)]
+    else:
+        head = [
+            ("M", 0.0, header), ("L", 0.0, r), _quad(0.0, r, 0.0, 0.0, bend, 0.0), ("L", width - bend, 0.0),
+            _quad(width - bend, 0.0, width, 0.0, width, r), ("L", width, header),
+        ] if r > 0 else [("M", 0.0, header), ("L", 0.0, 0.0), ("L", width, 0.0), ("L", width, header)]
+        start, end = [("M", 0.0, header)], [("L", width, header)]
+    body = [
+        *start, ("L", 0.0, height - r), _quad(0.0, height - r, 0.0, height, bend, height), ("L", width - bend, height),
+        _quad(width - bend, height, width, height, width, height - r), *end,
+    ] if r > 0 else [*start, ("L", 0.0, height), ("L", width, height), *end]
     parts = [
-        VectorPart(
-            path((0.0, header), (0.0, end), (width, end), (width, header)), fill,
-            None if style.get(key) == "0" else SHAPE_STROKE, stroke_width,
-        )
-        for end, fill, key in ((0.0, SHAPE_FILL, "swimlaneHead"), (height, body_fill, "swimlaneBody"))
+        VectorPart(orient(commands), fill, None if style.get(key) == "0" else SHAPE_STROKE, stroke_width)
+        for commands, fill, key in ((head, SHAPE_FILL, "swimlaneHead"), (body, body_fill, "swimlaneBody"))
     ]
     if style.get("swimlaneLine") != "0":
-        parts.append(line((0.0, header), (width, header)))
+        parts.append(line((inset, header), (width - inset, header)))
     footer = min(style_number(style, "footerSize", 0.0), height - header)
     if footer > 0:
-        end = height - footer
-        box = path((0.0, end), (0.0, height), (width, height), (width, end))
-        parts.append(VectorPart([*box, ("Z",)], SHAPE_FILL if has_fill else body_fill, SHAPE_STROKE, stroke_width))
+        commands = orient(_footer(width, height, footer, r))
+        parts.append(VectorPart(commands, SHAPE_FILL if has_fill else body_fill, SHAPE_STROKE, stroke_width))
     if separator:
         side = width if upright else 0.0
-        parts.append(line((side, header), (side, height), color=separator, dashed=True))
+        if is_within:
+            curve = _quad(width - inset, header, width, middle, width, r)
+            if not upright:
+                curve = _quad(inset, header, 0.0, middle, 0.0, r)
+            commands = [("M", side - inset if upright else inset, header), curve, ("L", side, height)]
+            parts.append(VectorPart(orient(commands), None, separator, stroke_width, True))
+        else:
+            parts.append(line((side, header), (side, height), color=separator, dashed=True))
     if style.get("isCollection") == "1":
         for offset in (-3.6, 0.0, 3.6):
             parts.append(VectorPart(
                 [("M", w / 2 + offset, h - 12), ("L", w / 2 + offset, h)], None, SHAPE_STROKE, stroke_width
             ))
     if style.get("glass") == "1" and has_fill:
-        parts.append(_shine("rect", w, header) if upright else _shine("rect", header, h))
+        # The one of a header at the left also goes from the top to the bottom
+        parts.append(_shine("rect", width, header, r) if upright else _shine("rect", header, h, r))
     return parts
 
 

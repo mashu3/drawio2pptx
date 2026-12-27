@@ -120,9 +120,10 @@ export function boxParts(
 }
 
 /** Whether a swimlane has something that a rectangle with a colored header cannot show. */
-export function needsParts(style: StyleValues, hasFill: boolean): boolean {
+export function needsParts(style: StyleValues, hasFill: boolean, title: number, r: number): boolean {
   return style.swimlaneHead === "0" || style.swimlaneBody === "0" || style.isCollection === "1" ||
-    (style.separatorColor ?? "none") !== "none" || styleNumber(style, "footerSize", 0) > 0 || (style.glass === "1" && hasFill);
+    (style.separatorColor ?? "none") !== "none" || styleNumber(style, "footerSize", 0) > 0 ||
+    (style.glass === "1" && hasFill) || r > title;
 }
 
 /** The parts of a swimlane without a header, of which the line at the top or all others can be hidden. */
@@ -136,34 +137,68 @@ export function headlessParts(style: StyleValues, w: number, h: number, strokeWi
   return parts;
 }
 
-/** The header, body and additional lines of a swimlane. */
+/** The header, body and additional lines of a swimlane whose corners have a radius. */
 export function swimlaneParts(
   style: StyleValues, w: number, h: number, size: number, bodyFill: string | null, separator: string | null,
-  strokeWidth: number, hasFill: boolean,
+  strokeWidth: number, hasFill: boolean, r: number,
 ): VectorPart[] {
   const isUpright = style.horizontal !== "0"; // The header is at the top
   const [width, height] = isUpright ? [w, h] : [h, w];
   const header = Math.min(size, height);
-  const draw = (points: Point[], look: Partial<VectorPart>): VectorPart => create(VectorPart, {
-    commands: points.map(([x, y], index): Command => isUpright ? [index ? "L" : "M", x, y] : [index ? "L" : "M", y, x]),
-    stroke_width: strokeWidth, ...look,
-  });
-  const box = (end: number, fill: string | null, border: string | undefined) =>
-    draw([[0, header], [0, end], [width, end], [width, header]], { fill, stroke: border === "0" ? null : SHAPE_STROKE });
-  const parts = [box(0, SHAPE_FILL, style.swimlaneHead), box(height, bodyFill, style.swimlaneBody)];
-  if (style.swimlaneLine !== "0") parts.push(draw([[0, header], [width, header]], { stroke: SHAPE_STROKE }));
+  const bend = Math.min(width / 2, r);
+  // Where the end of the header meets the outline, if it is within the corners
+  const isWithin = header < r;
+  const share = isWithin ? 1 - Math.sqrt(header / r) : 0;
+  const [inset, middle] = [bend * share * share, Math.sqrt(header * r)];
+
+  const orient = (commands: Command[]): Command[] => isUpright ? commands : commands.map(([op, ...values]) =>
+    [op, ...values.map((_, index) => values[index ^ 1])] as Command);
+  const draw = (commands: Command[], look: Partial<VectorPart>): VectorPart =>
+    create(VectorPart, { commands: orient(commands), stroke_width: strokeWidth, ...look });
+
+  let head: Command[] = [["M", 0, header], ["L", 0, 0], ["L", width, 0], ["L", width, header]];
+  let start: Command[] = [["M", 0, header]];
+  let end: Command[] = [["L", width, header]];
+  if (isWithin) {
+    const control = bend * share;
+    head = [
+      ["M", inset, header], quad(inset, header, control, 0, bend, 0), ["L", width - bend, 0],
+      quad(width - bend, 0, width - control, 0, width - inset, header),
+    ];
+    start = [["M", inset, header], quad(inset, header, 0, middle, 0, r)];
+    end = [["L", width, r], quad(width, r, width, middle, width - inset, header)];
+  } else if (r > 0) {
+    head = [
+      ["M", 0, header], ["L", 0, r], quad(0, r, 0, 0, bend, 0), ["L", width - bend, 0],
+      quad(width - bend, 0, width, 0, width, r), ["L", width, header],
+    ];
+  }
+  const bottom: Command[] = r > 0
+    ? [
+      ["L", 0, height - r], quad(0, height - r, 0, height, bend, height), ["L", width - bend, height],
+      quad(width - bend, height, width, height, width, height - r),
+    ]
+    : [["L", 0, height], ["L", width, height]];
+  const parts = [
+    draw(head, { fill: SHAPE_FILL, stroke: style.swimlaneHead === "0" ? null : SHAPE_STROKE }),
+    draw([...start, ...bottom, ...end], { fill: bodyFill, stroke: style.swimlaneBody === "0" ? null : SHAPE_STROKE }),
+  ];
+  if (style.swimlaneLine !== "0") {
+    parts.push(draw([["M", inset, header], ["L", width - inset, header]], { stroke: SHAPE_STROKE }));
+  }
   const footer = Math.min(styleNumber(style, "footerSize", 0), height - header);
   if (footer > 0) {
-    const end = height - footer;
-    const part = draw([[0, end], [0, height], [width, height], [width, end]], {
-      fill: hasFill ? SHAPE_FILL : bodyFill, stroke: SHAPE_STROKE,
-    });
-    part.commands.push(["Z"]);
-    parts.push(part);
+    const fill = hasFill ? SHAPE_FILL : bodyFill;
+    parts.push(draw(drawFooter(width, height, footer, r), { fill, stroke: SHAPE_STROKE }));
   }
   if (separator) {
+    // At the right of an upright swimlane, and at the top of one with its header at the left
     const side = isUpright ? width : 0;
-    parts.push(draw([[side, header], [side, height]], { stroke: separator, dashed: true }));
+    const [from, by] = isUpright ? [width - inset, width] : [inset, 0];
+    const line: Command[] = isWithin
+      ? [["M", from, header], quad(from, header, by, middle, by, r), ["L", side, height]]
+      : [["M", side, header], ["L", side, height]];
+    parts.push(draw(line, { stroke: separator, dashed: true }));
   }
   for (const offset of style.isCollection === "1" ? [-3.6, 0, 3.6] : []) {
     parts.push(create(VectorPart, {
@@ -172,7 +207,8 @@ export function swimlaneParts(
     }));
   }
   if (style.glass === "1" && hasFill) {
-    parts.push(isUpright ? drawShine("rect", w, header) : drawShine("rect", header, h));
+    // The one of a header at the left also goes from the top to the bottom
+    parts.push(isUpright ? drawShine("rect", width, header, r) : drawShine("rect", header, h, r));
   }
   return parts;
 }

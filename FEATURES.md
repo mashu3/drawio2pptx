@@ -75,7 +75,7 @@ The most important differences. The tables below have the details.
 | Double borders (`double`) | ✅ | ✅ |  | [unusual-settings](spec/cases/unusual-settings), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions) |
 | Copies behind a shape (`multiple`) | ✅ | ✅ | Connectors end at the shape itself, not at its copies | [unusual-settings](spec/cases/unusual-settings) |
 | Numbers beside shapes and connectors (`enumerate`) | ✅ | ✅ | As text boxes | [unusual-settings](spec/cases/unusual-settings) |
-| Footers of boxes and swimlanes (`footerSize`, `footerColor`), dots in ellipses (`centerRadius`, `centerColor`) | ✅ | ✅ | Swimlanes with a footer have sharp corners | [unusual-settings](spec/cases/unusual-settings) |
+| Footers of boxes and swimlanes (`footerSize`, `footerColor`), dots in ellipses (`centerRadius`, `centerColor`) | ✅ | ✅ |  | [unusual-settings](spec/cases/unusual-settings) |
 | `linecap`, `linejoin` | ✅ | ✅ |  | [line-and-fill-styles](spec/cases/line-and-fill-styles) |
 | `miterlimit` | ❌ | ❌ | Pointed corners are never cut off |  |
 | Distance, angle and width of the lines of hatchings (`hachureGap`, `hachureAngle`, `fillWeight`, …) | 🚫 | 🚫 | **Limit of PowerPoint**: it has a fixed set of hatchings |  |
@@ -100,7 +100,7 @@ The most important differences. The tables below have the details.
 | Flowchart: process, predefined process, decision, data, document, tape, stored data, internal storage, manual input, merge, off-page connector | ✅ | ✅ |  | [shapes-flowchart](spec/cases/shapes-flowchart) |
 | UML: actor, boundary, entity, control, lifeline, frame, package, start and end state | ✅ | ✅ |  | [shapes-uml](spec/cases/shapes-uml) |
 | Swimlanes, UML classes and lists | ✅ | ✅ | Including `swimlaneHead`, `swimlaneBody`, `swimlaneLine`, `swimlaneFillColor`, `separatorColor` and those without a header (`startSize=0`) | [swimlanes](spec/cases/swimlanes), [swimlane-styles](spec/cases/swimlane-styles) |
-| `swimlaneCorners` | ❌ | ❌ | The corners of rounded swimlanes with a small header are smaller than in draw.io |  |
+| Round corners of swimlanes (`rounded`, `arcSize`, `absoluteArcSize`, `swimlaneCorners`) | ✅ | ✅ |  | [swimlanes-rounded-and-turned](spec/cases/swimlanes-rounded-and-turned) |
 | Tables | 🔶 | 🔶 | Tables of PowerPoint, with merged cells, lines and fills. What does not fit into a cell, such as icons or too much text, is a shape in front of it. Tables stay groups of shapes if they have connectors to single rows or round corners, or are lanes for other shapes. **Limit of PowerPoint**: tables cannot be in groups, so they do not move with their container or with the shapes in front. Each border between two cells is one line, so only the front one is left where draw.io draws lines on top of each other | [tables-of-powerpoint](spec/cases/tables-of-powerpoint), [tables-with-shapes](spec/cases/tables-with-shapes), [tables](spec/cases/tables) |
 | Alternating colors of tables (`evenRowColor`, `oddRowColor`, `evenColumnColor`, `oddColumnColor`) | ✅ | ✅ |  | [tables-with-stripes](spec/cases/tables-with-stripes), [tables-of-powerpoint](spec/cases/tables-of-powerpoint) |
 | Callout, card, cross, corner, tee, arrows, double ellipse, or, xor, delay, display, collate, sort, curly bracket, component, module, message, dimension, UML state, provided and required interface, … | ✅ | ✅ |  | [shapes-general](spec/cases/shapes-general), [shapes-sizes-and-directions](spec/cases/shapes-sizes-and-directions), [unsupported-shapes](spec/cases/unsupported-shapes) |
