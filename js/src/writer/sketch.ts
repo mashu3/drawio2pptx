@@ -1,7 +1,8 @@
 /**
  * Draws lines as if by hand.
  *
- * Newer versions of PowerPoint show them instead of the exact outline, which the shape keeps. Others show the exact one.
+ * Newer versions of PowerPoint show them instead of the exact outline, which the shape keeps. Others show the
+ * exact one.
  */
 import { lookup } from "../data/lookup";
 import type { Point } from "../geom/polyline";
