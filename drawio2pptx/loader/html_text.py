@@ -5,7 +5,8 @@ HTML fragments → paragraph splitting, inline formatting → run splitting, bul
 """
 import re
 from dataclasses import replace
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple, Union
+from lxml import etree as ET
 from lxml import html as lxml_html
 from ..media.image_utils import normalize_image_path
 from ..model.intermediate import TextParagraph, TextRun
@@ -98,6 +99,69 @@ def collapse_space(text: str) -> str:
 def _blank(text: Optional[str]) -> Optional[str]:
     """Spaces instead of letters, which are about twice as wide."""
     return text and re.sub(r"\S", "\u00a0\u00a0", text)
+
+
+_TABLE_PARTS = ("caption", "col", "colgroup", "tbody", "td", "tfoot", "th", "thead", "tr")
+
+
+# Tags that do not end match too, up to the end of the text, because trying again behind each "<" would be slow
+_TAG = re.compile(r"""</?([a-z][^\s/>]*)(?:"[^"]*(?:"|$)|'[^']*(?:'|$)|[^"'>])*(?:>|$)""", re.IGNORECASE)
+_TABLE_ROWS = ("table", "tbody", "tfoot", "thead", "tr")
+
+
+def _add_missing_rows(table) -> None:
+    """Put cells that are in no row into one, as browsers do."""
+    for part in [table, *table.iter("tbody", "tfoot", "thead")]:
+        row = None
+        for child in list(part):
+            if child.tag not in ("td", "th"):
+                row = None
+                continue
+            if row is None:
+                row = lxml_html.Element("tr")
+                child.addprevious(row)
+            row.append(child)
+
+
+def _move_out_of_table(table) -> None:
+    """Put what is between the cells of a table in front of it, as browsers do."""
+    def move_text(text: Optional[str]) -> Optional[str]:
+        """Move a text, and return what stays."""
+        if not text or not text.strip(" \t\n\f\r"):
+            return text
+        before = table.getprevious()
+        if before is None:
+            table.getparent().text = (table.getparent().text or "") + text
+        else:
+            before.tail = (before.tail or "") + text
+        return None
+
+    def visit(part) -> None:
+        part.text = move_text(part.text)
+        for child in list(part):
+            if not isinstance(child.tag, str) or child.tag in _TABLE_PARTS or child.tag in _HIDDEN_TAGS:
+                if child.tag in _TABLE_ROWS:
+                    visit(child)
+                child.tail = move_text(child.tail)
+            else:
+                table.addprevious(child)  # With the text after it
+
+    visit(table)
+
+
+def parse_html(text: str):
+    """Parse a label into a <div>, without what browsers do not show."""
+    if "<table" not in text.lower():
+        # They would end the format of the text before them
+        text = _TAG.sub(lambda tag: "" if tag.group(1).lower() in _TABLE_PARTS else tag.group(), text)
+    root = lxml_html.fromstring(f"<div>{text}</div>")
+    for elem in [elem for elem in root.iter(*_TABLE_PARTS) if next(elem.iterancestors("table"), None) is None]:
+        elem.drop_tag()  # Browsers only know them in tables
+    for table in list(root.iter("table")):
+        _move_out_of_table(table)
+        _add_missing_rows(table)
+    drop_hidden(root)
+    return root
 
 
 def drop_hidden(root) -> None:
@@ -362,7 +426,7 @@ class ParagraphBuilder:
         self._block, self._case, self._keeps_space = outer
 
 
-def html_to_paragraphs(html_text: str, default_font_color: str = None,
+def html_to_paragraphs(html_text: Union[str, ET._Element], default_font_color: str = None,
                        default_font_family: Optional[str] = None,
                        default_font_size: Optional[float] = None,
                        align: str = "center") -> List[TextParagraph]:
@@ -370,7 +434,7 @@ def html_to_paragraphs(html_text: str, default_font_color: str = None,
     Convert HTML fragment to paragraph list
     
     Args:
-        html_text: HTML text
+        html_text: HTML text, or an element with it that parse_html returned
         default_font_color: Default font color
         default_font_family: Default font family
         default_font_size: Default font size
@@ -379,16 +443,15 @@ def html_to_paragraphs(html_text: str, default_font_color: str = None,
     Returns:
         List of paragraphs, one for each line that a browser would show (before wrapping)
     """
-    if not html_text:
+    is_text = isinstance(html_text, str)
+    if html_text is None or not (html_text if is_text else html_text.text or len(html_text)):
         return []
     
-    base = TextRun(text=html_text, font_color=default_font_color,
+    base = TextRun(text=html_text if is_text else html_text.text_content(), font_color=default_font_color,
                    font_family=default_font_family, font_size=default_font_size)
     try:
         builder = ParagraphBuilder(base, TextParagraph(align=align))
-        root = lxml_html.fromstring(f"<div>{html_text}</div>")
-        drop_hidden(root)
-        builder.walk(root, base)
+        builder.walk(parse_html(html_text) if is_text else html_text, base)
         return builder.paragraphs
     except Exception as e:
         # Process as plain text if parsing fails

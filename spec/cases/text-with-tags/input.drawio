@@ -55,6 +55,24 @@
         <mxCell id="e1" value="List&amp;lt;String&amp;gt; &lt;i&gt;x&lt;/i&gt;" style="" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="420" as="sourcePoint"/><mxPoint x="760" y="420" as="targetPoint"/></mxGeometry>
         </mxCell>
+        <mxCell id="t0" value="one&lt;td&gt;two&lt;/td&gt; three" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="t1" value="&lt;b&gt;bold &lt;td&gt;and&lt;/b&gt; not&lt;/tr&gt; bold" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="240" y="460" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="t2" value="&lt;table&gt;&lt;tr&gt;&lt;td&gt;in&lt;/td&gt;&lt;td&gt;a table&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;th&gt;after it" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="440" y="460" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="t3" value='one&lt;table border="1"&gt;&lt;tr&gt;&lt;td&gt;a&lt;/td&gt;two &lt;b&gt;bold&lt;/b&gt; three&lt;td&gt;b&lt;/td&gt;&lt;/tr&gt; four&lt;/table&gt;five' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="640" y="460" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="t4" value='&lt;table border="1"&gt;&lt;td&gt;no&lt;/td&gt;&lt;td&gt;row&lt;/td&gt;&lt;tr&gt;&lt;td&gt;a&lt;/td&gt;&lt;td&gt;row&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="540" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="t5" value='&lt;p style="border-bottom:1px solid #&lt;td&gt;ff0000"&gt;x &lt;i&gt;y&lt;/i&gt;&lt;/p&gt;' style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="240" y="540" width="160" height="40" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

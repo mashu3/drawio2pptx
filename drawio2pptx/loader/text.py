@@ -8,7 +8,6 @@ from dataclasses import replace
 from typing import List, Optional, Tuple
 
 from lxml import etree as ET
-from lxml import html as lxml_html
 
 from ..data.shapes import style_number
 from ..formula.size import measure
@@ -17,7 +16,7 @@ from ..logger import ConversionLogger
 from ..model.intermediate import Label, TextParagraph, TextRun
 from .formulas import read_formulas
 from .html_tables import Area, lay_out_html
-from .html_text import collapse_space, drop_hidden, html_to_paragraphs
+from .html_text import collapse_space, html_to_paragraphs, parse_html
 from .label_images import place_images, reserve_space
 from .style import StyleExtractor
 
@@ -155,9 +154,7 @@ class TextReader:
             text = html_module.escape(text, quote=False)
         if self._breaks_lines(style_str):
             text = text.replace("\n", "<br>")
-        root = lxml_html.fromstring(f"<div>{text}</div>")
-        drop_hidden(root)
-        return root
+        return parse_html(text)
 
     def place_html(self, label: Label, cell: ET.Element, font_color: Optional[str]) -> List[Label]:
         """
@@ -226,8 +223,5 @@ class TextReader:
     @staticmethod
     def _extract_text_from_html(root: ET.Element, base: TextRun, align: str) -> List[TextParagraph]:
         """Convert the content of an element. What HTML does not set comes from the style of the cell."""
-        html_text = lxml_html.tostring(root, encoding="unicode", method="html")
-        if html_text.startswith("<div>") and html_text.endswith("</div>"):
-            html_text = html_text[5:-6]
-        paragraphs = html_to_paragraphs(html_text, base.font_color, base.font_family, base.font_size, align)
+        paragraphs = html_to_paragraphs(root, base.font_color, base.font_family, base.font_size, align)
         return _apply_defaults(paragraphs, base)

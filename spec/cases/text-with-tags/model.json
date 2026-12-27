@@ -333,6 +333,229 @@
             "word_wrap": false,
             "background": "FFFFFF"
           }
+        },
+        {
+          "type": "shape",
+          "id": "t0",
+          "x": 40.0,
+          "y": 460.0,
+          "w": 160.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "onetwo three", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "t1",
+          "x": 240.0,
+          "y": 460.0,
+          "w": 160.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {"text": "bold and", "font_family": "Helvetica", "bold": true},
+                  {"text": " not bold", "font_family": "Helvetica"}
+                ]
+              }
+            ],
+            "w": 160.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "t2",
+          "x": 440.0,
+          "y": 460.0,
+          "w": 160.0,
+          "h": 60.0,
+          "texts": [
+            {
+              "paragraphs": [{"runs": [{"text": "in", "font_family": "Helvetica"}]}],
+              "x": 54.32,
+              "y": 14.6,
+              "w": 11.336,
+              "h": 16.4,
+              "inside": false,
+              "insets": [1.0, 1.0, 1.0, 1.0],
+              "word_wrap": false
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "a table", "font_family": "Helvetica"}]}],
+              "x": 67.656,
+              "y": 14.6,
+              "w": 38.024,
+              "h": 16.4,
+              "inside": false,
+              "insets": [1.0, 1.0, 1.0, 1.0],
+              "word_wrap": false
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "after it", "font_family": "Helvetica"}]}],
+              "x": 52.32,
+              "y": 33.0,
+              "w": 55.36,
+              "h": 14.4,
+              "inside": false,
+              "word_wrap": false
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "t3",
+          "x": 640.0,
+          "y": 460.0,
+          "w": 160.0,
+          "h": 60.0,
+          "texts": [
+            {
+              "paragraphs": [
+                {
+                  "runs": [
+                    {"text": "onetwo ", "font_family": "Helvetica"},
+                    {"text": "bold", "font_family": "Helvetica", "bold": true},
+                    {"text": " three four", "font_family": "Helvetica"}
+                  ]
+                }
+              ],
+              "x": 19.6196,
+              "y": 3.4,
+              "w": 120.7608,
+              "h": 14.4,
+              "inside": false,
+              "word_wrap": false
+            },
+            {"x": 20.1196, "y": 18.3, "w": 28.344, "h": 23.4, "inside": false, "border": "808080"},
+            {
+              "paragraphs": [{"runs": [{"text": "a", "font_family": "Helvetica"}]}],
+              "x": 23.1196,
+              "y": 21.3,
+              "w": 9.672,
+              "h": 17.4,
+              "inside": false,
+              "insets": [1.5, 1.5, 1.5, 1.5],
+              "word_wrap": false,
+              "border": "808080"
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "b", "font_family": "Helvetica"}]}],
+              "x": 35.7916,
+              "y": 21.3,
+              "w": 9.672,
+              "h": 17.4,
+              "inside": false,
+              "insets": [1.5, 1.5, 1.5, 1.5],
+              "word_wrap": false,
+              "border": "808080"
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "five", "font_family": "Helvetica"}]}],
+              "x": 19.6196,
+              "y": 42.2,
+              "w": 120.7608,
+              "h": 14.4,
+              "inside": false,
+              "word_wrap": false
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "t4",
+          "x": 40.0,
+          "y": 540.0,
+          "w": 160.0,
+          "h": 60.0,
+          "texts": [
+            {"x": 56.162, "y": 8.1, "w": 47.676, "h": 43.8, "inside": false, "border": "808080"},
+            {
+              "paragraphs": [{"runs": [{"text": "no", "font_family": "Helvetica"}]}],
+              "x": 59.162,
+              "y": 11.1,
+              "w": 16.344,
+              "h": 17.4,
+              "inside": false,
+              "insets": [1.5, 1.5, 1.5, 1.5],
+              "word_wrap": false,
+              "border": "808080"
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "row", "font_family": "Helvetica"}]}],
+              "x": 78.506,
+              "y": 11.1,
+              "w": 22.332,
+              "h": 17.4,
+              "inside": false,
+              "insets": [1.5, 1.5, 1.5, 1.5],
+              "word_wrap": false,
+              "border": "808080"
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "a", "font_family": "Helvetica"}]}],
+              "x": 59.162,
+              "y": 31.5,
+              "w": 16.344,
+              "h": 17.4,
+              "inside": false,
+              "insets": [1.5, 1.5, 1.5, 1.5],
+              "word_wrap": false,
+              "border": "808080"
+            },
+            {
+              "paragraphs": [{"runs": [{"text": "row", "font_family": "Helvetica"}]}],
+              "x": 78.506,
+              "y": 31.5,
+              "w": 22.332,
+              "h": 17.4,
+              "inside": false,
+              "insets": [1.5, 1.5, 1.5, 1.5],
+              "word_wrap": false,
+              "border": "808080"
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "t5",
+          "x": 240.0,
+          "y": 540.0,
+          "w": 160.0,
+          "h": 40.0,
+          "texts": [
+            {
+              "paragraphs": [
+                {
+                  "runs": [
+                    {"text": "x ", "font_family": "Helvetica"},
+                    {"text": "y", "font_family": "Helvetica", "italic": true}
+                  ]
+                }
+              ],
+              "x": 72.332,
+              "y": 12.3,
+              "w": 15.336,
+              "h": 15.4,
+              "inside": false,
+              "insets": [0.0, 0.0, 1.0, 0.0],
+              "vertical_align": "top",
+              "word_wrap": false
+            },
+            {"x": 72.332, "y": 26.7, "w": 15.336, "h": 1.0, "inside": false, "fill": "000000"}
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
         }
       ]
     }
