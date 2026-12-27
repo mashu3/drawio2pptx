@@ -74,7 +74,7 @@ In Python, this is `ConversionConfig(image_dir="./images")`.
 
 ## 🌐 JavaScript
 
-Load `drawio2pptx.min.js` from a CDN, as below, or download it from the [latest release](https://github.com/mashu3/drawio2pptx/releases/latest). It is one file without dependencies. `@0.1` stands for the newest 0.1 version, and `@0.1.3` for exactly that one.
+Load `drawio2pptx.min.js` from a CDN, as below, or download it from the [latest release](https://github.com/mashu3/drawio2pptx/releases/latest). It is one file without dependencies. `@0.1` stands for the newest 0.1 version, and `@0.1.4` for exactly that one.
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@mashu3/drawio2pptx@0.1"></script>
