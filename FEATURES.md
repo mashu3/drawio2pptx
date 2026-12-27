@@ -113,7 +113,7 @@ The most important differences. The tables below have the details.
 | Feature | Python | JavaScript | Notes | Tests |
 | --- | :-: | :-: | --- | --- |
 | Shapes stored as stencils | ✅ | ✅ | Drawn as freeforms that keep their colors, with their texts and `aspect`. The stencils are downloaded from draw.io once | [stencils](spec/cases/stencils) |
-| AWS, Azure, Office, Cisco (old), Citrix, Dynamics 365, Active Directory, Alibaba Cloud, Allied Telesis, Cumulus, IBM Cloud, OpenStack, Veeam, VMware, Cloud & Enterprise, Signs, Sitemap, Fluid Power | ✅ | ✅ | Including AWS icons in a box and AWS groups | [stencils](spec/cases/stencils) |
+| AWS, Azure, Office, Cisco (old), Citrix, Dynamics 365, Active Directory, Alibaba Cloud, Allied Telesis, Cumulus, IBM Cloud, OpenStack, Veeam, VMware, Cloud & Enterprise, Signs, Sitemap, Fluid Power | ✅ | ✅ | Including AWS icons in a box and AWS groups | [stencils](spec/cases/stencils), [stencils-turned](spec/cases/stencils-turned) |
 | Shapes that draw.io draws in code | ✅ | ✅ | Drawn as freeforms with their gradients and texts. The code is downloaded from draw.io once, like the stencils | [shapes-from-scripts](spec/cases/shapes-from-scripts) |
 | AWS 3D | ✅ | ✅ |  | [shapes-from-scripts](spec/cases/shapes-from-scripts), [stencils](spec/cases/stencils) |
 | Google Cloud, IBM, Network, Networks 2025, Cisco 19, SAP, Cloudflare, Atlassian, Salesforce, Web Icons, Cabinets, Flowchart | ✅ | ✅ | Including icons in a box | [stencils](spec/cases/stencils), [shapes-icons-in-boxes](spec/cases/shapes-icons-in-boxes), [shapes-flowchart](spec/cases/shapes-flowchart) |

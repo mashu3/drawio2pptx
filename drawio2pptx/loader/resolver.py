@@ -18,6 +18,7 @@ from ..stencil.bpmn import BPMN_SHAPES, has_bpmn_symbol
 from ..stencil.drawing import COMPOSITES, draw_with_texts, icon_name
 from ..stencil.library import StencilLibrary, read_inline_stencil
 from ..stencil.script import ScriptError
+from .frames import turn_parts, turned_size
 from .labels import cylinder_lid
 
 
@@ -132,7 +133,8 @@ class ShapeResolver:
             icon = icon_name(name, style)
             if icon and self.library.find(icon) is None:
                 self._warn(shape_id, icon, f"Unknown icon '{icon}' was left out")
-            return compose(self.library.find, style, w, h), []
+            parts = compose(self.library.find, style, *turned_size(style, w, h))
+            return turn_parts(parts, style, w, h), []
         participant = style.get("participant")
         if name == "umllifeline" and participant and not is_drawn(participant.lower()):
             self._warn(shape_id, participant, f"The '{participant}' of a lifeline was left out")

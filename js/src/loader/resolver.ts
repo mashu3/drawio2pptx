@@ -14,6 +14,7 @@ import { BPMN_SHAPES, hasBpmnSymbol } from "../stencil/bpmn";
 import { COMPOSITES, drawStencil, iconName, type Drawing, type Icons } from "../stencil/drawing";
 import { readInlineStencil, type StencilLibrary } from "../stencil/library";
 import { ScriptError } from "../stencil/script";
+import { turnedSize, turnParts } from "./frames";
 import { cylinderLid } from "./labels";
 
 /** What the arrow of PowerPoint does not have. */
@@ -128,7 +129,8 @@ export class ShapeResolver {
     if (compose) {
       const icon = iconName(name, style);
       if (icon && !(await this.library.find(icon))) this.warn(icon, `Unknown icon '${icon}' was left out`);
-      return { parts: await compose((item) => this.library.find(item), style, w, h), texts: [] };
+      const parts = await compose((item) => this.library.find(item), style, ...turnedSize(style, w, h));
+      return { parts: turnParts(parts, style, w, h), texts: [] };
     }
     const { participant, symbol = "general" } = style;
     if (name === "umllifeline" && participant && !isDrawn(participant.toLowerCase())) {

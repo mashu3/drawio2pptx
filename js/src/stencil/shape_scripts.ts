@@ -11,8 +11,8 @@ import { parseColor } from "../loader/color";
 import type { Point } from "../geom/polyline";
 import { create, Gradient, SHAPE_FILL, SHAPE_STROKE } from "../model/model";
 import { basicShape, isDrawn } from "./basic";
-import { Canvas, merge, type Color, type PaintState } from "./canvas";
-import { includeStencil, type Drawing } from "./drawing";
+import { Canvas, merge, type Bounds, type Color, type PaintState } from "./canvas";
+import { includeStencil, swapSides, type Drawing } from "./drawing";
 import {
   call, construct, getMember, isTrue, Machine, native, ScriptError, ScriptFunction, ScriptObject, toNumber, toText,
   type Value,
@@ -279,9 +279,12 @@ export class ShapeScripts {
 
 function wrapStencil(stencil: Element | null): ScriptObject | null {
   return stencil && new ScriptObject({
-    drawShape: native((canvas, _, x, y, w, h) => {
+    drawShape: native((canvas, shape, x, y, w, h) => {
       if (!(canvas instanceof ScriptCanvas)) return;
-      canvas.drawStencil(stencil, toNumber(x), toNumber(y), toNumber(w), toNumber(h));
+      const style = shape instanceof ScriptObject ? getMember(shape, "style") : null;
+      const direction = style instanceof ScriptObject ? getMember(style, "direction") : null;
+      const bounds: Bounds = [toNumber(x), toNumber(y), toNumber(w), toNumber(h)];
+      canvas.drawStencil(stencil, ...(direction === "north" || direction === "south" ? swapSides(bounds) : bounds));
     }),
   });
 }
@@ -324,7 +327,7 @@ class ScriptCanvas extends ScriptObject {
   drawStencil(stencil: Element, x: number, y: number, w: number, h: number): void {
     const { direction } = this.canvas.state;
     if (direction === "north" || direction === "south") { // The size is the one before the turn
-      [x, y, w, h] = [x + (w - h) / 2, y + (h - w) / 2, h, w];
+      [x, y, w, h] = swapSides([x, y, w, h]);
     }
     includeStencil(this.canvas, stencil, [...this.point(x, y), w, h], new Map(), null, direction);
   }

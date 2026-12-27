@@ -1,0 +1,55 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="south-0" value="" style="html=1;shape=mxgraph.aws4.productIcon;prIcon=mxgraph.test.icons.glyph;fillColor=#FFFFFF;strokeColor=#232F3E;direction=south;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="70" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="south-1" value="" style="html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.test.icons.glyph;fillColor=#E7157B;strokeColor=#FFFFFF;direction=south;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="south-2" value="" style="html=1;shape=mxgraph.aws4.group;grIcon=mxgraph.test.icons.glyph;strokeColor=#147EBA;fillColor=none;direction=south;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="110" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="south-3" value="" style="html=1;shape=mxgraph.kubernetes.icon2;prIcon=svc;fillColor=#2875E2;strokeColor=#ffffff;direction=south;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="60" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="west-0" value="" style="html=1;shape=mxgraph.aws4.productIcon;prIcon=mxgraph.test.icons.glyph;fillColor=#FFFFFF;strokeColor=#232F3E;direction=west;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="70" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="west-1" value="" style="html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.test.icons.glyph;fillColor=#E7157B;strokeColor=#FFFFFF;direction=west;" vertex="1" parent="1">
+          <mxGeometry x="200" y="160" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="west-2" value="" style="html=1;shape=mxgraph.aws4.group;grIcon=mxgraph.test.icons.glyph;strokeColor=#147EBA;fillColor=none;direction=west;" vertex="1" parent="1">
+          <mxGeometry x="200" y="280" width="110" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="west-3" value="" style="html=1;shape=mxgraph.kubernetes.icon2;prIcon=svc;fillColor=#2875E2;strokeColor=#ffffff;direction=west;" vertex="1" parent="1">
+          <mxGeometry x="200" y="400" width="60" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="north-0" value="" style="html=1;shape=mxgraph.aws4.productIcon;prIcon=mxgraph.test.icons.glyph;fillColor=#FFFFFF;strokeColor=#232F3E;direction=north;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="70" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="north-1" value="" style="html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.test.icons.glyph;fillColor=#E7157B;strokeColor=#FFFFFF;direction=north;" vertex="1" parent="1">
+          <mxGeometry x="360" y="160" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="north-2" value="" style="html=1;shape=mxgraph.aws4.group;grIcon=mxgraph.test.icons.glyph;strokeColor=#147EBA;fillColor=none;direction=north;" vertex="1" parent="1">
+          <mxGeometry x="360" y="280" width="110" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="north-3" value="" style="html=1;shape=mxgraph.kubernetes.icon2;prIcon=svc;fillColor=#2875E2;strokeColor=#ffffff;direction=north;" vertex="1" parent="1">
+          <mxGeometry x="360" y="400" width="60" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="south-4" value="" style="html=1;shape=stencil(nVBLEsIgDD0NS9sIouNaexCksTAidAB/t7caHMWFCzdkXhLeJ0xsklEjMg4XJraM8zVMzwQNQVmgSiPqTL2zilbtHNIk5RgOeLF9Ll+sNxhtfkxFx8Rmp/RhiOHke8LxQcThStuF/1ahH15aImm/WfchYoWtc2StfTd0cCFOhFSfpIwLAAkr8ea2XrtTj7PXZbw6Ii0fr0NUo2kyptxYHXxq5rCCYrMkklUiWSWSdSIOf6oO7jaaSnUJP2RfsMguPg/5fbiWDIjuDg==);direction=south;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="west-4" value="" style="html=1;shape=stencil(nVBLEsIgDD0NS9sIouNaexCksTAidAB/t7caHMWFCzdkXhLeJ0xsklEjMg4XJraM8zVMzwQNQVmgSiPqTL2zilbtHNIk5RgOeLF9Ll+sNxhtfkxFx8Rmp/RhiOHke8LxQcThStuF/1ahH15aImm/WfchYoWtc2StfTd0cCFOhFSfpIwLAAkr8ea2XrtTj7PXZbw6Ii0fr0NUo2kyptxYHXxq5rCCYrMkklUiWSWSdSIOf6oO7jaaSnUJP2RfsMguPg/5fbiWDIjuDg==);direction=west;" vertex="1" parent="1">
+          <mxGeometry x="200" y="520" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="north-4" value="" style="html=1;shape=stencil(nVBLEsIgDD0NS9sIouNaexCksTAidAB/t7caHMWFCzdkXhLeJ0xsklEjMg4XJraM8zVMzwQNQVmgSiPqTL2zilbtHNIk5RgOeLF9Ll+sNxhtfkxFx8Rmp/RhiOHke8LxQcThStuF/1ahH15aImm/WfchYoWtc2StfTd0cCFOhFSfpIwLAAkr8ea2XrtTj7PXZbw6Ii0fr0NUo2kyptxYHXxq5rCCYrMkklUiWSWSdSIOf6oO7jaaSnUJP2RfsMguPg/5fbiWDIjuDg==);direction=north;" vertex="1" parent="1">
+          <mxGeometry x="360" y="520" width="90" height="50" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

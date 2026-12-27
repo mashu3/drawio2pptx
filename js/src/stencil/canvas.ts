@@ -127,6 +127,7 @@ export class Canvas {
   readonly texts: Label[] = [];
   /** The area to draw in. What is turned by 90 degrees is laid out in swapped bounds and then rotated. */
   readonly bounds: Bounds;
+  isSideways: boolean;
   state: PaintState;
   private commands: Command[] = [];
   private position: Point = [0, 0];
@@ -141,7 +142,8 @@ export class Canvas {
     this.angle = lookup({ south: 90, west: 180, north: 270 }, style.direction ?? "") ?? 0;
     this.opacity = Math.min(Math.max(styleNumber(style, "opacity", 100) / 100, 0), 1);
     this.center = [x + w / 2, y + h / 2];
-    this.bounds = this.angle % 180 === 90 ? [x + (w - h) / 2, y + (h - w) / 2, h, w] : [x, y, w, h];
+    this.isSideways = this.angle % 180 === 90;
+    this.bounds = this.isSideways ? [x + (w - h) / 2, y + (h - w) / 2, h, w] : [x, y, w, h];
     this.state = {
       fill: SHAPE_FILL, stroke: SHAPE_STROKE, strokeWidth: styleNumber(style, "strokeWidth", 1),
       dashed: style.dashed === "1", alpha: 1, fillAlpha: 1, strokeAlpha: 1, gradient: null, fontColor: null,

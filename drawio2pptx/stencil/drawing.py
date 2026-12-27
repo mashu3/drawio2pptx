@@ -15,6 +15,7 @@ from .canvas import Canvas, hex_color, merge, rect_commands
 
 FindStencil = Callable[[Optional[str]], Optional[ET._Element]]
 Icons = Mapping[str, ET._Element]  # Stencils that are part of another one
+Bounds = Tuple[float, float, float, float]  # x, y, width and height
 
 
 def _number(element: ET._Element, name: str, default: float = 0.0) -> float:
@@ -105,7 +106,7 @@ class _StencilPainter(Canvas):
     def _do_close(self, _: ET._Element) -> None:
         self.close()
 
-    def _bounds(self, element: ET._Element) -> Tuple[float, float, float, float]:
+    def _bounds(self, element: ET._Element) -> Bounds:
         return (*self.point(element), _number(element, "w") * self.sx, _number(element, "h") * self.sy)
 
     def _do_rect(self, element: ET._Element) -> None:
@@ -147,7 +148,8 @@ class _StencilPainter(Canvas):
         if stencil is None:
             return
         width = _number(element, "strokewidth", 1) if element.get("strokewidth") else None
-        include_stencil(self, stencil, self._bounds(element), self.icons, width)
+        bounds = self._bounds(element)
+        include_stencil(self, stencil, swap_sides(bounds) if self.is_sideways else bounds, self.icons, width)
 
     def _do_fill(self, _: ET._Element) -> None:
         self.paint(True, False)
@@ -196,13 +198,24 @@ class _StencilPainter(Canvas):
         self.state.stroke_alpha = _number(element, "alpha", 1)
 
 
+def swap_sides(bounds: Bounds) -> Bounds:
+    """
+    The same place with the other proportions.
+
+    draw.io lays out a stencil that is part of a shape for the direction of the shape, although this is turned already.
+    """
+    x, y, w, h = bounds
+    return (x + (w - h) / 2, y + (h - w) / 2, h, w)
+
+
 def include_stencil(
-    canvas: Canvas, stencil: ET._Element, bounds: Tuple[float, float, float, float], icons: Icons,
+    canvas: Canvas, stencil: ET._Element, bounds: Bounds, icons: Icons,
     stroke_width: Optional[float] = None, direction: str = "",
 ) -> None:
     """Draw a stencil as a part of something else, with the current colors."""
     style = {**canvas.style, "direction": direction}
     painter = _StencilPainter(stencil, style, *bounds, None, None, icons)
+    painter.is_sideways = canvas.is_sideways
     own_width = painter.state.stroke_width
     painter.state = replace(canvas.state, gradient=None)
     if stencil.get("strokewidth") != "inherit":
@@ -240,7 +253,10 @@ def _draw_glyph(
     stencil = find(name)
     if stencil is None:
         return []
-    return draw_stencil(stencil, style, x, y, size_w, size_h, fill=color, stroke=None)
+    bounds = (x, y, size_w, size_h)
+    if style.get("direction") in ("north", "south"):
+        bounds = swap_sides(bounds)
+    return draw_stencil(stencil, {**style, "direction": ""}, *bounds, fill=color, stroke=None)
 
 
 def _background(w: float, h: float, stroke: Optional[str], fill: Optional[str] = SHAPE_FILL) -> VectorPart:
@@ -318,7 +334,7 @@ def icon_name(shape_type: str, style: Mapping[str, str]) -> Optional[str]:
     return f"{library[shape_type]}.{icon}" if icon and shape_type in library else icon
 
 
-# Shapes that draw.io composes from a background and another stencil.
+# Shapes that draw.io composes from a background and another stencil. Their direction does not turn them yet.
 COMPOSITES: Dict[str, Callable[[FindStencil, Mapping[str, str], float, float], List[VectorPart]]] = {
     "mxgraph.aws4.resourceicon": _resource_icon,
     "mxgraph.aws4.producticon": _product_icon,

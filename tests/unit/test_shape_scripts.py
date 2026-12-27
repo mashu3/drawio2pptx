@@ -1,5 +1,6 @@
 """The interpreter of the scripts that draw shapes, and the canvas they draw on."""
 import pytest
+from lxml import etree as ET
 
 from drawio2pptx.stencil.script import Machine, ScriptError, native
 from drawio2pptx.stencil.shape_scripts import ShapeScripts, find_script
@@ -122,3 +123,17 @@ def test_text():
 ])
 def test_script_of_a_shape(shape_type, expected):
     assert find_script(shape_type) == expected
+
+
+@pytest.mark.parametrize("direction, box", [
+    ("east", (0, 0, 60, 20)), ("south", (60, 20, 120, 40)), ("north", (-20, 10, 40, 30)),
+])
+def test_stencils_in_turned_shapes(direction, box):
+    """draw.io lays out a stencil that is part of a shape for the direction of the shape, although this is turned"""
+    icon = ET.fromstring('<shape w="10" h="10"><foreground><rect x="0" y="0" w="10" h="10"/><fill/></foreground></shape>')
+    scripts = ShapeScripts()
+    scripts.load(SHAPE % "mxStencilRegistry.getStencil('icon').drawShape(c, this, x, y, 60, 20);")
+    parts, _ = scripts.draw("mxgraph.test.shape", {"direction": direction}, 100, 50, lambda name: icon)
+    points = [command[-2:] for command in parts[0].commands if len(command) > 1]
+    xs, ys = zip(*points)
+    assert (min(xs), min(ys), max(xs), max(ys)) == pytest.approx(box)

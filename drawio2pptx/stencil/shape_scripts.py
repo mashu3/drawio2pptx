@@ -17,7 +17,7 @@ from ..fonts import text_width
 from ..model.intermediate import SHAPE_FILL, SHAPE_STROKE, Gradient, Label, VectorPart
 from .basic import basic_shape, is_drawn
 from .canvas import Canvas, hex_color, merge
-from .drawing import include_stencil
+from .drawing import include_stencil, swap_sides
 from .script import (
     Function, Machine, Object, ScriptError, call, construct, get_member, is_true, native, to_number, to_text,
 )
@@ -309,10 +309,14 @@ def _wrap_stencil(stencil: Optional[ET._Element]) -> Optional[Object]:
         return None
 
     def draw(
-        canvas: Any = None, _: Any = None, x: Any = 0.0, y: Any = 0.0, w: Any = 0.0, h: Any = 0.0, *__: Any,
+        canvas: Any = None, shape: Any = None, x: Any = 0.0, y: Any = 0.0, w: Any = 0.0, h: Any = 0.0, *_: Any,
     ) -> None:
         if isinstance(canvas, ScriptCanvas):
-            canvas.draw_stencil(stencil, *map(to_number, (x, y, w, h)))
+            bounds = tuple(map(to_number, (x, y, w, h)))
+            style = get_member(shape, "style") if isinstance(shape, Object) else None
+            if _get_value(style, "direction") in ("north", "south"):
+                bounds = swap_sides(bounds)
+            canvas.draw_stencil(stencil, *bounds)
 
     return Object({"drawShape": native(draw)})
 
@@ -338,7 +342,7 @@ class ScriptCanvas(Object):
     def draw_stencil(self, stencil: ET._Element, x: float, y: float, w: float, h: float) -> None:
         direction = self._canvas.state.direction
         if direction in ("north", "south"):  # The size is the one before the turn
-            x, y, w, h = x + (w - h) / 2, y + (h - w) / 2, h, w
+            x, y, w, h = swap_sides((x, y, w, h))
         include_stencil(self._canvas, stencil, (*self._point(x, y), w, h), {}, direction=direction)
 
     def draw_basic_shape(self, name: str, x: float, y: float, w: float, h: float) -> None:

@@ -152,7 +152,8 @@ class Canvas:
         self.angle = _DIRECTION_ANGLE.get(style.get("direction", ""), 0)
         self.center = (x + w / 2, y + h / 2)
         # What is turned by 90 degrees is laid out in swapped bounds and then rotated.
-        if self.angle in (90, 270):
+        self.is_sideways = self.angle in (90, 270)
+        if self.is_sideways:
             x, y, w, h = x + (w - h) / 2, y + (h - w) / 2, h, w
         self.x, self.y, self.w, self.h = x, y, w, h
         self.state = PaintState(

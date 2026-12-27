@@ -150,7 +150,8 @@ class StencilPainter extends Canvas {
   private includeShape(element: Element): void {
     const stencil = this.icons.get(attribute(element, "name"));
     const strokeWidth = element.getAttribute("strokewidth") ? numberOf(element, "strokewidth", 1) : null;
-    if (stencil) includeStencil(this, stencil, this.boundsOf(element), this.icons, strokeWidth);
+    const bounds = this.boundsOf(element);
+    if (stencil) includeStencil(this, stencil, this.isSideways ? swapSides(bounds) : bounds, this.icons, strokeWidth);
   }
 
   private pointOf(element: Element, suffix = ""): Point {
@@ -169,11 +170,21 @@ function inheritsStrokeWidth(stencil: Element): boolean {
   return stencil.getAttribute("strokewidth") === "inherit";
 }
 
+/**
+ * The same place with the other proportions.
+ *
+ * draw.io lays out a stencil that is part of a shape for the direction of the shape, although this is turned already.
+ */
+export function swapSides([x, y, w, h]: Bounds): Bounds {
+  return [x + (w - h) / 2, y + (h - w) / 2, h, w];
+}
+
 /** Draw a stencil as a part of something else, with the current colors. */
 export function includeStencil(
   canvas: Canvas, stencil: Element, bounds: Bounds, icons: Icons, strokeWidth: number | null = null, direction = "",
 ): void {
   const painter = new StencilPainter(stencil, { ...canvas.style, direction }, bounds, null, null, icons);
+  painter.isSideways = canvas.isSideways;
   const { strokeWidth: ownWidth } = painter.state;
   painter.state = { ...canvas.state, gradient: null };
   if (!inheritsStrokeWidth(stencil)) painter.state.strokeWidth = ownWidth;
@@ -202,7 +213,8 @@ async function drawGlyph(
   find: FindStencil, name: string | null | undefined, style: StyleValues, bounds: Bounds, color: string = SHAPE_STROKE,
 ): Promise<VectorPart[]> {
   const stencil = await find(name);
-  return stencil ? drawStencil(stencil, style, bounds, color, null).parts : [];
+  if (style.direction === "north" || style.direction === "south") bounds = swapSides(bounds);
+  return stencil ? drawStencil(stencil, { ...style, direction: "" }, bounds, color, null).parts : [];
 }
 
 function tile(bounds: Bounds, fill: Color, stroke: Color = null): VectorPart {
@@ -284,7 +296,7 @@ export function iconName(shapeType: string, style: StyleValues): string | null {
   return icon;
 }
 
-/** Shapes that draw.io composes from a background and another stencil. */
+/** Shapes that draw.io composes from a background and another stencil. Their direction does not turn them yet. */
 export const COMPOSITES: Record<string, Compose> = {
   "mxgraph.aws4.resourceicon": drawResourceIcon,
   "mxgraph.aws4.producticon": drawProductIcon,
