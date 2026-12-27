@@ -175,6 +175,8 @@ class ShapeReader:
                     body_fill=body_fill,
                     body_pattern=body_pattern,
                 )
+            elif shape_type == "swimlane" and values.get("fixedHeader") == "0":
+                shape.style.fill = shape.style.stroke = shape.picture = None  # draw.io only shows its text
             elif shape_type == "swimlane":
                 shape.style.fill, shape.style.fill_pattern, shape.style.gradient_color = body_fill, body_pattern, None
                 shape.preset, shape.adjustments = "rect", []

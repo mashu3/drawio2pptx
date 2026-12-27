@@ -369,6 +369,21 @@
         },
         {
           "type": "shape",
+          "id": "s19",
+          "x": 360.0,
+          "y": 410.0,
+          "w": 120.0,
+          "h": 80.0,
+          "label": {
+            "paragraphs": [{"runs": [{"text": "no header", "font_family": "Helvetica", "bold": true}]}],
+            "w": 120.0,
+            "h": 80.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
           "id": "s20",
           "x": 520.0,
           "y": 410.0,

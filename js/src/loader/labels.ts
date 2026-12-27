@@ -94,7 +94,7 @@ function getTitleInsets(shapeType: string, style: StyleValues, w: number, h: num
   }
   // Without a header, the label of a swimlane is on its edge, and the one of a table in the middle
   let header = shapeSize(shapeType, style, "startSize");
-  if (header <= 0) header = shapeType === "swimlane" ? 0 : Infinity;
+  if (header <= 0) header = shapeType === "swimlane" && style.fixedHeader !== "0" ? 0 : Infinity;
   if (style.horizontal === "0") return [0, 0, 0, Math.max(w - header, 0)];
   return [0, 0, Math.max(h - header, 0), 0];
 }

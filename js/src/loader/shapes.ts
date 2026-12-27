@@ -182,6 +182,8 @@ export class ShapeReader {
         size: title, horizontal: (values.horizontal ?? "1") === "1",
         line: values.swimlaneLine !== "0", body_fill: bodyFill, body_pattern: style.getFillPattern(bodyFill),
       });
+    } else if (shapeType === "swimlane" && values.fixedHeader === "0") {
+      shape.style.fill = shape.style.stroke = shape.picture = null; // draw.io only shows its text
     } else if (shapeType === "swimlane") {
       Object.assign(shape.style, {
         fill: bodyFill, fill_pattern: style.getFillPattern(bodyFill), gradient_color: null,
