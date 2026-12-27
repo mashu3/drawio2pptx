@@ -136,7 +136,7 @@ def split_for_even_odd(commands: List[tuple]) -> List[List[tuple]]:
     if not outlines or not _is_wound_twice(outlines):
         return [commands]
     loops = [loop for outline in outlines for loop in _simple_loops(outline)]
-    loops.sort(key=lambda loop: abs(_area(loop)), reverse=True)
+    loops.sort(key=lambda loop: round(abs(_area(loop)), 6), reverse=True)  # Loops of the same size keep their order
     # A loop in the opposite direction cuts a hole into the loop that surrounds it best.
     groups: List[List[List[Point]]] = []
     for loop in loops:

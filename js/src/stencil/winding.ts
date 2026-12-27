@@ -152,7 +152,9 @@ function innerPoint(loop: Point[]): Point {
 export function splitForEvenOdd(commands: Command[]): Command[][] {
   const outlines = flatten(commands);
   if (!outlines.length || !isWoundTwice(outlines)) return [commands];
-  const loops = outlines.flatMap(simpleLoops).sort((a, b) => Math.abs(areaOf(b)) - Math.abs(areaOf(a)));
+  // Loops of the same size keep their order
+  const sizeOf = (loop: Point[]) => Math.round(Math.abs(areaOf(loop)) * 1e6);
+  const loops = outlines.flatMap(simpleLoops).sort((a, b) => sizeOf(b) - sizeOf(a));
   // A loop in the opposite direction cuts a hole into the loop that surrounds it best.
   const groups: Point[][][] = [];
   for (const loop of loops) {
