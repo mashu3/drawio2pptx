@@ -252,7 +252,8 @@ export function readConnector(
 
   const edgeStyle = (values.edgeStyle ?? "").toLowerCase();
   const orthogonal = edgeStyle.includes("orthogonal") || edgeStyle.includes("elbow");
-  const bezier = values.bezier === "1";
+  // draw.io ignores it for these two
+  const bezier = values.bezier === "1" && !["flexarrow", "link"].includes((values.shape ?? "").toLowerCase());
   const connector = create(ConnectorElement, {
     id: cell.getAttribute("id"), link: cell.getAttribute("link"), points,
     curved: bezier || values.curved === "1" || (!orthogonal && edgeStyle.includes("curved")),
