@@ -84,10 +84,12 @@ def find_native_arrow(arrow: Optional[Arrow], line_width: float) -> Optional[Tup
     """
     Return the arrowhead of PowerPoint (type, width, length) that looks like one of draw.io, or None.
 
-    PowerPoint has no hollow or hatched ones, none with a color of their own, and only three sizes.
+    PowerPoint has no hollow or hatched ones, none with a color or opacity of their own, and only three sizes.
     """
     name = arrow.type.lower() if arrow else ""
     if name not in _ARROWS or arrow.fill or arrow.stroke or arrow.pattern or not (arrow.filled or name in _OPEN_ARROWS):
+        return None
+    if arrow.fill_opacity is not None and name not in _OPEN_ARROWS:
         return None
     size = max(DEFAULT_ARROW_SIZE if arrow.size is None else arrow.size, 1.0)
     look, *parts = _ARROWS[name]

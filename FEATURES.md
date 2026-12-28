@@ -65,7 +65,7 @@ The most important differences. The tables below have the details.
 | `fillColor`, `strokeColor` | ✅ | ✅ | Including `none`, `default`, `inherit` and names of other colors, such as `fillColor=strokeColor` | [colors](spec/cases/colors), [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
 | `strokeWidth` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
 | `dashed`, `dashPattern`, `fixDash` | ✅ | ✅ | **Limit of PowerPoint**: where on the outline the first dash starts cannot be chosen, so dashes can be at other places than in draw.io | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [line-and-fill-styles](spec/cases/line-and-fill-styles), [connector-styles](spec/cases/connector-styles) |
-| `opacity`, `fillOpacity`, `strokeOpacity` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles) |
+| `opacity`, `fillOpacity`, `strokeOpacity` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles), [connector-arrow-opacity](spec/cases/connector-arrow-opacity) |
 | `textOpacity` | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-format](spec/cases/text-format) |
 | `gradientColor`, `gradientDirection` | 🔶 | 🔶 | **Limit of PowerPoint**: radial gradients are circles in shapes other than ellipses, also if the shape is not a square | [gradients](spec/cases/gradients) |
 | `shadow` | ✅ | ✅ | On cells and on the page. If a shape has several parts, only the first one has a shadow | [shadow](spec/cases/shadow), [connector-styles](spec/cases/connector-styles) |

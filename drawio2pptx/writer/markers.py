@@ -186,7 +186,8 @@ def add_marker(
         part = VectorPart(moved, fill=fill, stroke=SHAPE_STROKE, stroke_width=style.stroke_width)
         painted = Style(
             fill=arrow.fill or style.stroke, fill_pattern=arrow.pattern, stroke=arrow.stroke or style.stroke,
-            fill_opacity=style.stroke_opacity, stroke_opacity=style.stroke_opacity,
+            fill_opacity=style.stroke_opacity if arrow.fill_opacity is None else arrow.fill_opacity,
+            stroke_opacity=style.stroke_opacity,
         )
         shape = add_vector_part(shapes, part, painted, left, top, w, h)
         shape.name = f"{name}:{index}" if len(paths) > 1 else name

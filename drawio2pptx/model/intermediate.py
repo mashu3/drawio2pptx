@@ -188,6 +188,7 @@ class Arrow:
     size: Optional[float] = None
     fill: Optional[str] = None  # The color of the line if None
     stroke: Optional[str] = None  # The color of the line if None
+    fill_opacity: Optional[float] = None  # 0 to 1. The one of the line if None
 
 
 @dataclass

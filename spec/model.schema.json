@@ -16,7 +16,8 @@
         "pattern": {"type": "string"},
         "size": {"type": "number"},
         "fill": {"type": "string"},
-        "stroke": {"type": "string"}
+        "stroke": {"type": "string"},
+        "fill_opacity": {"type": "number"}
       },
       "required": ["type"],
       "additionalProperties": false

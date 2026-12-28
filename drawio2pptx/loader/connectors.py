@@ -202,6 +202,11 @@ class ConnectorReader:
             end_arrow=self._read_arrow(values, "end", style.stroke, "classic"),
             style=style,
         )
+        opacity = self.style_extractor.extract_opacity(style_str)
+        if opacity["fill"] != opacity["stroke"]:
+            color_alpha = style.stroke_opacity / opacity["stroke"] if opacity["stroke"] else 1.0
+            for arrow in filter(None, (connector.start_arrow, connector.end_arrow)):
+                arrow.fill_opacity = opacity["fill"] * color_alpha
         self._hatch_arrows(connector, values)
         return connector, self._read_labels(cell, cells, connector)
 

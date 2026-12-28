@@ -1,0 +1,40 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="o0" value="" style="html=1;strokeOpacity=30;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="40" as="sourcePoint"/><mxPoint x="200" y="40" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="o1" value="" style="html=1;opacity=30;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="80" as="sourcePoint"/><mxPoint x="200" y="80" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="o2" value="" style="html=1;strokeOpacity=30;endArrow=open;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="120" as="sourcePoint"/><mxPoint x="200" y="120" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="o3" value="" style="html=1;strokeOpacity=30;startArrow=oval;endArrow=diamond;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="160" as="sourcePoint"/><mxPoint x="200" y="160" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="o4" value="" style="html=1;strokeOpacity=30;endArrow=block;strokeWidth=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="200" as="sourcePoint"/><mxPoint x="200" y="200" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="o5" value="" style="html=1;fillOpacity=30;endArrow=block;endSize=16;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="260" y="40" as="sourcePoint"/><mxPoint x="420" y="40" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="o6" value="" style="html=1;strokeColor=#FF0000;strokeOpacity=30;endArrow=block;endSize=16;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="260" y="80" as="sourcePoint"/><mxPoint x="420" y="80" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="o7" value="" style="html=1;fillOpacity=30;endArrow=open;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="260" y="120" as="sourcePoint"/><mxPoint x="420" y="120" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="o8" value="" style="html=1;strokeColor=#FF000080;endArrow=block;endSize=16;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="260" y="160" as="sourcePoint"/><mxPoint x="420" y="160" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="o9" value="" style="html=1;strokeOpacity=30;endArrow=block;endSize=16;endFillColor=#FFCC00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="260" y="200" as="sourcePoint"/><mxPoint x="420" y="200" as="targetPoint"/></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

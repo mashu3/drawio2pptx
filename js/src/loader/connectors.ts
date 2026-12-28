@@ -264,6 +264,11 @@ export function readConnector(
     end_arrow: readArrow(values, "end", style.stroke, "classic"),
     style: style.build(page),
   });
+  const { fill, stroke } = style.opacity;
+  if (fill !== stroke) {
+    const colorAlpha = stroke ? connector.style.stroke_opacity / stroke : 1;
+    for (const arrow of [connector.start_arrow, connector.end_arrow]) if (arrow) arrow.fill_opacity = fill * colorAlpha;
+  }
   hatchArrows(connector, values);
   const labels = readLabels(cell, style, page, connector);
   return { points, elements: [...widen(connector, values.shape ?? "", values), ...labels] };

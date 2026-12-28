@@ -175,6 +175,7 @@ export class Arrow {
   size: number | null = null;
   fill: string | null = null; // The color of the line if null
   stroke: string | null = null; // The color of the line if null
+  fill_opacity: number | null = null; // 0 to 1. The one of the line if null
 }
 
 /** A shape. It looks like its parts or, if there are none, like the preset. */

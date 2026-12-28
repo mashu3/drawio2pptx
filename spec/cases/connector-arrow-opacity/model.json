@@ -1,0 +1,93 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "connector",
+          "id": "o0",
+          "points": [[40.0, 40.0], [200.0, 40.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic", "fill_opacity": 1.0},
+          "style": {"stroke": "000000", "stroke_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "o1",
+          "points": [[40.0, 80.0], [200.0, 80.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000", "fill_opacity": 0.3, "stroke_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "o2",
+          "points": [[40.0, 120.0], [200.0, 120.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "open", "fill_opacity": 1.0},
+          "style": {"stroke": "000000", "stroke_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "o3",
+          "points": [[40.0, 160.0], [200.0, 160.0]],
+          "corner_radius": 10.0,
+          "start_arrow": {"type": "oval", "fill_opacity": 1.0},
+          "end_arrow": {"type": "diamond", "filled": false, "fill_opacity": 1.0},
+          "style": {"stroke": "000000", "stroke_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "o4",
+          "points": [[40.0, 200.0], [200.0, 200.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "block", "fill_opacity": 1.0},
+          "style": {"stroke": "000000", "stroke_width": 4.0, "stroke_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "o5",
+          "points": [[260.0, 40.0], [420.0, 40.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "block", "size": 16.0, "fill_opacity": 0.3},
+          "style": {"stroke": "000000", "fill_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "o6",
+          "points": [[260.0, 80.0], [420.0, 80.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "block", "size": 16.0, "fill_opacity": 1.0},
+          "style": {"stroke": "FF0000", "stroke_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "o7",
+          "points": [[260.0, 120.0], [420.0, 120.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "open", "fill_opacity": 0.3},
+          "style": {"stroke": "000000", "fill_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "o8",
+          "points": [[260.0, 160.0], [420.0, 160.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "block", "size": 16.0},
+          "style": {"stroke": "FF0000", "stroke_opacity": 0.501961}
+        },
+        {
+          "type": "connector",
+          "id": "o9",
+          "points": [[260.0, 200.0], [420.0, 200.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "block", "size": 16.0, "fill": "FFCC00", "fill_opacity": 1.0},
+          "style": {"stroke": "000000", "stroke_opacity": 0.3}
+        }
+      ]
+    }
+  ]
+}

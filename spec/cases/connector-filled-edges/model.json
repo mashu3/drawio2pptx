@@ -111,7 +111,7 @@
           "id": "8",
           "points": [[360.0, 130.0], [470.0, 130.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classicThin", "fill": "000000", "stroke": "000000"},
+          "end_arrow": {"type": "classicThin", "fill": "000000", "stroke": "000000", "fill_opacity": 1.0},
           "style": {"stroke": "000000", "stroke_width": 5.0, "stroke_opacity": 0.4}
         },
         {
@@ -119,7 +119,7 @@
           "id": "8-fill",
           "points": [[360.0, 130.0], [467.764, 130.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classicThin", "size": 8.0, "fill": "DAE8FC", "stroke": "DAE8FC"},
+          "end_arrow": {"type": "classicThin", "size": 8.0, "fill": "DAE8FC", "stroke": "DAE8FC", "fill_opacity": 1.0},
           "style": {"stroke": "DAE8FC", "stroke_width": 3.0, "stroke_opacity": 0.4}
         },
         {

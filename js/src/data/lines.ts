@@ -65,11 +65,12 @@ export function mapDashPattern(name: string | null): string | null {
 
 /**
  * Return the arrowhead of PowerPoint that looks like one of draw.io, or null. PowerPoint has no hollow or
- * hatched ones, none with a color of their own, and only three sizes.
+ * hatched ones, none with a color or opacity of their own, and only three sizes.
  */
 export function findNativeArrow(arrow: Arrow | null, lineWidth: number): ArrowLook | null {
   if (!arrow || arrow.fill || arrow.stroke || arrow.pattern) return null;
   const name = arrow.type.toLowerCase();
+  if (arrow.fill_opacity !== null && !OPEN_ARROWS.includes(name)) return null;
   const found = lookup(ARROWS, name);
   if (!found || (!arrow.filled && !OPEN_ARROWS.includes(name))) return null;
   const size = Math.max(arrow.size ?? DEFAULT_ARROW_SIZE, 1);
