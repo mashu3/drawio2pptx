@@ -38,6 +38,7 @@ _BRACKETS = {"choose": "()", "brace": "{}", "brack": "[]"}
 _LINES = {"\\hline": "solid", "\\hdashline": "dashed"}
 
 _LENGTH = re.compile(r"\s*([+-]?)\s*([0-9]*\.?[0-9]+)\s*(em|ex|pt|pc|px|mu|cm|mm|in)")
+_MAX_LENGTH = 20_000  # Of a formula whose commands are replaced by what they stand for
 _UNITS = {
     "em": 1.0, "ex": 0.43, "pt": 0.1, "pc": 1.2, "px": 0.0625, "mu": 0.0556, "cm": 2.845, "mm": 0.2845, "in": 7.227,
 }
@@ -129,7 +130,7 @@ class _LatexParser:
         """Put something before the rest of the formula."""
         self.source = source + self.source[self.position:]
         self.position = 0
-        if len(self.source) > 100000:
+        if len(self.source) > _MAX_LENGTH:
             raise FormulaError("Too long")
 
     def next(self) -> str:

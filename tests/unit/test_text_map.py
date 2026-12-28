@@ -1,6 +1,7 @@
 """Test module for text mapping"""
 
 import pytest
+from drawio2pptx.loader.formulas import mark_formulas
 from drawio2pptx.loader.html_text import (
     html_to_paragraphs,
     _parse_font_size,
@@ -415,3 +416,15 @@ def test_relative_size_without_a_label_size() -> None:
 def test_line_break_at_the_end_of_a_table_cell_has_no_effect() -> None:
     html = "<table><tr><td>FK1<br></td><td>id<br></td></tr><tr><td>a<br>b</td></tr></table>"
     assert ["".join(r.text for r in p.runs) for p in html_to_paragraphs(html)] == ["FK1 id", "a", "b"]
+
+
+@pytest.mark.parametrize("label", [
+    "\\(" * 50000, "$$" + "{" * 100000 + "$$", "$$ { " * 50000, "$$" + "x" * 20000 + "$$", "$$" + "x^{" * 900 + "}" * 900 + "$$",
+], ids=["starts", "braces", "both", "long", "deep"])
+def test_formulas_that_nobody_writes_stay_text(label):
+    assert mark_formulas(label, True, lambda _: None, None) == label
+
+
+def test_formulas_end_where_their_braces_do():
+    marked = mark_formulas("$$\\text{a $$ b}$$ c } $$", True, lambda _: None, None)
+    assert marked.endswith(" c } $$") and "text" not in marked

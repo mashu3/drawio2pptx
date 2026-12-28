@@ -22,42 +22,56 @@ _LINE_END = re.compile(r"[ \t]*(<br\b[^>]*>|\n)", re.IGNORECASE)
 _START = re.compile(r"\\\$|\$\$|\\\(|\\\[|\\begin\{([A-Za-z]+\*?)\}|`")
 _CLOSING = {"$$": "$$", "\\(": "\\)", "\\[": "\\]", "`": "`"}
 _TAG = re.compile(r"<(?!br\b)[/!]?[A-Za-z]", re.IGNORECASE)
+_ELEMENT = re.compile(r"<(/?)[A-Za-z][^<>]*?(/?)>")
 _BRACES = re.compile(r"\\.|[{}]", re.DOTALL)
+
+_MAX_LENGTH = 10_000  # Of formulas
+_MAX_DEPTH = 150  # Of elements of MathML in others
+_MAX_UNFINISHED = 200  # Formulas without an end in a label
 
 # Characters of a marked formula are moved to an area of Unicode that is not used by anything else
 _OFFSET = 0xF0000
 _MARKED = re.compile("([\U000f0000-\U000fffff]+)")
 
 
-def _is_balanced(source: str) -> bool:
-    depth = 0
-    for match in _BRACES.finditer(source):
-        depth += {"{": 1, "}": -1}.get(match.group(), 0)
-        if depth < 0:
-            return False
-    return depth == 0
-
-
 def _find(label: str, start: "re.Match[str]", is_html: bool = False) -> Optional[int]:
     """Return where the formula ends, or None if there is none. In HTML, tags end the search."""
     opening = start.group()
     closing = _CLOSING.get(opening) or f"\\end{{{start.group(1)}}}"
-    tag = _TAG.search(label, start.end()) if is_html else None
-    limit = tag.start() if tag else len(label)
+    limit = min(len(label), start.end() + _MAX_LENGTH)
+    tag = _TAG.search(label, start.end(), limit) if is_html else None
+    limit = tag.start() if tag else limit
+    braces, depth = _BRACES.finditer(label, start.end(), limit), 0
+    brace = next(braces, None)
     end = label.find(closing, start.end(), limit)
     while end > start.end():
-        if opening == "`" or _is_balanced(label[start.end():end]):
+        while opening != "`" and brace and brace.start() < end:
+            depth += {"{": 1, "}": -1}.get(brace.group(), 0)
+            if depth < 0:
+                return None
+            brace = next(braces, None)
+        if depth == 0:
             return end + len(closing)
         end = label.find(closing, end + 1, limit)
     return None
 
 
+def _check_depth(mathml: str) -> str:
+    """Return MathML unchanged. Raises a FormulaError if it has too many elements in others."""
+    depth = 0
+    for closing, empty in _ELEMENT.findall(mathml):
+        depth += -1 if closing else 0 if empty else 1
+        if depth > _MAX_DEPTH:
+            raise FormulaError("Too many parts in others")
+    return mathml
+
+
 def _convert(source: str, parse_color: ColorParser) -> str:
     """Convert a formula with what is around it, such as $$, to MathML."""
     if source.startswith("`"):
-        return asciimath_to_mathml(source[1:-1], parse_color)
+        return _check_depth(asciimath_to_mathml(source[1:-1], parse_color))
     content = source if source.startswith("\\begin") else source[2:-2]
-    return latex_to_mathml(content, not source.startswith("\\("), parse_color)
+    return _check_depth(latex_to_mathml(content, not source.startswith("\\("), parse_color))
 
 
 def _mark(source: str) -> str:
@@ -72,10 +86,10 @@ def _unmark(text: str) -> str:
 
 def mark_formulas(label: str, is_html: bool, parse_color: ColorParser, logger: Optional[ConversionLogger]) -> str:
     """Mark the formulas in a label. Those that cannot be converted stay text."""
-    result, position = "", 0
+    result, position, unfinished = "", 0, 0
     while True:
         start = _START.search(label, position)
-        if not start:
+        if not start or unfinished >= _MAX_UNFINISHED:
             return result + label[position:]
         result += label[position:start.start()]
         position = start.end()
@@ -83,18 +97,20 @@ def mark_formulas(label: str, is_html: bool, parse_color: ColorParser, logger: O
             result += "$"
             continue
         end = _find(label, start, is_html)
+        if end is None:
+            result += start.group()
+            unfinished += 1
+            continue
         source = label[start.start():end]
         if is_html:
             source = html_module.unescape(_BREAK.sub("\n", source)).replace("\u00a0", " ")
         try:
-            if end is None:
-                raise FormulaError("No end")
             _convert(source, parse_color)
         except (FormulaError, RecursionError):
-            if end is not None and logger:
+            if logger:
                 logger.warning(f"The formula {source} is shown as its source")
-            position = end or position
-            result += label[start.start():position]
+            position = end
+            result += label[start.start():end]
             continue
         position = end
         result += _mark(source)

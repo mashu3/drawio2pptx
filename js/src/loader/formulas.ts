@@ -8,7 +8,7 @@ import { lookup } from "../data/lookup";
 import { unescapeHtml } from "../dom";
 import { asciimathToMathml } from "../formula/asciimath";
 import { latexToMathml } from "../formula/latex";
-import { isBlock } from "../formula/mathml";
+import { FormulaError, isBlock } from "../formula/mathml";
 import type { ConversionLogger } from "../logger";
 import { create, TextParagraph, TextRun } from "../model/model";
 import { parseColor } from "./color";
@@ -22,14 +22,12 @@ const TAG = /<(?!br\b)[/!]?[A-Za-z]/gi;
 const OFFSET = 0xf0000;
 const MARKED = /([\u{f0000}-\u{fffff}]+)/u;
 
-function isBalanced(source: string): boolean {
-  let depth = 0;
-  for (const [part] of source.matchAll(/\\.|[{}]/gsu)) {
-    depth += part === "{" ? 1 : part === "}" ? -1 : 0;
-    if (depth < 0) return false;
-  }
-  return depth === 0;
-}
+/** Of formulas. */
+const MAX_LENGTH = 10_000;
+/** Of elements of MathML in others. */
+const MAX_DEPTH = 150;
+/** Formulas without an end in a label. */
+const MAX_UNFINISHED = 200;
 
 /** Find the next start of a formula. */
 function findStart(label: string, position: number): RegExpExecArray | null {
@@ -42,20 +40,37 @@ function findEnd(label: string, start: RegExpExecArray, isHtml = false): number 
   const [opening, name] = start;
   const closing = lookup(CLOSING, opening) ?? `\\end{${name}}`;
   const first = start.index + opening.length;
-  TAG.lastIndex = first;
-  const limit = isHtml ? TAG.exec(label)?.index ?? label.length : label.length;
-  for (let end = label.indexOf(closing, first); end > first && end + closing.length <= limit;) {
-    if (opening === "`" || isBalanced(label.slice(first, end))) return end + closing.length;
-    end = label.indexOf(closing, end + 1);
+  let text = label.slice(first, first + MAX_LENGTH);
+  TAG.lastIndex = 0;
+  if (isHtml) text = text.slice(0, TAG.exec(text)?.index);
+  const braces = opening === "`" ? [] : [...text.matchAll(/\\.|[{}]/gsu)];
+  let [depth, index] = [0, 0];
+  for (let end = text.indexOf(closing); end > 0; end = text.indexOf(closing, end + 1)) {
+    for (; index < braces.length && braces[index].index < end; index++) {
+      const [brace] = braces[index];
+      depth += brace === "{" ? 1 : brace === "}" ? -1 : 0;
+      if (depth < 0) return null;
+    }
+    if (depth === 0) return first + end + closing.length;
   }
   return null;
 }
 
+/** Return MathML unchanged. Throws if it has too many elements in others. */
+function checkDepth(mathml: string): string {
+  let depth = 0;
+  for (const [, closing, empty] of mathml.matchAll(/<(\/?)[A-Za-z][^<>]*?(\/?)>/g)) {
+    depth += closing ? -1 : empty ? 0 : 1;
+    if (depth > MAX_DEPTH) throw new FormulaError("Too many parts in others");
+  }
+  return mathml;
+}
+
 /** Convert a formula with what is around it, such as $$, to MathML. */
 function convertFormula(source: string): string {
-  if (source.startsWith("`")) return asciimathToMathml(source.slice(1, -1), parseColor);
+  if (source.startsWith("`")) return checkDepth(asciimathToMathml(source.slice(1, -1), parseColor));
   const content = source.startsWith("\\begin") ? source : source.slice(2, -2);
-  return latexToMathml(content, !source.startsWith("\\("), parseColor);
+  return checkDepth(latexToMathml(content, !source.startsWith("\\("), parseColor));
 }
 
 function canConvert(source: string): boolean {
@@ -71,7 +86,8 @@ function canConvert(source: string): boolean {
 export function markFormulas(label: string, isHtml: boolean, logger: ConversionLogger): string {
   let result = "";
   let position = 0;
-  for (let start = findStart(label, 0); start; start = findStart(label, position)) {
+  let unfinished = 0;
+  for (let start = findStart(label, 0); start && unfinished < MAX_UNFINISHED; start = findStart(label, position)) {
     result += label.slice(position, start.index);
     position = start.index + start[0].length;
     if (start[0] === "\\$") {
@@ -81,6 +97,7 @@ export function markFormulas(label: string, isHtml: boolean, logger: ConversionL
     const end = findEnd(label, start, isHtml);
     if (end === null) {
       result += start[0];
+      unfinished += 1;
       continue;
     }
     position = end;

@@ -38,6 +38,8 @@ const DIVISIONS: Record<string, string> = { over: "", above: "", atop: "", choos
 const LINES: Record<string, string> = { "\\hline": "solid", "\\hdashline": "dashed" };
 
 const LENGTH = /\s*([+-]?)\s*([0-9]*\.?[0-9]+)\s*(em|ex|pt|pc|px|mu|cm|mm|in)/uy;
+/** Of a formula whose commands are replaced by what they stand for. */
+const MAX_LENGTH = 20_000;
 const UNITS: Record<string, number> = {
   em: 1, ex: 0.43, pt: 0.1, pc: 1.2, px: 0.0625, mu: 0.0556, cm: 2.845, mm: 0.2845, in: 7.227,
 };
@@ -142,7 +144,7 @@ class LatexParser {
   private insert(source: string): void {
     this.source = source + this.source.slice(this.position);
     this.position = 0;
-    if (this.source.length > 100000) throw new FormulaError("Too long");
+    if (this.source.length > MAX_LENGTH) throw new FormulaError("Too long");
   }
 
   private next(): string {

@@ -252,3 +252,11 @@ test("PDF files with very many marks of streams do not take forever", { timeout:
   }, 200000);
   assert.match(message, /No diagrams/);
 });
+
+test("formulas that nobody writes stay text", { timeout: 30000 }, async () => {
+  for (const label of ["\\(".repeat(20000), `$$${"x^{".repeat(900)}${"}".repeat(900)}$$`, `$$${"x".repeat(20000)}$$`]) {
+    const source = file(diagram(box(label)).replace("<mxGraphModel>", '<mxGraphModel math="1">'));
+    const { files } = await convert(source);
+    assert.ok(files.get("ppt/slides/slide1.xml").toString().includes(label.slice(0, 1000)));
+  }
+});
