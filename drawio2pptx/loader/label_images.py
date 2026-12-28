@@ -39,15 +39,14 @@ def read_image(
     """Create an image of the given size. What is None comes from the image itself."""
     is_known = width is not None and height is not None
     if not is_known:
-        size = get_data_uri_size(source)
+        size = get_data_uri_size(source, width, height)
         is_known = size is not None
-        if size is None and source.lower().startswith("data:"):
+        if size:
+            width, height = size
+        elif source.lower().startswith("data:"):
             width, height = width or _BROKEN_SIZE, height or _BROKEN_SIZE
-        natural_width, natural_height = size or (_UNKNOWN_SIZE, _UNKNOWN_SIZE)
-        if width is None:
-            width = natural_width if height is None else height * natural_width / natural_height
-        if height is None:
-            height = width * natural_height / natural_width
+        else:
+            width = height = next((value for value in (width, height) if value is not None), _UNKNOWN_SIZE)
     rise = height / 2 + _MIDDLE * font_size if vertical_align == "middle" else height
     return InlineImage(source, w=width, h=height, stretch=is_known, rise=rise)
 

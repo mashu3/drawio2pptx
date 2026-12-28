@@ -92,6 +92,20 @@ def test_svg_that_fills_its_area(size, corner, middle):
     assert (image.getpixel((5, 5))[3], image.getpixel((100, 120))[3]) == (corner, middle)
 
 
+@pytest.mark.parametrize("attributes, sizes", [  # Without a size in HTML, with a width of 50 and with a height of 50
+    ("", [(300, 150), (50, 150), (300, 50)]),
+    ('width="60"', [(60, 150), (50, 150), (60, 50)]),
+    ('width="60" height="40"', [(60, 40), (50, 100 / 3), (75, 50)]),
+    ('viewBox="0 0 60 30"', [(60, 30), (50, 25), (100, 50)]),
+    ('width="100%" height="40" viewBox="0 0 60 30" preserveAspectRatio="none"', [(300, 150), (50, 150), (300, 50)]),
+])
+def test_size_of_svg_in_html(attributes, sizes):
+    uri = "data:image/svg+xml;base64," + base64.b64encode(svg(RED, attributes)).decode()
+    assert [get_data_uri_size(uri, *given) for given in ((None, None), (50, None), (None, 50))] == [
+        pytest.approx(size) for size in sizes
+    ]
+
+
 def test_svg_without_size():
     assert draw(svg(RED, ""), 50, 50).size == (100, 100)
 

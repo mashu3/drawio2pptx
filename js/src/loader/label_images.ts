@@ -34,12 +34,11 @@ export function readImage(
 ): InlineImage {
   let isKnown = width !== null && height !== null;
   if (!isKnown) {
-    const size = getDataUriSize(source);
+    const size = getDataUriSize(source, width, height);
     isKnown = size !== null;
-    if (!size && /^data:/i.test(source)) [width, height] = [width || BROKEN_SIZE, height || BROKEN_SIZE];
-    const [naturalWidth, naturalHeight] = size ?? [UNKNOWN_SIZE, UNKNOWN_SIZE];
-    width ??= height === null ? naturalWidth : (height * naturalWidth) / naturalHeight;
-    height ??= (width * naturalHeight) / naturalWidth;
+    if (size) [width, height] = size;
+    else if (/^data:/i.test(source)) [width, height] = [width || BROKEN_SIZE, height || BROKEN_SIZE];
+    else width = height = width ?? height ?? UNKNOWN_SIZE;
   }
   const rise = verticalAlign === "middle" ? height! / 2 + MIDDLE * fontSize : height!;
   return create(InlineImage, { source, w: width!, h: height!, stretch: isKnown, rise });

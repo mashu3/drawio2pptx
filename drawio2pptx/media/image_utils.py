@@ -39,21 +39,47 @@ def _get_view_box_size(root: ET._Element) -> Optional[Tuple[float, float]]:
     return tuple(view_box[2:]) if len(view_box) == 4 and min(view_box[2:]) > 0 else None
 
 
+def _get_length(root: ET._Element, name: str) -> float:
+    """The width or height of an SVG image in px, or 0 if it has none."""
+    match = re.fullmatch(r"\s*\+?([\d.]+(?:e[+-]?\d+)?)\s*([a-z]*)\s*", root.get(name, ""), re.IGNORECASE)
+    return float(match[1]) * _PX_PER_UNIT.get(match[2].lower(), 0.0) if match else 0.0
+
+
 def _get_svg_size(root: ET._Element, default: Tuple[float, float] = _DEFAULT_SVG_SIZE) -> Tuple[float, float]:
     """Return the size of an SVG image in px. The default is for what it does not tell."""
     view_box = _get_view_box_size(root)
 
-    def length(name: str) -> float:
-        match = re.fullmatch(r"\s*\+?([\d.]+(?:e[+-]?\d+)?)\s*([a-z]*)\s*", root.get(name, ""), re.IGNORECASE)
-        return float(match[1]) * _PX_PER_UNIT.get(match[2].lower(), 0.0) if match else 0.0
-
-    width, height = length("width"), length("height")
+    width, height = _get_length(root, "width"), _get_length(root, "height")
     if view_box:
         box_width, box_height = view_box
         if not width and not height:
             width, height = box_width, box_height
         width, height = width or height * box_width / box_height, height or width * box_height / box_width
     return (width or default[0], height or default[1])
+
+
+def _get_svg_size_in_html(
+    root: ET._Element, width: Optional[float], height: Optional[float]
+) -> Tuple[float, float]:
+    """The size that browsers give an SVG image in HTML that has the given width or height, or neither."""
+    size = _get_svg_size(root)
+    if not all(_get_length(root, name) for name in ("width", "height")):
+        if _get_view_box_size(root) and not root.get("preserveAspectRatio", "").strip().startswith("none"):
+            return _complete_size(size, width, height)
+        # Without an aspect ratio, what is not given has a default
+        if root.get("viewBox"):
+            size = _DEFAULT_SVG_SIZE
+        return (size[0] if width is None else width, size[1] if height is None else height)
+    return _complete_size(size, width, height)
+
+
+def _complete_size(
+    size: Tuple[float, float], width: Optional[float], height: Optional[float]
+) -> Tuple[float, float]:
+    """The size of an image with the given width or height, or neither, that keeps its aspect ratio."""
+    if width is None:
+        width = size[0] if height is None else height * size[0] / size[1]
+    return (width, width * size[1] / size[0] if height is None else height)
 
 
 def normalize_image_path(image_path: str) -> str:
@@ -197,17 +223,19 @@ def _get_web_image_size(content: bytes) -> Optional[Tuple[float, float]]:
     return size if all(size) else None
 
 
-def get_data_uri_size(data_uri: str) -> Optional[Tuple[float, float]]:
-    """Return the size of an image in a data URI, or None if it is broken."""
+def get_data_uri_size(
+    data_uri: str, width: Optional[float] = None, height: Optional[float] = None
+) -> Optional[Tuple[float, float]]:
+    """Return the size of an image in a data URI in HTML with the given width or height, or None if it is broken."""
     content = extract_data_uri_image(data_uri)
     if not content:
         return None
     if not is_svg_image(content, data_uri):
         size = _get_web_image_size(content) or get_image_size(content)
-        return size if size[0] and size[1] else None
+        return _complete_size(size, width, height) if size[0] and size[1] else None
     try:
         root = ET.fromstring(content, _svg_parser())
-        return _get_svg_size(root) if ET.QName(root).localname == "svg" else None
+        return _get_svg_size_in_html(root, width, height) if ET.QName(root).localname == "svg" else None
     except (ValueError, SyntaxError):
         return None
 

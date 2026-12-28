@@ -28,20 +28,42 @@ function getViewBoxSize(root: Element): Size | null {
   return viewBox.length === 4 && viewBox[2] > 0 && viewBox[3] > 0 ? [viewBox[2], viewBox[3]] : null;
 }
 
+/** The width or height of an SVG image in px, or 0 if it has none. */
+function getLength(root: Element, name: string): number {
+  const match = /^\s*\+?([\d.]+(?:e[+-]?\d+)?)\s*([a-z]*)\s*$/i.exec(root.getAttribute(name) ?? "");
+  return match ? Number(match[1]) * (PX_PER_UNIT[match[2].toLowerCase()] ?? 0) : 0;
+}
+
 /** Return the size of an SVG image in px. The default is for what it does not tell. */
 function getSvgSize(root: Element, fallback: Size = DEFAULT_SVG_SIZE): Size {
   const viewBox = getViewBoxSize(root);
-  const length = (name: string): number => {
-    const match = /^\s*\+?([\d.]+(?:e[+-]?\d+)?)\s*([a-z]*)\s*$/i.exec(root.getAttribute(name) ?? "");
-    return match ? Number(match[1]) * (PX_PER_UNIT[match[2].toLowerCase()] ?? 0) : 0;
-  };
-  let [width, height] = [length("width"), length("height")];
+  let [width, height] = [getLength(root, "width"), getLength(root, "height")];
   if (viewBox) {
     const [boxWidth, boxHeight] = viewBox;
     if (!width && !height) [width, height] = [boxWidth, boxHeight];
     [width, height] = [width || (height * boxWidth) / boxHeight, height || (width * boxHeight) / boxWidth];
   }
   return [width || fallback[0], height || fallback[1]];
+}
+
+/** The size of an image with the given width or height, or neither, that keeps its aspect ratio. */
+function completeSize([ownWidth, ownHeight]: Size, width: number | null, height: number | null): Size {
+  width ??= height === null ? ownWidth : (height * ownWidth) / ownHeight;
+  return [width, height ?? (width * ownHeight) / ownWidth];
+}
+
+/** The size that browsers give an SVG image in HTML that has the given width or height, or neither. */
+function getSvgSizeInHtml(root: Element, width: number | null, height: number | null): Size {
+  let size = getSvgSize(root);
+  if (getLength(root, "width") && getLength(root, "height")) {
+    return completeSize(size, width, height);
+  }
+  if (getViewBoxSize(root) && !/^\s*none/.test(root.getAttribute("preserveAspectRatio") ?? "")) {
+    return completeSize(size, width, height);
+  }
+  // Without an aspect ratio, what is not given has a default
+  if (root.getAttribute("viewBox")) size = DEFAULT_SVG_SIZE;
+  return [width ?? size[0], height ?? size[1]];
 }
 
 /**
@@ -243,14 +265,17 @@ function readWebImageSize(content: Uint8Array): Size | null {
   return size[0] && size[1] ? size : null;
 }
 
-/** Return the size of an image in a data URI, or null if it is broken. */
-export function getDataUriSize(uri: string): Size | null {
+/** Return the size of an image in a data URI in HTML with the given width or height, or null if it is broken. */
+export function getDataUriSize(uri: string, width: number | null, height: number | null): Size | null {
   if (!uri.startsWith("data:")) return null;
   try {
     const content = readDataUri(uri);
-    if (!/^[^,]*svg/i.test(uri) && !isSvg(content)) return readWebImageSize(content) ?? identify(content)?.size ?? null;
+    if (!/^[^,]*svg/i.test(uri) && !isSvg(content)) {
+      const size = readWebImageSize(content) ?? identify(content)?.size;
+      return size ? completeSize(size, width, height) : null;
+    }
     const root = parseSvg(content);
-    return root && getSvgSize(root);
+    return root && getSvgSizeInHtml(root, width, height);
   } catch {
     return null; // broken images raise all kinds of errors
   }
