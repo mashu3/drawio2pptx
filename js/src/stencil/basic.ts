@@ -369,7 +369,7 @@ const CODED: Record<string, (style: StyleValues, w: number, h: number) => string
 
 /** Whether this shape is known here. */
 export function isDrawn(name: string): boolean {
-  return BPMN_SHAPES.includes(name) || name in CODED || find(name) !== undefined;
+  return BPMN_SHAPES.includes(name) || Object.hasOwn(CODED, name) || find(name) !== undefined;
 }
 
 /** Whether "rounded" changes the look of this shape. */
@@ -383,7 +383,7 @@ export function basicShape(name: string, style: StyleValues, w: number, h: numbe
   const definition = find(name);
   let drawing: string;
   if (BPMN_SHAPES.includes(name)) drawing = drawBpmnShape(name, style, w, h);
-  else if (name in CODED) drawing = CODED[name](style, w, h);
+  else if (Object.hasOwn(CODED, name)) drawing = CODED[name](style, w, h);
   else if (definition) drawing = new Shape(definition, style, w, h).draw();
   else return null;
   if (name.startsWith("mxgraph.bpmn.task")) drawing += drawEvent(style, [0, 0, 20, 20]);
