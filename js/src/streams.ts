@@ -3,6 +3,11 @@
 /** Of decompressed data. */
 export const MAX_INFLATED_BYTES = 100 * 2 ** 20;
 
+/** Characters that XML does not allow. */
+export const NOT_IN_XML = /[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g;
+
+export const cleanText = (text: string): string => text.replace(NOT_IN_XML, "");
+
 /** Return the content of a stream. Throws if there is more than the limit. */
 export async function readStream(stream: ReadableStream<Uint8Array>, limit: number): Promise<Uint8Array> {
   const chunks: Uint8Array[] = [];

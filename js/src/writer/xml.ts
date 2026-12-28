@@ -1,4 +1,5 @@
 /** Builds XML, and the parts of DrawingML that shapes and connectors have in common. */
+import { NOT_IN_XML } from "../streams";
 import { FILL_PATTERNS, mapDashPattern } from "../data/lines";
 import { lookup } from "../data/lookup";
 import { lineWidthToEmu, pxToEmu } from "../geom/units";
@@ -32,7 +33,7 @@ export function descendants(node: XmlNode): XmlNode[] {
 /** Escape text. Characters that XML does not allow are left out. */
 function escape(text: string): string {
   return text
-    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g, "")
+    .replace(NOT_IN_XML, "")
     .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;")
     .replace(/[\t\n\r]/g, (char) => `&#${char.charCodeAt(0)};`);
 }

@@ -12,6 +12,7 @@ from ..media.image_utils import normalize_image_path
 from ..model.intermediate import TextParagraph, TextRun
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..logger import get_logger
+from ..untrusted import clean_text
 from .color import ColorParser
 from .label_images import SPACE, read_image
 
@@ -241,6 +242,7 @@ class ParagraphBuilder:
             text = collapse_space(text)
             if not self._runs or self._runs[-1].text.endswith(" "):
                 text = text.lstrip(" ")
+        text = clean_text(text)  # Some versions of libxml2 have done so already
         if self._case == "uppercase":
             text = text.upper()
         elif self._case == "lowercase":

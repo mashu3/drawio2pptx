@@ -4,6 +4,7 @@ import { attribute } from "../dom";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
 import { normalizeImagePath } from "../media/image_utils";
 import { create, TextParagraph, TextRun, type BulletStyle } from "../model/model";
+import { cleanText } from "../streams";
 import { parseColor } from "./color";
 import { readImage, SPACE } from "./label_images";
 
@@ -184,6 +185,7 @@ export class ParagraphBuilder {
       text = collapseSpace(text);
       if (!this.runs.length || this.runs[this.runs.length - 1].text.endsWith(" ")) text = text.replace(/^ +/, "");
     }
+    text = cleanText(text);
     if (this.letterCase === "uppercase") text = text.toUpperCase();
     else if (this.letterCase === "lowercase") text = text.toLowerCase();
     else if (this.letterCase === "capitalize") {
