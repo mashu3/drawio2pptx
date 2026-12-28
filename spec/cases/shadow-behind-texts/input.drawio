@@ -1,0 +1,58 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c0" value="No fill" style="whiteSpace=wrap;html=1;shadow=1;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1" value="Nothing" style="whiteSpace=wrap;html=1;shadow=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="Half" style="whiteSpace=wrap;html=1;shadow=1;fillColor=#dae8fc;fillOpacity=40;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="Opaque" style="whiteSpace=wrap;html=1;shadow=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="Text" style="whiteSpace=wrap;html=1;shadow=1;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="150" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="Own shadow" style="whiteSpace=wrap;html=1;shadow=1;fillColor=none;textShadow=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="150" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" value="Turned" style="whiteSpace=wrap;html=1;shadow=1;fillColor=none;rotation=30;" vertex="1" parent="1">
+          <mxGeometry x="360" y="150" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c7" value="Highlight" style="whiteSpace=wrap;html=1;shadow=1;fillColor=none;labelBackgroundColor=#ffff00;" vertex="1" parent="1">
+          <mxGeometry x="520" y="150" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c8" value="Cloud" style="whiteSpace=wrap;html=1;shadow=1;shape=cloud;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c9" value="Faded" style="whiteSpace=wrap;html=1;shadow=1;shape=cloud;fillColor=#dae8fc;opacity=50;" vertex="1" parent="1">
+          <mxGeometry x="200" y="260" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c10" value="Cylinder" style="whiteSpace=wrap;html=1;shadow=1;shape=cylinder3;fillColor=none;boundedLbl=1;size=10;" vertex="1" parent="1">
+          <mxGeometry x="360" y="260" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c11" value="Full cloud" style="whiteSpace=wrap;html=1;shadow=1;shape=cloud;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="520" y="260" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c12" value="Lane" style="whiteSpace=wrap;html=1;shadow=1;swimlane;startSize=26;fillColor=#dae8fc;swimlaneFillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="370" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c13" value="Full lane" style="whiteSpace=wrap;html=1;shadow=1;swimlane;startSize=26;fillColor=#dae8fc;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="200" y="370" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c14" value="Empty lane" style="whiteSpace=wrap;html=1;shadow=1;swimlane;startSize=26;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="360" y="370" width="120" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c15" value="Gradient" style="whiteSpace=wrap;html=1;shadow=1;fillColor=#dae8fc;gradientColor=#7ea6e0;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="520" y="370" width="120" height="70" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

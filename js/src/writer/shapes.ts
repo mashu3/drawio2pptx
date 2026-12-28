@@ -6,7 +6,7 @@ import { EMU_PER_PX, pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
 import { ImageLoader } from "../media/image_utils";
 import {
-  create, InlineImage, ShapeElement, Style, Label, Transform, type Insets,
+  create, InlineImage, ShapeElement, Style, Label, SHAPE_FILL, Transform, type Insets,
 } from "../model/model";
 import { round } from "../numbers";
 import { addLine } from "./connectors";
@@ -65,6 +65,26 @@ function hasTwoFills({ header, style }: ShapeElement): boolean {
   return header !== null && (style.fill !== header.body_fill || Boolean(style.fill && style.gradient_color));
 }
 
+/** Whether the only drawing of a shape, or the one behind all others, has a fill that nothing shines through. */
+function isCovering(shape: ShapeElement): boolean {
+  const { style, header, parts: [part] } = shape;
+  if (!part) return Boolean(hasTwoFills(shape) ? header!.body_fill : style.fill) && style.fill_opacity >= 1;
+  const isFilled = part.fill !== null && (part.fill !== SHAPE_FILL || style.fill !== null);
+  const fading = part.gradient ? Math.min(part.gradient.start_opacity, part.gradient.end_opacity) : 1;
+  return isFilled && style.fill_opacity * part.fill_alpha * fading >= 1;
+}
+
+function isVisible({ parts, style, header }: ShapeElement): boolean {
+  return Boolean(parts.length || style.fill || style.stroke || header?.body_fill);
+}
+
+/** Whether PowerPoint would give the text of a shape a shadow too, as it does unless a fill covers it. */
+function shadesText(shape: ShapeElement): boolean {
+  // Of several parts, only the first one has a shadow, and only the last one has the text
+  if (!shape.style.shadow || shape.parts.length > 1) return false;
+  return isVisible(shape) && !isCovering(shape);
+}
+
 /** What the PowerPoint shape keeps free around its text. Freeforms use their whole bounds. */
 function getOwnInsets(shape: ShapeElement): Insets {
   if (shape.parts.length || hasTwoFills(shape)) return [0, 0, 0, 0];
@@ -93,8 +113,8 @@ export class ShapeWriter {
     }
 
     // Mirroring a shape in PowerPoint mirrors its text too, so the label needs its own box
-    const isFlipped = transform.flip_h || transform.flip_v;
-    const text = label?.inside && !isFlipped ? writeLabel(label, slide, this.config, getOwnInsets(shape)) : emptyText();
+    const isApart = transform.flip_h || transform.flip_v || shadesText(shape);
+    const text = label?.inside && !isApart ? writeLabel(label, slide, this.config, getOwnInsets(shape)) : emptyText();
     const frame: Frame = {
       ...frameOf(shape.x, shape.y, shape.w, shape.h),
       rotation: transform.rotation, flipH: transform.flip_h, flipV: transform.flip_v,
@@ -121,7 +141,7 @@ export class ShapeWriter {
       addPreset(slide, create(ShapeElement, { ...shape, header: null, style: look }), frame, emptyText(), "image-border");
     }
     for (const [index, part] of shape.texts.entries()) await this.addPartText(slide, shape, part, index);
-    if (label && (isFlipped || !label.inside)) {
+    if (label && (isApart || !label.inside)) {
       await this.addLabelBox(slide, shape, label, label.inside ? "shape-text-overlay" : "shape-label");
     } else if (label) {
       await this.addLabelImages(slide, label, shape, transform.rotation, [shape.w, shape.h]);
@@ -257,7 +277,7 @@ function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNod
   return slide.addShape(nameOf(kind, shape.id), frame, preset, sketchLine([
     ...look,
     lineNode(style),
-    shadowNode(style.shadow),
+    shadowNode(isVisible(shape) ? style.shadow : null),
   ], frame, style), text);
 }
 

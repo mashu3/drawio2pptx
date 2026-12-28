@@ -878,13 +878,7 @@
         <a:ln>
           <a:noFill/>
         </a:ln>
-        <a:effectLst>
-          <a:outerShdw blurRad="53340" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
-            <a:srgbClr val="000000">
-              <a:alpha val="25000"/>
-            </a:srgbClr>
-          </a:outerShdw>
-        </a:effectLst>
+        <a:effectLst/>
       </p:spPr>
       <p:style>
         <a:lnRef idx="1">
@@ -1006,13 +1000,7 @@
         <a:ln>
           <a:noFill/>
         </a:ln>
-        <a:effectLst>
-          <a:outerShdw blurRad="53340" dist="34342" dir="3378596" algn="ctr" rotWithShape="0">
-            <a:srgbClr val="000000">
-              <a:alpha val="25000"/>
-            </a:srgbClr>
-          </a:outerShdw>
-        </a:effectLst>
+        <a:effectLst/>
       </p:spPr>
       <p:style>
         <a:lnRef idx="1">
@@ -2549,29 +2537,10 @@
         </a:fontRef>
       </p:style>
       <p:txBody>
-        <a:bodyPr rtlCol="0" anchor="ctr" wrap="none" tIns="19050" lIns="381000" bIns="19050" rIns="0"/>
+        <a:bodyPr rtlCol="0" anchor="ctr"/>
         <a:lstStyle/>
         <a:p>
-          <a:pPr algn="ctr">
-            <a:lnSpc>
-              <a:spcPct val="100000"/>
-            </a:lnSpc>
-            <a:spcBef>
-              <a:spcPts val="0"/>
-            </a:spcBef>
-            <a:spcAft>
-              <a:spcPts val="0"/>
-            </a:spcAft>
-          </a:pPr>
-          <a:r>
-            <a:rPr sz="900" b="0" i="0" u="none">
-              <a:solidFill>
-                <a:srgbClr val="000000"/>
-              </a:solidFill>
-              <a:latin typeface="Helvetica"/>
-            </a:rPr>
-            <a:t>icon shadow</a:t>
-          </a:r>
+          <a:pPr algn="ctr"/>
         </a:p>
       </p:txBody>
     </p:sp>
@@ -2609,5 +2578,51 @@
         </a:effectLst>
       </p:spPr>
     </p:pic>
+    <p:sp>
+      <p:nvSpPr>
+        <p:cNvPr id="64" name="drawio2pptx:shape-text-overlay:21"/>
+        <p:cNvSpPr txBox="1"/>
+        <p:nvPr/>
+      </p:nvSpPr>
+      <p:spPr>
+        <a:xfrm>
+          <a:off x="6477000" y="3524250"/>
+          <a:ext cx="1047750" cy="571500"/>
+        </a:xfrm>
+        <a:prstGeom prst="rect">
+          <a:avLst/>
+        </a:prstGeom>
+        <a:noFill/>
+        <a:ln>
+          <a:noFill/>
+        </a:ln>
+      </p:spPr>
+      <p:txBody>
+        <a:bodyPr wrap="none" tIns="19050" lIns="381000" bIns="19050" rIns="0" anchor="ctr"/>
+        <a:lstStyle/>
+        <a:p>
+          <a:pPr algn="ctr">
+            <a:lnSpc>
+              <a:spcPct val="100000"/>
+            </a:lnSpc>
+            <a:spcBef>
+              <a:spcPts val="0"/>
+            </a:spcBef>
+            <a:spcAft>
+              <a:spcPts val="0"/>
+            </a:spcAft>
+          </a:pPr>
+          <a:r>
+            <a:rPr sz="900" b="0" i="0" u="none">
+              <a:solidFill>
+                <a:srgbClr val="000000"/>
+              </a:solidFill>
+              <a:latin typeface="Helvetica"/>
+            </a:rPr>
+            <a:t>icon shadow</a:t>
+          </a:r>
+        </a:p>
+      </p:txBody>
+    </p:sp>
   </slide>
 </slides>

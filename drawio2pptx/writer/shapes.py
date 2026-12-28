@@ -11,7 +11,7 @@ from ..config import ConversionConfig
 from ..geom.perimeter import rotate
 from ..geom.units import px_to_emu
 from ..logger import ConversionLogger
-from ..model.intermediate import BaseElement, Label, ShapeElement, Style, Transform
+from ..model.intermediate import SHAPE_FILL, BaseElement, Label, ShapeElement, Style, Transform
 from .connectors import add_line
 from .images import add_image, rotate_with
 from .shape_ids import add_group
@@ -65,6 +65,29 @@ def _has_two_fills(shape: ShapeElement) -> bool:
     )
 
 
+def _is_covering(shape: ShapeElement) -> bool:
+    """Whether the only drawing of a shape, or the one behind all others, has a fill that nothing shines through."""
+    style, part = shape.style, shape.parts[0] if shape.parts else None
+    if part is None:
+        fill = shape.header.body_fill if _has_two_fills(shape) else style.fill
+        return bool(fill) and style.fill_opacity >= 1
+    is_filled = part.fill is not None and (part.fill != SHAPE_FILL or style.fill is not None)
+    fading = min(part.gradient.start_opacity, part.gradient.end_opacity) if part.gradient else 1.0
+    return is_filled and style.fill_opacity * part.fill_alpha * fading >= 1
+
+
+def _shades_text(shape: ShapeElement) -> bool:
+    """Whether PowerPoint would give the text of a shape a shadow too, as it does unless a fill covers it."""
+    if not shape.style.shadow or len(shape.parts) > 1:
+        return False  # Of several parts, only the first one has a shadow, and only the last one has the text
+    return _is_visible(shape) and not _is_covering(shape)
+
+
+def _is_visible(shape: ShapeElement) -> bool:
+    style = shape.style
+    return bool(shape.parts or style.fill or style.stroke or shape.header and shape.header.body_fill)
+
+
 def _get_own_insets(shape: ShapeElement) -> Insets:
     """What the PowerPoint shape keeps free around its text. Freeforms use their whole bounds."""
     if shape.parts or _has_two_fills(shape):
@@ -102,8 +125,8 @@ class ShapeWriter:
             result = text_shape = self._add_preset(shapes, shape)
         label = shape.label
         # Mirroring a shape in PowerPoint mirrors its text too, so the label needs its own box
-        flipped = shape.transform.flip_h or shape.transform.flip_v
-        if label and label.inside and not flipped:
+        is_apart = shape.transform.flip_h or shape.transform.flip_v or _shades_text(shape)
+        if label and label.inside and not is_apart:
             write_label(text_shape.text_frame, label, self.config, _get_own_insets(shape))
         if shape.header and shape.header.line and shape.style.stroke:
             self._add_divider(shapes, shape)
@@ -120,7 +143,7 @@ class ShapeWriter:
             _set_name(border, "image-border", shape.id)
         for index, text in enumerate(shape.texts):
             self._add_part_text(shapes, shape, text, index)
-        if label and (flipped or not label.inside):
+        if label and (is_apart or not label.inside):
             self._add_label_box(shapes, shape, label, "shape-text-overlay" if label.inside else "shape-label")
         elif label:
             self.add_label_images(shapes, label, shape, shape.transform.rotation)
@@ -198,7 +221,7 @@ class ShapeWriter:
             add_shape_fill(properties, style, size=(shape.w, shape.h), preset=shape.preset)
         set_line(result, style)
         sketch_line(result, style)
-        set_shadow(result, style.shadow)
+        set_shadow(result, style.shadow if _is_visible(shape) else None)
         return result
 
     def _add_parts(self, shapes, shape: ShapeElement, start: int = 0):
