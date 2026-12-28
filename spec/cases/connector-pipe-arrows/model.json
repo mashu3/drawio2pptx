@@ -250,6 +250,24 @@
           "corner_radius": 10.0,
           "end_arrow": {"type": "classic", "fill": "6C8EBF", "stroke": "FFFF00", "fill_opacity": 1.0, "line_width": 10.0},
           "style": {"stroke": "FFFF00", "stroke_width": 8.0, "stroke_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "attached-to-wire",
+          "points": [[410.0, 140.0], [409.689118, 177.474093]],
+          "corner_radius": 10.0,
+          "target_id": "p7",
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
+        },
+        {
+          "type": "connector",
+          "id": "attached-to-pipe",
+          "points": [[150.0, 215.0], [149.689118, 177.474093]],
+          "corner_radius": 10.0,
+          "target_id": "p6",
+          "end_arrow": {"type": "classic"},
+          "style": {"stroke": "000000"}
         }
       ]
     }

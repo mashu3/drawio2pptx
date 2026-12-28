@@ -46,6 +46,12 @@
         <mxCell id="p13" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=filledEdge;strokeWidth=10;fillColor=#ffff00;strokeOpacity=30;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry"><mxPoint x="320" y="290" as="sourcePoint"/><mxPoint x="500" y="305" as="targetPoint"/></mxGeometry>
         </mxCell>
+        <mxCell id="attached-to-wire" value="" style="html=1;" edge="1" parent="1" target="p7">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="410" y="140" as="sourcePoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="attached-to-pipe" value="" style="html=1;" edge="1" parent="1" target="p6">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="150" y="215" as="sourcePoint"/></mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

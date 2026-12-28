@@ -117,13 +117,14 @@ class DrawIOLoader:
             connector, labels = self.connector_reader.read(cell, page_cells, outlines)
             if connector:
                 values = self.style_extractor.extract_style_values(cell.get("style", ""))
-                lines[cell] = (values, connector.points)
+                points = connector.points  # Widening may shorten the ones of the connector
+                lines[cell] = (values, points)
                 # The labels are in front of the line
                 drawn = [*widen(connector, values.get("shape", ""), values), *labels]
                 if drawn:
                     items.append((cell, drawn))
                 if connector.id:
-                    outlines[connector.id] = outline_of_line(connector.points)
+                    outlines[connector.id] = outline_of_line(points)
 
         items.sort(key=lambda item: draw_order.get(item[0].get("id"), 0))
         items = convert_tables(items, cells, outlines)
