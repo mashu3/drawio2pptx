@@ -41,7 +41,7 @@ There are two versions, which pass the [same tests](https://github.com/mashu3/dr
 
 ## 🐍 Python and Command Line
 
-You need Python 3.10 or newer.
+You need Python 3.11 or newer.
 
 ```bash
 pip install drawio2pptx

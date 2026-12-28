@@ -5,7 +5,7 @@ description: Converts draw.io (diagrams.net) diagrams to PowerPoint presentation
 
 # Convert draw.io diagrams to PowerPoint
 
-1. Install the converter if the command `drawio2pptx` is missing. It needs Python 3.10 or newer.
+1. Install the converter if the command `drawio2pptx` is missing. It needs Python 3.11 or newer.
 
    ```bash
    pip install drawio2pptx
