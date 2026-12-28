@@ -337,3 +337,18 @@ def test_huge_images_do_not_fill_the_memory(monkeypatch):
 
 def _data_uri(content: bytes, kind: str) -> str:
     return f"data:image/{kind};base64,{base64.b64encode(content).decode()}"
+
+
+def test_clearing_the_cache_keeps_other_files(tmp_path):
+    (tmp_path / "stencils").mkdir()
+    cached = [tmp_path / f"{'a1' * 32}.png", tmp_path / "stencils" / f"{'b2' * 8}.js"]
+    for path in cached:
+        path.write_text("x")
+    other = tmp_path / "photo.png"
+    other.write_text("x")
+    image_utils.clear_image_cache(str(tmp_path))
+    assert list(tmp_path.iterdir()) == [other]
+    other.unlink()
+    image_utils.clear_image_cache(str(tmp_path))
+    assert not tmp_path.exists()
+    tmp_path.mkdir()

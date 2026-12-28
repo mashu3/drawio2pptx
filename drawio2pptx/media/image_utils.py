@@ -10,7 +10,6 @@ import math
 import os
 import re
 import hashlib
-import shutil
 import string
 import threading
 from pathlib import Path
@@ -34,6 +33,8 @@ _MAX_PIXELS = 8192 ** 2  # Of images that have to be converted
 # Of the setting in photos that tells how the camera was held
 _ORIENTATION_TAG = 0x0112
 _PHOTO_QUALITY = 95
+_CACHED_IMAGE = re.compile(r"[0-9a-f]{64}\.(png|tmp)")
+_CACHED_STENCIL = re.compile(r"[0-9a-f]{16}\.(js|tmp)")
 _IMAGE_CACHE_STATS = {"hits": 0, "misses": 0, "writes": 0}
 
 
@@ -325,14 +326,17 @@ def _write_cached_png(cache_key: str, png_bytes: bytes, config: ConversionConfig
 
 def clear_image_cache(cache_dir: str) -> None:
     """
-    Clear the local cache directory (converted images and draw.io stencils).
+    Remove converted images and draw.io stencils from the cache directory, but no other files that are in it.
     """
-    path = Path(cache_dir).expanduser()
-    try:
-        if path.exists():
-            shutil.rmtree(path)
-    except Exception:
-        return
+    folder = Path(cache_dir).expanduser()
+    for path, pattern in ((folder / "stencils", _CACHED_STENCIL), (folder, _CACHED_IMAGE)):
+        try:
+            for file in list(path.iterdir()):
+                if pattern.fullmatch(file.name) and file.is_file():
+                    file.unlink()
+            path.rmdir()  # Fails if anything is left
+        except OSError:
+            continue
 
 
 def reset_image_cache_stats() -> None:
