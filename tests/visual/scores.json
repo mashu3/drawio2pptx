@@ -5,10 +5,16 @@
  "colors": [
   0
  ],
+ "connector-arrow-opacity": [
+  54
+ ],
  "connector-arrow-sizes": [
   1583
  ],
  "connector-arrows": [
+  0
+ ],
+ "connector-bezier-shapes": [
   0
  ],
  "connector-curves": [
@@ -21,7 +27,7 @@
   39
  ],
  "connector-filled-edges": [
-  434
+  439
  ],
  "connector-jumps": [
   148
@@ -54,6 +60,9 @@
   2710
  ],
  "connector-styles": [
+  0
+ ],
+ "connector-tapered-arrows": [
   0
  ],
  "connector-to-connector": [
@@ -112,6 +121,9 @@
  ],
  "images-photos": [
   315
+ ],
+ "images-svg-aspect-ratios": [
+  0
  ],
  "images-svg-encodings": [
   25569
@@ -175,6 +187,12 @@
   0
  ],
  "shapes-arrows-library": [
+  0
+ ],
+ "shapes-at-the-edge": [
+  0,
+  1612,
+  0,
   0
  ],
  "shapes-basic": [
@@ -283,7 +301,10 @@
   0
  ],
  "text-beside-turned-shapes": [
-  780
+  703
+ ],
+ "text-borders-of-long-labels": [
+  4553
  ],
  "text-effects": [
   1718
@@ -316,7 +337,7 @@
   18395
  ],
  "text-with-tags": [
-  77
+  0
  ],
  "unsupported-shapes": [
   0
