@@ -30,6 +30,7 @@ _SVG_STACK_BYTES = 64 * 2 ** 20  # resvg ends the whole process if groups in gro
 _stack_size_lock = threading.Lock()
 _DEFAULT_SVG_SIZE = (300.0, 150.0)  # As in browsers
 _PX_PER_UNIT = {"": 1.0, "px": 1.0, "pt": 96 / 72, "pc": 16.0, "in": 96.0, "cm": 96 / 2.54, "mm": 96 / 25.4}
+_MAX_PIXELS = 8192 ** 2  # Of images that have to be converted
 # Of the setting in photos that tells how the camera was held
 _ORIENTATION_TAG = 0x0112
 _PHOTO_QUALITY = 95
@@ -429,6 +430,9 @@ def _straighten_photo(content: bytes) -> bytes:
     with Image.open(io.BytesIO(content)) as image:
         if image.format != "MPO" and not 2 <= _get_photo_orientation(image) <= 8:
             return content
+        if math.prod(image.size) > _MAX_PIXELS:  # Read it smaller, which takes less memory
+            part = math.ceil(math.sqrt(math.prod(image.size) / _MAX_PIXELS))
+            image.draft(None, (image.width // part, image.height // part))
         result = io.BytesIO()
         profile = image.info.get("icc_profile")
         ImageOps.exif_transpose(image).save(result, "JPEG", quality=_PHOTO_QUALITY, icc_profile=profile)
@@ -436,9 +440,11 @@ def _straighten_photo(content: bytes) -> bytes:
 
 
 def _web_image_to_png(content: bytes) -> Optional[bytes]:
-    """Convert a WebP, AVIF or ICO image, which PowerPoint cannot show, to PNG. Returns None if it is broken."""
+    """Convert a WebP, AVIF or ICO image, which PowerPoint cannot show, to PNG. Returns None if it is broken or huge."""
     from PIL import Image, ImageOps
 
+    if math.prod(_get_web_image_size(content) or (0, 0)) > _MAX_PIXELS:
+        return None
     try:
         with Image.open(io.BytesIO(content)) as image:
             has_alpha = "A" in image.getbands() or "transparency" in image.info

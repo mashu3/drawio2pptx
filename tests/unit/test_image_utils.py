@@ -7,6 +7,7 @@ import pytest
 from PIL import Image
 
 from drawio2pptx.config import ConversionConfig
+from drawio2pptx.media import image_utils
 from drawio2pptx.media.image_utils import (
     extract_data_uri_image, get_data_uri_size, get_image_size, is_svg_image, load_image_bytes,
     prepare_image_for_pptx, svg_to_png,
@@ -321,3 +322,18 @@ def test_svg_with_many_effects_gets_fewer_pixels():
 
     assert draw(1) == 6000
     assert draw(200) < 1200
+
+
+def test_huge_images_do_not_fill_the_memory(monkeypatch):
+    monkeypatch.setattr(image_utils, "_MAX_PIXELS", 100 * 100)
+    content = io.BytesIO()
+    Image.new("RGB", (120, 100)).save(content, "WEBP")
+    assert prepare_image_for_pptx(data_uri=_data_uri(content.getvalue(), "webp"))[0] is None
+    content, exif = io.BytesIO(), Image.Exif()
+    exif[0x0112] = 6
+    Image.new("RGB", (160, 80)).save(content, "JPEG", exif=exif)
+    assert prepare_image_for_pptx(data_uri=_data_uri(content.getvalue(), "jpeg"))[1:3] == (40, 80)
+
+
+def _data_uri(content: bytes, kind: str) -> str:
+    return f"data:image/{kind};base64,{base64.b64encode(content).decode()}"
