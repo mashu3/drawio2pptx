@@ -189,6 +189,12 @@ test("diagrams are found inside of images, pages and documents", async () => {
   assert.equal(error, "NoDiagramError");
 });
 
+test("compressed data has a limit", async () => {
+  const large = Buffer.alloc(101 * 2 ** 20, " ");
+  const { warnings } = await convert(file(`<diagram>${deflateRawSync(large).toString("base64")}</diagram>`));
+  assert.match(warnings.join(), /could not be read/);
+});
+
 test("scripts of shapes cannot run forever or reach the page", async () => {
   const bodies = {
     "while (true) {}": "too many steps",

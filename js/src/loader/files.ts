@@ -1,6 +1,7 @@
 /** Finds the XML of draw.io in files: .drawio files, and images and pages that contain a copy of their diagram. */
 import { attribute, parseXml } from "../dom";
 import { decodeBase64 } from "../stencil/library";
+import { MAX_INFLATED_BYTES } from "../streams";
 
 const PNG_SIGNATURE = "\x89PNG\r\n\x1a\n";
 const KEYWORDS = ["mxfile", "mxGraphModel"];
@@ -24,7 +25,12 @@ async function inflateAny(data: Uint8Array): Promise<Uint8Array | null> {
     const stream = new Blob([data as Uint8Array<ArrayBuffer>]).stream().pipeThrough(new DecompressionStream(format));
     const reader = stream.getReader();
     try {
-      for (let part = await reader.read(); !part.done; part = await reader.read()) chunks.push(part.value);
+      let size = 0;
+      for (let part = await reader.read(); !part.done; part = await reader.read()) {
+        size += part.value.length;
+        if (size > MAX_INFLATED_BYTES) return null;
+        chunks.push(part.value);
+      }
     } catch {
       // Not compressed like this, or there is something after the end
     }

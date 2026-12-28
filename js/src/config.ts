@@ -1,4 +1,5 @@
 /** Settings of a conversion, and the size of slides. */
+import { readStream } from "./streams";
 
 /** Slide size (px) if the page has none, and the largest one PowerPoint opens (56 inches). */
 export const DEFAULT_SLIDE_SIZE_PX: [number, number] = [960, 720];
@@ -17,12 +18,13 @@ export interface ConversionConfig {
 }
 
 const DOWNLOAD_TIMEOUT_MS = 60_000;
+const MAX_DOWNLOAD_BYTES = 50 * 2 ** 20;
 
 async function download(url: string): Promise<Uint8Array> {
   const signal = AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS);
   const response = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer", signal });
   if (!response.ok) throw new Error(`${url}: ${response.status}`);
-  return new Uint8Array(await response.arrayBuffer());
+  return response.body ? readStream(response.body, MAX_DOWNLOAD_BYTES) : new Uint8Array();
 }
 
 export const defaultConfig: ConversionConfig = { dpi: 192, fontReplacements: {}, download };

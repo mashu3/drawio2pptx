@@ -27,6 +27,7 @@ from lxml import etree as ET
 
 from ..config import ConversionConfig, default_config
 from ..logger import ConversionLogger
+from ..untrusted import inflate
 from .script import ScriptError
 from .shape_scripts import ShapeScripts, find_script
 
@@ -35,6 +36,7 @@ _BUNDLE_URL = "https://raw.githubusercontent.com/jgraph/drawio/{ref}/src/main/we
 _SCRIPT_URL = f"https://raw.githubusercontent.com/jgraph/drawio/{DRAWIO_VERSION}/src/main/webapp/shapes/{{name}}.js"
 PINNED_URL = _BUNDLE_URL.format(ref=DRAWIO_VERSION)
 LATEST_URL = _BUNDLE_URL.format(ref="dev")
+_MAX_INLINE_BYTES = 10 * 2 ** 20  # Of a stencil in a style
 _LATEST_MAX_AGE_SECONDS = 24 * 60 * 60
 _DOWNLOAD_TIMEOUT_SECONDS = 30
 
@@ -139,7 +141,7 @@ def read_inline_stencil(shape: str) -> Optional[ET._Element]:
     """Read a stencil that is part of a style: stencil(…) with compressed XML. Returns None if unreadable."""
     try:
         data = base64.b64decode(shape[len("stencil("):].rstrip(")"))
-        stencil = ET.fromstring(unquote(zlib.decompress(data, -15).decode("utf-8")))
+        stencil = ET.fromstring(unquote(inflate(data, limit=_MAX_INLINE_BYTES).decode("utf-8")))
     except (ValueError, zlib.error, ET.ParseError):
         return None
     return stencil if stencil.tag == "shape" else None

@@ -1,0 +1,51 @@
+"""
+Reads data that can come from anyone, without letting it fill the memory or read other files.
+"""
+import time
+import urllib.request
+import zlib
+from typing import Union
+
+from lxml import etree as ET
+
+MAX_INFLATED_BYTES = 100 * 2 ** 20
+_MAX_DOWNLOAD_BYTES = 50 * 2 ** 20
+_MAX_DOWNLOAD_SECONDS = 60
+_CHUNK_BYTES = 2 ** 16
+
+
+def inflate(data: bytes, window: int = -15, limit: int = MAX_INFLATED_BYTES) -> bytes:
+    """
+    Decompress data. Anything after its end is ignored.
+
+    Raises a ValueError if there would be more than the limit, and a zlib.error if the data is broken.
+
+    Args:
+        window: -15 for raw deflate data, 15 for data with the header of zlib
+    """
+    result = zlib.decompressobj(window).decompress(data, limit + 1)
+    if len(result) > limit:
+        raise ValueError("the compressed data is too large")
+    return result
+
+
+def download(url: str, timeout: float = 10) -> bytes:
+    """
+    Return the content of a web page. Raises an OSError if that is not possible, takes too long or is too large.
+
+    Args:
+        timeout: How long to wait for an answer (seconds)
+    """
+    end = time.monotonic() + _MAX_DOWNLOAD_SECONDS
+    request = urllib.request.Request(url, headers={"User-Agent": "drawio2pptx/1.0"})
+    content = bytearray()
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        while True:
+            chunk = response.read1(_CHUNK_BYTES)
+            if not chunk:
+                return bytes(content)
+            content += chunk
+            if len(content) > _MAX_DOWNLOAD_BYTES:
+                raise OSError("the file is too large")
+            if time.monotonic() > end:
+                raise TimeoutError("the download takes too long")

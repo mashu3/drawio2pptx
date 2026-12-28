@@ -12,6 +12,8 @@ from urllib.parse import unquote
 from lxml import etree as ET
 from lxml import html as lxml_html
 
+from ..untrusted import inflate
+
 _PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 _KEYWORDS = (b"mxfile", b"mxGraphModel")
 _EMPTY = b"<mxfile/>"
@@ -26,9 +28,11 @@ def _inflate(data: bytes) -> Optional[bytes]:
     """Decompress data with or without the header of zlib. Anything after it is ignored."""
     for window in (15, -15):
         try:
-            return zlib.decompressobj(window).decompress(data)
+            return inflate(data, window)
         except zlib.error:
             continue
+        except ValueError:
+            return None  # Too large
     return None
 
 

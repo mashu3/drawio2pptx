@@ -12,6 +12,7 @@
 import type { ConversionConfig } from "../config";
 import { attribute, findAll, parseXml } from "../dom";
 import type { ConversionLogger } from "../logger";
+import { MAX_INFLATED_BYTES, readStream } from "../streams";
 import { findScript, ShapeScripts } from "./shape_scripts";
 
 export const DRAWIO_VERSION = "v32.8.2";
@@ -21,6 +22,9 @@ const scriptUrl = (name: string) =>
   `https://raw.githubusercontent.com/jgraph/drawio/${DRAWIO_VERSION}/src/main/webapp/shapes/${name}.js`;
 const URLS = [bundleUrl(DRAWIO_VERSION), bundleUrl("dev")];
 
+/** Of a stencil in a style. */
+const MAX_INLINE_BYTES = 10 * 2 ** 20;
+
 const DRAW_TAGS = new Set([
   "move", "line", "quad", "curve", "arc", "rect", "roundrect", "ellipse", "text", "image", "include-shape",
 ]);
@@ -29,10 +33,10 @@ function normalizeName(name: string): string {
   return name.trim().toLowerCase().replaceAll(" ", "_");
 }
 
-/** Decompress raw deflate data. */
-export async function inflate(data: Uint8Array): Promise<Uint8Array> {
+/** Decompress raw deflate data. Throws if there would be more than the limit. */
+export async function inflate(data: Uint8Array, limit = MAX_INFLATED_BYTES): Promise<Uint8Array> {
   const stream = new Blob([data as Uint8Array<ArrayBuffer>]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  return readStream(stream, limit);
 }
 
 export function decodeBase64(text: string): Uint8Array {
@@ -117,7 +121,7 @@ export function decodeStencils(data: Uint8Array, rootOnly = false): Element {
 /** Read a stencil that is part of a style: stencil(…) with compressed XML. Returns null if unreadable. */
 export async function readInlineStencil(shape: string): Promise<Element | null> {
   try {
-    const data = await inflate(decodeBase64(shape.replace(/^stencil\(|\)$/g, "")));
+    const data = await inflate(decodeBase64(shape.replace(/^stencil\(|\)$/g, "")), MAX_INLINE_BYTES);
     const stencil = parseXml(decodeURIComponent(new TextDecoder().decode(data)));
     return stencil?.tagName === "shape" ? stencil : null;
   } catch {

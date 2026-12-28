@@ -12,7 +12,6 @@ import re
 import hashlib
 import shutil
 import string
-import urllib.request
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 from urllib.request import url2pathname
@@ -21,6 +20,7 @@ import resvg_py
 from lxml import etree as ET
 
 from ..config import ConversionConfig, default_config
+from ..untrusted import download
 
 _MIN_SHORT_EDGE_PX = 100
 _MAX_LONG_EDGE_PX = 8192  # Of drawn SVG images. More would need gigabytes of memory
@@ -340,10 +340,7 @@ def load_image_bytes(
     if not file_path.startswith(("http://", "https://")):
         return _read_local_image(file_path, image_dir) if image_dir else None
     try:
-        url = quote(file_path, safe=string.punctuation)  # Such as spaces and Japanese names
-        request = urllib.request.Request(url, headers={"User-Agent": "drawio2pptx/1.0"})
-        with urllib.request.urlopen(request, timeout=10) as response:
-            return response.read()
+        return download(quote(file_path, safe=string.punctuation))  # Such as spaces and Japanese names
     except Exception:
         return None
 
