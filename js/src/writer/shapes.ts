@@ -2,7 +2,7 @@
 import type { ConversionConfig } from "../config";
 import type { Point } from "../geom/polyline";
 import { rotate } from "../geom/perimeter";
-import { EMU_PER_PX, pxToEmu } from "../geom/units";
+import { EMU_PER_PX, MAX_EMU, pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
 import { ImageLoader } from "../media/image_utils";
 import {
@@ -241,8 +241,8 @@ export class ShapeWriter {
     if (isFitted) {
       const scale = Math.min(frame.w / image.size![0], frame.h / image.size![1]);
       const [width, height] = image.size!.map((length) => round(length * scale));
-      frame.x += Math.floor((frame.w - width) / 2);
-      frame.y += Math.floor((frame.h - height) / 2);
+      frame.x = Math.min(frame.x + Math.floor((frame.w - width) / 2), MAX_EMU);
+      frame.y = Math.min(frame.y + Math.floor((frame.h - height) / 2), MAX_EMU);
       [frame.w, frame.h] = [width, height];
     }
     return slide.addPicture(nameOf(kind, shape.id, suffix), frame, image, opacity, link, [], null, shadow);

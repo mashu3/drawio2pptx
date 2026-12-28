@@ -8,7 +8,7 @@ from typing import Optional, Tuple
 from lxml import etree as ET
 
 from ..config import ConversionConfig
-from ..geom.units import EMU_PER_PX, px_to_emu
+from ..geom.units import EMU_PER_PX, MAX_EMU, px_to_emu
 from ..media.image_utils import prepare_image_for_pptx
 from ..model.intermediate import InlineImage, ShapeElement
 from .vector_shape import clip_to
@@ -71,8 +71,8 @@ def add_image(shapes, shape: ShapeElement, config: ConversionConfig):
     elif is_fitted:
         scale = min(width / image_width, height / image_height)
         fitted_width, fitted_height = round(image_width * scale), round(image_height * scale)
-        left += (width - fitted_width) // 2
-        top += (height - fitted_height) // 2
+        left = min(left + (width - fitted_width) // 2, MAX_EMU)
+        top = min(top + (height - fitted_height) // 2, MAX_EMU)
         width, height = fitted_width, fitted_height
 
     result = shapes.add_picture(io.BytesIO(content), left, top, width, height)
