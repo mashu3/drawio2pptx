@@ -8,8 +8,10 @@ from pathlib import Path
 from typing import Dict, Optional, Tuple
 
 
-# Slide size if the page has none (4:3, the default of python-pptx), and the largest one PowerPoint opens (56 inches)
+# Slide size if the page has none (4:3, the default of python-pptx), and the smallest and
+# largest one PowerPoint opens (1 and 56 inches)
 DEFAULT_SLIDE_SIZE_PX: Tuple[float, float] = (960.0, 720.0)
+MIN_SLIDE_SIZE_PX: float = 96.0
 MAX_SLIDE_SIZE_PX: float = 5376.0
 
 # Space (px) around a diagram that is larger than its page

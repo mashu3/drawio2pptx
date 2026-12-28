@@ -270,3 +270,9 @@ test("layers in each other do not take forever", { timeout: 30000 }, async () =>
   const { files } = await convert(file(diagram(box("a"))).replace('<mxCell id="0"/>', '<mxCell id="0" parent="1"/>'));
   assert.ok(files.get("ppt/slides/slide1.xml").toString().includes("<a:t>a</a:t>"));
 });
+
+test("small pages get the smallest slide", async () => {
+  const small = file(diagram(box(""))).replace("<mxGraphModel>", '<mxGraphModel pageWidth="50" pageHeight="200">');
+  const { files } = await convert(small.replace('width="100"', 'width="20"'));
+  assert.match(files.get("ppt/presentation.xml").toString(), /<p:sldSz cx="914400" cy="1905000"/);
+});

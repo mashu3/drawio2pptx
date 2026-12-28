@@ -1,8 +1,9 @@
 /** Settings of a conversion, and the size of slides. */
 import { readStream } from "./streams";
 
-/** Slide size (px) if the page has none, and the largest one PowerPoint opens (56 inches). */
+/** Slide size (px) if the page has none, and the smallest and largest one PowerPoint opens (1 and 56 inches). */
 export const DEFAULT_SLIDE_SIZE_PX: [number, number] = [960, 720];
+export const MIN_SLIDE_SIZE_PX = 96;
 export const MAX_SLIDE_SIZE_PX = 5376;
 
 /** Space (px) around a diagram that is larger than its page. */

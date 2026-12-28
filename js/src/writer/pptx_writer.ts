@@ -1,5 +1,5 @@
 /** Writes the intermediate model to slides. */
-import { DEFAULT_SLIDE_SIZE_PX, MAX_SLIDE_SIZE_PX, type ConversionConfig } from "../config";
+import { DEFAULT_SLIDE_SIZE_PX, MAX_SLIDE_SIZE_PX, MIN_SLIDE_SIZE_PX, type ConversionConfig } from "../config";
 import { pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
 import { create, Label, type ConnectorElement, type Element, type Page } from "../model/model";
@@ -33,7 +33,8 @@ export async function writePages(
   if (Math.max(...size) > MAX_SLIDE_SIZE_PX) {
     logger.warn("The diagram is larger than the largest slide of PowerPoint, so part of it is cut off");
   }
-  const [width, height] = size.map((length) => pxToEmu(Math.min(length, MAX_SLIDE_SIZE_PX)));
+  const [width, height] = size.map((length) =>
+    pxToEmu(Math.min(Math.max(length, MIN_SLIDE_SIZE_PX), MAX_SLIDE_SIZE_PX)));
   const shapeWriter = new ShapeWriter(config, logger);
   const slides: Slide[] = [];
   const pageLinks: PageLink[] = [];

@@ -9,7 +9,7 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.opc.constants import RELATIONSHIP_TYPE
 
-from ..config import MAX_SLIDE_SIZE_PX, ConversionConfig, default_config
+from ..config import MAX_SLIDE_SIZE_PX, MIN_SLIDE_SIZE_PX, ConversionConfig, default_config
 from ..geom.units import px_to_emu
 from ..logger import ConversionLogger
 from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement, TableElement, TextElement
@@ -73,8 +73,9 @@ class PPTXWriter:
         if page_size and page_size[0] and page_size[1]:
             if max(page_size) > MAX_SLIDE_SIZE_PX and self.logger:
                 self.logger.warning("The diagram is larger than the largest slide of PowerPoint, so part of it is cut off")
-            presentation.slide_width = px_to_emu(min(page_size[0], MAX_SLIDE_SIZE_PX))
-            presentation.slide_height = px_to_emu(min(page_size[1], MAX_SLIDE_SIZE_PX))
+            presentation.slide_width, presentation.slide_height = (
+                px_to_emu(min(max(length, MIN_SLIDE_SIZE_PX), MAX_SLIDE_SIZE_PX)) for length in page_size
+            )
         return presentation, presentation.slide_layouts[_BLANK_LAYOUT]
 
     def add_slide(self, presentation: Presentation, layout, elements: List[Element]):

@@ -35,3 +35,8 @@ def test_layers_in_each_other(tmp_path, layers):
     table = "<table><tr><td>b</td></tr></table>"
     cells = layers + _box("a") + _box(table).replace('id="a"', 'id="b"')
     assert len(_convert(tmp_path, cells).slides[0].shapes)
+
+
+def test_small_pages_get_the_smallest_slide(tmp_path):
+    result = _convert(tmp_path, _LAYERS + _box().replace('width="100"', 'width="20"'), 'pageWidth="50" pageHeight="200"')
+    assert (result.slide_width, result.slide_height) == (914400, 200 * 9525)
