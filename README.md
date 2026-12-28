@@ -70,6 +70,8 @@ drawio2pptx sample.drawio sample.pptx --image-dir ./images
 
 In Python, this is `ConversionConfig(image_dir="./images")`.
 
+Images on the web are loaded from the addresses in the diagram. Turn this off with `--no-web-images`, or `ConversionConfig(web_images=False)`, to convert diagrams that you do not trust. This matters most **on a server**: it would open any address for others, also those of its own network. A server should also limit the time and memory of a conversion.
+
 `convert` returns a list of messages about what could not be drawn as in draw.io.
 
 ## 🌐 JavaScript

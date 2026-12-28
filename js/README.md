@@ -22,6 +22,7 @@ The npm package `@mashu3/drawio2pptx` contains this file as well, so web pages c
 | --- | --- | --- |
 | `dpi` | `192` | Resolution of SVG images |
 | `fontReplacements` | `{}` | Fonts to use instead of others, for example `{ Helvetica: "Arial" }` |
+| `webImages` | `true` | Whether images are loaded from the addresses in a diagram |
 | `download` | uses `fetch` | Function that returns the content of a URL as a `Promise<Uint8Array>` |
 
 ## Development

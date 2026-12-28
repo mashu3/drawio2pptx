@@ -189,6 +189,19 @@ test("diagrams are found inside of images, pages and documents", async () => {
   assert.equal(error, "NoDiagramError");
 });
 
+test("images from the web can be left out", async () => {
+  const source = file(diagram(box("", "shape=image;image=https://example.com/a.png;")));
+  const warnings = await page.evaluate(async (content) => {
+    const download = async () => { throw new Error("It was loaded"); };
+    const asked = [];
+    for (const webImages of [true, false]) {
+      await drawio2pptx.convert(content, { webImages, download: (url) => { asked.push(webImages); return download(url); } });
+    }
+    return asked;
+  }, source);
+  assert.deepEqual(warnings, [true]);
+});
+
 test("compressed data has a limit", async () => {
   const large = Buffer.alloc(101 * 2 ** 20, " ");
   const { warnings } = await convert(file(`<diagram>${deflateRawSync(large).toString("base64")}</diagram>`));

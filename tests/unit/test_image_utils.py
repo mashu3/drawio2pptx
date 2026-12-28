@@ -6,6 +6,7 @@ from urllib.parse import quote
 import pytest
 from PIL import Image
 
+from drawio2pptx.config import ConversionConfig
 from drawio2pptx.media.image_utils import (
     extract_data_uri_image, get_data_uri_size, get_image_size, is_svg_image, load_image_bytes,
     prepare_image_for_pptx, svg_to_png,
@@ -162,6 +163,15 @@ def test_large_svg_images_do_not_fill_the_memory(size):
     for fills_area in (True, False):
         width, height = get_image_size(svg_to_png(svg, *size, fills_area=fills_area))
         assert max(width, height) <= 8192
+
+
+def test_web_images_can_be_left_out(monkeypatch):
+    monkeypatch.setattr("drawio2pptx.media.image_utils.download", lambda url: pytest.fail("It was loaded"))
+    for name in ("a.png", "a.svg"):
+        content = prepare_image_for_pptx(
+            file_path=f"https://example.com/{name}", config=ConversionConfig(web_images=False),
+        )[0]
+        assert content is None
 
 
 def test_url_encoded_svg():

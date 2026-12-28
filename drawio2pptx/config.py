@@ -31,6 +31,10 @@ class ConversionConfig:
     # could otherwise pull files of the person who converts it into the presentation.
     image_dir: Optional[str] = None
 
+    # Whether images are loaded from the addresses in a diagram. A server that converts diagrams of others should
+    # not do so, because it would open any address for them, also those of its own network.
+    web_images: bool = True
+
     # Font replacement map
     font_replacements: Dict[str, str] = None
     

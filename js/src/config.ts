@@ -13,6 +13,8 @@ export interface ConversionConfig {
   dpi: number;
   /** Fonts to use instead of others, by name. */
   fontReplacements: Record<string, string>;
+  /** Whether images are loaded from the addresses in a diagram. */
+  webImages: boolean;
   /** Loads images and the stencils of draw.io. Throws if the file is not available. */
   download: (url: string) => Promise<Uint8Array>;
 }
@@ -27,4 +29,4 @@ async function download(url: string): Promise<Uint8Array> {
   return response.body ? readStream(response.body, MAX_DOWNLOAD_BYTES) : new Uint8Array();
 }
 
-export const defaultConfig: ConversionConfig = { dpi: 192, fontReplacements: {}, download };
+export const defaultConfig: ConversionConfig = { dpi: 192, fontReplacements: {}, webImages: true, download };

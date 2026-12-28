@@ -305,7 +305,7 @@ export class ImageLoader {
   /** Paths of local files are never loaded, see normalizeImagePath. */
   private async read(source: string, area: Size, fillsArea: boolean): Promise<ImageFile | null> {
     const isData = source.startsWith("data:");
-    if (!isData && !/^https?:\/\//.test(source)) return null;
+    if (!isData && !(this.config.webImages && /^https?:\/\//.test(source))) return null;
     const content = isData ? readDataUri(source) : await this.config.download(source);
     const isNamedSvg = isData ? /^[^,]*svg/i.test(source) : source.toLowerCase().endsWith(".svg");
     let image: Uint8Array | null = content;

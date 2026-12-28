@@ -428,6 +428,8 @@ def prepare_image_for_pptx(
     config = config or default_config
     cache_key = None
     if file_path and file_path.startswith(("http://", "https://")):
+        if not config.web_images:
+            return None, None, None, False
         lower_path = file_path.lower()
         looks_like_svg_url = (
             lower_path.endswith(".svg")

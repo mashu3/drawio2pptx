@@ -60,6 +60,12 @@ Examples:
         help='Folder of local images that may be read (default: local images are left out)',
     )
     parser.add_argument(
+        '--no-web-images',
+        dest='web_images',
+        action='store_false',
+        help='Leave out images that would be loaded from the web, for diagrams that you do not trust',
+    )
+    parser.add_argument(
         '--clear-cache',
         dest='clear_image_cache',
         action='store_true',
@@ -98,6 +104,7 @@ Examples:
         if args.image_cache_dir:
             config.image_cache_dir = args.image_cache_dir
         config.image_dir = args.image_dir
+        config.web_images = args.web_images
         if args.clear_image_cache:
             clear_image_cache(config.image_cache_dir)
             print(f"Cleared image cache: {config.image_cache_dir}")
