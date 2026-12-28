@@ -25,7 +25,8 @@ class _Numbered:
 
 
 class _NumberedGroupShapes(_Numbered, GroupShapes):
-    pass
+    def _recalculate_extents(self) -> None:
+        """Does nothing, because looking at all shapes of the group after each new one takes long."""
 
 
 class NumberedShapes(_Numbered, SlideShapes):
@@ -37,7 +38,11 @@ class NumberedShapes(_Numbered, SlideShapes):
 
 
 def add_group(shapes) -> tuple[GroupShape, GroupShapes]:
-    """Add an empty group. Returns it, and the collection to add its shapes to."""
+    """
+    Add an empty group. Returns it, and the collection to add its shapes to.
+
+    Call recalculate_extents of its element when all shapes are in it.
+    """
     shape_id = shapes._next_shape_id
     node = CT_GroupShape.new_grpSp(shape_id, f"Group {shape_id - 1}")
     shapes._element.insert_element_before(node, "p:extLst")

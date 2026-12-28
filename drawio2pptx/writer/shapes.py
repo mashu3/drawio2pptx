@@ -254,6 +254,8 @@ class ShapeWriter:
             first = first or result
             kind, suffix = ("shape-part", f":{index}") if index else ("shape", "")
             _set_name(result, kind, shape.id, suffix, "Freeform")
+        if len(shape.parts) > 1:
+            group._element.recalculate_extents()
         return first, result
 
     @staticmethod

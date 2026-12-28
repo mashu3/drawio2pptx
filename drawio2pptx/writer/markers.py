@@ -35,3 +35,5 @@ def add_marker(
         shape = add_vector_part(shapes, part, painted, left, top, w, h)
         shape.name = f"{name}:{index}" if len(paths) > 1 else name
         set_shadow(shape, None)
+    if len(paths) > 1:
+        group._element.recalculate_extents()
