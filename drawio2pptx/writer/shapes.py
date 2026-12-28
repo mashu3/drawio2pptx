@@ -69,8 +69,7 @@ def _is_covering(shape: ShapeElement) -> bool:
     """Whether the only drawing of a shape, or the one behind all others, has a fill that nothing shines through."""
     style, part = shape.style, shape.parts[0] if shape.parts else None
     if part is None:
-        fill = shape.header.body_fill if _has_two_fills(shape) else style.fill
-        return bool(fill) and style.fill_opacity >= 1
+        return bool(style.fill) and style.fill_opacity >= 1  # The text of a swimlane is on its header
     is_filled = part.fill is not None and (part.fill != SHAPE_FILL or style.fill is not None)
     fading = min(part.gradient.start_opacity, part.gradient.end_opacity) if part.gradient else 1.0
     return is_filled and style.fill_opacity * part.fill_alpha * fading >= 1
@@ -202,26 +201,34 @@ class ShapeWriter:
             self._add_label_box(shapes, shape, shape.label, "shape-label")
         return line
 
-    def _add_preset(self, shapes, shape: ShapeElement):
+    def _add_preset(self, shapes, shape: ShapeElement, kind: str = "shape"):
         """Add one of PowerPoint's own shapes."""
-        if _has_two_fills(shape) and shape.style.fill and shape.header.body_fill:
+        has_back = _has_two_fills(shape) and bool(shape.style.fill and shape.header.body_fill)
+        # Without a fill of its own, the header would show the shadow of the body and of the text
+        is_body_behind = has_back and shape.style.shadow is not None and shape.style.fill_opacity >= 1
+        if is_body_behind:
+            header = shape.header
+            self._add_preset(shapes, replace(shape, header=None, style=replace(
+                shape.style, fill=header.body_fill, fill_pattern=header.body_pattern, gradient_color=None, stroke=None,
+            )), "swimlane-body")
+        elif has_back:
             self._add_header(shapes, shape)
         result = shapes.add_shape(
             AutoShapeType.id_from_prst(shape.preset), *map(px_to_emu, (shape.x, shape.y, shape.w, shape.h))
         )
-        _set_name(result, "shape", shape.id, default="Shape")
+        _set_name(result, kind, shape.id, default="Shape")
         for index, value in enumerate(shape.adjustments):
             result.adjustments[index] = value
         self._transform(result, shape.transform)
 
         style, properties = shape.style, result._element.spPr
         if _has_two_fills(shape):
-            set_partly_filled_box(properties, shape, is_header=not shape.header.body_fill)
+            set_partly_filled_box(properties, shape, is_header=is_body_behind or not shape.header.body_fill)
         else:
             add_shape_fill(properties, style, size=(shape.w, shape.h), preset=shape.preset)
         set_line(result, style)
         sketch_line(result, style)
-        set_shadow(result, style.shadow if _is_visible(shape) else None)
+        set_shadow(result, style.shadow if _is_visible(shape) and not is_body_behind else None)
         return result
 
     def _add_parts(self, shapes, shape: ShapeElement, start: int = 0):

@@ -67,8 +67,8 @@ function hasTwoFills({ header, style }: ShapeElement): boolean {
 
 /** Whether the only drawing of a shape, or the one behind all others, has a fill that nothing shines through. */
 function isCovering(shape: ShapeElement): boolean {
-  const { style, header, parts: [part] } = shape;
-  if (!part) return Boolean(hasTwoFills(shape) ? header!.body_fill : style.fill) && style.fill_opacity >= 1;
+  const { style, parts: [part] } = shape;
+  if (!part) return Boolean(style.fill) && style.fill_opacity >= 1; // The text of a swimlane is on its header
   const isFilled = part.fill !== null && (part.fill !== SHAPE_FILL || style.fill !== null);
   const fading = part.gradient ? Math.min(part.gradient.start_opacity, part.gradient.end_opacity) : 1;
   return isFilled && style.fill_opacity * part.fill_alpha * fading >= 1;
@@ -263,21 +263,29 @@ function addPreset(slide: Slide, shape: ShapeElement, frame: Frame, text: XmlNod
     isNumbered ? `adj${index + 1}` : "adj", Math.trunc(value * 100000),
   ]));
   if (preset === "hexagon") guides.vf = 115470; // The height, which python-pptx also writes
+  let isBodyBehind = false;
   let look = [presetNode(preset, guides), shapeFillNode(style, 1, [shape.w, shape.h], preset)];
   if (hasTwoFills(shape)) {
     const bodyFill = header!.body_fill;
-    if (style.fill && bodyFill) {
+    // Without a fill of its own, the header would show the shadow of the body and of the text
+    isBodyBehind = Boolean(style.fill && bodyFill && style.shadow) && style.fill_opacity >= 1;
+    if (isBodyBehind) {
+      const bodyStyle = create(Style, {
+        ...style, fill: bodyFill, fill_pattern: header!.body_pattern, gradient_color: null, stroke: null,
+      });
+      addPreset(slide, create(ShapeElement, { ...shape, header: null, style: bodyStyle }), frame, emptyText(), "swimlane-body");
+    } else if (style.fill && bodyFill) {
       // The background of the header is a shape of its own, because the body has another color
       slide.addShape(nameOf("swimlane-header", shape.id), frame, null, [
         ...partlyFilledBox(shape, frame, true, false), lineNode(create(Style, {})), shadowNode(null),
       ], emptyText());
     }
-    look = partlyFilledBox(shape, frame, !bodyFill);
+    look = partlyFilledBox(shape, frame, isBodyBehind || !bodyFill);
   }
   return slide.addShape(nameOf(kind, shape.id), frame, preset, sketchLine([
     ...look,
     lineNode(style),
-    shadowNode(isVisible(shape) ? style.shadow : null),
+    shadowNode(isVisible(shape) && !isBodyBehind ? style.shadow : null),
   ], frame, style), text);
 }
 
