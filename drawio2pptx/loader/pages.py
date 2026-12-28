@@ -13,7 +13,7 @@ from urllib.parse import unquote
 from lxml import etree as ET
 
 from ..logger import ConversionLogger
-from ..untrusted import inflate
+from ..untrusted import inflate, parse_xml
 from .files import read_root
 from .placeholders import fill_in_placeholders
 
@@ -98,7 +98,7 @@ def _parse_page_text(text: str, logger: Optional[ConversionLogger] = None) -> Op
             text = html_module.unescape(text)
         if not text.startswith("<"):
             text = unquote(inflate(base64.b64decode(text)).decode("utf-8"))
-        page = ET.fromstring(text)
+        page = parse_xml(text)
     except (ValueError, zlib.error, ET.ParseError) as e:
         if logger:
             logger.debug(f"Failed to read page: {e}")

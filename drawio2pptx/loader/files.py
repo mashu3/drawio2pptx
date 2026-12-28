@@ -12,16 +12,11 @@ from urllib.parse import unquote
 from lxml import etree as ET
 from lxml import html as lxml_html
 
-from ..untrusted import inflate
+from ..untrusted import inflate, parse_xml
 
 _PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 _KEYWORDS = (b"mxfile", b"mxGraphModel")
 _EMPTY = b"<mxfile/>"
-
-
-def _parse(data: bytes) -> ET._Element:
-    # Images inside a diagram can make an attribute longer than lxml allows by default
-    return ET.fromstring(data, ET.XMLParser(huge_tree=True, resolve_entities=False, no_network=True))
 
 
 def _inflate(data: bytes) -> Optional[bytes]:
@@ -122,7 +117,7 @@ def read_root(data: bytes) -> ET._Element:
     else:
         error = None
         try:
-            root = _parse(data)
+            root = parse_xml(data)
             if not isinstance(root.tag, str) or ET.QName(root).localname not in ("svg", "html"):
                 return root
             text = _read_svg(root) if ET.QName(root).localname == "svg" else _read_html(data)
@@ -130,4 +125,4 @@ def read_root(data: bytes) -> ET._Element:
             error, text = e, _read_html(data)
         if text is None and error:
             raise error
-    return _parse(text.encode("utf-8") if text else _EMPTY)
+    return parse_xml(text.encode("utf-8") if text else _EMPTY)

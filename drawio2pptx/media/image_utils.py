@@ -20,7 +20,7 @@ import resvg_py
 from lxml import etree as ET
 
 from ..config import ConversionConfig, default_config
-from ..untrusted import download
+from ..untrusted import download, parse_xml
 
 _MIN_SHORT_EDGE_PX = 100
 _MAX_LONG_EDGE_PX = 8192  # Of drawn SVG images. More would need gigabytes of memory
@@ -96,10 +96,6 @@ def normalize_image_path(image_path: str) -> str:
     return image_path
 
 
-def _svg_parser() -> ET.XMLParser:
-    return ET.XMLParser(resolve_entities=False, no_network=True, huge_tree=True)
-
-
 def _drop_file_references(root: ET._Element) -> None:
     """
     Remove references to files from an SVG image, except for images inside the SVG itself.
@@ -130,7 +126,7 @@ def svg_to_png(
             ratio only if it has a viewBox, whose empty space becomes a part of the image
     """
     try:
-        root = ET.fromstring(svg, _svg_parser())
+        root = parse_xml(svg)
         _drop_file_references(root)
         area = (width, height) if width and height else _DEFAULT_SVG_SIZE
         size = _get_svg_size(root, area)
@@ -237,7 +233,7 @@ def get_data_uri_size(
         size = _get_web_image_size(content) or get_image_size(content)
         return _complete_size(size, width, height) if size[0] and size[1] else None
     try:
-        root = ET.fromstring(content, _svg_parser())
+        root = parse_xml(content)
         return _get_svg_size_in_html(root, width, height) if ET.QName(root).localname == "svg" else None
     except (ValueError, SyntaxError):
         return None

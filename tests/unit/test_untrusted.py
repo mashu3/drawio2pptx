@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
 
 import pytest
+from lxml import etree as ET
 
 from drawio2pptx import untrusted
 from drawio2pptx.loader.files import read_root
@@ -14,6 +15,13 @@ from drawio2pptx.stencil.library import read_inline_stencil
 def _deflate(data: bytes) -> bytes:
     compressor = zlib.compressobj(9, zlib.DEFLATED, -15)
     return compressor.compress(data) + compressor.flush()
+
+
+def test_xml_does_not_load_files(tmp_path):
+    (tmp_path / "secret.txt").write_text("private")
+    text = f'<!DOCTYPE a [<!ENTITY b SYSTEM "{(tmp_path / "secret.txt").as_uri()}">]><a>&b;</a>'
+    for data in (text, text.encode()):
+        assert b"private" not in ET.tostring(untrusted.parse_xml(data), with_tail=False)
 
 
 def test_decompressed_data_has_a_limit():

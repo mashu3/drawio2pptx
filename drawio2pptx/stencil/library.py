@@ -27,7 +27,7 @@ from lxml import etree as ET
 
 from ..config import ConversionConfig, default_config
 from ..logger import ConversionLogger
-from ..untrusted import inflate
+from ..untrusted import inflate, parse_xml
 from .script import ScriptError
 from .shape_scripts import ShapeScripts, find_script
 
@@ -141,7 +141,7 @@ def read_inline_stencil(shape: str) -> Optional[ET._Element]:
     """Read a stencil that is part of a style: stencil(…) with compressed XML. Returns None if unreadable."""
     try:
         data = base64.b64decode(shape[len("stencil("):].rstrip(")"))
-        stencil = ET.fromstring(unquote(inflate(data, limit=_MAX_INLINE_BYTES).decode("utf-8")))
+        stencil = parse_xml(unquote(inflate(data, limit=_MAX_INLINE_BYTES).decode("utf-8")))
     except (ValueError, zlib.error, ET.ParseError):
         return None
     return stencil if stencil.tag == "shape" else None

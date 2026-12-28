@@ -14,6 +14,16 @@ _MAX_DOWNLOAD_SECONDS = 60
 _CHUNK_BYTES = 2 ** 16
 
 
+def parse_xml(data: Union[str, bytes]) -> ET._Element:
+    """
+    Read XML without loading what it refers to, such as other files. Raises a ParseError if it is broken.
+
+    lxml before version 5 would put the content of files into it by default.
+    """
+    # Images inside a diagram can make an attribute longer than lxml allows by default
+    return ET.fromstring(data, ET.XMLParser(huge_tree=True, resolve_entities=False, no_network=True))
+
+
 def inflate(data: bytes, window: int = -15, limit: int = MAX_INFLATED_BYTES) -> bytes:
     """
     Decompress data. Anything after its end is ignored.
