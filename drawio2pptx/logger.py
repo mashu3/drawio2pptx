@@ -4,9 +4,17 @@ Logging and QA module
 Collects warnings about what could not be drawn as in draw.io, and writes the log
 """
 import logging
+import re
 from typing import List, Dict, Any, Optional
 from dataclasses import dataclass, field
 from .config import ConversionConfig, default_config
+
+_CONTROL_CHARACTERS = re.compile(r"[\x00-\x1f\x7f-\x9f]+")
+
+
+def _make_printable(text: str) -> str:
+    """Replace control characters, with which a diagram could change what a terminal shows."""
+    return _CONTROL_CHARACTERS.sub(" ", text)
 
 
 @dataclass
@@ -53,29 +61,31 @@ class ConversionLogger:
         if not self.warn_unsupported:
             return
 
+        message = _make_printable(message)
         self.warnings.append(ConversionWarning(
             element_id=element_id,
             warning_type='unsupported_shape',
             message=message,
             details={'shape_type': shape_type}
         ))
-        self.logger.warning(f"[{element_id}] {message}")
+        self.logger.warning(_make_printable(f"[{element_id}] {message}"))
 
     def warn_image_failed(self, element_id: Optional[str], source: str):
         """Record warning for an image that could not be loaded or converted"""
-        message = f"Image could not be loaded and was left out: {source}"
+        message = f"Image could not be loaded and was left out: {_make_printable(source)}"
         self.warnings.append(ConversionWarning(
             element_id=element_id,
             warning_type='image_failed',
             message=message,
             details={'source': source}
         ))
-        self.logger.warning(f"[{element_id}] {message}")
+        self.logger.warning(_make_printable(f"[{element_id}] {message}"))
 
     def warning(self, message: str, element_id: Optional[str] = None):
         """Record any other warning"""
+        message = _make_printable(message)
         self.warnings.append(ConversionWarning(element_id=element_id, warning_type='other', message=message))
-        self.logger.warning(f"[{element_id}] {message}" if element_id else message)
+        self.logger.warning(_make_printable(f"[{element_id}] {message}") if element_id else message)
 
     def info(self, message: str):
         """Info log"""

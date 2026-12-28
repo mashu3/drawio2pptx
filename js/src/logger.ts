@@ -3,6 +3,7 @@ export class ConversionLogger {
   readonly warnings: string[] = [];
 
   warn(message: string): void {
-    this.warnings.push(message);
+    // With control characters, a diagram could change what a terminal shows
+    this.warnings.push(message.replace(/[\x00-\x1f\x7f-\x9f]+/g, " "));
   }
 }

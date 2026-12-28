@@ -260,3 +260,8 @@ test("formulas that nobody writes stay text", { timeout: 30000 }, async () => {
     assert.ok(files.get("ppt/slides/slide1.xml").toString().includes(label.slice(0, 1000)));
   }
 });
+
+test("warnings have no control characters", async () => {
+  const { warnings } = await convert(file(diagram(box("&lt;img src=&quot;&amp;#27;[31mred&quot;&gt;", "html=1;"))));
+  assert.deepEqual(warnings, ["Image could not be loaded and was left out:  [31mred"]);
+});

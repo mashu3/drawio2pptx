@@ -48,3 +48,11 @@ def test_get_logger():
     """Test get_logger function"""
     logger = get_logger()
     assert isinstance(logger, ConversionLogger)
+
+
+def test_warnings_have_no_control_characters(caplog):
+    logger = ConversionLogger()
+    logger.warning("a\x1b[31mb\nc\x9bd", element_id="e\x9b")
+    logger.warn_image_failed(None, "x\x1b]0;y\x07")
+    assert logger.warnings[0].message == "a [31mb c d"
+    assert not any(ord(char) < 32 or 127 <= ord(char) < 160 for text in caplog.messages for char in text)
