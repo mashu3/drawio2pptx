@@ -49,7 +49,7 @@ The most important differences. The tables below have the details.
 | Diagrams larger than the page | ✅ | ✅ | The slide grows | [page-larger-than-the-page](spec/cases/page-larger-than-the-page), [connector-label-off-page](spec/cases/connector-label-off-page) |
 | Stacking order | ✅ | ✅ |  | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
 | Layers | 🔶 | 🔶 | The stacking order is kept and hidden layers are left out. **Limit of PowerPoint**: slides have no named layers to show, hide or lock together | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
-| Groups and containers | ✅ | ✅ | Groups of PowerPoint, so that the contents move together with their container | [order-groups-and-layers](spec/cases/order-groups-and-layers), [swimlanes](spec/cases/swimlanes), [tables](spec/cases/tables) |
+| Groups and containers | ✅ | ✅ | Groups of PowerPoint, so that the contents move together with their container. Shapes in more than 100 others are left out | [order-groups-and-layers](spec/cases/order-groups-and-layers), [groups-nested-deeply](spec/cases/groups-nested-deeply), [swimlanes](spec/cases/swimlanes), [tables](spec/cases/tables) |
 | Hidden shapes | ✅ | ✅ | Left out, together with their connectors | [order-groups-and-layers](spec/cases/order-groups-and-layers) |
 | Collapsed containers | ✅ | ✅ | Connectors to their contents end at the container | [collapsed-containers](spec/cases/collapsed-containers) |
 | Page background | ✅ | ✅ | Colors, images and other pages. The contents of a page in the background are in a group | [page-background](spec/cases/page-background) |

@@ -8,6 +8,9 @@ import { fillInPlaceholders } from "./placeholders";
 /** How draw.io refers to a page: this and its id. */
 const PAGE_REFERENCE = "data:page/id,";
 
+/** Of shapes in others, layers included. */
+const MAX_DEPTH = 100;
+
 /** The <mxGraphModel> elements of a page, and of the page that is drawn behind it if there is one. */
 export interface PageXml {
   model: Element;
@@ -28,6 +31,25 @@ function unwrapObjects(page: Element): void {
       if (attribute(wrapper, key)) cell.setAttribute(key, attribute(wrapper, key));
     }
   }
+}
+
+/** Remove cells in more containers than people nest, which would take too long and too much memory. */
+function removeDeeplyNestedCells(page: Element, logger: ConversionLogger): void {
+  const cells = findAll(page, "mxCell");
+  const parents = new Map(cells.map((cell) => [cell.getAttribute("id"), cell.getAttribute("parent")]));
+  const isTooDeep = (cell: Element): boolean => {
+    const seen = new Set<string | null>();
+    let parent = cell.getAttribute("parent");
+    while (parents.has(parent) && !seen.has(parent)) {
+      seen.add(parent);
+      if (seen.size > MAX_DEPTH) return true;
+      parent = parents.get(parent)!;
+    }
+    return false;
+  };
+  const deep = cells.filter(isTooDeep);
+  for (const cell of deep) cell.remove();
+  if (deep.length) logger.warn(`${deep.length} shapes were left out, because they are in more than ${MAX_DEPTH} others`);
 }
 
 /** Remove hidden layers and shapes, their contents, and the connectors attached to them. */
@@ -154,6 +176,7 @@ export async function readPages(content: string, logger: ConversionLogger): Prom
     for (const page of background ? [model, background] : [model]) {
       unwrapObjects(page);
       fillInPlaceholders(page, variables);
+      removeDeeplyNestedCells(page, logger);
       removeHiddenCells(page);
       hideCollapsedContents(page);
     }

@@ -21,6 +21,8 @@ from .placeholders import fill_in_placeholders
 # How draw.io refers to a page: this and its id
 _PAGE_REFERENCE = "data:page/id,"
 
+_MAX_DEPTH = 100  # Of shapes in others, layers included
+
 
 class PageXml(NamedTuple):
     """The <mxGraphModel> elements of a page, and of the page that is drawn behind it if there is one."""
@@ -42,6 +44,27 @@ def _unwrap_objects(mgm_root: ET.Element) -> None:
             for key in ("link", "tooltip"):
                 if wrapper.get(key):
                     cell.set(key, wrapper.get(key))
+
+
+def _remove_deeply_nested_cells(mgm_root: ET.Element, logger: Optional[ConversionLogger]) -> None:
+    """Remove cells in more containers than people nest, which would take too long and too much memory."""
+    cells = list(mgm_root.iter("mxCell"))
+    parents = {cell.get("id"): cell.get("parent") for cell in cells}
+
+    def is_too_deep(cell: ET.Element) -> bool:
+        seen, parent = set(), cell.get("parent")
+        while parent in parents and parent not in seen:
+            seen.add(parent)
+            if len(seen) > _MAX_DEPTH:
+                return True
+            parent = parents[parent]
+        return False
+
+    deep = [cell for cell in cells if is_too_deep(cell)]
+    for cell in deep:
+        cell.getparent().remove(cell)
+    if deep and logger:
+        logger.warning(f"{len(deep)} shapes were left out, because they are in more than {_MAX_DEPTH} others")
 
 
 def _hide_collapsed_contents(mgm_root: ET.Element) -> None:
@@ -179,6 +202,7 @@ def read_pages(path: Path, logger: Optional[ConversionLogger] = None) -> List[Pa
             if diagram is not None:
                 _unwrap_objects(diagram)
                 fill_in_placeholders(diagram, variables)
+                _remove_deeply_nested_cells(diagram, logger)
                 _remove_hidden_cells(diagram)
                 _hide_collapsed_contents(diagram)
     return pages
