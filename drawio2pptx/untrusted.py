@@ -1,6 +1,7 @@
 """
 Reads data that can come from anyone, without letting it fill the memory or read other files.
 """
+import re
 import time
 import urllib.request
 import zlib
@@ -12,6 +13,11 @@ MAX_INFLATED_BYTES = 100 * 2 ** 20
 _MAX_DOWNLOAD_BYTES = 50 * 2 ** 20
 _MAX_DOWNLOAD_SECONDS = 60
 _CHUNK_BYTES = 2 ** 16
+
+
+def clean_text(text: str) -> str:
+    """Leave out the characters that XML does not allow. Halves of characters become the sign for unknown ones."""
+    return re.sub("[\ud800-\udfff]", "\ufffd", re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]", "", text))
 
 
 def parse_xml(data: Union[str, bytes]) -> ET._Element:

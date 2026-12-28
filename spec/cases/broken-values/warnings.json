@@ -1,4 +1,8 @@
 {
-  "model": [],
+  "model": [
+    "Unsupported shape 'constructor' was drawn as a rectangle",
+    "Unsupported shape '__proto__' was drawn as a rectangle",
+    "Unsupported shape 'tostring' was drawn as a rectangle"
+  ],
   "slides": ["The diagram is larger than the largest slide of PowerPoint, so part of it is cut off"]
 }

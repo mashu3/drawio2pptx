@@ -13,7 +13,7 @@ from urllib.parse import unquote
 from lxml import etree as ET
 
 from ..logger import ConversionLogger
-from ..untrusted import inflate, parse_xml
+from ..untrusted import clean_text, inflate, parse_xml
 from .files import read_root
 from .placeholders import fill_in_placeholders
 
@@ -138,7 +138,7 @@ def _read_variables(root: ET.Element) -> Dict[str, str]:
         variables = json.loads(root.get("vars") or "{}")
     except ValueError:
         return {}
-    return {name: str(value) for name, value in variables.items()} if isinstance(variables, dict) else {}
+    return {clean_text(name): clean_text(str(value)) for name, value in variables.items()} if isinstance(variables, dict) else {}
 
 
 def _copy_background(page: ET.Element, pages: List[ET.Element]) -> Optional[ET.Element]:

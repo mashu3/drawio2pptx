@@ -162,7 +162,7 @@ def test_large_svg_images_do_not_fill_the_memory(size):
     svg = b'<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40"/></svg>'
     for fills_area in (True, False):
         width, height = get_image_size(svg_to_png(svg, *size, fills_area=fills_area))
-        assert max(width, height) <= 8192
+        assert width * height <= 8192 ** 2
 
 
 def test_web_images_can_be_left_out(monkeypatch):

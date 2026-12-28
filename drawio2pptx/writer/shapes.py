@@ -12,6 +12,7 @@ from ..geom.perimeter import rotate
 from ..geom.units import px_to_emu
 from ..logger import ConversionLogger
 from ..model.intermediate import SHAPE_FILL, BaseElement, Label, ShapeElement, Style, Transform
+from ..untrusted import clean_text
 from .connectors import add_line
 from .images import add_image, rotate_with
 from .shape_ids import add_group
@@ -187,7 +188,7 @@ class ShapeWriter:
                 transform=Transform(rotation - 90 if label.vertical else rotation), picture=replace(image, x=0.0, y=0.0),
             ), "label-image", f":{index}" if index else "")
             if picture is not None and run.link and is_web_link(run.link) and not element.link:
-                picture.click_action.hyperlink.address = run.link
+                picture.click_action.hyperlink.address = clean_text(run.link)
 
     def _add_line(self, shapes, shape: ShapeElement):
         """Add a line through the middle of an area. Lines cannot have text in PowerPoint, so it gets its own box."""

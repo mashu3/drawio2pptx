@@ -66,6 +66,18 @@
         <mxCell id="big9" value="beside" style="labelPosition=right;fontSize=1e9;html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="640" y="790" width="100" height="50" as="geometry"/>
         </mxCell>
+        <mxCell id="characters" value='a&amp;#xFFFF;b' style="html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="900" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="name-constructor" value="constructor" style="shape=constructor;" vertex="1" parent="1">
+          <mxGeometry x="40" y="960" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="name-__proto__" value="__proto__" style="shape=__proto__;" vertex="1" parent="1">
+          <mxGeometry x="200" y="960" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="name-toString" value="toString" style="shape=toString;" vertex="1" parent="1">
+          <mxGeometry x="360" y="960" width="120" height="40" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

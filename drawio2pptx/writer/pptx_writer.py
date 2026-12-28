@@ -13,6 +13,7 @@ from ..config import MAX_SLIDE_SIZE_PX, ConversionConfig, default_config
 from ..geom.units import px_to_emu
 from ..logger import ConversionLogger
 from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement, TableElement, TextElement
+from ..untrusted import clean_text
 from .connector_shape import attach_connector
 from .connectors import add_connector
 from .images import rotate_with
@@ -161,7 +162,7 @@ class PPTXWriter:
             if self.logger:
                 self.logger.warning(f"Link '{element.link[:60]}' was left out", element.id)
             return
-        relation = slide_shapes.part.relate_to(element.link, RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
+        relation = slide_shapes.part.relate_to(clean_text(element.link), RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
         self._set_link(nodes, {RELATION_ID: relation})
 
     def _link_pages(self, pages: List[Page], slides: list) -> None:

@@ -12,7 +12,7 @@ from urllib.parse import unquote
 from lxml import etree as ET
 from lxml import html as lxml_html
 
-from ..untrusted import inflate, parse_xml
+from ..untrusted import clean_text, inflate, parse_xml
 
 _PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 _KEYWORDS = (b"mxfile", b"mxGraphModel")
@@ -125,4 +125,4 @@ def read_root(data: bytes) -> ET._Element:
             error, text = e, _read_html(data)
         if text is None and error:
             raise error
-    return parse_xml(text.encode("utf-8") if text else _EMPTY)
+    return parse_xml(clean_text(text).encode("utf-8") if text else _EMPTY)

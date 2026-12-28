@@ -378,6 +378,70 @@
             "insets": [2.0, 0.0, 2.0, 0.0],
             "word_wrap": false
           }
+        },
+        {
+          "type": "shape",
+          "id": "characters",
+          "x": 1487729270.5,
+          "y": 600000195.0,
+          "w": 120.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "a￿b", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "name-constructor",
+          "x": 1487729270.5,
+          "y": 600000255.0,
+          "w": 120.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "constructor", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "name-__proto__",
+          "x": 1487729430.5,
+          "y": 600000255.0,
+          "w": 120.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "__proto__", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "name-toString",
+          "x": 1487729590.5,
+          "y": 600000255.0,
+          "w": 120.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "toString", "font_family": "Helvetica"}]}],
+            "w": 120.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
         }
       ]
     }

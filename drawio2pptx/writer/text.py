@@ -15,6 +15,7 @@ from ..formula.mathml import is_block
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY, char_width, east_asian_font, replace_font
 from ..geom.units import PT_PER_PX, px_to_emu, scale_font_size_for_pptx
 from ..model.intermediate import Label, TextParagraph, TextRun
+from ..untrusted import clean_text
 from .formulas import write_formula
 from .text_area import Insets
 from .xml import a, add_color, add_shadow
@@ -167,8 +168,9 @@ def _add_run(
     paragraph, data: TextRun, align: str, label: Label, config: ConversionConfig, margin: float = 0.0,
 ) -> None:
     run = paragraph.add_run()
-    run.text = data.text
+    run.text = clean_text(data.text)
     font, family = run.font, data.font_family or DRAWIO_DEFAULT_FONT_FAMILY
+    family = clean_text(family)
     font.name = replace_font(family, config=config) or family
     if data.language:
         font._element.set("lang", data.language)
@@ -201,7 +203,7 @@ def _add_run(
         add_color(highlight, background, label.opacity)
         font._element.find(a("latin")).addprevious(highlight)
     if data.link and is_web_link(data.link) and not data.image:
-        run.hyperlink.address = data.link
+        run.hyperlink.address = clean_text(data.link)
     if data.formula:
         # Space on one side moves what is in the center by half of it
         space = margin / (data.font_size or _DEFAULT_FONT_SIZE) if align == "center" else 0.0
@@ -209,6 +211,6 @@ def _add_run(
         def relate(link: str) -> Optional[str]:
             if not is_web_link(link):
                 return None
-            return run.part.relate_to(link, RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
+            return run.part.relate_to(clean_text(link), RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
 
         write_formula(run._r, data.formula, align, relate, space)

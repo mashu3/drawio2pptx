@@ -24,6 +24,11 @@ def test_xml_does_not_load_files(tmp_path):
         assert b"private" not in ET.tostring(untrusted.parse_xml(data), with_tail=False)
 
 
+def test_characters_that_xml_does_not_allow_are_left_out():
+    assert untrusted.clean_text("a\0b\uffffc\td\n") == "abc\td\n"
+    assert untrusted.clean_text("\ud83d \U0001f600") == "\ufffd \U0001f600"
+
+
 def test_decompressed_data_has_a_limit():
     assert untrusted.inflate(_deflate(b"a" * 1000), limit=1000) == b"a" * 1000
     with pytest.raises(ValueError):
