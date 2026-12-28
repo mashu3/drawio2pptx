@@ -15,6 +15,7 @@ input.drawio  ──(loader)──▶  model.json  ──(writer)──▶  slid
 | `model.schema.json` | JSON schema of the model |
 | `stencils.min.js` | Stencils in the file format of draw.io. They are made for these tests and contain nothing of draw.io |
 | `shapes/*.js` | Shapes that are drawn in code, in the form of the scripts of draw.io. They are made for these tests, too |
+| `limits.json` | For tests that replace values in the diagrams at random: these values, and the ranges of numbers that PowerPoint accepts |
 
 The expected files show what the converter does now, which is not always what draw.io does. [FEATURES.md](../FEATURES.md) lists the differences.
 
