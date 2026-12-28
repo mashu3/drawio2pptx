@@ -19,19 +19,25 @@ const PX_PER_UNIT: Record<string, number> = {
 export interface ImageFile {
   content: Uint8Array;
   type: "png" | "jpg" | "gif" | "bmp" | "tiff";
+  /** Null if it is unknown, and for SVG images with the size of their area. */
   size: Size | null;
+}
+
+function getViewBoxSize(root: Element): Size | null {
+  const viewBox = (root.getAttribute("viewBox") ?? "").trim().split(/[\s,]+/).map(Number);
+  return viewBox.length === 4 && viewBox[2] > 0 && viewBox[3] > 0 ? [viewBox[2], viewBox[3]] : null;
 }
 
 /** Return the size of an SVG image in px. The default is for what it does not tell. */
 function getSvgSize(root: Element, fallback: Size = DEFAULT_SVG_SIZE): Size {
-  const viewBox = (root.getAttribute("viewBox") ?? "").trim().split(/[\s,]+/).map(Number);
-  const [, , boxWidth, boxHeight] = viewBox.length === 4 ? viewBox : [0, 0, 0, 0];
+  const viewBox = getViewBoxSize(root);
   const length = (name: string): number => {
     const match = /^\s*\+?([\d.]+(?:e[+-]?\d+)?)\s*([a-z]*)\s*$/i.exec(root.getAttribute(name) ?? "");
     return match ? Number(match[1]) * (PX_PER_UNIT[match[2].toLowerCase()] ?? 0) : 0;
   };
   let [width, height] = [length("width"), length("height")];
-  if (boxWidth > 0 && boxHeight > 0) {
+  if (viewBox) {
+    const [boxWidth, boxHeight] = viewBox;
     if (!width && !height) [width, height] = [boxWidth, boxHeight];
     [width, height] = [width || (height * boxWidth) / boxHeight, height || (width * boxHeight) / boxWidth];
   }
@@ -39,18 +45,23 @@ function getSvgSize(root: Element, fallback: Size = DEFAULT_SVG_SIZE): Size {
 }
 
 /**
- * Draw an SVG image as PNG. It fits into the area (px at 96 DPI) and keeps its aspect ratio.
+ * Draw an SVG image as PNG. It fits into the area (px at 96 DPI) and keeps the aspect ratio of its size.
+ *
+ * With fillsArea, it gets the size of the area instead, as browsers do. What it shows keeps its aspect ratio only if
+ * it has a viewBox, whose empty space becomes a part of the image.
  *
  * The resolution is raised for small areas, so that their short edge has at least 100 pixels.
  * The browser loads nothing that the image refers to.
  */
-async function svgToPng(svg: Uint8Array, area: Size, dpi: number): Promise<Uint8Array | null> {
+async function svgToPng(svg: Uint8Array, area: Size, dpi: number, fillsArea: boolean): Promise<Uint8Array | null> {
   const root = parseSvg(svg);
   if (!root) return null;
   const isSized = area[0] > 0 && area[1] > 0;
-  const size = getSvgSize(root, isSized ? area : undefined);
+  let size = getSvgSize(root, isSized ? area : undefined);
+  if (fillsArea && !getViewBoxSize(root)) root.setAttribute("preserveAspectRatio", "none");
   if (!root.getAttribute("viewBox")) root.setAttribute("viewBox", `0 0 ${size[0]} ${size[1]}`);
   const [areaW, areaH] = isSized ? area : size;
+  if (fillsArea) size = [areaW, areaH];
   const scale = Math.max(dpi / 96, MIN_SHORT_EDGE_PX / Math.min(areaW, areaH));
   let [width, height] = [Math.max(round(areaW * scale), 1), Math.max(round(areaH * scale), 1)];
   // Rounded like in resvg, which the Python version uses
@@ -251,26 +262,28 @@ export class ImageLoader {
 
   constructor(private readonly config: ConversionConfig) {}
 
-  /** Return an image for an area of the given size (px), or null if it cannot be loaded. */
-  load(source: string, area: Size): Promise<ImageFile | null> {
-    const key = JSON.stringify([source, area]);
+  /** Return an image for an area of the given size (px), or null if it cannot be loaded. See svgToPng for fillsArea. */
+  load(source: string, area: Size, fillsArea: boolean): Promise<ImageFile | null> {
+    const key = JSON.stringify([source, area, fillsArea]);
     let image = this.images.get(key);
     if (!image) {
-      image = this.read(source, area).catch(() => null); // broken images raise all kinds of errors
+      image = this.read(source, area, fillsArea).catch(() => null); // broken images raise all kinds of errors
       this.images.set(key, image);
     }
     return image;
   }
 
   /** Paths of local files are never loaded, see normalizeImagePath. */
-  private async read(source: string, area: Size): Promise<ImageFile | null> {
+  private async read(source: string, area: Size, fillsArea: boolean): Promise<ImageFile | null> {
     const isData = source.startsWith("data:");
     if (!isData && !/^https?:\/\//.test(source)) return null;
     const content = isData ? readDataUri(source) : await this.config.download(source);
     const isNamedSvg = isData ? /^[^,]*svg/i.test(source) : source.toLowerCase().endsWith(".svg");
     let image: Uint8Array | null = content;
-    if (isNamedSvg || isSvg(content)) image = await svgToPng(content, area, this.config.dpi);
-    else if (readWebImageSize(content)) image = await webImageToPng(content);
+    if (isNamedSvg || isSvg(content)) {
+      image = await svgToPng(content, area, this.config.dpi, fillsArea);
+      if (image && fillsArea) return { content: image, type: "png", size: null };
+    } else if (readWebImageSize(content)) image = await webImageToPng(content);
     const file = image && identify(image);
     if (file?.type !== "jpg") return file;
     const { buffer, byteOffset, byteLength } = file.content;

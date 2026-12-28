@@ -10,7 +10,7 @@ from lxml import etree as ET
 from ..config import ConversionConfig
 from ..geom.units import EMU_PER_PX, px_to_emu
 from ..media.image_utils import prepare_image_for_pptx
-from ..model.intermediate import ShapeElement
+from ..model.intermediate import InlineImage, ShapeElement
 from .vector_shape import clip_to
 from .xml import a, add_shadow
 
@@ -47,24 +47,28 @@ def add_image(shapes, shape: ShapeElement, config: ConversionConfig):
     # The size of the whole image, of which the shape shows a part
     crop_left, crop_top, crop_right, crop_bottom = picture.crop
     full_width, full_height = width / (1 - crop_left - crop_right), height / (1 - crop_top - crop_bottom)
+    # Only icons in shapes keep the aspect ratio of their size and are stretched together with it
+    fills_area = not picture.stretch or isinstance(picture, InlineImage)
     detail = min(1.0, _MAX_CUT_SIZE * EMU_PER_PX / max(full_width, full_height, 1)) if is_cut else 1.0
     embedded = picture.source.startswith("data:")
-    content, image_width, image_height, _ = prepare_image_for_pptx(
+    content, image_width, image_height, is_svg = prepare_image_for_pptx(
         data_uri=picture.source if embedded else None,
         file_path=None if embedded else picture.source,
         target_width_px=_whole_px(full_width * detail),
         target_height_px=_whole_px(full_height * detail),
         config=config,
+        fills_area=fills_area,
     )
     if not content:
         return None
+    is_fitted = bool(image_width and image_height) and not picture.stretch and not is_svg
 
     margins = 0.0, 0.0
     if is_cut:
-        if image_width and image_height and not picture.stretch:
+        if is_fitted:
             scale = min(full_width / image_width, full_height / image_height)
             margins = (full_width - image_width * scale) / 2, (full_height - image_height * scale) / 2
-    elif image_width and image_height and not picture.stretch:
+    elif is_fitted:
         scale = min(width / image_width, height / image_height)
         fitted_width, fitted_height = round(image_width * scale), round(image_height * scale)
         left += (width - fitted_width) // 2

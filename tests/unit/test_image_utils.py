@@ -79,6 +79,19 @@ def test_svg_is_complete_at_any_size(size):
     assert (image.getpixel((399, 299)), image.getpixel((340, 299))) == ((255, 0, 0, 255), (0, 0, 0, 255))
 
 
+@pytest.mark.parametrize("size, corner, middle", [
+    ('width="40" height="20"', 255, 255),  # Without a viewBox, it is stretched
+    ('viewBox="0 0 40 20"', 0, 255),  # Fits into the area, with empty space around it
+    ('width="10" height="10" viewBox="0 0 40 20"', 0, 255),  # Its size does not matter then
+    ('viewBox="0 0 40 20" preserveAspectRatio="none"', 255, 255),
+    ('viewBox="0 0 40 20" preserveAspectRatio="xMinYMin meet"', 255, 0),
+])
+def test_svg_that_fills_its_area(size, corner, middle):
+    image = Image.open(io.BytesIO(svg_to_png(svg(RED, size), 100, 100, fills_area=True))).convert("RGBA")
+    assert image.size == (200, 200)
+    assert (image.getpixel((5, 5))[3], image.getpixel((100, 120))[3]) == (corner, middle)
+
+
 def test_svg_without_size():
     assert draw(svg(RED, ""), 50, 50).size == (100, 100)
 

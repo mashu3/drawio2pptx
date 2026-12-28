@@ -306,8 +306,8 @@
       </p:blipFill>
       <p:spPr>
         <a:xfrm>
-          <a:off x="3429000" y="381000"/>
-          <a:ext cx="666750" cy="666750"/>
+          <a:off x="3238500" y="381000"/>
+          <a:ext cx="1047750" cy="666750"/>
         </a:xfrm>
         <a:prstGeom prst="rect">
           <a:avLst/>
@@ -424,8 +424,8 @@
       </p:blipFill>
       <p:spPr>
         <a:xfrm>
-          <a:off x="4857750" y="381000"/>
-          <a:ext cx="666750" cy="666750"/>
+          <a:off x="4667250" y="381000"/>
+          <a:ext cx="1047750" cy="666750"/>
         </a:xfrm>
         <a:prstGeom prst="rect">
           <a:avLst/>
@@ -4620,7 +4620,7 @@
       <p:nvCxnSpPr>
         <p:cNvPr id="73" name="drawio2pptx:connector:a6"/>
         <p:cNvCxnSpPr>
-          <a:stCxn id="9" idx="1"/>
+          <a:stCxn id="9" idx="2"/>
           <a:endCxn id="20" idx="3"/>
         </p:cNvCxnSpPr>
         <p:nvPr/>

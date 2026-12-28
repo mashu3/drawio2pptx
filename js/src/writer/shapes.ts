@@ -6,7 +6,7 @@ import { EMU_PER_PX, pxToEmu } from "../geom/units";
 import type { ConversionLogger } from "../logger";
 import { ImageLoader } from "../media/image_utils";
 import {
-  create, Picture, ShapeElement, Style, Label, Transform, type Insets,
+  create, InlineImage, ShapeElement, Style, Label, Transform, type Insets,
 } from "../model/model";
 import { round } from "../numbers";
 import { addLine } from "./connectors";
@@ -166,7 +166,7 @@ export class ShapeWriter {
       const shape = create(ShapeElement, {
         id, x: x + position[0], y: y + position[1], w, h,
         transform: create(Transform, { rotation: label.vertical ? rotation - 90 : rotation }),
-        picture: create(Picture, { source: image.source, w, h, stretch: image.stretch, opacity: image.opacity }),
+        picture: create(InlineImage, { ...image, x: 0, y: 0 }),
       });
       const isLinked = run.link && isWebLink(run.link) && !link;
       await this.addPicture(slide, shape, "label-image", index ? `:${index}` : "", isLinked ? run.link : null);
@@ -196,7 +196,9 @@ export class ShapeWriter {
     const full = [frame.w / (1 - crop[0] - crop[2]), frame.h / (1 - crop[1] - crop[3])];
     const detail = isCut ? Math.min(1, (MAX_CUT_SIZE * EMU_PER_PX) / Math.max(...full, 1)) : 1;
     const [fullW, fullH] = full.map((length) => Math.trunc((length * detail) / EMU_PER_PX));
-    const image = await this.images.load(source, [fullW, fullH]);
+    // Only icons in shapes keep the aspect ratio of their size and are stretched together with it
+    const fillsArea = !stretch || shape.picture instanceof InlineImage;
+    const image = await this.images.load(source, [fullW, fullH], fillsArea);
     if (!image) {
       const name = source.startsWith("data:") ? `${source.slice(0, 40)}...` : source;
       this.logger.warn(`Image could not be loaded and was left out: ${name}`);

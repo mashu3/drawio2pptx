@@ -31,20 +31,25 @@ _PHOTO_QUALITY = 95
 _IMAGE_CACHE_STATS = {"hits": 0, "misses": 0, "writes": 0}
 
 
-def _get_svg_size(root: ET._Element, default: Tuple[float, float] = _DEFAULT_SVG_SIZE) -> Tuple[float, float]:
-    """Return the size of an SVG image in px. The default is for what it does not tell."""
+def _get_view_box_size(root: ET._Element) -> Optional[Tuple[float, float]]:
     try:
         view_box = [float(value) for value in re.split(r"[\s,]+", root.get("viewBox", "").strip()) if value]
     except ValueError:
-        view_box = []
-    box_width, box_height = view_box[2:] if len(view_box) == 4 else (0.0, 0.0)
+        return None
+    return tuple(view_box[2:]) if len(view_box) == 4 and min(view_box[2:]) > 0 else None
+
+
+def _get_svg_size(root: ET._Element, default: Tuple[float, float] = _DEFAULT_SVG_SIZE) -> Tuple[float, float]:
+    """Return the size of an SVG image in px. The default is for what it does not tell."""
+    view_box = _get_view_box_size(root)
 
     def length(name: str) -> float:
         match = re.fullmatch(r"\s*\+?([\d.]+(?:e[+-]?\d+)?)\s*([a-z]*)\s*", root.get(name, ""), re.IGNORECASE)
         return float(match[1]) * _PX_PER_UNIT.get(match[2].lower(), 0.0) if match else 0.0
 
     width, height = length("width"), length("height")
-    if box_width > 0 and box_height > 0:
+    if view_box:
+        box_width, box_height = view_box
         if not width and not height:
             width, height = box_width, box_height
         width, height = width or height * box_width / box_height, height or width * box_height / box_width
@@ -83,25 +88,30 @@ def _drop_file_references(root: ET._Element) -> None:
 
 
 def svg_to_png(
-    svg: bytes, width: Optional[int] = None, height: Optional[int] = None, dpi: float = 192.0
+    svg: bytes, width: Optional[int] = None, height: Optional[int] = None, dpi: float = 192.0, fills_area: bool = False
 ) -> Optional[bytes]:
     """
     Draw an SVG image as PNG, or return None if it is broken.
 
     Args:
         svg: SVG file contents
-        width: Width (px at 96 DPI) of the area the image has to fit in; its aspect ratio is kept
+        width: Width (px at 96 DPI) of the area the image has to fit in; the aspect ratio of its size is kept
         height: Height of this area
         dpi: Resolution. It is raised for small areas, so that their short edge has at least 100 pixels
+        fills_area: Give the image the size of the area instead, as browsers do. What it shows keeps its aspect
+            ratio only if it has a viewBox, whose empty space becomes a part of the image
     """
     try:
         root = ET.fromstring(svg, _svg_parser())
         _drop_file_references(root)
         area = (width, height) if width and height else _DEFAULT_SVG_SIZE
         size = _get_svg_size(root, area)
-        # resvg-py rounds the size before it enlarges the image, which would cut off the edges of small ones
+        if fills_area and not _get_view_box_size(root):
+            root.set("preserveAspectRatio", "none")
         if not root.get("viewBox"):
             root.set("viewBox", f"0 0 {size[0]} {size[1]}")
+        # resvg-py rounds the size before it enlarges the image, which would cut off the edges of small ones
+        size = area if fills_area else size
         root.set("width", str(size[0] * 100))
         root.set("height", str(size[1] * 100))
 
@@ -379,6 +389,7 @@ def prepare_image_for_pptx(
     target_width_px: Optional[int] = None,
     target_height_px: Optional[int] = None,
     config: Optional[ConversionConfig] = None,
+    fills_area: bool = False,
 ) -> Tuple[Optional[bytes], Optional[int], Optional[int], bool]:
     """
     End-to-end image preparation for PPTX placement.
@@ -387,6 +398,8 @@ def prepare_image_for_pptx(
       1) Load bytes from data URI / URL / local file.
       2) Convert SVG -> PNG with high-resolution settings, WebP, AVIF and ICO -> PNG, and turn photos.
       3) Return final bytes and pixel dimensions.
+
+    fills_area is the one of svg_to_png.
     """
     config = config or default_config
     cache_key = None
@@ -404,7 +417,7 @@ def prepare_image_for_pptx(
                 target_width_px,
                 target_height_px,
                 config.dpi,
-                "resvg",
+                "filled" if fills_area else "resvg",
             )
             cached_png = _read_cached_png(cache_key, config)
             if cached_png:
@@ -417,7 +430,7 @@ def prepare_image_for_pptx(
 
     svg = is_svg_image(image_bytes, data_uri=data_uri, file_path=file_path)
     if svg:
-        image_bytes = svg_to_png(image_bytes, target_width_px, target_height_px, config.dpi)
+        image_bytes = svg_to_png(image_bytes, target_width_px, target_height_px, config.dpi, fills_area)
         if not image_bytes:
             return None, None, None, True
     elif _get_web_image_size(image_bytes):
