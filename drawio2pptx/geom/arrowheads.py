@@ -75,6 +75,7 @@ def _bowl(half: float, control: float) -> Commands:
 
 def find_marker(arrow: Arrow, stroke_width: float, at_start: bool) -> Optional[Marker]:
     """Return the shape of an arrowhead, or None if draw.io has no such arrowhead."""
+    stroke_width = stroke_width if arrow.line_width is None else arrow.line_width
     size = max(DEFAULT_ARROW_SIZE if arrow.size is None else arrow.size, 1.0)
     name = arrow.type.lower()
     length = size + stroke_width

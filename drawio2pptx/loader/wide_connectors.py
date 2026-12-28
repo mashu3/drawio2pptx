@@ -23,11 +23,7 @@ _SHAPES = (
     "mxgraph.arrows2.wedgearrow", "mxgraph.arrows2.wedgearrowdashed", "mxgraph.arrows2.wedgearrowdashed2",
 )
 _NOT_FILLED = ("link", "mxgraph.arrows2.wedgearrowdashed", "mxgraph.arrows2.wedgearrowdashed2")
-# How far the tips of arrowheads are from the end of a line, in line widths
-_TIPS = {
-    "classic": 1.118, "classicthin": 1.118, "block": 1.118, "blockthin": 1.118, "doubleblock": 1.118, "async": 1.118,
-    "open": 1.118, "openthin": 1.118, "diamond": 0.7071, "diamondthin": 0.9862,
-}
+_ARROW_TIP = 1.118  # How far the tips of arrowheads are from the end of a line, in line widths
 # Arrowheads that a tapered line is one shape with, unless they are hollow or have a color of their own. Some grow
 # with the width of the line, which are this many times longer than half as wide
 _MERGED = ("classic", "classicthin", "block", "blockthin", "diamond", "diamondthin", "doubleblock", "box")
@@ -189,7 +185,7 @@ def _draw_tapered(connector: ConnectorElement, values: Mapping[str, str]) -> Lis
             if is_merged and kind in _LENGTHS:
                 head = size + width * _LENGTHS[kind] / 2 + line
                 heads[-1] = Head(head, head / _LENGTHS[kind], head / 4 if kind.startswith("classic") else 0.0)
-                points = cut_start(points, _TIPS[kind] * line)
+                points = cut_start(points, _ARROW_TIP * line)
             else:
                 marker = find_marker(replace(arrow, size=size + width), line, name == "start")
                 if marker:
@@ -217,23 +213,28 @@ def _draw_tapered(connector: ConnectorElement, values: Mapping[str, str]) -> Lis
     ), *parts]
 
 
-def _outline_arrows(back: ConnectorElement, front: ConnectorElement) -> None:
-    """Give two lines on top of each other the same arrowheads, of which the one in front has a thinner line."""
-    thinner = back.style.stroke_width - front.style.stroke_width
-    points = list(back.points)
+def _paint_arrows(line: ConnectorElement, color: Optional[str], width: float) -> None:
+    """Give a line that is wider or thinner than the whole connector the arrowheads of the connector."""
+    for name in ("start_arrow", "end_arrow"):
+        arrow = getattr(line, name)
+        if arrow:
+            setattr(line, name, replace(
+                arrow, fill=arrow.fill or color, stroke=arrow.stroke or line.style.stroke, line_width=width,
+            ))
+
+
+def _move_arrows(back: ConnectorElement, front: ConnectorElement) -> None:
+    """Put the arrowheads of a wire, which have its color, on top of both of its lines."""
+    points, stroke = list(back.points), back.style.stroke
     for name in ("start_arrow", "end_arrow"):
         arrow = getattr(back, name)
         if arrow:
-            # With their own colors, they are drawn as shapes. Their tips are further back the wider the line is
-            size = DEFAULT_ARROW_SIZE if arrow.size is None else arrow.size
-            setattr(front, name, replace(
-                arrow, size=size if arrow.type.lower() == "oval" else size + thinner,  # Ovals do not grow with the line
-                fill=front.style.stroke, stroke=front.style.stroke,
-            ))
-            setattr(back, name, replace(arrow, fill=back.style.stroke, stroke=back.style.stroke))
-            points = cut_start(points, _TIPS.get(arrow.type.lower(), 0.0) * thinner)
+            setattr(front, name, replace(arrow, fill=stroke, stroke=stroke))
+            setattr(back, name, None)
+            marker = find_marker(arrow, back.style.stroke_width, name == "start_arrow")
+            points = cut_start(points, marker.cut if marker else 0.0)
         points.reverse()  # The first point is now the end, and the start again after the second turn
-    front.points = points
+    back.points = points
 
 
 def widen(connector: ConnectorElement, shape: str, values: Mapping[str, str]) -> List[Element]:
@@ -277,15 +278,19 @@ def widen(connector: ConnectorElement, shape: str, values: Mapping[str, str]) ->
         inner = width
     if not inner:
         return [connector]
-    top = replace(style, stroke=fill, stroke_width=inner, stroke_opacity=style.fill_opacity, shadow=None)
     connector.style = replace(
         style, stroke_width=outer, **({} if shape == "fillededge" else {"dash": None, "dash_pattern": []})
     )
     if fill is None:
+        if shape == "pipe":
+            _paint_arrows(connector, style.stroke, width)
         return [connector]
-    front = replace(connector, id=None, link=None, start_arrow=None, end_arrow=None, style=top)
-    if shape == "fillededge":
-        top.stroke_opacity = style.stroke_opacity
-        front.id = f"{connector.id}-fill"
-        _outline_arrows(connector, front)
+    top = replace(style, stroke=fill, stroke_width=inner, shadow=None)
+    front = replace(connector, id=f"{connector.id}-fill", link=None, style=top)
+    if shape == "wire":
+        front.start_arrow = front.end_arrow = None
+        _move_arrows(connector, front)
+    else:
+        _paint_arrows(connector, style.stroke, width)
+        _paint_arrows(front, style.stroke, width)
     return [connector, front]

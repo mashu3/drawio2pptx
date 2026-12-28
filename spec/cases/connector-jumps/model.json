@@ -367,6 +367,7 @@
         },
         {
           "type": "connector",
+          "id": "e33-fill",
           "points": [[690.0, 20.0], [690.0, 190.0]],
           "jumps": {
             "kind": "arc",
@@ -388,6 +389,7 @@
         },
         {
           "type": "connector",
+          "id": "e34-fill",
           "points": [[740.0, 20.0], [740.0, 190.0]],
           "jumps": {
             "kind": "arc",

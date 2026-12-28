@@ -324,17 +324,17 @@
           "curved": true,
           "bezier": true,
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classic", "fill": "000000", "stroke": "000000"},
+          "end_arrow": {"type": "classic", "fill": "000000", "stroke": "000000", "line_width": 10.0},
           "style": {"stroke": "000000", "stroke_width": 10.0}
         },
         {
           "type": "connector",
           "id": "b3-fill",
-          "points": [[580.0, 150.0], [580.0, 40.0], [690.0, 40.0], [690.0, 147.764]],
+          "points": [[580.0, 150.0], [580.0, 40.0], [690.0, 40.0], [690.0, 150.0]],
           "curved": true,
           "bezier": true,
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classic", "size": 8.0, "fill": "FFFF00", "stroke": "FFFF00"},
+          "end_arrow": {"type": "classic", "fill": "000000", "stroke": "FFFF00", "line_width": 10.0},
           "style": {"stroke": "FFFF00", "stroke_width": 8.0}
         },
         {

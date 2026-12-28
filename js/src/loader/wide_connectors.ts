@@ -19,10 +19,7 @@ const SHAPES = [
 ];
 const NOT_FILLED = ["link", "mxgraph.arrows2.wedgearrowdashed", "mxgraph.arrows2.wedgearrowdashed2"];
 /** How far the tips of arrowheads are from the end of a line, in line widths. */
-const TIPS: Record<string, number> = {
-  classic: 1.118, classicthin: 1.118, block: 1.118, blockthin: 1.118, doubleblock: 1.118, async: 1.118,
-  open: 1.118, openthin: 1.118, diamond: 0.7071, diamondthin: 0.9862,
-};
+const ARROW_TIP = 1.118;
 /**
  * Arrowheads that a tapered line is one shape with, unless they are hollow or have a color of their own. Some grow
  * with the width of the line, which are this many times longer than half as wide.
@@ -178,7 +175,7 @@ function drawTapered(connector: ConnectorElement, values: StyleValues): VectorPa
       if (isMerged && ratio) {
         const head = size + (width * ratio) / 2 + line;
         heads[index] = { length: head, halfWidth: head / ratio, notch: kind.startsWith("classic") ? head / 4 : 0 };
-        points = cutStart(points, TIPS[kind] * line);
+        points = cutStart(points, ARROW_TIP * line);
       } else {
         const marker = findMarker(create(Arrow, { ...arrow, size: size + width }), line, !index);
         const direction: Point = [(points[0][0] - points[1][0]) / length, (points[0][1] - points[1][1]) / length];
@@ -205,24 +202,31 @@ function drawTapered(connector: ConnectorElement, values: StyleValues): VectorPa
   }), ...parts];
 }
 
-/** Give two lines on top of each other the same arrowheads, of which the one in front has a thinner line. */
-function outlineArrows(back: ConnectorElement, front: ConnectorElement): void {
-  const thinner = back.style.stroke_width - front.style.stroke_width;
-  const { stroke } = front.style;
+/** Give a line that is wider or thinner than the whole connector the arrowheads of the connector. */
+function paintArrows(line: ConnectorElement, color: string | null, width: number): void {
+  for (const name of ["start_arrow", "end_arrow"] as const) {
+    const arrow = line[name];
+    if (!arrow) continue;
+    line[name] = create(Arrow, {
+      ...arrow, fill: arrow.fill ?? color, stroke: arrow.stroke ?? line.style.stroke, line_width: width,
+    });
+  }
+}
+
+/** Put the arrowheads of a wire, which have its color, on top of both of its lines. */
+function moveArrows(back: ConnectorElement, front: ConnectorElement): void {
+  const { stroke, stroke_width } = back.style;
   let points = [...back.points];
   for (const name of ["start_arrow", "end_arrow"] as const) {
     const arrow = back[name];
     if (arrow) {
-      // With their own colors, they are drawn as shapes. Their tips are further back the wider the line is
-      const isOval = arrow.type.toLowerCase() === "oval"; // It does not grow with the line
-      const size = (arrow.size ?? DEFAULT_ARROW_SIZE) + (isOval ? 0 : thinner);
-      front[name] = create(Arrow, { ...arrow, size, fill: stroke, stroke });
-      back[name] = create(Arrow, { ...arrow, fill: back.style.stroke, stroke: back.style.stroke });
-      points = cutStart(points, (lookup(TIPS, arrow.type.toLowerCase()) ?? 0) * thinner);
+      front[name] = create(Arrow, { ...arrow, fill: stroke, stroke });
+      back[name] = null;
+      points = cutStart(points, findMarker(arrow, stroke_width, name === "start_arrow")?.cut ?? 0);
     }
-    points.reverse(); // The first point is now the end, and the start again after the second turn
+    points = [...points].reverse(); // The first point is now the end, and the start again after the second turn
   }
-  front.points = points;
+  back.points = points;
 }
 
 /**
@@ -265,18 +269,21 @@ export function widen(connector: ConnectorElement, name: string, values: StyleVa
     outer = inner + 2 * width;
   } else if (shape === "wire") inner = width;
   if (!inner) return [connector];
-  const top = create(Style, { ...style, stroke: fill, stroke_width: inner, stroke_opacity: style.fill_opacity, shadow: null });
   connector.style = create(Style, {
     ...style, stroke_width: outer, ...(shape === "fillededge" ? {} : { dash: null, dash_pattern: [] }),
   });
-  if (fill === null) return [connector];
-  const front = create(ConnectorElement, {
-    ...connector, id: null, link: null, start_arrow: null, end_arrow: null, style: top,
-  });
-  if (shape === "fillededge") {
-    top.stroke_opacity = style.stroke_opacity;
-    front.id = `${id}-fill`;
-    outlineArrows(connector, front);
+  if (fill === null) {
+    if (shape === "pipe") paintArrows(connector, style.stroke, width);
+    return [connector];
+  }
+  const top = create(Style, { ...style, stroke: fill, stroke_width: inner, shadow: null });
+  const front = create(ConnectorElement, { ...connector, id: `${id}-fill`, link: null, style: top });
+  if (shape === "wire") {
+    front.start_arrow = front.end_arrow = null;
+    moveArrows(connector, front);
+  } else {
+    paintArrows(connector, style.stroke, width);
+    paintArrows(front, style.stroke, width);
   }
   return [connector, front];
 }

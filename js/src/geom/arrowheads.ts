@@ -68,7 +68,8 @@ function bowl(half: number, control: number): Command[] {
 }
 
 /** Return the shape of an arrowhead, or null if draw.io has no such arrowhead. */
-export function findMarker(arrow: Arrow, strokeWidth: number, atStart: boolean): Marker | null {
+export function findMarker(arrow: Arrow, lineWidth: number, atStart: boolean): Marker | null {
+  const strokeWidth = arrow.line_width ?? lineWidth;
   const size = Math.max(arrow.size ?? DEFAULT_ARROW_SIZE, 1);
   const name = arrow.type.toLowerCase();
   const length = size + strokeWidth;

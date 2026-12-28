@@ -11,15 +11,15 @@
           "id": "2",
           "points": [[40.0, 40.0], [150.0, 40.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classic", "fill": "000000", "stroke": "000000"},
+          "end_arrow": {"type": "classic", "fill": "000000", "stroke": "000000", "line_width": 8.0},
           "style": {"stroke": "000000", "stroke_width": 8.0}
         },
         {
           "type": "connector",
           "id": "2-fill",
-          "points": [[40.0, 40.0], [147.764, 40.0]],
+          "points": [[40.0, 40.0], [150.0, 40.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classic", "size": 8.0, "fill": "DAE8FC", "stroke": "DAE8FC"},
+          "end_arrow": {"type": "classic", "fill": "000000", "stroke": "DAE8FC", "line_width": 8.0},
           "style": {"stroke": "DAE8FC", "stroke_width": 6.0}
         },
         {
@@ -27,17 +27,17 @@
           "id": "3",
           "points": [[200.0, 40.0], [310.0, 65.0]],
           "corner_radius": 10.0,
-          "start_arrow": {"type": "classic", "fill": "000000", "stroke": "000000"},
-          "end_arrow": {"type": "block", "fill": "000000", "stroke": "000000"},
+          "start_arrow": {"type": "classic", "fill": "000000", "stroke": "000000", "line_width": 8.0},
+          "end_arrow": {"type": "block", "fill": "000000", "stroke": "000000", "line_width": 8.0},
           "style": {"stroke": "000000", "stroke_width": 8.0}
         },
         {
           "type": "connector",
           "id": "3-fill",
-          "points": [[202.180397, 40.495545], [307.819603, 64.504455]],
+          "points": [[200.0, 40.0], [310.0, 65.0]],
           "corner_radius": 10.0,
-          "start_arrow": {"type": "classic", "size": 8.0, "fill": "DAE8FC", "stroke": "DAE8FC"},
-          "end_arrow": {"type": "block", "size": 8.0, "fill": "DAE8FC", "stroke": "DAE8FC"},
+          "start_arrow": {"type": "classic", "fill": "000000", "stroke": "DAE8FC", "line_width": 8.0},
+          "end_arrow": {"type": "block", "fill": "000000", "stroke": "DAE8FC", "line_width": 8.0},
           "style": {"stroke": "DAE8FC", "stroke_width": 6.0}
         },
         {
@@ -45,15 +45,15 @@
           "id": "4",
           "points": [[360.0, 40.0], [470.0, 90.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "open", "fill": "000000", "stroke": "000000"},
+          "end_arrow": {"type": "open", "fill": "000000", "stroke": "000000", "line_width": 5.0},
           "style": {"stroke": "000000", "stroke_width": 5.0}
         },
         {
           "type": "connector",
           "id": "4-fill",
-          "points": [[360.0, 40.0], [467.964421, 89.074737]],
+          "points": [[360.0, 40.0], [470.0, 90.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "open", "size": 8.0, "fill": "DAE8FC", "stroke": "DAE8FC"},
+          "end_arrow": {"type": "open", "fill": "000000", "stroke": "DAE8FC", "line_width": 5.0},
           "style": {"stroke": "DAE8FC", "stroke_width": 3.0}
         },
         {
@@ -61,17 +61,17 @@
           "id": "5",
           "points": [[520.0, 40.0], [630.0, 40.0]],
           "corner_radius": 10.0,
-          "start_arrow": {"type": "oval", "fill": "000000", "stroke": "000000"},
-          "end_arrow": {"type": "diamond", "fill": "000000", "stroke": "000000"},
+          "start_arrow": {"type": "oval", "fill": "000000", "stroke": "000000", "line_width": 6.0},
+          "end_arrow": {"type": "diamond", "fill": "000000", "stroke": "000000", "line_width": 6.0},
           "style": {"stroke": "000000", "stroke_width": 6.0}
         },
         {
           "type": "connector",
           "id": "5-fill",
-          "points": [[520.0, 40.0], [628.5858, 40.0]],
+          "points": [[520.0, 40.0], [630.0, 40.0]],
           "corner_radius": 10.0,
-          "start_arrow": {"type": "oval", "size": 6.0, "fill": "DAE8FC", "stroke": "DAE8FC"},
-          "end_arrow": {"type": "diamond", "size": 8.0, "fill": "DAE8FC", "stroke": "DAE8FC"},
+          "start_arrow": {"type": "oval", "fill": "000000", "stroke": "DAE8FC", "line_width": 6.0},
+          "end_arrow": {"type": "diamond", "fill": "000000", "stroke": "DAE8FC", "line_width": 6.0},
           "style": {"stroke": "DAE8FC", "stroke_width": 4.0}
         },
         {
@@ -79,15 +79,15 @@
           "id": "6",
           "points": [[40.0, 130.0], [150.0, 155.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classic", "size": 14.0, "fill": "000000", "stroke": "000000"},
+          "end_arrow": {"type": "classic", "size": 14.0, "fill": "000000", "stroke": "000000", "line_width": 8.0},
           "style": {"stroke": "000000", "stroke_width": 8.0, "dash": "dashed"}
         },
         {
           "type": "connector",
           "id": "6-fill",
-          "points": [[40.0, 130.0], [147.819603, 154.504455]],
+          "points": [[40.0, 130.0], [150.0, 155.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classic", "size": 16.0, "fill": "DAE8FC", "stroke": "DAE8FC"},
+          "end_arrow": {"type": "classic", "size": 14.0, "fill": "000000", "stroke": "DAE8FC", "line_width": 8.0},
           "style": {"stroke": "DAE8FC", "stroke_width": 6.0, "dash": "dashed"}
         },
         {
@@ -95,15 +95,15 @@
           "id": "7",
           "points": [[200.0, 130.0], [310.0, 180.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "block", "filled": false, "fill": "000000", "stroke": "000000"},
+          "end_arrow": {"type": "block", "filled": false, "fill": "000000", "stroke": "000000", "line_width": 5.0},
           "style": {"stroke": "000000", "stroke_width": 5.0}
         },
         {
           "type": "connector",
           "id": "7-fill",
-          "points": [[200.0, 130.0], [307.964421, 179.074737]],
+          "points": [[200.0, 130.0], [310.0, 180.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "block", "filled": false, "size": 8.0, "fill": "DAE8FC", "stroke": "DAE8FC"},
+          "end_arrow": {"type": "block", "filled": false, "fill": "000000", "stroke": "DAE8FC", "line_width": 5.0},
           "style": {"stroke": "DAE8FC", "stroke_width": 3.0}
         },
         {
@@ -111,15 +111,27 @@
           "id": "8",
           "points": [[360.0, 130.0], [470.0, 130.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classicThin", "fill": "000000", "stroke": "000000", "fill_opacity": 1.0},
+          "end_arrow": {
+            "type": "classicThin",
+            "fill": "000000",
+            "stroke": "000000",
+            "fill_opacity": 1.0,
+            "line_width": 5.0
+          },
           "style": {"stroke": "000000", "stroke_width": 5.0, "stroke_opacity": 0.4}
         },
         {
           "type": "connector",
           "id": "8-fill",
-          "points": [[360.0, 130.0], [467.764, 130.0]],
+          "points": [[360.0, 130.0], [470.0, 130.0]],
           "corner_radius": 10.0,
-          "end_arrow": {"type": "classicThin", "size": 8.0, "fill": "DAE8FC", "stroke": "DAE8FC", "fill_opacity": 1.0},
+          "end_arrow": {
+            "type": "classicThin",
+            "fill": "000000",
+            "stroke": "DAE8FC",
+            "fill_opacity": 1.0,
+            "line_width": 5.0
+          },
           "style": {"stroke": "DAE8FC", "stroke_width": 3.0, "stroke_opacity": 0.4}
         },
         {
@@ -127,17 +139,17 @@
           "id": "20",
           "points": [[520.0, 130.0], [580.0, 130.0], [580.0, 190.0], [640.0, 190.0]],
           "corner_radius": 10.0,
-          "start_arrow": {"type": "classic", "fill": "000000", "stroke": "000000"},
-          "end_arrow": {"type": "classic", "fill": "000000", "stroke": "000000"},
+          "start_arrow": {"type": "classic", "fill": "000000", "stroke": "000000", "line_width": 8.0},
+          "end_arrow": {"type": "classic", "fill": "000000", "stroke": "000000", "line_width": 8.0},
           "style": {"stroke": "000000", "stroke_width": 8.0}
         },
         {
           "type": "connector",
           "id": "20-fill",
-          "points": [[522.236, 130.0], [580.0, 130.0], [580.0, 190.0], [637.764, 190.0]],
+          "points": [[520.0, 130.0], [580.0, 130.0], [580.0, 190.0], [640.0, 190.0]],
           "corner_radius": 10.0,
-          "start_arrow": {"type": "classic", "size": 8.0, "fill": "DAE8FC", "stroke": "DAE8FC"},
-          "end_arrow": {"type": "classic", "size": 8.0, "fill": "DAE8FC", "stroke": "DAE8FC"},
+          "start_arrow": {"type": "classic", "fill": "000000", "stroke": "DAE8FC", "line_width": 8.0},
+          "end_arrow": {"type": "classic", "fill": "000000", "stroke": "DAE8FC", "line_width": 8.0},
           "style": {"stroke": "DAE8FC", "stroke_width": 6.0}
         }
       ]

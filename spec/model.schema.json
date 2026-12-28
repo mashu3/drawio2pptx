@@ -17,7 +17,8 @@
         "size": {"type": "number"},
         "fill": {"type": "string"},
         "stroke": {"type": "string"},
-        "fill_opacity": {"type": "number"}
+        "fill_opacity": {"type": "number"},
+        "line_width": {"type": "number"}
       },
       "required": ["type"],
       "additionalProperties": false

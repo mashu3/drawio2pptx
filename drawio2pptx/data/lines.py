@@ -89,7 +89,7 @@ def find_native_arrow(arrow: Optional[Arrow], line_width: float) -> Optional[Tup
     name = arrow.type.lower() if arrow else ""
     if name not in _ARROWS or arrow.fill or arrow.stroke or arrow.pattern or not (arrow.filled or name in _OPEN_ARROWS):
         return None
-    if arrow.fill_opacity is not None and name not in _OPEN_ARROWS:
+    if arrow.line_width is not None or arrow.fill_opacity is not None and name not in _OPEN_ARROWS:
         return None
     size = max(DEFAULT_ARROW_SIZE if arrow.size is None else arrow.size, 1.0)
     look, *parts = _ARROWS[name]

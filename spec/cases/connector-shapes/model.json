@@ -765,6 +765,7 @@
         },
         {
           "type": "connector",
+          "id": "pipe-fill",
           "points": [[40.0, 400.0], [140.0, 400.0], [140.0, 470.0], [240.0, 470.0]],
           "corner_radius": 10.0,
           "style": {"stroke": "DAE8FC", "stroke_width": 4.0}
@@ -778,6 +779,7 @@
         },
         {
           "type": "connector",
+          "id": "pipe-wide-fill",
           "points": [[300.0, 400.0], [400.0, 400.0], [400.0, 470.0], [500.0, 470.0]],
           "corner_radius": 10.0,
           "style": {"stroke": "DAE8FC", "stroke_width": 10.0, "dash": "dashed"}
@@ -791,6 +793,7 @@
         },
         {
           "type": "connector",
+          "id": "wire-fill",
           "points": [[560.0, 400.0], [660.0, 400.0], [660.0, 470.0], [760.0, 470.0]],
           "corner_radius": 10.0,
           "style": {"stroke": "FFFFFF", "stroke_width": 4.0, "dash": "dashed"}

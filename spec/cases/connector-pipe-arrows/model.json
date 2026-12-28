@@ -1,0 +1,257 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "connector",
+          "id": "p0",
+          "points": [[60.0, 50.0], [240.0, 65.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic", "fill": "6C8EBF", "stroke": "6C8EBF", "line_width": 2.0},
+          "style": {"stroke": "6C8EBF", "stroke_width": 8.0}
+        },
+        {
+          "type": "connector",
+          "id": "p0-fill",
+          "points": [[60.0, 50.0], [240.0, 65.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic", "fill": "6C8EBF", "stroke": "DAE8FC", "line_width": 2.0},
+          "style": {"stroke": "DAE8FC", "stroke_width": 4.0}
+        },
+        {
+          "type": "connector",
+          "id": "p1",
+          "points": [[320.0, 50.0], [500.0, 65.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "block", "size": 20.0, "fill": "6C8EBF", "stroke": "6C8EBF", "line_width": 2.0},
+          "style": {"stroke": "6C8EBF", "stroke_width": 8.0}
+        },
+        {
+          "type": "connector",
+          "id": "p1-fill",
+          "points": [[320.0, 50.0], [500.0, 65.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "block", "size": 20.0, "fill": "6C8EBF", "stroke": "DAE8FC", "line_width": 2.0},
+          "style": {"stroke": "DAE8FC", "stroke_width": 4.0}
+        },
+        {
+          "type": "connector",
+          "id": "p2",
+          "points": [[580.0, 50.0], [760.0, 65.0]],
+          "corner_radius": 10.0,
+          "start_arrow": {"type": "oval", "fill": "6C8EBF", "stroke": "6C8EBF", "line_width": 3.0},
+          "end_arrow": {
+            "type": "diamond",
+            "filled": false,
+            "size": 16.0,
+            "fill": "6C8EBF",
+            "stroke": "6C8EBF",
+            "line_width": 3.0
+          },
+          "style": {"stroke": "6C8EBF", "stroke_width": 14.0}
+        },
+        {
+          "type": "connector",
+          "id": "p2-fill",
+          "points": [[580.0, 50.0], [760.0, 65.0]],
+          "corner_radius": 10.0,
+          "start_arrow": {"type": "oval", "fill": "6C8EBF", "stroke": "DAE8FC", "line_width": 3.0},
+          "end_arrow": {
+            "type": "diamond",
+            "filled": false,
+            "size": 16.0,
+            "fill": "6C8EBF",
+            "stroke": "DAE8FC",
+            "line_width": 3.0
+          },
+          "style": {"stroke": "DAE8FC", "stroke_width": 8.0}
+        },
+        {
+          "type": "connector",
+          "id": "p3",
+          "points": [[60.0, 110.0], [240.0, 125.0]],
+          "corner_radius": 10.0,
+          "start_arrow": {"type": "open", "fill": "6C8EBF", "stroke": "6C8EBF", "line_width": 1.0},
+          "end_arrow": {"type": "classic", "fill": "6C8EBF", "stroke": "6C8EBF", "line_width": 1.0},
+          "style": {"stroke": "6C8EBF", "stroke_width": 6.0}
+        },
+        {
+          "type": "connector",
+          "id": "p3-fill",
+          "points": [[60.0, 110.0], [240.0, 125.0]],
+          "corner_radius": 10.0,
+          "start_arrow": {"type": "open", "fill": "6C8EBF", "stroke": "DAE8FC", "line_width": 1.0},
+          "end_arrow": {"type": "classic", "fill": "6C8EBF", "stroke": "DAE8FC", "line_width": 1.0},
+          "style": {"stroke": "DAE8FC", "stroke_width": 4.0, "dash": "dashed"}
+        },
+        {
+          "type": "connector",
+          "id": "p4",
+          "points": [[320.0, 110.0], [500.0, 125.0]],
+          "corner_radius": 10.0,
+          "style": {"stroke": "6C8EBF", "stroke_width": 10.0, "stroke_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "p4-fill",
+          "points": [[320.0, 110.0], [500.0, 125.0]],
+          "corner_radius": 10.0,
+          "style": {"stroke": "DAE8FC", "stroke_width": 4.0, "stroke_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "p5",
+          "points": [[580.0, 110.0], [760.0, 125.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic", "fill": "6C8EBF", "stroke": "6C8EBF", "line_width": 2.0},
+          "style": {"stroke": "6C8EBF", "stroke_width": 8.0}
+        },
+        {
+          "type": "connector",
+          "id": "p6",
+          "points": [[60.0, 170.0], [240.0, 185.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "block", "size": 20.0, "fill": "FFCC00", "stroke": "FF0000", "line_width": 2.0},
+          "style": {"stroke": "6C8EBF", "stroke_width": 8.0}
+        },
+        {
+          "type": "connector",
+          "id": "p6-fill",
+          "points": [[60.0, 170.0], [240.0, 185.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "block", "size": 20.0, "fill": "FFCC00", "stroke": "FF0000", "line_width": 2.0},
+          "style": {"stroke": "DAE8FC", "stroke_width": 4.0}
+        },
+        {
+          "type": "connector",
+          "id": "p7",
+          "points": [[320.0, 170.0], [477.723216, 183.143601]],
+          "corner_radius": 10.0,
+          "style": {"stroke": "6C8EBF", "stroke_width": 3.0}
+        },
+        {
+          "type": "connector",
+          "id": "p7-fill",
+          "points": [[320.0, 170.0], [500.0, 185.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "block", "size": 16.0, "fill": "6C8EBF", "stroke": "6C8EBF"},
+          "style": {"stroke": "FF0000", "stroke_width": 3.0, "dash": "dashed"}
+        },
+        {
+          "type": "connector",
+          "id": "p8",
+          "points": [[582.989637, 170.249136], [737.723216, 183.143601]],
+          "corner_radius": 10.0,
+          "style": {"stroke": "6C8EBF", "stroke_width": 3.0}
+        },
+        {
+          "type": "connector",
+          "id": "p8-fill",
+          "points": [[580.0, 170.0], [760.0, 185.0]],
+          "corner_radius": 10.0,
+          "start_arrow": {"type": "oval", "fill": "6C8EBF", "stroke": "6C8EBF"},
+          "end_arrow": {"type": "block", "filled": false, "size": 16.0, "fill": "6C8EBF", "stroke": "6C8EBF"},
+          "style": {"stroke": "FF0000", "stroke_width": 3.0, "dash": "dashed"}
+        },
+        {
+          "type": "connector",
+          "id": "p9",
+          "points": [[60.0, 230.0], [240.0, 245.0]],
+          "corner_radius": 10.0,
+          "style": {"stroke": "6C8EBF", "stroke_width": 6.0, "stroke_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "p9-fill",
+          "points": [[60.0, 230.0], [240.0, 245.0]],
+          "corner_radius": 10.0,
+          "style": {"stroke": "FF0000", "stroke_width": 6.0, "stroke_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "p10",
+          "points": [[320.0, 230.0], [500.0, 245.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "block", "size": 20.0, "fill": "6C8EBF", "stroke": "6C8EBF", "line_width": 10.0},
+          "style": {"stroke": "6C8EBF", "stroke_width": 10.0}
+        },
+        {
+          "type": "connector",
+          "id": "p10-fill",
+          "points": [[320.0, 230.0], [500.0, 245.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "block", "size": 20.0, "fill": "6C8EBF", "stroke": "FFFF00", "line_width": 10.0},
+          "style": {"stroke": "FFFF00", "stroke_width": 8.0}
+        },
+        {
+          "type": "connector",
+          "id": "p11",
+          "points": [[580.0, 230.0], [760.0, 245.0]],
+          "corner_radius": 10.0,
+          "start_arrow": {"type": "oval", "size": 30.0, "fill": "6C8EBF", "stroke": "6C8EBF", "line_width": 10.0},
+          "end_arrow": {"type": "open", "fill": "6C8EBF", "stroke": "6C8EBF", "line_width": 10.0},
+          "style": {"stroke": "6C8EBF", "stroke_width": 10.0}
+        },
+        {
+          "type": "connector",
+          "id": "p11-fill",
+          "points": [[580.0, 230.0], [760.0, 245.0]],
+          "corner_radius": 10.0,
+          "start_arrow": {"type": "oval", "size": 30.0, "fill": "6C8EBF", "stroke": "FFFF00", "line_width": 10.0},
+          "end_arrow": {"type": "open", "fill": "6C8EBF", "stroke": "FFFF00", "line_width": 10.0},
+          "style": {"stroke": "FFFF00", "stroke_width": 8.0}
+        },
+        {
+          "type": "connector",
+          "id": "p12",
+          "points": [[60.0, 290.0], [240.0, 305.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {
+            "type": "block",
+            "filled": false,
+            "size": 20.0,
+            "fill": "FF0000",
+            "stroke": "6C8EBF",
+            "line_width": 6.0
+          },
+          "style": {"stroke": "6C8EBF", "stroke_width": 6.0}
+        },
+        {
+          "type": "connector",
+          "id": "p12-fill",
+          "points": [[60.0, 290.0], [240.0, 305.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {
+            "type": "block",
+            "filled": false,
+            "size": 20.0,
+            "fill": "FF0000",
+            "stroke": "FFFF00",
+            "line_width": 6.0
+          },
+          "style": {"stroke": "FFFF00", "stroke_width": 4.0}
+        },
+        {
+          "type": "connector",
+          "id": "p13",
+          "points": [[320.0, 290.0], [500.0, 305.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic", "fill": "6C8EBF", "stroke": "6C8EBF", "fill_opacity": 1.0, "line_width": 10.0},
+          "style": {"stroke": "6C8EBF", "stroke_width": 10.0, "stroke_opacity": 0.3}
+        },
+        {
+          "type": "connector",
+          "id": "p13-fill",
+          "points": [[320.0, 290.0], [500.0, 305.0]],
+          "corner_radius": 10.0,
+          "end_arrow": {"type": "classic", "fill": "6C8EBF", "stroke": "FFFF00", "fill_opacity": 1.0, "line_width": 10.0},
+          "style": {"stroke": "FFFF00", "stroke_width": 8.0, "stroke_opacity": 0.3}
+        }
+      ]
+    }
+  ]
+}

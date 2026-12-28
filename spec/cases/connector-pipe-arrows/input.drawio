@@ -1,0 +1,52 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="p0" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=pipe;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="60" y="50" as="sourcePoint"/><mxPoint x="240" y="65" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="p1" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=pipe;strokeWidth=2;endArrow=block;endSize=20;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="320" y="50" as="sourcePoint"/><mxPoint x="500" y="65" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="p2" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=pipe;strokeWidth=3;width=8;startArrow=oval;endArrow=diamond;endFill=0;endSize=16;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="580" y="50" as="sourcePoint"/><mxPoint x="760" y="65" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="p3" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=pipe;dashed=1;strokeWidth=1;startArrow=open;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="60" y="110" as="sourcePoint"/><mxPoint x="240" y="125" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="p4" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=pipe;strokeOpacity=30;strokeWidth=3;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="320" y="110" as="sourcePoint"/><mxPoint x="500" y="125" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="p5" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=pipe;strokeWidth=2;fillColor=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="580" y="110" as="sourcePoint"/><mxPoint x="760" y="125" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="p6" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=pipe;strokeWidth=2;endArrow=block;endSize=20;endFillColor=#FFCC00;endStrokeColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="60" y="170" as="sourcePoint"/><mxPoint x="240" y="185" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="p7" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=wire;fillColor=#ff0000;strokeWidth=3;dashed=1;endArrow=block;endSize=16;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="320" y="170" as="sourcePoint"/><mxPoint x="500" y="185" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="p8" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=wire;fillColor=#ff0000;strokeWidth=3;dashed=1;endArrow=block;endFill=0;endSize=16;startArrow=oval;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="580" y="170" as="sourcePoint"/><mxPoint x="760" y="185" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="p9" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=wire;fillColor=#ff0000;strokeWidth=6;strokeOpacity=30;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="60" y="230" as="sourcePoint"/><mxPoint x="240" y="245" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="p10" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=filledEdge;strokeWidth=10;fillColor=#ffff00;endArrow=block;endSize=20;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="320" y="230" as="sourcePoint"/><mxPoint x="500" y="245" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="p11" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=filledEdge;strokeWidth=10;fillColor=#ffff00;endArrow=open;startArrow=oval;startSize=30;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="580" y="230" as="sourcePoint"/><mxPoint x="760" y="245" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="p12" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=filledEdge;strokeWidth=6;fillColor=#ffff00;endArrow=block;endFill=0;endSize=20;endFillColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="60" y="290" as="sourcePoint"/><mxPoint x="240" y="305" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="p13" value="" style="html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=filledEdge;strokeWidth=10;fillColor=#ffff00;strokeOpacity=30;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="320" y="290" as="sourcePoint"/><mxPoint x="500" y="305" as="targetPoint"/></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
