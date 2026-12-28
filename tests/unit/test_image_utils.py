@@ -277,3 +277,47 @@ def test_icons_become_png():
     assert get_data_uri_size(data_uri) == (48, 48)
     content, *size = prepare_image_for_pptx(data_uri=data_uri)
     assert content.startswith(b"\x89PNG") and size == [48, 48, False]
+
+
+def _svg(content: str) -> bytes:
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="50" height="50">'
+        f'{content}</svg>'
+    ).encode()
+
+
+def _nest(depth: int) -> str:
+    return "<g>" * depth + '<rect width="50" height="50"/>' + "</g>" * depth
+
+
+@pytest.mark.parametrize("content", [
+    _nest(5000),
+    '<g id="u0"/>' + "".join(f'<g id="u{i}"><use xlink:href="#u{i - 1}"/></g>' for i in range(1, 1000)),
+    "<style>" + "".join(f".m{i}{{mask:url(#u{i - 1})}}" for i in range(1, 1000)) + "</style>"
+    + "".join(f'<mask id="u{i}"><rect class="m{i}" width="9" height="9"/></mask>' for i in range(1000)),
+    f'<image width="50" height="50" href="data:image/svg+xml;base64,{base64.b64encode(_svg(_nest(1000))).decode()}"/>',
+    '<image href="data:image/svg+xml;base64,H4sIAAAAAAAAAwMAAAAAAAAAAAA="/>',
+    f'<text y="20">{"a" * 100000}</text>',
+], ids=["groups", "uses", "masks-in-css", "image", "compressed-image", "text"])
+def test_svg_that_takes_too_long_is_left_out(content):
+    """resvg would end the whole process if groups are nested too deeply."""
+    assert svg_to_png(_svg(content)) is None
+
+
+@pytest.mark.parametrize("content", [
+    _nest(250),
+    '<mask id="a"><rect width="9" height="9" mask="url(#a)"/></mask><rect width="50" height="50"/>',
+], ids=["groups", "loop"])
+def test_svg_with_much_nesting_is_drawn(content):
+    with Image.open(io.BytesIO(svg_to_png(_svg(content)))) as image:
+        assert image.convert("RGBA").getpixel((image.width // 2, image.height // 2)) == (0, 0, 0, 255)
+
+
+def test_svg_with_many_effects_gets_fewer_pixels():
+    def draw(count: int) -> int:
+        content = '<g opacity="0.9">' * count + '<rect width="9" height="9"/>' + "</g>" * count
+        with Image.open(io.BytesIO(svg_to_png(_svg(content), 3000, 3000))) as image:
+            return image.width
+
+    assert draw(1) == 6000
+    assert draw(200) < 1200

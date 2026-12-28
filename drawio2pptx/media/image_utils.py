@@ -12,6 +12,7 @@ import re
 import hashlib
 import shutil
 import string
+import threading
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 from urllib.request import url2pathname
@@ -21,9 +22,12 @@ from lxml import etree as ET
 
 from ..config import ConversionConfig, default_config
 from ..untrusted import download, parse_xml
+from .svg_limits import SvgCosts
 
 _MIN_SHORT_EDGE_PX = 100
 _MAX_LONG_EDGE_PX = 8192  # Of drawn SVG images. More would need gigabytes of memory
+_SVG_STACK_BYTES = 64 * 2 ** 20  # resvg ends the whole process if groups in groups fill it
+_stack_size_lock = threading.Lock()
 _DEFAULT_SVG_SIZE = (300.0, 150.0)  # As in browsers
 _PX_PER_UNIT = {"": 1.0, "px": 1.0, "pt": 96 / 72, "pc": 16.0, "in": 96.0, "cm": 96 / 2.54, "mm": 96 / 25.4}
 # Of the setting in photos that tells how the camera was held
@@ -110,11 +114,52 @@ def _drop_file_references(root: ET._Element) -> None:
                 element.set(name, value)  # writes out entities, whose declarations svg_to_png leaves out
 
 
+def _is_too_complex(root: ET._Element) -> bool:
+    """Whether an SVG image, or one inside of it, would take too long or too much stack to draw."""
+    if SvgCosts(root).is_too_complex():
+        return True
+    for element in root.iter("{*}image"):
+        for name, value in element.items():
+            content = extract_data_uri_image(value.strip()) if ET.QName(name).localname == "href" else None
+            if content and content.startswith(b"\x1f\x8b"):  # Compressed, which only resvg can show
+                return True
+            if content and is_svg_image(content, value.strip()):
+                try:
+                    if _is_too_complex(parse_xml(content)):
+                        return True
+                except (ValueError, SyntaxError):
+                    continue
+    return False
+
+
+def _draw_svg(svg: str, width: int, height: int) -> bytes:
+    """Draw an SVG image in a thread of its own, because the main one of Windows has little space for its stack."""
+    results = []
+
+    def draw() -> None:
+        try:
+            results.append(resvg_py.svg_to_bytes(svg_string=svg, width=width, height=height, dpi=96))
+        except Exception as e:
+            results.append(e)
+
+    thread = threading.Thread(target=draw)
+    with _stack_size_lock:
+        previous = threading.stack_size(_SVG_STACK_BYTES)
+        try:
+            thread.start()
+        finally:
+            threading.stack_size(previous)
+    thread.join()
+    if isinstance(results[0], Exception):
+        raise results[0]
+    return results[0]
+
+
 def svg_to_png(
     svg: bytes, width: Optional[int] = None, height: Optional[int] = None, dpi: float = 192.0, fills_area: bool = False
 ) -> Optional[bytes]:
     """
-    Draw an SVG image as PNG, or return None if it is broken.
+    Draw an SVG image as PNG, or return None if it is broken or takes too long to draw.
 
     Args:
         svg: SVG file contents
@@ -127,6 +172,8 @@ def svg_to_png(
     """
     try:
         root = parse_xml(svg)
+        if _is_too_complex(root):
+            return None
         _drop_file_references(root)
         area = (width, height) if width and height else _DEFAULT_SVG_SIZE
         size = _get_svg_size(root, area)
@@ -141,12 +188,10 @@ def svg_to_png(
 
         area = area if width and height else size
         scale = max(dpi / 96.0, _MIN_SHORT_EDGE_PX / min(area))
-        scale = min(scale, _MAX_LONG_EDGE_PX / max(area))
-        return resvg_py.svg_to_bytes(
-            svg_string=ET.tostring(root, encoding="unicode", with_tail=False),
-            width=max(round(area[0] * scale), 1),
-            height=max(round(area[1] * scale), 1),
-            dpi=96,
+        scale = min(scale, _MAX_LONG_EDGE_PX / max(area), math.sqrt(SvgCosts(root).get_max_pixels() / math.prod(area)))
+        return _draw_svg(
+            ET.tostring(root, encoding="unicode", with_tail=False),
+            max(round(area[0] * scale), 1), max(round(area[1] * scale), 1),
         )
     except (ValueError, SyntaxError, OSError):  # XML errors are syntax errors
         return None
