@@ -17,7 +17,7 @@ from ..untrusted import clean_text
 from .connector_shape import attach_connector
 from .connectors import add_connector
 from .images import rotate_with
-from .shape_ids import NumberedShapes, add_group
+from .shape_ids import NumberedShapes, add_group, fit_group
 from .shapes import ShapeWriter, add_text_box
 from .tables import add_table
 from .text import has_images, is_web_link
@@ -152,7 +152,7 @@ class PPTXWriter:
         if element_id:
             group.name = f"drawio2pptx:{kind}:{element_id}"
         group._element.extend(nodes)
-        group._element.recalculate_extents()
+        fit_group(group._element)
 
     def _add_link(self, slide_shapes: NumberedShapes, element: Element, nodes: List[ET._Element]) -> None:
         """Link everything that was drawn for an element to its URL. Links to pages follow when all slides exist."""

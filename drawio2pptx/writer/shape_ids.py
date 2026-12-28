@@ -13,6 +13,9 @@ from pptx.oxml.shapes.groupshape import CT_GroupShape
 from pptx.shapes.group import GroupShape
 from pptx.shapes.shapetree import GroupShapes, SlideShapes
 
+from ..geom.units import MAX_EMU
+from .xml import a
+
 
 class _Numbered:
     """Mixed into the collections of shapes of python-pptx."""
@@ -41,7 +44,7 @@ def add_group(shapes) -> tuple[GroupShape, GroupShapes]:
     """
     Add an empty group. Returns it, and the collection to add its shapes to.
 
-    Call recalculate_extents of its element when all shapes are in it.
+    Call fit_group when all shapes are in it.
     """
     shape_id = shapes._next_shape_id
     node = CT_GroupShape.new_grpSp(shape_id, f"Group {shape_id - 1}")
@@ -50,6 +53,15 @@ def add_group(shapes) -> tuple[GroupShape, GroupShapes]:
     members = _NumberedGroupShapes(node, group)
     members._ids = shapes._ids
     return group, members
+
+
+def fit_group(group: CT_GroupShape) -> None:
+    """Give the element of a group the size of its shapes. PowerPoint cannot open files with larger ones."""
+    group.recalculate_extents()
+    for name in ("ext", "chExt"):
+        size = group.xfrm.find(a(name))
+        for side in ("cx", "cy"):
+            size.set(side, str(min(int(size.get(side)), MAX_EMU)))
 
 
 def add_freeform(shapes, left: int, top: int, width: int, height: int, shape_id: Optional[int] = None):

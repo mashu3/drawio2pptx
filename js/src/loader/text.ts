@@ -3,7 +3,7 @@ import { parseHtml } from "../dom";
 import { measure } from "../formula/size";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
 import { create, Label, TextParagraph, TextRun } from "../model/model";
-import { parseNumber } from "../numbers";
+import { parseCount, parseNumber } from "../numbers";
 import { readFormulas } from "./formulas";
 import { layOutHtml } from "./html_tables";
 import { applyDefaults, collapseSpace, dropHidden, htmlToParagraphs, withoutFlags } from "./html_text";
@@ -55,7 +55,7 @@ const NEEDS_LAYOUT = new RegExp(
 function readSource(
   text: string, fontColor: string | null, style: StyleValues,
 ): [base: TextRun, text: string, align: "left" | "center" | "right"] {
-  const flags = /^\d+$/.test(style.fontStyle ?? "") ? Number(style.fontStyle) : 0;
+  const flags = parseCount(style.fontStyle) ?? 0;
   const base = create(TextRun, {
     font_family: style.fontFamily || DEFAULT_FONT_FAMILY, font_size: parseNumber(style.fontSize), font_color: fontColor,
     bold: (flags & 1) !== 0, italic: (flags & 2) !== 0, underline: (flags & 4) !== 0, strike: (flags & 8) !== 0,

@@ -4,6 +4,7 @@ import { attribute } from "../dom";
 import { DEFAULT_FONT_FAMILY } from "../fonts";
 import { normalizeImagePath } from "../media/image_utils";
 import { create, TextParagraph, TextRun, type BulletStyle } from "../model/model";
+import { parseCount } from "../numbers";
 import { cleanText } from "../streams";
 import { parseColor } from "./color";
 import { readImage, SPACE } from "./label_images";
@@ -75,6 +76,8 @@ const LIST_STYLES: Record<string, BulletStyle | null> = {
 /** Color of a rule in browsers. */
 const RULE_COLOR = "808080";
 
+/** Of a length (px). */
+const MAX_LENGTH = 1e6;
 const LENGTH = /^(-?(?:\d+(?:\.\d+)?|\.\d+))(px|pt|em|rem|%)?$/;
 
 interface List {
@@ -96,7 +99,8 @@ export function parseCss(text: string): Css {
 export function parseLength(text: string | undefined, fontSize: number): number | null {
   const match = LENGTH.exec((text ?? "").trim().toLowerCase());
   if (!match || match[2] === "%") return null;
-  return Number(match[1]) * (lookup({ pt: 4 / 3, em: fontSize, rem: 16 }, match[2] ?? "") ?? 1);
+  const length = Number(match[1]) * (lookup({ pt: 4 / 3, em: fontSize, rem: 16 }, match[2] ?? "") ?? 1);
+  return Math.min(Math.max(length, -MAX_LENGTH), MAX_LENGTH);
 }
 
 /** The margin or padding at a side, or null if it is not set. */
@@ -121,14 +125,10 @@ export function getBlockMargin(
 export function getLineSpacing(text: string | undefined, fontSize: number): number | null {
   const match = LENGTH.exec((text ?? "").trim().toLowerCase());
   if (!match || Number(match[1]) <= 0) return null;
-  let value = Number(match[1]);
+  let value = Math.min(Number(match[1]), MAX_LENGTH);
   if (match[2] === "%") value /= 100;
   else if (["px", "pt", "rem"].includes(match[2])) value = parseLength(text, fontSize)! / fontSize;
   return value / LINE_HEIGHT;
-}
-
-function parseCount(text: string): number | null {
-  return /^\d+$/.test(text) ? Number(text) : null;
 }
 
 /** Convert a CSS font size to px. The size of the parent is for em, % and some names. Null if it is unknown. */
@@ -139,7 +139,8 @@ function parseFontSize(value: string | undefined, parentSize: number): number | 
   if (known) return known;
   const match = /^((?:\d+(?:\.\d+)?|\.\d+))\s*(px|pt|em|rem|%)?$/.exec(text);
   if (!match) return null;
-  return Number(match[1]) * (lookup({ pt: 4 / 3, em: parentSize, "%": parentSize / 100, rem: 16 }, match[2] ?? "") ?? 1);
+  const units = { pt: 4 / 3, em: parentSize, "%": parentSize / 100, rem: 16 };
+  return Math.min(Number(match[1]) * (lookup(units, match[2] ?? "") ?? 1), MAX_LENGTH);
 }
 
 /** Replace each piece of whitespace by a single space, as browsers do. A non-breaking space stays. */
@@ -293,7 +294,9 @@ export class ParagraphBuilder {
     style.font_size = parseFontSize(css["font-size"], outerSize) || style.font_size;
     style.font_color = parseColor(css.color) ?? style.font_color;
     const weight = (css["font-weight"] ?? "").toLowerCase();
-    if (/^(bold|bolder|normal|lighter|\d+)$/.test(weight)) style.bold = weight.startsWith("bold") || Number(weight) >= 600;
+    if (/^(bold|bolder|normal|lighter|\d{1,9})$/.test(weight)) {
+      style.bold = weight.startsWith("bold") || Number(weight) >= 600;
+    }
     const slant = (css["font-style"] ?? "").toLowerCase();
     if (/^(italic|normal|oblique.*)$/.test(slant)) style.italic = slant !== "normal";
     const lines = (css["text-decoration"] || css["text-decoration-line"] || "").toLowerCase();

@@ -12,6 +12,7 @@ from ..media.image_utils import normalize_image_path
 from ..model.intermediate import TextParagraph, TextRun
 from ..fonts import DRAWIO_DEFAULT_FONT_FAMILY
 from ..logger import get_logger
+from ..numbers import parse_count
 from ..untrusted import clean_text
 from .color import ColorParser
 from .label_images import SPACE, read_image
@@ -84,6 +85,7 @@ _LIST_STYLES = {
 _RULE_COLOR = "808080"
 
 _FONT_TAG_SIZE = re.compile(r"\s*([+-]?)(\d+)")
+_MAX_LENGTH = 1e6  # px
 _LENGTH = re.compile(r"(-?(?:\d+(?:\.\d+)?|\.\d+))(px|pt|em|rem|%)?")
 
 
@@ -189,7 +191,8 @@ def parse_length(text: Optional[str], font_size: float) -> Optional[float]:
     match = _LENGTH.fullmatch((text or "").strip().lower())
     if not match or match.group(2) == "%":
         return None
-    return float(match.group(1)) * {"pt": 4 / 3, "em": font_size, "rem": 16.0}.get(match.group(2), 1.0)
+    length = float(match.group(1)) * {"pt": 4 / 3, "em": font_size, "rem": 16.0}.get(match.group(2), 1.0)
+    return min(max(length, -_MAX_LENGTH), _MAX_LENGTH)
 
 
 def get_margin(css: Dict[str, str], side: str, font_size: float, name: str = "margin") -> Optional[float]:
@@ -214,7 +217,7 @@ def get_line_spacing(text: Optional[str], font_size: float) -> Optional[float]:
     match = _LENGTH.fullmatch((text or "").strip().lower())
     if not match or float(match.group(1)) <= 0:
         return None
-    value, unit = float(match.group(1)), match.group(2)
+    value, unit = min(float(match.group(1)), _MAX_LENGTH), match.group(2)
     if unit == "%":
         value /= 100
     elif unit in ("px", "pt", "rem"):
@@ -316,8 +319,8 @@ class ParagraphBuilder:
 
     def _start_item(self, elem, css: Dict[str, str]) -> None:
         current = self._lists[-1]
-        value = elem.get("value") or ""
-        current["number"] = int(value) if value.isdigit() else current["number"] + 1
+        number = parse_count(elem.get("value"))
+        current["number"] = current["number"] + 1 if number is None else number
         style = css.get("list-style-type") or css.get("list-style")
         self._bullet = {**current, "style": _LIST_STYLES.get(style, current["style"])}
 
@@ -327,9 +330,9 @@ class ParagraphBuilder:
         else:
             default = ("bullet", "circle", "square")[min(len(self._lists), 2)]
         style = css.get("list-style-type") or css.get("list-style") or elem.get("type")
-        start = elem.get("start") or ""
+        start = parse_count(elem.get("start"))
         self._lists.append({
-            "style": _LIST_STYLES.get(style, default), "number": int(start) - 1 if start.isdigit() else 0,
+            "style": _LIST_STYLES.get(style, default), "number": 0 if start is None else start - 1,
         })
 
     def read_style(self, elem, parent: TextRun) -> Tuple[TextRun, Dict[str, str], float]:
@@ -348,7 +351,7 @@ class ParagraphBuilder:
             style.font_family = elem.get("face") or style.font_family
             size = _FONT_TAG_SIZE.match(elem.get("size") or "")
             if size:
-                number = int(size.group(2))
+                number = int(size.group(2)[:9])
                 number = {"+": 3 + number, "-": 3 - number}.get(size.group(1), number)
                 style.font_size = _FONT_SIZES[min(max(number, 1), 7) - 1]
             if elem.get("color"):
@@ -357,8 +360,9 @@ class ParagraphBuilder:
         style.font_size = _parse_font_size(css.get("font-size"), outer_size) or style.font_size
         style.font_color = ColorParser.parse(css.get("color")) or style.font_color
         weight = css.get("font-weight", "").lower()
-        if weight in ("bold", "bolder", "normal", "lighter") or weight.isdecimal():
-            style.bold = weight.startswith("bold") or weight.isdecimal() and int(weight) >= 600
+        number = parse_count(weight)
+        if weight in ("bold", "bolder", "normal", "lighter") or number is not None:
+            style.bold = weight.startswith("bold") or (number or 0) >= 600
         slant = css.get("font-style", "").lower()
         if slant in ("italic", "normal") or slant.startswith("oblique"):
             style.italic = slant != "normal"
@@ -481,4 +485,5 @@ def _parse_font_size(size_str: Optional[str], base_size: Optional[float] = None)
     match = _FONT_SIZE.fullmatch(text)
     if not match:
         return None
-    return float(match.group(1)) * {"pt": 4 / 3, "em": base, "%": base / 100, "rem": 16.0}.get(match.group(2), 1.0)
+    size = float(match.group(1)) * {"pt": 4 / 3, "em": base, "%": base / 100, "rem": 16.0}.get(match.group(2), 1.0)
+    return min(size, _MAX_LENGTH)

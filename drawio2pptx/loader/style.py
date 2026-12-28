@@ -12,7 +12,7 @@ from ..data.lines import FILL_PATTERNS
 from ..data.shapes import EDGE_DEFAULTS, NAMED_STYLES, SHAPE_NAMES, WITHOUT_DEFAULTS
 from ..logger import ConversionLogger
 from ..model.intermediate import Shadow, Style
-from ..numbers import parse_number
+from ..numbers import parse_count, parse_number
 from .color import ColorParser
 
 
@@ -128,7 +128,7 @@ class StyleExtractor:
         result = dict.fromkeys(self._FONT_STYLE_BITS.values(), False)
         if font_style_str:
             try:
-                font_style_int = int(font_style_str) if font_style_str.isdigit() else 0
+                font_style_int = parse_count(font_style_str) or 0
                 for bit_pos, attr_name in self._FONT_STYLE_BITS.items():
                     if (font_style_int & (1 << bit_pos)) != 0:
                         result[attr_name] = True

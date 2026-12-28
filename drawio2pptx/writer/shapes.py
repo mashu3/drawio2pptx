@@ -15,7 +15,7 @@ from ..model.intermediate import SHAPE_FILL, BaseElement, Label, ShapeElement, S
 from ..untrusted import clean_text
 from .connectors import add_line
 from .images import add_image, rotate_with
-from .shape_ids import add_group
+from .shape_ids import add_group, fit_group
 from .sketch import sketch_line
 from .text import is_web_link, write_label
 from .text_area import Insets, text_area_insets
@@ -255,7 +255,7 @@ class ShapeWriter:
             kind, suffix = ("shape-part", f":{index}") if index else ("shape", "")
             _set_name(result, kind, shape.id, suffix, "Freeform")
         if len(shape.parts) > 1:
-            group._element.recalculate_extents()
+            fit_group(group._element)
         return first, result
 
     @staticmethod

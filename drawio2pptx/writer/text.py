@@ -20,7 +20,12 @@ from .formulas import write_formula
 from .text_area import Insets
 from .xml import a, add_color, add_shadow
 
-_MAX_FONT_SIZE_PT = 4000.0  # PowerPoint cannot open files with larger ones
+# PowerPoint cannot open files with larger ones
+_MAX_FONT_SIZE_PT = 4000.0
+_MAX_SPACE_PT = 1584.0  # Between lines
+_MAX_LINE_SPACING = 132.0
+_MAX_INDENT_PX = 5376.0
+_MAX_LIST_START = 32767
 _MAX_SPACING = 400000  # Hundredths of a point, the most that the file format allows
 _DEFAULT_FONT_SIZE = 12.0
 _ALIGN = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "justify": PP_ALIGN.JUSTIFY}
@@ -99,14 +104,17 @@ def write_paragraphs(text_frame, label: Label, config: ConversionConfig) -> None
     previous, list_start = None, 1
     for data in label.paragraphs:
         paragraph = text_frame.add_paragraph()
-        paragraph.space_before = Pt(data.space_before_pt)
-        paragraph.space_after = Pt(data.space_after_pt or 0)
-        paragraph.line_spacing = Pt(data.line_height * PT_PER_PX) if data.line_height else data.line_spacing
+        paragraph.space_before = Pt(min(data.space_before_pt, _MAX_SPACE_PT))
+        paragraph.space_after = Pt(min(data.space_after_pt or 0, _MAX_SPACE_PT))
+        paragraph.line_spacing = (
+            Pt(min(data.line_height * PT_PER_PX, _MAX_SPACE_PT)) if data.line_height
+            else min(data.line_spacing, _MAX_LINE_SPACING)
+        )
         paragraph.alignment = _ALIGN[data.align]
         if label.direction == "rtl":
             paragraph._p.get_or_add_pPr().set("rtl", "1")
         if data.indent and not data.list_level:
-            paragraph._p.get_or_add_pPr().set("marL", str(int(px_to_emu(data.indent))))
+            paragraph._p.get_or_add_pPr().set("marL", _write_indent(data.indent))
         if data.rule:
             _add_rule(paragraph, data, label)
         if data.list_level:
@@ -133,6 +141,10 @@ def write_paragraphs(text_frame, label: Label, config: ConversionConfig) -> None
         text_frame.add_paragraph()  # PowerPoint needs one
 
 
+def _write_indent(indent: float) -> str:
+    return str(int(px_to_emu(min(max(indent, 0.0), _MAX_INDENT_PX))))
+
+
 def _add_rule(paragraph, data: TextParagraph, label: Label) -> None:
     """Draw a horizontal line as a struck out tab that is as wide as the text area."""
     top, left, bottom, right = label.insets
@@ -146,14 +158,14 @@ def _add_rule(paragraph, data: TextParagraph, label: Label) -> None:
 def _set_bullet(paragraph, data: TextParagraph, start: int) -> None:
     """Indent a line of a list and add its bullet or number. Call it after setting the spacing."""
     properties = paragraph._p.get_or_add_pPr()
-    properties.set("marL", str(int(px_to_emu(_LIST_INDENT * data.list_level + data.indent))))
+    properties.set("marL", _write_indent(_LIST_INDENT * data.list_level + data.indent))
     if data.bullet_style:
         properties.set("indent", str(-int(px_to_emu(_get_bullet_indent(data)))))
     if data.bullet_style in _NUMBERS:
         ET.SubElement(properties, a("buFont"), typeface="+mj-lt")
         number = ET.SubElement(properties, a("buAutoNum"), type=_NUMBERS[data.bullet_style])
         if start != 1:
-            number.set("startAt", str(start))
+            number.set("startAt", str(min(max(start, 1), _MAX_LIST_START)))
     elif data.bullet_style:
         char, font, _ = _BULLETS[data.bullet_style]
         ET.SubElement(properties, a("buFont"), typeface=font)

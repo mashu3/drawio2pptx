@@ -276,3 +276,18 @@ test("small pages get the smallest slide", async () => {
   const { files } = await convert(small.replace('width="100"', 'width="20"'));
   assert.match(files.get("ppt/presentation.xml").toString(), /<p:sldSz cx="914400" cy="1905000"/);
 });
+
+test("numbers stay in the ranges of PowerPoint", async () => {
+  const nines = "9".repeat(5000);
+  for (const label of [
+    `<ol start="${nines}"><li>a</li></ol>`, '<ol start="99999999"><li>a</li></ol>',
+    `<p style="margin:${nines}px;line-height:${nines}">a</p>`,
+    `<table border="${nines}" cellpadding="${nines}"><tr><td>a</td></tr></table>`,
+  ]) {
+    const { files } = await convert(file(diagram(box(label.replaceAll("<", "&lt;").replaceAll('"', "&quot;"), "html=1;"))));
+    const slide = files.get("ppt/slides/slide1.xml").toString();
+    assert.match(slide, /<a:t>a<\/a:t>/);
+    assert.doesNotMatch(slide, /NaN|Infinity|startAt="\d{6,}"/);
+    assert.ok([...slide.matchAll(/ c[xy]="(\d+)"/g)].every(([, size]) => Number(size) < 2 ** 31));
+  }
+});

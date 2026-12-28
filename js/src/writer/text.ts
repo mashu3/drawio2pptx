@@ -12,6 +12,10 @@ import { colorNode, el, fillNode, shadowNode, type XmlNode } from "./xml";
 
 /** PowerPoint cannot open files with larger ones. */
 const MAX_FONT_SIZE_PT = 4000;
+const MAX_SPACE_PT = 1584; // Between lines
+const MAX_LINE_SPACING = 132;
+const MAX_INDENT_PX = 5376;
+const MAX_LIST_START = 32767;
 const MAX_SPACING = 400000; // Hundredths of a point, the most that the file format allows
 const DEFAULT_FONT_SIZE = 12;
 const ALIGN = { left: "l", center: "ctr", right: "r", justify: "just" };
@@ -137,11 +141,12 @@ function getMargin(data: TextParagraph): number {
 /** The format of a paragraph. Lines of lists are indented and have a bullet or number. */
 function writeFormat(data: TextParagraph, margin: number, start: number, label: Label): XmlNode {
   const bullet = data.list_level ? data.bullet_style : null;
-  const spacing = (name: string, value: number) => el(name, {}, el("a:spcPts", { val: value }));
+  const spacing = (name: string, value: number) =>
+    el(name, {}, el("a:spcPts", { val: ptToHundredths(Math.min(value, MAX_SPACE_PT)) }));
   const number = bullet && lookup(NUMBERS, bullet);
   const [char, font] = lookup(BULLETS, bullet ?? "") ?? BULLETS.bullet;
   const bullets = number
-    ? [el("a:buFont", { typeface: "+mj-lt" }), el("a:buAutoNum", { type: number, startAt: start === 1 ? null : start })]
+    ? [el("a:buFont", { typeface: "+mj-lt" }), el("a:buAutoNum", { type: number, startAt: start === 1 ? null : Math.min(Math.max(start, 1), MAX_LIST_START) })]
     : [el("a:buFont", { typeface: font }), el("a:buChar", { char })];
   const [top, left, bottom, right] = label.insets;
   const isUpright = label.vertical || lookup(VERTICAL, label.direction) !== undefined;
@@ -149,14 +154,14 @@ function writeFormat(data: TextParagraph, margin: number, start: number, label: 
   return el(
     "a:pPr",
     {
-      algn: ALIGN[data.align], marL: pxToEmu(margin) || null, indent: bullet && -pxToEmu(getBulletIndent(data)),
+      algn: ALIGN[data.align], marL: pxToEmu(Math.min(Math.max(margin, 0), MAX_INDENT_PX)) || null, indent: bullet && -pxToEmu(getBulletIndent(data)),
       rtl: label.direction === "rtl" ? 1 : null,
     },
     data.line_height
-      ? spacing("a:lnSpc", ptToHundredths(data.line_height * PT_PER_PX))
-      : el("a:lnSpc", {}, el("a:spcPct", { val: Math.trunc(data.line_spacing * 100000) })),
-    spacing("a:spcBef", ptToHundredths(data.space_before_pt)),
-    spacing("a:spcAft", ptToHundredths(data.space_after_pt ?? 0)), ...(bullet ? bullets : []),
+      ? spacing("a:lnSpc", data.line_height * PT_PER_PX)
+      : el("a:lnSpc", {}, el("a:spcPct", { val: Math.trunc(Math.min(data.line_spacing, MAX_LINE_SPACING) * 100000) })),
+    spacing("a:spcBef", data.space_before_pt),
+    spacing("a:spcAft", data.space_after_pt ?? 0), ...(bullet ? bullets : []),
     data.rule ? el("a:tabLst", {}, el("a:tab", { pos: pxToEmu(width), algn: "l" })) : null,
   );
 }

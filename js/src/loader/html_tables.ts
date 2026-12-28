@@ -7,7 +7,7 @@
 import { lookup } from "../data/lookup";
 import { attribute } from "../dom";
 import { create, Label, TextParagraph, type Insets, type TextRun } from "../model/model";
-import { parseNumber } from "../numbers";
+import { parseCount, parseNumber } from "../numbers";
 import { parseColor } from "./color";
 import {
   ALIGNMENTS, BLOCK_TAGS, getBlockMargin, getLineSpacing, getMargin, ParagraphBuilder, parseCss, parseLength, type Css,
@@ -418,8 +418,7 @@ class Table implements Item {
 }
 
 function readSpan(element: Element, name: string): number {
-  const text = attribute(element, name).trim();
-  return /^\d+$/.test(text) ? Math.min(Math.max(Number(text), 1), MAX_SPAN) : 1;
+  return Math.min(Math.max(parseCount(attribute(element, name).trim()) ?? 1, 1), MAX_SPAN);
 }
 
 /** Where the content of a cell is: 0 for the top and 1 for the bottom. */

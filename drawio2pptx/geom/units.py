@@ -9,7 +9,7 @@ from pptx.util import Emu, Pt
 # Conversion constants
 EMU_PER_PX = 9525  # Conversion from screen pixels to EMU (assuming 96 DPI)
 PT_PER_PX = 0.75   # For 96 DPI: 1px = 0.75pt
-_MAX_EMU = 2 ** 31 - 1  # PowerPoint cannot open files with larger lengths
+MAX_EMU = 2 ** 31 - 1  # PowerPoint cannot open files with larger lengths
 
 # Font size scale factor
 # Scale for converting draw.io font size (points) to PowerPoint font size
@@ -28,7 +28,7 @@ def px_to_emu(px: float) -> Emu:
     Returns:
         EMU object
     """
-    return Emu(int(max(-_MAX_EMU, min(_MAX_EMU, px * EMU_PER_PX))))
+    return Emu(int(max(-MAX_EMU, min(MAX_EMU, px * EMU_PER_PX))))
 
 
 def px_to_pt(px: float) -> Pt:

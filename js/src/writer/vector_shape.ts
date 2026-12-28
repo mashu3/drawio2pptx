@@ -97,7 +97,7 @@ export function writeVectorPart(part: VectorPart, style: Style, w: number, h: nu
     geometryNode(part.commands.map(commandNode), w, h, true),
     partFillNode(part, style, [w, h]),
     el(
-      "a:ln", { w: Math.min(pxToEmu(part.stroke_width), MAX_LINE_WIDTH), cap },
+      "a:ln", { w: Math.min(pxToEmu(Math.max(part.stroke_width, 0)), MAX_LINE_WIDTH), cap },
       fillNode(resolveColor(part.stroke, style), part.stroke_alpha * style.stroke_opacity),
       ...nodes,
     ),

@@ -116,7 +116,7 @@ def add_vector_part(shapes, part: VectorPart, style: Style, x: float, y: float, 
         look = replace(style, fill=color, fill_pattern=part.pattern, gradient_color=None)
         add_shape_fill(properties, look, part.fill_alpha)
 
-    line = ET.SubElement(properties, a("ln"), w=str(min(px_to_emu(part.stroke_width), MAX_LINE_WIDTH)))
+    line = ET.SubElement(properties, a("ln"), w=str(min(px_to_emu(max(part.stroke_width, 0.0)), MAX_LINE_WIDTH)))
     add_fill(line, _resolve_color(part.stroke, style), part.stroke_alpha * style.stroke_opacity)
     add_line_details(line, style, part.stroke_width, "dash" if part.dashed else None)
     return shp

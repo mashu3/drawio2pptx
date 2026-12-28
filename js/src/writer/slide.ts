@@ -1,4 +1,5 @@
 /** Collects the shapes of a slide, and what they refer to. */
+import { MAX_EMU } from "../geom/units";
 import { modulo, round } from "../numbers";
 import type { ImageFile } from "../media/image_utils";
 import type { Shadow } from "../model/model";
@@ -48,7 +49,7 @@ function styleNode(line: number, fill: number, effect: number, fontColor: string
   );
 }
 
-/** The area that shapes take up. */
+/** The area that shapes take up. PowerPoint cannot open files with larger ones. */
 function frameOf(nodes: XmlNode[]): Frame {
   const boxes = nodes.map((node) => {
     const [offset, size] = descendants(node).find(({ name }) => name === "a:xfrm")!.children as XmlNode[];
@@ -57,7 +58,8 @@ function frameOf(nodes: XmlNode[]): Frame {
   const x = Math.min(...boxes.map((box) => box[0]));
   const y = Math.min(...boxes.map((box) => box[1]));
   return {
-    x, y, w: Math.max(...boxes.map((box) => box[0] + box[2])) - x, h: Math.max(...boxes.map((box) => box[1] + box[3])) - y,
+    x, y, w: Math.min(Math.max(...boxes.map((box) => box[0] + box[2])) - x, MAX_EMU),
+    h: Math.min(Math.max(...boxes.map((box) => box[1] + box[3])) - y, MAX_EMU),
   };
 }
 

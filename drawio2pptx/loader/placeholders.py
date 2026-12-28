@@ -11,7 +11,7 @@ from .geometry import parse_geometry
 
 _OBJECT_TAGS = ("UserObject", "object")
 _PLACEHOLDER = re.compile("%(date{[^{}\n\r\u2028\u2029]*}|[^%{}\"'=;]+)%")
-_PAGE_COUNTER = re.compile(r"(pagecount|pagenumber)\s*([+-])\s*(\d+)")
+_PAGE_COUNTER = re.compile(r"(pagecount|pagenumber)\s*([+-])\s*([0-9]{1,9})")
 _DATE_PART = re.compile(r"d{1,4}|m{1,4}|yy(?:yy)?|HH?|hh?|MM?|ss?|TT?|tt?|\"[^\"]*\"|'[^']*'")
 
 

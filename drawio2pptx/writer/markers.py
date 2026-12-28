@@ -3,7 +3,7 @@ Adds arrowheads that PowerPoint does not have for lines. They are drawn as shape
 """
 from ..geom.arrowheads import Marker, Point, place_marker
 from ..model.intermediate import SHAPE_STROKE, Arrow, Style, VectorPart
-from .shape_ids import add_group
+from .shape_ids import add_group, fit_group
 from .vector_shape import add_vector_part
 from .xml import set_shadow
 
@@ -36,4 +36,4 @@ def add_marker(
         shape.name = f"{name}:{index}" if len(paths) > 1 else name
         set_shadow(shape, None)
     if len(paths) > 1:
-        group._element.recalculate_extents()
+        fit_group(group._element)

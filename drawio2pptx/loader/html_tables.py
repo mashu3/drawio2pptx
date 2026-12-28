@@ -12,6 +12,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple, Union
 from lxml import html as lxml_html
 
 from ..model.intermediate import Label, TextParagraph, TextRun
+from ..numbers import parse_count, parse_number
 from .color import ColorParser
 from .html_text import (
     ALIGNMENTS, BLOCK_TAGS, ParagraphBuilder, get_block_margin, get_line_spacing, get_margin, parse_css, parse_length,
@@ -59,10 +60,10 @@ def _read_length(elem, css: Dict[str, str], name: str, font_size: float) -> Opti
     for text in (css.get(name), elem.get(name)):
         text = (text or "").strip()
         if text.endswith("%"):
-            try:
-                return _Length(max(float(text[:-1]), 0.0) / 100, True)
-            except ValueError:
+            share = parse_number(text[:-1])
+            if share is None:
                 continue
+            return _Length(max(share, 0.0) / 100, True)
         length = parse_length(text, font_size)
         if length is not None:
             return _Length(max(length, 0.0))
@@ -400,8 +401,8 @@ def _find_strays(elem) -> List:
 
 
 def _read_span(elem, name: str) -> int:
-    text = (elem.get(name) or "").strip()
-    return min(max(int(text), 1), _MAX_SPAN) if text.isdecimal() else 1
+    count = parse_count((elem.get(name) or "").strip())
+    return 1 if count is None else min(max(count, 1), _MAX_SPAN)
 
 
 def _get_share(elem, css: Dict[str, str], default: float) -> float:

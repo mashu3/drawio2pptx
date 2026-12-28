@@ -7,6 +7,11 @@ export function parseNumber(text: string | null | undefined): number | null {
   return Number.isFinite(Number(trimmed)) ? Number(trimmed) : null;
 }
 
+/** Parse a whole number without a sign. Returns null if the text is something else, or has more than 9 digits. */
+export function parseCount(text: string | null | undefined): number | null {
+  return /^[0-9]{1,9}$/.test(text ?? "") ? Number(text) : null;
+}
+
 /** Round to a whole number. A half goes to the even neighbor. */
 export function round(value: number): number {
   const low = Math.floor(value);

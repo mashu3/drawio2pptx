@@ -4,7 +4,7 @@ import { parseGeometry } from "./geometry";
 
 const OBJECT_TAGS = ["UserObject", "object"];
 const PLACEHOLDER = /%(date\{[^{}\n\r\u2028\u2029]*\}|[^%{}"'=;]+)%/g;
-const PAGE_COUNTER = /^(pagecount|pagenumber)\s*([+-])\s*(\d+)$/;
+const PAGE_COUNTER = /^(pagecount|pagenumber)\s*([+-])\s*([0-9]{1,9})$/;
 const DATE_PART = /d{1,4}|m{1,4}|yy(?:yy)?|HH?|hh?|MM?|ss?|TT?|tt?|"[^"]*"|'[^']*'/g;
 
 /** Format a date like draw.io, for example yyyy-mm-dd or dddd, mmmm d, yyyy. */
