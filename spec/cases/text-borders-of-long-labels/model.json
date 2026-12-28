@@ -1,0 +1,182 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Page-1",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "l0",
+          "x": 140.0,
+          "y": 40.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "A label that is longer than its shape", "font_family": "Helvetica"}]}],
+            "x": -44.81784,
+            "y": 22.8,
+            "w": 189.63568,
+            "h": 14.4,
+            "inside": false,
+            "word_wrap": false,
+            "border": "FF0000"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "l1",
+          "x": 540.0,
+          "y": 40.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "A label that is longer than its shape", "font_family": "Helvetica"}]}],
+            "y": 8.4,
+            "w": 100.0,
+            "h": 43.2,
+            "inside": false,
+            "border": "FF0000"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "l2",
+          "x": 140.0,
+          "y": 150.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "A label that is longer than its shape", "font_family": "Helvetica"}],
+                "align": "left"
+              }
+            ],
+            "x": 2.0,
+            "y": 22.8,
+            "w": 189.63568,
+            "h": 14.4,
+            "inside": false,
+            "word_wrap": false,
+            "border": "FF0000"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "l3",
+          "x": 540.0,
+          "y": 150.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "A label that is longer than its shape", "font_family": "Helvetica"}],
+                "align": "right"
+              }
+            ],
+            "x": -91.63568,
+            "y": 22.8,
+            "w": 189.63568,
+            "h": 14.4,
+            "inside": false,
+            "word_wrap": false,
+            "border": "FF0000"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "l4",
+          "x": 140.0,
+          "y": 260.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "A label that is longer than its shape", "font_family": "Helvetica"}]}],
+            "x": -44.81784,
+            "y": 7.0,
+            "w": 189.63568,
+            "h": 14.4,
+            "inside": false,
+            "vertical_align": "top",
+            "word_wrap": false,
+            "fill": "FFFF00",
+            "border": "FF0000"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "l5",
+          "x": 540.0,
+          "y": 260.0,
+          "w": 100.0,
+          "h": 60.0,
+          "texts": [
+            {
+              "paragraphs": [{"runs": [{"text": "A label that is longer than its shape", "font_family": "Helvetica"}]}],
+              "x": 42.3,
+              "y": -63.884,
+              "w": 15.4,
+              "h": 187.768,
+              "inside": false,
+              "insets": [0.5, 0.5, 0.5, 0.5],
+              "vertical_align": "top",
+              "word_wrap": false,
+              "vertical": true,
+              "border": "FF0000"
+            }
+          ],
+          "style": {"fill": "FFFFFF", "stroke": "000000"}
+        },
+        {
+          "type": "shape",
+          "id": "l6",
+          "x": 140.0,
+          "y": 370.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "A label that is longer than its shape", "font_family": "Helvetica"}]}],
+            "x": -48.81784,
+            "y": 18.8,
+            "w": 197.63568,
+            "h": 22.4,
+            "inside": false,
+            "insets": [4.0, 4.0, 4.0, 4.0],
+            "word_wrap": false,
+            "fill": "FFFF00"
+          }
+        },
+        {
+          "type": "shape",
+          "id": "l7",
+          "x": 540.0,
+          "y": 370.0,
+          "w": 100.0,
+          "h": 60.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "A label that is longer than its shape", "font_family": "Helvetica", "font_size": 20.0}]
+              }
+            ],
+            "y": -30.0,
+            "w": 100.0,
+            "h": 120.0,
+            "inside": false,
+            "border": "FF0000"
+          }
+        }
+      ]
+    }
+  ]
+}

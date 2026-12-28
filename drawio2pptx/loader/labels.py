@@ -122,13 +122,15 @@ def estimate_size(paragraphs: List[TextParagraph]) -> Tuple[float, float]:
     return width * (1.01 if fonts <= _MEASURED_FONTS else 1.2) + 1.0, height
 
 
-def _narrow(label: Label, align: str) -> None:
+def _narrow(label: Label, align: str, can_grow: bool = False) -> None:
     """
-    Make the box as wide as its text. Within it, single paragraphs can be aligned in another way
-    than the whole text, which stays at its place.
+    Make the box as wide as its text, but only wider than it was if it can grow. Within it, single
+    paragraphs can be aligned in another way than the whole text, which stays at its place.
     """
     top, left, bottom, right = label.insets
-    free = max(label.w - left - right - estimate_size(label.paragraphs)[0] * label.scale, 0.0)
+    free = label.w - left - right - estimate_size(label.paragraphs)[0] * label.scale
+    if not can_grow:
+        free = max(free, 0.0)
     share = {"left": 0.0, "right": 1.0}.get(align, 0.5)
     label.insets = (top, left + free * share, bottom, right + free * (1 - share))
 
@@ -137,8 +139,10 @@ def _detach(label: Label, align: str) -> None:
     """Give a label a box of its own that is as large as its text, so that a line can be drawn around it."""
     top, left, bottom, right = label.insets
     space = max(label.w - left - right, 1.0) / label.scale if label.word_wrap else math.inf
-    height = min(measure_text(label.paragraphs, space)[1] * label.scale, max(label.h, 1.0))
-    _narrow(label, align)
+    height = measure_text(label.paragraphs, space)[1] * label.scale
+    if label.shrink:
+        height = min(height, max(label.h, 1.0))
+    _narrow(label, align, can_grow=not label.word_wrap and not label.shrink)
     left, right = label.insets[1], label.insets[3]
     share = {"top": 0.0, "bottom": 1.0}.get(label.vertical_align, 0.5)
     label.x, label.y = label.x + left, label.y + top + (label.h - top - bottom - height) * share

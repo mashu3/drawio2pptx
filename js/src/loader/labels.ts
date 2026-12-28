@@ -114,12 +114,13 @@ export function estimateSize(paragraphs: TextParagraph[]): [width: number, heigh
 }
 
 /**
- * Make the box as wide as its text. Within it, single paragraphs can be aligned in another way
- * than the whole text, which stays at its place.
+ * Make the box as wide as its text, but only wider than it was if it can grow. Within it, single
+ * paragraphs can be aligned in another way than the whole text, which stays at its place.
  */
-function narrow(label: Label, align: string): void {
+function narrow(label: Label, align: string, canGrow = false): void {
   const [top, left, bottom, right] = label.insets;
-  const free = Math.max(label.w - left - right - estimateSize(label.paragraphs)[0] * label.scale, 0);
+  let free = label.w - left - right - estimateSize(label.paragraphs)[0] * label.scale;
+  if (!canGrow) free = Math.max(free, 0);
   const share = align === "left" ? 0 : align === "right" ? 1 : 0.5;
   label.insets = [top, left + free * share, bottom, right + free * (1 - share)];
 }
@@ -128,8 +129,9 @@ function narrow(label: Label, align: string): void {
 function detach(label: Label, align: string): void {
   const { paragraphs, scale, insets } = label;
   const space = label.word_wrap ? Math.max(label.w - insets[1] - insets[3], 1) / scale : Infinity;
-  const height = Math.min(measureText(paragraphs, space)[1] * scale, Math.max(label.h, 1));
-  narrow(label, align);
+  let height = measureText(paragraphs, space)[1] * scale;
+  if (label.shrink) height = Math.min(height, Math.max(label.h, 1));
+  narrow(label, align, !label.word_wrap && !label.shrink);
   const [top, left, bottom, right] = label.insets;
   const share = label.vertical_align === "top" ? 0 : label.vertical_align === "bottom" ? 1 : 0.5;
   label.x += left;
