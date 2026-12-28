@@ -265,3 +265,8 @@ test("warnings have no control characters", async () => {
   const { warnings } = await convert(file(diagram(box("&lt;img src=&quot;&amp;#27;[31mred&quot;&gt;", "html=1;"))));
   assert.deepEqual(warnings, ["Image could not be loaded and was left out:  [31mred"]);
 });
+
+test("layers in each other do not take forever", { timeout: 30000 }, async () => {
+  const { files } = await convert(file(diagram(box("a"))).replace('<mxCell id="0"/>', '<mxCell id="0" parent="1"/>'));
+  assert.ok(files.get("ppt/slides/slide1.xml").toString().includes("<a:t>a</a:t>"));
+});

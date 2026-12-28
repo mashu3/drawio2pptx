@@ -21,7 +21,13 @@ export function groupElements(items: Item[], cells: Element[]): ModelElement[] {
   const contents = new Map<string | null, Item[]>();
   for (const item of items) {
     let container = item[1][0].type === "table" ? null : item[0].getAttribute("parent");
+    const seen = new Set<string>();
     while (container !== null && !shapes.has(container)) {
+      if (seen.has(container)) { // Layers in each other
+        container = null;
+        break;
+      }
+      seen.add(container);
       container = tables.has(container) ? null : parents.get(container) ?? null;
     }
     if (!contents.has(container)) contents.set(container, []);

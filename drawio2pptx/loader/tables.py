@@ -476,8 +476,9 @@ def convert_tables(items: List[Item], cells: List[ET._Element], outlines: Dict[s
     def get_containers(name: Optional[str]) -> List[Optional[str]]:
         """The shapes that a cell is in, from the inside."""
         result = []
-        name = parents.get(name)
-        while name is not None:
+        name, seen = parents.get(name), set()
+        while name is not None and name not in seen:
+            seen.add(name)
             if name in shapes:
                 result.append(name)
             name = parents.get(name)

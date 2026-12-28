@@ -482,7 +482,9 @@ export function convertTables(items: Item[], cells: Element[], outlines: Map<str
   /** The shapes that a cell is in, from the inside. */
   const containersOf = (id: string | null) => {
     const result: string[] = [];
-    for (let name = parents.get(id) ?? null; name !== null; name = parents.get(name) ?? null) {
+    const seen = new Set<string>();
+    for (let name = parents.get(id) ?? null; name !== null && !seen.has(name); name = parents.get(name) ?? null) {
+      seen.add(name);
       if (shapes.has(name)) result.push(name);
     }
     return result;

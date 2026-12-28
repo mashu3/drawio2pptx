@@ -25,7 +25,12 @@ def group_elements(items: List[Tuple[ET._Element, List[Element]]], cells: List[E
     contents: DefaultDict[Optional[str], List[Tuple[ET._Element, List[Element]]]] = defaultdict(list)
     for item in items:
         container = None if isinstance(item[1][0], TableElement) else item[0].get("parent")
+        seen = set()
         while container is not None and container not in shapes:
+            if container in seen:  # Layers in each other
+                container = None
+                break
+            seen.add(container)
             container = None if container in tables else parents.get(container)
         contents[container].append(item)
 
