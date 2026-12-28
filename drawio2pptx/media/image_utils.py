@@ -23,6 +23,7 @@ from lxml import etree as ET
 from ..config import ConversionConfig, default_config
 
 _MIN_SHORT_EDGE_PX = 100
+_MAX_LONG_EDGE_PX = 8192  # Of drawn SVG images. More would need gigabytes of memory
 _DEFAULT_SVG_SIZE = (300.0, 150.0)  # As in browsers
 _PX_PER_UNIT = {"": 1.0, "px": 1.0, "pt": 96 / 72, "pc": 16.0, "in": 96.0, "cm": 96 / 2.54, "mm": 96 / 25.4}
 # Of the setting in photos that tells how the camera was held
@@ -123,7 +124,8 @@ def svg_to_png(
         svg: SVG file contents
         width: Width (px at 96 DPI) of the area the image has to fit in; the aspect ratio of its size is kept
         height: Height of this area
-        dpi: Resolution. It is raised for small areas, so that their short edge has at least 100 pixels
+        dpi: Resolution. It is raised for small areas, so that their short edge has at least 100 pixels,
+            and lowered for large ones, whose long edge has at most 8192 pixels
         fills_area: Give the image the size of the area instead, as browsers do. What it shows keeps its aspect
             ratio only if it has a viewBox, whose empty space becomes a part of the image
     """
@@ -143,6 +145,7 @@ def svg_to_png(
 
         area = area if width and height else size
         scale = max(dpi / 96.0, _MIN_SHORT_EDGE_PX / min(area))
+        scale = min(scale, _MAX_LONG_EDGE_PX / max(area))
         return resvg_py.svg_to_bytes(
             svg_string=ET.tostring(root, encoding="unicode", with_tail=False),
             width=max(round(area[0] * scale), 1),

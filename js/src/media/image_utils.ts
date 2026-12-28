@@ -6,6 +6,8 @@ import { decodeBase64 } from "../stencil/library";
 type Size = [width: number, height: number];
 
 const MIN_SHORT_EDGE_PX = 100;
+/** Of drawn SVG images. Browsers cannot draw much larger ones. */
+const MAX_LONG_EDGE_PX = 8192;
 /** As in browsers. */
 const DEFAULT_SVG_SIZE: Size = [300, 150];
 const PHOTO_QUALITY = 0.95;
@@ -72,7 +74,8 @@ function getSvgSizeInHtml(root: Element, width: number | null, height: number | 
  * With fillsArea, it gets the size of the area instead, as browsers do. What it shows keeps its aspect ratio only if
  * it has a viewBox, whose empty space becomes a part of the image.
  *
- * The resolution is raised for small areas, so that their short edge has at least 100 pixels.
+ * The resolution is raised for small areas, so that their short edge has at least 100 pixels, and lowered for
+ * large ones, whose long edge has at most 8192 pixels.
  * The browser loads nothing that the image refers to.
  */
 async function svgToPng(svg: Uint8Array, area: Size, dpi: number, fillsArea: boolean): Promise<Uint8Array | null> {
@@ -84,7 +87,8 @@ async function svgToPng(svg: Uint8Array, area: Size, dpi: number, fillsArea: boo
   if (!root.getAttribute("viewBox")) root.setAttribute("viewBox", `0 0 ${size[0]} ${size[1]}`);
   const [areaW, areaH] = isSized ? area : size;
   if (fillsArea) size = [areaW, areaH];
-  const scale = Math.max(dpi / 96, MIN_SHORT_EDGE_PX / Math.min(areaW, areaH));
+  const wanted = Math.max(dpi / 96, MIN_SHORT_EDGE_PX / Math.min(areaW, areaH));
+  const scale = Math.min(wanted, MAX_LONG_EDGE_PX / Math.max(areaW, areaH));
   let [width, height] = [Math.max(round(areaW * scale), 1), Math.max(round(areaH * scale), 1)];
   // Rounded like in resvg, which the Python version uses
   const [unitsW, unitsH] = size.map((length) => Math.ceil(length * 100 - 1e-6));

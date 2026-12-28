@@ -7,7 +7,8 @@ import pytest
 from PIL import Image
 
 from drawio2pptx.media.image_utils import (
-    extract_data_uri_image, get_data_uri_size, is_svg_image, load_image_bytes, prepare_image_for_pptx, svg_to_png,
+    extract_data_uri_image, get_data_uri_size, get_image_size, is_svg_image, load_image_bytes,
+    prepare_image_for_pptx, svg_to_png,
 )
 
 
@@ -153,6 +154,14 @@ def test_base64_images_without_the_base64_marker(data):
     encoded = base64.b64encode(data).decode()
     assert extract_data_uri_image(f"data:image/{mime},{encoded}") == data
     assert extract_data_uri_image(f"data:image/{mime},{quote(encoded, safe='')}") == data
+
+
+@pytest.mark.parametrize("size", [(100000, 100000), (100000, 1), (3, 100000)])
+def test_large_svg_images_do_not_fill_the_memory(size):
+    svg = b'<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40"/></svg>'
+    for fills_area in (True, False):
+        width, height = get_image_size(svg_to_png(svg, *size, fills_area=fills_area))
+        assert max(width, height) <= 8192
 
 
 def test_url_encoded_svg():
