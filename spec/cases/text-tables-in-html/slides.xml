@@ -2723,7 +2723,9 @@
           <a:noFill/>
           <a:ln w="9525">
             <a:solidFill>
-              <a:srgbClr val="0066CC"/>
+              <a:srgbClr val="0066CC">
+                <a:alpha val="60000"/>
+              </a:srgbClr>
             </a:solidFill>
           </a:ln>
         </p:spPr>
@@ -2773,7 +2775,9 @@
           <a:noFill/>
           <a:ln w="9525">
             <a:solidFill>
-              <a:srgbClr val="0066CC"/>
+              <a:srgbClr val="0066CC">
+                <a:alpha val="60000"/>
+              </a:srgbClr>
             </a:solidFill>
           </a:ln>
         </p:spPr>
@@ -2800,7 +2804,9 @@
           <a:noFill/>
           <a:ln w="9525">
             <a:solidFill>
-              <a:srgbClr val="808080"/>
+              <a:srgbClr val="808080">
+                <a:alpha val="60000"/>
+              </a:srgbClr>
             </a:solidFill>
           </a:ln>
         </p:spPr>
@@ -2827,7 +2833,9 @@
           <a:noFill/>
           <a:ln w="9525">
             <a:solidFill>
-              <a:srgbClr val="808080"/>
+              <a:srgbClr val="808080">
+                <a:alpha val="60000"/>
+              </a:srgbClr>
             </a:solidFill>
           </a:ln>
         </p:spPr>
@@ -2877,7 +2885,9 @@
           <a:noFill/>
           <a:ln w="9525">
             <a:solidFill>
-              <a:srgbClr val="808080"/>
+              <a:srgbClr val="808080">
+                <a:alpha val="60000"/>
+              </a:srgbClr>
             </a:solidFill>
           </a:ln>
         </p:spPr>

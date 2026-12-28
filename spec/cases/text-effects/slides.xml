@@ -1013,7 +1013,9 @@
         <a:noFill/>
         <a:ln w="9525">
           <a:solidFill>
-            <a:srgbClr val="00AA00"/>
+            <a:srgbClr val="00AA00">
+              <a:alpha val="60000"/>
+            </a:srgbClr>
           </a:solidFill>
         </a:ln>
       </p:spPr>
@@ -1040,7 +1042,9 @@
                 </a:srgbClr>
               </a:solidFill>
               <a:highlight>
-                <a:srgbClr val="FFFFFF"/>
+                <a:srgbClr val="FFFFFF">
+                  <a:alpha val="60000"/>
+                </a:srgbClr>
               </a:highlight>
               <a:latin typeface="Helvetica"/>
             </a:rPr>

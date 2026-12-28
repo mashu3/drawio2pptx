@@ -3484,7 +3484,9 @@
           <a:noFill/>
           <a:ln w="9525">
             <a:solidFill>
-              <a:srgbClr val="FF0000"/>
+              <a:srgbClr val="FF0000">
+                <a:alpha val="50000"/>
+              </a:srgbClr>
             </a:solidFill>
           </a:ln>
         </p:spPr>

@@ -66,7 +66,7 @@ The most important differences. The tables below have the details.
 | `strokeWidth` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity) |
 | `dashed`, `dashPattern`, `fixDash` | ✅ | ✅ | **Limit of PowerPoint**: where on the outline the first dash starts cannot be chosen, so dashes can be at other places than in draw.io | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [line-and-fill-styles](spec/cases/line-and-fill-styles), [connector-styles](spec/cases/connector-styles) |
 | `opacity`, `fillOpacity`, `strokeOpacity` | ✅ | ✅ |  | [fill-stroke-opacity](spec/cases/fill-stroke-opacity), [connector-styles](spec/cases/connector-styles), [connector-arrow-opacity](spec/cases/connector-arrow-opacity) |
-| `textOpacity` | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-format](spec/cases/text-format) |
+| `textOpacity` | ✅ | ✅ |  | [text-effects](spec/cases/text-effects), [text-opacity-of-backgrounds](spec/cases/text-opacity-of-backgrounds), [text-format](spec/cases/text-format) |
 | `gradientColor`, `gradientDirection` | 🔶 | 🔶 | **Limit of PowerPoint**: radial gradients are circles in shapes other than ellipses, also if the shape is not a square | [gradients](spec/cases/gradients) |
 | `shadow` | ✅ | ✅ | On cells and on the page. If a shape has several parts, only the first one has a shadow. The text of a shape whose fill is missing or transparent becomes a text box of its own, because PowerPoint would give it a shadow too | [shadow](spec/cases/shadow), [shadow-behind-texts](spec/cases/shadow-behind-texts), [connector-styles](spec/cases/connector-styles) |
 | `shadowColor`, `shadowOffsetX`, `shadowOffsetY`, `shadowBlur`, `shadowOpacity` | ✅ | ✅ |  | [shadow](spec/cases/shadow) |

@@ -43,7 +43,9 @@ function textBoxLook(
   // The dashes of browsers
   const pattern = !dash ? [] : dash === "dotted" ? [1, 1] : width < 3 ? [3, 2] : [2, 1];
   const line = border
-    ? lineNode(create(Style, { stroke: border, stroke_width: width, dash, dash_pattern: pattern }))
+    ? lineNode(create(Style, {
+      stroke: border, stroke_width: width, stroke_opacity: label.opacity, dash, dash_pattern: pattern,
+    }))
     : el("a:ln", {}, el("a:noFill"));
   return [fillNode(label.fill, label.opacity), line, writeLabel(label, slide, config, null)];
 }

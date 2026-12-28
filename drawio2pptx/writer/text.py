@@ -198,7 +198,7 @@ def _add_run(
     background = data.background or label.background
     if background:
         highlight = ET.Element(a("highlight"))
-        add_color(highlight, background)
+        add_color(highlight, background, label.opacity)
         font._element.find(a("latin")).addprevious(highlight)
     if data.link and is_web_link(data.link) and not data.image:
         run.hyperlink.address = data.link

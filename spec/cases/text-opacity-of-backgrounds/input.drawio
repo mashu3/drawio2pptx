@@ -1,0 +1,46 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100" math="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c0" value="Background" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;textOpacity=50;labelBackgroundColor=#ffff00;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1" value="Border" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;textOpacity=50;labelBorderColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="Both" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;textOpacity=50;labelBackgroundColor=#ffff00;labelBorderColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="Below" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;textOpacity=50;labelBackgroundColor=#ffff00;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value='&lt;span style="background-color:#00ff00"&gt;Marked&lt;/span&gt; text' style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;textOpacity=50;" vertex="1" parent="1">
+          <mxGeometry x="40" y="150" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="Turned" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;textOpacity=50;labelBackgroundColor=#ffff00;rotation=30;" vertex="1" parent="1">
+          <mxGeometry x="200" y="150" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" value="`x^2`" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;textOpacity=50;labelBackgroundColor=#ffff00;" vertex="1" parent="1">
+          <mxGeometry x="360" y="150" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c7" value="Shape opacity" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;opacity=50;labelBackgroundColor=#ffff00;" vertex="1" parent="1">
+          <mxGeometry x="520" y="150" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c8" value='&lt;table border="1" style="border-collapse:collapse;"&gt;&lt;tr&gt;&lt;td style="background-color:#ff0000"&gt;a&lt;/td&gt;&lt;td&gt;b&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;' style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;textOpacity=50;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c9" value="&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='20' height='20' fill='red'/%3E%3C/svg%3E&quot;&gt; image" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;textOpacity=50;" vertex="1" parent="1">
+          <mxGeometry x="200" y="260" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c10" value="Invisible" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;textOpacity=0;labelBackgroundColor=#ffff00;" vertex="1" parent="1">
+          <mxGeometry x="360" y="260" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c11" value='&lt;div style="border:2px solid #ff0000"&gt;Div&lt;/div&gt;' style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;textOpacity=50;" vertex="1" parent="1">
+          <mxGeometry x="520" y="260" width="120" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

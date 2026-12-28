@@ -118,7 +118,9 @@ class FormulaWriter {
     let format = (children as XmlNode[])
       .map((node) => (this.color && node.name === "a:solidFill" ? recolor(node) : node));
     if (this.background) {
-      const highlight = el("a:highlight", {}, el("a:srgbClr", { val: this.background }));
+      // As transparent as the characters
+      const [color] = format.find(({ name }) => name === "a:solidFill")!.children as XmlNode[];
+      const highlight = el("a:highlight", {}, el("a:srgbClr", { val: this.background }, ...color!.children));
       format = format.filter(({ name }) => name !== "a:highlight")
         .flatMap((node) => (node.name === "a:latin" ? [highlight, node] : [node]));
     }

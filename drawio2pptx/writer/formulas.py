@@ -144,7 +144,9 @@ class _FormulaWriter:
             if highlight is not None:
                 result.remove(highlight)
             highlight = ET.Element(a("highlight"))
-            ET.SubElement(highlight, a("srgbClr"), val=self.background)
+            color = ET.SubElement(highlight, a("srgbClr"), val=self.background)
+            # As transparent as the characters
+            color.extend(copy.deepcopy(result.findall(f"{a('solidFill')}/{a('srgbClr')}/{a('alpha')}")))
             result.find(a("latin")).addprevious(highlight)
         return result
 

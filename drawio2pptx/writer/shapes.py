@@ -34,7 +34,7 @@ def _border_style(label: Label) -> Style:
     # The dashes of browsers
     dashes = [1.0, 1.0] if label.border_dash == "dotted" else [3.0, 2.0] if label.border_width < 3 else [2.0, 1.0]
     return Style(
-        stroke=label.border, stroke_width=label.border_width, dash=label.border_dash,
+        stroke=label.border, stroke_width=label.border_width, stroke_opacity=label.opacity, dash=label.border_dash,
         dash_pattern=dashes if label.border_dash else [],
     )
 

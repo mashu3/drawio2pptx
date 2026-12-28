@@ -183,7 +183,7 @@ function writeRun(data: TextRun, label: Label, slide: Slide, config: ConversionC
     },
     fillNode(data.font_color || "000000", label.opacity),
     label.shadow ? shadowNode(label.shadow) : null,
-    background ? el("a:highlight", {}, colorNode(background)) : null,
+    background ? el("a:highlight", {}, colorNode(background, label.opacity)) : null,
     el("a:latin", { typeface }),
     eastAsian ? el("a:ea", { typeface: eastAsian }) : null,
     data.link && isWebLink(data.link) && !data.image
