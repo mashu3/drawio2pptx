@@ -381,6 +381,43 @@
         },
         {
           "type": "shape",
+          "id": "big10",
+          "x": 1487729270.5,
+          "y": 600000315.0,
+          "w": 120.0,
+          "h": 40.0,
+          "style": {"fill": "FFFFFF", "stroke": "000000"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": " ",
+                    "font_family": "Arial",
+                    "font_size": 12.0,
+                    "letter_spacing": 36.664,
+                    "image": {
+                      "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSIyMCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjMzM2NmNjIi8+PC9zdmc+",
+                      "x": 40.0,
+                      "y": 8.8,
+                      "w": 40.0,
+                      "h": 20.0,
+                      "stretch": true,
+                      "rise": 20.0
+                    }
+                  }
+                ],
+                "line_height": 22.4
+              }
+            ],
+            "w": 120.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
           "id": "characters",
           "x": 1487729270.5,
           "y": 600000195.0,

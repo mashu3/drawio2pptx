@@ -198,8 +198,10 @@ export class ParagraphBuilder {
   private addImage(element: Element, css: Css, style: TextRun, fontSize: number): void {
     const source = attribute(element, "src").trim();
     if (!source) return;
+    // Browsers ignore negative sizes
     const [width, height] = ["width", "height"].map((name) =>
-      parseLength(css[name], fontSize) || parseLength(attribute(element, name), fontSize) || null);
+      [css[name], attribute(element, name)].map((text) => parseLength(text, fontSize)).find((size) => size && size > 0)
+        ?? null);
     if (css.display === "block") this.endLine();
     const align = (css["vertical-align"] || attribute(element, "align")).toLowerCase();
     const image = readImage(normalizeImagePath(source), width, height, align, fontSize);

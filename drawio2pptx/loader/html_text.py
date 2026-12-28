@@ -260,9 +260,10 @@ class ParagraphBuilder:
         display = css.get("display")
         if not source:
             return
+        # Browsers ignore negative sizes
         width, height = (
-            parse_length(css.get(name), font_size) or parse_length(elem.get(name), font_size) or None
-            for name in ("width", "height")
+            next((size for size in (parse_length(text, font_size) for text in texts) if size and size > 0), None)
+            for texts in ((css.get(name), elem.get(name)) for name in ("width", "height"))
         )
         if display == "block":
             self.end_line()
