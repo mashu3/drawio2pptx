@@ -2,6 +2,7 @@
 import { DEFAULT_ARROW_SIZE } from "../data/lines";
 import { lookup } from "../data/lookup";
 import { styleNumber, type StyleValues } from "../data/shapes";
+import { findMarker, mapPoints, placeMarker } from "../geom/arrowheads";
 import { cutStart, distance, flattenPath, type Point } from "../geom/polyline";
 import {
   Arrow, ConnectorElement, create, SHAPE_FILL, SHAPE_STROKE, ShapeElement, Style, VectorPart, type Command,
@@ -22,6 +23,12 @@ const TIPS: Record<string, number> = {
   classic: 1.118, classicthin: 1.118, block: 1.118, blockthin: 1.118, doubleblock: 1.118, async: 1.118,
   open: 1.118, openthin: 1.118, diamond: 0.7071, diamondthin: 0.9862,
 };
+/**
+ * Arrowheads that a tapered line is one shape with, unless they are hollow or have a color of their own. Some grow
+ * with the width of the line, which are this many times longer than half as wide.
+ */
+const MERGED = ["classic", "classicthin", "block", "blockthin", "diamond", "diamondthin", "doubleblock", "box"];
+const LENGTHS: Record<string, number> = { classic: 2, block: 2, classicthin: 3, blockthin: 3 };
 /** Of a dashed wedge. */
 const MOST_STEPS = 1000;
 
@@ -122,7 +129,6 @@ function drawWedge(start: Point, end: Point, halfWidth: number, steps: number): 
 function drawOutline(connector: ConnectorElement, shape: string, values: StyleValues): Command[] {
   const line = Math.max(connector.style.stroke_width, 0);
   const number = (key: string, fallback: number) => styleNumber(values, key, fallback);
-  const flatten = (radius: number) => flattenPath(connector.points, connector.curved, connector.bezier, radius);
   const heads = (measure: (size: number, arrow: Arrow, name: string) => Head): [Head | null, Head | null] => [
     connector.start_arrow && measure(connector.start_arrow.size ?? 6, connector.start_arrow, "startWidth"),
     connector.end_arrow && measure(connector.end_arrow.size ?? 6, connector.end_arrow, "endWidth"),
@@ -141,25 +147,62 @@ function drawOutline(connector: ConnectorElement, shape: string, values: StyleVa
   if (shape === "arrow") {
     return drawBand(ends, () => ARROW_WIDTH / 2, [null, { length: ARROW_HEAD, halfWidth: ARROW_HEAD / 2, notch: 0 }]);
   }
-  if (shape === "taperedarrow") {
-    const widths: Record<string, number> = {
-      startWidth: Math.max(number("startWidth", 12), 0), endWidth: Math.max(number("endWidth", 2), 0),
-    };
-    const { startWidth: start, endWidth: end } = widths;
-    const halfWidth = (part: number) => (start + (end - start) * part) / 2;
-    return drawBand(flatten(connector.corner_radius), halfWidth, heads((size, arrow, name) => {
-      // Of the other arrowheads only the size is kept
-      const type = arrow.type.toLowerCase();
-      const ratio = type.endsWith("thin") ? 3 : 2;
-      const length = size + (widths[name] * ratio) / 2 + line;
-      return { length, halfWidth: length / ratio, notch: type.startsWith("classic") ? length / 4 : 0 };
-    }));
-  }
   const half = (number("width", shape === "link" ? 4 : 10) + Math.max(line - 1, 0)) / 2;
-  const points = flatten(connector.corner_radius ? half : 0);
+  const { curved, bezier, corner_radius } = connector;
+  const points = flattenPath(connector.points, curved, bezier, corner_radius ? half : 0);
   if (shape === "link") return offset(points, () => half).flatMap((side) => toCommands(side, false));
   return drawBand(points, () => half, heads((size, _, name) =>
     ({ length: 3 * size, halfWidth: half + number(name, 20) / 2, notch: 0 })));
+}
+
+/** A line that gets thinner, and those of its arrowheads that are shapes of their own. */
+function drawTapered(connector: ConnectorElement, values: StyleValues): VectorPart[] {
+  const { curved, bezier, corner_radius, style } = connector;
+  const { stroke_width } = style;
+  const line = Math.max(stroke_width, 0);
+  const widths = [["startWidth", 12], ["endWidth", 2]] as const;
+  const [start, end] = widths.map(([key, fallback]) => Math.max(styleNumber(values, key, fallback), 0));
+  let points = [...connector.points];
+  const heads: [Head | null, Head | null] = [null, null];
+  const merged: Command[] = [];
+  const parts: VectorPart[] = [];
+  for (const [index, arrow] of [connector.start_arrow, connector.end_arrow].entries()) {
+    const length = distance(points[0], points[1]);
+    if (arrow && length > 0) {
+      const name = index ? "end" : "start";
+      const width = index ? end : start;
+      const size = arrow.size ?? DEFAULT_ARROW_SIZE;
+      const [kind, ownColor] = [arrow.type.toLowerCase(), values[`${name}FillColor`]];
+      const isMerged = MERGED.includes(kind) && values[`${name}Fill`] !== "0" && !ownColor;
+      const ratio = lookup(LENGTHS, kind);
+      if (isMerged && ratio) {
+        const head = size + (width * ratio) / 2 + line;
+        heads[index] = { length: head, halfWidth: head / ratio, notch: kind.startsWith("classic") ? head / 4 : 0 };
+        points = cutStart(points, TIPS[kind] * line);
+      } else {
+        const marker = findMarker(create(Arrow, { ...arrow, size: size + width }), line, !index);
+        const direction: Point = [(points[0][0] - points[1][0]) / length, (points[0][1] - points[1][1]) / length];
+        for (const [commands, color] of marker ? placeMarker(marker, points[0], direction) : []) {
+          if (isMerged) {
+            merged.push(...commands);
+            continue;
+          }
+          const fill = color === SHAPE_FILL && ownColor ? arrow.fill ?? SHAPE_STROKE : color;
+          parts.push(create(VectorPart, {
+            commands, fill, stroke: SHAPE_STROKE, stroke_width, pattern: fill ? arrow.pattern : null,
+          }));
+        }
+        points = cutStart(points, marker?.cut ?? 0);
+      }
+    }
+    points = [...points].reverse(); // The first point is now the end, and the start again after the second turn
+  }
+  const band = drawBand(
+    flattenPath(points, curved, bezier, corner_radius), (part) => (start + (end - start) * part) / 2, heads,
+  );
+  return [create(VectorPart, {
+    commands: [...band, ...merged], fill: SHAPE_FILL, stroke: SHAPE_STROKE, stroke_width, dashed: Boolean(style.dash),
+  }), ...parts];
 }
 
 /** Give two lines on top of each other the same arrowheads, of which the one in front has a thinner line. */
@@ -194,18 +237,23 @@ export function widen(connector: ConnectorElement, name: string, values: StyleVa
   const shape = name.toLowerCase();
   if (connector.points.every((point) => distance(connector.points[0], point) < 1)) return [];
   if (SHAPES.includes(shape)) {
-    const commands = drawOutline(connector, shape, values);
-    const points = commands.filter((command): command is ["M" | "L", number, number] => command.length > 1);
-    const [xs, ys] = [points.map((point) => point[1]), points.map((point) => point[2])];
-    const [x, y] = [Math.min(...xs), Math.min(...ys)];
-    const part = create(VectorPart, {
-      commands: commands.map((command) =>
-        command.length > 1 ? [command[0], command[1]! - x, command[2]! - y] as Command : command),
+    const parts = shape === "taperedarrow" ? drawTapered(connector, values) : [create(VectorPart, {
+      commands: drawOutline(connector, shape, values),
       fill: NOT_FILLED.includes(shape) ? null : SHAPE_FILL, stroke: SHAPE_STROKE,
       stroke_width: style.stroke_width, dashed: Boolean(style.dash),
-    });
+    })];
+    const [xs, ys]: [number[], number[]] = [[], []];
+    for (const { commands } of parts) {
+      mapPoints(commands, (point) => {
+        xs.push(point[0]);
+        ys.push(point[1]);
+        return point;
+      });
+    }
+    const [x, y] = [Math.min(...xs), Math.min(...ys)];
+    for (const part of parts) part.commands = mapPoints(part.commands, (point) => [point[0] - x, point[1] - y]);
     return [create(ShapeElement, {
-      id, link, x, y, w: Math.max(Math.max(...xs) - x, 1), h: Math.max(Math.max(...ys) - y, 1), parts: [part], style,
+      id, link, x, y, w: Math.max(Math.max(...xs) - x, 1), h: Math.max(Math.max(...ys) - y, 1), parts, style,
     })];
   }
   const { fill, stroke_width: width } = style;

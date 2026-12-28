@@ -32,7 +32,7 @@ type Part = [ofSize: number, ofWidth: number];
 
 /**
  * Arrowheads that PowerPoint has: their name there, and how long and wide they are in draw.io. All others are drawn
- * as shapes (see writer/markers.ts). Diamonds are among them, because the ones of PowerPoint lie half behind the end
+ * as shapes (see geom/arrowheads.ts). Diamonds are among them, because the ones of PowerPoint lie half behind the end
  * of the line.
  */
 const ARROWS: Record<string, [type: string, length: Part, width: Part]> = {

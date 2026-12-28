@@ -37,7 +37,7 @@ FILL_PATTERNS: Dict[str, str] = {
 
 
 # Arrowheads that PowerPoint has: their name there, and how long and wide they are in draw.io, each as a part of
-# the size in the style and a part of the line width. All others are drawn as shapes (see writer/markers.py).
+# the size in the style and a part of the line width. All others are drawn as shapes (see geom/arrowheads.py).
 # Diamonds are among them, because the ones of PowerPoint lie half behind the end of the line
 _ARROWS: Dict[str, Tuple[str, Tuple[float, float], Tuple[float, float]]] = {
     "classic": ("stealth", (1.0, 3.24), (1.0, 3.24)),

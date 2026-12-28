@@ -8,12 +8,13 @@ from lxml import etree as ET
 from pptx.enum.shapes import MSO_CONNECTOR
 
 from ..data.lines import find_native_arrow
+from ..geom.arrowheads import find_marker
 from ..geom.polyline import cut_start, distance_to_segment, path_segments
 from ..geom.units import px_to_emu
 from ..model.intermediate import Arrow, ConnectorElement, Style
 from .connector_shape import set_elbow_geometry
 from .line_jumps import jump_paths
-from .markers import add_marker, find_marker
+from .markers import add_marker
 from .shape_ids import add_freeform
 from .sketch import sketch_line
 from .xml import a, add_fill, set_line, set_shadow

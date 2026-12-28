@@ -1,0 +1,40 @@
+<mxfile>
+  <diagram id="p1" name="Page-1">
+    <mxGraphModel pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t0" value="" style="html=1;shape=taperedArrow;fillColor=#dae8fc;strokeColor=#6c8ebf;startWidth=4;endWidth=10;endArrow=block;endFillColor=#FFCC00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="40" as="sourcePoint"/><mxPoint x="240" y="60" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="t1" value="" style="html=1;shape=taperedArrow;fillColor=#dae8fc;strokeColor=#6c8ebf;startWidth=4;endWidth=10;endArrow=block;startArrow=oval;startFillColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="90" as="sourcePoint"/><mxPoint x="240" y="110" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="t2" value="" style="html=1;shape=taperedArrow;fillColor=#dae8fc;strokeColor=#6c8ebf;startWidth=4;endWidth=10;endArrow=classicThin;startArrow=diamond;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="140" as="sourcePoint"/><mxPoint x="240" y="160" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="t3" value="" style="html=1;shape=taperedArrow;fillColor=#dae8fc;strokeColor=#6c8ebf;startWidth=4;endWidth=10;endArrow=block;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="190" as="sourcePoint"/><mxPoint x="240" y="210" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="t4" value="" style="html=1;shape=taperedArrow;fillColor=#dae8fc;strokeColor=#6c8ebf;startWidth=4;endWidth=10;endArrow=open;startArrow=box;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="240" as="sourcePoint"/><mxPoint x="240" y="260" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="t5" value="" style="html=1;shape=taperedArrow;fillColor=#dae8fc;strokeColor=#6c8ebf;startWidth=4;endWidth=10;endArrow=doubleBlock;strokeWidth=3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="300" y="40" as="sourcePoint"/><mxPoint x="500" y="60" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="t6" value="" style="html=1;shape=taperedArrow;fillColor=#dae8fc;strokeColor=#6c8ebf;startWidth=4;endWidth=10;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="300" y="90" as="sourcePoint"/><mxPoint x="500" y="110" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="t7" value="" style="html=1;shape=taperedArrow;fillColor=#dae8fc;strokeColor=#6c8ebf;startWidth=4;endWidth=10;endArrow=classic;strokeWidth=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="300" y="140" as="sourcePoint"/><mxPoint x="500" y="160" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="t8" value="" style="html=1;shape=taperedArrow;fillColor=#dae8fc;strokeColor=#6c8ebf;startWidth=4;endWidth=10;endArrow=none;startArrow=circle;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="300" y="190" as="sourcePoint"/><mxPoint x="500" y="210" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="t9" value="" style="html=1;shape=taperedArrow;fillColor=#dae8fc;strokeColor=#6c8ebf;startWidth=4;endWidth=10;endArrow=diamondThin;endFillColor=#6c8ebf;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="300" y="240" as="sourcePoint"/><mxPoint x="500" y="260" as="targetPoint"/></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

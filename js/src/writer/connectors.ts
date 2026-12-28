@@ -1,11 +1,12 @@
 /** Adds lines and connectors to slides. */
 import { findNativeArrow } from "../data/lines";
+import { findMarker, type Marker } from "../geom/arrowheads";
 import { cutStart, distance, distanceToSegment, pathSegments, type Point } from "../geom/polyline";
 import { pxToEmu } from "../geom/units";
 import type { Arrow, ConnectorElement, LineJumps, Style } from "../model/model";
 import { elbowGeometry } from "./connector_shape";
 import { jumpPaths } from "./line_jumps";
-import { addMarker, findMarker, type Marker } from "./markers";
+import { addMarker } from "./markers";
 import { presetNode, type Frame, type Slide } from "./slide";
 import { sketchLine } from "./sketch";
 import { emptyText } from "./text";

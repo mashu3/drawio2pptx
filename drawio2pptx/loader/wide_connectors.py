@@ -7,6 +7,7 @@ from typing import Callable, List, Mapping, NamedTuple, Optional, Tuple
 
 from ..data.lines import DEFAULT_ARROW_SIZE
 from ..data.shapes import style_number
+from ..geom.arrowheads import find_marker, place_marker
 from ..geom.polyline import cut_start, flatten_path
 from ..model.intermediate import SHAPE_FILL, SHAPE_STROKE, ConnectorElement, Element, ShapeElement, VectorPart
 
@@ -27,6 +28,10 @@ _TIPS = {
     "classic": 1.118, "classicthin": 1.118, "block": 1.118, "blockthin": 1.118, "doubleblock": 1.118, "async": 1.118,
     "open": 1.118, "openthin": 1.118, "diamond": 0.7071, "diamondthin": 0.9862,
 }
+# Arrowheads that a tapered line is one shape with, unless they are hollow or have a color of their own. Some grow
+# with the width of the line, which are this many times longer than half as wide
+_MERGED = ("classic", "classicthin", "block", "blockthin", "diamond", "diamondthin", "doubleblock", "box")
+_LENGTHS = {"classic": 2, "block": 2, "classicthin": 3, "blockthin": 3}
 _MOST_STEPS = 1000  # of a dashed wedge
 
 
@@ -138,9 +143,6 @@ def _draw_outline(connector: ConnectorElement, shape: str, values: Mapping[str, 
     arrows = (connector.start_arrow, connector.end_arrow)
     sizes = [6.0 if arrow is None or arrow.size is None else arrow.size for arrow in arrows]
 
-    def flatten(radius: float) -> List[Point]:
-        return flatten_path(connector.points, connector.curved, connector.bezier, radius)
-
     if shape == "arrow":
         head = Head(_ARROW_HEAD, _ARROW_HEAD / 2)
         return _draw_band([connector.points[0], connector.points[-1]], lambda _: _ARROW_WIDTH / 2, (None, head))
@@ -155,19 +157,10 @@ def _draw_outline(connector: ConnectorElement, shape: str, values: Mapping[str, 
             if not steps:
                 return _path([ends[0], ends[0]], close=False)
         return _draw_wedge(*ends, max(style_number(values, "startWidth", 20.0), 0.0), steps)
-    if shape == "taperedarrow":
-        widths = [max(style_number(values, name, size), 0) for name, size in (("startWidth", 12.0), ("endWidth", 2.0))]
-        heads = []
-        for arrow, size, width in zip(arrows, sizes, widths):
-            # Of the other arrowheads only the size is kept
-            ratio = 3 if arrow and arrow.type.lower().endswith("thin") else 2
-            length = size + width * ratio / 2 + line
-            notch = length / 4 if arrow and arrow.type.lower().startswith("classic") else 0.0
-            heads.append(Head(length, length / ratio, notch) if arrow else None)
-        start, end = widths
-        return _draw_band(flatten(connector.corner_radius), lambda part: (start + (end - start) * part) / 2, tuple(heads))
     half = (style_number(values, "width", 4.0 if shape == "link" else 10.0) + max(line - 1, 0)) / 2
-    points = flatten(half if connector.corner_radius else 0.0)
+    points = flatten_path(
+        connector.points, connector.curved, connector.bezier, half if connector.corner_radius else 0.0,
+    )
     if shape == "link":
         left, right = _offset(points, lambda _: half)
         return _path(left, close=False) + _path(right, close=False)
@@ -176,6 +169,52 @@ def _draw_outline(connector: ConnectorElement, shape: str, values: Mapping[str, 
         for arrow, size, name in zip(arrows, sizes, ("startWidth", "endWidth"))
     )
     return _draw_band(points, lambda _: half, (start_head, end_head))
+
+
+def _draw_tapered(connector: ConnectorElement, values: Mapping[str, str]) -> List[VectorPart]:
+    """A line that gets thinner, and those of its arrowheads that are shapes of their own."""
+    line = max(connector.style.stroke_width, 0.0)
+    widths = [max(style_number(values, name, size), 0) for name, size in (("startWidth", 12.0), ("endWidth", 2.0))]
+    points = list(connector.points)
+    heads: List[Optional[Head]] = []
+    merged: List[tuple] = []
+    parts: List[VectorPart] = []
+    for name, arrow, width in zip(("start", "end"), (connector.start_arrow, connector.end_arrow), widths):
+        heads.append(None)
+        length = math.dist(points[0], points[1])
+        if arrow and length > 0:
+            size = DEFAULT_ARROW_SIZE if arrow.size is None else arrow.size
+            kind, own_color = arrow.type.lower(), values.get(f"{name}FillColor")
+            is_merged = kind in _MERGED and values.get(f"{name}Fill") != "0" and not own_color
+            if is_merged and kind in _LENGTHS:
+                head = size + width * _LENGTHS[kind] / 2 + line
+                heads[-1] = Head(head, head / _LENGTHS[kind], head / 4 if kind.startswith("classic") else 0.0)
+                points = cut_start(points, _TIPS[kind] * line)
+            else:
+                marker = find_marker(replace(arrow, size=size + width), line, name == "start")
+                if marker:
+                    direction = ((points[0][0] - points[1][0]) / length, (points[0][1] - points[1][1]) / length)
+                    for commands, fill in place_marker(marker, points[0], direction):
+                        if is_merged:
+                            merged += commands
+                            continue
+                        if fill == SHAPE_FILL and own_color:
+                            fill = arrow.fill or SHAPE_STROKE
+                        parts.append(VectorPart(
+                            commands, fill=fill, stroke=SHAPE_STROKE, stroke_width=connector.style.stroke_width,
+                            pattern=arrow.pattern if fill else None,
+                        ))
+                    points = cut_start(points, marker.cut)
+        points = points[::-1]  # The first point is now the end, and the start again after the second turn
+    start, end = widths
+    band = _draw_band(
+        flatten_path(points, connector.curved, connector.bezier, connector.corner_radius),
+        lambda part: (start + (end - start) * part) / 2, tuple(heads),
+    )
+    return [VectorPart(
+        band + merged, fill=SHAPE_FILL, stroke=SHAPE_STROKE, stroke_width=connector.style.stroke_width,
+        dashed=bool(connector.style.dash),
+    ), *parts]
 
 
 def _outline_arrows(back: ConnectorElement, front: ConnectorElement) -> None:
@@ -209,18 +248,22 @@ def widen(connector: ConnectorElement, shape: str, values: Mapping[str, str]) ->
     if all(math.dist(connector.points[0], point) < 1 for point in connector.points):
         return []
     if shape in _SHAPES:
-        commands = _draw_outline(connector, shape, values)
-        xs = [command[1] for command in commands if len(command) > 1]
-        ys = [command[2] for command in commands if len(command) > 1]
+        parts = _draw_tapered(connector, values) if shape == "taperedarrow" else [VectorPart(
+            _draw_outline(connector, shape, values), fill=None if shape in _NOT_FILLED else SHAPE_FILL,
+            stroke=SHAPE_STROKE, stroke_width=style.stroke_width, dashed=bool(style.dash),
+        )]
+        commands = [command for part in parts for command in part.commands]
+        xs = [value for command in commands for value in command[1::2]]
+        ys = [value for command in commands for value in command[2::2]]
         x, y = min(xs), min(ys)
-        commands = [(command[0], command[1] - x, command[2] - y) if len(command) > 1 else command for command in commands]
-        part = VectorPart(
-            commands, fill=None if shape in _NOT_FILLED else SHAPE_FILL, stroke=SHAPE_STROKE,
-            stroke_width=style.stroke_width, dashed=bool(style.dash),
-        )
+        for part in parts:
+            part.commands = [
+                (op, *(value - (y if index % 2 else x) for index, value in enumerate(values)))
+                for op, *values in part.commands
+            ]
         return [ShapeElement(
             id=connector.id, link=connector.link, x=x, y=y, w=max(max(xs) - x, 1.0), h=max(max(ys) - y, 1.0),
-            parts=[part], style=style,
+            parts=parts, style=style,
         )]
     fill, width = style.fill, style.stroke_width
     style.fill = style.gradient_color = style.fill_pattern = None
