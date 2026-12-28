@@ -12,11 +12,14 @@ from urllib.parse import unquote
 from lxml import etree as ET
 from lxml import html as lxml_html
 
-from ..untrusted import clean_text, inflate, parse_xml
+from ..untrusted import MAX_INFLATED_BYTES, clean_text, inflate, parse_xml
 
 _PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 _KEYWORDS = (b"mxfile", b"mxGraphModel")
 _EMPTY = b"<mxfile/>"
+_STREAM = re.compile(rb"(?<!end)stream\r?\n")
+_ENCODED_END = b"%3C%2Fmxfile%3E"
+_MAX_STREAM_BYTES = 5 * MAX_INFLATED_BYTES  # Of all streams of a PDF file together
 
 
 def _inflate(data: bytes) -> Optional[bytes]:
@@ -56,18 +59,26 @@ def _read_png(data: bytes) -> Optional[str]:
 
 def _find_streams(data: bytes) -> Iterator[bytes]:
     """The decompressed streams of a PDF file."""
-    for match in re.finditer(rb"(?<!end)stream\r?\n", data):
+    total = 0
+    match = _STREAM.search(data)
+    while match and total < _MAX_STREAM_BYTES:
         end = data.find(b"endstream", match.end())
-        content = _inflate(data[match.end():end]) if end > 0 else None
+        if end < 0:
+            return
+        content = _inflate(data[match.end():end])
+        total += len(content or b"")
         if content:
             yield content
+        match = _STREAM.search(data, end)
 
 
 def _read_pdf(data: bytes) -> Optional[str]:
     # An attached file, or the subject of the document: as text, or as UTF-16 in hexadecimal digits
-    match = re.search(rb"%3Cmxfile.*?%3C%2Fmxfile%3E", data, re.DOTALL)
-    if match:
-        return _decode_percent(re.sub(rb"\\([^\r\n])|\\?[\r\n]", rb"\1", match.group()).decode("latin-1"))
+    start = data.find(b"%3Cmxfile")
+    end = data.find(_ENCODED_END, start) if start >= 0 else -1
+    if end >= 0:
+        text = data[start:end + len(_ENCODED_END)]
+        return _decode_percent(re.sub(rb"\\([^\r\n])|\\?[\r\n]", rb"\1", text).decode("latin-1"))
     for content in _find_streams(data):
         if content.lstrip().startswith((b"<mxfile", b"<mxGraphModel")):
             return content.decode("utf-8", "replace")

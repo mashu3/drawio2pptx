@@ -4,9 +4,10 @@ import { lookup } from "../data/lookup";
 import { modulo } from "../numbers";
 
 const NUMBER = "\\s*([\\d.]+)";
+const COMMA = "(?:\\s*,|(?=\\s))";
 const ALPHA = "(?:\\s*[,/]\\s*([\\d.]+)(%?))?\\s*\\)$";
-const RGB = new RegExp(`^rgba?\\s*\\(${NUMBER}\\s*[\\s,]${NUMBER}\\s*[\\s,]${NUMBER}${ALPHA}`, "i");
-const HSL = new RegExp(`^hsla?\\s*\\(${NUMBER}(?:deg)?\\s*[\\s,]${NUMBER}%\\s*[\\s,]${NUMBER}%${ALPHA}`, "i");
+const RGB = new RegExp(`^rgba?\\s*\\(${NUMBER}${COMMA}${NUMBER}${COMMA}${NUMBER}${ALPHA}`, "i");
+const HSL = new RegExp(`^hsla?\\s*\\(${NUMBER}(?:deg)?${COMMA}${NUMBER}%${COMMA}${NUMBER}%${ALPHA}`, "i");
 
 function toHex(parts: number[]): string {
   return parts.map((part) => Math.min(Math.floor(part + 0.5), 255).toString(16).padStart(2, "0")).join("").toUpperCase();

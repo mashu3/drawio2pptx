@@ -32,8 +32,8 @@ function getViewBoxSize(root: Element): Size | null {
 
 /** The width or height of an SVG image in px, or 0 if it has none. */
 function getLength(root: Element, name: string): number {
-  const match = /^\s*\+?([\d.]+(?:e[+-]?\d+)?)\s*([a-z]*)\s*$/i.exec(root.getAttribute(name) ?? "");
-  return match ? Number(match[1]) * (PX_PER_UNIT[match[2].toLowerCase()] ?? 0) : 0;
+  const match = /^\s*\+?([\d.]+(?:e[+-]?\d+)?)\s*(?:([a-z]+)\s*)?$/i.exec(root.getAttribute(name) ?? "");
+  return match ? Number(match[1]) * (PX_PER_UNIT[(match[2] ?? "").toLowerCase()] ?? 0) : 0;
 }
 
 /** Return the size of an SVG image in px. The default is for what it does not tell. */

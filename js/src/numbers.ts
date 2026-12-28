@@ -3,7 +3,7 @@
 /** Parse a decimal number. Returns null if the text is something else, unlike parseFloat, or too large. */
 export function parseNumber(text: string | null | undefined): number | null {
   const trimmed = (text ?? "").trim();
-  if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(trimmed)) return null;
+  if (!/^[+-]?(\d+(?:\.\d*)?|\.\d+)(e[+-]?\d+)?$/i.test(trimmed)) return null;
   return Number.isFinite(Number(trimmed)) ? Number(trimmed) : null;
 }
 

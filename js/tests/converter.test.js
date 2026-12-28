@@ -234,3 +234,21 @@ test("scripts of shapes cannot run forever or reach the page", async () => {
     assert.ok(warnings.some((warning) => warning.startsWith(start)), `${body}: ${warnings}`);
   }
 });
+
+test("long texts that nobody writes do not take forever", { timeout: 30000 }, async () => {
+  const digits = `${"1".repeat(200000)}x`;
+  const label = `&lt;p style=&quot;font-size:${digits};margin:${digits};line-height:${digits}&quot;&gt;x&lt;/p&gt;`;
+  const style = `html=1;strokeWidth=${digits};rotation=${digits};fillColor=rgb(1${" ".repeat(100000)}x;`;
+  assert.deepEqual((await convert(file(diagram(box(label, style))))).warnings, []);
+});
+
+test("PDF files with very many marks of streams do not take forever", { timeout: 30000 }, async () => {
+  const message = await page.evaluate(async (count) => {
+    try {
+      await drawio2pptx.convert(new TextEncoder().encode(`%PDF-1.4\n${"stream\n".repeat(count)}endstream`));
+    } catch (error) {
+      return error.message;
+    }
+  }, 200000);
+  assert.match(message, /No diagrams/);
+});

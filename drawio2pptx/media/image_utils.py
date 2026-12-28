@@ -47,8 +47,8 @@ def _get_view_box_size(root: ET._Element) -> Optional[Tuple[float, float]]:
 
 def _get_length(root: ET._Element, name: str) -> float:
     """The width or height of an SVG image in px, or 0 if it has none."""
-    match = re.fullmatch(r"\s*\+?([\d.]+(?:e[+-]?\d+)?)\s*([a-z]*)\s*", root.get(name, ""), re.IGNORECASE)
-    return float(match[1]) * _PX_PER_UNIT.get(match[2].lower(), 0.0) if match else 0.0
+    match = re.fullmatch(r"\s*\+?([\d.]+(?:e[+-]?\d+)?)\s*(?:([a-z]+)\s*)?", root.get(name, ""), re.IGNORECASE)
+    return float(match[1]) * _PX_PER_UNIT.get((match[2] or "").lower(), 0.0) if match else 0.0
 
 
 def _get_svg_size(root: ET._Element, default: Tuple[float, float] = _DEFAULT_SVG_SIZE) -> Tuple[float, float]:

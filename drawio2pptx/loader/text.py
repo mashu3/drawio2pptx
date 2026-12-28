@@ -22,9 +22,9 @@ from .style import StyleExtractor
 
 # Tables, margins on the right, borders, and space within blocks
 _NEEDS_LAYOUT = re.compile(
-    r"<table|margin-right\s*:\s*[1-9.]|margin\s*:\s*[^\s;\"']+\s+[1-9.]"
-    r"|<(?:div|p)\s[^>]*\bborder(?:-top|-right|-bottom|-left)?(?:-style)?\s*:\s*(?!none|hidden|0|initial|unset|medium)"
-    r"|<(?:div|p)\s[^>]*\bpadding(?:-top|-right|-bottom|-left)?\s*:[^;\"']*[1-9]",
+    r"<table|margin-right\s*:\s*[1-9.]|margin\s*:\s*[^\s:;\"']+\s+[1-9.]"
+    r"|<(?:div|p)\s[^<>]*\bborder(?:-top|-right|-bottom|-left)?(?:-style)?\s*:\s*(?!none|hidden|0|initial|unset|medium)"
+    r"|<(?:div|p)\s[^<>]*\bpadding(?:-top|-right|-bottom|-left)?\s*:[^:;\"']*[1-9]",
     re.IGNORECASE,
 )
 # A letter of a script that is written from left to right or, for Hebrew and Arabic, from right to left

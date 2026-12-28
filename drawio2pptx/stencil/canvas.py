@@ -17,6 +17,7 @@ _DIRECTION_ANGLE = {"south": 90, "west": 180, "north": 270}
 _DIRECTIONS = ("east", "south", "west", "north")  # Clockwise
 _QUARTERS = {0: (1, 0), 90: (0, 1), 180: (-1, 0), 270: (0, -1)}  # Exact cosine and sine
 _KAPPA = 0.5522847498
+_MAX_PARTS = 5000  # Of an icon. The rest is left out
 _MASK_SIZE = 256
 _LINE_HEIGHT = 1.2
 BOLD, ITALIC, UNDERLINE, STRIKE = 1, 2, 4, 8
@@ -289,7 +290,7 @@ class Canvas:
         state = self.state
         fill = state.fill if use_fill else None
         stroke = state.stroke if use_stroke else None
-        if self.commands and (fill or stroke):
+        if self.commands and (fill or stroke) and len(self.parts) < _MAX_PARTS:
             commands = self._rotate(self.commands)
             outline = VectorPart(
                 commands=commands,
@@ -363,6 +364,9 @@ def _shrink(mask: List[int]) -> List[int]:
     return [row & row << 1 & row >> 1 & up & down for row, up, down in zip(mask, above, below)]
 
 
+_MAX_MERGED = 2000  # Parts of an icon. Comparing more takes too long
+
+
 def merge(parts: List[VectorPart], x: float, y: float, w: float, h: float) -> List[VectorPart]:
     """
     Join neighboring parts that are painted alike, so an icon needs fewer shapes.
@@ -376,7 +380,7 @@ def merge(parts: List[VectorPart], x: float, y: float, w: float, h: float) -> Li
     scale = _MASK_SIZE / (max(w, h) or 1)
     for index, part in enumerate(parts):
         alike = bool(merged) and merged[-1].same_paint(part)
-        if not alike and not (index + 1 < len(parts) and part.same_paint(parts[index + 1])):
+        if index >= _MAX_MERGED or not alike and not (index + 1 < len(parts) and part.same_paint(parts[index + 1])):
             merged.append(part)
             continue
         mask = _fill_mask(part.commands, x, y, scale) if part.fill else []

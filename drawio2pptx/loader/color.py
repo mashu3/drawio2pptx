@@ -8,9 +8,10 @@ from PIL import ImageColor
 
 _HEX_RE = re.compile(r"#(?:([0-9A-F]{3})|([0-9A-F]{6})([0-9A-F]{2})?)", re.IGNORECASE)
 _NUMBER = r"\s*([\d.]+)"
+_COMMA = r"(?:\s*,|(?=\s))"
 _ALPHA = r"(?:\s*[,/]\s*([\d.]+)(%?))?\s*\)"
-_RGB_RE = re.compile(rf"rgba?\s*\({_NUMBER}\s*[\s,]{_NUMBER}\s*[\s,]{_NUMBER}{_ALPHA}", re.IGNORECASE)
-_HSL_RE = re.compile(rf"hsla?\s*\({_NUMBER}(?:deg)?\s*[\s,]{_NUMBER}%\s*[\s,]{_NUMBER}%{_ALPHA}", re.IGNORECASE)
+_RGB_RE = re.compile(rf"rgba?\s*\({_NUMBER}{_COMMA}{_NUMBER}{_COMMA}{_NUMBER}{_ALPHA}", re.IGNORECASE)
+_HSL_RE = re.compile(rf"hsla?\s*\({_NUMBER}(?:deg)?{_COMMA}{_NUMBER}%{_COMMA}{_NUMBER}%{_ALPHA}", re.IGNORECASE)
 
 
 def _to_hex(parts: Iterable[float]) -> str:

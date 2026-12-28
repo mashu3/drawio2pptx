@@ -74,7 +74,7 @@ const LIST_STYLES: Record<string, BulletStyle | null> = {
 /** Color of a rule in browsers. */
 const RULE_COLOR = "808080";
 
-const LENGTH = /^(-?\d*\.?\d+)(px|pt|em|rem|%)?$/;
+const LENGTH = /^(-?(?:\d+(?:\.\d+)?|\.\d+))(px|pt|em|rem|%)?$/;
 
 interface List {
   style: BulletStyle | null;
@@ -136,7 +136,7 @@ function parseFontSize(value: string | undefined, parentSize: number): number | 
   const scale = lookup(RELATIVE_SIZES, text);
   const known = lookup(NAMED_SIZES, text) ?? (scale && parentSize * scale);
   if (known) return known;
-  const match = /^(\d*\.?\d+)\s*(px|pt|em|rem|%)?$/.exec(text);
+  const match = /^((?:\d+(?:\.\d+)?|\.\d+))\s*(px|pt|em|rem|%)?$/.exec(text);
   if (!match) return null;
   return Number(match[1]) * (lookup({ pt: 4 / 3, em: parentSize, "%": parentSize / 100, rem: 16 }, match[2] ?? "") ?? 1);
 }

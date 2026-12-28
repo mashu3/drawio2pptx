@@ -14,6 +14,8 @@ export type Color = string | null;
 const DIRECTIONS = ["east", "south", "west", "north"]; // Clockwise
 const KAPPA = 0.5522847498;
 const MASK_SIZE = 256;
+/** Of an icon. The rest is left out. */
+const MAX_PARTS = 5000;
 const LINE_HEIGHT = 1.2;
 /** Characters that XML does not allow, and halves of others. */
 const NOT_IN_XML = /[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff\p{Surrogate}]/gu;
@@ -289,7 +291,7 @@ export class Canvas {
     const { state } = this;
     const fill = useFill ? state.fill : null;
     const stroke = useStroke ? state.stroke : null;
-    if (this.commands.length && (fill || stroke)) {
+    if (this.commands.length && (fill || stroke) && this.parts.length < MAX_PARTS) {
       const commands = this.rotate(this.commands);
       const outline = create(VectorPart, {
         commands, fill, stroke, stroke_width: state.strokeWidth, dashed: state.dashed,
@@ -380,6 +382,9 @@ function hasSamePaint(a: VectorPart, b: VectorPart): boolean {
   ) && JSON.stringify(a.gradient) === JSON.stringify(b.gradient);
 }
 
+/** Parts of an icon. Comparing more takes too long. */
+const MAX_MERGED = 2000;
+
 /**
  * Join neighboring parts that are painted alike, so an icon needs fewer shapes.
  *
@@ -394,7 +399,7 @@ export function merge(parts: VectorPart[], [x, y, w, h]: Bounds): VectorPart[] {
   for (const [index, part] of parts.entries()) {
     const last = merged[merged.length - 1];
     const alike = last !== undefined && hasSamePaint(last, part);
-    if (!alike && !(index + 1 < parts.length && hasSamePaint(part, parts[index + 1]))) {
+    if (index >= MAX_MERGED || (!alike && !(index + 1 < parts.length && hasSamePaint(part, parts[index + 1])))) {
       merged.push(part);
       continue;
     }

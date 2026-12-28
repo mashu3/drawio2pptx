@@ -45,9 +45,9 @@ export function estimateTextSize(paragraphs: TextParagraph[]): [width: number, h
 
 /** Tables, margins on the right, borders, and space within blocks. */
 const NEEDS_LAYOUT = new RegExp(
-  "<table|margin-right\\s*:\\s*[1-9.]|margin\\s*:\\s*[^\\s;\"']+\\s+[1-9.]" +
-  "|<(?:div|p)\\s[^>]*\\bborder(?:-top|-right|-bottom|-left)?(?:-style)?\\s*:\\s*(?!none|hidden|0|initial|unset|medium)" +
-  "|<(?:div|p)\\s[^>]*\\bpadding(?:-top|-right|-bottom|-left)?\\s*:[^;\"']*[1-9]",
+  "<table|margin-right\\s*:\\s*[1-9.]|margin\\s*:\\s*[^\\s:;\"']+\\s+[1-9.]" +
+  "|<(?:div|p)\\s[^<>]*\\bborder(?:-top|-right|-bottom|-left)?(?:-style)?\\s*:\\s*(?!none|hidden|0|initial|unset|medium)" +
+  "|<(?:div|p)\\s[^<>]*\\bpadding(?:-top|-right|-bottom|-left)?\\s*:[^:;\"']*[1-9]",
   "i",
 );
 

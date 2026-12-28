@@ -61,7 +61,7 @@ _NAMED_SIZES = {
     "xxx-large": 48.0,
 }
 _RELATIVE_SIZES = {"smaller": 1 / 1.2, "larger": 1.2}
-_FONT_SIZE = re.compile(r"(\d*\.?\d+)\s*(px|pt|em|rem|%)?")
+_FONT_SIZE = re.compile(r"((?:\d+(?:\.\d+)?|\.\d+))\s*(px|pt|em|rem|%)?")
 
 # Elements that browsers do not show
 _HIDDEN_TAGS = ("style", "script", "title", "head", "template", "noscript")
@@ -83,7 +83,7 @@ _LIST_STYLES = {
 _RULE_COLOR = "808080"
 
 _FONT_TAG_SIZE = re.compile(r"\s*([+-]?)(\d+)")
-_LENGTH = re.compile(r"(-?\d*\.?\d+)(px|pt|em|rem|%)?")
+_LENGTH = re.compile(r"(-?(?:\d+(?:\.\d+)?|\.\d+))(px|pt|em|rem|%)?")
 
 
 def parse_css(text: str) -> Dict[str, str]:

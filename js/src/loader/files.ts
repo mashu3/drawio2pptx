@@ -6,6 +6,10 @@ import { MAX_INFLATED_BYTES } from "../streams";
 const PNG_SIGNATURE = "\x89PNG\r\n\x1a\n";
 const KEYWORDS = ["mxfile", "mxGraphModel"];
 const EMPTY = "<mxfile/>";
+const ENCODED_END = "%3C%2Fmxfile%3E";
+
+/** Of all streams of a PDF file together. */
+const MAX_STREAM_BYTES = 5 * MAX_INFLATED_BYTES;
 
 /** Every byte as one character. */
 function toBinary(data: Uint8Array): string {
@@ -70,13 +74,21 @@ async function readPng(data: Uint8Array): Promise<string | null> {
 async function readPdf(data: Uint8Array): Promise<string | null> {
   // An attached file, or the subject of the document: as text, or as UTF-16 in hexadecimal digits
   const text = toBinary(data);
-  const plain = /%3Cmxfile.*?%3C%2Fmxfile%3E/s.exec(text);
-  if (plain) return decodePercent(plain[0].replace(/\\([^\r\n])|\\?[\r\n]/g, "$1"));
-  for (const match of text.matchAll(/(?<!end)stream\r?\n/g)) {
+  const first = text.indexOf("%3Cmxfile");
+  const last = first >= 0 ? text.indexOf(ENCODED_END, first) : -1;
+  if (last >= 0) {
+    return decodePercent(text.slice(first, last + ENCODED_END.length).replace(/\\([^\r\n])|\\?[\r\n]/g, "$1"));
+  }
+  const pattern = /(?<!end)stream\r?\n/g;
+  let total = 0;
+  for (let match = pattern.exec(text); match && total < MAX_STREAM_BYTES; match = pattern.exec(text)) {
     const start = match.index + match[0].length;
     const end = text.indexOf("endstream", start);
-    const stream = end > 0 ? await inflateAny(data.subarray(start, end)) : null;
+    if (end < 0) return null;
+    pattern.lastIndex = end;
+    const stream = await inflateAny(data.subarray(start, end));
     if (!stream) continue;
+    total += stream.length;
     const head = toBinary(stream.subarray(0, 100)).trimStart();
     if (head.startsWith("<mxfile") || head.startsWith("<mxGraphModel")) return decodeUtf8(stream);
     const digits = /\/Subject\s*<FEFF([0-9A-Fa-f\s]+)>/.exec(toBinary(stream))?.[1].replace(/\s/g, "") ?? "";
