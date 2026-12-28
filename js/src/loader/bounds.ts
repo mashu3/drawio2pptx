@@ -3,9 +3,7 @@ import { DEFAULT_SLIDE_SIZE_PX, SLIDE_MARGIN_PX } from "../config";
 import { rotate } from "../geom/perimeter";
 import type { Point } from "../geom/polyline";
 import type { Element, Page, ShapeElement, TextElement } from "../model/model";
-import { modulo } from "../numbers";
 import { findText } from "./labels";
-import { estimateTextSize } from "./text";
 
 type Bounds = [left: number, top: number, right: number, bottom: number];
 
@@ -15,41 +13,23 @@ function join(boxes: Bounds[]): Bounds {
   ]);
 }
 
-function around(x: number, y: number, w: number, h: number): Bounds {
-  return [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
-}
-
+/** The area of a shape with its texts and their images, which can be larger than the shape. */
 function getShapeBounds(shape: ShapeElement): Bounds {
-  const { x, y, w, h, label } = shape;
-  const [centerX, centerY] = [x + w / 2, y + h / 2];
-  const isTurned = modulo(shape.transform.rotation, 180) === 90;
-  const box = around(centerX, centerY, isTurned ? h : w, isTurned ? w : h);
-  /** The bounds with a text of this size around a point. It turns with the shape. */
-  const include = (textX: number, textY: number, width: number, height: number) => {
-    const [left, top, right, bottom] = around(textX, textY, width, height);
-    const corners = [left, right].flatMap((cornerX) => [top, bottom].map((cornerY): Bounds => {
-      const [turnedX, turnedY] = rotate([cornerX, cornerY], shape.transform.rotation, [centerX, centerY]);
-      return [turnedX, turnedY, turnedX, turnedY];
-    }));
-    return join([box, ...corners]);
-  };
-  if (!label) return box;
-  if (label.inside) {
-    if (label.word_wrap || label.shrink) return box;
-    // It can be longer than the shape
-    const [textX, textY, textW, textH] = findText(label);
-    return include(x + textX + textW / 2, y + textY + textH / 2, textW, textH);
+  const boxes = [[0, 0, shape.w, shape.h]];
+  for (const label of [shape.label, ...shape.texts]) {
+    if (!label || (label.inside && label.shrink)) continue;
+    boxes.push(label.paragraphs.length ? findText(label) : [label.x, label.y, label.w, label.h]);
+    for (const { image } of label.paragraphs.flatMap((paragraph) => paragraph.runs)) {
+      if (!image) continue;
+      const [w, h] = label.vertical ? [image.h, image.w] : [image.w, image.h];
+      boxes.push([label.x + image.x + (image.w - w) / 2, label.y + image.y + (image.h - h) / 2, w, h]);
+    }
   }
-  // Include the label. It is next to the shape and can be larger than it.
-  let [width, height] = estimateTextSize(label.paragraphs);
-  if (label.word_wrap) width = label.vertical ? label.h : label.w;
-  if (label.vertical) [width, height] = [height, width];
-  /** How far the center of the text is from the center of the shape. */
-  const place = (away: number, size: number, text: number) =>
-    Math.abs(away) < 1e-6 ? 0 : ((size + text) / 2) * Math.sign(away);
-  const labelX = centerX + place(x + label.x + label.w / 2 - centerX, label.w, width);
-  const labelY = centerY + place(y + label.y + label.h / 2 - centerY, label.h, height);
-  return include(labelX, labelY, width, height);
+  const center: Point = [shape.x + shape.w / 2, shape.y + shape.h / 2];
+  return join(boxes.flatMap(([x, y, w, h]) => [x, x + w].flatMap((cornerX) => [y, y + h].map((cornerY): Bounds => {
+    const [turnedX, turnedY] = rotate([shape.x + cornerX, shape.y + cornerY], shape.transform.rotation, center);
+    return [turnedX, turnedY, turnedX, turnedY];
+  }))));
 }
 
 function getTextBounds({ x, y, label, rotation }: TextElement): Bounds {

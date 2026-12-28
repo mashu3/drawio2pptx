@@ -8,46 +8,27 @@ from ..config import DEFAULT_SLIDE_SIZE_PX, SLIDE_MARGIN_PX
 from ..geom.perimeter import rotate
 from ..model.intermediate import ConnectorElement, Element, GroupElement, Page, ShapeElement, TableElement, TextElement
 from .labels import find_text
-from .text import estimate_text_size
 
 Bounds = Tuple[float, float, float, float]  # left, top, right, bottom
 
 
 def _get_shape_bounds(shape: ShapeElement) -> Bounds:
-    center_x, center_y, w, h = shape.x + shape.w / 2, shape.y + shape.h / 2, shape.w, shape.h
-    if shape.transform.rotation % 180 == 90:
-        w, h = h, w
-    x0, y0, x1, y1 = center_x - w / 2, center_y - h / 2, center_x + w / 2, center_y + h / 2
-    label = shape.label
-
-    def include(x: float, y: float, width: float, height: float) -> Bounds:
-        """The bounds with a text of this size around a point. It turns with the shape."""
-        xs, ys = zip(*(
-            rotate(corner, shape.transform.rotation, (center_x, center_y))
-            for corner in ((x + i * width / 2, y + j * height / 2) for i in (-1, 1) for j in (-1, 1))
-        ))
-        return (min(x0, *xs), min(y0, *ys), max(x1, *xs), max(y1, *ys))
-
-    if label and label.inside and not label.word_wrap and not label.shrink:
-        # It can be longer than the shape
-        x, y, width, height = find_text(label)
-        return include(shape.x + x + width / 2, shape.y + y + height / 2, width, height)
-    if label and not label.inside:
-        # Include the label. It is next to the shape and can be larger than it.
-        width, height = estimate_text_size(label.paragraphs)
-        if label.word_wrap:
-            width = label.h if label.vertical else label.w
-        if label.vertical:
-            width, height = height, width
-
-        def place(distance: float, box: float, text: float) -> float:
-            """How far the center of the text is from the center of the shape."""
-            return 0.0 if abs(distance) < 1e-6 else (box + text) / 2 * (1 if distance > 0 else -1)
-
-        label_x = center_x + place(shape.x + label.x + label.w / 2 - center_x, label.w, width)
-        label_y = center_y + place(shape.y + label.y + label.h / 2 - center_y, label.h, height)
-        return include(label_x, label_y, width, height)
-    return (x0, y0, x1, y1)
+    """The area of a shape with its texts and their images, which can be larger than the shape."""
+    boxes = [(0.0, 0.0, shape.w, shape.h)]
+    for label in filter(None, [shape.label, *shape.texts]):
+        if label.inside and label.shrink:
+            continue
+        boxes.append(find_text(label) if label.paragraphs else (label.x, label.y, label.w, label.h))
+        for image in (run.image for paragraph in label.paragraphs for run in paragraph.runs if run.image):
+            w, h = (image.h, image.w) if label.vertical else (image.w, image.h)
+            x, y = image.x + (image.w - w) / 2, image.y + (image.h - h) / 2
+            boxes.append((label.x + x, label.y + y, w, h))
+    center = shape.x + shape.w / 2, shape.y + shape.h / 2
+    xs, ys = zip(*(
+        rotate((shape.x + corner_x, shape.y + corner_y), shape.transform.rotation, center)
+        for x, y, w, h in boxes for corner_x in (x, x + w) for corner_y in (y, y + h)
+    ))
+    return (min(xs), min(ys), max(xs), max(ys))
 
 
 def _get_text_bounds(text: TextElement) -> Bounds:

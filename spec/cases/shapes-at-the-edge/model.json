@@ -1,0 +1,199 @@
+{
+  "pages": [
+    {
+      "id": "p1",
+      "name": "Turned corners",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "a",
+          "x": 4.282032,
+          "y": 35.980762,
+          "w": 160.0,
+          "h": 60.0,
+          "transform": {"rotation": 30.0},
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "rotated", "font_family": "Helvetica"}]}],
+            "w": 160.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b",
+          "x": 204.282032,
+          "y": 135.980762,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "B", "font_family": "Helvetica"}]}],
+            "w": 80.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "High text",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "a",
+          "y": 33.2,
+          "w": 100.0,
+          "h": 20.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "A text with many words that is much higher than its shape, because the shape is low",
+                    "font_family": "Helvetica"
+                  }
+                ]
+              }
+            ],
+            "w": 100.0,
+            "h": 20.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b",
+          "x": 160.0,
+          "y": 113.2,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "B", "font_family": "Helvetica"}]}],
+            "w": 80.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "Image in text",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "a",
+          "x": 70.0,
+          "y": 40.0,
+          "w": 60.0,
+          "h": 60.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": " ",
+                    "font_family": "Arial",
+                    "font_size": 12.0,
+                    "letter_spacing": 196.664,
+                    "image": {
+                      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+                      "x": -70.0,
+                      "y": 3.8,
+                      "w": 200.0,
+                      "h": 50.0,
+                      "stretch": true,
+                      "rise": 50.0
+                    }
+                  }
+                ],
+                "line_height": 52.4
+              }
+            ],
+            "w": 60.0,
+            "h": 60.0,
+            "insets": [2.0, 0.0, 2.0, 0.0]
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b",
+          "x": 270.0,
+          "y": 140.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "B", "font_family": "Helvetica"}]}],
+            "w": 80.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "Text at the side",
+      "width": 850.0,
+      "height": 1100.0,
+      "elements": [
+        {
+          "type": "shape",
+          "id": "a",
+          "x": 158.63292,
+          "y": 40.0,
+          "w": 60.0,
+          "h": 40.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [
+              {
+                "runs": [{"text": "A label on the left that is long", "font_family": "Helvetica"}],
+                "align": "right"
+              }
+            ],
+            "x": -60.0,
+            "w": 60.0,
+            "h": 40.0,
+            "inside": false,
+            "insets": [2.0, 0.0, 2.0, 2.0],
+            "word_wrap": false
+          }
+        },
+        {
+          "type": "shape",
+          "id": "b",
+          "x": 298.63292,
+          "y": 140.0,
+          "w": 80.0,
+          "h": 40.0,
+          "style": {"fill": "DAE8FC", "stroke": "6C8EBF"},
+          "label": {
+            "paragraphs": [{"runs": [{"text": "B", "font_family": "Helvetica"}]}],
+            "w": 80.0,
+            "h": 40.0,
+            "insets": [2.0, 0.0, 2.0, 0.0],
+            "word_wrap": false
+          }
+        }
+      ]
+    }
+  ]
+}
